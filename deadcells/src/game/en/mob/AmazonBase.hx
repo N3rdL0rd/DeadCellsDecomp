@@ -1226,33 +1226,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 var flag: Bool;
                 if (!this.dashPhase && !this.spinning && !this.cd.has("teleJumping")) {
                     var sAmazon: en.mob.AmazonBase = s.amazon;
-                    if (sAmazon._level != null) {
-                        var levelMap: LevelMap = sAmazon.getLevelMap();
-                        if (levelMap != null) {
-                            var levelMap2: LevelMap = sAmazon.getLevelMap();
-                            var cx2: Int = sAmazon.cx;
-                            var belowSAmazonCy: Int = sAmazon.cy + 1;
-                            var levelMap3: LevelMap;
-                            var cx: Int;
-                            var cy: Int;
-                            if ((levelMap2.hasColl(cx2, belowSAmazonCy)) && sAmazon.yr >= sAmazon.getLevelMap().getGroundYr(sAmazon.cx, sAmazon.cy, sAmazon.xr, sAmazon.yr) && sAmazon.dy == 0.0) {
-                                flag = true;
-                            } else {
-                                if (!sAmazon.ignoreSlopes && Math.abs(sAmazon.dy) < 0.1) {
-                                    levelMap3 = sAmazon.getLevelMap();
-                                    cx = sAmazon.cx;
-                                    cy = sAmazon.cy;
-                                    flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                                } else {
-                                    flag = false;
-                                }
-                            }
-                        } else {
-                            flag = false;
-                        }
-                    } else {
-                        flag = false;
-                    }
+                    flag = sAmazon.isOnGround();
                 } else {
                     flag = false;
                 }

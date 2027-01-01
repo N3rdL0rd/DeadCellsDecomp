@@ -21999,28 +21999,7 @@ class Fx extends Process {
         p.set_lifeS(0.1);
         p.userData = e;
         p.onUpdate = this._trackEntityHead;
-        var flag: Bool;
-        if (e._level != null) {
-            if ((e.getLevelMap()) != null) {
-                var levelMap: LevelMap;
-                if ((e.getLevelMap()).hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                        levelMap = e.getLevelMap();
-                        var cx: Int = e.cx;
-                        var cy: Int = e.cy;
-                        flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = e.isOnGround();
         var flag2: Bool;
         if (flag) {
             var value: Float = e.dx + e.bdx;
@@ -27371,9 +27350,7 @@ class Fx extends Process {
             p.userData = e;
             p.set_lifeS(0.85 + Math.random() * 0.15000000000000002);
         }
-        var flag2: Bool = e._level != null
-            && e.getLevelMap() != null
-            && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag2: Bool = e.isOnGround();
         var flag3: Bool;
         if (flag2) {
             var cd3: Cooldown = this.cd;
@@ -27409,9 +27386,7 @@ class Fx extends Process {
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
-        var flag5: Bool = e._level != null
-            && e.getLevelMap() != null
-            && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag5: Bool = e.isOnGround();
         var flag6: Bool;
         if (flag5) {
             var cd4: Cooldown = this.cd;

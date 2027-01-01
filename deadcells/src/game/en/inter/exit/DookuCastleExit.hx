@@ -64,35 +64,7 @@ class DookuCastleExit extends en.inter.Exit {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var flag: Bool;
-        if (by._level != null) {
-            var levelMap: LevelMap = by.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = by.getLevelMap();
-                var byCx: Int = by.cx;
-                var belowByCy: Int = by.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((byCx >= 0 && byCx < levelMap2.wid && belowByCy >= 0 && belowByCy < levelMap2.hei ? levelMap2.collisions[byCx + belowByCy * levelMap2.wid] & 1 != 0 : true) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                        levelMap3 = by.getLevelMap();
-                        cx = by.cx;
-                        cy = by.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (by.isOnGround()) {
             return super.canBeActivated(by);
         }
         return false;

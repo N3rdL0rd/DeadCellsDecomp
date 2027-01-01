@@ -54,84 +54,14 @@ class Defender extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/defender.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.defender0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap4: LevelMap;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap4 = this.getLevelMap();
-            if (levelMap4 != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this.getLevelMap();
-                    if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag) {
+        if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap4: LevelMap;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap4 = this.getLevelMap();
-            if (levelMap4 != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this.getLevelMap();
-                    if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -283,10 +213,7 @@ class Defender extends en.Mob {
                 this.move.stop();
             }
         }
-        var flag3: Bool = this._level != null
-            && this.getLevelMap() != null
-            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag3 && super.get_pf() != null && this.protege != null && !this.cd.hasSetS("repos", 0.2, false)) {
+        if (this.isOnGround() && super.get_pf() != null && this.protege != null && !this.cd.hasSetS("repos", 0.2, false)) {
             var pf: Platform = super.get_pf();
             var list: Array<Int> = ([] : Array<Int>);
             var intIterator: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);

@@ -32,8 +32,7 @@ class SpikedSatyr extends en.Mob {
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.satyrSpike_n));
         this.spr.get_anim().registerStateAnim("roll", 12, null, () -> this.cd.has("rolling"));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (!flag) {
+        if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
@@ -41,8 +40,7 @@ class SpikedSatyr extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -588,35 +586,7 @@ class SpikedSatyr extends en.Mob {
             this.stopRoll(false, null);
         }
         if (this.cd.has("rolling")) {
-            var flag: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            if (flag || this.cd.has("onGroundRecent")) {
+            if (this.isOnGround() || this.cd.has("onGroundRecent")) {
                 this.dx += this.dir * 0.3;
             }
             var inRange: Bool;

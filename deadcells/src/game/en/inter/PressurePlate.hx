@@ -302,7 +302,7 @@ class PressurePlate extends en.Interactive {
         if (!this.cd.has("lock")) {
             var onIt: Entity = null;
             for (e in this._level.getEntities(en.Hero)) {
-                var value = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value = e.isOnGround();
                 var inRange: Bool;
                 if (value) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
@@ -320,7 +320,7 @@ class PressurePlate extends en.Interactive {
                 }
             }
             for (e in this._level.getEntities(en.Homunculus)) {
-                var value2 = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value2 = e.isOnGround();
                 var inRange: Bool;
                 if (value2) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
@@ -338,7 +338,7 @@ class PressurePlate extends en.Interactive {
                 }
             }
             for (e in this._level.getEntities(pow.PolloPower)) {
-                var value3 = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value3 = e.isOnGround();
                 var inRange: Bool;
                 if (value3) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;

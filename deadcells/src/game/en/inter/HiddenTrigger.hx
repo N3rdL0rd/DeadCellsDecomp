@@ -655,7 +655,7 @@ class HiddenTrigger extends en.Interactive {
                         case "introduceAmazonBrutal":
                             if (Std.is(by, en.Hero)) {
                                 var hero: en.Hero = (cast by : en.Hero);
-                                var value13=hero._level != null && hero.getLevelMap() != null && (hero.getLevelMap().hasColl(hero.cx, hero.cy + 1) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = hero.getLevelMap(); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                                var value13=hero.isOnGround();
                                 var flag9: Bool;
                                 if (!value13 && hero.collisionMode != CollisionMode.Ladder && hero.collisionMode != CollisionMode.WallGrab) {
                                     var hero1ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero.activeSkillsManager;
@@ -697,7 +697,7 @@ class HiddenTrigger extends en.Interactive {
                         case "introduceAmazonTactic":
                             if (Std.is(by, en.Hero)) {
                                 var hero: en.Hero = (cast by : en.Hero);
-                                var value14=hero._level != null && hero.getLevelMap() != null && (hero.getLevelMap().hasColl(hero.cx, hero.cy + 1) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = hero.getLevelMap(); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                                var value14=hero.isOnGround();
                                 var flag11: Bool;
                                 if (!value14 && hero.collisionMode != CollisionMode.Ladder && hero.collisionMode != CollisionMode.WallGrab) {
                                     var hero2ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero.activeSkillsManager;

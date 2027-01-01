@@ -133,35 +133,7 @@ class DiveAttack extends tool.HeroMainSkill {
         if (super.canUse() && !this.hero.controlsLocked() && !this.hero.moveBlocked()) {
             var hero3: en.Hero = this.hero;
             if (hero3.collisionMode != CollisionMode.Ladder && hero3.collisionMode != CollisionMode.WallGrab) {
-                var hero2: en.Hero = this.hero;
-                var flag2: Bool;
-                if (hero2._level != null) {
-                    var levelMap: LevelMap = hero2.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap2: LevelMap = hero2.getLevelMap();
-                        var cx2: Int = hero2.cx;
-                        var belowHeroCy: Int = hero2.cy + 1;
-                        var levelMap3: LevelMap;
-                        var cx: Int;
-                        var cy: Int;
-                        if ((cx2 >= 0 && cx2 < levelMap2.wid && belowHeroCy >= 0 && belowHeroCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowHeroCy * levelMap2.wid] & 1 != 0 : true) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                            flag2 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                levelMap3 = hero2.getLevelMap();
-                                cx = hero2.cx;
-                                cy = hero2.cy;
-                                flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                            } else {
-                                flag2 = false;
-                            }
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
+                var flag2: Bool = this.hero.isOnGround();
                 flag = !flag2;
             } else {
                 flag = true;
@@ -547,40 +519,7 @@ class DiveAttack extends tool.HeroMainSkill {
 	}
 	var flag: Bool;
 	if (Std.is(e, en.Mob) && this.hero.isOpponent(e) && e._targetable) {
-		var flag2: Bool;
-		if (e._level != null) {
-			var levelMap: LevelMap = e.getLevelMap();
-			if (levelMap != null) {
-				var levelMap2: LevelMap = e.getLevelMap();
-				if (levelMap2.hasColl(e.cx, e.cy + 1)) {
-					if (e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-						flag2 = true;
-					} else {
-						if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-							var levelMap3: LevelMap = e.getLevelMap();
-							var cx: Int = e.cx;
-							var cy: Int = e.cy;
-							flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-						} else {
-							flag2 = false;
-						}
-					}
-				} else {
-					if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-						var levelMap3: LevelMap = e.getLevelMap();
-						var cx: Int = e.cx;
-						var cy: Int = e.cy;
-						flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-					} else {
-						flag2 = false;
-					}
-				}
-			} else {
-				flag2 = false;
-			}
-		} else {
-			flag2 = false;
-		}
+		var flag2: Bool = e.isOnGround();
 		flag = !flag2;
 	} else {
 		flag = false;

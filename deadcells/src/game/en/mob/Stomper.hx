@@ -56,95 +56,20 @@ class Stomper extends en.Mob {
         return true;
     });
     this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
-        var levelMap: LevelMap;
-        var flag2: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap = this.getLevelMap();
-                        flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag2 = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = this.getLevelMap();
-                    flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
-        } else {
-            flag2 = false;
-        }
-        if (flag2) {
+        if (this.isOnGround()) {
             return this.cd.has("delayedRocks");
         }
         return false;
     });
     this.spr.get_anim().registerStateAnim("jumpLoop", 11, null, function(): Bool {
-        var levelMap: LevelMap;
-        var flag2: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap = this.getLevelMap();
-                        flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag2 = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = this.getLevelMap();
-                    flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
-        } else {
-            flag2 = false;
-        }
-        if (!flag2) {
+        if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
     this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
     this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap: LevelMap;
-        var flag2: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap = this.getLevelMap();
-                        flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag2 = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = this.getLevelMap();
-                    flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
-        } else {
-            flag2 = false;
-        }
-        if (flag2) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -196,8 +121,7 @@ class Stomper extends en.Mob {
         var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = function(): Bool {
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag) {
+        if (this.isOnGround()) {
             return !this.cd.has("jumping");
         }
         return false;

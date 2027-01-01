@@ -740,36 +740,7 @@ class TentacleWhip extends tool.Weapon {
         this.lastX = (owner3.cx + owner3.xr) * 24.0 - 6 * dir;
         this.hookX = (hookX : Float);
         var t: Float = 1.0 / cast(this.itemInf.props.speed, Float);
-        var owner2: en.Hero = this.owner;
-        var flag: Bool;
-        if (owner2._level != null) {
-            var levelMap: LevelMap = owner2.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = owner2.getLevelMap();
-                var cx2: Int = owner2.cx;
-                var belowOwnerCy: Int = owner2.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowOwnerCy >= 0 && belowOwnerCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowOwnerCy * levelMap2.wid] & 1 != 0 : true) && owner2.yr >= owner2.getLevelMap().getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                        levelMap3 = owner2.getLevelMap();
-                        cx = owner2.cx;
-                        cy = owner2.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag) {
+        if (!this.owner.isOnGround()) {
             this.owner.setAffectS(4, t);
         }
         this.owner.setAffectS(5, t);

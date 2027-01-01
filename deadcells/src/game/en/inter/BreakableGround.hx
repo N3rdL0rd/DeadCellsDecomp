@@ -276,35 +276,7 @@ class BreakableGround extends en.Interactive {
         var e: en.Hero;
         for (e2 in this._level.getEntities(en.Hero)) {
             e = e2;
-            var flag: Bool;
-            if (e._level != null) {
-                var levelMap: LevelMap = e.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = e.getLevelMap();
-                    var eCx: Int = e.cx;
-                    var belowECy: Int = e.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((eCx >= 0 && eCx < levelMap2.wid && belowECy >= 0 && belowECy < levelMap2.hei ? levelMap2.collisions[eCx + belowECy * levelMap2.wid] & 1 != 0 : true) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            levelMap3 = e.getLevelMap();
-                            cx = e.cx;
-                            cy = e.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            if (flag && e.cy == this.cy - 1 && e.cx >= this.cx && e.cx < this.cx + this.cwid && e.dx + e.bdx != 0.0) {
+            if (e.isOnGround() && e.cy == this.cy - 1 && e.cx >= this.cx && e.cx < this.cx + this.cwid && e.dx + e.bdx != 0.0) {
                 this.shakes.set(e.cx - this.cx, (hasRune ? 1.0 : 0.4));
             }
         }

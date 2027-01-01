@@ -4733,9 +4733,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this.isOnGround();
         return !flag && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.dy > 0.2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);

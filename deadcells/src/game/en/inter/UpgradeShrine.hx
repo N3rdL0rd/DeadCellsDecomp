@@ -517,17 +517,11 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var levelMap4: LevelMap;
-        var cx: Int;
-        var cy: Int;
-        var levelMap8: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
         var levelMap22: LevelMap;
         var collision: Int;
-        var flag: Bool = super.canBeActivated(by) && this.item != null && this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, (this.cy + 1)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var levelMap4: LevelMap = this.getLevelMap(); var cx: Int = this.cx; var cy: Int = this.cy; cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0; }));
-        var flag2: Bool = flag && by._level != null && by.getLevelMap() != null && (by.getLevelMap().hasColl(by.cx, (by.cy + 1)) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0 || !by.ignoreSlopes && Math.abs(by.dy) < 0.1 && ({ var levelMap8: LevelMap = by.getLevelMap(); var cx2: Int = by.cx; var cy2: Int = by.cy; cx2 >= 0 && cx2 < levelMap8.wid && cy2 >= 0 && cy2 < levelMap8.hei && levelMap8.collisions[cx2 + cy2 * levelMap8.wid] & 512 != 0; }));
+        var flag: Bool = super.canBeActivated(by) && this.item != null && this.isOnGround();
+        var flag2: Bool = flag && by.isOnGround();
         if (flag2) {
             var flag3: Bool;
             flag3 = by.sightCheck(this);

@@ -85,26 +85,7 @@ class SismicBlade extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         var flag: Bool;
         if (atk.isSuccess()) {
-            if (e._level != null) {
-                var levelMap: LevelMap = e.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = e.getLevelMap();
-                    if (levelMap2.hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            var levelMap3: LevelMap = e.getLevelMap();
-                            flag = e.cx >= 0 && e.cx < levelMap3.wid && e.cy >= 0 && e.cy < levelMap3.hei && levelMap3.collisions[e.cx + e.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = e.isOnGround();
         } else {
             flag = false;
         }

@@ -107,27 +107,7 @@ class PullBomb extends en.LevelTrap {
             e.bdy *= f;
         }
         var value: Float = Math.cos(a) * pow * dr;
-        var flag: Bool;
-        if (e._level != null) {
-            if (e.getLevelMap() != null) {
-                if (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                        var levelMap: LevelMap = e.getLevelMap();
-                        var cx: Int = e.cx;
-                        var cy: Int = e.cy;
-                        flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = e.isOnGround();
         e.bump(value, (flag ? ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py) : py), null);
         e.setAffectS(68, 0.1);
         if (!e.cd.hasSetS("PullBombBlink", 0.06, false)) {

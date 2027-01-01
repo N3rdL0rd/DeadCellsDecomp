@@ -110,31 +110,7 @@ class PureNail extends tool.Weapon {
         super.fixedUpdate();
         var flag: Bool;
         if (this.owner != null) {
-            var owner: en.Hero = this.owner;
-            if (owner._level != null) {
-                var levelMap: LevelMap = owner.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = owner.getLevelMap();
-                    var cx2: Int = owner.cx;
-                    var belowOwnerCy: Int = owner.cy + 1;
-                    if (levelMap2.hasColl(cx2, belowOwnerCy) && owner.yr >= owner.getLevelMap().getGroundYr(owner.cx, owner.cy, owner.xr, owner.yr) && owner.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!owner.ignoreSlopes && Math.abs(owner.dy) < 0.1) {
-                            var levelMap3: LevelMap = owner.getLevelMap();
-                            var cx: Int = owner.cx;
-                            var cy: Int = owner.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.owner.isOnGround();
         } else {
             flag = false;
         }
@@ -1303,30 +1279,7 @@ class PureNail extends tool.Weapon {
         var enumIndex: Int = Type.enumIndex(this.currentNailAttackType);
         switch (enumIndex) {
             case 0:
-                var owner2: en.Hero = this.owner;
-                var flag: Bool;
-                if (owner2._level != null) {
-                    var levelMap: LevelMap = owner2.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap2: LevelMap = owner2.getLevelMap();
-                        var cx2: Int = owner2.cx;
-                        var belowOwnerCy: Int = owner2.cy + 1;
-                        if (levelMap2.hasColl(cx2, belowOwnerCy) && owner2.yr >= owner2.getLevelMap().getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
-                            flag = true;
-                        } else if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                            var levelMap3: LevelMap = owner2.getLevelMap();
-                            var cx: Int = owner2.cx;
-                            var cy: Int = owner2.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
+                var flag: Bool = this.owner.isOnGround();
                 var walkOnGround: Bool;
                 if (flag) {
                     var ownerDx: Float = this.owner.dx;
@@ -1337,30 +1290,7 @@ class PureNail extends tool.Weapon {
                 animId = '${cinf.animId}_${(walkOnGround ? "stand" : "run")}';
             case 1:
                 var str: String = "" + cinf.animId + "_";
-                var owner3: en.Hero = this.owner;
-                var flag2: Bool;
-                if (owner3._level != null) {
-                    var levelMap4: LevelMap = owner3.getLevelMap();
-                    if (levelMap4 != null) {
-                        var levelMap5: LevelMap = owner3.getLevelMap();
-                        var cx3: Int = owner3.cx;
-                        var belowOwnerCy: Int = owner3.cy + 1;
-                        if (levelMap5.hasColl(cx3, belowOwnerCy) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
-                            flag2 = true;
-                        } else if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                            var levelMap6: LevelMap = owner3.getLevelMap();
-                            var cx4: Int = owner3.cx;
-                            var cy2: Int = owner3.cy;
-                            flag2 = cx4 >= 0 && cx4 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx4 + cy2 * levelMap6.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
+                var flag2: Bool = this.owner.isOnGround();
                 animId = str + (flag2 ? "ground" : "air");
             case 2:
                 animId = cinf.animId;
@@ -1397,32 +1327,7 @@ class PureNail extends tool.Weapon {
             switch (enumIndex) {
                 case 0:
                     owner2 = this.owner;
-                    var flag: Bool;
-                    if (owner2._level != null) {
-                        var levelMap: LevelMap = owner2.getLevelMap();
-                        if (levelMap != null) {
-                            var levelMap2: LevelMap = owner2.getLevelMap();
-                            var cx2: Int = owner2.cx;
-                            var belowOwnerCy: Int = owner2.cy + 1;
-                            var levelMap3: LevelMap;
-                            var cx: Int;
-                            var cy: Int;
-                            if (levelMap2.hasColl(cx2, belowOwnerCy) && owner2.yr >= owner2.getLevelMap().getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
-                                flag = true;
-                            } else if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                                levelMap3 = owner2.getLevelMap();
-                                cx = owner2.cx;
-                                cy = owner2.cy;
-                                flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                            } else {
-                                flag = false;
-                            }
-                        } else {
-                            flag = false;
-                        }
-                    } else {
-                        flag = false;
-                    }
+                    var flag: Bool = owner2.isOnGround();
                     var walkOnGround: Bool;
                     if (flag) {
                         var ownerDx: Float = this.owner.dx;
@@ -1434,32 +1339,7 @@ class PureNail extends tool.Weapon {
                 case 1:
                     str = "" + cinf.fxId + "_";
                     owner3 = this.owner;
-                    var flag2: Bool;
-                    if (owner3._level != null) {
-                        var levelMap4: LevelMap = owner3.getLevelMap();
-                        if (levelMap4 != null) {
-                            var levelMap5: LevelMap = owner3.getLevelMap();
-                            var cx3: Int = owner3.cx;
-                            var belowOwnerCy: Int = owner3.cy + 1;
-                            var levelMap6: LevelMap;
-                            var cx4: Int;
-                            var cy2: Int;
-                            if (levelMap5.hasColl(cx3, belowOwnerCy) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
-                                flag2 = true;
-                            } else if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                levelMap6 = owner3.getLevelMap();
-                                cx4 = owner3.cx;
-                                cy2 = owner3.cy;
-                                flag2 = cx4 >= 0 && cx4 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx4 + cy2 * levelMap6.wid] & 512 != 0;
-                            } else {
-                                flag2 = false;
-                            }
-                        } else {
-                            flag2 = false;
-                        }
-                    } else {
-                        flag2 = false;
-                    }
+                    var flag2: Bool = owner3.isOnGround();
                     fxId = str + (flag2 ? "ground" : "air");
                 case 2:
                     fxId = cinf.fxId;
@@ -1657,29 +1537,7 @@ if (!isHorizontalInput) {
         attackType = tool.weap.PureNailAttackType.PureNailUp;
     } else {
         var flag: Bool = false;
-        var owner: en.Hero = this.owner;
-        if (owner._level != null) {
-            var levelMap: LevelMap = owner.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = owner.getLevelMap();
-                var cx2: Int = owner.cx;
-                var belowOwnerCy: Int = owner.cy + 1;
-                if (levelMap2.hasColl(cx2, belowOwnerCy) && owner.yr >= owner.getLevelMap().getGroundYr(owner.cx, owner.cy, owner.xr, owner.yr) && owner.dy == 0.0) {
-                    flag = true;
-                } else if (!owner.ignoreSlopes && Math.abs(owner.dy) < 0.1) {
-                    var levelMap3: LevelMap = owner.getLevelMap();
-                    var cx: Int = owner.cx;
-                    var cy: Int = owner.cy;
-                    flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        flag = this.owner.isOnGround();
         if (!flag) {
             attackType = tool.weap.PureNailAttackType.PureNailDown;
         }

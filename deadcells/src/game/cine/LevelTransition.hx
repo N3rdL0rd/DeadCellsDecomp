@@ -185,30 +185,7 @@ class LevelTransition extends GameCinematic {
                     500;
                     lastTw[0] = this.tw.createMs(hero2.dx, 0.35>0.0, TType.TEase, 1500);
                     lastTw[0].update(function() {
-                        var flag: Bool;
-                        if (hero2._level != null) {
-                            var levelMap: LevelMap = hero2.getLevelMap();
-                            if (levelMap != null) {
-                                var levelMap2: LevelMap = hero2.getLevelMap();
-                                var cx2: Int = hero2.cx;
-                                var belowHeroCy: Int = hero2.cy + 1;
-                                var levelMap3: LevelMap;
-                                var n2: Int;
-                                var n3: Int;
-                                flag = (levelMap2.hasColl(cx2,belowHeroCy) &&
-                                hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx,hero2.cy,hero2.xr,hero2.yr) && hero2.dy == 0.0) || (!hero2.ignoreSlopes && Math.abs(hero2.dy)<0.1 && {
-                                    var map = hero2.getLevelMap();
-                                    var x = hero2.cx;
-                                    var y = hero2.cy;
-                                    x >= 0 && x < map.wid && y >= 0 && y < map.hei && map.collisions[x+y*map.wid] & 512 != 0;
-                                });
-                            } else {
-                                flag = false;
-                            }
-                        } else {
-                            flag = false;
-                        }
-                        if (flag) {
+                        if (hero2.isOnGround()) {
                             lastTw[0].endWithoutCallbacks();
                             if (moonwalkEasterEgg) {
                                 hero2.spr.get_anim().clearOverlapAnim();

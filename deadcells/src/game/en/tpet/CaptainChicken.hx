@@ -79,103 +79,15 @@ class CaptainChicken extends en.TwitchPet {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, 0.5, cast 1, null, null, null, null);
         this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
-            var grounded: Bool;
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            grounded = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    }
-                } else {
-                    grounded = false;
-                }
-            } else {
-                grounded = false;
-            }
+            var grounded: Bool = this.isOnGround();
             return !grounded && this.delayedDirVal != 0;
         });
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
-            var grounded: Bool;
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            grounded = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    }
-                } else {
-                    grounded = false;
-                }
-            } else {
-                grounded = false;
-            }
+            var grounded: Bool = this.isOnGround();
             return !grounded;
         });
         this.spr.get_anim().registerStateAnim("chickenPick", 2, null, function(): Bool {
-            var grounded: Bool;
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            grounded = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    }
-                } else {
-                    grounded = false;
-                }
-            } else {
-                grounded = false;
-            }
-            if (grounded) {
+            if (this.isOnGround()) {
                 return this.cd.has("chickPicking");
             }
             return false;
@@ -227,7 +139,7 @@ class CaptainChicken extends en.TwitchPet {
         }
     }
 
-    public function getBeneathPf(): Platform { var flag: Bool; var levelMap: LevelMap; var cx3: Int; var levelMap2: LevelMap; var groundY: Int; var pf: Platform; if (this._level != null) { if (this.getLevelMap() != null) { if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) { if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { flag = true; } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this.getLevelMap(); var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this.getLevelMap(); var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { flag = false; } } else { flag = false; } if (flag) { return super.get_pf(); } if (super.distToGroundCase() <= 3.0) { levelMap = this.getLevelMap(); } else { return null; } cx3 = this.cx; levelMap2 = this.getLevelMap(); groundY = levelMap2.getGroundY(this.cx, this.cy); pf = levelMap.platformGrid[cx3 + groundY * levelMap.wid]; return cast(pf, Platform); }
+    public function getBeneathPf(): Platform {  var levelMap: LevelMap; var cx3: Int; var levelMap2: LevelMap; var groundY: Int; var pf: Platform;  if (this.isOnGround()) { return super.get_pf(); } if (super.distToGroundCase() <= 3.0) { levelMap = this.getLevelMap(); } else { return null; } cx3 = this.cx; levelMap2 = this.getLevelMap(); groundY = levelMap2.getGroundY(this.cx, this.cy); pf = levelMap.platformGrid[cx3 + groundY * levelMap.wid]; return cast(pf, Platform); }
 
     public function delayedDir(d: Int): Void {
         if (this.dir == d || d == this.delayedDirVal || d == 0) {
@@ -296,7 +208,7 @@ class CaptainChicken extends en.TwitchPet {
         super.fixedUpdate();
         var flag: Bool;
         if (!this.cd.has("flying")) {
-            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -367,8 +279,7 @@ class CaptainChicken extends en.TwitchPet {
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
-                var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag3) {
+                if (this.isOnGround()) {
                     var value7: Float = this.tx - (this.cx + this.xr) * 24.0;
                     if ((value7 < 0.0 ? -value7 : value7) > 66.0) {
                         super.bump(Const.value0("TwitchChickenHBump") * (0.9 + Math.random() * 0.20000000000000007) * (this.tx > (this.cx+this.xr)*24.0 ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);

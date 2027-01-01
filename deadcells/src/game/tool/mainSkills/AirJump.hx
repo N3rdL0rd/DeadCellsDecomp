@@ -35,36 +35,7 @@ class AirJump extends tool.HeroMainSkill {
 
     public override function passivePreUpdate(): Void {
         super.passivePreUpdate();
-        var hero: en.Hero = this.hero;
-        var flag: Bool;
-        if (hero._level != null) {
-            var levelMap: LevelMap = hero.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = hero.getLevelMap();
-                var cx2: Int = hero.cx;
-                var belowHeroCy: Int = hero.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowHeroCy >= 0 && belowHeroCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowHeroCy * levelMap2.wid] & 1 != 0 : true) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                        levelMap3 = hero.getLevelMap();
-                        cx = hero.cx;
-                        cy = hero.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.hero.isOnGround()) {
             this.set_airJumps(0);
         }
     }

@@ -99,8 +99,7 @@ class Architect extends en.inter.Npc {
         }
         var flag17: Bool;
         if (flag3) {
-            var gameHero4: en.Hero = this._level.game.hero;
-            flag17 = gameHero4._level != null && gameHero4.getLevelMap() != null && (gameHero4.getLevelMap().hasColl(gameHero4.cx, gameHero4.cy + 1) && gameHero4.yr >= gameHero4.getLevelMap().getGroundYr(gameHero4.cx, gameHero4.cy, gameHero4.xr, gameHero4.yr) && gameHero4.dy == 0.0 || !gameHero4.ignoreSlopes && Math.abs(gameHero4.dy) < 0.1 && ({ var slopeMap: LevelMap = gameHero4.getLevelMap(); var slopeX: Int = gameHero4.cx; var slopeY: Int = gameHero4.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag17 = this._level.game.hero.isOnGround();
         } else {
             flag17 = false;
         }

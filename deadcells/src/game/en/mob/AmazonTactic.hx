@@ -150,100 +150,25 @@ class AmazonTactic extends en.mob.AmazonBase {
         return false;
     });
         this.spr.get_anim().registerStateAnim("jumpUp", 9, null, function(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    var cx: Int = this.cx;
-                    var cy: Int = this.cy;
-                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag && this.dy < 0.0 && !this.hasSkillCharging() && !this.startHolding) {
+        if (!this.isOnGround() && this.dy < 0.0 && !this.hasSkillCharging() && !this.startHolding) {
             return !this.cd.has("bumpDown");
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("jumpDown", 9, null, function(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    var cx: Int = this.cx;
-                    var cy: Int = this.cy;
-                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag && this.dy >= 0.0 && !this.hasSkillCharging() && !this.startHolding) {
+        if (!this.isOnGround() && this.dy >= 0.0 && !this.hasSkillCharging() && !this.startHolding) {
             return !this.cd.has("bumpDown");
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 9, null, function(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    var cx: Int = this.cx;
-                    var cy: Int = this.cy;
-                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag && this.cd.has("land")) {
+        if (this.isOnGround() && this.cd.has("land")) {
             return !this.startHolding;
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 1, 1.75, function(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    var cx: Int = this.cx;
-                    var cy: Int = this.cy;
-                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         var loader: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
@@ -257,26 +182,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         return false;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var dpRoomMain: LevelMap = this.getLevelMap();
-                    var levelMap: Int = this.cx;
-                    var cy2: Int = this.cy;
-                    flag = levelMap >= 0 && levelMap < dpRoomMain.wid && cy2 >= 0 && cy2 < dpRoomMain.hei && dpRoomMain.collisions[levelMap + cy2 * dpRoomMain.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return !this.startHolding;
         }
         return false;
@@ -2032,7 +1938,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var flag2: Bool;
         if (super.inBossRoom() && !this.manager.noChase && !super.hasSkillCharging() && Math.abs(this.getLevelMap().getGroundY(this.cx, this.cy) - this.cy) > 1.0) {
                 if (!this.cd.has("justTpInsideBossRoom")) {
-                    var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var flag3: Bool = this.isOnGround();
                     flag2 = !flag3;
                 } else {
                     flag2 = true;
@@ -2121,7 +2027,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var flag6: Bool;
         if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType != "Boss" || bossFightForcedTelejump) {
-            flag6 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag6 = this.isOnGround();
         } else {
             flag6 = false;
         }
@@ -2140,7 +2046,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var flag8: Bool;
         if (aloneInBossRoom) {
-            flag8 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag8 = this.isOnGround();
         } else {
             flag8 = false;
         }
@@ -2152,8 +2058,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             Std.downcast(oldSkill3, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
         }
-        var flag9: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag9 && this.aTarget != null && !this.manager.noChase && !super.moveBlocked() && this.isOnScreen && super.canBeDetected() && !super.hasSkillCharging() && !this.cd.has("tpAway") && !this.cd.has("tpAwayFromHero") && !this.cd.has("justTpInsideBossRoom") && !bossFightForcedTelejump) {
+        if (this.isOnGround() && this.aTarget != null && !this.manager.noChase && !super.moveBlocked() && this.isOnScreen && super.canBeDetected() && !super.hasSkillCharging() && !this.cd.has("tpAway") && !this.cd.has("tpAwayFromHero") && !this.cd.has("justTpInsideBossRoom") && !bossFightForcedTelejump) {
             this.curTarget = this.getShootingTarget();
             if (this.curTarget != null) {
                 var oldSkill4: OldSkill = super.getOldSkill("shoot");
@@ -2173,33 +2078,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         super.applyAttackResult(a);
         var flag: Bool;
         if (this.life > 0 && super.inBossRoom() && !this.bossRoomJumpAway && !this.acrossBossRoomAirShootForced && !this.acrossBossRoomAirShootPlayed) {
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.isOnGround();
         } else {
             flag = false;
         }

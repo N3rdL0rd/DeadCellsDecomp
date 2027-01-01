@@ -166,9 +166,7 @@ class Lightning extends tool.Weapon {
             ad.addTag(7);
             tool.atk.AttackUtils.hit(ad, this.owner);
             if (this.owner != null) {
-                var owner13: en.Hero = this.owner;
-                var flag3: Bool = owner13._level != null && owner13.getLevelMap() != null && (owner13.getLevelMap().hasColl(owner13.cx, owner13.cy + 1) && owner13.yr >= owner13.getLevelMap().getGroundYr(owner13.cx, owner13.cy, owner13.xr, owner13.yr) && owner13.dy == 0.0 || !owner13.ignoreSlopes && Math.abs(owner13.dy) < 0.1 && ({ var slopeMap: LevelMap = owner13.getLevelMap(); var slopeX: Int = owner13.cx; var slopeY: Int = owner13.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag3) {
+                if (this.owner.isOnGround()) {
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
                     var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;

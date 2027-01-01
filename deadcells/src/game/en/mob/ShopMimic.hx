@@ -2101,11 +2101,10 @@ class ShopMimic extends en.Mob {
             return;
         }
         super.behaviourAi();
-        if ((this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; })))) {
+        if ((this.isOnGround())) {
             var flag: Bool;
             if (this.aTarget != null && !super.moveBlocked() && !this.cd.has("tJumpLock") && !this.cd.has("teleJumping") && this.teleJump.isReady()) {
-                var aTarget2: Entity = this.aTarget;
-                flag = aTarget2._level != null && aTarget2.getLevelMap() != null && (aTarget2.getLevelMap().hasColl(aTarget2.cx, aTarget2.cy + 1) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0 || !aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget2.getLevelMap(); var slopeX: Int = aTarget2.cx; var slopeY: Int = aTarget2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag = this.aTarget.isOnGround();
             } else {
                 flag = false;
             }

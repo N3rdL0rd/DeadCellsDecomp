@@ -389,7 +389,7 @@ class WeakHomunculusHead extends Entity {
         }
         if(!this.onHead){    var flag: Bool;
             if (this.visible) {
-                flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag = this.isOnGround();
             } else {
                 flag = false;
             }
@@ -477,7 +477,7 @@ class WeakHomunculusHead extends Entity {
             }
             var flag3: Bool;
             if (this.hasMoveSounds) {
-                flag3 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag3 = this.isOnGround();
             } else {
                 flag3 = false;
             }
@@ -575,7 +575,7 @@ class WeakHomunculusHead extends Entity {
             }
             var flag8: Bool;
             if (this.visible && this.hasMoveSounds) {
-                flag8 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag8 = this.isOnGround();
             } else {
                 flag8 = false;
             }
@@ -593,7 +593,6 @@ class WeakHomunculusHead extends Entity {
                     var headY: LevelMap;
                     var flag: Int;
                     var levelMap: LevelMap;
-                    var levelMap2: LevelMap;
                     var lAudio: Int;
                     var flag5: Bool;
                     if (this.life > 0 && !this.destroyed) {
@@ -603,7 +602,7 @@ class WeakHomunculusHead extends Entity {
                     } else {
                         flag5 = false;
                     }
-                    if(flag5)return this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return false;
+                    if(flag5)return this.isOnGround();return false;
                 }, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
             var flag10: Bool;
@@ -618,12 +617,12 @@ class WeakHomunculusHead extends Entity {
                 cd6.unset("loop");
             }
             if (this.wallClimbing) {
-                @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
+                @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this.isOnGround()?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
             } else {
-                @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
+                @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this.isOnGround()?1.:0.5)+(this.dy+this.bdy)*0.4)*(this.isOnGround()?1.:0.5)*(this.isOnGround()?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
             }}
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
-            var a=this.rotation+6.28*i/this.parts.length;var notGround:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));notGround=!ground;}else notGround=false;var fallStretch=notGround&&this.bodyScale>=0.9;
+            var a=this.rotation+6.28*i/this.parts.length;var notGround:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this.isOnGround();notGround=!ground;}else notGround=false;var fallStretch=notGround&&this.bodyScale>=0.9;
             var e: HSprite = this.parts[i];
             e.set_visible(this.visible);
             var spr4: HSprite = this.spr;

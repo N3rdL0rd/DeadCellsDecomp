@@ -246,35 +246,7 @@ class S_Worm extends en.Mob {
                 this.volte = -1.0;
             }
         }
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        cx = this.cx;
-                        cy = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag && super.isWalking() && this.volte < 0.0) {
+        if (this.isOnGround() && super.isWalking() && this.volte < 0.0) {
             var spr4: HSprite = this.spr;
             var scaleX2: Float = spr4.scaleX + 0.2 * Math.cos(this.scaleDist * 0.3);
             spr4.scaleX = scaleX2;
@@ -317,7 +289,7 @@ class S_Worm extends en.Mob {
         var rpOwner = this;
         var flag: Bool;
         if (super.get_pf() != null) {
-            var flag2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool = this.isOnGround();
             flag = !flag2;
         } else {
             flag = true;
@@ -326,7 +298,7 @@ class S_Worm extends en.Mob {
             if (this.aTarget == null) {
                 super.behaviour_platformPatrol();
             } else {
-                var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag3: Bool = this.isOnGround();
                 var inRange: Bool;
                 if (flag3 && super.get_mvWalk().curJump == null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
                     var aTarget3: Entity = this.aTarget;
@@ -445,7 +417,7 @@ class S_Worm extends en.Mob {
                         return;
                     }
                 }
-                var flag9: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag9: Bool = this.isOnGround();
                 var flag10: Bool;
                 if (flag9) {
                     var aTarget8: Entity = this.aTarget;
@@ -469,7 +441,7 @@ class S_Worm extends en.Mob {
                 if (flag11) {
                     super.getOldSkill("jumpAbove").prepare(null);
                 } else {
-                    var flag12: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var flag12: Bool = this.isOnGround();
                     var flag13: Bool;
                     if (flag12) {
                         var aTarget9: Entity = this.aTarget;
@@ -500,7 +472,7 @@ class S_Worm extends en.Mob {
                     if (flag14 && !this.cd.hasSetF("stepJump", this.cd.baseFps, false)) {
                         super.bump(this.dir * 0.3, -0.5, null);
                     } else {
-                        var flag15: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var flag15: Bool = this.isOnGround();
                         var flag16: Bool;
                         if (flag15) {
                             var aTarget10: Entity = this.aTarget;

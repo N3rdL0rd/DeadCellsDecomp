@@ -6087,30 +6087,7 @@ class Hero extends Entity {
         }
         var flag: Bool;
         if (dir == -1) {
-            if (this._level != null) {
-                var levelMap: level.LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: level.LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: level.LevelMap = this.getLevelMap();
-                            var cx3: Int = this.cx;
-                            var cy2: Int = this.cy;
-                            flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -6140,30 +6117,7 @@ class Hero extends Entity {
         }
         var flag3: Bool;
         if (dir2 == 1) {
-            if (this._level != null) {
-                var levelMap4: level.LevelMap = this.getLevelMap();
-                if (levelMap4 != null) {
-                    var levelMap5: level.LevelMap = this.getLevelMap();
-                    var cx4: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    if ((cx4 >= 0 && cx4 < levelMap5.wid && belowCy >= 0 && belowCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowCy * levelMap5.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag3 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap6: level.LevelMap = this.getLevelMap();
-                            var cx5: Int = this.cx;
-                            var cy3: Int = this.cy;
-                            flag3 = cx5 >= 0 && cx5 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei && levelMap6.collisions[cx5 + cy3 * levelMap6.wid] & 512 != 0;
-                        } else {
-                            flag3 = false;
-                        }
-                    }
-                } else {
-                    flag3 = false;
-                }
-            } else {
-                flag3 = false;
-            }
+            flag3 = this.isOnGround();
         } else {
             flag3 = false;
         }
@@ -6956,27 +6910,7 @@ class Hero extends Entity {
     public function tryToShieldRepelGrenades(): Void {
         for (e in this._level.getEntities(en.Grenade)) {
             if (e.parent != null && e.life > 0 && !e.destroyed) {
-                var flag: Bool;
-                if (e._level != null) {
-                    var levelMap: LevelMap = e.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap2: LevelMap = e.getLevelMap();
-                        if (levelMap2.hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                            flag = true;
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                var levelMap3: LevelMap = e.getLevelMap();
-                                flag = e.cx >= 0 && e.cx < levelMap3.wid && e.cy >= 0 && e.cy < levelMap3.hei && levelMap3.collisions[e.cx + e.cy * levelMap3.wid] & 512 != 0;
-                            } else {
-                                flag = false;
-                            }
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
+                var flag: Bool = e.isOnGround();
                 var flag2: Bool;
                 if (flag) {
                     var value: Float = this.dx + this.bdx;
@@ -7401,7 +7335,7 @@ class Hero extends Entity {
                         }
                         var flag8: Bool;
                         if (flag7) {
-                            flag8 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                            flag8 = this.isOnGround();
                         } else {
                             flag8 = false;
                         }
@@ -7829,31 +7763,7 @@ class Hero extends Entity {
     public function updateBodyHeight(): Void {
         var flag: Bool;
         if (this.affects[1].length <= 0) {
-            var flag2: Bool;
-            if (this._level != null) {
-                var levelMap: level.LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: level.LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: level.LevelMap = this.getLevelMap();
-                            var cx3: Int = this.cx;
-                            var cy2: Int = this.cy;
-                            flag2 = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            var flag2: Bool = this.isOnGround();
             flag = flag2 && this.affects[0].length > 0;
         } else {
             flag = true;
@@ -7861,30 +7771,7 @@ class Hero extends Entity {
         if (!flag && !this.mainSkillsManager.shouldHaveSmallHitbox()) {
             var flag3: Bool;
             if (this.smallHitbox) {
-                if (this._level != null) {
-                    var levelMap4: level.LevelMap = this.getLevelMap();
-                    if (levelMap4 != null) {
-                        var levelMap5: level.LevelMap = this.getLevelMap();
-                        var cx4: Int = this.cx;
-                        var belowCy: Int = this.cy + 1;
-                        if ((cx4 >= 0 && cx4 < levelMap5.wid && belowCy >= 0 && belowCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowCy * levelMap5.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag3 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var levelMap6: level.LevelMap = this.getLevelMap();
-                                var cx5: Int = this.cx;
-                                var cy3: Int = this.cy;
-                                flag3 = cx5 >= 0 && cx5 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei && levelMap6.collisions[cx5 + cy3 * levelMap6.wid] & 512 != 0;
-                            } else {
-                                flag3 = false;
-                            }
-                        }
-                    } else {
-                        flag3 = false;
-                    }
-                } else {
-                    flag3 = false;
-                }
+                flag3 = this.isOnGround();
             } else {
                 flag3 = false;
             }
@@ -8444,34 +8331,7 @@ class Hero extends Entity {
             if (this.affects[61].length <= 0) {
                 if (this.affects[13].length <= 0 && !this.controlsLocked() && !this.cd.has("fatalFalling")) {
                     if (this.affects[11].length <= 0 && this.mainSkillsManager.canWallGrab() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
-                        var flag2: Bool;
-                        if (this._level != null) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            if (levelMap != null) {
-                                var levelMap2: LevelMap = this.getLevelMap();
-                                var cx2: Int = this.cx;
-                                var belowCy: Int = this.cy + 1;
-                                var levelMap3: LevelMap;
-                                var cx: Int;
-                                var cy: Int;
-                                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                                    flag2 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        levelMap3 = this.getLevelMap();
-                                        cx = this.cx;
-                                        cy = this.cy;
-                                        flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                                    } else {
-                                        flag2 = false;
-                                    }
-                                }
-                            } else {
-                                flag2 = false;
-                            }
-                        } else {
-                            flag2 = false;
-                        }
+                        var flag2: Bool = this.isOnGround();
                         flag = !flag2;
                     } else {
                         flag = false;
@@ -8561,34 +8421,7 @@ class Hero extends Entity {
     public function airControl(): Void {
         var flag: Bool;
         if (this.cd.has("airControlAvail") && !this.cd.has("airControlBlocker")) {
-            var flag2: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            var flag2: Bool = this.isOnGround();
             flag = !flag2;
         } else {
             flag = false;
@@ -9221,10 +9054,7 @@ class Hero extends Entity {
                 if (value3 < 0.0 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                     if (this.dir != -1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
-                        var flag: Bool = this._level != null
-                            && this.getLevelMap() != null
-                            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                        if (flag) {
+                        if (this.isOnGround()) {
                             if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
                                 this.spr.get_anim().play("volte", null, null);
                             }
@@ -9249,10 +9079,7 @@ class Hero extends Entity {
                 if (value5 > 0.0 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                     if (this.dir != 1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
-                        var flag2: Bool = this._level != null
-                            && this.getLevelMap() != null
-                            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                        if (flag2) {
+                        if (this.isOnGround()) {
                             if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
                                 this.spr.get_anim().play("volte", null, null);
                             }
@@ -9300,7 +9127,7 @@ class Hero extends Entity {
         if (!this.isChargingSkill() || this.chargingSkillAllowCrouch()) {
             var flag5: Bool;
             if (!this.controlsLocked()) {
-                flag5 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag5 =this.isOnGround();
             } else {
                 flag5 = false;
             }
@@ -9319,7 +9146,7 @@ class Hero extends Entity {
             }
             var flag7: Bool;
             if (this.controlsLocked() && this._level != null) {
-                flag7 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag7 =this.isOnGround();
             } else {
                 flag7 = false;
             }
@@ -9329,15 +9156,12 @@ class Hero extends Entity {
                 }
             }
         }
-        var flag8: Bool = this._level != null
-            && this.getLevelMap() != null
-            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag8) {
+        if (this.isOnGround()) {
             {var cd=this.cd; var fps=this.cd; cd.setF("wasOnGround", this.get_infos().props.coyoteTime*fps.baseFps, false);}
         }
         var flag9: Bool;
         if (!super.moveBlocked()) {
-            flag9 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag9 =this.isOnGround();
         } else {
             flag9 = false;
         }
@@ -9380,9 +9204,7 @@ class Hero extends Entity {
         }
         var flag14: Bool;
         if (!super.moveBlocked()) {
-            var flag15: Bool = this._level != null
-                && this.getLevelMap() != null
-                && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag15: Bool = this.isOnGround();
             flag14 = !flag15;
         } else {
             flag14 = false;
@@ -9813,7 +9635,7 @@ class Hero extends Entity {
         }
         var flag41: Bool;
         if (!super.moveBlocked() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !this.controlsLocked()) {
-            flag41 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag41 =this.isOnGround();
         } else {
             flag41 = false;
         }
@@ -10885,29 +10707,7 @@ class Hero extends Entity {
         if (Std.is(e, en.Mob) && super.isOpponent(e) && e._targetable) {
             var flag: Bool;
             if (this.inventory.hasEquipedAffix("MarioJump") && this.dy + this.bdy >= -0.1) {
-                var flag2: Bool;
-                if (this._level != null) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap2: LevelMap = this.getLevelMap();
-                        if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag2 = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: LevelMap = this.getLevelMap();
-                            var cx: Int;
-                            cx = this.cx;
-                            var cy: Int;
-                            cy = this.cy;
-                            flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
+                var flag2: Bool = this.isOnGround();
                 flag = !flag2;
             } else {
                 flag = false;
@@ -12694,7 +12494,6 @@ var e1Hei: Float;
 var value8: Float;
 var flag2: Bool;
 var grenade6: en.Grenade;
-var levelMap: LevelMap;
 var e1Cx3: Int;
 var e1Cy: Int;
 var wid2: Int;
@@ -12709,14 +12508,10 @@ var n2: Int;
 var e1Cy5: Int;
 var flag3: Bool;
 var grenade9: en.Grenade;
-var cx4: Int;
-var cx5: Float;
 var grenade10: en.Grenade;
 var xr3: Float;
 var n3: Int;
 var grenade11: en.Grenade;
-var cy4: Int;
-var cy5: Float;
 var grenade12: en.Grenade;
 var yr3: Float;
 var value9: Float;
@@ -12737,17 +12532,14 @@ var n7: Int;
 var n8: Int;
 var n9: Int;
 var n10: Int;
-var levelMap2: LevelMap;
 var wid3: Int;
 var flag4: Bool;
 var wid5: Int;
-var levelMap3: LevelMap;
 var list: Array<Int>;
 var n11: Int;
 var n12: Int;
 var n13: Int;
 var flag5: Bool;
-var levelMap4: LevelMap;
 var n14: Int;
 var wid6: Int;
 var n15: Int;
@@ -12755,17 +12547,14 @@ var flag6: Bool;
 var fastSpots2: Array<Dynamic>;
 var spotFlags: SpotFlags;
 var n16: Int;
-var levelMap5: LevelMap;
 var wid7: Int;
 var flag7: Bool;
 var wid8: Int;
-var levelMap6: LevelMap;
 var list2: Array<Int>;
 var n17: Int;
 var n18: Int;
 var n19: Int;
 var flag8: Bool;
-var levelMap7: LevelMap;
 var n20: Int;
 var wid9: Int;
 var n21: Int;
@@ -12789,17 +12578,14 @@ var n33: Int;
 var n34: Int;
 var flag12: Bool;
 var n35: Int;
-var levelMap8: LevelMap;
 var wid4: Int;
 var flag13: Bool;
 var wid10: Int;
-var levelMap9: LevelMap;
 var list3: Array<Int>;
 var n36: Int;
 var n37: Int;
 var n38: Int;
 var flag14: Bool;
-var levelMap10: LevelMap;
 var n39: Int;
 var wid11: Int;
 var n40: Int;
@@ -12809,17 +12595,14 @@ var spotFlags3: SpotFlags;
 var n41: Int;
 var n42: Int;
 var n43: Int;
-var levelMap11: LevelMap;
 var wid12: Int;
 var flag16: Bool;
 var wid13: Int;
-var levelMap12: LevelMap;
 var list4: Array<Int>;
 var n44: Int;
 var n45: Int;
 var n46: Int;
 var flag17: Bool;
-var levelMap13: LevelMap;
 var n47: Int;
 var wid14: Int;
 var n48: Int;

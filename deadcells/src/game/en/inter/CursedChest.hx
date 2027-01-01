@@ -579,8 +579,7 @@ class CursedChest extends en.Interactive {
             var eye13: HSprite = this.eye1;
             eye13.posChanged = true;
             @:bypassAccessor eye13.y = this.eye0.y;
-            var flag2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag2 && afraid && !this.cd.hasSetS("jump", (0.1 + Math.random() * 0.19999999999999998), false)) {
+            if (this.isOnGround() && afraid && !this.cd.hasSetS("jump", (0.1 + Math.random() * 0.19999999999999998), false)) {
                 if (!this.cd.hasSetS("jumpX", (0.2 + Math.random() * 0.39999999999999997), false)) {
                     this.dx = Math.random() * 0.04 * (this.originX < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }

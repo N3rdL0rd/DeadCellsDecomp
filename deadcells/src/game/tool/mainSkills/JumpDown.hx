@@ -22,35 +22,7 @@ class JumpDown extends tool.HeroMainSkill {
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
         if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == Data.LevelKind.PrisonStart) {
-            var hero2: en.Hero = this.hero;
-            var flag: Bool;
-            if (hero2._level != null) {
-                var levelMap: LevelMap = hero2.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = hero2.getLevelMap();
-                    var cx2: Int = hero2.cx;
-                    var belowHeroCy: Int = hero2.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            levelMap3 = hero2.getLevelMap();
-                            cx = hero2.cx;
-                            cy = hero2.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.hero.isOnGround();
             var hasColl: Bool;
             if (flag) {
                 var levelMap: LevelMap = this.hero._level.map;
@@ -83,36 +55,7 @@ class JumpDown extends tool.HeroMainSkill {
             } else {
                 var flag3: Bool;
                 if (this.hero._level.game.user.tutorial.current == "jumpDown") {
-                    var hero3: en.Hero = this.hero;
-                    var flag4: Bool;
-                    if (hero3._level != null) {
-                        var levelMap4: LevelMap = hero3.getLevelMap();
-                        if (levelMap4 != null) {
-                            var levelMap5: LevelMap = hero3.getLevelMap();
-                            var cx3: Int = hero3.cx;
-                            var belowHeroCy: Int = hero3.cy + 1;
-                            var levelMap6: LevelMap;
-                            var cx4: Int;
-                            var cy2: Int;
-                            if ((levelMap5.hasColl(cx3, belowHeroCy)) && hero3.yr >= hero3.getLevelMap().getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0) {
-                                flag4 = true;
-                            } else {
-                                if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
-                                    levelMap6 = hero3.getLevelMap();
-                                    cx4 = hero3.cx;
-                                    cy2 = hero3.cy;
-                                    flag4 = cx4 >= 0 && cx4 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx4 + cy2 * levelMap6.wid] & 512 != 0;
-                                } else {
-                                    flag4 = false;
-                                }
-                            }
-                        } else {
-                            flag4 = false;
-                        }
-                    } else {
-                        flag4 = false;
-                    }
-                    if (flag4) {
+                    if (this.hero.isOnGround()) {
                         var levelMap: LevelMap = this.hero._level.map;
                         var heroCx3: Int = this.hero.cx;
                         var belowHeroCy: Int = this.hero.cy + 1;
@@ -236,33 +179,7 @@ class JumpDown extends tool.HeroMainSkill {
     public override function canUse(): Bool {
         var flag:Bool;
         if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.has("jumpLock") && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
-            var hero:en.Hero = this.hero;
-            var flag2:Bool;
-            if (hero._level != null) {
-                var levelMap:LevelMap = hero.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2:LevelMap = hero.getLevelMap();
-                    var cx2: Int = hero.cx;
-                    var belowHeroCy: Int = hero.cy + 1;
-                    var levelMap3:LevelMap;
-                    var cx:Int;
-                    var cy:Int;
-                    if (levelMap2.hasColl(cx2, belowHeroCy) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
-                        flag2 = true;
-                    } else if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                        levelMap3 = hero.getLevelMap();
-                        cx = hero.cx;
-                        cy = hero.cy;
-                        flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            var flag2: Bool = this.hero.isOnGround();
             flag = flag2 || this.hero.cd.has("wasOnGround");
         } else {
             flag = false;

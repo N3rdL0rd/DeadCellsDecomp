@@ -36,38 +36,7 @@ class CaltropBase extends Entity {
             }
             var flag2: Bool;
             if (flag) {
-                if (e._level != null) {
-                    var levelMap: LevelMap = e.getLevelMap();
-                    if (levelMap != null) {
-                        if (e.getLevelMap().hasColl(e.cx, e.cy + 1)) {
-                            if (e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                                flag2 = true;
-                            } else {
-                                if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                    var levelMap2: LevelMap = e.getLevelMap();
-                                    var cx: Int = e.cx;
-                                    var cy: Int = e.cy;
-                                    flag2 = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
-                                } else {
-                                    flag2 = false;
-                                }
-                            }
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                var levelMap2: LevelMap = e.getLevelMap();
-                                var cx: Int = e.cx;
-                                var cy: Int = e.cy;
-                                flag2 = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
-                            } else {
-                                flag2 = false;
-                            }
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
+                flag2 = e.isOnGround();
             } else {
                 flag2 = false;
             }

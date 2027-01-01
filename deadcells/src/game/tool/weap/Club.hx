@@ -178,8 +178,7 @@ class Club extends tool.Weapon {
         }
         var flag: Bool;
         if (super.get_cycle() != 1) {
-            var owner3: en.Hero = this.owner;
-            flag = owner3._level != null && owner3.getLevelMap() != null && (owner3.getLevelMap().hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = owner3.getLevelMap(); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this.owner.isOnGround();
         } else {
             flag = false;
         }
@@ -189,8 +188,7 @@ class Club extends tool.Weapon {
         var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         var flag2: Bool;
         if (props.offsetX != null) {
-            var owner4: en.Hero = this.owner;
-            flag2 = owner4._level != null && owner4.getLevelMap() != null && (owner4.getLevelMap().hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= owner4.getLevelMap().getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var slopeMap: LevelMap = owner4.getLevelMap(); var slopeX: Int = owner4.cx; var slopeY: Int = owner4.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag2 = this.owner.isOnGround();
         } else {
             flag2 = false;
         }

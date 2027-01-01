@@ -42,41 +42,7 @@ class SoreLooser extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.soreLooser0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap4: LevelMap;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap4 = this.getLevelMap();
-            if (levelMap4 != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this.getLevelMap();
-                    if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
@@ -87,42 +53,7 @@ class SoreLooser extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap4: LevelMap;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap4 = this.getLevelMap();
-            if (levelMap4 != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this.getLevelMap();
-                    if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -269,64 +200,10 @@ class SoreLooser extends en.Mob {
             var aTarget3: Entity = this.aTarget;
             var dx: Float = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
             var distCx: Float = (dx < 0.0 ? -dx : dx);
-            var flag: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.isOnGround();
             var flag2: Bool;
             if (flag) {
-                var aTarget2: Entity = this.aTarget;
-                if (aTarget2._level != null) {
-                    var levelMap4: LevelMap = aTarget2.getLevelMap();
-                    if (levelMap4 != null) {
-                        var levelMap5: LevelMap = aTarget2.getLevelMap();
-                        var cx3: Int = aTarget2.cx;
-                        var belowATargetCy: Int = aTarget2.cy + 1;
-                        var levelMap6: LevelMap;
-                        var cx6: Int;
-                        var cy2: Int;
-                        if ((levelMap5.hasColl(cx3, belowATargetCy)) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
-                            flag2 = true;
-                        } else {
-                            if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                                levelMap6 = aTarget2.getLevelMap();
-                                cx6 = aTarget2.cx;
-                                cy2 = aTarget2.cy;
-                                flag2 = cx6 >= 0 && cx6 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx6 + cy2 * levelMap6.wid] & 512 != 0;
-                            } else {
-                                flag2 = false;
-                            }
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
+                flag2 = this.aTarget.isOnGround();
             } else {
                 flag2 = false;
             }
@@ -341,64 +218,10 @@ class SoreLooser extends en.Mob {
         } else {
             super.behaviour_platformPatrol();
         }
-        var flag3: Bool;
-        if (this._level != null) {
-            var levelMap7: LevelMap = this.getLevelMap();
-            if (levelMap7 != null) {
-                var levelMap8: LevelMap = this.getLevelMap();
-                var cx4: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap9: LevelMap;
-                var cx7: Int;
-                var cy3: Int;
-                if ((levelMap8.hasColl(cx4, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag3 = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap9 = this.getLevelMap();
-                        cx7 = this.cx;
-                        cy3 = this.cy;
-                        flag3 = cx7 >= 0 && cx7 < levelMap9.wid && cy3 >= 0 && cy3 < levelMap9.hei && levelMap9.collisions[cx7 + cy3 * levelMap9.wid] & 512 != 0;
-                    } else {
-                        flag3 = false;
-                    }
-                }
-            } else {
-                flag3 = false;
-            }
-        } else {
-            flag3 = false;
-        }
+        var flag3: Bool = this.isOnGround();
         var flag4: Bool;
         if (flag3 && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
-            var aTarget5: Entity = this.aTarget;
-            if (aTarget5._level != null) {
-                var levelMap10: LevelMap = aTarget5.getLevelMap();
-                if (levelMap10 != null) {
-                    var levelMap11: LevelMap = aTarget5.getLevelMap();
-                    var cx5: Int = aTarget5.cx;
-                    var belowATargetCy: Int = aTarget5.cy + 1;
-                    var levelMap12: LevelMap;
-                    var cx8: Int;
-                    var cy4: Int;
-                    if ((levelMap11.hasColl(cx5, belowATargetCy)) && aTarget5.yr >= aTarget5.getLevelMap().getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0) {
-                        flag4 = true;
-                    } else {
-                        if (!aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1) {
-                            levelMap12 = aTarget5.getLevelMap();
-                            cx8 = aTarget5.cx;
-                            cy4 = aTarget5.cy;
-                            flag4 = cx8 >= 0 && cx8 < levelMap12.wid && cy4 >= 0 && cy4 < levelMap12.hei && levelMap12.collisions[cx8 + cy4 * levelMap12.wid] & 512 != 0;
-                        } else {
-                            flag4 = false;
-                        }
-                    }
-                } else {
-                    flag4 = false;
-                }
-            } else {
-                flag4 = false;
-            }
+            flag4 = this.aTarget.isOnGround();
         } else {
             flag4 = false;
         }

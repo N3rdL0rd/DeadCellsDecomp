@@ -57,58 +57,13 @@ class Lancer extends en.Mob {
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-            var flag: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: LevelMap = this.getLevelMap();
-                        var cx: Int = this.cx;
-                        var cy: Int = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            if (flag) {
+            if (this.isOnGround()) {
                 return false;
             }
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
-            var flag: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: LevelMap = this.getLevelMap();
-                        var cx: Int = this.cx;
-                        var cy: Int = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.isOnGround();
             var tooFar: Bool = flag && (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
             if (tooFar && !this.isUnconscious() && !this.moveBlocked()) {
                 return !this.aiLocked();

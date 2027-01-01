@@ -87,35 +87,7 @@ class MvWalk extends tool.AutoMove {
     public function hJump(dcx: Float, cHei: Float, spd: Float, canJumpOverGap: Bool): Bool {
         var flag: Bool;
         if (this.parent.get_pf() != null) {
-            var parent3: Entity = this.parent;
-            var flag2: Bool;
-            if (parent3._level != null) {
-                var levelMap: LevelMap = parent3.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = parent3.getLevelMap();
-                    var cx2: Int = parent3.cx;
-                    var belowParentCy: Int = parent3.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent3.yr >= parent3.getLevelMap().getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr) && parent3.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!parent3.ignoreSlopes && Math.abs(parent3.dy) < 0.1) {
-                            levelMap3 = parent3.getLevelMap();
-                            cx = parent3.cx;
-                            cy = parent3.cy;
-                            flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            var flag2: Bool = this.parent.isOnGround();
             flag = !flag2;
         } else {
             flag = true;
@@ -206,32 +178,7 @@ class MvWalk extends tool.AutoMove {
     public function hJumpTo(targetX: Float, cHei: Float, spd: Float): Bool {
         var flag: Bool;
         if (this.parent.get_pf() != null) {
-            var parent5: Entity = this.parent;
-            var flag2: Bool;
-            if (parent5._level != null) {
-                var levelMap: level.LevelMap = parent5.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: level.LevelMap = parent5.getLevelMap();
-                    var cx2: Int = parent5.cx;
-                    var belowParentCy: Int = parent5.cy + 1;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent5.yr >= parent5.getLevelMap().getGroundYr(parent5.cx, parent5.cy, parent5.xr, parent5.yr) && parent5.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!parent5.ignoreSlopes && Math.abs(parent5.dy) < 0.1) {
-                            var levelMap3: level.LevelMap = parent5.getLevelMap();
-                            var cx3: Int = parent5.cx;
-                            var cy2: Int = parent5.cy;
-                            flag2 = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            var flag2: Bool = this.parent.isOnGround();
             flag = !flag2;
         } else {
             flag = true;
@@ -394,35 +341,7 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function canWalk(): Bool {
-        var parent: Entity = this.parent;
-        var flag: Bool;
-        if (parent._level != null) {
-            var levelMap: LevelMap = parent.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = parent.getLevelMap();
-                var cx2: Int = parent.cx;
-                var belowParentCy: Int = parent.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent.yr >= parent.getLevelMap().getGroundYr(parent.cx, parent.cy, parent.xr, parent.yr) && parent.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!parent.ignoreSlopes && Math.abs(parent.dy) < 0.1) {
-                        levelMap3 = parent.getLevelMap();
-                        cx = parent.cx;
-                        cy = parent.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.parent.isOnGround();
         var data: tool.CPoint;
         if (flag) {
             var path: tool.Path = this.path;

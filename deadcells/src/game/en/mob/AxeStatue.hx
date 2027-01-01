@@ -86,11 +86,9 @@ class AxeStatue extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
         var flag2: Bool;
         if (this.isAwake) {
-            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+            var flag: Bool = this.isOnGround();
             flag2 = !flag;
         } else {
             flag2 = false;
@@ -104,11 +102,9 @@ class AxeStatue extends en.Mob {
         return !flag3;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var cx2: Int;
-        var cx: Int;
         var flag: Bool;
         if (this.isAwake) {
-            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value2 = this.getLevelMap(); var cx2 = this.cx; var cx = this.cy; cx2 >= 0 && cx2 < value2.wid && cx >= 0 && cx < value2.hei && value2.collisions[cx2 + cx * value2.wid] & 512 != 0; });
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -118,11 +114,9 @@ class AxeStatue extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 2, null, function(): Bool {
-        var cx2: Int;
-        var cx: Int;
         var flag: Bool;
         if (this.isAwake) {
-            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value2 = this.getLevelMap(); var cx2 = this.cx; var cx = this.cy; cx2 >= 0 && cx2 < value2.wid && cx >= 0 && cx < value2.hei && value2.collisions[cx2 + cx * value2.wid] & 512 != 0; });
+            flag = this.isOnGround();
         } else {
             flag = false;
         }

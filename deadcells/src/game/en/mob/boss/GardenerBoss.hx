@@ -247,7 +247,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Cx: Int;
         var belowCy: Int;
         var arg0Yr: Float;
-        var levelMap3: LevelMap;
         var groundYr: Float;
         var levelMap4: LevelMap;
         var cx: Int;
@@ -1057,42 +1056,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if ((this.isBuried || this.action == en.mob.boss.BossAction.Shovel) && _dy < 0.0) {
             return;
         }
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var cx: Int;
-        var belowCy: Int;
         var value: Float;
-        var levelMap3: LevelMap;
         var value2: Float;
-        var levelMap4: LevelMap;
-        var cx2: Int;
-        var cy: Int;
         var flag: Bool;
         if (this.affects[15].length > 0 || this.affects[23].length > 0) {
-            if (this._level != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    levelMap2 = this.getLevelMap();
-                    cx = this.cx;
-                    belowCy = this.cy + 1;
-                    if ((levelMap2.hasColl(cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap4 = this.getLevelMap();
-                            cx2 = this.cx;
-                            cy = this.cy;
-                            flag = cx2 >= 0 && cx2 < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx2 + cy * levelMap4.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -1113,11 +1081,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function behaviourAi(): Void {
         var xr: Float;
         if (super.aiLocked() || this.isWateringIntroAnim || this.isAngryIntroAnim) {
-            var gameHero: en.Hero = this._level.game.hero;
-            var flag: Bool = gameHero._level != null
-                && gameHero.getLevelMap() != null
-                && (gameHero.getLevelMap().hasColl(gameHero.cx, gameHero.cy + 1) && gameHero.yr >= gameHero.getLevelMap().getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0 || !gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1 && ({ var slopeMap: LevelMap = gameHero.getLevelMap(); var slopeX: Int = gameHero.cx; var slopeY: Int = gameHero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag == true && this.isWateringIntroAnim) {
+            if (this._level.game.hero.isOnGround() == true && this.isWateringIntroAnim) {
                 this.isWateringIntroAnim = false;
                 this.isAngryIntroAnim = true;
                 var i: Int = 0;
@@ -1185,10 +1149,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         this.spr.get_anim().stopWithStateAnims();
-        var flag2: Bool = this._level != null
-            && this.getLevelMap() != null
-            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (!flag2) {
+        if (!this.isOnGround()) {
             this.fallFloorStun(true);
         }
         return;
@@ -1536,33 +1497,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var hasSetS:Bool = this.cd.hasSetS("step", 0.2, false);
         var flag2: Bool;
         if (!hasSetS) {
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            flag2 = this.isOnGround();
         } else {
             flag2 = false;
         }
@@ -1916,9 +1851,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag: Bool;
         if (!this.onCeiling) {
-            var flag2: Bool = this._level != null
-                && this.getLevelMap() != null
-                && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool = this.isOnGround();
             flag = !flag2 && !this.isDashing;
         } else {
             flag = true;
@@ -1964,10 +1897,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.spr.get_anim().play("run", null, null).loop(null);
             }
         }
-        var flag3: Bool = this._level != null
-            && this.getLevelMap() != null
-            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag3 && this.aTarget != null && this.aTarget.life > 0 && !super.hasSkillCharging() && !this.isDashing && this.midRangeMax >= distC) {
+        if (this.isOnGround() && this.aTarget != null && this.aTarget.life > 0 && !super.hasSkillCharging() && !this.isDashing && this.midRangeMax >= distC) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = this.dir;
             var dir3: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
@@ -2151,33 +2081,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (flag && this.action != en.mob.boss.BossAction.Jump && this.action != en.mob.boss.BossAction.Vine) {
             flag2 = true;
         } else {
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            flag2 = this.isOnGround();
         }
         if (flag2) {
             this.offsetCamY = -72;
@@ -2299,33 +2203,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.currentNbLoop = nbLoop;
         var flag: Bool;
         if (this.onCeiling) {
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.isOnGround();
         } else {
             flag = true;
         }
@@ -2424,7 +2302,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function sickles(nbLoop: Int, speed: Float): Void {
         var flag: Bool;
         if (this.nbSickle >= nbLoop) {
-            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -2459,7 +2337,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.dir = 1;
             }
             this.action = en.mob.boss.BossAction.Sickles;
-            var flag2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool = this.isOnGround();
             var flag3: Bool;
             if (flag2) {
                 var anim: AnimManager = this.spr.get_anim();
@@ -2472,7 +2350,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.cy = this.roomFloorY;
                 this.spr.get_anim().play("run", null, null).loop(null);
             } else {
-                var flag4: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag4: Bool = this.isOnGround();
                 var flag5: Bool;
                 if (flag4 == false) {
                     var anim2: AnimManager = this.spr.get_anim();
@@ -2486,8 +2364,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         } else {
-            var flag6: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag6) {
+            if (this.isOnGround()) {
                 if (!this.cd.has("loadJumpSickle") && !this.sicklesFloatingAround) {
                     this.cd.setS("loadJumpSickle", 1.0 / this.currentSpeed, false);
                     this.spr.get_anim().play("jumpLoad", null, null).loop(null);
@@ -2503,8 +2380,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.bump(0.0, -0.5, true);
                 }
             } else {
-                var flag7: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag7 == false && !this.cd.has("loadAirSickle") && !this.cd.has("jumpSickle") && !this.sicklesFloatingAround) {
+                if (this.isOnGround() == false && !this.cd.has("loadAirSickle") && !this.cd.has("jumpSickle") && !this.sicklesFloatingAround) {
                     this.cd.setS("loadAirSickle", 1.0 / this.currentSpeed, false);
                     var cd6: tool.Cooldown = this.cd;
                     cd6.unset("prepareAirSickle");
@@ -2569,8 +2445,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.doThrowSickle(a, Math.PI * 7.0 / 4.0, cast(inf.props.speed, Float) * 0.8);
             }
             this.sicklesFloatingAround = true;
-            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag) {
+            if (this.isOnGround()) {
                 this.lockAiS(1.0);
             }
         }
@@ -2611,34 +2486,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.currentNbLoop = nbLoop;
         var flag: Bool;
         if (!this.onCeiling) {
-            var flag2: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            var flag2: Bool = this.isOnGround();
             flag = !flag2;
         } else {
             flag = true;
@@ -2652,33 +2500,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag3: Bool;
         if (!this.isBuried && !this.cd.has("sporeAtk")) {
-            if (this._level != null) {
-                var levelMap4: LevelMap = this.getLevelMap();
-                if (levelMap4 != null) {
-                    var levelMap5: LevelMap = this.getLevelMap();
-                    var cx3: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap6: LevelMap;
-                    var cx4: Int;
-                    var cy2: Int;
-                    if ((levelMap5.hasColl(cx3, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag3 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap6 = this.getLevelMap();
-                            cx4 = this.cx;
-                            cy2 = this.cy;
-                            flag3 = cx4 >= 0 && cx4 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx4 + cy2 * levelMap6.wid] & 512 != 0;
-                        } else {
-                            flag3 = false;
-                        }
-                    }
-                } else {
-                    flag3 = false;
-                }
-            } else {
-                flag3 = false;
-            }
+            flag3 = this.isOnGround();
         } else {
             flag3 = false;
         }
@@ -2953,35 +2775,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDirectHitFromHero(a: tool.atk.AttackData): Void {
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        cx = this.cx;
-                        cy = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag) {
+        if (!this.isOnGround()) {
             this.getHitLigament();
         }
         super.onDirectHitFromHero(a);
@@ -3036,34 +2830,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag: Bool;
         if (this.ligamentsLeft1 == null && !this.onCeiling) {
-            var flag2: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            var flag2: Bool = this.isOnGround();
             flag = !flag2;
         } else {
             flag = true;
@@ -3174,7 +2941,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.ligamentsLeft1 == null && !this.onCeiling) {
             var flag2: Bool;
             if ((this._level != null) && ((this.getLevelMap()) != null)) {
-                var levelMap: LevelMap;
                 flag2 = (this.getLevelMap()).hasColl(this.cx, (this.cy + 1)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
                     var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
@@ -3219,7 +2985,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             gc.cm.create({});
             var flag3: Bool;
             if ((this._level != null) && ((this.getLevelMap()) != null)) {
-                var levelMap2: LevelMap;
                 var n: Int;
                 var n2: Int;
                 flag3 = (this.getLevelMap()).hasColl(this.cx, (this.cy + 1)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({

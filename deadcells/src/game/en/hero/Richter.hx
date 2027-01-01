@@ -75,17 +75,14 @@ class Richter extends en.Hero {
         });
         this.spr.get_anim().registerStateAnim("richterMode_tackle_loop", 12, null, () -> this.affects[3].length > 0);
         this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
-            var levelMap: LevelMap;
-            var levelMap2: LevelMap;
             var arg0Cx: Int;
             var n: Int;
             var arg0Yr: Float;
             var groundYr: Float;
-            var levelMap4: LevelMap;
             var n2: Int;
             var flag2: Bool;
             if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
-                var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag: Bool = this.isOnGround();
                 flag2 = !flag;
             } else {
                 flag2 = false;
@@ -96,8 +93,6 @@ class Richter extends en.Hero {
             return false;
         });
         this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
-            var levelMap: LevelMap;
-            var levelMap5: LevelMap;
             var arg0Cx: Int;
             var n3: Int;
             var arg0Yr: Float;
@@ -105,26 +100,22 @@ class Richter extends en.Hero {
             var levelMap6: LevelMap;
             var groundYr: Float;
             var flag: Bool;
-            var levelMap7: LevelMap;
             var n4: Int;
             var n5: Int;
             var n5: Int;
-            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return !ground;}return false;
+            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this.isOnGround();return !ground;}return false;
         });
         this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
             if(this.collisionMode==CollisionMode.Pully){var c=this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab;return !c;}return false;
         });
         this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
-            var levelMap3: LevelMap;
             var arg0Cx: Int;
             var n6: Int;
             var arg0Yr: Float;
-            var levelMap: LevelMap;
             var groundYr: Float;
             var n7: Int;
-            var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag3) {
+            if (this.isOnGround()) {
                 if (this.affects[8].length > 0) {
                     return this.getHighestAffectDurationS(8) > 0.15;
                 }
@@ -135,17 +126,13 @@ class Richter extends en.Hero {
             if(this.affects[3].length<=0)return this.affects[0].length>0;return true;
         });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
-            var levelMap3: LevelMap;
-            var levelMap2: LevelMap;
             var arg0Cx: Int;
             var n8: Int;
             var arg0Yr: Float;
-            var levelMap: LevelMap;
             var groundYr: Float;
-            var levelMap4: LevelMap;
             var n9: Int;
             var n10: Int;
-            var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag3: Bool = this.isOnGround();
             var flag4: Bool;
             if(flag3||this.cd.has("forceRunAnim")){var dx=this.dx;flag4=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag4=false;
             if (flag4) {
@@ -160,7 +147,7 @@ class Richter extends en.Hero {
                     var dx=this.dx;
                     var exists:Bool;
                     if((dx<0.?-dx:dx)>=this.runSpd*0.25 || this.affects[68].length>0){
-                        var ground=this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var ground=this.isOnGround();
                         exists=ground||this.cd.has("forceRunAnim");
                     }else exists=false;
                     if(exists){
@@ -227,20 +214,18 @@ class Richter extends en.Hero {
         this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
         this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
         this.spr.get_anim().registerStateAnim("headPopLoop", 1, null, function(): Bool {
-            var levelMap3: LevelMap;
             var levelMap8: LevelMap;
             var levelMap8: LevelMap;
             var arg0Cx: Int;
             var n6: Int;
             var arg0Yr: Float;
-            var levelMap: LevelMap;
             var groundYr: Float;
             var levelMap9: LevelMap;
             var levelMap9: LevelMap;
             var n7: Int;
             var n12: Int;
             var n12: Int;
-            var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag3: Bool = this.isOnGround();
             return flag3 && this._level.getEntities(en.Homunculus).length > 0;
         });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
@@ -297,35 +282,7 @@ class Richter extends en.Hero {
 
     public override function preUpdate(): Void {
         super.preUpdate();
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap: LevelMap = this.getLevelMap();
-                        var cx: Int = this.cx;
-                        var cy: Int = this.cy;
-                        flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var cy2: Int = this.cy;
-                    flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag && !this.cd.has("wasOnGround")) {
+        if (!this.isOnGround() && !this.cd.has("wasOnGround")) {
             this.frameWalkSpd *= 0.5;
         }
     }

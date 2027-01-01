@@ -52,20 +52,14 @@ class Pitcher extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Laurel0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -549,8 +543,7 @@ class Pitcher extends en.Mob {
         this.throwHardyAtk.addSurroundingCircle(inf4.radius);
         this.throwHardyAtk.interruptIfCannotUseAnymore = true;
         this.throwHardyAtk.canUse = function(): Bool {
-        var list2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (list2 && this.aTarget != null) {
+        if (this.isOnGround() && this.aTarget != null) {
             return !this.aTarget.inSanctuaryRoom(this);
         }
         return false;
@@ -615,12 +608,10 @@ class Pitcher extends en.Mob {
         this.throwRockAtk = super.createOldMobSkill(inf2);
         this.throwRockAtk.addFrontRect(inf2.radius, 3.0, inf2.props.triggerDistance, null, null);
         this.throwRockAtk.canUse = function(): Bool {
-        var levelMap: LevelMap;
         var arg0Cx: Int;
         var arg0Yr: Float;
-        var levelMap2: LevelMap;
         var groundYr: Float;
-        var list2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var list2: Bool = this.isOnGround();
         return list2 && this.aTarget != null;
     };
         this.throwRockAtk.dynOnChargeStart = () -> {
@@ -792,67 +783,14 @@ class Pitcher extends en.Mob {
             return;
         }
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
-            var flag: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.isOnGround();
             var flag2: Bool;
             if (!flag && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                 flag2 = false;
             } else {
                 var aTarget: Entity;
                 aTarget = this.aTarget;
-                if (aTarget._level != null) {
-                    var levelMap4: LevelMap = aTarget.getLevelMap();
-                    if (levelMap4 != null) {
-                        var levelMap5: LevelMap = aTarget.getLevelMap();
-                        var cx3: Int = aTarget.cx;
-                        var belowATargetCy: Int = aTarget.cy + 1;
-                        var levelMap6: LevelMap;
-                        var cx4: Int;
-                        var cy2: Int;
-                        if ((levelMap5.hasColl(cx3, belowATargetCy)) && aTarget.yr >= aTarget.getLevelMap().getGroundYr(aTarget.cx, aTarget.cy, aTarget.xr, aTarget.yr) && aTarget.dy == 0.0) {
-                            flag2 = true;
-                        } else {
-                            if (!aTarget.ignoreSlopes && Math.abs(aTarget.dy) < 0.1) {
-                                levelMap6 = aTarget.getLevelMap();
-                                cx4 = aTarget.cx;
-                                cy2 = aTarget.cy;
-                                flag2 = cx4 >= 0 && cx4 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx4 + cy2 * levelMap6.wid] & 512 != 0;
-                            } else {
-                                flag2 = false;
-                            }
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
+                flag2 = aTarget.isOnGround();
             }
             if (flag2 && (!this.move.hasTarget() || super.canUpdateMove()) && !(0.0 < super.getOldSkill("throw").coolDownF) && !this.move.goto(this.aTarget.cx, this.aTarget.cy)) {
                 super.behaviour_platformPatrol();

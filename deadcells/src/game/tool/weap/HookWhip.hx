@@ -80,35 +80,7 @@ class HookWhip extends tool.Weapon {
         } else {
             bumpX *= 0.5;
         }
-        var owner3: en.Hero = this.owner;
-        var flag2: Bool;
-        if (owner3._level != null) {
-            var levelMap: LevelMap = owner3.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = owner3.getLevelMap();
-                var cx2: Int = owner3.cx;
-                var belowOwnerCy: Int = owner3.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((levelMap2.hasColl(cx2, belowOwnerCy)) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
-                    flag2 = true;
-                } else {
-                    if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                        levelMap3 = owner3.getLevelMap();
-                        cx = owner3.cx;
-                        cy = owner3.cy;
-                        flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag2 = false;
-                    }
-                }
-            } else {
-                flag2 = false;
-            }
-        } else {
-            flag2 = false;
-        }
+        var flag2: Bool = this.owner.isOnGround();
         var flag3: Bool;
         if (flag2) {
             var owner4: en.Hero = this.owner;

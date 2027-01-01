@@ -624,37 +624,7 @@ class GardenerStage extends Cliff {
             }
             var flag: Bool;
             if (dist <= 16.0 && Math.abs(hero.dx) > 0.0) {
-                if (hero._level != null) {
-                    var levelMap: LevelMap = hero.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap2: LevelMap = hero.getLevelMap();
-                        var heroCx: Int = hero.cx;
-                        var belowHeroCy: Int = hero.cy + 1;
-                        var levelMap3: LevelMap;
-                        var cx2: Int;
-                        var cy2: Int;
-                        if ((levelMap2.hasColl(heroCx, belowHeroCy)) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
-                            flag = true;
-                        } else {
-                            if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                                levelMap3 = hero.getLevelMap();
-                                cx2 = hero.cx;
-                                cy2 = hero.cy;
-                                flag = cx2 >= 0
-                                    && cx2 < levelMap3.wid
-                                    && cy2 >= 0
-                                    && cy2 < levelMap3.hei
-                                    && levelMap3.collisions[cx2 + cy2 * levelMap3.wid] & 512 != 0;
-                            } else {
-                                flag = false;
-                            }
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
+                flag = hero.isOnGround();
             } else {
                 flag = false;
             }

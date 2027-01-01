@@ -390,7 +390,7 @@ class U28_VacuumCleaner extends en.Mob {
         atk3.canUseOn = function(e: Entity): Bool {
             var downcast: Bool;
             if (!this.cd.has("evolving") && this.state == en.mob.VacuumState.OofSize && this.countForTeleport > 0) {
-                downcast = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                downcast = this.isOnGround();
             } else {
                 downcast = false;
             }
@@ -716,8 +716,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
             while (o.hasNext()) {
                 var o: Entity = o.next();
-                var flag5: Bool = o._level != null && o.getLevelMap() != null && (o.getLevelMap().hasColl(o.cx, o.cy + 1) && o.yr >= o.getLevelMap().getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = o.getLevelMap(); var slopeX: Int = o.cx; var slopeY: Int = o.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag5) {
+                if (o.isOnGround()) {
                     var o1Cx2: Int = o.cx;
                     var atkPo3: tool.CPoint = atkPos[0];
                     if (Math.abs(o1Cx2 - atkPo3.cx) < (cast(inf3.props.width, Float) * (this.upgradeMultiplier * 2.5) + 1.0) / 2.0) {
@@ -1091,8 +1090,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
             var flag4: Bool;
             if (flag3) {
-                var aTarget2: Entity = this.aTarget;
-                flag4 = aTarget2._level != null && aTarget2.getLevelMap() != null && (aTarget2.getLevelMap().hasColl(aTarget2.cx, aTarget2.cy + 1) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0 || !aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget2.getLevelMap(); var slopeX: Int = aTarget2.cx; var slopeY: Int = aTarget2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag4 = this.aTarget.isOnGround();
             } else {
                 flag4 = false;
             }
@@ -1257,7 +1255,7 @@ class U28_VacuumCleaner extends en.Mob {
                 if (noColl) {
                     var n4: Int = this.cx - 6;
                     var left: Int = super.get_pf().left;
-                    flag2 = left + this.pfEndMinDist >= n4 && this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    flag2 = left + this.pfEndMinDist >= n4 && this.isOnGround();
                 } else {
                     flag2 = false;
                 }
@@ -1287,7 +1285,7 @@ class U28_VacuumCleaner extends en.Mob {
                     }
                     var flag5: Bool;
                     if (flag4) {
-                        flag5 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        flag5 = this.isOnGround();
                     } else {
                         flag5 = false;
                     }

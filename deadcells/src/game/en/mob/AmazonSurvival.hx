@@ -223,30 +223,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     }
                 }
             case "pullbackEnd":
-                var flag: Bool;
-                if (this._level != null) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap: LevelMap = this.getLevelMap();
-                        var cx2: Int = this.cx;
-                        var cy1: Int = this.cy + 1;
-                        if (levelMap.hasColl(cx2, cy1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx3: Int = this.cx;
-                            var cy3: Int = this.cy;
-                            flag = cx3 >= 0 && cx3 < levelMap.wid && cy3 >= 0 && cy3 < levelMap.hei && levelMap.collisions[cx3 + cy3 * levelMap.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-                if (!flag) {
+                if (!this.isOnGround()) {
                     this.spr.get_anim().play("jumpDown", null, null).loop(null);
                 }
                 this.dx *= 0.05;
@@ -891,43 +868,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var flag: Bool;
         if (this.affects[15].length > 0 || this.affects[23].length > 0) {
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var levelMap: LevelMap;
-                                var cx: Int;
-                                var cy: Int;
-                                levelMap = this.getLevelMap();
-                                cx = this.cx;
-                                cy = this.cy;
-                                flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                            } else {
-                                flag = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            var cx: Int;
-                            var cy: Int;
-                            levelMap = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -1039,7 +980,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var flag: Bool;
         if (Math.abs(this.dx) >= 0.01) {
-            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -1247,14 +1188,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var flag7: Bool;
         if (!this.tpAwayFromHeroBool) {
-            flag7 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag7 = this.isOnGround();
         } else {
             flag7 = false;
         }
         var flag8: Bool;
         if (flag7 && this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
-            var aTarget11: Entity = this.aTarget;
-            flag8 = aTarget11._level != null && aTarget11.getLevelMap() != null && (aTarget11.getLevelMap().hasColl(aTarget11.cx, aTarget11.cy + 1) && aTarget11.yr >= aTarget11.getLevelMap().getGroundYr(aTarget11.cx, aTarget11.cy, aTarget11.xr, aTarget11.yr) && aTarget11.dy == 0.0 || !aTarget11.ignoreSlopes && Math.abs(aTarget11.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget11.getLevelMap(); var slopeX: Int = aTarget11.cx; var slopeY: Int = aTarget11.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag8 = this.aTarget.isOnGround();
         } else {
             flag8 = false;
         }
@@ -1430,30 +1370,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             this.chainRight.chainSpriteBatch.set_visible(false);
             this.chainLeft.chainSpriteBatch.set_visible(false);
         }
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap2 = this.getLevelMap();
-                    cx = this.cx;
-                    cy = this.cy;
-                    flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag && !this.playingDeathAnim && !this.playingPotionAnim) {
+        if (!this.isOnGround() && !this.playingDeathAnim && !this.playingPotionAnim) {
             this.spr.get_anim().stopWithStateAnims();
             if (!this.cd.has("noStateAnim")) {
                 var flag2: Bool;

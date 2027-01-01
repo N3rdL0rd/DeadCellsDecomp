@@ -2327,7 +2327,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             case 5:
-                var value9 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value9 = this.isOnGround();
                 if (value9 && !super.hasSkillCharging()) {
                     if (this.affects[15].length <= 0) {
                         var dy: Float = this.aTarget.cy - this.cy;
@@ -2401,7 +2401,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             case 6:
-                var value16 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value16 = this.isOnGround();
                 var flag12: Bool;
                 if (value16) {
                     var dx: Float = this.aTarget.cx - this.cx;
@@ -2444,7 +2444,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             case 7:
-                var value18 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value18 = this.isOnGround();
                 var canUse: Bool;
                 if (value18) {
                     var oldSkill13: OldSkill = super.getOldSkill("castMegaBomb");
@@ -2480,7 +2480,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     Std.downcast(oldSkill15, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                 }
             case 9:
-                var value19 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value19 = this.isOnGround();
                 if (value19) {
                     super.getOldSkill("castElites").prepare(null);
                 }
@@ -2752,7 +2752,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var flag: Bool;
             if (this.action != en.mob.boss.KHAction.KH_NextPhase) {
-                flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag = this.isOnGround();
             } else {
                 flag = false;
             }
@@ -2773,8 +2773,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var playZone3: Platform = this.playZone;
                 super.bump(0.5 * (this.cx < Std.int(playZone3.left + playZone3.wid * 0.5) ? 1 : -1), -0.85, true);
             }
-            var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag3 && this.cy < this.playZone.walkY) {
+            if (this.isOnGround() && this.cy < this.playZone.walkY) {
                 super.popText(Lang.t._("Mais que fais-je ici ?!"), 9353412);
                 this.setAction(en.mob.boss.KHAction.KH_Wait);
                 this.move.stop();

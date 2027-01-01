@@ -107,35 +107,7 @@ class GardenerSeed extends en.Interactive {
         if (!hasSetS) {
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -0.5 + Math.random(), 7682459, null);
         }
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        cx = this.cx;
-                        cy = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag) {
+        if (!this.isOnGround()) {
             this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);
         }
     }

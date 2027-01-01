@@ -137,31 +137,19 @@ class PolloPower extends Entity {
         super.set_easeSpritePos(true);
         super.initSprite(Assets.gameElements, null, null, null, null, true, null, null);
         this.spr.get_anim().registerStateAnim("chicken_run", 3, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
-        var levelMap3: LevelMap;
         var groundYr: Float;
-        var levelMap4: LevelMap;
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this.isOnGround();
         return flag && this.dir != 0 && this.dx != 0.0;
     });
         this.spr.get_anim().registerStateAnim("chicken_jump", 3, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
-        var levelMap3: LevelMap;
         var groundYr: Float;
-        var levelMap4: LevelMap;
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this.isOnGround();
         return !flag;
     });
         this.spr.get_anim().registerStateAnim("chicken_idle", 0, 0.6, null);

@@ -45,123 +45,19 @@ class CrossbowMan extends en.Mob {
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.CrossbowMan_tracks);
         this.spr.get_anim().registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap4: LevelMap;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap4 = this.getLevelMap();
-            if (levelMap4 != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this.getLevelMap();
-                    if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap4: LevelMap;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap4 = this.getLevelMap();
-            if (levelMap4 != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this.getLevelMap();
-                    if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, 1.75, function(): Bool {
-        var levelMap4: LevelMap;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap4 = this.getLevelMap();
-            if (levelMap4 != null) {
-                levelMap = this.getLevelMap();
-                if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this.getLevelMap();
-                    if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         var tooFar: Bool = flag && (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
         if (tooFar && !this.isUnconscious() && !this.moveBlocked()) {
             return !this.aiLocked();

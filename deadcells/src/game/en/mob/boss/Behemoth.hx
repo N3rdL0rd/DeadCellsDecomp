@@ -86,7 +86,6 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Cx: Int;
         var belowCy: Int;
         var arg0Yr: Float;
-        var levelMap2: LevelMap;
         var groundYr: Float;
         var levelMap3: LevelMap;
         var cx: Int;
@@ -807,31 +806,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (super.isReady()) {
             var flag: Bool;
             if (!this.cd.has("jumping") && this.isJumping) {
-                if (this._level != null) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap2: LevelMap = this.getLevelMap();
-                        if (levelMap2.hasColl(this.cx, this.cy + 1)) {
-                            if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                                flag = true;
-                            } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var levelMap3: LevelMap = this.getLevelMap();
-                                flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                            } else {
-                                flag = false;
-                            }
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: LevelMap = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
+                flag = this.isOnGround();
             } else {
                 flag = false;
             }

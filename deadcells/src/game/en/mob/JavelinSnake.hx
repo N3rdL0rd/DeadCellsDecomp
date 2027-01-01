@@ -61,20 +61,14 @@ class JavelinSnake extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/Serpent.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Serpent0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, 0.5, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, 0.5, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -357,11 +351,10 @@ class JavelinSnake extends en.Mob {
             return;
         }
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
-            var flag7: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag7: Bool = this.isOnGround();
             var flag8: Bool;
             if (flag7 || this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) {
-                var aTarget13: Entity = this.aTarget;
-                flag8 = aTarget13._level != null && aTarget13.getLevelMap() != null && (aTarget13.getLevelMap().hasColl(aTarget13.cx, aTarget13.cy + 1) && aTarget13.yr >= aTarget13.getLevelMap().getGroundYr(aTarget13.cx, aTarget13.cy, aTarget13.xr, aTarget13.yr) && aTarget13.dy == 0.0 || !aTarget13.ignoreSlopes && Math.abs(aTarget13.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget13.getLevelMap(); var slopeX: Int = aTarget13.cx; var slopeY: Int = aTarget13.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag8 = this.aTarget.isOnGround();
             } else {
                 flag8 = false;
             }
@@ -437,27 +430,7 @@ class JavelinSnake extends en.Mob {
         var javelinThrow: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         javelinThrow.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.triggerDistance, null, null);
         javelinThrow.canUse = function(): Bool {
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap2 = this.getLevelMap();
-            if (levelMap2 != null) {
-                levelMap3 = this.getLevelMap();
-                var arg0Cx: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                flag = levelMap3.hasColl(arg0Cx, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = this.getLevelMap();
-                    var slopeX: Int = this.cx;
-                    var slopeY: Int = this.cy;
-                    slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
-                });
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         return flag && this.aTarget != null && this.stuckInGroundJavelin == null && this.get_pf() != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != this.get_pf();
     };
         javelinThrow.dynOnChargeStart = () -> {

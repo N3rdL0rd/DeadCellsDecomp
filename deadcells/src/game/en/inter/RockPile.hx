@@ -148,32 +148,7 @@ class RockPile extends en.Interactive {
             var eE: HSprite = e.e;
             var rotation: Float = eE.rotation;
             var value: Float = e.dx * 0.03;
-            var flag: Bool;
-            if (this._level != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                if (levelMap2 != null) {
-                    var levelMap3: LevelMap = this.getLevelMap();
-                    if (levelMap3.hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap4: LevelMap = this.getLevelMap();
-                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap4: LevelMap = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.isOnGround();
             eE.rotation = rotation + (value < 0.0 ? -value : value) * (flag ? 1.0 : 0.5);
             var hasColl: Bool;
             if (!e.onGround) {

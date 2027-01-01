@@ -135,31 +135,7 @@ class AnchorGuy extends en.Mob {
             return true;
         }
         var flag: Bool = false;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap3 = this.getLevelMap();
-                    cx = this.cx;
-                    cy = this.cy;
-                    flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        flag = this.isOnGround();
         if (flag) {
             return this.cd.has("land");
         }
@@ -167,35 +143,7 @@ class AnchorGuy extends en.Mob {
     }
 
     public function isFalling(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        cx = this.cx;
-                        cy = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
+        if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             return true;
         }
         var frames: Float;
@@ -465,31 +413,7 @@ class AnchorGuy extends en.Mob {
 			this.move.goto(this.anchorAmmo.cx, this.cy);
 			return;
 		}
-		var canJump: Bool;
-		if (this._level != null) {
-			if (this.getLevelMap() != null) {
-				if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-					if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-						canJump = true;
-					} else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-						var levelMap: LevelMap = this.getLevelMap();
-						canJump = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-					} else {
-						canJump = false;
-					}
-				} else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-					var levelMap: LevelMap = this.getLevelMap();
-					canJump = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-				} else {
-					canJump = false;
-				}
-			} else {
-				canJump = false;
-			}
-		} else {
-			canJump = false;
-		}
-		if (canJump && this.anchorAmmo != null && this.anchorBullet == null && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
+		if (this.isOnGround() && this.anchorAmmo != null && this.anchorBullet == null && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
 			super.setAttackTarget(this.anchorAmmo);
 			this.teleJump.prepare(null);
 			return;
@@ -498,35 +422,7 @@ class AnchorGuy extends en.Mob {
 	}
 
     public function canRunToAnchorAmmo(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        cx = this.cx;
-                        cy = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag && this.anchorAmmo != null && this.anchorAmmo.get_pf() != null && this.anchorAmmo.get_pf() == super.get_pf() && this.anchorBullet == null) {
+        if (this.isOnGround() && this.anchorAmmo != null && this.anchorAmmo.get_pf() != null && this.anchorAmmo.get_pf() == super.get_pf() && this.anchorBullet == null) {
             return !super.moveBlocked();
         }
         return false;

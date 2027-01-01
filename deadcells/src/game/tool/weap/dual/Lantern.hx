@@ -45,36 +45,7 @@ class LanternMelee extends tool.Weapon {
             }
         }
         if (super.get_cycle() == 2) {
-            var owner3: en.Hero = this.owner;
-            var flag: Bool;
-            if (owner3._level != null) {
-                var levelMap: LevelMap = owner3.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = owner3.getLevelMap();
-                    var cx2: Int = owner3.cx;
-                    var belowOwnerCy: Int = owner3.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowOwnerCy)) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                            levelMap3 = owner3.getLevelMap();
-                            cx = owner3.cx;
-                            cy = owner3.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
+            if (this.owner.isOnGround() && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
                 var owner4: en.Hero = this.owner;
                 var owner5: en.Hero = this.owner;
                 this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 3, (owner5.cy + owner5.yr) * 24.0, null, 0.7);

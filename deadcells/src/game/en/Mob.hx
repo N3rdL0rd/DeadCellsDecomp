@@ -1208,35 +1208,7 @@ class Mob extends Entity {
     }
 
     public function isWalking(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this.getLevelMap();
-                        cx = this.cx;
-                        cy = this.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag && !this.isUnconscious() && !this.moveBlocked() && (!this.aiLocked() || this._level.game.hasCinematic())) {
+        if (this.isOnGround() && !this.isUnconscious() && !this.moveBlocked() && (!this.aiLocked() || this._level.game.hasCinematic())) {
             return this.isMovingAtWalkSpeed();
         }
         return false;
@@ -5749,65 +5721,12 @@ class Mob extends Entity {
             return;
         }
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
-            var flag: Bool;
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.isOnGround();
             var flag2: Bool;
             if (flag) {
                 var aTarget: Entity;
                 aTarget = this.aTarget;
-                if (aTarget._level != null) {
-                    var levelMap4: LevelMap = aTarget.getLevelMap();
-                    if (levelMap4 != null) {
-                        var levelMap5: LevelMap = aTarget.getLevelMap();
-                        var cx3: Int = aTarget.cx;
-                        var belowATargetCy: Int = aTarget.cy + 1;
-                        var levelMap6: LevelMap;
-                        var cx4: Int;
-                        var cy2: Int;
-                        if ((levelMap5.hasColl(cx3, belowATargetCy)) && aTarget.yr >= aTarget.getLevelMap().getGroundYr(aTarget.cx, aTarget.cy, aTarget.xr, aTarget.yr) && aTarget.dy == 0.0) {
-                            flag2 = true;
-                        } else {
-                            if (!aTarget.ignoreSlopes && Math.abs(aTarget.dy) < 0.1) {
-                                levelMap6 = aTarget.getLevelMap();
-                                cx4 = aTarget.cx;
-                                cy2 = aTarget.cy;
-                                flag2 = cx4 >= 0 && cx4 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx4 + cy2 * levelMap6.wid] & 512 != 0;
-                            } else {
-                                flag2 = false;
-                            }
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
+                flag2 = aTarget.isOnGround();
             } else {
                 flag2 = false;
             }
@@ -5939,33 +5858,7 @@ class Mob extends Entity {
                     var cx5: Int = this.cx;
                     var left3: Int = super.get_pf().left;
                     if (left3 + this.pfEndMinDist >= cx5) {
-                        if (this._level != null) {
-                            var levelMap6: LevelMap = this.getLevelMap();
-                            if (levelMap6 != null) {
-                                var levelMap7: LevelMap = this.getLevelMap();
-                                var cx6: Int = this.cx;
-                                var belowCy: Int = this.cy + 1;
-                                var levelMap8: LevelMap;
-                                var cx: Int;
-                                var cy: Int;
-                                if ((levelMap7.hasColl(cx6, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                                    flag8 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        levelMap8 = this.getLevelMap();
-                                        cx = this.cx;
-                                        cy = this.cy;
-                                        flag8 = cx >= 0 && cx < levelMap8.wid && cy >= 0 && cy < levelMap8.hei && levelMap8.collisions[cx + cy * levelMap8.wid] & 512 != 0;
-                                    } else {
-                                        flag8 = false;
-                                    }
-                                }
-                            } else {
-                                flag8 = false;
-                            }
-                        } else {
-                            flag8 = false;
-                        }
+                        flag8 = this.isOnGround();
                     } else {
                         flag8 = false;
                     }
@@ -6003,33 +5896,7 @@ class Mob extends Entity {
                 }
                 var flag11: Bool;
                 if (flag10) {
-                    if (this._level != null) {
-                        var levelMap9: LevelMap = this.getLevelMap();
-                        if (levelMap9 != null) {
-                            var levelMap10: LevelMap = this.getLevelMap();
-                            var cx8: Int = this.cx;
-                            var belowCy: Int = this.cy + 1;
-                            var levelMap11: LevelMap;
-                            var cx9: Int;
-                            var cy5: Int;
-                            if ((levelMap10.hasColl(cx8, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                                flag11 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    levelMap11 = this.getLevelMap();
-                                    cx9 = this.cx;
-                                    cy5 = this.cy;
-                                    flag11 = cx9 >= 0 && cx9 < levelMap11.wid && cy5 >= 0 && cy5 < levelMap11.hei && levelMap11.collisions[cx9 + cy5 * levelMap11.wid] & 512 != 0;
-                                } else {
-                                    flag11 = false;
-                                }
-                            }
-                        } else {
-                            flag11 = false;
-                        }
-                    } else {
-                        flag11 = false;
-                    }
+                    flag11 = this.isOnGround();
                 } else {
                     flag11 = false;
                 }
@@ -6081,7 +5948,7 @@ class Mob extends Entity {
         }
         var flag: Bool;
         if (this.canTeleportNow() && !this.get_flying()) {
-            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -6348,7 +6215,7 @@ class Mob extends Entity {
         }
         var flag: Bool;
         if (this.canTeleportNow() && !this.get_flying()) {
-            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
@@ -6825,7 +6692,7 @@ class Mob extends Entity {
         }
         var flag6: Bool;
         if (this.affects[15].length > 0) {
-            flag6 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag6 = this.isOnGround();
         } else {
             flag6 = false;
         }

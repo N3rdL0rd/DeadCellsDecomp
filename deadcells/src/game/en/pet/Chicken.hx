@@ -39,53 +39,11 @@ class Chicken extends en.Pet {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, null, null, null, null, null, null);
         this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
-        var levelMap: LevelMap;
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = this.getLevelMap();
-                    cx = this.cx;
-                    cy = this.cy;
-                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         return !flag && this.delayedDirVal != 0;
     });
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
-        var levelMap: LevelMap;
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = this.getLevelMap();
-                    cx = this.cx;
-                    cy = this.cy;
-                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         return !flag;
     });
         this.spr.get_anim().registerStateAnim("chickenPick", 2, null, () -> this.cd.has("picking"));
@@ -897,27 +855,7 @@ class Chicken extends en.Pet {
     }
 
     public function getBeneathPf(): Platform {
-        var levelMap: LevelMap;
-        var flag: Bool;
-        if (this._level != null) {
-            levelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap = this.getLevelMap();
-                    flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return super.get_pf();
         }
         if (super.distToGroundCase() <= 3.0) {
@@ -1915,8 +1853,7 @@ class Chicken extends en.Pet {
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
-                var flag41: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag41) {
+                if (this.isOnGround()) {
                     var value28: Float = this.tx - (this.cx + this.xr) * 24.0;
                     if ((value28 < 0.0 ? -value28 : value28) > 66.0) {
                         if (this.cd != null && this.cd.has("buffed")) {

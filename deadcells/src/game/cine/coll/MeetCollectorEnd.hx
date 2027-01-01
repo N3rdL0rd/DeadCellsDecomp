@@ -99,18 +99,7 @@ class MeetCollectorEnd extends GameCinematic {
             pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 500.0);
         });
         var hero2: en.Hero = this.hero;
-        var levelMap2: LevelMap;
-        var flag: Bool;
-        if (hero2._level != null) {
-            levelMap2 = hero2.getLevelMap();
-            if (levelMap2 != null) {
-                flag = hero2.getLevelMap().hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = hero2.getLevelMap(); var sx: Int = hero2.cx; var sy: Int = hero2.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; });
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = hero2.isOnGround();
         this.cm.chain({
             if (!flag) {
                 this.cd.setF("waitForGround", 99999.0 * this.cd.baseFps, true, null);
@@ -585,8 +574,7 @@ class MeetCollectorEnd extends GameCinematic {
         super.update();
         var flag: Bool;
         if (this.cd.has("waitForGround")) {
-            var hero: en.Hero = this.hero;
-            flag = hero._level != null && hero.getLevelMap() != null && (hero.getLevelMap().hasColl(hero.cx, hero.cy + 1) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = hero.getLevelMap(); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this.hero.isOnGround();
         } else {
             flag = false;
         }

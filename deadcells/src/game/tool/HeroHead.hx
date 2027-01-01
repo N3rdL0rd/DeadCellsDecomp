@@ -405,14 +405,10 @@ class HeroHead implements hxbit.Serializable {
         return false;
         };
             case 1: function(): Bool {
-        var levelMap7: LevelMap;
-        var cx: Int;
-        var cy: Int;
         var arg0Hero: en.Hero = this.hero;
         var flag3: Bool;
         if (arg0Hero.collisionMode != CollisionMode.Ladder && arg0Hero.collisionMode != CollisionMode.WallGrab && this.hero.collisionMode != CollisionMode.Pully) {
-            var arg0Hero2: en.Hero = this.hero;
-            var flag2: Bool = arg0Hero2._level != null && arg0Hero2.getLevelMap() != null && (arg0Hero2.getLevelMap().hasColl(arg0Hero2.cx, arg0Hero2.cy + 1) && arg0Hero2.yr >= arg0Hero2.getLevelMap().getGroundYr(arg0Hero2.cx, arg0Hero2.cy, arg0Hero2.xr, arg0Hero2.yr) && arg0Hero2.dy == 0.0 || !arg0Hero2.ignoreSlopes && Math.abs(arg0Hero2.dy) < 0.1 && ({ var levelMap7: LevelMap = arg0Hero2.getLevelMap(); var cx: Int = arg0Hero2.cx; var cy: Int = arg0Hero2.cy; cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei && levelMap7.collisions[cx + cy * levelMap7.wid] & 512 != 0; }));
+            var flag2: Bool = this.hero.isOnGround();
             flag3 = !flag2;
         } else {
             flag3 = false;

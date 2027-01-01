@@ -204,33 +204,7 @@ class SewerCreature extends en.inter.Npc {
     public override function canGreet(h: en.Hero): Bool {
         var flag: Bool;
         if (h.collisionMode != CollisionMode.Ladder && h.collisionMode != CollisionMode.WallGrab) {
-            if (h._level != null) {
-                var levelMap: LevelMap = h.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = h.getLevelMap();
-                    var hCx: Int = h.cx;
-                    var belowHCy: Int = h.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((hCx >= 0 && hCx < levelMap2.wid && belowHCy >= 0 && belowHCy < levelMap2.hei ? levelMap2.collisions[hCx + belowHCy * levelMap2.wid] & 1 != 0 : true) && h.yr >= h.getLevelMap().getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                            levelMap3 = h.getLevelMap();
-                            cx = h.cx;
-                            cy = h.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = h.isOnGround();
         } else {
             flag = false;
         }

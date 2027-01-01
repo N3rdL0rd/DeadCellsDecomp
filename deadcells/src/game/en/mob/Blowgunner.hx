@@ -78,26 +78,7 @@ class Blowgunner extends en.Mob {
         });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-            var flag: Bool;
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    if (levelMap.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap2: LevelMap = this.getLevelMap();
-                        var cx: Int = this.cx;
-                        var cy: Int = this.cy;
-                        flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.isOnGround();
             var flag2: Bool;
             if (!flag) {
                 flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
@@ -107,27 +88,7 @@ class Blowgunner extends en.Mob {
             return !flag2;
         });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-            var flag: Bool;
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    if (levelMap.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap2: LevelMap = this.getLevelMap();
-                        var cx: Int = this.cx;
-                        var cy: Int = this.cy;
-                        flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            if (flag) {
+            if (this.isOnGround()) {
                 return this.cd.has("land");
             }
             return false;

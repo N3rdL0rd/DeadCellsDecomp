@@ -46,37 +46,23 @@ class Morpher extends en.Mob {
         this.spr.get_anim().registerStateAnim("explodeLoad", 21, 2.5, () -> this.phase == 3);
         this.spr.get_anim().registerStateAnim("explodeLoad", 20, cast 1, () -> this.phase == 2);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
-        var levelMap2: LevelMap;
         var groundYr: Float;
-        var levelMap4: LevelMap;
-        var cx: Int;
-        var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
-        var levelMap2: LevelMap;
         var groundYr: Float;
-        var levelMap4: LevelMap;
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -267,22 +253,12 @@ class Morpher extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var cx2: Int;
         var n: Int;
         var yr2: Float;
-        var levelMap3: LevelMap;
-        var levelMap4: LevelMap;
         var n2: Int;
         var n3: Int;
-        var levelMap5: LevelMap;
-        var levelMap6: LevelMap;
-        var cx3: Int;
         var n4: Int;
         var yr3: Float;
-        var levelMap7: LevelMap;
-        var levelMap8: LevelMap;
         var n5: Int;
         var n6: Int;
         super.fixedUpdate();
@@ -359,15 +335,14 @@ class Morpher extends en.Mob {
                 }
             }
         }
-        var flag4: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag4 && this.cd.has("delayedMorph") && !this.cd.hasSetS("announceMorphOnce", 99999.0, false)) {
+        if (this.isOnGround() && this.cd.has("delayedMorph") && !this.cd.hasSetS("announceMorphOnce", 99999.0, false)) {
             this._level.fx.warnSpecialSkill(this);
             super.lockAiS(0.6);
             this.move.stop();
         }
         var flag5: Bool;
         if (this.phase == 1 && !this.cd.has("delayedMorph")) {
-            flag5 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag5 = this.isOnGround();
         } else {
             flag5 = false;
         }

@@ -38,20 +38,14 @@ class AggressiveZombie extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AgressiveZombi0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -421,26 +415,7 @@ class AggressiveZombie extends en.Mob {
             this._level.fx.metalOnGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1711940, 11376235);
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_broadsword, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.6, null, null);
             var hero2: en.Hero = pr.Game.ME.hero;
-            var flag3: Bool;
-            if (hero2._level != null) {
-                var levelMap: LevelMap = hero2.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = hero2.getLevelMap();
-                    var belowHeroCy: Int = hero2.cy + 1;
-                    if (levelMap2.hasColl(hero2.cx, belowHeroCy) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                        flag3 = true;
-                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        var levelMap3: LevelMap = hero2.getLevelMap();
-                        flag3 = hero2.cx >= 0 && hero2.cx < levelMap3.wid && hero2.cy >= 0 && hero2.cy < levelMap3.hei && levelMap3.collisions[hero2.cx + hero2.cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag3 = false;
-                    }
-                } else {
-                    flag3 = false;
-                }
-            } else {
-                flag3 = false;
-            }
+            var flag3: Bool = hero2.isOnGround();
             var inRange: Bool;
             if (flag3) {
                 var hero3: en.Hero = pr.Game.ME.hero;
@@ -790,7 +765,7 @@ class AggressiveZombie extends en.Mob {
                 }
             }
         }
-        var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag3: Bool = this.isOnGround();
         var aTargetAlive: Bool;
         if (flag3 && !super.isUnconscious() && this.affects[23].length <= 0 && this.aTarget != null) {
                 var aTarget2: Entity = this.aTarget;

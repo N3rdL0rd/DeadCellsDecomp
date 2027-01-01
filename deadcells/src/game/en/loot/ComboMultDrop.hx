@@ -70,31 +70,7 @@ class ComboMultDrop extends en.Loot {
         var icon: Icon = this.icon;
         icon.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
         icon.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
-        var onSlope: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        onSlope = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = this.getLevelMap();
-                        onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
-                    } else {
-                        onSlope = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = this.getLevelMap();
-                    onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
-                } else {
-                    onSlope = false;
-                }
-            } else {
-                onSlope = false;
-            }
-        } else {
-            onSlope = false;
-        }
-        if (onSlope && !this.cd.hasSetS("shine", 0.1, false) && this.visible) {
+        if (this.isOnGround() && !this.cd.hasSetS("shine", 0.1, false) && this.visible) {
             var fx: Fx = this._level.fx;
             fx.blueprintShine(this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 10.0, this.col);
         }

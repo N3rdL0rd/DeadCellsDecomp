@@ -884,35 +884,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 return;
             }
             if (this.skillsPattern[this.currentSkill] == "melee") {
-                var flag: Bool;
-                if (this._level != null) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    if (levelMap != null) {
-                        var levelMap2: LevelMap = this.getLevelMap();
-                        var cx2: Int = this.cx;
-                        var belowCy: Int = this.cy + 1;
-                        var levelMap3: LevelMap;
-                        var cx3: Int;
-                        var cy2: Int;
-                        if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                levelMap3 = this.getLevelMap();
-                                cx3 = this.cx;
-                                cy2 = this.cy;
-                                flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
-                            } else {
-                                flag = false;
-                            }
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-                if (!flag) {
+                if (!this.isOnGround()) {
                     var startedTeleport: Bool = this.forceTeleport();
                     if (!startedTeleport) {
                         if (!this.cd.has("nextIsDashFromHeroAir")) {
@@ -998,10 +970,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var diffY: Int = this.cy - this.aTarget.cy;
             if (!super.inBossRoom()) {
                 if (diffY > 2 || diffY < -6) {
-                    var flag: Bool = this._level != null
-                        && this.getLevelMap() != null
-                        && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                    if (flag && this.aTarget != null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady()) {
+                    if (this.isOnGround() && this.aTarget != null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady()) {
                         if (this.hasFight) {
                             super.findTPSpotBehindHero(true);
                         } else {
@@ -1099,8 +1068,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             } else {
                 var flag: Bool;
                 if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && !this.cd.has("deactivated") && !this._level.game.hasCinematic() && !this.cd.has("noChaseTpAway") && this.aTarget != null) {
-                    var gameHero: en.Hero = this._level.game.hero;
-                    flag = gameHero._level != null && gameHero.getLevelMap() != null && (gameHero.getLevelMap().hasColl(gameHero.cx, gameHero.cy + 1) && gameHero.yr >= gameHero.getLevelMap().getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0 || !gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1 && ({ var slopeMap: LevelMap = gameHero.getLevelMap(); var slopeX: Int = gameHero.cx; var slopeY: Int = gameHero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    flag = this._level.game.hero.isOnGround();
                 } else {
                     flag = false;
                 }

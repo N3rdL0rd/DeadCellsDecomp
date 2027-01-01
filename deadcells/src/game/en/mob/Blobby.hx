@@ -40,62 +40,14 @@ class Blobby extends en.Mob {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/blobby.atlas"), null, 0.55, 0.5, null, true, null, null);
         this.spr.get_anim().registerStateAnim("fall", 11, 0.5, function(): Bool {
-        var onSlope: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        onSlope = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = this.getLevelMap();
-                        onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
-                    } else {
-                        onSlope = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = this.getLevelMap();
-                    onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
-                } else {
-                    onSlope = false;
-                }
-            } else {
-                onSlope = false;
-            }
-        } else {
-            onSlope = false;
-        }
-        if (onSlope) {
+        if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, 0.5, function(): Bool {
-        var onSlope: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        onSlope = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = this.getLevelMap();
-                        onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
-                    } else {
-                        onSlope = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = this.getLevelMap();
-                    onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
-                } else {
-                    onSlope = false;
-                }
-            } else {
-                onSlope = false;
-            }
-        } else {
-            onSlope = false;
-        }
-        if (onSlope) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -692,7 +644,7 @@ class Blobby extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, inf2.props.triggerDistance, null, null);
         atk2.canUse = function(): Bool {
-            var flag32: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag32: Bool = this.isOnGround();
             return flag32 && this.aTarget != null;
         };
         atk2.dynOnChargeStart = () -> {
@@ -829,10 +781,7 @@ if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
                 x += (0.75 + Math.random() * 0.25) * 24.0;
             }
         }
-        var flag5: Bool = this._level != null
-            && this.getLevelMap() != null
-            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag5 && super.isWalking() && this.spr != null && this.spr.get_anim() != null) {
+        if (this.isOnGround() && super.isWalking() && this.spr != null && this.spr.get_anim() != null) {
             var stack: AnimInstance = this.spr.get_anim().stack[0];
             if (stack != null) {
                 var t: Float = 1.0 - Math.cos((this.spr.frame + this.spr.get_anim().stack[0].curFrameCpt) / 4.0 * Math.PI);

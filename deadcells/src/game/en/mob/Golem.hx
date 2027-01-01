@@ -56,34 +56,7 @@ class Golem extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap: LevelMap = this.getLevelMap();
-                        var cx: Int = this.cx;
-                        var cy: Int = this.cy;
-                        flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var cy2: Int = this.cy;
-                    flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
@@ -93,35 +66,7 @@ class Golem extends en.Mob {
         return !flag2;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap: LevelMap = this.getLevelMap();
-                        var cx: Int = this.cx;
-                        var cy: Int = this.cy;
-                        flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var cy2: Int = this.cy;
-                    flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -481,20 +426,7 @@ class Golem extends en.Mob {
             var o: Entity = o.next();
             var flag9: Bool;
             if (o.get_pf() == this.get_pf()) {
-                if (o._level != null) {
-                    if (o.getLevelMap() != null) {
-                        flag9 = o.getLevelMap().hasColl(o.cx, (o.cy + 1)) && o.yr >= o.getLevelMap().getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({
-                            var slopeMap: LevelMap = o.getLevelMap();
-                            var slopeX: Int = o.cx;
-                            var slopeY: Int = o.cy;
-                            slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
-                        });
-                    } else {
-                        flag9 = false;
-                    }
-                } else {
-                    flag9 = false;
-                }
+                flag9 = o.isOnGround();
             } else {
                 flag9 = false;
             }
@@ -532,23 +464,7 @@ class Golem extends en.Mob {
             this._level.fx.golemTpBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0, (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5, 16715008, 16745984, atk, true, null);
         }
         this._level.fx.chargeCaster(this.nemesisTarget, atk, 16745984);
-        var nemesisTarget4: Entity = this.nemesisTarget;
-        var flag5: Bool;
-        if (nemesisTarget4._level != null) {
-            if (nemesisTarget4.getLevelMap() != null) {
-                flag5 = nemesisTarget4.getLevelMap().hasColl(nemesisTarget4.cx, (nemesisTarget4.cy + 1)) && nemesisTarget4.yr >= nemesisTarget4.getLevelMap().getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = nemesisTarget4.getLevelMap();
-                    var slopeX: Int = nemesisTarget4.cx;
-                    var slopeY: Int = nemesisTarget4.cy;
-                    slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
-                });
-            } else {
-                flag5 = false;
-            }
-        } else {
-            flag5 = false;
-        }
-        if (flag5 && this.nemesisTarget.get_pf() == this.get_pf()) {
+        if (this.nemesisTarget.isOnGround() && this.nemesisTarget.get_pf() == this.get_pf()) {
             atk2.interrupt();
         }
         return;

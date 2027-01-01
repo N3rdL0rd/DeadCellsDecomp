@@ -350,33 +350,7 @@ class ZDoor extends en.Interactive {
     public override function canBeActivated(by: en.Hero): Bool {
         var flag: Bool;
         if (!this.lockZDoor && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null)) && super.canBeActivated(by)) {
-            if (by._level != null) {
-                var levelMap: LevelMap = by.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = by.getLevelMap();
-                    var byCx: Int = by.cx;
-                    var belowByCy: Int = by.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            levelMap3 = by.getLevelMap();
-                            cx = by.cx;
-                            cy = by.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = by.isOnGround();
         } else {
             flag = false;
         }

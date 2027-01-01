@@ -453,36 +453,7 @@ class Mushroom extends en.Interactive {
         }
         super.fixedUpdate();
         if (this.sideOfTheRoom == 0) {
-            var gameHero: en.Hero = this._level.game.hero;
-            var flag2: Bool;
-            if (gameHero._level != null) {
-                var levelMap2: LevelMap = gameHero.getLevelMap();
-                if (levelMap2 != null) {
-                    var levelMap3: LevelMap = gameHero.getLevelMap();
-                    var cx3: Int = gameHero.cx;
-                    var belowGameHeroCy: Int = gameHero.cy + 1;
-                    var levelMap4: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap3.hasColl(cx3, belowGameHeroCy)) && gameHero.yr >= gameHero.getLevelMap().getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
-                            levelMap4 = gameHero.getLevelMap();
-                            cx = gameHero.cx;
-                            cy = gameHero.cy;
-                            flag2 = cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
-            if (!flag2 && this._level.game.hero.dy > 0.0 && (this._level.game.hero.cx == this.cx || this._level.game.hero.cx - 1 == this.cx || this._level.game.hero.cx + 1 == this.cx) && (this._level.game.hero.cy == this.cy - 1 && this._level.game.hero.yr > 0.5 || this._level.game.hero.cy == this.cy)) {
+            if (!this._level.game.hero.isOnGround() && this._level.game.hero.dy > 0.0 && (this._level.game.hero.cx == this.cx || this._level.game.hero.cx - 1 == this.cx || this._level.game.hero.cx + 1 == this.cx) && (this._level.game.hero.cy == this.cy - 1 && this._level.game.hero.yr > 0.5 || this._level.game.hero.cy == this.cy)) {
                 this.bounce();
             }
         } else {
@@ -613,32 +584,7 @@ class Mushroom extends en.Interactive {
         var spr4: HSprite = this.spr;
         spr4.posChanged = true;
         @:bypassAccessor spr4.scaleY = this.sprScaleY;
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap = this.getLevelMap();
-                    var cx: Int;
-                    cx = this.cx;
-                    var cy: Int;
-                    cy = this.cy;
-                    flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag) {
+        if (!this.isOnGround()) {
             this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);
             if (!this.cd.hasSetS("onion", 0.1, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);

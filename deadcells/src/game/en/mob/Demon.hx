@@ -47,36 +47,22 @@ class Demon extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/Demon.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Demon0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
-        var levelMap3: LevelMap;
         var groundYr: Float;
-        var levelMap4: LevelMap;
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (!flag) {
+        if (!this.isOnGround()) {
             return this.isUnconscious();
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
         var arg0Cx: Int;
         var n2: Int;
         var arg0Yr: Float;
-        var levelMap3: LevelMap;
         var groundYr: Float;
-        var cx: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = this.getLevelMap(); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -386,7 +372,6 @@ class Demon extends en.Mob {
         {
             var spr2: HSprite = this.spr;
             spr2.y += this.yFlightOff;
-            var levelMap: LevelMap;
         }
         var flag: Bool;
         if (this._level != null && this.getLevelMap() != null) {
@@ -918,8 +903,7 @@ class Demon extends en.Mob {
                 }
                 var flag7: Bool;
                 if (this.remainingShots <= 0) {
-                    var aTarget5: Entity = this.aTarget;
-                    flag7 = aTarget5._level != null && aTarget5.getLevelMap() != null && (aTarget5.getLevelMap().hasColl(aTarget5.cx, aTarget5.cy + 1) && aTarget5.yr >= aTarget5.getLevelMap().getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0 || !aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget5.getLevelMap(); var slopeX: Int = aTarget5.cx; var slopeY: Int = aTarget5.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    flag7 = this.aTarget.isOnGround();
                 } else {
                     flag7 = false;
                 }
@@ -1146,12 +1130,11 @@ class Demon extends en.Mob {
         } else {
             super.behaviourAi();
             if (this.flySkill.isReady() && !this.cd.has("alliesFlightLock")) {
-                var flag23: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (!flag23 && super.distToGroundCase() >= 4.0) {
+                if (!this.isOnGround() && super.distToGroundCase() >= 4.0) {
                     this.dy *= 0.7;
                     this.flySkill.prepare(0);
                 } else {
-                    var flag24: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var flag24: Bool = this.isOnGround();
                     var flag25: Bool;
                     if (flag24 && this.aTarget != null) {
                         var aTarget13: Entity = this.aTarget;
@@ -1175,8 +1158,7 @@ class Demon extends en.Mob {
                         flag25 = false;
                     }
                     if (flag25) {
-                        var aTarget14: Entity = this.aTarget;
-                        var flag26: Bool = aTarget14._level != null && aTarget14.getLevelMap() != null && (aTarget14.getLevelMap().hasColl(aTarget14.cx, aTarget14.cy + 1) && aTarget14.yr >= aTarget14.getLevelMap().getGroundYr(aTarget14.cx, aTarget14.cy, aTarget14.xr, aTarget14.yr) && aTarget14.dy == 0.0 || !aTarget14.ignoreSlopes && Math.abs(aTarget14.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget14.getLevelMap(); var slopeX: Int = aTarget14.cx; var slopeY: Int = aTarget14.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var flag26: Bool = this.aTarget.isOnGround();
                         var flag27: Bool;
                         if (!flag26) {
                             var aTarget15: Entity = this.aTarget;

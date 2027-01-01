@@ -49,62 +49,14 @@ class Bomber extends en.Mob {
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Bomber0_n));
         this.spr.get_anim().registerStateAnim("fly", 12, null, () -> this.isFlying);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var onSlope: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        onSlope = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = this.getLevelMap();
-                        onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
-                    } else {
-                        onSlope = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = this.getLevelMap();
-                    onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
-                } else {
-                    onSlope = false;
-                }
-            } else {
-                onSlope = false;
-            }
-        } else {
-            onSlope = false;
-        }
-        if (!onSlope && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
+        if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             return !this.isFlying;
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var onSlope: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        onSlope = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = this.getLevelMap();
-                        onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
-                    } else {
-                        onSlope = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = this.getLevelMap();
-                    onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
-                } else {
-                    onSlope = false;
-                }
-            } else {
-                onSlope = false;
-            }
-        } else {
-            onSlope = false;
-        }
-        if (onSlope) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -699,8 +651,7 @@ class Bomber extends en.Mob {
             super.behaviourAi();
             if (this.flySkill.isReady() && !this.cd.has("alliesFlightLock") && !this.cd.has("flightLock")) {
                 if (this.affects[15].length <= 0) {
-                    var flag8: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                    if (!flag8 && super.distToGroundCase() >= 4.0) {
+                    if (!this.isOnGround() && super.distToGroundCase() >= 4.0) {
                         this.dy *= 0.7;
                         this.flySkill.prepare(0);
                     }
@@ -722,12 +673,10 @@ class Bomber extends en.Mob {
                     }
                     var value4 = cast(this.flyInfos.props.max, Int);
                     if (value4 >= dist && this.aTarget.canBeDetected()) {
-                        var flag9: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var flag9: Bool = this.isOnGround();
                         var flag10: Bool;
                         if (flag9 && this.aTarget != null) {
-                            var aTarget7: Entity = this.aTarget;
-                            var flag11: Bool = aTarget7._level != null && aTarget7.getLevelMap() != null && (aTarget7.getLevelMap().hasColl(aTarget7.cx, aTarget7.cy + 1) && aTarget7.yr >= aTarget7.getLevelMap().getGroundYr(aTarget7.cx, aTarget7.cy, aTarget7.xr, aTarget7.yr) && aTarget7.dy == 0.0 || !aTarget7.ignoreSlopes && Math.abs(aTarget7.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget7.getLevelMap(); var slopeX: Int = aTarget7.cx; var slopeY: Int = aTarget7.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                            if (!flag11) {
+                            if (!this.aTarget.isOnGround()) {
                                 var aTarget2: Entity = this.aTarget;
                                 flag10 = aTarget2.collisionMode == CollisionMode.Ladder || aTarget2.collisionMode == CollisionMode.WallGrab;
                             } else {

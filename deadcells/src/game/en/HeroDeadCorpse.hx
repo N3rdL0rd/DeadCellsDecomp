@@ -177,7 +177,7 @@ class HeroDeadCorpse extends Entity {
             }
             this._level.fx.tailLine(this, 12976128, 1.0, 1.0, null);
         }
-        var flag4: Bool = !this.cd.has("fatalFalling") && (this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }))));
+        var flag4: Bool = !this.cd.has("fatalFalling") && (this.isOnGround());
         var flag5: Bool;
         if (flag4) {
             var value: Float = this.dx + this.bdx;

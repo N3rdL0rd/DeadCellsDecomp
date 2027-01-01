@@ -895,33 +895,7 @@ class CarnivorousPlant extends en.LevelTrap {
         }
         var flag: Bool;
         if (!this.cd.has("open")) {
-            if (e._level != null) {
-                var levelMap: LevelMap = e.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = e.getLevelMap();
-                    var eCx: Int = e.cx;
-                    var belowECy: Int = e.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(eCx, belowECy)) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            levelMap3 = e.getLevelMap();
-                            cx = e.cx;
-                            cy = e.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = e.isOnGround();
         } else {
             flag = false;
         }
@@ -984,7 +958,7 @@ class CarnivorousPlant extends en.LevelTrap {
             var flag: Bool;
             if (hits2) {
                 var hero3: en.Hero = pr.Game.ME.hero;
-                flag = hero3._level != null && hero3.getLevelMap() != null && (hero3.getLevelMap().hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= hero3.getLevelMap().getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = hero3.getLevelMap(); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag = hero3.isOnGround();
             } else {
                 flag = false;
             }

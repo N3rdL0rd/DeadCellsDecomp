@@ -470,9 +470,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
             case 0:
                 dist = 5;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
-                var owner3: en.Hero = this.owner;
-                var flag: Bool = owner3._level != null && owner3.getLevelMap() != null && (owner3.getLevelMap().hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = owner3.getLevelMap(); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag) {
+                if (this.owner.isOnGround()) {
                     var nextDist: Int = dist + 1;
                     for (x in 1...nextDist) {
                         if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
@@ -500,9 +498,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
             case 1:
                 dist = 4;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
-                var owner8: en.Hero = this.owner;
-                var flag2: Bool = owner8._level != null && owner8.getLevelMap() != null && (owner8.getLevelMap().hasColl(owner8.cx, owner8.cy + 1) && owner8.yr >= owner8.getLevelMap().getGroundYr(owner8.cx, owner8.cy, owner8.xr, owner8.yr) && owner8.dy == 0.0 || !owner8.ignoreSlopes && Math.abs(owner8.dy) < 0.1 && ({ var slopeMap: LevelMap = owner8.getLevelMap(); var slopeX: Int = owner8.cx; var slopeY: Int = owner8.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag2 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
+                if (this.owner.isOnGround() && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
                     var owner9: en.Hero = this.owner;
                     var owner10: en.Hero = this.owner;
                     this.owner._level.fx.groundStones((owner9.cx + owner9.xr) * 24.0 + this.owner.dir * 24 * dist, (owner10.cy + owner10.yr) * 24.0, null, 1.33);
@@ -611,36 +607,7 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
         }
         var nextMax: Int = max + 1;
         for (x in min...nextMax) {
-            var owner2: en.Hero = this.owner;
-            var flag: Bool;
-            if (owner2._level != null) {
-                var levelMap: LevelMap = owner2.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = owner2.getLevelMap();
-                    var cx2: Int = owner2.cx;
-                    var belowOwnerCy: Int = owner2.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowOwnerCy)) && owner2.yr >= owner2.getLevelMap().getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                            levelMap3 = owner2.getLevelMap();
-                            cx = owner2.cx;
-                            cy = owner2.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
+            if (this.owner.isOnGround() && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
                 var owner3: en.Hero = this.owner;
                 var owner4: en.Hero = this.owner;
                 this.owner._level.fx.groundStones((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24 * x, (owner4.cy + owner4.yr) * 24.0, null, 0.5);

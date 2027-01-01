@@ -55,20 +55,14 @@ class Rampager extends en.Mob {
         return frames / this.cd.baseFps >= 0.1;
     });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -334,58 +328,10 @@ class Rampager extends en.Mob {
             return;
         }
         super.behaviourAi();
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: level.LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: level.LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: level.LevelMap = this.getLevelMap();
-                        var cx3: Int = this.cx;
-                        var cy2: Int = this.cy;
-                        flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         var flag2: Bool;
         if (flag && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
-            var aTarget2: Entity = this.aTarget;
-            if (aTarget2._level != null) {
-                var levelMap4: level.LevelMap = aTarget2.getLevelMap();
-                if (levelMap4 != null) {
-                    var levelMap5: level.LevelMap = aTarget2.getLevelMap();
-                    var cx4: Int = aTarget2.cx;
-                    var belowATargetCy: Int = aTarget2.cy + 1;
-                    if ((cx4 >= 0 && cx4 < levelMap5.wid && belowATargetCy >= 0 && belowATargetCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowATargetCy * levelMap5.wid] & 1 != 0 : true) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                            var levelMap6: level.LevelMap = aTarget2.getLevelMap();
-                            var cx5: Int = aTarget2.cx;
-                            var cy3: Int = aTarget2.cy;
-                            flag2 = cx5 >= 0 && cx5 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei && levelMap6.collisions[cx5 + cy3 * levelMap6.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            flag2 = this.aTarget.isOnGround();
         } else {
             flag2 = false;
         }
@@ -417,30 +363,7 @@ class Rampager extends en.Mob {
             }
             var flag5: Bool;
             if (flag4) {
-                if (this._level != null) {
-                    var levelMap7: level.LevelMap = this.getLevelMap();
-                    if (levelMap7 != null) {
-                        var levelMap8: level.LevelMap = this.getLevelMap();
-                        var cx6: Int = this.cx;
-                        var belowCy: Int = this.cy + 1;
-                        if ((cx6 >= 0 && cx6 < levelMap8.wid && belowCy >= 0 && belowCy < levelMap8.hei ? levelMap8.collisions[cx6 + belowCy * levelMap8.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag5 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var levelMap9: level.LevelMap = this.getLevelMap();
-                                var cx7: Int = this.cx;
-                                var cy4: Int = this.cy;
-                                flag5 = cx7 >= 0 && cx7 < levelMap9.wid && cy4 >= 0 && cy4 < levelMap9.hei && levelMap9.collisions[cx7 + cy4 * levelMap9.wid] & 512 != 0;
-                            } else {
-                                flag5 = false;
-                            }
-                        }
-                    } else {
-                        flag5 = false;
-                    }
-                } else {
-                    flag5 = false;
-                }
+                flag5 = this.isOnGround();
             } else {
                 flag5 = false;
             }

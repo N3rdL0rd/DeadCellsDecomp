@@ -29,32 +29,7 @@ class Jump extends tool.HeroMainSkill {
     public override function canUse(): Bool {
         var flag:Bool;
         if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.has("jumpLock") && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
-            var hero2:en.Hero = this.hero;
-            if (hero2._level != null) {
-                var levelMap:LevelMap = hero2.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2:LevelMap = hero2.getLevelMap();
-                    var cx2: Int = hero2.cx;
-                    var belowHeroCy: Int = hero2.cy + 1;
-                    var levelMap3:LevelMap;
-                    var cx:Int;
-                    var cy:Int;
-                    if (levelMap2.hasColl(cx2, belowHeroCy) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                        flag = true;
-                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        levelMap3 = hero2.getLevelMap();
-                        cx = hero2.cx;
-                        cy = hero2.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.hero.isOnGround();
         } else {
             return false;
         }

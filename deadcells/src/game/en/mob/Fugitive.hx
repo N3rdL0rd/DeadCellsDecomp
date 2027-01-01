@@ -351,36 +351,7 @@ class Fugitive extends en.Mob {
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Fugitive0_n));
         this.spr.get_anim().registerStateAnim("hide", 15, null, () -> !this.hasGravity);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-            var grounded: Bool;
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            grounded = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    }
-                } else {
-                    grounded = false;
-                }
-            } else {
-                grounded = false;
-            }
+            var grounded: Bool = this.isOnGround();
             var flag: Bool;
             if (!grounded) {
                 flag = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
@@ -391,37 +362,7 @@ class Fugitive extends en.Mob {
         });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-            var grounded: Bool;
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            grounded = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            grounded = false;
-                        }
-                    }
-                } else {
-                    grounded = false;
-                }
-            } else {
-                grounded = false;
-            }
-            if (grounded) {
+            if (this.isOnGround()) {
                 return this.cd.has("land");
             }
             return false;

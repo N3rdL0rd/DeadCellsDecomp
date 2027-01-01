@@ -685,8 +685,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             }
             var flag3: Bool;
             if (value6 < 0.0) {
-                var hero2: en.Hero = this.hero;
-                flag3 = hero2._level != null && hero2.getLevelMap() != null && (hero2.getLevelMap().hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = hero2.getLevelMap(); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag3 = this.hero.isOnGround();
             } else {
                 flag3 = false;
             }

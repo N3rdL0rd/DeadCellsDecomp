@@ -46,20 +46,13 @@ class Harpy extends en.Mob {
         var dpForeground: Int = Const.DP_FOREGROUND;
         super.initSprite(lib, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Harpy0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var cx: Int;
-        var cy: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
-        if (!flag) {
+        if (!this.isOnGround()) {
             return this.isUnconscious();
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("land", 10, null, function(): Bool {
-        var cx: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = this.getLevelMap(); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -584,32 +577,7 @@ class Harpy extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var flag: Bool;
-        if (this._level != null) {
-            var levelMap: level.LevelMap = this.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: level.LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var belowCy: Int = this.cy + 1;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: level.LevelMap = this.getLevelMap();
-                        var cx3: Int = this.cx;
-                        var cy2: Int = this.cy;
-                        flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag && super.isUnconscious() && this.collisionMode == CollisionMode.None && !this.cd.has("skillHooked")) {
+        if (!this.isOnGround() && super.isUnconscious() && this.collisionMode == CollisionMode.None && !this.cd.has("skillHooked")) {
             super.setAffectS(63, 4.0);
             super.enableAllPhysics();
             this.baseWeight = cast(this.infos.weight, Float);
@@ -629,31 +597,7 @@ class Harpy extends en.Mob {
                 super.setPosCase(this.cx, this.cy - 1, null, null);
             }
         } else {
-            var flag3: Bool;
-            if (this._level != null) {
-                var levelMap6: level.LevelMap = this.getLevelMap();
-                if (levelMap6 != null) {
-                    var levelMap7: level.LevelMap = this.getLevelMap();
-                    var cx6: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    if ((cx6 >= 0 && cx6 < levelMap7.wid && belowCy >= 0 && belowCy < levelMap7.hei ? levelMap7.collisions[cx6 + belowCy * levelMap7.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag3 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap8: level.LevelMap = this.getLevelMap();
-                            var cx7: Int = this.cx;
-                            var cy4: Int = this.cy;
-                            flag3 = cx7 >= 0 && cx7 < levelMap8.wid && cy4 >= 0 && cy4 < levelMap8.hei && levelMap8.collisions[cx7 + cy4 * levelMap8.wid] & 512 != 0;
-                        } else {
-                            flag3 = false;
-                        }
-                    }
-                } else {
-                    flag3 = false;
-                }
-            } else {
-                flag3 = false;
-            }
+            var flag3: Bool = this.isOnGround();
             if ((flag3 || !super.isUnconscious()) && this.collisionMode != CollisionMode.None) {
                 this.resetPhysicData();
             }

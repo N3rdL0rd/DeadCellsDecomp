@@ -692,33 +692,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
     public override function behaviourAi(): Void {
         var flag: Bool;
         if (this.get_isFleeing()) {
-            if (this._level != null) {
-                if (this.getLevelMap() != null) {
-                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            flag = true;
-                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx: Int = this.cx;
-                            var cy: Int = this.cy;
-                            flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap2: LevelMap = this.getLevelMap();
-                        var cx2: Int = this.cx;
-                        var cy2: Int = this.cy;
-                        flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.isOnGround();
         } else {
             flag = false;
         }

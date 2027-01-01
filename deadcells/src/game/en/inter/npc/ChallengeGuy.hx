@@ -168,33 +168,7 @@ class ChallengeGuy extends en.inter.Npc {
         }
         var flag16: Bool;
         if (flag) {
-            if (h._level != null) {
-                var levelMap14: LevelMap = h.getLevelMap();
-                if (levelMap14 != null) {
-                    var levelMap15: LevelMap = h.getLevelMap();
-                    var hCx2: Int = h.cx;
-                    var belowHCy: Int = h.cy + 1;
-                    var levelMap16: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap15.hasColl(hCx2, belowHCy)) && h.yr >= h.getLevelMap().getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
-                        flag16 = true;
-                    } else {
-                        if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                            levelMap16 = h.getLevelMap();
-                            cx = h.cx;
-                            cy = h.cy;
-                            flag16 = cx >= 0 && cx < levelMap16.wid && cy >= 0 && cy < levelMap16.hei && levelMap16.collisions[cx + cy * levelMap16.wid] & 512 != 0;
-                        } else {
-                            flag16 = false;
-                        }
-                    }
-                } else {
-                    flag16 = false;
-                }
-            } else {
-                flag16 = false;
-            }
+            flag16 = h.isOnGround();
         } else {
             flag16 = false;
         }

@@ -69,15 +69,12 @@ class Beheaded extends en.Hero {
         this.spr.blendMode = h2d.BlendMode.None;
         this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
         this.spr.get_anim().registerStateAnim("rollEnd", 15, 0.6, function(): Bool {
-            var levelMap: LevelMap;
-            var levelMap3: LevelMap;
             var arg0Cx: Int;
             var n: Int;
             var arg0Yr: Float;
-            var levelMap2: LevelMap;
             var groundYr: Float;
             var n2: Int;
-            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag: Bool = this.isOnGround();
             var flag2: Bool = flag ? this.affects[3].length > 0
                 && this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5 : false;
             if(flag2){var value2=this._level==null?null:this._level.map;    var arg0Cx2: Int = this.cx;    var arg0Cy: Int = this.cy;    return !(arg0Cx2 >= 0 && arg0Cx2 < value2.wid && arg0Cy >= 0 && arg0Cy < value2.hei && value2.collisions[arg0Cx2 + arg0Cy * value2.wid] & 64 != 0);}return false;
@@ -87,17 +84,14 @@ class Beheaded extends en.Hero {
         });
         this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
         this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
-            var levelMap2: LevelMap;
-            var levelMap3: LevelMap;
             var arg0Cx: Int;
             var n3: Int;
             var arg0Yr: Float;
             var groundYr: Float;
-            var levelMap4: LevelMap;
             var n4: Int;
             var flag4: Bool;
             if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
-                var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag3: Bool = this.isOnGround();
                 flag4 = !flag3;
             } else {
                 flag4 = false;
@@ -108,8 +102,6 @@ class Beheaded extends en.Hero {
             return false;
         });
         this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
-            var levelMap2: LevelMap;
-            var levelMap5: LevelMap;
             var arg0Cx: Int;
             var value: Int;
             var arg0Yr: Float;
@@ -117,26 +109,22 @@ class Beheaded extends en.Hero {
             var levelMap6: LevelMap;
             var groundYr: Float;
             var flag3: Bool;
-            var levelMap7: LevelMap;
             var n5: Int;
             var n2: Int;
             var n2: Int;
-            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return !ground;}return false;
+            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this.isOnGround();return !ground;}return false;
         });
         this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
             if(this.collisionMode==CollisionMode.Pully){var c=this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab;return !c;}return false;
         });
         this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
-            var levelMap: LevelMap;
             var arg0Cx: Int;
             var n6: Int;
             var arg0Yr: Float;
-            var levelMap2: LevelMap;
             var groundYr: Float;
             var n7: Int;
-            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag) {
+            if (this.isOnGround()) {
                 if (this.affects[8].length > 0) {
                     return this.getHighestAffectDurationS(8) > 0.15;
                 }
@@ -147,17 +135,13 @@ class Beheaded extends en.Hero {
             if(this.affects[3].length<=0)return this.affects[0].length>0;return true;
         });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
-            var levelMap: LevelMap;
-            var levelMap3: LevelMap;
             var arg0Cx: Int;
             var n8: Int;
             var arg0Yr: Float;
-            var levelMap2: LevelMap;
             var groundYr: Float;
-            var levelMap4: LevelMap;
             var n9: Int;
             var n10: Int;
-            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag: Bool = this.isOnGround();
             var flag5: Bool;
             if(flag||this.cd.has("forceRunAnim")){var dx=this.dx;flag5=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag5=false;
             if (flag5) {
@@ -172,7 +156,7 @@ class Beheaded extends en.Hero {
                     var dx=this.dx;
                     var exists:Bool;
                     if((dx<0.?-dx:dx)>=this.runSpd*0.25 || this.affects[68].length>0){
-                        var ground=this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var ground=this.isOnGround();
                         exists=ground||this.cd.has("forceRunAnim");
                     }else exists=false;
                     if(exists){
@@ -239,20 +223,18 @@ class Beheaded extends en.Hero {
         this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
         this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
         this.spr.get_anim().registerStateAnim("headPopLoop", 1, null, function(): Bool {
-            var levelMap: LevelMap;
             var levelMap8: LevelMap;
             var levelMap8: LevelMap;
             var arg0Cx: Int;
             var n6: Int;
             var arg0Yr: Float;
-            var levelMap2: LevelMap;
             var groundYr: Float;
             var levelMap9: LevelMap;
             var levelMap9: LevelMap;
             var n7: Int;
             var n12: Int;
             var n12: Int;
-            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag: Bool = this.isOnGround();
             return flag && this._level.getEntities(en.Homunculus).length > 0;
         });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
@@ -408,7 +390,7 @@ class Beheaded extends en.Hero {
                 var value6: Float = ((16380422 : UInt) & 255 : UInt);
                 var value7: Float = value6 + ((((16405765 : UInt) & 255 : UInt)) - value6) * value;
                 tool.OnionSkin.fromEntity(this, null, Std.int((frames > 0.0 ? frames + 0.5 : (frames < 0.0 ? frames - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), 0.25);
-                var flag4: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag4: Bool = this.isOnGround();
                 var flag5: Bool;
                 if (flag4) {
                     var value8: Float = this.dx + this.bdx;

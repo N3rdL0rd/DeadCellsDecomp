@@ -124,8 +124,7 @@ class Blacksmith extends en.inter.Npc {
         }
         var flag38: Bool;
         if (inRange) {
-            var gameHero3: en.Hero = this._level.game.hero;
-            flag38 = gameHero3._level != null && gameHero3.getLevelMap() != null && (gameHero3.getLevelMap().hasColl(gameHero3.cx, gameHero3.cy + 1) && gameHero3.yr >= gameHero3.getLevelMap().getGroundYr(gameHero3.cx, gameHero3.cy, gameHero3.xr, gameHero3.yr) && gameHero3.dy == 0.0 || !gameHero3.ignoreSlopes && Math.abs(gameHero3.dy) < 0.1 && ({ var slopeMap: LevelMap = gameHero3.getLevelMap(); var slopeX: Int = gameHero3.cx; var slopeY: Int = gameHero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag38 = this._level.game.hero.isOnGround();
         } else {
             flag38 = false;
         }

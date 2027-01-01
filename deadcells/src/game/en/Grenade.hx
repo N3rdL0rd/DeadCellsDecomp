@@ -151,36 +151,7 @@ class Grenade extends Entity {
             this.dx = this.parent.dir * 0.6;
             this.dy = -0.2;
         }
-        var parent: Entity = this.parent;
-        var flag: Bool;
-        if (parent._level != null) {
-            var levelMap: LevelMap = parent.getLevelMap();
-            if (levelMap != null) {
-                var levelMap2: LevelMap = parent.getLevelMap();
-                var cx2: Int = parent.cx;
-                var belowParentCy: Int = parent.cy + 1;
-                var levelMap3: LevelMap;
-                var cx: Int;
-                var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent.yr >= parent.getLevelMap().getGroundYr(parent.cx, parent.cy, parent.xr, parent.yr) && parent.dy == 0.0) {
-                    flag = true;
-                } else {
-                    if (!parent.ignoreSlopes && Math.abs(parent.dy) < 0.1) {
-                        levelMap3 = parent.getLevelMap();
-                        cx = parent.cx;
-                        cy = parent.cy;
-                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (!flag) {
+        if (!this.parent.isOnGround()) {
             this.dy -= 0.2;
         }
     }
@@ -585,13 +556,8 @@ if (t <= 0.0) {
     }
 
     public override function fixedUpdate(): Void {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var cx2: Int;
         var n: Int;
         var yr2: Float;
-        var levelMap3: LevelMap;
-        var levelMap4: LevelMap;
         var n2: Int;
         var n3: Int;
         var typeof: Type.ValueType;
@@ -757,8 +723,7 @@ if (t <= 0.0) {
                 this.curvePow *= Math.pow((r <= 0.7 ? 0.92 : 0.82), tdt);
             }
         } else {
-            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag) {
+            if (this.isOnGround()) {
                 this.dx *= this.frict;
             }
         }

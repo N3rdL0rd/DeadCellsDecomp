@@ -471,65 +471,13 @@ class RunicShrine extends en.Interactive {
     public override function canBeActivated(by: en.Hero): Bool {
             var flag: Bool;
         if (super.canBeActivated(by) && this.item != null) {
-            if (this._level != null) {
-                var levelMap: LevelMap = this.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    var cx2: Int = this.cx;
-                    var belowCy: Int = this.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this.getLevelMap();
-                            cx = this.cx;
-                            cy = this.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            flag = this.isOnGround();
         } else {
             flag = false;
         }
             var flag2: Bool;
         if (flag) {
-            if (by._level != null) {
-                var levelMap4: LevelMap = by.getLevelMap();
-                if (levelMap4 != null) {
-                    var levelMap5: LevelMap = by.getLevelMap();
-                    var byCx: Int = by.cx;
-                    var belowByCy: Int = by.cy + 1;
-                    var levelMap6: LevelMap;
-                    var cx5: Int;
-                    var cy4: Int;
-                    if ((levelMap5.hasColl(byCx, belowByCy)) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
-                        flag2 = true;
-                    } else {
-                        if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            levelMap6 = by.getLevelMap();
-                            cx5 = by.cx;
-                            cy4 = by.cy;
-                            flag2 = cx5 >= 0 && cx5 < levelMap6.wid && cy4 >= 0 && cy4 < levelMap6.hei && levelMap6.collisions[cx5 + cy4 * levelMap6.wid] & 512 != 0;
-                        } else {
-                            flag2 = false;
-                        }
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
+            flag2 = by.isOnGround();
         } else {
             flag2 = false;
         }

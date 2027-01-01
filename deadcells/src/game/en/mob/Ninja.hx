@@ -35,24 +35,9 @@ class Ninja extends en.Mob {
         super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ninja_n));
         this.spr.get_anim().registerStateAnim("roll", 12, cast 3, () -> this.crawlX >= 0);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap: LevelMap;
         var n: Int;
         var n2: Int;
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                flag = this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = this.getLevelMap();
-                    var slopeX: Int = this.cx;
-                    var slopeY: Int = this.cy;
-                    slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
-                });
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
+        var flag: Bool = this.isOnGround();
         var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
@@ -64,25 +49,9 @@ class Ninja extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
-        var levelMap: LevelMap;
         var n: Int;
         var n2: Int;
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                flag = this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = this.getLevelMap();
-                    var slopeX: Int = this.cx;
-                    var slopeY: Int = this.cy;
-                    slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
-                });
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
@@ -370,10 +339,7 @@ class Ninja extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var flag: Bool = this._level != null
-            && this.getLevelMap() != null
-            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (!flag || super.get_pf() == null) {
+        if (!this.isOnGround() || super.get_pf() == null) {
             return;
         }
         if (this.aTarget == null) {

@@ -164,35 +164,7 @@ class FakeHeroDeath extends GameCinematic {
                 this.gameOverScreen = this.gameOverTitle();
                 end("corpseStabilized");
             });
-            var corpse3: en.HeroDeadCorpse = this.corpse;
-            var flag: Bool;
-            if (corpse3._level != null) {
-                var levelMap: LevelMap = corpse3.getLevelMap();
-                if (levelMap != null) {
-                    var levelMap2: LevelMap = corpse3.getLevelMap();
-                    var cx2: Int = corpse3.cx;
-                    var belowCorpseCy: Int = corpse3.cy + 1;
-                    var levelMap3: LevelMap;
-                    var cx: Int;
-                    var cy: Int;
-                    if (levelMap2.hasColl(cx2, belowCorpseCy) && corpse3.yr >= corpse3.getLevelMap().getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
-                        flag = true;
-                    } else {
-                        if (!corpse3.ignoreSlopes && Math.abs(corpse3.dy) < 0.1) {
-                            levelMap3 = corpse3.getLevelMap();
-                            cx = corpse3.cx;
-                            cy = corpse3.cy;
-                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = false;
-                        }
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
+            var flag: Bool = this.corpse.isOnGround();
             this.cm.chain({
                 if (!flag || this.corpse.cd.has("fatalFalling")) {
                     this.lostBody = true;

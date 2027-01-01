@@ -209,29 +209,7 @@ class GiantDeath extends GameCinematic {
         super.update();
         var landed: Bool;
         if (!this.heroLanded) {
-            var h: en.Hero = this.hero;
-            if (h._level != null) {
-                var m: LevelMap = h.getLevelMap();
-                if (m != null) {
-                    var m2: LevelMap = h.getLevelMap();
-                    var cx:Int = h.cx;
-                    var cy:Int = h.cy + 1;
-                    if (m2.hasColl(cx, cy) && h.yr >= h.getLevelMap().getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
-                        landed = true;
-                    } else if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                        var m3: LevelMap = h.getLevelMap();
-                        var x:Int = h.cx;
-                        var y:Int = h.cy;
-                        landed = x >= 0 && x < m3.wid && y >= 0 && y < m3.hei && m3.collisions[x + y * m3.wid] & 512 != 0;
-                    } else {
-                        landed = false;
-                    }
-                } else {
-                    landed = false;
-                }
-            } else {
-                landed = false;
-            }
+            landed = this.hero.isOnGround();
         } else {
             landed = false;
         }

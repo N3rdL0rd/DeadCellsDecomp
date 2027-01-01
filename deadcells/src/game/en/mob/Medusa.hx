@@ -149,31 +149,7 @@ class Medusa extends en.mob.Boss {
                 break;
             }
         }
-        var flag: Bool;
-        if (this._level != null) {
-            if (this.getLevelMap() != null) {
-                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        flag = true;
-                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap: LevelMap = this.getLevelMap();
-                        flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag = false;
-                    }
-                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = this.getLevelMap();
-                    flag = this.cx >= 0 && this.cx < levelMap2.wid && this.cy >= 0 && this.cy < levelMap2.hei && levelMap2.collisions[this.cx + this.cy * levelMap2.wid] & 512 != 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag && canPlayLeftToRight) {
+        if (this.isOnGround() && canPlayLeftToRight) {
             this.spr.get_anim().play("IdleLeftToRight", null, null);
         }
     }
@@ -205,7 +181,6 @@ class Medusa extends en.mob.Boss {
         var arg0Cx: Int;
         var belowCy: Int;
         var arg0Yr: Float;
-        var levelMap2: LevelMap;
         var groundYr: Float;
         var levelMap3: LevelMap;
         var cx: Int;
@@ -250,7 +225,6 @@ class Medusa extends en.mob.Boss {
         var arg0Cx: Int;
         var belowCy: Int;
         var arg0Yr: Float;
-        var levelMap2: LevelMap;
         var groundYr: Float;
         var levelMap3: LevelMap;
         var cx: Int;

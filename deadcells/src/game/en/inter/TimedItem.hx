@@ -362,7 +362,7 @@ class TimedItem extends en.Interactive {
         }
         var flag: Bool;
         if (super.canBeActivated(by)) {
-            flag = by._level != null && by.getLevelMap() != null && (by.getLevelMap().hasColl(by.cx, by.cy + 1) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0 || !by.ignoreSlopes && Math.abs(by.dy) < 0.1 && ({ var slopeMap: LevelMap = by.getLevelMap(); var slopeX: Int = by.cx; var slopeY: Int = by.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = by.isOnGround();
         } else {
             flag = false;
         }
