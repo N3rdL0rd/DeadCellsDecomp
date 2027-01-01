@@ -87,7 +87,8 @@ def run_level(level: str, slots: queue.Queue, args: argparse.Namespace) -> tuple
         options = {"debug": {"level": level, "seed": args.seed}}
         (work / "save" / "dc_options.json").write_text(json.dumps(options))
 
-        env = dict(os.environ, DISPLAY=f":{200 + slot}", HOME=str(work / "home"), LD_LIBRARY_PATH=".", SDL_AUDIODRIVER="dummy")
+        # Silent: the game plays through OpenAL, which SDL's audio setting does not reach.
+        env = dict(os.environ, DISPLAY=f":{200 + slot}", HOME=str(work / "home"), LD_LIBRARY_PATH=".", SDL_AUDIODRIVER="dummy", ALSOFT_DRIVERS="null")
         log = SMOKE / "results" / f"{level}.log"
         with log.open("w") as out:
             game = subprocess.Popen(["./hl", "hlboot.dat"], cwd=work, env=env, stdout=out, stderr=subprocess.STDOUT)
