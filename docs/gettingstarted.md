@@ -74,7 +74,7 @@ cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev "$HLBC_REV" 
 python3 tools/smoke_test.py
 ```
 
-This boots every level of a debug build on a virtual display, gives it some input, and reports crashes and exceptions. It needs an installed copy of the game, Xvfb and xdotool. Pass level ids to run only those. `DebugThomas` and `PrisonRoofCorrupt`, which the game never loads, fail to start.
+This boots every level of a debug build on a virtual display, gives it some input, and reports crashes and exceptions. It needs an installed copy of the game, Xvfb and xdotool. Pass level ids to run only those. `DebugThomas` and `PrisonRoofCorrupt`, which no level leads to, fail to start.
 
 ## Working on a function
 
