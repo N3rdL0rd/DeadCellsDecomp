@@ -730,7 +730,7 @@ class Mimic extends en.Mob {
             this.hasAppearFxBeenPlayed = true;
         }
         if (this.cd.has("countdown")) {
-            var t: Float = this.cd._getRatio(this.cd.key("countdown"));
+            var t: Float = this.cd.getRatio("countdown");
             this.updateEnrageEffects((0.05 + t * t) * 0.5);
         } else {
             var flag: Bool;

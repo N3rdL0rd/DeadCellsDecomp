@@ -322,7 +322,7 @@ class AnimatedPaw {
                 case 1:
                     if (this.cd.has("movingCD")) {
                         var ratio: Float;
-                        ratio = this.cd._getRatio(this.cd.key("movingCD"));
+                        ratio = this.cd.getRatio("movingCD");
                         var moveToX: Float;
                         moveToX = this.moveTo.x;
                         var anchoredPoint4: tool.FPoint;

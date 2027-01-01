@@ -7929,7 +7929,7 @@ class Mob extends Entity {
         }
         var rising: Bool = this.cd.has("risingFx") && !this.cd.hasSetS("riseFx", 0.06, false);
         if (rising) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(this.cd.key("risingFx")), null);
+            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd.getRatio("risingFx"), null);
         }
         if (this.lifeBar != null && this.lifeBar.visible) {
             if (this.affects[48].length > 0 && !this.invisibilitySuspended() || this.cd != null && this.cd.has("tempDeath")) {
@@ -7946,7 +7946,7 @@ class Mob extends Entity {
             this._level.fx.smellSmoke(this, 8650752, null);
         }
         if (this.cd.has("rising")) {
-            this.preRevealAnim(1.0 - this.cd._getRatio(this.cd.key("rising")));
+            this.preRevealAnim(1.0 - this.cd.getRatio("rising"));
         }
     }
 

@@ -331,7 +331,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             }
             hero12.tailUpdate = function(): Void {
                 if (hero12.cd.has("tail") && !hero12.cd.has("tailDelay")) {
-                    hero12._level.fx.tailLine(hero12, 44287, 0.6 * (0.1 + 0.9 * hero12.cd._getRatio(hero12.cd.key("tail"))), 3.0, null);
+                    hero12._level.fx.tailLine(hero12, 44287, 0.6 * (0.1 + 0.9 * hero12.cd.getRatio("tail")), 3.0, null);
                     return;
                 }
             };
@@ -342,7 +342,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             cd7.unset("tailDelay");
             hero13.tailUpdate = function(): Void {
                 if (hero13.cd.has("tail") && !hero13.cd.has("tailDelay")) {
-                    hero13._level.fx.tailLine(hero13, 44287, 0.8 * (0.1 + 0.9 * hero13.cd._getRatio(hero13.cd.key("tail"))), 3.0, null);
+                    hero13._level.fx.tailLine(hero13, 44287, 0.8 * (0.1 + 0.9 * hero13.cd.getRatio("tail")), 3.0, null);
                     return;
                 }
             };
@@ -678,10 +678,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function canBreakDoors(): Bool {
-        return super.isActive() && 1.0 - this.cd._getRatio(this.cd.key("active")) < 0.6;
+        return super.isActive() && 1.0 - this.cd.getRatio("active") < 0.6;
     }
 
     public override function canBreakTiles(): Bool {
-        return super.isActive() && 1.0 - this.cd._getRatio(this.cd.key("active")) < 0.8;
+        return super.isActive() && 1.0 - this.cd.getRatio("active") < 0.8;
     }
 }

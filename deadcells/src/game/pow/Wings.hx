@@ -1986,7 +1986,7 @@ class Wings extends Power {
                 itemData4 = (cast item6.getItemData());
             }
             var value13: Float = ownerDir * cast(itemData4.props.speed2, Float);
-            var value14: Float = 0.5 * (1.0 - dodgeSkill.cd._getRatio(dodgeSkill.cd.key("active")));
+            var value14: Float = 0.5 * (1.0 - dodgeSkill.cd.getRatio("active"));
             owner6.bdx = bdx + value13 * (value14 < 1.0 ? 1.0 : value14);
         }
         var cd5: tool.Cooldown = this.cd;

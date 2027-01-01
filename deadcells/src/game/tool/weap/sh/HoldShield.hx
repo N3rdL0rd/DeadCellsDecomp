@@ -76,7 +76,7 @@ class HoldShield extends tool.weap.BaseShield {
             return;
         }
         if (ratio >= 0.4 && this.owner.cd.has("holdShieldCharging") && !this.owner.cd.hasSetF("holdShieldFx", 0.03 * this.owner.cd.baseFps, false)) {
-            this.owner._level.fx.chargeCaster(this.owner, 1.0 - this.owner.cd._getRatio(this.owner.cd.key("holdShieldCharging")), 2137311);
+            this.owner._level.fx.chargeCaster(this.owner, 1.0 - this.owner.cd.getRatio("holdShieldCharging"), 2137311);
         }
         if (!this.owner.cd.has("holdShieldCharging")) {
             if (this.shieldFrames > 0.0) {

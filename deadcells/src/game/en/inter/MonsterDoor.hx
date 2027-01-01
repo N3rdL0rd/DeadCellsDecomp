@@ -503,7 +503,7 @@ class MonsterDoor extends en.inter.ZDoor {
         shadow2.x = this.circle.x + 3.0;
         shadow2.y = this.circle.y;
         if (this.cd.has("shake")) {
-            var r: Float = this.cd._getRatio(this.cd.key("shake")) * this.shakePow;
+            var r: Float = this.cd.getRatio("shake") * this.shakePow;
             if (this.cd.has("pushed")) {
                 var doorBack2: HSprite;
                 doorBack2 = this.doorBack;

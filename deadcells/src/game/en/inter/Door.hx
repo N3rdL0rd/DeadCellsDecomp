@@ -1551,7 +1551,7 @@ class Door extends en.Interactive {
         spr2.x = x;
         if (this.cd.has("shake") && !this.broken) {
             var spr3: HSprite = this.spr;
-            var x2: Float = spr3.x + Math.cos(3.14 * pr.Game.ME.ftime * 0.9 * this.cd._getRatio(this.cd.key("shake")));
+            var x2: Float = spr3.x + Math.cos(3.14 * pr.Game.ME.ftime * 0.9 * this.cd.getRatio("shake"));
             spr3.x = x2;
         }
         var face3: HSprite = this.face;

@@ -4979,7 +4979,7 @@ class Hero extends Entity {
         this.cd.unset("tailDelay");
         this.tailUpdate = function() {
         if (this.cd.has("tail") && !this.cd.has("tailDelay")) {
-            this._level.fx.tailLine(this, 16755712, 0.5 * (0.1 + 0.9 * this.cd._getRatio(this.cd.key("tail"))), 4.0, null);
+            this._level.fx.tailLine(this, 16755712, 0.5 * (0.1 + 0.9 * this.cd.getRatio("tail")), 4.0, null);
             return;
         }
     };
@@ -13853,7 +13853,7 @@ class Hero extends Entity {
                 green=Math.round(fg*255.);
                 blue=Math.round(fb*255.);
             }
-            fx2.homunculusHeadDrip(this, red << 16 | green << 8 | blue, this.cd._getRatio(this.cd.key("hDrip")));
+            fx2.homunculusHeadDrip(this, red << 16 | green << 8 | blue, this.cd.getRatio("hDrip"));
         }
         if (this.tailUpdate != null) {
             this.tailUpdate();
@@ -14900,8 +14900,8 @@ class Hero extends Entity {
             this.xr = 0.5 + this.dir * 0.1;
         }
         if (!this.controlsLocked() && this.collisionMode == CollisionMode.WallGrab && this.cd.has("wallClimbMomentum") && !this.cd.has("wallPush") && super.distToCeilCase(true) > 4.0) {
-            this.bump(0.0, -0.09 - 0.05 * this.cd._getRatio(this.cd.key("wallClimbMomentum")), null);
-            this._level.fx.wallGrabPush(this, 0.4 + 0.6 * this.cd._getRatio(this.cd.key("wallClimbMomentum")));
+            this.bump(0.0, -0.09 - 0.05 * this.cd.getRatio("wallClimbMomentum"), null);
+            this._level.fx.wallGrabPush(this, 0.4 + 0.6 * this.cd.getRatio("wallClimbMomentum"));
             var cd8: tool.Cooldown = this.cd;
             cd8.setF("wallPush", 0.2 * this.cd.baseFps, false);
             var climbPhase2: Bool = this.climbPhase;

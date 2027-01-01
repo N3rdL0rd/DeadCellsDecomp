@@ -148,7 +148,7 @@ class Skull extends en.Mob {
             }
         }
         if (this.cd.has("charging")) {
-            this._level.fx.chargeCircleToDot((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 36.0, 1.0 - this.cd._getRatio(this.cd.key("charging")), 15620369, null);
+            this._level.fx.chargeCircleToDot((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 36.0, 1.0 - this.cd.getRatio("charging"), 15620369, null);
         }
     }
 
@@ -175,7 +175,7 @@ class Skull extends en.Mob {
         @:bypassAccessor this.dir = dir;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.moveBlocked()) {
-            this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd._getRatio(this.cd.key("slow"))) * super.getMoveSpeedMul();
+            this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd.getRatio("slow")) * super.getMoveSpeedMul();
             var s: Float = 0.04 * super.getMoveSpeedMul();
             if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 > this.floatLineY + 5.0) {
                 this.dy -= s;

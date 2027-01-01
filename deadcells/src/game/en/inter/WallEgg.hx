@@ -832,11 +832,11 @@ class WallEgg extends en.Interactive {
             core23.scaleY = scaleY2;
             var spr4: HSprite = this.spr;
             var x2: Float = spr4.x;
-            var rand: Float = (this.cd.has("delayedHatch") && this.cd._getRatio(this.cd.key("delayedHatch")) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
+            var rand: Float = (this.cd.has("delayedHatch") && this.cd.getRatio("delayedHatch") <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
             spr4.x = x2 + rand;
             var spr5: HSprite = this.spr;
             var y2: Float = spr5.y;
-            var rand2: Float = (this.cd.has("delayedHatch") && this.cd._getRatio(this.cd.key("delayedHatch")) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
+            var rand2: Float = (this.cd.has("delayedHatch") && this.cd.getRatio("delayedHatch") <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
             spr5.y = y2 + rand2;
         }
         var spr6: HSprite = this.spr;

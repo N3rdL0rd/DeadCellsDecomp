@@ -242,11 +242,11 @@ class DarknessRemover extends en.Interactive {
         if (this.permanent) {
             return this.maxRadius;
         }
-        var getRatio: Float = this.cd._getRatio(this.cd.key("alive"));
+        var getRatio: Float = this.cd.getRatio("alive");
         if (en.inter.DarknessRemover.LOW_LIFE >= getRatio) {
             return en.inter.DarknessRemover.LOW_LIFE * this.maxRadius;
         }
-        return this.maxRadius * this.cd._getRatio(this.cd.key("alive"));
+        return this.maxRadius * this.cd.getRatio("alive");
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
@@ -269,7 +269,7 @@ class DarknessRemover extends en.Interactive {
         if (this.permanent) {
             return 16351007;
         }
-        var value: Float = 1.0 - this.cd._getRatio(this.cd.key("alive"));
+        var value: Float = 1.0 - this.cd.getRatio("alive");
         var red: Float = 5950668 >>> 16;
         var mixedRed: Float = red + ((16733782 >>> 16) - red) * value;
         var green: Float = 5950668 >>> 8 & 255;
@@ -283,7 +283,7 @@ class DarknessRemover extends en.Interactive {
         if (this.permanent) {
             return 15524451;
         }
-        var value: Float = 1.0 - this.cd._getRatio(this.cd.key("alive"));
+        var value: Float = 1.0 - this.cd.getRatio("alive");
         var red: Float = 6716912 >>> 16;
         var mixedRed: Float = red + ((16733782 >>> 16) - red) * value;
         var green: Float = 6716912 >>> 8 & 255;
@@ -451,7 +451,7 @@ class DarknessRemover extends en.Interactive {
                 l.l.shader.intensity = intensity * l.globalAlpha;
                 l.intensity = intensity;
             } else {
-                if (!this.permanent && this.cd._getRatio(this.cd.key("alive")) <= en.inter.DarknessRemover.LOW_LIFE) {
+                if (!this.permanent && this.cd.getRatio("alive") <= en.inter.DarknessRemover.LOW_LIFE) {
                     var intensity2: Float = this.baseLightInt * (0.85 + 0.15 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                         l.invalidateDebug = true;
                         l.l.shader.intensity = intensity2 * l.globalAlpha;

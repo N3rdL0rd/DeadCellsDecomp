@@ -521,7 +521,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var pet:en.pet.PetMob = this;        this.tailUpdate = () -> {
                     if(!(pet.cd.has("tail") && !pet.cd.has("tailDelay"))) return;
                     var fx2: Fx = pet._level.fx;
-                    var alpha: Float = 0.1 + 0.9 * pet.cd._getRatio(pet.cd.key("tail"));
+                    var alpha: Float = 0.1 + 0.9 * pet.cd.getRatio("tail");
                     fx2.tailLine(pet, col, alpha, 0.5, null);
                     return;
                 };

@@ -464,7 +464,7 @@ class BreakableGround extends en.Interactive {
         rune2.x = (this.cx + this.cwid * 0.5) * 24.0;
         rune2.y = (this.cy + 0.5) * 24.0;
         if (this.cd.has("refusal")) {
-            var r: Float = this.cd._getRatio(this.cd.key("refusal"));
+            var r: Float = this.cd.getRatio("refusal");
             var rune3: HSprite = this.rune;
             var x2: Float = rune3.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
             rune3.x = x2;

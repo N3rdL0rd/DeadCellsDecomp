@@ -74,7 +74,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
     }
 
     public override function activePostUpdate(): Void {
-        var frames: Float = 1.0 - this.cd._getRatio(this.cd.key("active"));
+        var frames: Float = 1.0 - this.cd.getRatio("active");
         var flag: Bool;
         if (frames > 0.2) {
             frames = this.cd.getF("active");
@@ -336,7 +336,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var value3: Float = heroDir2 * (value2 + 0.33 * (highestAffectValue + cast(prct, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
         var propsSpeed: Float = cast(this.skillInfos.props.speed, Float);
         var value4: Float = cast(this.skillInfos.props.speed, Float) * cast(this.skillInfos.props.pct, Float);
-        var getRatio: Float = this.cd._getRatio(this.cd.key("active"));
+        var getRatio: Float = this.cd.getRatio("active");
         this.hero.dx = value3 * ((value4 - propsSpeed) * ((1.0 - getRatio) * (1.0 - getRatio)) + propsSpeed);
         this.hero.dy = 0.0;
     }

@@ -150,7 +150,7 @@ class KingsHandBomb extends en.Interactive {
         }
         if (this.cd.has("announce") && !this.cd.hasSetS("waitFx", 0.03, false)) {
             var cy2: Int = this.cy;
-            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(this.cd.key("wait")));
+            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd.getRatio("wait"));
         }
         if ((this.cd.getF("alive")) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;

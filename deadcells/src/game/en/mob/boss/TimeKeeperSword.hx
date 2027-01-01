@@ -476,7 +476,7 @@ class TimeKeeperSword extends Entity {
             }
         }
         if (this.cd.has("suspension")) {
-            this._level.fx.warnTimeKeeperSword(this.cd._getRatio(this.cd.key("suspension")), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24), 5636087);
+            this._level.fx.warnTimeKeeperSword(this.cd.getRatio("suspension"), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24), 5636087);
         }
     }
 

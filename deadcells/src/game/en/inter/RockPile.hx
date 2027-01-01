@@ -149,19 +149,19 @@ class RockPile extends en.Interactive {
             var eE3: HSprite;
             eE3 = e.e;
             var offsetX: Float;
-            offsetX = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(this.cd.key("pileShake"));
+            offsetX = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd.getRatio("pileShake");
             eE3.x = offsetX;
             var eE4: HSprite;
             eE4 = e.e;
             var value2: Float;
-            value2 = eE4.y + Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(this.cd.key("pileShake"));
+            value2 = eE4.y + Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)) * this.cd.getRatio("pileShake");
             eE4.y = value2;
         }
         i++;
     }
     if (this.cd.has("pileShake")) {
         var spr3: HSprite = this.spr;
-        var offsetX: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 1.5) * this.cd._getRatio(this.cd.key("pileShake"));
+        var offsetX: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 1.5) * this.cd.getRatio("pileShake");
         spr3.x = offsetX;
     }
 }

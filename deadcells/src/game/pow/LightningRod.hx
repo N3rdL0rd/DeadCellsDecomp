@@ -1872,7 +1872,7 @@ class LightningRod extends Power {
         if (!this.first) {
             return;
         }
-        var t: Float = 1.0 - (1.0 - this.cd._getRatio(this.cd.key("duration")));
+        var t: Float = 1.0 - (1.0 - this.cd.getRatio("duration"));
         t = t * t * t;
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = (0.15 + 0.2 * t) * this.cd.baseFps;

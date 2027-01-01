@@ -81,10 +81,10 @@ class ShieldPylon extends en.Interactive {
         spr3.y = y1;
         if (this.cd.has("recentPylonHit")) {
             var spr4: HSprite = this.spr;
-            var x2: Float = spr4.x + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("recentPylonHit"));
+            var x2: Float = spr4.x + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd.getRatio("recentPylonHit");
             spr4.x = x2;
             var spr5: HSprite = this.spr;
-            var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("recentPylonHit"));
+            var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd.getRatio("recentPylonHit");
             spr5.y = y2;
         }
         if (!this.cd.hasSetS("shieldFx", 0.03, false)) {

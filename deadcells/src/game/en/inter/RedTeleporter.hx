@@ -500,7 +500,7 @@ class RedTeleporter extends en.Interactive {
         spr2.y += 6.0;
         if (this.cd.has("used")) {
             var spr3: HSprite = this.spr;
-            var value: Float = spr3.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("used"));
+            var value: Float = spr3.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd.getRatio("used");
             spr3.y = value;
             var rate: tool.Cooldown = this.cd;
             if (!this.cd.hasSetF("shine", (0.06 + Math.random() * 0.09) * rate.baseFps, false)) {

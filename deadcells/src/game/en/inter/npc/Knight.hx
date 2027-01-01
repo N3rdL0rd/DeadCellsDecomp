@@ -419,7 +419,7 @@ class Knight extends en.inter.Npc {
         super.postUpdate();
         if (this.cd.has("shaking")) {
             var spr: HSprite = this.spr;
-            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shaking"));
+            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd.getRatio("shaking");
             spr.x = value;
         }
         if (this.gotKilled() && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {

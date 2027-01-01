@@ -490,7 +490,7 @@ class TombstoneEntity extends Entity {
                 if (this.cd.has("hover")) {
                     var doomedMob2: en.Mob;
                     doomedMob2 = this.doomedMob;
-                    posY = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5 - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd._getRatio(this.cd.key("hover"))));
+                    posY = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5 - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd.getRatio("hover")));
                 }
                 var doomedMob4: en.Mob;
                 doomedMob4 = this.doomedMob;

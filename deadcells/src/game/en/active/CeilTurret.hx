@@ -435,10 +435,10 @@ class CeilTurret extends en.active.Turret {
         super.postUpdate();
         if (this.cd.has("shake")) {
             var spr2: HSprite = this.spr;
-            var value: Float = spr2.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shake"));
+            var value: Float = spr2.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd.getRatio("shake");
             spr2.x = value;
             var spr3: HSprite = this.spr;
-            var value2: Float = spr3.y + Math.random() * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shake"));
+            var value2: Float = spr3.y + Math.random() * (Std.random(2) * 2 - 1) * this.cd.getRatio("shake");
             spr3.y = value2;
         }
         if (!this.snapped && !this.floating) {

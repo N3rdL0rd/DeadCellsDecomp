@@ -1354,7 +1354,7 @@ class Bomber extends en.Mob {
         super.postUpdate();
         if (this.cd.has("landSquash")) {
             var spr2: HSprite = this.spr;
-            var scaled: Float = spr2.scaleY * (0.5 + 0.5 * (1.0 - this.cd._getRatio(this.cd.key("landSquash"))));
+            var scaled: Float = spr2.scaleY * (0.5 + 0.5 * (1.0 - this.cd.getRatio("landSquash")));
             spr2.scaleY = scaled;
         }
         if (this.isFlying) {

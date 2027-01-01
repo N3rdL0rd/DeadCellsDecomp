@@ -191,7 +191,7 @@ class Tornado extends Power {
                     var i: Int;
                     i = 0;
                     var n3: Int;
-                    n3 = Std.int((1.0 - (1.0 - this.cd._getRatio(this.cd.key("duration")))) * cast((cast Data.truelle.byId.get("SharkTornado") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0[1], Float)) + 1;
+                    n3 = Std.int((1.0 - (1.0 - this.cd.getRatio("duration"))) * cast((cast Data.truelle.byId.get("SharkTornado") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0[1], Float)) + 1;
                     while (i < n3) {
                         i++;
                         this.spawnShark(sharkW);

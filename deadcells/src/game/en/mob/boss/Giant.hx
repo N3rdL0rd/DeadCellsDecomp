@@ -892,7 +892,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!this.cd.hasSetS("screamShake", 0.05, false)) {
                 this.jawsOffsetX = (2.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             }
-            var rate: Float = this.cd._getRatio(this.cd.key("screaming"));
+            var rate: Float = this.cd.getRatio("screaming");
             var openHei: Int = 24;
             if (rate < 0.25) {
                 this.jawsOffsetY = rate / 0.25 * openHei;
@@ -922,7 +922,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 if (this.cd.has("spoke")) {
                     this.jawsOffsetX = 0.0;
-                    this.jawsOffsetY = 8.0 * this.cd._getRatio(this.cd.key("spoke"));
+                    this.jawsOffsetY = 8.0 * this.cd.getRatio("spoke");
                 } else {
                     if (this.lastGroundedHand != null) {
                         var openRate: Float = this.weakenedTime / 0.2;

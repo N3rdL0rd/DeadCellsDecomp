@@ -569,7 +569,7 @@ class Crusher extends en.Active {
             }
         }
         if (this.cd.has("charging")) {
-            this._level.fx.chargeCaster(this, 1.0 - this.cd._getRatio(this.cd.key("charging")), 6439167);
+            this._level.fx.chargeCaster(this, 1.0 - this.cd.getRatio("charging"), 6439167);
         }
     }
 

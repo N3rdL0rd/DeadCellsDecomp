@@ -127,7 +127,7 @@ class FlyingSwordDoor extends Entity {
             }
         }
         if (this.cd.has("shake")) {
-            var r: Float = this.cd._getRatio(this.cd.key("shake")) * this.shakePower;
+            var r: Float = this.cd.getRatio("shake") * this.shakePower;
             var spr3: HSprite = this.spr;
             var scaleX: Float = 1.0 + (0.02 + Math.random() * 0.039999999999999994) * r;
             spr3.scaleX = scaleX;

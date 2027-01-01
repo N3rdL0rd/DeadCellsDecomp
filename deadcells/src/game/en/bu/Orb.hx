@@ -75,7 +75,7 @@ class Orb extends en.Bullet {
         if (!this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
             var startColor: Int = (this.cd.has("pause") ? 16745984 : this.startColor);
             var endColor: Int = this.endColor;
-            var value: Float = 1.0 - this.cd._getRatio(this.cd.key("orbAlive"));
+            var value: Float = 1.0 - this.cd.getRatio("orbAlive");
             var red: Float = ((startColor >>> 16 : UInt));
             var mixedRed: Float = red + ((((endColor >>> 16 : UInt))) - red) * value;
             var green: Float = ((startColor >>> 8 & 255 : UInt));

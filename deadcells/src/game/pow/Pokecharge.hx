@@ -636,7 +636,7 @@ class Pokecharge extends Power {
                 target5 = this.target;
                 var target6: en.Mob;
                 target6 = this.target;
-                this.owner._level.fx.pokeCharge((target5.spr != null ? target5.spr.x : (target5.cx + target5.xr) * 24.0), (target6.spr != null ? target6.spr.y : (target6.cy + target6.yr) * 24.0) - this.target.hei * 0.5, 48.0, 1.0 - this.cd._getRatio(this.cd.key("duration")), 9684253, 14784512);
+                this.owner._level.fx.pokeCharge((target5.spr != null ? target5.spr.x : (target5.cx + target5.xr) * 24.0), (target6.spr != null ? target6.spr.y : (target6.cy + target6.yr) * 24.0) - this.target.hei * 0.5, 48.0, 1.0 - this.cd.getRatio("duration"), 9684253, 14784512);
             }
         }
     }

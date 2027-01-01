@@ -93,7 +93,7 @@ class HeroDeadCorpse extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("consummation")) {
-            var r: Float = this.cd._getRatio(this.cd.key("consummation"));
+            var r: Float = this.cd.getRatio("consummation");
             if (r > 0.1 && !this.cd.hasSetF("fxConsume", 1.0, false)) {
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);

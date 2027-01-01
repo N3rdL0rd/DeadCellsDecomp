@@ -305,7 +305,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     public override function get_headY(): Float {
         if (this.cd != null) {
             if (this.cd.has("resurrectDelay")) {
-                return (this.cy + this.yr) * 24.0 - this.hei * (1.0 - this.cd._getRatio(this.cd.key("resurrectDelay")));
+                return (this.cy + this.yr) * 24.0 - this.hei * (1.0 - this.cd.getRatio("resurrectDelay"));
             }
             return (this.cy + this.yr) * 24.0 - this.hei + Math.cos(pr.Game.ME.ftime * 0.03 * Math.PI * this.flameBobSpeed) * this.bobDist;
         }
@@ -379,7 +379,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var _assetsTile: tool.FxTileCache;
                 _assetsTile = Assets.fxTile;
                 var getRatio: Float;
-                getRatio = this.cd._getRatio(this.cd.key("resurrectDelay"));
+                getRatio = this.cd.getRatio("resurrectDelay");
                 var color: Int;
                 color = 12993279;
                 var clamp: ((Float, Float, Float) -> Float);

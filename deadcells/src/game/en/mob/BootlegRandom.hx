@@ -262,7 +262,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
             this.soulHead.setPosPixel(this.get_headX() + this.dir * 2, this.get_headY() - 2.0);
         }
         if (this.cd.has("risingFx") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(this.cd.key("risingFx")), null);
+            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd.getRatio("risingFx"), null);
         }
     }
 

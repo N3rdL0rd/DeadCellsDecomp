@@ -211,7 +211,7 @@ class PetMob extends en.Mob {
             this.tailUpdate = () -> {
         if (self.cd.has("tail") && !self.cd.has("tailDelay")) {
             var fx2: Fx = self._level.fx;
-            var alpha: Float = 0.1 + 0.9 * self.cd._getRatio(self.cd.key("tail"));
+            var alpha: Float = 0.1 + 0.9 * self.cd.getRatio("tail");
             fx2.tailLine(self, flesh, alpha, 0.5, null);
             return;
         }

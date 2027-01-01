@@ -64,7 +64,7 @@ class Spawnling extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("poping")) {
-            var r: Float = 1.0 - this.cd._getRatio(this.cd.key("poping"));
+            var r: Float = 1.0 - this.cd.getRatio("poping");
             this.spr.alpha = 0.5 + 0.5 * r;
             var spr2: HSprite = this.spr;
             spr2.scaleX = this.sprScaleX * this.dir * (0.5 + 0.5 * r);
