@@ -4,7 +4,7 @@ package tool;
 import level.LevelAudio;
 import level.LevelAudio.Event;
 import level.LevelMap;
-import libs.Cooldown as Pkg_libs_Cooldown;
+import libs.Cooldown as BaseCooldown;
 import libs.Cooldown.CdInst;
 import libs.Process;
 import libs.heaps.slib.SpriteLib;
@@ -379,7 +379,7 @@ class HookChainTimeKeeper extends Process {
                         } else {
                             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.wx, this.wy, null, null, null);
                             this.cd.unset("extending");
-                            var cd3: Pkg_libs_Cooldown = this.cd;
+                            var cd3: BaseCooldown = this.cd;
                             cd3.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
                             this.wx = this.lastWx;
                             this.wy = this.lastWy;
@@ -408,7 +408,7 @@ class HookChainTimeKeeper extends Process {
                     this.owner._level.fx.hookedMult(this, true);
                     this.wx = this.hooked.getFootX();
                     this.wy = this.hooked.getCenterY();
-                    var cd4: Pkg_libs_Cooldown = this.cd;
+                    var cd4: BaseCooldown = this.cd;
                     cd4.setF("maintaining", 0.4 * this.cd.baseFps, true, null);
                 } else {
                     var levelMap: LevelMap = this.owner._level.map;
@@ -420,13 +420,13 @@ class HookChainTimeKeeper extends Process {
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;
                         this.owner._level.fx.hookedMult(this, false);
-                        var cd5: Pkg_libs_Cooldown = this.cd;
+                        var cd5: BaseCooldown = this.cd;
                         cd5.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     } else {
                         this.oscil = 0.6;
                         this.onReachNothing();
                         this.owner._level.fx.hookTensionMult(this);
-                        var cd6: Pkg_libs_Cooldown = this.cd;
+                        var cd6: BaseCooldown = this.cd;
                         cd6.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     }
                 }
@@ -434,7 +434,7 @@ class HookChainTimeKeeper extends Process {
             }
         } else {
             if (!this.cd.has("maintaining") && this.canRetract) {
-                var cd8: Pkg_libs_Cooldown = this.cd;
+                var cd8: BaseCooldown = this.cd;
                 var value8: Float = 99999.0 * this.cd.baseFps;
                 var flag5: Bool;
                 if (cd8.has("retract")) {
@@ -611,7 +611,7 @@ class HookChainTimeKeeper extends Process {
         }
         var flag: Bool;
         if (this.cd.has("extending")) {
-            var cd2: Pkg_libs_Cooldown = this.cd;
+            var cd2: BaseCooldown = this.cd;
             var value8: Float = 0.02 * this.cd.baseFps;
             var flag2: Bool;
             if (cd2.has("onionTrail")) {

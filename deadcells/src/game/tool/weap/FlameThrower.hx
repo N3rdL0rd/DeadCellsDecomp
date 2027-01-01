@@ -4,7 +4,7 @@ package tool.weap;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import light.PointLight;
-import shader.PointLight as Pkg_shader_PointLight;
+import shader.PointLight as PointLightShader;
 import tool.Weapon;
 import en.Active;
 
@@ -72,7 +72,7 @@ class FlameThrower extends tool.Weapon {
             var target: Float = 2.0 + Math.random();
             l3.shader.intensity = cur + (target - this.l.shader.intensity) * 0.2;
         } else {
-            var lShader: Pkg_shader_PointLight = this.l.shader;
+            var lShader: PointLightShader = this.l.shader;
             lShader.intensity *= 0.9;
         }
     }

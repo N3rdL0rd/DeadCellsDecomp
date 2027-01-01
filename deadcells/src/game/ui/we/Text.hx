@@ -2,11 +2,11 @@
 package ui.we;
 
 import ui.Window;
-import ui.Text as Pkg_ui_Text;
+import ui.Text as UiText;
 import ui.WindowElement;
 
 class Text extends WindowElement {
-    public var tf: Pkg_ui_Text;
+    public var tf: UiText;
 
     public function new(w: Window, str: String, col: Null<Int> = 16777215, big: Null<Bool> = false) {
         super(w);
@@ -17,7 +17,7 @@ class Text extends WindowElement {
     public override function beforeReflow(): Void {
         super.beforeReflow();
         this.tf.onResize();
-        var tf2: Pkg_ui_Text = this.tf;
+        var tf2: UiText = this.tf;
         var win: Window = this.win;
         tf2.maxWidthWanted = Std.int(win.uMaxWid * win.pixelScale);
         tf2.onResize();

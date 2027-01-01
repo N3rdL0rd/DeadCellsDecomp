@@ -11,7 +11,7 @@ import libs.misc.Tweenie.Tween;
 import ui.ControlIcon;
 import ui.ControlLabel;
 import ui.FlowBox;
-import ui.Process as Pkg_ui_Process;
+import ui.Process as UiProcess;
 import ui.Text;
 
 import ui.BossCell;
@@ -27,7 +27,7 @@ typedef BossRuneCell = {
     var varY: Float;
 }
 
-class ToolTipBossRune extends Pkg_ui_Process {
+class ToolTipBossRune extends UiProcess {
     public var sbr: en.inter.SwitchBossRune;
     public var fb: FlowBox;
     public var oldFb: FlowBox;

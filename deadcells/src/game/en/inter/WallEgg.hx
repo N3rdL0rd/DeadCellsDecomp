@@ -2,7 +2,7 @@
 package en.inter;
 
 import level.LevelMap;
-import level.LevelTypes.Mob as Pkg_level_LevelTypes_Mob;
+import level.LevelTypes.Mob;
 import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
@@ -24,9 +24,9 @@ class WallEgg extends en.Interactive {
     public var gibs: Array<EggGib>;
     public var veins: Array<HSprite>;
     public var core2: HSprite;
-    @:s public var mobData: Pkg_level_LevelTypes_Mob;
+    @:s public var mobData: Mob;
 
-    public function new(l: pr.Level, cx: Int, cy: Int, m: Pkg_level_LevelTypes_Mob) {
+    public function new(l: pr.Level, cx: Int, cy: Int, m: Mob) {
         super(l, cx, cy);
         this.mobData = m;
         this.hei = 26.400000000000002;

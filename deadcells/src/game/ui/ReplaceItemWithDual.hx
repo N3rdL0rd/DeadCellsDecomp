@@ -2,7 +2,7 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -526,7 +526,7 @@ class ReplaceItemWithDual extends Process {
         var arrowRightY: Float = self.arrowRight.y;
         circleRight.x = arrowRightX;
         circleRight.y = arrowRightY;
-        self.createChildProcess(function(cp: Pkg_libs_Process): Void {
+        self.createChildProcess(function(cp: BaseProcess): Void {
             var centerFactorX: HSprite = circleLeft;
             centerFactorX.alpha -= 0.075 * self.tmod;
             var circleRight2: HSprite = circleRight;
@@ -552,7 +552,7 @@ class ReplaceItemWithDual extends Process {
             } else {
                 cp.destroyed = true;
             }
-        }, function(cp: Pkg_libs_Process): Void {
+        }, function(cp: BaseProcess): Void {
             if (circleLeft != null && circleLeft.parent != null) {
                 circleLeft.parent.removeChild(circleLeft);
             }

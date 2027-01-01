@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -26,7 +26,7 @@ class LogManager extends Process {
     public var tauntWrapper: h2d.Object;
     public var cm: Cinematic;
 
-    public function new(p: Pkg_libs_Process) {
+    public function new(p: BaseProcess) {
         super(p);
         this.cm = new Cinematic(60);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);

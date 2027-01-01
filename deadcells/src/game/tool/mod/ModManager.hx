@@ -5,7 +5,7 @@ import steam.UID.UID;
 import steam.ugc.Item;
 import steam.ugc.Query;
 import tool.WorkshopManager.ModSettings;
-import steam.ugc.Query.Result as Pkg_steam_ugc_Query_Result;
+import steam.ugc.Query.Result;
 
 class ModManager {
     public static var instance: tool.mod.ModManager;
@@ -84,7 +84,7 @@ class ModManager {
             query.send((b) -> {
                 if (b && this.modStates != null) {
                     for (i in 0...query.resultsReturned) {
-                        var result: Pkg_steam_ugc_Query_Result = query.getResult(i);
+                        var result: Result = query.getResult(i);
                         var bShouldWarn: Bool = true;
                         if (result != null && result.keyValueTags != null) {
                             var modIndex: Int = 0;

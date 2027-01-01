@@ -5,7 +5,7 @@ import level.LevelGen.SeedErrorException;
 import libs.GitVersion;
 import libs.heaps.GamePad;
 import steam.Api;
-import steam.User as Pkg_steam_User;
+import steam.User as SteamUser;
 
 typedef LevelReport = {
     var current: Bool;
@@ -323,7 +323,7 @@ class ErrorHandler {
         } catch (var1:Dynamic) {
         }
         try {
-            var u: Pkg_steam_User = Api.getUser();
+            var u: SteamUser = Api.getUser();
             obj.steam = { lang: Api.getCurrentGameLanguage() };
             var activeMods: Array<haxe.Int64> = ([] : Array<haxe.Int64>);
             tool.mod.ModManager.instance.retrieveActivatedModsIDs(activeMods);

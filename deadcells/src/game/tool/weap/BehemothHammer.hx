@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.LevelMap;
 import level.Platform;
-import libs.Cooldown as Pkg_libs_Cooldown;
+import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -128,8 +128,8 @@ class BehemothHammer extends tool.Weapon {
 
     public function dynamicChargeExecute(): Void {
         this.owner.lockControlFromSkill(super.get_curSkillInf().lockCtrlAfter);
-        var cd2: Pkg_libs_Cooldown = super.get_curSkill().cd;
-        var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
+        var cd2: Cooldown = super.get_curSkill().cd;
+        var cd3: Cooldown = super.get_curSkill().cd;
         cd2.setF("execute", super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, true, null);
         var getCdObject: CdInst = super.get_curSkill().cd._getCdObject(524288000);
         if (getCdObject == null) {

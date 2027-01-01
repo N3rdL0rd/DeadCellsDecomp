@@ -3,7 +3,7 @@ package ui;
 
 import ui.OptionsBase;
 import pr.TitleScreen;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -65,9 +65,9 @@ class AssistMode extends OptionsBase {
         this.title.text = Lang.t._("U29_ASSIST_MODE");
         var localBG: h2d.Graphics = super.createScroller(0.0);
         var scrollerFlow: h2d.Flow = this.scrollerFlow;
-        var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+        var customStageWidth: Int = BaseProcess.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+            customStageWidth = BaseProcess.CUSTOM_STAGE_WIDTH;
         } else {
             customStageWidth = hxd.Window.getInstance().width;
         }
@@ -308,7 +308,7 @@ class AssistMode extends OptionsBase {
         this.destroyed = true;
         Main.ME.options.save();
         this.applyChanges();
-        Pkg_libs_Process.resizeAll();
+        BaseProcess.resizeAll();
         var titleScreen: TitleScreen = TitleScreen.ME;
         if (this.pauseUI != null) {
             if (!this.fromOption) {

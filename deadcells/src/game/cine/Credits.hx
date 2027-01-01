@@ -4,7 +4,6 @@ package cine;
 import ui.Text;
 
 import achievements.EAchievement;
-import cine.Credits.Section as Pkg_cine_Credits_Section;
 import cine.EndRunKind;
 import libs.Delayer;
 import libs.Process;
@@ -195,9 +194,9 @@ class Credits extends GameCinematic {
     public var bg: h2d.Graphics;
     public var fg: h2d.Graphics;
     public var cont: h2d.Object;
-    public var fadeSections: Array<Pkg_cine_Credits_Section>;
-    public var activeSections: Array<Pkg_cine_Credits_Section>;
-    public var lastFadeSection: Pkg_cine_Credits_Section;
+    public var fadeSections: Array<Section>;
+    public var activeSections: Array<Section>;
+    public var lastFadeSection: Section;
     public var bullshitCredits: Bool;
     public var waitAndStop: Bool;
     public var roleDeck: RandDeck<String>;
@@ -333,8 +332,8 @@ class Credits extends GameCinematic {
     }
 
     public function createSections(): Void {
-        this.activeSections = ([] : Array<Pkg_cine_Credits_Section>);
-        this.fadeSections = ([] : Array<Pkg_cine_Credits_Section>);
+        this.activeSections = ([] : Array<Section>);
+        this.fadeSections = ([] : Array<Section>);
         this.createKatanaZeroEasterEgg(this.fadeSections);
         this.createMotionTwinSections(this.fadeSections);
         this.createMusic(this.fadeSections);
@@ -348,30 +347,30 @@ class Credits extends GameCinematic {
         }
     }
 
-    public function createKatanaZeroEasterEgg(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
+    public function createKatanaZeroEasterEgg(fadeSections: Array<Section>): Void {
         if (pr.Game.ME.hero != null && pr.Game.ME.hero.hasSkin(null, "KatanaZero")) {
-            var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+            var s: Section = new Section();
             s.addName(null, Lang.t._("U32_KATANA_YES_SHOULD_WORK"));
             fadeSections.push(s);
             return;
         }
     }
 
-    public function createMotionTwinSections(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
+    public function createMotionTwinSections(fadeSections: Array<Section>): Void {
         this.createMT_Title(fadeSections);
         this.createMT_Artists(fadeSections);
         this.createMT_Progs(fadeSections);
     }
 
-    public function createMT_Title(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createMT_Title(fadeSections: Array<Section>): Void {
+        var s: Section = new Section();
         s.addName("A game by", null);
         s.addTitle("Motion Twin");
         fadeSections.push(s);
     }
 
-    public function createMT_Artists(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createMT_Artists(fadeSections: Array<Section>): Void {
+        var s: Section = new Section();
         s.addTitle("Artists");
         s.addName("Gwenaël \"Gwenichou\" Massé", null);
         s.addName("Noémie \"Grouny\" Szmrzsik-Cohard", null);
@@ -379,8 +378,8 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createMT_Progs(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createMT_Progs(fadeSections: Array<Section>): Void {
+        var s: Section = new Section();
         s.addTitle("Programmers");
         s.addName("Sébastien \"deepnight\" Bénard", null);
         s.addName("Mathieu \"Looping\" Capdegelle", null);
@@ -390,15 +389,15 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createMusic(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createMusic(fadeSections: Array<Section>): Void {
+        var s: Section = new Section();
         s.addTitle("Music and Sound Effects");
         s.addName("Yoann \"Valmont\" Laulan", null);
         s.addName("Thomas \"RaisetheDead\" Chastagnol", null);
         fadeSections.push(s);
     }
 
-    public function createPagedSections<T>(fadeSections: Array<Pkg_cine_Credits_Section>, allEntries: Array<T>, createSectionFunc: ((Array<Pkg_cine_Credits_Section>, Array<T>) -> Void), targetEntriesPerPageNumber: Int): Void {
+    public function createPagedSections<T>(fadeSections: Array<Section>, allEntries: Array<T>, createSectionFunc: ((Array<Section>, Array<T>) -> Void), targetEntriesPerPageNumber: Int): Void {
         var nbPages: Int = Math.ceil(allEntries.length * (1.0 / targetEntriesPerPageNumber));
         var nbEntriesPerPage: Int = Math.ceil(allEntries.length / nbPages);
         for (i in 0...nbPages) {
@@ -411,8 +410,8 @@ class Credits extends GameCinematic {
         }
     }
 
-    public function createEESection(fadeSections: Array<Pkg_cine_Credits_Section>, names: Array<String>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createEESection(fadeSections: Array<Section>, names: Array<String>): Void {
+        var s: Section = new Section();
         s.addName("And also by", null);
         s.addTitle("Evil Empire");
         for (name in names) {
@@ -421,12 +420,12 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createEE(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
+    public function createEE(fadeSections: Array<Section>): Void {
         this.createPagedSections(fadeSections, ((["Valentin \"Valeze\" Betrancourt --- Gameplay Programmer", "Joan \"Noja\" Blachère --- Creative Director", "Maxime \"Mante\" Bonin --- Artist", "Marcus \"Solecenso\" Bourguet --- Level Designer", "Sébastien \"Kelda\" Butor --- Gameplay Programmer", "Kévin \"MrTitoo\" Cadars --- Artist", "Marine \"CatLady\" Cario --- Associate Producer", "Alexandre \"RedFox\" Chamoy --- Producer", "Damien \"clerg0\" Clergeaud --- Gameplay Programmer", "Suzanne \"Niwuka\" Dang --- Artist", "Arthur \"Tapmol\" Décamp --- Game Designer", "Marc \"Teddy Beer\" Descourtis --- Engine Programmer", "Guillaume \"Bibu\" Dor --- Tools Programmer", "Yoann \"TurboPleutre\" D’Orlandi --- Artist", "Sophie \"Dabbing Unicorn\" Dosiere --- HR Manager", "Bérenger \"Monsieur Mit\" Dupré --- Brand Manager", "Dylan \"Zeug\" Eurlings --- Artist", "Steve \"Buzzard\" Filby --- CEO", "Adrien \"MadEwink\" Floriant --- Gameplay Programmer", "Sébastien \"Gatlink\" Gatty --- Gameplay Programmer", "Matt \"matt_ee\" Houghton --- Marketing", "Corentin \"Amae\" Jacolot --- QA", "Iliyas \"poppij\" Jorio --- Tools Programmer", "Jérémie \"Early Melon\" Klemke --- Gameplay Programmer", "Uriel \"Fog Ryû\" Lacroix --- Artist", "Benjamin \"indie_Ben\" Laulan --- COO", "Théophile \"LapinLambda\" Lecroart --- Artist", "Steve \"Annecy\" Lejeune --- Video Marketing Specialist", "Léandre \"Youkool\" Le Polles--Potin --- Gameplay Programmer", "Autumn \"Bugsy\" Mackey --- QA & Release Manager", "Dyn \"Midnight\" Mordache --- Artist", "Aurélien \"Nucreum\" Nicoleau --- Game Designer", "Madeline \"VoLo\" Panak --- Assistant QA", "Nolwenn \"BAFRATOR\" Petereau --- Artist", "Thomas \"Kiroukou\" Pfeiffer --- CTO", "Orso \"Orsopidou\" Philipponnat --- Gameplay Programmer", "Guillaume \"Oriik\" Quiniou --- Tools Programmer", "Aurore \"Goupil\" Solé --- Artist", "Maxime \"Maxime Taisant\" Taisant --- Gameplay Programmer", "Dylan \"DxW\" Walker --- Artist", "Xin \"XYZ\" Yang --- Junior Marketing Specialist"])), this.createEESection, 18);
         this.addEECustomHead(fadeSections[fadeSections.length - 1]);
     }
 
-    public function addEECustomHead(lastEESection: Pkg_cine_Credits_Section): Void {
+    public function addEECustomHead(lastEESection: Section): Void {
         if (pr.Game.ME == null) {
             return;
         }
@@ -441,8 +440,8 @@ class Credits extends GameCinematic {
         };
     }
 
-    public function createSpecialThanks(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createSpecialThanks(fadeSections: Array<Section>): Void {
+        var s: Section = new Section();
         s.addTitle("Special Thanks");
         s.addName("Jérémy Vitry", null);
         s.addName("Alexis Rives", null);
@@ -453,8 +452,8 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createLocalization(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createLocalization(fadeSections: Array<Section>): Void {
+        var s: Section = new Section();
         s.addTitle("Localization");
         s.addName("French and English versions by", null);
         s.addName("Evil Empire", null);
@@ -473,8 +472,8 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createLegalMentionSection(fadeSections: Array<Pkg_cine_Credits_Section>, mentions: Array<LegalMention>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createLegalMentionSection(fadeSections: Array<Section>, mentions: Array<LegalMention>): Void {
+        var s: Section = new Section();
         var lastLine: String = "and trade and service marks are the property of";
         for (mention in mentions) {
             s.addName('${mention.gameName} and the ${mention.characterName} character are the copyrighted property of', null);
@@ -489,7 +488,7 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createLegalMentions(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
+    public function createLegalMentions(fadeSections: Array<Section>): Void {
         var nativeArray = new hl.NativeArray<LegalMention>(13);
         nativeArray[0] = cast { gameName: "Hyper Light Drifter", characterName: "Drifter", companyName: "Heart Machine Inc." };
         nativeArray[1] = cast { gameName: "Hollow Knight", characterName: "Knight", companyName: "Team Cherry Inc." };
@@ -507,33 +506,33 @@ class Credits extends GameCinematic {
         this.createPagedSections(fadeSections, ((cast hl.types.ArrayObj.alloc(nativeArray))), this.createLegalMentionSection, 5);
     }
 
-    public function createPurpleBullshit(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createPurpleBullshit(fadeSections: Array<Section>): Void {
+        var s: Section = new Section();
         s.addTitle("Cast");
         fadeSections.push(s);
-        s = new Pkg_cine_Credits_Section();
+        s = new Section();
         s.addTitle("DRACULA");
         s.addName("CHRISTOPHER BEE", null);
         fadeSections.push(s);
-        s = new Pkg_cine_Credits_Section();
+        s = new Section();
         s.addTitle("DEATH");
         s.addName("BELO LUGOSI", null);
         fadeSections.push(s);
-        s = new Pkg_cine_Credits_Section();
+        s = new Section();
         s.addTitle("MEDUSA");
         s.addName("BARBER SHERRY", null);
         fadeSections.push(s);
-        s = new Pkg_cine_Credits_Section();
+        s = new Section();
         s.addTitle("VAMPIRE BAT");
         s.addName("MIX SCHRECKS", null);
         fadeSections.push(s);
-        s = new Pkg_cine_Credits_Section();
+        s = new Section();
         s.addTitle("FISH MAN");
         s.addName("GREEN STRANGER", null);
         s.addTitle("ARMOR");
         s.addName("CAFEBAR READ", null);
         fadeSections.push(s);
-        s = new Pkg_cine_Credits_Section();
+        s = new Section();
         s.addTitle("SKELETON");
         s.addName("ANDRE MORAL", null);
         s.addTitle("ZOMBIE");
@@ -541,8 +540,8 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createKonami(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var konamiSection: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
+    public function createKonami(fadeSections: Array<Section>): Void {
+        var konamiSection: Section = new Section();
         konamiSection.addTitle("Return to Castlevania");
         konamiSection.addName("©2023 Konami Digital Entertainment", null);
         konamiSection.addHSpace();
@@ -581,7 +580,7 @@ class Credits extends GameCinematic {
 
     public function nextFadeSection(): Bool {
         if (this.lastFadeSection != null) {
-            var lastFadeSection: Pkg_cine_Credits_Section = this.lastFadeSection;
+            var lastFadeSection: Section = this.lastFadeSection;
             if (lastFadeSection != null && lastFadeSection.parent != null) {
                 lastFadeSection.parent.removeChild(lastFadeSection);
             }
@@ -590,7 +589,7 @@ class Credits extends GameCinematic {
                 this.lastFadeSection.onDisplayEnd();
             }
         }
-        var s: Pkg_cine_Credits_Section = this.fadeSections.shift();
+        var s: Section = this.fadeSections.shift();
         if (s == null) {
             return false;
         }
@@ -618,7 +617,7 @@ class Credits extends GameCinematic {
 
     public function startBullshitSections(): Void {
         this.bullshitCredits = true;
-        var s: Pkg_cine_Credits_Section = this.createRandomSection(true, false);
+        var s: Section = this.createRandomSection(true, false);
         var customStageHeight: Int = h();
         s.y = customStageHeight;
         this.activeSections.push(s);
@@ -634,10 +633,10 @@ class Credits extends GameCinematic {
         }
         if (this.bullshitCredits) {
             var step: Float = this.tmod;
-            var gc: Array<Pkg_cine_Credits_Section> = ([] : Array<Pkg_cine_Credits_Section>);
+            var gc: Array<Section> = ([] : Array<Section>);
             var lastY: Float = 0.0;
-            var s: Pkg_cine_Credits_Section;
-            var s2: Pkg_cine_Credits_Section;
+            var s: Section;
+            var s2: Section;
             for (s2 in this.activeSections) {
                 s = s2;
                 s.y = s.y - step;
@@ -647,7 +646,7 @@ class Credits extends GameCinematic {
                     gc.push(s);
                 }
             }
-            var s3: Pkg_cine_Credits_Section;
+            var s3: Section;
             for (s3 in gc) {
                 s = s3;
                 this.activeSections.remove(s);
@@ -714,8 +713,8 @@ class Credits extends GameCinematic {
         return full;
     }
 
-    public function createRandomSection(first: Bool, lastWasBig: Bool): Pkg_cine_Credits_Section {
-        var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section(true, lastWasBig);
+    public function createRandomSection(first: Bool, lastWasBig: Bool): Section {
+        var s: Section = new Section(true, lastWasBig);
         if (first) {
             s.addTitle("Cast");
         }

@@ -2,8 +2,7 @@
 package ui;
 
 import tool.GameAction;
-import ui.OptionsBase as Pkg_libs_Cooldown_OptionsBase;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 
 import libs.data.GetText;
 import libs.heaps.slib.SpriteLib;
@@ -20,7 +19,6 @@ import shader.slider.ColorValSlider;
 import steam.Api;
 import ui.BG;
 import ui.ControlIcon;
-import ui.OptionsBase.OptionWidget as Pkg_ui_OptionsBase_OptionWidget;
 import ui.OptionsSection;
 import ui.Pause;
 import ui.Process;
@@ -37,7 +35,7 @@ typedef KeyboardWidget = {
 }
 
 class OptionWidget extends h2d.Flow {
-    public var options: Pkg_libs_Cooldown_OptionsBase;
+    public var options: OptionsBase;
     public var onValidate: (Void -> Void);
     public var onUpdate: (Void -> Void);
     public var isSlider: Bool;
@@ -47,7 +45,7 @@ class OptionWidget extends h2d.Flow {
     public var refreshIcon: (Void -> Void);
     public var needResize: Bool;
 
-    public function new(opt: Pkg_libs_Cooldown_OptionsBase, parent: h2d.Object) {
+    public function new(opt: OptionsBase, parent: h2d.Object) {
         this.needResize = false;
         super(parent);
         this.options = opt;
@@ -94,7 +92,7 @@ class OptionsBase extends Process {
     public var scrollerFlow: h2d.Flow;
     public var curSection: OptionsSection;
     public var mainSection: OptionsSection;
-    public var widgets: Array<Pkg_ui_OptionsBase_OptionWidget>;
+    public var widgets: Array<OptionWidget>;
     public var widgetsHorizontal: Bool;
     public var curWidgetId: Int;
     public var curMainMenuId: Int;
@@ -133,7 +131,7 @@ class OptionsBase extends Process {
         this.pressText.text = pressTxt;
         this.pressText.visible = false;
         this.root.addChildAt(this.pressText, 5);
-        this.widgets = ([] : Array<Pkg_ui_OptionsBase_OptionWidget>);
+        this.widgets = ([] : Array<OptionWidget>);
         this.curMainMenuId = 0;
         this.onResize();
     }
@@ -182,7 +180,7 @@ class OptionsBase extends Process {
         var comingFromChild: Bool = this.curSection == this.mainSection || this.curSection == OptionsSection.S_Sound && (oldSection == OptionsSection.S_Music || oldSection == OptionsSection.S_SfxVol || oldSection == OptionsSection.S_SfxAdv) || oldSection == OptionsSection.S_KeyboardRebind || oldSection == OptionsSection.S_GamepadRebind;
         if (isNewSection) {
             var oldFlow: h2d.Flow = this.mainFlow;
-            var oldWidgets: Array<Pkg_ui_OptionsBase_OptionWidget> = cast this.widgets.copy();
+            var oldWidgets: Array<OptionWidget> = cast this.widgets.copy();
             this.controller.manualLock = true;
             for (ow in oldWidgets) {
                 if (ow.interactive != null) {
@@ -191,7 +189,7 @@ class OptionsBase extends Process {
                 }
             }
             this.tw.createMs(oldFlow.x, oldFlow.x + w() * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0).onEnd = () -> {
-        var ow: Pkg_ui_OptionsBase_OptionWidget;
+        var ow: OptionWidget;
         if (oldFlow != null && oldFlow.parent != null) {
             oldFlow.parent.removeChild(oldFlow);
         }
@@ -273,7 +271,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str3;
         }
         mainFlow6.verticalSpacing = Std.int(cast(v06, Float) * this.pixelScale);
-        this.widgets = ([] : Array<Pkg_ui_OptionsBase_OptionWidget>);
+        this.widgets = ([] : Array<OptionWidget>);
         this.widgetsHorizontal = false;
         this.buildCurSection();
         this.mainFlow.reflow();
@@ -388,7 +386,7 @@ class OptionsBase extends Process {
         if (id < 0) {
             id = this.widgets.length - 1;
         }
-        var prevWid: Pkg_ui_OptionsBase_OptionWidget = this.widgets[this.curWidgetId];
+        var prevWid: OptionWidget = this.widgets[this.curWidgetId];
         this.curWidgetId = id;
         if (prevWid != this.widgets[this.curWidgetId]) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -439,8 +437,8 @@ class OptionsBase extends Process {
         }
     }
 
-    public function updateSelectionPos(instant: Bool, prevWid: Pkg_ui_OptionsBase_OptionWidget): Void {
-        var widgets: Array<Pkg_ui_OptionsBase_OptionWidget> = cast this.widgets;
+    public function updateSelectionPos(instant: Bool, prevWid: OptionWidget): Void {
+        var widgets: Array<OptionWidget> = cast this.widgets;
         if (widgets[this.curWidgetId].isInScroller && this.selection.parent != this.scrollerFlow) {
             var selection2: HSprite = this.selection;
             if (selection2 != null && selection2.parent != null) {
@@ -474,7 +472,7 @@ class OptionsBase extends Process {
         var str2: String;
         var libGroup2: LibGroup;
         var frameData: FrameData;
-        var optionsBase_OptionWidgets: Array<Pkg_ui_OptionsBase_OptionWidget>;
+        var optionsBase_OptionWidgets: Array<OptionWidget>;
         var n: Int;
         var selection: HSprite;
         var pivot: SpritePivot;
@@ -645,8 +643,8 @@ class OptionsBase extends Process {
         line.scaleY = pixelScale;
     }
 
-    public function addSimpleWidget(mainStr: String, subStr: String, onVal: (Void -> Void), offsetX: Int = 0, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
+    public function addSimpleWidget(mainStr: String, subStr: String, onVal: (Void -> Void), offsetX: Int = 0, parentFlow: h2d.Flow): OptionWidget {
+        var ow: OptionWidget = new OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
         ow.onValidate = function() {
@@ -686,11 +684,11 @@ class OptionsBase extends Process {
         return ow;
     }
 
-    public function addToggleWidget(mainStr: String, subStr: String, onVal: (Void -> Bool), defaultValue: Bool = true, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
+    public function addToggleWidget(mainStr: String, subStr: String, onVal: (Void -> Bool), defaultValue: Bool = true, parentFlow: h2d.Flow): OptionWidget {
         var customStageWidth: Int;
         var customStageWidth2: Int;
         var iPoint: h2d.col.IPoint;
-        var ow = new Pkg_ui_OptionsBase_OptionWidget(this, parentFlow == null ? this.mainFlow : parentFlow);
+        var ow = new OptionWidget(this, parentFlow == null ? this.mainFlow : parentFlow);
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
         var bmp: HSprite = Assets.ui.h_get((defaultValue ? "checkOn" : "checkOff"), ow);
@@ -850,8 +848,8 @@ class OptionsBase extends Process {
         return ow;
     }
 
-    public function addRadioWidget(mainStr: String, subStr: String, onVal: (Void -> Void), defaultValue: Bool = true, scrollerFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (scrollerFlow != null ? scrollerFlow : this.mainFlow));
+    public function addRadioWidget(mainStr: String, subStr: String, onVal: (Void -> Void), defaultValue: Bool = true, scrollerFlow: h2d.Flow): OptionWidget {
+        var ow: OptionWidget = new OptionWidget(this, (scrollerFlow != null ? scrollerFlow : this.mainFlow));
         ow.isInScroller = scrollerFlow != null;
         this.widgets.push(ow);
         var bmp: h2d.Bitmap = Assets.ui.getBitmap((defaultValue ? "radioButtonOn" : "radioButtonOff"), ow);
@@ -892,7 +890,7 @@ class OptionsBase extends Process {
     }
 
     public function addRadioLangWidget(f: h2d.Flow, label: String, val: String, disabled: Null<Bool>, charset: String): Void {
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
+        var ow: OptionWidget = new OptionWidget(this, f);
         ow.isInScroller = true;
         this.widgets.push(ow);
         var bmp: h2d.Bitmap = Assets.ui.getBitmap((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), ow);
@@ -933,7 +931,7 @@ class OptionsBase extends Process {
     }
 
     public function addGamepadWidget(f: h2d.Flow, str: String, action: Int): Void {
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
+        var ow: OptionWidget = new OptionWidget(this, f);
         ow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         ow.selectionIsMiddle = true;
         ow.isInScroller = true;
@@ -1046,7 +1044,7 @@ class OptionsBase extends Process {
     }
 
     public function addKeyboardWidget(f: h2d.Flow, cbmp: h2d.Mask, str: String, action: Int): Void {
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
+        var ow: OptionWidget = new OptionWidget(this, f);
         ow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         ow.enableInteractive = false;
         ow.isInScroller = true;
@@ -1081,8 +1079,8 @@ class OptionsBase extends Process {
                 var curSubKeyboard: Int;
                 var index: Int;
                 if (!this.cd.has("waitingForMapping")) {
-                    var ow2: Pkg_ui_OptionsBase_OptionWidget = ow;
-                    var widget: Pkg_ui_OptionsBase_OptionWidget = this.widgets[this.curWidgetId];
+                    var ow2: OptionWidget = ow;
+                    var widget: OptionWidget = this.widgets[this.curWidgetId];
                     if (ow2 != widget || this.curSubKeyboard != subs.indexOf(sub,null)) {
                         this.curSubKeyboard = subs.indexOf(sub, null);
                         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -1249,12 +1247,12 @@ class OptionsBase extends Process {
         this.widgets.push(ow);
     }
 
-    public function addSliderWidget(str: String, onUpdate: ((Float) -> Void), defaultValue: Float, step: Float = 0.025, parentFlow: h2d.Flow, showPercent: Bool = false, showRawValue: Bool = false, minValue: Float = 0.0, maxValue: Float = 1.0, button: String = "sliderButton", paddingLeft: Int = 0): Pkg_ui_OptionsBase_OptionWidget {
+    public function addSliderWidget(str: String, onUpdate: ((Float) -> Void), defaultValue: Float, step: Float = 0.025, parentFlow: h2d.Flow, showPercent: Bool = false, showRawValue: Bool = false, minValue: Float = 0.0, maxValue: Float = 1.0, button: String = "sliderButton", paddingLeft: Int = 0): OptionWidget {
         var v: Float = defaultValue;
         var d: Float = 0.0;
         var buttonOff: String = "" + button + "Off";
         var buttonOn: String = "" + button + "On";
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
+        var ow: OptionWidget = new OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
         ow.isSlider = true;
         ow.isInScroller = parentFlow != null;
         ow.paddingLeft = ow.paddingLeft + paddingLeft;
@@ -1264,9 +1262,9 @@ class OptionsBase extends Process {
         subFlow.verticalSpacing = Std.int(this.pixelScale * 10.0);
         var text: Text = Assets.makeText(str, null, true, subFlow);
         var txtStr: String = text.text;
-        var customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+        var customStageWidth = BaseProcess.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+            customStageWidth = BaseProcess.CUSTOM_STAGE_WIDTH;
         } else {
             customStageWidth = hxd.Window.getInstance().width;
         }
@@ -1566,15 +1564,15 @@ class OptionsBase extends Process {
         return;
     };
         var SLIDERS_OFFSET_X: Int = Std.int(this.pixelScale * 40.0);
-        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t._("U29_COLOR_HUE"), function(v: Float): Void {
+        var hueSlider: OptionWidget = this.addSliderWidget(Lang.t._("U29_COLOR_HUE"), function(v: Float): Void {
             colorHSV.h = v;
             onSliderUpdate();
         }, colorHSV.h, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t._("U29_COLOR_SAT"), function(v: Float): Void {
+        var satSlider: OptionWidget = this.addSliderWidget(Lang.t._("U29_COLOR_SAT"), function(v: Float): Void {
             colorHSV.s = v;
             onSliderUpdate();
         }, colorHSV.s, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t._("U29_COLOR_VAL"), function(v: Float): Void {
+        var valSlider: OptionWidget = this.addSliderWidget(Lang.t._("U29_COLOR_VAL"), function(v: Float): Void {
             colorHSV.l = v;
             onSliderUpdate();
         }, colorHSV.l, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
@@ -1595,9 +1593,9 @@ class OptionsBase extends Process {
         }
     }
 
-    public function addHSVColorWidget(str: String, subStr: String, onVal: (Void -> Bool), enabled: Bool, onUpdate: ((Int) -> Void), defaultValue: Int, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
+    public function addHSVColorWidget(str: String, subStr: String, onVal: (Void -> Bool), enabled: Bool, onUpdate: ((Int) -> Void), defaultValue: Int, parentFlow: h2d.Flow): OptionWidget {
         var flow: h2d.Flow = (parentFlow == null ? this.mainFlow : parentFlow);
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, flow);
+        var ow: OptionWidget = new OptionWidget(this, flow);
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
         var bmp: HSprite = Assets.ui.h_get((enabled ? "checkOn" : "checkOff"), ow);
@@ -1636,9 +1634,9 @@ class OptionsBase extends Process {
         return ow;
     }
 
-    public function addListWidget(mainStr: String, subStr: String, onUpdate: ((Int) -> Void), curEntry: Int, entryCount: Int, texts: Array<String>, offsetX: Int = 0, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
+    public function addListWidget(mainStr: String, subStr: String, onUpdate: ((Int) -> Void), curEntry: Int, entryCount: Int, texts: Array<String>, offsetX: Int = 0, parentFlow: h2d.Flow): OptionWidget {
         var i: Int = curEntry;
-        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
+        var ow: OptionWidget = new OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
         ow.isList = true;
         ow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         ow.isInScroller = parentFlow != null;
@@ -2112,7 +2110,7 @@ class OptionsBase extends Process {
         if (this.curSection == OptionsSection.S_Main || this.killOnBack) {
             this.destroyed = true;
             Main.ME.options.save();
-            Pkg_libs_Process.resizeAll();
+            BaseProcess.resizeAll();
             var titleScreen: TitleScreen = TitleScreen.ME;
             if (this.pauseUI != null) {
                 this.pauseUI.root.visible = true;

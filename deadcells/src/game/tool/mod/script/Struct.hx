@@ -2,7 +2,7 @@
 package tool.mod.script;
 
 import level.MerchantType;
-import level.RoomNode as Pkg_level_RoomNode;
+import level.RoomNode as LevelRoomNode;
 import level.struct.ModedLevel;
 import libs.Rand;
 import libs.misc.Lib;
@@ -41,7 +41,7 @@ class Struct {
 
     public static function applyDifficulty(): Void {
         if (tool.mod.script.Struct.p_LevelStruct.nodes.exists("Healing")) {
-            var n: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.getId("Healing");
+            var n: LevelRoomNode = tool.mod.script.Struct.p_LevelStruct.getId("Healing");
             var br_healFountainLockLevel: Int = tool.mod.script.Struct.p_LevelStruct.user.br_healFountainLockLevel();
             var n2: Null<Int>;
             var lInfosFlagsProps: Data.Level_flagsProps;
@@ -188,7 +188,7 @@ class Struct {
         } else {
             groupID = -1;
         }
-        var roomsCreated: Array<Pkg_level_RoomNode>;
+        var roomsCreated: Array<LevelRoomNode>;
         if (groupID != -1) {
             roomsCreated = tool.mod.script.Struct.p_LevelStruct.addRooms(_typeName, null, groupID, _count, _startName, cast _ends, _minSpawnDistance);
         } else {
@@ -225,7 +225,7 @@ class Struct {
         if (roomName == null) {
             throw "createZChallengeAfter : roomName == NULL";
         }
-        var r: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.getId(roomName);
+        var r: LevelRoomNode = tool.mod.script.Struct.p_LevelStruct.getId(roomName);
         if (r != null) {
             tool.mod.script.Struct.p_LevelStruct.createZChallengeAfter(r, needCross, _typeName, templateId, group);
         } else {
@@ -242,7 +242,7 @@ class Struct {
     }
 
     public static function createRunicZDoor(_roomNode: tool.mod.script.RoomNode, _runesNeeded: Int, _rooms: Array<tool.mod.script.RoomNode>): Void {
-        var rooms: Array<Pkg_level_RoomNode> = new Array();
+        var rooms: Array<LevelRoomNode> = new Array();
         for (room in _rooms) {
             rooms.push(room.p_RoomNode);
         }
@@ -250,7 +250,7 @@ class Struct {
     }
 
     public static function createRunicZDoorWithCombatCount(_roomNode: tool.mod.script.RoomNode, _runesNeeded: Int, _combatRoomCount: Int, _rooms: Array<tool.mod.script.RoomNode>): Void {
-        var rooms: Array<Pkg_level_RoomNode> = new Array();
+        var rooms: Array<LevelRoomNode> = new Array();
         for (room in _rooms) {
             rooms.push(room.p_RoomNode);
         }
@@ -269,7 +269,7 @@ class Struct {
         } else {
             id = level.id.toString();
         }
-        var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, room.id.toString(), null, null);
+        var actualRoom: LevelRoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, room.id.toString(), null, null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
         exit.setName(_targetLevelName);
         return exit;
@@ -287,7 +287,7 @@ class Struct {
         } else {
             id = level.id.toString();
         }
-        var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, cast(_exitGroupName, Int), null);
+        var actualRoom: LevelRoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, cast(_exitGroupName, Int), null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
         exit.setName(_targetLevelName);
         return exit;
@@ -296,7 +296,7 @@ class Struct {
     public static function createExit(_targetLevelName: String): tool.mod.script.ExitNode {
         var level = Data.level.resolve(_targetLevelName, true);
         var id: String = (level == null ? "ModedLevel" : level.id.toString());
-        var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, null, null);
+        var actualRoom: LevelRoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, null, null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
         exit.setName(_targetLevelName);
         return exit;
@@ -307,7 +307,7 @@ class Struct {
     }
 
     public static function getRoomByName(_roomName: String): tool.mod.script.RoomNode {
-        var room: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.getId(_roomName);
+        var room: LevelRoomNode = tool.mod.script.Struct.p_LevelStruct.getId(_roomName);
         return tool.mod.script.RoomNode.p_RoomMap.get(room);
     }
 

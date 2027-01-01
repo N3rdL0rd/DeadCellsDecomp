@@ -4,7 +4,6 @@ package cine;
 import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
-import cine.FakeKillDooku as Pkg_libs_Cooldown_FakeKillDooku;
 import libs.Process;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
@@ -13,7 +12,6 @@ import libs.misc.Tweenie.Tween;
 import light.TopFx;
 import ui.Text;
 
-import cine.FakeKillDooku.SpawnTheBeast as Pkg_cine_FakeKillDooku_SpawnTheBeast;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
@@ -49,7 +47,7 @@ class SpawnTheBeast extends Entity {
         return (cast mob : en.mob.boss.DookuBeast);
     }
 
-    public function spawn(hero: en.Hero, mainCine: Pkg_libs_Cooldown_FakeKillDooku): Void {
+    public function spawn(hero: en.Hero, mainCine: FakeKillDooku): Void {
         for (r in hero._level.map.rooms) {
             if (r.name == "boss2") {
                 this.bossRoom = r;
@@ -266,9 +264,9 @@ class FakeKillDooku extends GameCinematic {
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
-        var spawnTheBeast: Pkg_cine_FakeKillDooku_SpawnTheBeast = new Pkg_cine_FakeKillDooku_SpawnTheBeast(pr.Game.ME.curLevel, 0, 0);
+        var spawnTheBeast: SpawnTheBeast = new SpawnTheBeast(pr.Game.ME.curLevel, 0, 0);
         spawnTheBeast.init();
-        var spawnCine: Pkg_cine_FakeKillDooku_SpawnTheBeast = spawnTheBeast;
+        var spawnCine: SpawnTheBeast = spawnTheBeast;
         if (manager != null) {
             for (e in hero._level.getEntities(en.Bullet)) {
                 e.destroy();

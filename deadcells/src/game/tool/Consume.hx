@@ -6,7 +6,7 @@ import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import shader.Consume as Pkg_shader_Consume;
+import shader.Consume as ConsumeShader;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.HParticleList;
 import libs.heaps.HParticle.ParticlePool;
@@ -42,11 +42,11 @@ class Consume {
         this.batch.blendMode = h2d.BlendMode.Multiply;
         this.batch.hasRotationScale = true;
         this.root.visible = false;
-        var s: Pkg_shader_Consume = (cast spr.getShader(Pkg_shader_Consume) : Pkg_shader_Consume);
+        var s: ConsumeShader = (cast spr.getShader(ConsumeShader) : ConsumeShader);
         if (s != null) {
             spr.removeShader(s);
         }
-        (cast spr.addShader(new Pkg_shader_Consume(this.map, glowingBorder)) : Pkg_shader_Consume);
+        (cast spr.addShader(new ConsumeShader(this.map, glowingBorder)) : ConsumeShader);
     }
 
     public static function genPoints(wid: Int, hei: Int, n: Int, dir: tool.ConsumeDir, rng: Rand): Array<h2d.col.Point> {

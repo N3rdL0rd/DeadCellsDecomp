@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
 import libs.heaps.slib.SpriteLib;
@@ -10,7 +10,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
-class BossCell extends Pkg_libs_Process {
+class BossCell extends BaseProcess {
     public var hasShineFx: Bool;
     public var inTube: Bool;
     public var wid: Int;
@@ -24,7 +24,7 @@ class BossCell extends Pkg_libs_Process {
     public var fxPool: ParticlePool;
     public var isVisible: Bool;
 
-    public function new(p: Pkg_libs_Process) {
+    public function new(p: BaseProcess) {
         inline function setColor(v: h3d.Vector, c: Int): Void {
             v.x = (c >> 16 & 255) / 255.0;
             v.y = (c >> 8 & 255) / 255.0;

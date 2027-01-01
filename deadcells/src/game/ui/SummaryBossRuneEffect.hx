@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
@@ -13,10 +13,10 @@ class SummaryBossRuneEffect extends h2d.Layers {
     public var maxWid: Null<Int>;
     public var wid: Int;
     public var hei: Int;
-    public var parentProcess: Pkg_libs_Process;
+    public var parentProcess: BaseProcess;
     public var previousPS: Float;
 
-    public function new(p: Pkg_libs_Process, maxWid: Null<Int>, isInUI: Null<Bool> = false) {
+    public function new(p: BaseProcess, maxWid: Null<Int>, isInUI: Null<Bool> = false) {
         super(null);
         this.isInUI = cast(isInUI, Bool);
         this.maxWid = maxWid;

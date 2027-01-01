@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.slib.HSprite;
@@ -276,9 +276,9 @@ class GameInfos extends Process {
                 this.fBossCell.paddingTop = Std.int(this.pixelScale * 5.0);
                 var arg0FBossCell2: FlowBox = this.fBossCell;
                 var arg0FBossCell3: FlowBox = this.fBossCell;
-                customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+                customStageWidth2 = BaseProcess.CUSTOM_STAGE_WIDTH;
                 if (customStageWidth2 > 0) {
-                    customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+                    customStageWidth2 = BaseProcess.CUSTOM_STAGE_WIDTH;
                 } else {
                     customStageWidth2 = hxd.Window.getInstance().width;
                 }
@@ -580,9 +580,9 @@ class GameInfos extends Process {
                 this.fInfection.paddingTop = Std.int(this.pixelScale * 5.0);
                 var arg0FInfection2: FlowBox = this.fInfection;
                 var arg0FInfection3: FlowBox = this.fInfection;
-                customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+                customStageWidth2 = BaseProcess.CUSTOM_STAGE_WIDTH;
                 if (customStageWidth2 > 0) {
-                    customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+                    customStageWidth2 = BaseProcess.CUSTOM_STAGE_WIDTH;
                 } else {
                     customStageWidth2 = hxd.Window.getInstance().width;
                 }

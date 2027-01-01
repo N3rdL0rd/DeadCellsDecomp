@@ -5,7 +5,7 @@ import tool.GameAction;
 import level.LevelMap;
 import level.Room;
 import libs.GitVersion;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
@@ -2179,7 +2179,7 @@ class HUD extends Process {
                 this.speedrunLastTime.text = timeT;
             }
         }
-        var processes: Array<Pkg_libs_Process> = ([] : Array<Pkg_libs_Process>);
+        var processes: Array<BaseProcess> = ([] : Array<BaseProcess>);
         for (item in Main.ME.children) {
             if (Std.is(item, TierSelect)) {
                 processes.push(item);

@@ -2,7 +2,7 @@
 package tool.weap;
 
 import level.LevelMap;
-import libs.Cooldown as Pkg_libs_Cooldown;
+import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
 class ThrowingSpearWeapon extends tool.Weapon {
@@ -91,7 +91,7 @@ class ThrowingSpearWeapon extends tool.Weapon {
         this.owner._level.fx.entityTeleport(this.owner.getFootX(), this.owner.getCenterY(), (tcx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5, cast(this.itemInf.props.color, Int), false, true, true);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_throwingspear_tp, null, null, null);
         var viewport: Viewport = this.owner._level.viewport;
-        var cd2: Pkg_libs_Cooldown = viewport.cd;
+        var cd2: Cooldown = viewport.cd;
         cd2.setF("turbo", 0.5 * viewport.cd.baseFps, true, null);
         if (!this.owner.safeTpTo(tcx, tcy, txr, 1.0, true)) {
             return;

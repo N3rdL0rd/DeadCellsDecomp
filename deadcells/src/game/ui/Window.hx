@@ -1,19 +1,18 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
 import ui.Process;
 import ui.UIBox;
-import ui.Window.Wrapper as Pkg_ui_Window_Wrapper;
 import ui.WindowElement;
 import ui.we.IconText;
 import ui.we.Spacer;
 import ui.we.SpacerLine;
-import ui.we.Text as Pkg_ui_we_Text;
-import ui.we.Wrapper as Pkg_ui_we_Wrapper;
+import ui.we.Text as TextElement;
+import ui.we.Wrapper as WrapperElement;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
@@ -45,14 +44,14 @@ class Window extends Process {
     public var elements: Array<WindowElement>;
     public var uMaxWid: Float;
     public var uSpacing: Int;
-    public var win: Pkg_ui_Window_Wrapper;
+    public var win: Wrapper;
     public var bg: h2d.Object;
     public var bgColor: Null<Int>;
     public var flow: h2d.Flow;
     public var invalidated: Bool;
     public var disableBG: Bool;
 
-    public function new(p: Pkg_libs_Process, overlay: Null<Bool>) {
+    public function new(p: BaseProcess, overlay: Null<Bool>) {
         if (overlay == null) {
             true;
         }
@@ -65,7 +64,7 @@ class Window extends Process {
         this.elements = ([] : Array<WindowElement>);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MENU);
         this.root.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
-        this.win = new Pkg_ui_Window_Wrapper(this.root);
+        this.win = new Wrapper(this.root);
         this.flow = new h2d.Flow(this.win);
         this.flow.isVertical = true;
         this.flow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
@@ -80,21 +79,21 @@ class Window extends Process {
         return this.uMaxWid;
     }
 
-    public function text(str: String, col: Null<Int>, big: Null<Bool> = false): Pkg_ui_we_Text {
-        return new Pkg_ui_we_Text(this, str, col, big);
+    public function text(str: String, col: Null<Int>, big: Null<Bool> = false): TextElement {
+        return new TextElement(this, str, col, big);
     }
 
     public function iconText(tile: h2d.Tile, str: String, col: Null<Int>, big: Null<Bool> = false): IconText {
         return new IconText(this, tile, str, col, big);
     }
 
-    public function control(id: Int, label: String, color: Null<Int> = 16777215, longPress: Null<Bool> = false): Pkg_ui_we_Wrapper {
+    public function control(id: Int, label: String, color: Null<Int> = 16777215, longPress: Null<Bool> = false): WrapperElement {
         var e: ControlLabel = new ControlLabel([id], label, longPress, null, false, null);
         e.tfLabel.textColor = cast(color, Int);
-        return new Pkg_ui_we_Wrapper(this, e, true);
+        return new WrapperElement(this, e, true);
     }
 
-    public function activate(label: String, col: Null<Int>, long: Null<Bool> = false): Pkg_ui_we_Wrapper {
+    public function activate(label: String, col: Null<Int>, long: Null<Bool> = false): WrapperElement {
         return this.control(6, label, col, long);
     }
 
@@ -121,11 +120,11 @@ class Window extends Process {
     };
         flow.addChild(clTake);
         flow.addChild(clSell);
-        return new Pkg_ui_we_Wrapper(this, flow, true);
+        return new WrapperElement(this, flow, true);
     }
 
     public function title(str: String): Void {
-        new Pkg_ui_we_Text(this, str, null, true);
+        new TextElement(this, str, null, true);
         this.spacerLine(null);
     }
 

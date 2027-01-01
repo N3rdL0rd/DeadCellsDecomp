@@ -10,7 +10,7 @@ import ui.ControlLabel;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.misc.Color;
-import ui.Process as Pkg_ui_Process;
+import ui.Process as UiProcess;
 import ui.Text;
 import ui.UIBox;
 import ui.Saying.SayingTag;
@@ -306,7 +306,7 @@ class SmashCinem extends KeyframesCinematic {
     }
 }
 
-class CollectorSaying extends Pkg_ui_Process {
+class CollectorSaying extends UiProcess {
     public var text: String;
     public var charId: Float;
     public var chars: Array<Int>;

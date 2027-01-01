@@ -2,7 +2,7 @@
 package ui;
 
 import achievements.EAchievement;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
@@ -369,7 +369,7 @@ class EndScoreMode extends Process {
                     if (this.cm.queues.length == 0) {
                         this.controller.manualLock = true;
                         this.destroyed = true;
-                        Main.ME.transition(null, function(): Pkg_libs_Process {
+                        Main.ME.transition(null, function(): BaseProcess {
                             Main.ME.writeSave();
                             return new TitleScreen(null);
                         }, (null : Null<Float>), null);

@@ -12,7 +12,6 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
-import ui.hud.LifeBar.State as Pkg_ui_hud_LifeBar_State;
 import ui.hud.LifeBarColorMode;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
@@ -40,8 +39,8 @@ class State {
 }
 
 class LifeBar extends h2d.Object {
-    public var curState: Pkg_ui_hud_LifeBar_State;
-    public var oldState: Pkg_ui_hud_LifeBar_State;
+    public var curState: State;
+    public var oldState: State;
     public var stateFade: Float;
     public var freezed: Bool;
     public var buffFlow: h2d.Flow;
@@ -77,8 +76,8 @@ class LifeBar extends h2d.Object {
         this.lastHealTime = 0.0;
         super(p);
         this.stateFade = 1.0;
-        this.curState = new Pkg_ui_hud_LifeBar_State();
-        this.oldState = new Pkg_ui_hud_LifeBar_State();
+        this.curState = new State();
+        this.oldState = new State();
         this.colorMode = colorMode;
         this.bg = new h2d.ScaleGrid(Assets.ui.getTile("boxHud"), 2, 2, this);
         var layoutKey: String = "hud_bgOpacity";

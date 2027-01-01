@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import ui.ControlLabel;
 
 typedef ConditionalControlLabel = {
@@ -9,7 +9,7 @@ typedef ConditionalControlLabel = {
     var cond: (Void -> Bool);
 }
 
-class Process extends Pkg_libs_Process {
+class Process extends BaseProcess {
     public static var ALL: Array<Process> = [];
 
     public var pixelScale(get, never): Float;
@@ -20,7 +20,7 @@ class Process extends Pkg_libs_Process {
     public var blurFilter: h2d.filter.Blur;
     public var fControlLabel: h2d.Flow;
 
-    public function new(parent: Pkg_libs_Process) {
+    public function new(parent: BaseProcess) {
         super(parent);
         Process.ALL.push(this);
     }

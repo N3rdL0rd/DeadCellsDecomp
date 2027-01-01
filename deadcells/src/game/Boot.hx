@@ -11,7 +11,7 @@ import libs.misc.Tweenie.Tween;
 import shader.Base2d;
 import steam.Api;
 import ui.ControlIcon;
-import ui.Process as Pkg_ui_Process;
+import ui.Process as UiProcess;
 
 class Boot extends hxd.App {
     public static var ME: Boot;
@@ -222,7 +222,7 @@ class Boot extends hxd.App {
     public function returnToMainMenu(): Void {
         Main.ME.transition(null, function(): Process {
             for (p in Main.ME.children) {
-                if (Std.is(p, Pkg_ui_Process)) {
+                if (Std.is(p, UiProcess)) {
                     p.destroyed = true;
                 }
             }

@@ -2,8 +2,7 @@
 package ui;
 
 import tool.GameAction;
-import ui.CustomGame as Pkg_libs_Cooldown_CustomGame;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
@@ -18,7 +17,6 @@ import libs.misc.Tweenie.Tween;
 import ui.BG;
 import ui.CGPage;
 import ui.ControlLabel;
-import ui.CustomGame.CGWidget as Pkg_ui_CustomGame_CGWidget;
 import ui.CustomItemChooser;
 import ui.CustomItemManager;
 import ui.OptionsSection;
@@ -32,7 +30,7 @@ import pr.TitleScreen;
 import libs.Cooldown.CdInst;
 
 class CGWidget extends h2d.Flow {
-    public var cg: Pkg_libs_Cooldown_CustomGame;
+    public var cg: CustomGame;
     public var isEnable: Bool;
     public var onValidate: (Void -> Void);
     public var onUpdate: (Void -> Void);
@@ -42,7 +40,7 @@ class CGWidget extends h2d.Flow {
     public var isSlider: Bool;
     public var achiev: HSprite;
 
-    public function new(cg: Pkg_libs_Cooldown_CustomGame, isEnable: Bool, parent: h2d.Object) {
+    public function new(cg: CustomGame, isEnable: Bool, parent: h2d.Object) {
         super(parent);
         this.cg = cg;
         this.set_isEnable(isEnable);
@@ -153,7 +151,7 @@ class CGWidget extends h2d.Flow {
             achiev4.y = -n;
         }
         if (this.interactive != null) {
-            var cg2: Pkg_libs_Cooldown_CustomGame = this.cg;
+            var cg2: CustomGame = this.cg;
             var customStageWidth: Int = cg.w();
             this.interactive.width = customStageWidth;
         }
@@ -192,7 +190,7 @@ class CustomGame extends Process {
     public var user: User;
     public var cgData: CustomGameData;
     public var customPresetNameCache: Array<String>;
-    public var widgets: Array<Pkg_ui_CustomGame_CGWidget>;
+    public var widgets: Array<CGWidget>;
     public var curWidgetId: Int;
     public var curWidgetIdMain: Int;
     public var waitingForSeed: Bool;
@@ -328,7 +326,7 @@ class CustomGame extends Process {
         this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.mask.addChildAt(this.selectionSG, 0);
         this.cgData = CustomGameData.load((null : Null<Int>));
-        this.widgets = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
+        this.widgets = ([] : Array<CGWidget>);
         this.waitingForSeed = false;
         this.customPresetNameCache = ([] : Array<String>);
         var presetEnd: Int = 11;
@@ -430,7 +428,7 @@ class CustomGame extends Process {
 
     public function redraw(): Void {
         this.mainFlow.removeChildren();
-        this.widgets = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
+        this.widgets = ([] : Array<CGWidget>);
         if (this.curPage == CGPage.CGMain) {
             this.createButtonWidget(Lang.t._("Présélection de configuration"), null, function() {
                 var curWidgetIdMain: Int;
@@ -861,7 +859,7 @@ class CustomGame extends Process {
                         }); }
                     this.createVariousMetaWidget();
                     this.createSimpleText(null, Lang.t._("Modifications diverses"));
-                    var cgw: Pkg_ui_CustomGame_CGWidget;
+                    var cgw: CGWidget;
                     if (this.user.itemMeta.hasPermanentItem("LadderKey") && this.user.itemMeta.hasPermanentItem("TeleportKey") && this.user.itemMeta.hasPermanentItem("BreakableGroundKey") && this.user.itemMeta.hasPermanentItem("WallJumpKey")) {
                         var text: String = Lang.t._("Seed fixe");
                         var text2: String = Lang.t._("La génération des niveaux ne sera plus aléatoire.\nLes salles de lore seront désactivés.");
@@ -1319,8 +1317,8 @@ class CustomGame extends Process {
         new CustomItemManager(this, this.arItemGroups[id > 0 ? id - 1 : this.arItemGroups.length - 1], null);
     }
 
-    public function createPresetRadioWidget(pr: CGPreset, str: String, subStr: String, onValidate: (Void -> Void), slotCustom: Null<Int>): Pkg_ui_CustomGame_CGWidget {
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
+    public function createPresetRadioWidget(pr: CGPreset, str: String, subStr: String, onValidate: (Void -> Void), slotCustom: Null<Int>): CGWidget {
+        var cgw: CGWidget = new CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
         if (pr != null) {
             var bmp: HSprite = Assets.ui.h_get((this.cgData.getPreset() == pr ? "radioButtonOn" : "radioButtonOff"), cgw);
@@ -1463,8 +1461,8 @@ class CustomGame extends Process {
         return text;
     }
 
-    public function createButtonWidget(str: String, subStr: String, onVal: (Void -> Void)): Pkg_ui_CustomGame_CGWidget {
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
+    public function createButtonWidget(str: String, subStr: String, onVal: (Void -> Void)): CGWidget {
+        var cgw: CGWidget = new CGWidget(this, true, this.mainFlow);
         var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftMain").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
@@ -1492,10 +1490,10 @@ class CustomGame extends Process {
         return cgw;
     }
 
-    public function createCustomSlider(str: String, tiles: Array<h2d.Tile>, isEnable: Bool, value: Int, userMetaValue: Int, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
+    public function createCustomSlider(str: String, tiles: Array<h2d.Tile>, isEnable: Bool, value: Int, userMetaValue: Int, onUpdateValue: ((Int) -> Void)): CGWidget {
         value = (value == -1 && userMetaValue != -1 ? userMetaValue : value);
         tiles.unshift(Assets.gameElements.getTile("forbidden"));
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
+        var cgw: CGWidget = new CGWidget(this, isEnable, this.mainFlow);
         cgw.isSlider = true;
         cgw.verticalAlign = h2d.Flow.FlowAlign.Middle;
         cgw.minHeight = Std.int(this.pixelScale * 24.0);
@@ -1744,8 +1742,8 @@ class CustomGame extends Process {
         return cgw;
     }
 
-    public function createToggleWidget(str: String, subStr: String, isEnable: Bool, onUpdateValue: ((Bool) -> Void)): Pkg_ui_CustomGame_CGWidget {
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
+    public function createToggleWidget(str: String, subStr: String, isEnable: Bool, onUpdateValue: ((Bool) -> Void)): CGWidget {
+        var cgw: CGWidget = new CGWidget(this, isEnable, this.mainFlow);
         var bmp: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         {
             var pixelScale: Float = this.pixelScale;
@@ -1837,8 +1835,8 @@ class CustomGame extends Process {
         return cgw;
     }
 
-    public function createRadioWidget(str: String, subStr: String, onValidate: (Void -> Void), isEnable: Bool): Pkg_ui_CustomGame_CGWidget {
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
+    public function createRadioWidget(str: String, subStr: String, onValidate: (Void -> Void), isEnable: Bool): CGWidget {
+        var cgw: CGWidget = new CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
         var bmp: HSprite = Assets.ui.h_get((isEnable ? "radioButtonOn" : "radioButtonOff"), cgw);
         var pixelScale: Float = this.pixelScale;
@@ -1859,9 +1857,9 @@ class CustomGame extends Process {
         return cgw;
     }
 
-    public function createSliderWidget(str: String, subStr: String, isEnable: Bool, value: Int, min: Int, max: Int, step: Int, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
+    public function createSliderWidget(str: String, subStr: String, isEnable: Bool, value: Int, min: Int, max: Int, step: Int, onUpdateValue: ((Int) -> Void)): CGWidget {
         var v: Int = value;
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
+        var cgw: CGWidget = new CGWidget(this, isEnable, this.mainFlow);
         var bmp: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
@@ -1880,9 +1878,9 @@ class CustomGame extends Process {
             var value4: Float = customStageWidth2 * 0.4;
             var value5: Int = Std.int(value4);
             subFlow.getProperties(st).minWidth = value5; }
-            var customStageWidth3: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+            var customStageWidth3: Int = BaseProcess.CUSTOM_STAGE_WIDTH;
             if (customStageWidth3 > 0) {
-                customStageWidth3 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
+                customStageWidth3 = BaseProcess.CUSTOM_STAGE_WIDTH;
             } else {
                 customStageWidth3 = hxd.Window.getInstance().width;
             }
@@ -2076,8 +2074,8 @@ class CustomGame extends Process {
         return cgw;
     }
 
-    public function createBaseEquipmentWidget(): Pkg_ui_CustomGame_CGWidget {
-        var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
+    public function createBaseEquipmentWidget(): CGWidget {
+        var wrapper: CGWidget = new CGWidget(this, true, this.mainFlow);
         wrapper.multiline = true;
         wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var customStageWidth: Int = w();
@@ -2133,8 +2131,8 @@ class CustomGame extends Process {
     }
 
     public function createVariousMetaWidget(): Void {
-        var items: Array<Pkg_ui_CustomGame_CGWidget> = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
-        var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
+        var items: Array<CGWidget> = ([] : Array<CGWidget>);
+        var wrapper: CGWidget = new CGWidget(this, true, this.mainFlow);
         wrapper.multiline = true;
         wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var customStageWidth: Int = w();
@@ -2148,7 +2146,7 @@ class CustomGame extends Process {
             if (!this.user.itemMeta.hasUnlockedItem(s) && this.cgData.itemIsLocked(s)) {
                 this.cgData.unlockItem(s);
             }
-            var iw: Pkg_ui_CustomGame_CGWidget = this.createItemWidget(s, wrapper);
+            var iw: CGWidget = this.createItemWidget(s, wrapper);
             items.push(iw);
         }
         wrapper.reflow();
@@ -2159,8 +2157,8 @@ class CustomGame extends Process {
     }
 
     public function createItemsGroupWidget(group: Int): Void {
-        var items: Array<Pkg_ui_CustomGame_CGWidget> = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
-        var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
+        var items: Array<CGWidget> = ([] : Array<CGWidget>);
+        var wrapper: CGWidget = new CGWidget(this, true, this.mainFlow);
         wrapper.multiline = true;
         wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var customStageWidth: Int = w();
@@ -2198,7 +2196,7 @@ class CustomGame extends Process {
             if (!this.user.itemMeta.hasUnlockedItem(groupItem.id.toString()) && this.cgData.itemIsLocked(groupItem.id.toString())) {
                 this.cgData.unlockItem(groupItem.id.toString());
             }
-            var iw: Pkg_ui_CustomGame_CGWidget = this.createItemWidget(groupItem.id.toString(), wrapper);
+            var iw: CGWidget = this.createItemWidget(groupItem.id.toString(), wrapper);
             items.push(iw);
         }
         wrapper.reflow();
@@ -2215,8 +2213,8 @@ class CustomGame extends Process {
 
     public function createItemWrapper(group: Int): Void {
         var groupName: Text = this.createSimpleText(null, Lang.getGroupName(group, true));
-        var items: Array<Pkg_ui_CustomGame_CGWidget> = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
-        var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
+        var items: Array<CGWidget> = ([] : Array<CGWidget>);
+        var wrapper: CGWidget = new CGWidget(this, true, this.mainFlow);
         wrapper.multiline = true;
         wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var customStageWidth: Int = w();
@@ -2235,7 +2233,7 @@ class CustomGame extends Process {
                 if (!this.user.itemMeta.hasUnlockedItem(s.id.toString()) && this.cgData.itemIsLocked(s.id.toString())) {
                     this.cgData.unlockItem(s.id.toString());
                 }
-                var iw: Pkg_ui_CustomGame_CGWidget = this.createItemWidget(s.id.toString(), wrapper);
+                var iw: CGWidget = this.createItemWidget(s.id.toString(), wrapper);
                 var minWidth: Int = Std.int(this.pixelScale * 24.0);
                 wrapper.getProperties(iw).minWidth = minWidth;
                 items.push(iw);
@@ -2245,8 +2243,8 @@ class CustomGame extends Process {
         wrapper.onValidate = function(): Void { new CustomItemManager(this, group, null); };
     }
 
-    public function createItemWidget(id: String, parent: h2d.Object): Pkg_ui_CustomGame_CGWidget {
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, parent);
+    public function createItemWidget(id: String, parent: h2d.Object): CGWidget {
+        var cgw: CGWidget = new CGWidget(this, true, parent);
         cgw.paddingLeft = 0;
         cgw.isItem = true;
         var isLocked: Bool = !this.user.itemMeta.hasUnlockedItem(id);
@@ -2271,8 +2269,8 @@ class CustomGame extends Process {
         return cgw;
     }
 
-    public function createNumberWidget(str: String, subStr: String, value: Int, numDigit: Int, isEnable: Bool, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
-        var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
+    public function createNumberWidget(str: String, subStr: String, value: Int, numDigit: Int, isEnable: Bool, onUpdateValue: ((Int) -> Void)): CGWidget {
+        var cgw: CGWidget = new CGWidget(this, isEnable, this.mainFlow);
         cgw.verticalAlign = h2d.Flow.FlowAlign.Top;
         cgw.hasAlt = true;
         this.widgets.push(cgw);
@@ -2788,7 +2786,7 @@ class CustomGame extends Process {
         if (id < 0) {
             id = this.widgets.length - 1;
         }
-        var oldWidget: Pkg_ui_CustomGame_CGWidget = this.widgets[this.curWidgetId];
+        var oldWidget: CGWidget = this.widgets[this.curWidgetId];
         this.curWidgetId = id;
         if (oldWidget != null) {
             if (oldWidget != this.widgets[this.curWidgetId] && oldWidget.onUpdate != null) {

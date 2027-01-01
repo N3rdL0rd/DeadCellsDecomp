@@ -4,7 +4,7 @@ package tool;
 import level.LevelAudio;
 import level.LevelAudio.Event;
 import level.LevelMap;
-import libs.Cooldown as Pkg_libs_Cooldown;
+import libs.Cooldown as BaseCooldown;
 import libs.Cooldown.CdInst;
 import libs.Process;
 import libs.heaps.slib.SpriteLib;
@@ -210,10 +210,10 @@ class HookChainSurvival extends Process {
         this.cd.unset("reachCbOnce");
         this.cd.unset("retractStartCbOnce");
         this.cd.unset("retractCompCbOnce");
-        var cd6: Pkg_libs_Cooldown = this.cd;
+        var cd6: BaseCooldown = this.cd;
         cd6.setF("extending", 0.5 * this.cd.baseFps, true, null);
-        var cd7: Pkg_libs_Cooldown = this.cd;
-        var cd8: Pkg_libs_Cooldown = this.cd;
+        var cd7: BaseCooldown = this.cd;
+        var cd8: BaseCooldown = this.cd;
         handLeftX = this.cd.getF("extending");
         handLeftX /= this.cd.baseFps;
         handLeftX += 0.2;
@@ -349,7 +349,7 @@ class HookChainSurvival extends Process {
         }
         var flag: Bool;
         if (this.enableOnionTrail && this.cd.has("extending")) {
-            var cd2: Pkg_libs_Cooldown = this.cd;
+            var cd2: BaseCooldown = this.cd;
             var value12: Float = 0.02 * this.cd.baseFps;
             var flag2: Bool;
             if (cd2.has("onionTrail")) {
@@ -440,7 +440,7 @@ class HookChainSurvival extends Process {
                 } else {
                     this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, x, y, null, null, null);
                     this.cd.unset("extending");
-                    var cd3: Pkg_libs_Cooldown = this.cd;
+                    var cd3: BaseCooldown = this.cd;
                     cd3.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
                     this.wx = this.lastWx;
                     this.wy = this.lastWy;
@@ -560,7 +560,7 @@ class HookChainSurvival extends Process {
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;
                         this.owner._level.fx.hookedMultSurvival(this, false);
-                        var cd2: Pkg_libs_Cooldown = this.cd;
+                        var cd2: BaseCooldown = this.cd;
                         cd2.setF("maintaining", 0.5 * this.cd.baseFps, true, null);
                         if (this.atkType == en.mob.BallAtkType.Top) {
                             this.owner.pullBack(this.atkType);
@@ -569,7 +569,7 @@ class HookChainSurvival extends Process {
                         this.oscil = 0.6;
                         this.onReachNothing();
                         this.owner._level.fx.hookTensionSurvival(this);
-                        var cd3: Pkg_libs_Cooldown = this.cd;
+                        var cd3: BaseCooldown = this.cd;
                         cd3.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     }
                     this.cd.unset("extending");
@@ -587,7 +587,7 @@ class HookChainSurvival extends Process {
                     tooFar = false;
                 }
                 if (tooFar) {
-                    var cd5: Pkg_libs_Cooldown = this.cd;
+                    var cd5: BaseCooldown = this.cd;
                     var value3: Float = 99999.0 * this.cd.baseFps;
                     var flag8: Bool;
                     if (cd5.has("retract")) {

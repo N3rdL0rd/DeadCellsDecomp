@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.ItemGen;
 import level.LevelMap;
-import libs.Cooldown as Pkg_libs_Cooldown;
+import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 import libs.heaps.slib.AnimManager;

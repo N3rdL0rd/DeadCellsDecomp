@@ -3,7 +3,7 @@ package tool;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import libs.Cooldown as Pkg_libs_Cooldown;
+import libs.Cooldown as BaseCooldown;
 import libs.Cooldown.CdInst;
 
 class LevelAreaAffect implements hxbit.Serializable {

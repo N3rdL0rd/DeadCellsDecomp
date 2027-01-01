@@ -3,11 +3,11 @@ package tool.mod.script;
 
 import level.LinkConstraint;
 import level.RoomFlag;
-import level.RoomNode as Pkg_level_RoomNode;
+import level.RoomNode as LevelRoomNode;
 import level.ZDoorContentClue;
 
 class RoomNode {
-    public static function p_getRoomNodeFromLevelRoomNode(_levelRoomNode: Pkg_level_RoomNode): tool.mod.script.RoomNode {
+    public static function p_getRoomNodeFromLevelRoomNode(_levelRoomNode: LevelRoomNode): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
         var res: tool.mod.script.RoomNode = tool.mod.script.RoomNode.p_RoomMap.get(_levelRoomNode);
         if (res == null) {
@@ -16,9 +16,9 @@ class RoomNode {
         return res;
     }
 
-    public var p_RoomNode: Pkg_level_RoomNode;
+    public var p_RoomNode: LevelRoomNode;
 
-    public function new(_roomNode: Pkg_level_RoomNode) {
+    public function new(_roomNode: LevelRoomNode) {
         this.p_RoomNode = _roomNode;
         tool.mod.script.RoomNode.p_RoomMap.set(_roomNode, this);
     }
@@ -87,7 +87,7 @@ class RoomNode {
         if (room == null) {
             throw "isSpecificRoom : The room called \"" + _roomName + "\" does not exist.";
         }
-        var p_RoomNode: Pkg_level_RoomNode = this.p_RoomNode;
+        var p_RoomNode: LevelRoomNode = this.p_RoomNode;
         return p_RoomNode.forcedTemplate != null && p_RoomNode.forcedTemplate.id.toString() == room.id.toString();
     }
 
@@ -161,8 +161,8 @@ class RoomNode {
     }
 
     public function addZLink(_roomName: String): tool.mod.script.RoomNode {
-        var p_RoomNode: Pkg_level_RoomNode = this.p_RoomNode;
-        var id2: Pkg_level_RoomNode = p_RoomNode.struct.getId(_roomName);
+        var p_RoomNode: LevelRoomNode = this.p_RoomNode;
+        var id2: LevelRoomNode = p_RoomNode.struct.getId(_roomName);
         var struct: level.LevelStruct = p_RoomNode.struct;
         var zLinkId: Int = struct.zLinkId++;
         p_RoomNode.zLinks.push({ id: zLinkId, dest: id2, doorId: null, contentClue: null });
@@ -175,7 +175,7 @@ class RoomNode {
     }
 
     public function isMetaGate(): Bool {
-        var p_RoomNode: Pkg_level_RoomNode = this.p_RoomNode;
+        var p_RoomNode: LevelRoomNode = this.p_RoomNode;
         return p_RoomNode.rType == "LadderGate" || p_RoomNode.rType == "TeleportGate" || p_RoomNode.rType == "BreakableGroundGate" || p_RoomNode.rType == "WallJumpGate" || p_RoomNode.rType == "TimedDoor";
     }
 
@@ -280,7 +280,7 @@ class RoomNode {
 
     public function searchParent(_conditionFunction: ((tool.mod.script.RoomNode) -> Bool)): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        var roomNode: Pkg_level_RoomNode = this.p_RoomNode.searchParent((_room) -> _conditionFunction(tool.mod.script.RoomNode.p_RoomMap.get(_room)));
+        var roomNode: LevelRoomNode = this.p_RoomNode.searchParent((_room) -> _conditionFunction(tool.mod.script.RoomNode.p_RoomMap.get(_room)));
         if (roomNode == null) {
             return null;
         }

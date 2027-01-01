@@ -2,7 +2,7 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
@@ -298,8 +298,8 @@ class LeaderboardPanel extends Process {
         this.mainFlow.addSpacing(Std.int(this.pixelScale * 10.0));
         var cont: h2d.Object = new h2d.Object(this.mainFlow);
         var n: Int = Std.int(this.pixelScale * 10.0);
-        customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        customStageHeight = (customStageHeight > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        customStageHeight = BaseProcess.CUSTOM_STAGE_HEIGHT;
+        customStageHeight = (customStageHeight > 0 ? BaseProcess.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var scrollerHei: Float = customStageHeight * 0.55;
         this.scrollerCont = UIBox.drawBoxMain(n, Std.int(scrollerHei), 0, 0, 856613, null);
         cont.addChild(this.scrollerCont);

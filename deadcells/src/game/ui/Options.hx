@@ -2,7 +2,7 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -170,7 +170,7 @@ class Options extends OptionsBase {
         super.addSimpleWidget(Lang.t._("Options par défaut"), null, function() {
             new Confirmation(this, Lang.t._("Restaurer les valeurs par défaut de toutes les options ?"), function(): Void {
                 std.Options.reset();
-                Pkg_libs_Process.resizeAll();
+                BaseProcess.resizeAll();
             }, function(): Void {
             }, null, null, null);
         }, 5, null);
@@ -2077,7 +2077,7 @@ class Options extends OptionsBase {
             if (isPressed && this.isOnAModSection() && this.killOnBack) {
                 this.destroyed = true;
                 Main.ME.options.save();
-                Pkg_libs_Process.resizeAll();
+                BaseProcess.resizeAll();
                 var titleScreen: TitleScreen = TitleScreen.ME;
                 switch (this.curSection) {
                     case S_Mods(isCustomMode):

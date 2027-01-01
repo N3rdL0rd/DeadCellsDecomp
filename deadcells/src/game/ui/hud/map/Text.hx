@@ -2,10 +2,10 @@
 package ui.hud.map;
 
 import shader.Macros.FowText;
-import ui.Text as Pkg_ui_Text;
+import ui.Text as UiText;
 import ui.hud.map.MapFow;
 
-class Text extends Pkg_ui_Text {
+class Text extends UiText {
     public var fow: MapFow;
     public var shader: FowText;
 

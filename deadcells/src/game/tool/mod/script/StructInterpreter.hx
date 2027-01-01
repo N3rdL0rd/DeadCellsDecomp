@@ -4,7 +4,7 @@ package tool.mod.script;
 import level.LinkConstraint;
 import level.MerchantType;
 import level.RoomFlag;
-import level.RoomNode as Pkg_level_RoomNode;
+import level.RoomNode as LevelRoomNode;
 import level.ZDoorContentClue;
 import level.struct.ModedLevel;
 
@@ -75,7 +75,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
         return false;
     }
 
-    public function callBuildTriggeredDoors(_combatRooms: Array<Pkg_level_RoomNode>): Bool {
+    public function callBuildTriggeredDoors(_combatRooms: Array<LevelRoomNode>): Bool {
         var combatRooms: Array<tool.mod.script.RoomNode>;
         if (this.active) {
             this.entryPoint = "buildTriggeredDoors";

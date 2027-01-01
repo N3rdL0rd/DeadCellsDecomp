@@ -2,7 +2,7 @@
 package en.inter;
 
 import achievements.EAchievement;
-import cine.BankEntrance as Pkg_cine_BankEntrance;
+import cine.BankEntrance as BankEntranceCine;
 import cine.EnterGiantRoom;
 import cine.EnterModifiedGiantRoom;
 import cine.EnterRoomBoss;
@@ -299,7 +299,7 @@ class HiddenTrigger extends en.Interactive {
                                     flag2 = false;
                                 }
                                 if (flag2 && hasBanker) {
-                                    new Pkg_cine_BankEntrance(hero, hasBanker, true);
+                                    new BankEntranceCine(hero, hasBanker, true);
                                     this._level.game.user.story.counters.set("BankFirstTimeGoldenSkin", 1);
                                     this.used = true;
                                     return;
@@ -308,7 +308,7 @@ class HiddenTrigger extends en.Interactive {
                                     this.used = true;
                                     return;
                                 }
-                                new Pkg_cine_BankEntrance(hero, hasBanker);
+                                new BankEntranceCine(hero, hasBanker);
                             } else {
                                 this.used = false;
                             }

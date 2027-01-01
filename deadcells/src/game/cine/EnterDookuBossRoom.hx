@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package cine;
 
-import cine.EnterDookuBossRoom.EnterDookuBRCineBase as Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase;
 import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
@@ -97,7 +96,7 @@ class EnterDookuBossRoom {
                 }
             }
             this.boss._level.viewport.track(this.fakeDooku, null);
-            var pickedCine: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase;
+            var pickedCine: EnterDookuBRCineBase;
             if (game.isBossRush() || game.isTraining()) {
                 pickedCine = new EDBR_BossRush(this);
             } else {
@@ -151,7 +150,7 @@ class EnterDookuBossRoom {
         }
     }
 
-    public function killCine(cine: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase): Void {
+    public function killCine(cine: EnterDookuBRCineBase): Void {
         cine.onEnd();
         this.boss.visible = true;
         this.boss.spr.visible = true;

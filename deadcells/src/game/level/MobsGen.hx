@@ -8,8 +8,6 @@ import level.Room;
 import level.LevelTypes.Marker;
 import level.LevelTypes.Mob;
 import level.LevelTypes.SpotFlags;
-import level.MobsGen.MobGenInfos as Pkg_level_MobsGen_MobGenInfos;
-import level.MobsGen.MobPlatform as Pkg_level_MobsGen_MobPlatform;
 import libs.Rand;
 import libs.misc.Lib;
 import level.LootGen.LootLogLine;
@@ -18,7 +16,7 @@ import tool.SpeedrunData.TimedId;
 typedef MobPlacement = {
     var inf: Data.Mob;
     var m: Mob;
-    var pf: Pkg_level_MobsGen_MobPlatform;
+    var pf: MobPlatform;
 }
 
 class MobPlatform extends Platform {
@@ -158,7 +156,7 @@ class MobsGen {
     public var minMobs: Float;
     public var totalMobCount: Float;
     public var bonusTotalMobCount: Int;
-    public var platforms: Array<Pkg_level_MobsGen_MobPlatform>;
+    public var platforms: Array<MobPlatform>;
     public var pfPerMob: haxe.Constraints.IMap<Dynamic, Dynamic>;
     public var roomMaxMobs: haxe.ds.ObjectMap<Dynamic,Int>;
     public var pfMaxMobs: haxe.ds.IntMap<Float>;
@@ -183,8 +181,8 @@ class MobsGen {
         this.init();
     }
 
-    public static function parsePlatforms(map: LevelMap, room: Room): Array<Pkg_level_MobsGen_MobPlatform> {
-        var platforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
+    public static function parsePlatforms(map: LevelMap, room: Room): Array<MobPlatform> {
+        var platforms: Array<MobPlatform> = ([] : Array<MobPlatform>);
         for (cx in room.x...room.x + room.wid) {
             for (cy in room.y...room.y + room.hei) {
                 var flag: Bool;
@@ -308,14 +306,14 @@ class MobsGen {
                     }
                     wid++;
                 }
-                platforms.push(new Pkg_level_MobsGen_MobPlatform(map, room, cx, cy, wid));
+                platforms.push(new MobPlatform(map, room, cx, cy, wid));
             }
         }
         return platforms;
     }
 
     public function init(): Void {
-        this.platforms = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
+        this.platforms = ([] : Array<MobPlatform>);
         this.roomMaxMobs = new haxe.ds.ObjectMap<Dynamic,Int>();
         this.pfMaxMobs = new haxe.ds.IntMap<Float>();
         var totalSize: Int = 0;
@@ -542,7 +540,7 @@ class MobsGen {
         return true;
     }
 
-    public function getAvailableMobs(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Array<Pkg_level_MobsGen_MobGenInfos> {
+    public function getAvailableMobs(extraMobs: Array<MobGenInfos>): Array<MobGenInfos> {
         var self = this;
         var levelMobses: Array<Data.Level_mobs> = ([] : Array<Data.Level_mobs>);
         for (mob in this.lInfos.mobs.castArray()) {
@@ -550,18 +548,18 @@ class MobsGen {
                 levelMobses.push(mob);
             }
         }
-        var mobsGen_MobGenInfoses: Array<Pkg_level_MobsGen_MobGenInfos> = ([] : Array<Pkg_level_MobsGen_MobGenInfos>);
+        var mobsGen_MobGenInfoses: Array<MobGenInfos> = ([] : Array<MobGenInfos>);
         for (levelMobse in levelMobses) {
-            mobsGen_MobGenInfoses.push(Pkg_level_MobsGen_MobGenInfos.fromCdb(levelMobse));
+            mobsGen_MobGenInfoses.push(MobGenInfos.fromCdb(levelMobse));
         }
-        var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = mobsGen_MobGenInfoses;
+        var avMobs: Array<MobGenInfos> = mobsGen_MobGenInfoses;
         if (extraMobs != null) {
             avMobs = cast extraMobs.concat(mobsGen_MobGenInfoses);
         }
         return avMobs;
     }
 
-    public function placeSingleRoomMobs(m: Pkg_level_MobsGen_MobGenInfos, singleRoomsUsed: haxe.ds.IntMap<Dynamic>): Bool {
+    public function placeSingleRoomMobs(m: MobGenInfos, singleRoomsUsed: haxe.ds.IntMap<Dynamic>): Bool {
         var dh: tool.DecisionHelper<Room> = new tool.DecisionHelper<Room>((cast this.rooms : Array<Room>));
         dh.remove(function(element1: Room) return singleRoomsUsed.exists(element1.id));
         dh.remove(function(element2: Room) return element2.countParents("Combat") < m.minCombatsBefore && (m.maxCombatsBefore < 0 || element2.countParents("Combat") > m.maxCombatsBefore));
@@ -599,7 +597,7 @@ class MobsGen {
         }
         var placed: Int = 0;
         for (i in 0...n) {
-            var pf: Pkg_level_MobsGen_MobPlatform = this.pickBestPlatform(m, r);
+            var pf: MobPlatform = this.pickBestPlatform(m, r);
             if (pf == null) {
                 return false;
             }
@@ -620,7 +618,7 @@ class MobsGen {
         return true;
     }
 
-    public function placeClassicMobs(m: Pkg_level_MobsGen_MobGenInfos, quantitySum: Float): Bool {
+    public function placeClassicMobs(m: MobGenInfos, quantitySum: Float): Bool {
         var rseed2: Rand = this.rseed;
         var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = seed;
@@ -649,7 +647,7 @@ class MobsGen {
             if (flag) {
                 continue;
             }
-            var pf: Pkg_level_MobsGen_MobPlatform = this.pickBestPlatform(m, null);
+            var pf: MobPlatform = this.pickBestPlatform(m, null);
             if (pf == null) {
                 break;
             }
@@ -689,7 +687,7 @@ class MobsGen {
                     var i: Int = 0;
                     while (i < cast(n2, Int)) {
                         i++;
-                        var m2: Pkg_level_MobsGen_MobGenInfos = new Pkg_level_MobsGen_MobGenInfos(companion.typeId.toString(), 1.0);
+                        var m2: MobGenInfos = new MobGenInfos(companion.typeId.toString(), 1.0);
                         pf.mobs.push(m2);
                         this.pfMaxMobs.set(pf.left + pf.collY * 10000, cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) - (Data.mob.byId.get(m2.mobId) : Data.Mob).pfCost);
                     }
@@ -720,9 +718,9 @@ class MobsGen {
         return true;
     }
 
-    public function placeMobsOnPlatforms(avMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Void {
+    public function placeMobsOnPlatforms(avMobs: Array<MobGenInfos>): Void {
         var quantitySum: Float = 0.0;
-        var m: Pkg_level_MobsGen_MobGenInfos = null;
+        var m: MobGenInfos = null;
         for (m2 in avMobs) {
             m = m2;
             if (!(m.singleRoomRatio >= 0.0)) {
@@ -732,7 +730,7 @@ class MobsGen {
         this.pfPerMob = new haxe.ds.StringMap<Dynamic>();
         var singleRoomsUsed: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
         for (m in avMobs) {
-            var p: Array<Pkg_level_MobsGen_MobPlatform> = cast this.platforms.copy();
+            var p: Array<MobPlatform> = cast this.platforms.copy();
             Lib.shuffleArray((cast p : Array<Dynamic>), this.rseed.random);
             this.pfPerMob.set(m.mobId, p);
             if (m.singleRoomRatio >= 0.0) {
@@ -763,7 +761,7 @@ class MobsGen {
 		Lib.shuffleArray((cast pf.mobs : Array<Dynamic>), this.rseed.random);
 		var idx: Int = 0;
 		var gap: Float = ((pf.wid : Int) - 2) / pf.mobs.length;
-		for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+		for (m in (cast pf.mobs : Array<MobGenInfos>)) {
 			var value: Float = Std.int(pf.left + pf.wid * 0.5) - ((pf.mobs.length : Int) - 1) * gap * 0.5 + idx * gap;
 			var cx: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
 			if (gap > 2.0) {
@@ -1131,7 +1129,7 @@ class MobsGen {
         }
     }
 
-    public function generate(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Void {
+    public function generate(extraMobs: Array<MobGenInfos>): Void {
         var isChallenge: Bool = this.lInfos.group == Data.Level_group.Challenge;
         if (isChallenge) {
             var n: Null<Int> = 65484;
@@ -1148,7 +1146,7 @@ class MobsGen {
             level.MobsGen.LAST_LOG.push({ str: "SCORING MODE", icon: null, c: cast(n2, Int) });
         }
         level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
-        var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = cast this.getAvailableMobs(extraMobs);
+        var avMobs: Array<MobGenInfos> = cast this.getAvailableMobs(extraMobs);
         this.placeMobsOnPlatforms(avMobs);
         var levelMaxDist: Int = this.getLevelMaxDist();
         var placedMobs: Array<MobPlacement> = ([] : Array<MobPlacement>);
@@ -1231,11 +1229,11 @@ class MobsGen {
         return lifeTier + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
     }
 
-    public function pickBestPlatform(lmob: Pkg_level_MobsGen_MobGenInfos, r: Room): Pkg_level_MobsGen_MobPlatform {
+    public function pickBestPlatform(lmob: MobGenInfos, r: Room): MobPlatform {
         var self = this;
         var mob = Data.mob.byId.get(lmob.mobId);
-        var mPlatforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
-        for (item in (cast this.pfPerMob.get(mob.id.toString()) : Array<Pkg_level_MobsGen_MobPlatform>)) {
+        var mPlatforms: Array<MobPlatform> = ([] : Array<MobPlatform>);
+        for (item in (cast this.pfPerMob.get(mob.id.toString()) : Array<MobPlatform>)) {
             if (self.testMobConstraint(item, lmob)) {
                 mPlatforms.push(item);
             }
@@ -1244,7 +1242,7 @@ class MobsGen {
         if (mPlatforms.length == 0) {
             return null;
         }
-        var dh: tool.DecisionHelper<Pkg_level_MobsGen_MobPlatform> = new tool.DecisionHelper<Pkg_level_MobsGen_MobPlatform>((cast mPlatforms : Array<Pkg_level_MobsGen_MobPlatform>));
+        var dh: tool.DecisionHelper<MobPlatform> = new tool.DecisionHelper<MobPlatform>((cast mPlatforms : Array<MobPlatform>));
         if (r != null) {
             dh.remove(function(element1) return element1.room != r);
         }
@@ -1257,7 +1255,7 @@ class MobsGen {
                 dh.score(function(element5) return element5.wid < 7 ? -15.0 : 0.0);
             }
         } else {
-            dh.remove(function(element6) return (function(pf: Pkg_level_MobsGen_MobPlatform): Bool {
+            dh.remove(function(element6) return (function(pf: MobPlatform): Bool {
                 var n: Int = pf.left + pf.wid - 1;
                 for (cx in pf.left...n) {
                     if (pf.room.hasMarkerAt("Water", cx, pf.walkY)) {
@@ -1275,7 +1273,7 @@ class MobsGen {
         return dh.getBest();
     }
 
-    public function testMobConstraint(pf: Pkg_level_MobsGen_MobPlatform, lm: Pkg_level_MobsGen_MobGenInfos): Bool {
+    public function testMobConstraint(pf: MobPlatform, lm: MobGenInfos): Bool {
         var m = Data.mob.byId.get(lm.mobId);
         if (pf.wid < m.minPfSize) {
             return false;
@@ -1376,14 +1374,14 @@ class MobsGen {
         return true;
     }
 
-    public function countTotal(room: Room, pf: Pkg_level_MobsGen_MobPlatform): Float {
+    public function countTotal(room: Room, pf: MobPlatform): Float {
         if (pf != null) {
             return pf.mobs.length;
         }
         var n: Float = 0.0;
         for (pf in this.platforms) {
             if (room == null || pf.room == room) {
-            for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+            for (m in (cast pf.mobs : Array<MobGenInfos>)) {
                 n += Data.mob.byId.get(m.mobId).pfCost;
             }
             }
@@ -1391,7 +1389,7 @@ class MobsGen {
         return n;
     }
 
-    public function countKind(k: String, room: Room, pf: Pkg_level_MobsGen_MobPlatform): Int {
+    public function countKind(k: String, room: Room, pf: MobPlatform): Int {
         var n: Int = 0;
         if (pf != null) {
             for (m in pf.mobs) {
@@ -1404,7 +1402,7 @@ class MobsGen {
                 if (pf.room != room) {
                     continue;
                 }
-                for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+                for (m in (cast pf.mobs : Array<MobGenInfos>)) {
                     if (m.mobId == k) {
                         n++;
                     }

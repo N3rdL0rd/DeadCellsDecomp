@@ -2,7 +2,7 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
@@ -26,7 +26,7 @@ class DebugPopUp extends Window {
     public var controller: tool.Controller.ControllerAccess;
     public var pageIncr: Int;
 
-    public function new(p: Pkg_libs_Process) {
+    public function new(p: BaseProcess) {
         this.pageIncr = 25;
         super(p, null);
         this.flow.maxHeight = Std.int((h()) * 0.9);

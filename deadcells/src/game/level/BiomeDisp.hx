@@ -2,7 +2,6 @@
 package level;
 
 import level.DecoTypes.DecoFlags;
-import level.BiomeDisp.MarkerRect as Pkg_level_BiomeDisp_MarkerRect;
 import level.DecoFlag;
 import level.DecoTypes.DecoTransition;
 import level.DecoTypes.DecoZone;
@@ -2363,18 +2362,18 @@ class BiomeDisp extends LevelDisp {
         this.groupFrontWallProps.add(cx * 24, cy * 24, t);
     }
 
-    public function getOverStructureRects(marker: String, yOffset: Int): Array<Pkg_level_BiomeDisp_MarkerRect> {
+    public function getOverStructureRects(marker: String, yOffset: Int): Array<MarkerRect> {
         var self = this;
         var frame: FrameData = this.level.slib.getFrameData("roofLeft");
         var thei: Int = Std.int(frame.realHei / 24.0);
-        var rects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
+        var rects: Array<MarkerRect> = ([] : Array<MarkerRect>);
         var cy: Int;
         var xmin: Int;
         var xmax: Int;
         var ymin: Int;
         var ymax: Int;
         var cx: Int;
-        var rect: Pkg_level_BiomeDisp_MarkerRect;
+        var rect: MarkerRect;
         for (r in this.level.map.rooms) {
             for (m in r.getMarkersOfType(marker)) {
                 cy = r.y + m.cy + yOffset;
@@ -2419,7 +2418,7 @@ class BiomeDisp extends LevelDisp {
                         cx++;
                     }
                     if (startX < xmax) {
-                        rect = new Pkg_level_BiomeDisp_MarkerRect();
+                        rect = new MarkerRect();
                         rect.cy = cy;
                         rect.xmin = startX;
                         rect.xmax = cx;
@@ -2430,7 +2429,7 @@ class BiomeDisp extends LevelDisp {
                 }
             }
         }
-        var checkedRects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
+        var checkedRects: Array<MarkerRect> = ([] : Array<MarkerRect>);
         for (rect in rects) {
             var valid: Bool = true;
             for (cx in rect.xmin...rect.xmax) {
@@ -2453,8 +2452,8 @@ class BiomeDisp extends LevelDisp {
         return checkedRects;
     }
 
-    public function mergeOverStructureRects(rects: Array<Pkg_level_BiomeDisp_MarkerRect>): Array<Pkg_level_BiomeDisp_MarkerRect> {
-        var fn: ((Dynamic, Dynamic) -> Int) = function(a: Pkg_level_BiomeDisp_MarkerRect, b: Pkg_level_BiomeDisp_MarkerRect): Int {
+    public function mergeOverStructureRects(rects: Array<MarkerRect>): Array<MarkerRect> {
+        var fn: ((Dynamic, Dynamic) -> Int) = function(a: MarkerRect, b: MarkerRect): Int {
             if (a.cy == b.cy) {
                 return a.xmin - b.xmin;
             }
@@ -2462,14 +2461,14 @@ class BiomeDisp extends LevelDisp {
         };
         rects.sort(fn);
         var i: Int = 0;
-        var mergedRects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
+        var mergedRects: Array<MarkerRect> = ([] : Array<MarkerRect>);
         while (i < rects.length) {
             var idx: Int = i;
             i++;
-            var r: Pkg_level_BiomeDisp_MarkerRect = rects[idx];
+            var r: MarkerRect = rects[idx];
             mergedRects.push(r);
             while (i < rects.length) {
-                var next: Pkg_level_BiomeDisp_MarkerRect = rects[i];
+                var next: MarkerRect = rects[i];
                 if (next.cy != r.cy || next.xmin < r.xmin || r.xmax < next.xmin) {
                     break;
                 }
@@ -2482,7 +2481,7 @@ class BiomeDisp extends LevelDisp {
         return mergedRects;
     }
 
-    public function renderOverStructure(rects: Array<Pkg_level_BiomeDisp_MarkerRect>): Void {
+    public function renderOverStructure(rects: Array<MarkerRect>): Void {
         var cy: Int;
         var xmin: Int;
         var xmax: Int;
@@ -2600,7 +2599,7 @@ class BiomeDisp extends LevelDisp {
         if (flag) {
             return;
         }
-        var rects: Array<Pkg_level_BiomeDisp_MarkerRect> = this.getOverStructureRects("OverStructure", 0);
+        var rects: Array<MarkerRect> = this.getOverStructureRects("OverStructure", 0);
         rects = cast rects.concat(this.getOverStructureRects("OverStructure2", -1));
         rects = this.mergeOverStructureRects(rects);
         this.renderOverStructure(rects);

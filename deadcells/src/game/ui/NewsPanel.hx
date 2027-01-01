@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import ui.Process;
 import ui.Text;
 import ui.UIBox;
@@ -26,7 +26,7 @@ class NewsPanel extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var focused: Bool;
 
-    public function new(p: Pkg_libs_Process) {
+    public function new(p: BaseProcess) {
         this.timeFocused = 0.0;
         super(p);
         if (NewsPanel.data == null) {

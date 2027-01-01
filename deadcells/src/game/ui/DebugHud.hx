@@ -4,7 +4,7 @@ package ui;
 import tool.GameAction;
 import level.LevelDisp;
 import level.Room;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.heaps.GamePad;
 import libs.heaps.MemoryManagerExtender;
 import light.LightedLayers;
@@ -12,7 +12,7 @@ import light.PointLight;
 import ui.debug.DebugThresholdValue.DebugThresholdValueText;
 import tool.log.DebugHudOutput.SeverityDisplay;
 
-class DebugHud extends Pkg_libs_Process {
+class DebugHud extends BaseProcess {
     public static var ME: DebugHud;
     public static var colorGreen: Int = 6352386;
     public static var colorYellow: Int = 15653634;

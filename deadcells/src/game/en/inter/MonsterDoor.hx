@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package en.inter;
 
-import cine.MonsterDoor as Pkg_cine_MonsterDoor;
+import cine.MonsterDoor as MonsterDoorCine;
 import level.LevelMap;
 import level.Room;
 import ui.Confirmation;
@@ -328,7 +328,7 @@ class MonsterDoor extends en.inter.ZDoor {
             }
             super.enter(by);
         } else {
-            new Pkg_cine_MonsterDoor(by, this);
+            new MonsterDoorCine(by, this);
         }
     }
 

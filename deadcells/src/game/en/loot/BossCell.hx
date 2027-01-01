@@ -4,7 +4,7 @@ package en.loot;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.Cooldown;
-import ui.BossCell as Pkg_libs_Cooldown_BossCell;
+import ui.BossCell as BossCellIcon;
 import libs.Cooldown.CdInst;
 import ui.LightTip;
 import libs.data.GetText;
@@ -15,7 +15,7 @@ class BossCell extends en.Loot {
     public static var __eclids: Array<Int> = [13790, 35645, 38538];
 
     @:s public var item: tool.InventItem;
-    public var c: Pkg_libs_Cooldown_BossCell;
+    public var c: BossCellIcon;
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String) {
         super(lvl, x, y);
@@ -55,7 +55,7 @@ class BossCell extends en.Loot {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_FOREGROUND, null, null, null);
-        this.c = new Pkg_libs_Cooldown_BossCell(this._level.game);
+        this.c = new BossCellIcon(this._level.game);
         this._level.scroller.addChildAt(this.c.root, Const.DP_FOREGROUND);
     }
 

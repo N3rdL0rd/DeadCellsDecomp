@@ -1,8 +1,8 @@
 // This file has been completely decompiled.
 package ui;
 
-import ui.hud.LifeBar as Pkg_libs_Cooldown_LifeBar;
-import libs.Process as Pkg_libs_Process;
+import ui.hud.LifeBar as HudLifeBar;
+import libs.Process as BaseProcess;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
@@ -11,7 +11,7 @@ import ui.Process;
 import ui.UIBox;
 
 class VoteWindowManager extends Process {
-    public function new(p: Pkg_libs_Process) {
+    public function new(p: BaseProcess) {
         super(p);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_TWITCHVOTES);
     }
@@ -105,7 +105,7 @@ class VoteWindowManager extends Process {
         var tw2: Tweenie = this.tw;
         var pixelScale: Float;
         if (alreadyInBossCombat) {
-            var hudBossLifebar: Pkg_libs_Cooldown_LifeBar = game.hud.bossLifebar;
+            var hudBossLifebar: HudLifeBar = game.hud.bossLifebar;
             var oldStateOuterHei: Float = hudBossLifebar.oldState.outerHei;
             pixelScale = game.hud.bossLifebar.y + Std.int((hudBossLifebar.curState.outerHei - oldStateOuterHei) * hudBossLifebar.stateFade + oldStateOuterHei) + Std.int(this.pixelScale * 5.0);
         } else {

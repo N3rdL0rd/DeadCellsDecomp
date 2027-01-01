@@ -2,11 +2,11 @@
 package ui.we;
 
 import ui.Window;
-import ui.Text as Pkg_ui_Text;
+import ui.Text as UiText;
 import ui.WindowElement;
 
 class IconText extends WindowElement {
-    public var tf: Pkg_ui_Text;
+    public var tf: UiText;
     public var icon: h2d.Bitmap;
 
     public function new(w: Window, tile: h2d.Tile, str: String, col: Null<Int> = 16777215, big: Null<Bool> = false) {

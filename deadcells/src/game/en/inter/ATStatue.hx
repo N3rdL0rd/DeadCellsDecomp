@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package en.inter;
 
-import level.LevelTypes.Mob as Pkg_level_LevelTypes_Mob;
+import level.LevelTypes.Mob;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -15,13 +15,13 @@ import shader.Stone;
 class ATStatue extends Entity {
     @:generated public static var __eclids: Array<Int> = [51765, 38538];
 
-    @:s public var lMob: Pkg_level_LevelTypes_Mob;
+    @:s public var lMob: Mob;
     @:s public var cont: Float;
     @:s public var brig: Float;
     @:s public var isReleased: Bool;
     @:s public var canBeReleased: Bool;
 
-    public function new(lvl: pr.Level, x: Int, y: Int, lMob: Pkg_level_LevelTypes_Mob) {
+    public function new(lvl: pr.Level, x: Int, y: Int, lMob: Mob) {
         super(lvl, x, y);
         this.lMob = lMob;
         this.baseWeight = 0.0;

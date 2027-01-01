@@ -18,7 +18,7 @@ import steam.Cloud;
 import ui.ControlLabel;
 import ui.NewsPanel;
 import ui.OptionsSection;
-import ui.Process as Pkg_ui_Process;
+import ui.Process as UiProcess;
 import ui.Text;
 import libs.Cooldown;
 import ui.ModalPopUp;
@@ -41,7 +41,7 @@ typedef MenuItem = {
     var t: Text;
 }
 
-class TitleScreen extends Pkg_ui_Process {
+class TitleScreen extends UiProcess {
     public static var ME: TitleScreen;
 
     public var controller: tool.Controller.ControllerAccess;

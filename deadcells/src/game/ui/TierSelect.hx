@@ -17,7 +17,6 @@ import libs.misc.Tweenie.TType;
 import ui.ControlLabel;
 import ui.FlowBox;
 import ui.Process;
-import ui.TierSelect.TierInfo as Pkg_ui_TierSelect_TierInfo;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
@@ -2344,7 +2343,7 @@ class TierSelect extends Process {
     public var selectionAlphaOverride: Null<Float>;
     public var selectionBlinkTime: Float;
     public var fTier: h2d.Flow;
-    public var tiers: Array<Pkg_ui_TierSelect_TierInfo>;
+    public var tiers: Array<TierInfo>;
     public var curTierId: Int;
     public var ii: tool.InventItem;
     public var closing: Bool;
@@ -2857,7 +2856,7 @@ class TierSelect extends Process {
             var tierWid: Float = nativeArray * (flag7 ? 1.0 : 0.6666666666666666);
             fTier3.minWidth = fTier2.maxWidth = Std.int(tierWid);
             this.fTier.horizontalSpacing = Std.int(this.pixelScale * 5.0);
-            this.tiers = ([] : Array<Pkg_ui_TierSelect_TierInfo>);
+            this.tiers = ([] : Array<TierInfo>);
             if (hasBr) {
                 this.addTier(this.get_tiersWid(), this.get_tiersHei(), tool.InventItem.fromItem("BrutalityUp", null), "Brutality");
             }
@@ -2900,7 +2899,7 @@ class TierSelect extends Process {
     }
 
     public function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
-        var tierInfo: Pkg_ui_TierSelect_TierInfo = new Pkg_ui_TierSelect_TierInfo(this.fTier, this.hero, wid, hei, ii, mainTier);
+        var tierInfo: TierInfo = new TierInfo(this.fTier, this.hero, wid, hei, ii, mainTier);
         tierInfo.inter.onMove = (e) -> {
         var curTierId2: Int = this.curTierId;
         if (curTierId2 != this.tiers.indexOf(tierInfo, null)) {

@@ -2,7 +2,7 @@
 package ui.sel;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
@@ -37,7 +37,7 @@ class LineSelector extends Process {
     public var canCancel: Bool;
     public var curId: Int;
 
-    public function new(parent: Pkg_libs_Process) {
+    public function new(parent: BaseProcess) {
         this.offsetX = 72;
         super(parent);
         this.curId = 0;

@@ -6,13 +6,13 @@ import libs.data.GetText;
 import libs.data.GetText.MoReader;
 import steam.Api;
 import steam.UID.UID;
-import steam.User as Pkg_steam_User;
+import steam.User as SteamUser;
 import steam.ugc.Item;
 import steam.ugc.ItemUpdate;
 import steam.ugc.Query;
 import Lang.ModLangFile;
 import tool.mod.CDBManager.CdbFileContent;
-import steam.ugc.Query.Result as Pkg_steam_ugc_Query_Result;
+import steam.ugc.Query.Result as QueryResult;
 
 typedef PromptEntry = {
     var key: String;
@@ -42,7 +42,7 @@ typedef ModPreviewImage = {
 }
 
 class WorkshopManager {
-    public var user: Pkg_steam_User;
+    public var user: SteamUser;
     public var appId: Int;
     public var options: Options;
     public var promptList: Array<PromptEntry>;
@@ -106,7 +106,7 @@ class WorkshopManager {
             this.listItems();
         } else {
             Sys.print("\r");
-            var result: Pkg_steam_ugc_Query_Result = q.getResult(0);
+            var result: QueryResult = q.getResult(0);
             this.itemMenu(result);
         }
         q.close();
@@ -118,7 +118,7 @@ class WorkshopManager {
         return "http://steamcommunity.com/sharedfiles/filedetails/?id=" + (cast (haxe.Int64.toStr((item.id : UID).getInt64())) : String);
     }
 
-    public function itemMenu(r: Pkg_steam_ugc_Query_Result): Void {
+    public function itemMenu(r: QueryResult): Void {
         Sys.println('Item: ${r.title} ( ${this.itemURL(new Item(r.id))} )');
         this.listAdd("Update", () -> this.updateProperties(new Item(r.id), r), null);
         this.listAdd("Main menu", this.listItems, null);
@@ -129,7 +129,7 @@ class WorkshopManager {
         this.updateProperties(null, null);
     }
 
-    public function updateProperties(item: Item, r: Pkg_steam_ugc_Query_Result): Void {
+    public function updateProperties(item: Item, r: QueryResult): Void {
         var field: Dynamic;
         var def: String;
         if (item == null) {

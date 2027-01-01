@@ -10,7 +10,6 @@ import level.LevelMap.CollisionData;
 import level.LevelTypes.Marker;
 import level.Room;
 import level.disp.InsectType;
-import level.disp.Swamp.Zone as Pkg_level_disp_Swamp_Zone;
 import libs.Delayer;
 import libs.Rand;
 import libs.RandMap;
@@ -73,7 +72,7 @@ class Swamp extends BiomeDisp {
     public var sbWaterFx: HSpriteBatch;
     public var sbPollenFx: HSpriteBatch;
     public var sbDisplaceFx: HSpriteBatch;
-    public var waterZones: Array<Pkg_level_disp_Swamp_Zone>;
+    public var waterZones: Array<Zone>;
     public var parallaxVFillName: String;
     public var reflectedShaders: Array<Reflected>;
     public var lowerWaterLevel: Float;
@@ -729,9 +728,9 @@ class Swamp extends BiomeDisp {
         var i: Int = 0;
         var oldReflect: Float = this.level.scroller.reflectFarY;
         while (i < this.waterZones.length) {
-            var prev: Pkg_level_disp_Swamp_Zone = (i > 0 ? this.waterZones[i - 1] : null);
-            var zone: Pkg_level_disp_Swamp_Zone = this.waterZones[i];
-            var next: Pkg_level_disp_Swamp_Zone = (i < this.waterZones.length - 1 ? this.waterZones[i + 1] : null);
+            var prev: Zone = (i > 0 ? this.waterZones[i - 1] : null);
+            var zone: Zone = this.waterZones[i];
+            var next: Zone = (i < this.waterZones.length - 1 ? this.waterZones[i + 1] : null);
             var x: Float = this.level.viewport.x;
             var y: Float = this.level.viewport.y;
             i++;
@@ -1541,11 +1540,11 @@ class Swamp extends BiomeDisp {
     }
 
     public function initZones(): Void {
-        var waterZones: Array<Pkg_level_disp_Swamp_Zone> = ([] : Array<Pkg_level_disp_Swamp_Zone>);
+        var waterZones: Array<Zone> = ([] : Array<Zone>);
         for (r in this.lmap.rooms) {
             for (m in (cast r.markers : Array<Marker>)) {
                 if (m.kind == "ReflectWater") {
-                    waterZones.push(new Pkg_level_disp_Swamp_Zone(r.x + m.cx, r.x + m.cx + m.width, r.y + m.cy, m.height));
+                    waterZones.push(new Zone(r.x + m.cx, r.x + m.cx + m.width, r.y + m.cy, m.height));
                 }
             }
         }
@@ -1553,8 +1552,8 @@ class Swamp extends BiomeDisp {
         this.waterZones.sort((z1, z2) -> z1.left - z2.left);
         var i: Int = 1;
         while (i < this.waterZones.length) {
-            var cur: Pkg_level_disp_Swamp_Zone = this.waterZones[i];
-            var prev: Pkg_level_disp_Swamp_Zone = this.waterZones[i - 1];
+            var cur: Zone = this.waterZones[i];
+            var prev: Zone = this.waterZones[i - 1];
             if (cur.waterLevel == prev.waterLevel && cur.left == prev.right - 1) {
                 cur.left = prev.left;
                 this.waterZones.remove(prev);

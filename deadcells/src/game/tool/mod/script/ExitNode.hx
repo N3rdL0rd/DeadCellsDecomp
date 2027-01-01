@@ -1,10 +1,10 @@
 // This file has been completely decompiled.
 package tool.mod.script;
 
-import level.RoomNode as Pkg_level_RoomNode;
+import level.RoomNode as LevelRoomNode;
 
 class ExitNode extends tool.mod.script.RoomNode {
-    public function new(_roomNode: Pkg_level_RoomNode) {
+    public function new(_roomNode: LevelRoomNode) {
         super(_roomNode);
     }
 

@@ -9,7 +9,7 @@ import level.Room;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
-import libs.Process as Pkg_libs_Process;
+import libs.Process as BaseProcess;
 import libs.data.GetText;
 import libs.heaps.GamePad;
 import libs.heaps.HParticle;
@@ -34,7 +34,7 @@ import ui.WorldMap;
 import ui.hud.map.MapContainer;
 import ui.hud.map.MapFow;
 import ui.hud.map.MapMask;
-import ui.hud.map.Text as Pkg_ui_hud_map_Text;
+import ui.hud.map.Text as MapText;
 import ui.hud.map.painter.MapPainter;
 
 typedef TeleportSonar = {
@@ -102,7 +102,7 @@ class MiniMap extends Process {
     public var worldMapStruct: WorldMap;
     public var worldMapSize: MapSize;
 
-    public function new(p: Pkg_libs_Process, lvl: pr.Level, fowPNG: haxe.io.Bytes) {
+    public function new(p: BaseProcess, lvl: pr.Level, fowPNG: haxe.io.Bytes) {
         this._showWorldMap = false;
         this.links = ([] : Array<MMLink>);
         this.currentFocusPoint = 0;
@@ -609,7 +609,7 @@ class MiniMap extends Process {
         }
         if (text != null) {
             td.textWrapper = new h2d.Object(null);
-            td.text = new Pkg_ui_hud_map_Text(td.textWrapper, this.fow, text);
+            td.text = new MapText(td.textWrapper, this.fow, text);
             td.text.textColor = 16777215;
             td.text.textAlign = h2d.Text.Align.Center;
             this.fgContainer.addChild(td.textWrapper);
@@ -1593,10 +1593,10 @@ class MiniMap extends Process {
                     eTextWrapper.scaleX = s;
                     eTextWrapper.scaleY = s;
                     var w: Int = Std.int(this.pixelScale * 60.0);
-                    var eText: Pkg_ui_hud_map_Text = e.text;
+                    var eText: MapText = e.text;
                     eText.maxWidthWanted = w;
                     eText.onResize();
-                    var eText3: Pkg_ui_hud_map_Text = e.text;
+                    var eText3: MapText = e.text;
                     var value3: Float = -Std.int(this.pixelScale * 2.0);
                     eText3.lineSpacing = Std.int(value3 / e.text.scaleY);
                     var eTextWrapper2: h2d.Object = e.textWrapper;
@@ -1894,9 +1894,9 @@ class MMTracker {
     public var icons: Array<h2d.SpriteBatch.BatchElement>;
     public var blink: Bool;
     public var textWrapper: h2d.Object;
-    public var text: Pkg_ui_hud_map_Text;
+    public var text: MapText;
 
-    public function new(e: Entity, var2: h2d.SpriteBatch.BatchElement, var3: Array<h2d.SpriteBatch.BatchElement>, var4: Bool, var5: h2d.Object, var6: Pkg_ui_hud_map_Text) {
+    public function new(e: Entity, var2: h2d.SpriteBatch.BatchElement, var3: Array<h2d.SpriteBatch.BatchElement>, var4: Bool, var5: h2d.Object, var6: MapText) {
         this.e = e;
         this.dot = var2;
         this.icons = var3;

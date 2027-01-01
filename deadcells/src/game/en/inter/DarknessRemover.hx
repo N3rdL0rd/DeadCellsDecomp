@@ -11,7 +11,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
-import light.DarknessRemover as Pkg_light_DarknessRemover;
+import light.DarknessRemover as DarknessRemoverLight;
 import shader.GlowKey;
 
 typedef DarknessHole = {
@@ -24,7 +24,7 @@ class DarknessRemover extends en.Interactive {
     public static var LOW_LIFE: Float = 0.2;
     public static var __eclids: Array<Int> = [47871, 47977, 38538];
 
-    public var deferred: Pkg_light_DarknessRemover;
+    public var deferred: DarknessRemoverLight;
     public var holes: Array<DarknessHole>;
     public var specular: HSprite;
     public var baseLightInt: Float;
@@ -63,7 +63,7 @@ class DarknessRemover extends en.Interactive {
         this.updateSprite();
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
-        this.deferred = new Pkg_light_DarknessRemover(null);
+        this.deferred = new DarknessRemoverLight(null);
         this._level.scroller.addChildAt(this.deferred, Const.DP_FOREGROUND);
         this.holes = ([] : Array<DarknessHole>);
         var s: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
@@ -147,7 +147,7 @@ class DarknessRemover extends en.Interactive {
 
     public override function dispose(): Void {
         super.dispose();
-        var deferred: Pkg_light_DarknessRemover = this.deferred;
+        var deferred: DarknessRemoverLight = this.deferred;
         if (deferred != null && deferred.parent != null) {
             deferred.parent.removeChild(deferred);
         }
@@ -249,11 +249,11 @@ class DarknessRemover extends en.Interactive {
         @:bypassAccessor specular.y = y;
         this.deferred.visible = this.active && !this.depleted;
         if (this.active && !this.depleted) {
-            var deferred2: Pkg_light_DarknessRemover = this.deferred;
+            var deferred2: DarknessRemoverLight = this.deferred;
             var moved862: Float = (super.get_headX() + Math.cos(pr.Game.ME.ftime * 0.02) * 3.0);
             deferred2.posChanged = true;
             @:bypassAccessor deferred2.x = moved862;
-            var deferred3: Pkg_light_DarknessRemover = this.deferred;
+            var deferred3: DarknessRemoverLight = this.deferred;
             var moved1062: Float = (super.get_headY() + Math.sin(pr.Game.ME.ftime * 0.011) * 3.0);
             deferred3.posChanged = true;
             @:bypassAccessor deferred3.y = moved1062;

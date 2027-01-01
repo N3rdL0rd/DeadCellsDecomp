@@ -2,7 +2,6 @@
 package ui;
 
 import tool.GameAction;
-import ui.TierSelectFree as Pkg_libs_Cooldown_TierSelectFree;
 import libs.data.GetText;
 import libs.misc.Tweenie;
 import ui.Text;
@@ -14,16 +13,15 @@ import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
 import ui.FlowBox;
-import ui.TierSelectFree.TierInfoFree as Pkg_ui_TierSelectFree_TierInfoFree;
 import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
 class TierInfoFree extends TierInfo {
-    public var tierSelectFree: Pkg_libs_Cooldown_TierSelectFree;
+    public var tierSelectFree: TierSelectFree;
     public var statCountText: Text;
 
-    public function new(parent: h2d.Flow, hero: en.Hero, wid: Int, hei: Int, ii: tool.InventItem, mainTier: String, tierSelectFree: Pkg_libs_Cooldown_TierSelectFree) {
+    public function new(parent: h2d.Flow, hero: en.Hero, wid: Int, hei: Int, ii: tool.InventItem, mainTier: String, tierSelectFree: TierSelectFree) {
         this.tierSelectFree = tierSelectFree;
         this.brutIncrease = this.tactIncrease = this.survIncrease = 0;
         super(parent, hero, wid, hei, ii, mainTier);
@@ -195,7 +193,7 @@ class TierSelectFree extends TierSelect {
     }
 
     public override function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
-        var tierInfo: Pkg_ui_TierSelectFree_TierInfoFree = new Pkg_ui_TierSelectFree_TierInfoFree(this.fTier, this.hero, wid, hei, ii, mainTier, this);
+        var tierInfo: TierInfoFree = new TierInfoFree(this.fTier, this.hero, wid, hei, ii, mainTier, this);
         tierInfo.inter.onMove = (e) -> {
         if (this.curTierId != this.tiers.indexOf(tierInfo, null)) {
             var indexOf: Int = this.tiers.indexOf(tierInfo, null);
@@ -410,11 +408,11 @@ class TierSelectFree extends TierSelect {
             return false;
         }
         var tier2: TierInfo = this.tiers[this.curTierId];
-        if (Std.downcast(tier2, Pkg_ui_TierSelectFree_TierInfoFree).curTier == this.maxScrollsForOne && delta > 0) {
+        if (Std.downcast(tier2, TierInfoFree).curTier == this.maxScrollsForOne && delta > 0) {
             return false;
         }
         var tier3: TierInfo = this.tiers[this.curTierId];
-        if (Std.downcast(tier3, Pkg_ui_TierSelectFree_TierInfoFree).curTier == 1 && delta < 0) {
+        if (Std.downcast(tier3, TierInfoFree).curTier == 1 && delta < 0) {
             return false;
         }
         return true;

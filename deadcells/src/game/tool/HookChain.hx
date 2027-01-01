@@ -4,7 +4,7 @@ package tool;
 import level.LevelAudio;
 import level.LevelAudio.Event;
 import level.LevelMap;
-import libs.Cooldown as Pkg_libs_Cooldown;
+import libs.Cooldown as BaseCooldown;
 import libs.Cooldown.CdInst;
 import libs.Process;
 import libs.heaps.slib.SpriteLib;
@@ -171,10 +171,10 @@ class HookChain extends Process {
         this.cd.unset("reachCbOnce");
         this.cd.unset("retractStartCbOnce");
         this.cd.unset("retractCompCbOnce");
-        var cd5: Pkg_libs_Cooldown = this.cd;
+        var cd5: BaseCooldown = this.cd;
         cd5.setF("extending", 0.2 * this.cd.baseFps, true, null);
-        var cd6: Pkg_libs_Cooldown = this.cd;
-        var cd7: Pkg_libs_Cooldown = this.cd;
+        var cd6: BaseCooldown = this.cd;
+        var cd7: BaseCooldown = this.cd;
         cd6.setF("maintaining", (this.cd.getF("extending") / this.cd.baseFps + 0.2) * cd7.baseFps, true, null);
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
@@ -283,7 +283,7 @@ class HookChain extends Process {
             }
             var flag: Bool;
             if (this.enableOnionTrail && this.cd.has("extending")) {
-                var cd2: Pkg_libs_Cooldown = this.cd;
+                var cd2: BaseCooldown = this.cd;
                 var value6: Float = 0.02 * this.cd.baseFps;
                 var flag2: Bool;
                 if (cd2.has("onionTrail")) {
@@ -375,7 +375,7 @@ class HookChain extends Process {
                 this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.owner.shootX + this.dir * this.maxChainLength * this.ratio, this.owner.shootY, 0.75, null, null);
             }
             this.cd.unset("extending");
-            var cd3: Pkg_libs_Cooldown = this.cd;
+            var cd3: BaseCooldown = this.cd;
             cd3.setF("maintaining", 0.4 * this.cd.baseFps, true, null);
             this.onReachWall();
             this.oscil = 1.0;
@@ -390,7 +390,7 @@ class HookChain extends Process {
         }
         var flag: Bool;
         if (!this.cd.has("extending") && this.ratio > 0.0 && this.ratio <= 0.05) {
-            var cd4: Pkg_libs_Cooldown = this.cd;
+            var cd4: BaseCooldown = this.cd;
             var value3: Float = 99999.0 * this.cd.baseFps;
             var flag2: Bool;
             if (cd4.has("retractCompCbOnce")) {
@@ -410,7 +410,7 @@ class HookChain extends Process {
         }
         var flag3: Bool;
         if (!this.cd.has("maintaining") && !this.cd.has("extending")) {
-            var cd5: Pkg_libs_Cooldown = this.cd;
+            var cd5: BaseCooldown = this.cd;
             var value3: Float = 99999.0 * this.cd.baseFps;
             var flag4: Bool;
             if (cd5.has("retractStartCbOnce")) {
@@ -434,7 +434,7 @@ class HookChain extends Process {
         }
         var flag5: Bool;
         if (this.maxChainLength * this.ratio >= this.maxChainLength * 0.9 && this.cd.has("maintaining") && !this.cd.has("extending")) {
-            var cd6: Pkg_libs_Cooldown = this.cd;
+            var cd6: BaseCooldown = this.cd;
             var value4: Float = 99999.0 * this.cd.baseFps;
             var flag6: Bool;
             if (cd6.has("reachCbOnce")) {
@@ -494,7 +494,7 @@ class HookChain extends Process {
                     this.oscil = 1.0;
                     if (e.affects[6].length <= 0 && this.atkData.isSuccess() && this.atkData.hitResult != HitResult.Partial) {
                         this.cd.unset("extending");
-                        var cd8: Pkg_libs_Cooldown = this.cd;
+                        var cd8: BaseCooldown = this.cd;
                         cd8.setF("maintaining", 0.25 * this.cd.baseFps, true, null);
                         if (this.visible) {
                             var owner12: Entity = this.owner;
@@ -513,7 +513,7 @@ class HookChain extends Process {
                             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.owner.shootX + this.dir * this.maxChainLength * this.ratio, this.owner.shootY, null, null, null);
                         }
                         this.cd.unset("extending");
-                        var cd11: Pkg_libs_Cooldown = this.cd;
+                        var cd11: BaseCooldown = this.cd;
                         cd11.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
                     }
                 }

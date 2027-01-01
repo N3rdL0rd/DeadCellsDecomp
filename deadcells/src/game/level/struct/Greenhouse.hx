@@ -8,7 +8,6 @@ import level.MerchantType;
 import level.RoomFlag;
 import level.ZDoorContentClue;
 import level.ZDoorType;
-import level.struct.Greenhouse.GreenhouseData as Pkg_level_struct_Greenhouse_GreenhouseData;
 import libs.Rand;
 import libs.RandList;
 
@@ -23,13 +22,13 @@ typedef RoomDimensions = {
 }
 
 typedef SecretRoomSpot = {
-    var data: Pkg_level_struct_Greenhouse_GreenhouseData;
+    var data: GreenhouseData;
     var node: tool.Labyrinth.LabyrinthNode;
     var room: RoomNode;
 }
 
 typedef QueenLoreSpot = {
-    var gh: Pkg_level_struct_Greenhouse_GreenhouseData;
+    var gh: GreenhouseData;
     var node: RoomNode;
     var toRight: Bool;
 }
@@ -126,15 +125,15 @@ class Greenhouse extends level.LevelStruct {
     public static var BIG: RoomDimensions = {small: 3, big: 3};
 
     public var deadends: Array<RoomNode>;
-    public var rightGreenhouses: Array<Pkg_level_struct_Greenhouse_GreenhouseData>;
-    public var leftGreenhouses: Array<Pkg_level_struct_Greenhouse_GreenhouseData>;
+    public var rightGreenhouses: Array<GreenhouseData>;
+    public var leftGreenhouses: Array<GreenhouseData>;
     public var parentOfPDExit: RoomNode;
     public var replacedRoom: Array<RoomNode>;
 
     public function new(user: User, level: Data.Level, rng: Rand) {
         this.replacedRoom = ([] : Array<RoomNode>);
-        this.leftGreenhouses = ([] : Array<Pkg_level_struct_Greenhouse_GreenhouseData>);
-        this.rightGreenhouses = ([] : Array<Pkg_level_struct_Greenhouse_GreenhouseData>);
+        this.leftGreenhouses = ([] : Array<GreenhouseData>);
+        this.rightGreenhouses = ([] : Array<GreenhouseData>);
         this.deadends = ([] : Array<RoomNode>);
         super(user, level, rng);
     }
@@ -151,8 +150,8 @@ class Greenhouse extends level.LevelStruct {
         this.buildGreenhousePath(start, swampExit, cast this.rng.arraySplice(cast dimCombos), swampOnRight);
         this.buildGreenhousePath(start, roofExit, cast this.rng.arraySplice(cast dimCombos), !swampOnRight);
         var availableRooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        var lastRightGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
-        var lastLefttGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
+        var lastRightGH: GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
+        var lastLefttGH: GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
         var availableRooms2: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item in availableRooms.concat(lastRightGH.bottomRooms).concat(lastLefttGH.bottomRooms)) {
             if (item.children.length < 2) {
@@ -169,7 +168,7 @@ class Greenhouse extends level.LevelStruct {
             }
             selectedRoom = this.rng.arraySplice(cast availableRooms);
         }
-        var gh: Pkg_level_struct_Greenhouse_GreenhouseData = lastRightGH;
+        var gh: GreenhouseData = lastRightGH;
         var node: tool.Labyrinth.LabyrinthNode = lastRightGH.getMazeNode(selectedRoom);
         if (node == null) {
             gh = lastLefttGH;
@@ -201,8 +200,8 @@ class Greenhouse extends level.LevelStruct {
             var lastRoomUid: String = lastRoom.uid;
             var small2: Int = (taller ? dimensions.small : dimensions.big);
             var big2: Int = (taller ? dimensions.big : dimensions.small);
-            var ghData: Pkg_level_struct_Greenhouse_GreenhouseData = this.buildGreenhouse(lastRoomUid, small2, big2, depth, -1, toLeft, toLeft);
-            var leftGreenhouses: Array<Pkg_level_struct_Greenhouse_GreenhouseData> = (toLeft ? cast this.leftGreenhouses : cast this.rightGreenhouses);
+            var ghData: GreenhouseData = this.buildGreenhouse(lastRoomUid, small2, big2, depth, -1, toLeft, toLeft);
+            var leftGreenhouses: Array<GreenhouseData> = (toLeft ? cast this.leftGreenhouses : cast this.rightGreenhouses);
             leftGreenhouses.push(ghData);
             lastRoom = ghData.defaultExit;
             if (sizes.length > 0) {
@@ -215,7 +214,7 @@ class Greenhouse extends level.LevelStruct {
         roomAfter.set_parent(lastRoom);
     }
 
-    public function buildGreenhouse(enter: String, width: Int, height: Int, startDepth: Int, startH: Int = -1, exitH: Int = -1, fromRight: Bool = true, toLeft: Bool = true, addDeadends: Bool = true): Pkg_level_struct_Greenhouse_GreenhouseData {
+    public function buildGreenhouse(enter: String, width: Int, height: Int, startDepth: Int, startH: Int = -1, exitH: Int = -1, fromRight: Bool = true, toLeft: Bool = true, addDeadends: Bool = true): GreenhouseData {
         if (startH < 0 || startH >= height) {
             var rng2: Rand = this.rng;
             var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -281,7 +280,7 @@ class Greenhouse extends level.LevelStruct {
             }
             toConnect.remove(origin);
         }
-        return new Pkg_level_struct_Greenhouse_GreenhouseData(maze, roomCorrespondance, startDepth);
+        return new GreenhouseData(maze, roomCorrespondance, startDepth);
     }
 
     public override function addTeleports(): Void {
@@ -476,8 +475,8 @@ class Greenhouse extends level.LevelStruct {
             }
             pool = cast pool.concat(list2);
         }
-        var ghFarRight: Pkg_level_struct_Greenhouse_GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
-        var ghFarLeft: Pkg_level_struct_Greenhouse_GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
+        var ghFarRight: GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
+        var ghFarLeft: GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pool : Array<Dynamic>));
         for (i in 0...dh.elementsCount) {
             var flag: Bool;

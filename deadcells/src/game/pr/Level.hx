@@ -98,7 +98,7 @@ import light.TopFx;
 import shader.GlowKey;
 import shader.NormalMap;
 import steam.Api;
-import ui.Process as Pkg_ui_Process;
+import ui.Process as UiProcess;
 import ui.hud.MiniMap;
 import Viewport.ViewportRect;
 import en.ltrap.Lava.LavaArea;
@@ -174,7 +174,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public var powersLocked: Bool;
     @:s public var newLoots: Array<PendingLoot>;
     public var entitiesGC: Array<Entity>;
-    public var uiProcesses: Array<Pkg_ui_Process>;
+    public var uiProcesses: Array<UiProcess>;
     public var sbUi: HSpriteBatch;
     public var sbCritters: HSpriteBatch;
     public var sbSplatters: HSpriteBatch;
@@ -1071,7 +1071,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
         this.splatters = ([] : Array<Splatter>);
         this.entityLights = ([] : Array<tool.EntityLight>);
-        this.uiProcesses = ([] : Array<Pkg_ui_Process>);
+        this.uiProcesses = ([] : Array<UiProcess>);
         this.entitiesGC = ([] : Array<Entity>);
         this.accu = 0.0;
         var levelCirColBufferMaxCount: Int = pr.Level.cirColBufferMaxCount;

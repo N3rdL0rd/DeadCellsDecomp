@@ -3,13 +3,13 @@ package light;
 
 import light.Light;
 import light.Visibility;
-import shader.PointLight as Pkg_shader_PointLight;
+import shader.PointLight as PointLightShader;
 
 class PointLight extends Light {
     public static var nupdated: Int;
     public static var nvisible: Int;
 
-    public var shader: Pkg_shader_PointLight;
+    public var shader: PointLightShader;
     public var range: Float;
     public var ignoredByHero: Bool;
     public var visibilityGroup: Int;
@@ -20,8 +20,8 @@ class PointLight extends Light {
     public function new(p: h2d.Object) {
         this.ignoredByHero = false;
         super(p);
-        this.shader = new Pkg_shader_PointLight();
-        (cast this.volume.addShader(this.shader) : Pkg_shader_PointLight);
+        this.shader = new PointLightShader();
+        (cast this.volume.addShader(this.shader) : PointLightShader);
         this.maxRange = this.set_range(96.0);
         this.lastPos = new h2d.col.Point();
         this.needUpdate = true;

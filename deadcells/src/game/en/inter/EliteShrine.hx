@@ -3,7 +3,7 @@ package en.inter;
 
 import level.GameplayMod;
 import level.LevelMap;
-import level.LevelTypes.Mob as Pkg_level_LevelTypes_Mob;
+import level.LevelTypes.Mob;
 import level.LevelTypes.SpotFlags;
 import level.Room;
 import libs.heaps.slib.HSprite;
@@ -16,11 +16,11 @@ class EliteShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [53571, 47977, 38538];
 
     @:s public var used: Bool;
-    @:s public var lMob: Pkg_level_LevelTypes_Mob;
+    @:s public var lMob: Mob;
     public var sprAdd: HSprite;
     public var glowAdd: HSprite;
 
-    public function new(lvl: pr.Level, x: Int, y: Int, m: Pkg_level_LevelTypes_Mob) {
+    public function new(lvl: pr.Level, x: Int, y: Int, m: Mob) {
         super(lvl, x, y);
         if (m == null) {
         }

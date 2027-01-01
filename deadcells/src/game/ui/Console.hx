@@ -12,7 +12,7 @@ import libs.heaps.slib.AnimManager;
 import libs.misc.Lib;
 import steam.Api;
 import steam.UID.UID;
-import steam.User as Pkg_steam_User;
+import steam.User as SteamUser;
 import ui.Process;
 import tool.Weapon;
 import en.Active;
@@ -160,7 +160,7 @@ class Console extends h2d.Console {
         super.addCommand("rtprofile", "toggle realtime frame profiler", ([] : Array<ConsoleArgDesc>), () -> tool.DebugScrollingGraph.toggle());
 #if !deadcells_no_steam
         super.addCommand("steam", "Show Steam User infos", ([] : Array<ConsoleArgDesc>), function() {
-        var u: Pkg_steam_User = Api.getUser();
+        var u: SteamUser = Api.getUser();
         this.log('Steam User: ${u.get_name()} (${(u.uid : UID).toString()})', null);
     });
 #end
