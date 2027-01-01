@@ -34,32 +34,7 @@ class TriggerTorch extends en.Deco {
     public function activateTorch(): Void {
         this.activated = true;
         this._level.lDisp.addDecoLight((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, "DookuArenaTorch");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var rtSpriteSmooth: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var torchStartFx: HSprite = new HSprite(Assets.fx, "fxTorchBlueDouble_start", n);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(torchStartFx);
-        }
-        var torchStartFxPivot: SpritePivot = torchStartFx.pivot;
-        torchStartFxPivot.centerFactorX = cast(centerFactorX, Float);
-        torchStartFxPivot.centerFactorY = cast(centerFactorY, Float);
-        torchStartFxPivot.usingFactor = true;
-        torchStartFxPivot.isUndefined = false;
-        if (rtSpriteSmooth != null) {
-            torchStartFx.smooth = rtSpriteSmooth;
-        }
+        var torchStartFx: HSprite = Assets.fx.h_get("fxTorchBlueDouble_start", 0, 0.5, 0.5);
         torchStartFx.get_anim().play("fxTorchBlueDouble_start", 1, null);
         torchStartFx.get_anim().killAfterPlay();
         var anim: AnimManager = torchStartFx.get_anim();

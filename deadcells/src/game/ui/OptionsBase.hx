@@ -475,20 +475,7 @@ class OptionsBase extends Process {
             if (selection2 != null && selection2.parent != null) {
                 selection2.parent.removeChild(selection2);
             }
-            var zzSmooth1: Null<Bool> = null;
-            var zzParent1: h2d.Object = null;
-            var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
-            if (zzParent1 != null) {
-                zzParent1.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (zzSmooth1 != null) {
-                hSprite.smooth = zzSmooth1;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("selectLeftRight");
             this.selection = hSprite;
             this.scrollerFlow.addChildAt(this.selection, 0);
             this.scrollerFlow.getProperties(this.selection).set_isAbsolute(true);
@@ -498,20 +485,7 @@ class OptionsBase extends Process {
                 if (selection3 != null && selection3.parent != null) {
                     selection3.parent.removeChild(selection3);
                 }
-                var zzSmooth2: Null<Bool> = null;
-                var zzParent2: h2d.Object = null;
-                var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
-                if (zzParent2 != null) {
-                    zzParent2.addChild(hSprite2);
-                }
-                var pivot3: SpritePivot = hSprite2.pivot;
-                pivot3.centerFactorX = 0.0;
-                pivot3.centerFactorY = 0.0;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-                if (zzSmooth2 != null) {
-                    hSprite2.smooth = zzSmooth2;
-                }
+                var hSprite2: HSprite = Assets.ui.h_get("selectLeftRight");
                 this.selection = hSprite2;
                 this.mainFlow.addChildAt(this.selection, 0);
                 this.mainFlow.getProperties(this.selection).set_isAbsolute(true);
@@ -609,28 +583,7 @@ class OptionsBase extends Process {
         boxScroller3.y = this.cbmpScroller.height * 0.05;
         }
         this.cbmpScroller.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var cbmpScroller: h2d.Object = this.cbmpScroller;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (cbmpScroller != null) {
-            cbmpScroller.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.cbmpScroller);
         this.sliderScroller = hSprite;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();

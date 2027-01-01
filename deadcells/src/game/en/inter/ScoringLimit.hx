@@ -39,18 +39,7 @@ class ScoringLimit extends en.Interactive {
         var cWid: Int = this.cWid;
         while (i < cWid) {
             i++;
-            var sp: HSprite = new HSprite(Assets.common, "startDailyRun", 0, null);
-            if (null != null) {
-                null.addChild(sp);
-            }
-            var spPivot: SpritePivot = sp.pivot;
-            spPivot.centerFactorX = 0.0;
-            spPivot.centerFactorY = 0.0;
-            spPivot.usingFactor = true;
-            spPivot.isUndefined = false;
-            if (null != null) {
-                sp.smooth = null;
-            }
+            var sp: HSprite = Assets.common.h_get("startDailyRun");
             sp.blendMode = h2d.BlendMode.Add;
             this._level.scroller.addChildAt(sp, this.curLayer);
             this.arSpr.push(sp);

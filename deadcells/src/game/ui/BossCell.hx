@@ -51,37 +51,7 @@ class BossCell extends Pkg_libs_Process {
         this.backSmoke = backSmoke;
         var e: HSprite;
         for (i in 0...this.backSmoke.length) {
-            var n: Null<Int>;
-            n = 0;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.5;
-            var root2: h2d.Object;
-            var zzSmooth0: Null<Bool> = null;
-            root2 = this.root;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            e = new HSprite(Assets.fx, "fxBlurrySmoke", n);
-            if (root2 != null) {
-                root2.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (zzSmooth0 != null) {
-                e.smooth = zzSmooth0;
-            }
+            e = Assets.fx.h_get("fxBlurrySmoke", 0, 0.5, 0.5, this.root);
             this.backSmoke[i] = e;
             var eColor: h3d.Vector;
             eColor = e.color;
@@ -96,37 +66,7 @@ class BossCell extends Pkg_libs_Process {
         cores[2] = cast null;
         this.cores = cores;
         for (i in 0...this.cores.length) {
-            var n2: Null<Int>;
-            n2 = 0;
-            var centerFactorX2: Null<Float>;
-            centerFactorX2 = 0.5;
-            var centerFactorY2: Null<Float>;
-            centerFactorY2 = 0.5;
-            var root3: h2d.Object;
-            var zzSmooth1: Null<Bool> = null;
-            root3 = this.root;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            e = new HSprite(Assets.gameElements, "nucleus", n2);
-            if (root3 != null) {
-                root3.addChild(e);
-            }
-            var ePivot2: SpritePivot;
-            ePivot2 = e.pivot;
-            ePivot2.centerFactorX = cast(centerFactorX2, Float);
-            ePivot2.centerFactorY = cast(centerFactorY2, Float);
-            ePivot2.usingFactor = true;
-            ePivot2.isUndefined = false;
-            if (zzSmooth1 != null) {
-                e.smooth = zzSmooth1;
-            }
+            e = Assets.gameElements.h_get("nucleus", 0, 0.5, 0.5, this.root);
             this.cores[i] = e;
             var eColor2: h3d.Vector;
             eColor2 = e.color;
@@ -151,32 +91,7 @@ class BossCell extends Pkg_libs_Process {
             throw "Cannot access tile when there is multiple pages";
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 256, 30);
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var zzSmooth2: Null<Bool> = null;
-        var root4: h2d.Object = this.root;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "nucleusCore", n3);
-        if (root4 != null) {
-            root4.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX3, Float);
-        pivot2.centerFactorY = cast(centerFactorY3, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite.smooth = zzSmooth2;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("nucleusCore", 0, 0.5, 0.5, this.root);
         this.coreLight = hSprite;
         this.coreLight.blendMode = h2d.BlendMode.Add;
         var coreLightColor: h3d.Vector = this.coreLight.color;
@@ -185,32 +100,7 @@ class BossCell extends Pkg_libs_Process {
             value3 = 1.0;
         }
         setColor(coreLightColor, Std.int(cast(value3, Float) * 255.0) << 24 | coreColor);
-        var n4: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.5;
-        var zzSmooth3: Null<Bool> = null;
-        var root5: h2d.Object = this.root;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "nucleusPhong", n4);
-        if (root5 != null) {
-            root5.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX4, Float);
-        pivot3.centerFactorY = cast(centerFactorY4, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite2.smooth = zzSmooth3;
-        }
+        var hSprite2: HSprite = Assets.gameElements.h_get("nucleusPhong", 0, 0.5, 0.5, this.root);
         this.phong = hSprite2;
         this.isVisible = true;
     }

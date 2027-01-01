@@ -287,32 +287,7 @@ class Bank extends BiomeDisp {
                 }
             }
             if (m.customId == "darkRoomGradient") {
-                var n: Null<Int> = 0;
-                var centerFactorX: Null<Float> = cast 0;
-                var centerFactorY: Null<Float> = cast 0;
-                var rtSpriteSmooth: Null<Bool> = null;
-                var rtSpriteParent: h2d.Object = null;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (n == null) {
-                    n = 0;
-                }
-                var grad: HSprite = new HSprite(this.level.slib, "bankRampParkourroom", n);
-                if (rtSpriteParent != null) {
-                    rtSpriteParent.addChild(grad);
-                }
-                var gradPivot: SpritePivot = grad.pivot;
-                gradPivot.centerFactorX = cast(centerFactorX, Float);
-                gradPivot.centerFactorY = cast(centerFactorY, Float);
-                gradPivot.usingFactor = true;
-                gradPivot.isUndefined = false;
-                if (rtSpriteSmooth != null) {
-                    grad.smooth = rtSpriteSmooth;
-                }
+                var grad: HSprite = this.level.slib.h_get("bankRampParkourroom", 0, 0, 0);
                 grad.x = (r.x + m.cx) * 24 - 2;
                 grad.y = (r.y + m.cy) * 24;
                 grad.scaleX = 2.0;

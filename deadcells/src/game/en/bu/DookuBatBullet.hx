@@ -127,20 +127,7 @@ class DookuBatBullet extends en.Bullet {
         if (0 < 0 || !assetsFx.groups.exists("DLCPurple/batDooku") || (assetsFx.groups.get("DLCPurple/batDooku") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "DLCPurple/batDooku";
         }
-        var frame: Null<Int> = (rand == null ? Std.random : rand)((assetsFx.groups.get("DLCPurple/batDooku") : LibGroup).frames.length);
-        if (frame == null) {
-            frame = 0;
-        }
-        if (parentBatch.tile.isDisposed() && assetsFx.pages.length == 1) {
-            parentBatch.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(parentBatch, assetsFx, "DLCPurple/batDooku", frame);
-        var pivot: SpritePivot = hSpriteBE.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(parentBatch, "DLCPurple/batDooku", (rand == null ? Std.random : rand)((assetsFx.groups.get("DLCPurple/batDooku") : LibGroup).frames.length));
         this.sprite = hSpriteBE;
     }
 

@@ -61,28 +61,7 @@ class HeadSelector extends GridSelector {
         this.headContainer = new h2d.Object(this.root);
         this.createHeroSpr();
         var lib: SpriteLib = Assets.lib.get("atlas/customHead.atlas");
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var headContainer: h2d.Object = this.headContainer;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(lib, "noHead", 0, null);
-        if (headContainer != null) {
-            headContainer.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = lib.h_get("noHead", 0.5, 0.5, this.headContainer);
         this.lockedSprite = hSprite;
         this.lockedSprite.set_visible(false);
         var availableHeads: Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }> = (cast Data.customHead.all : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>).copy();

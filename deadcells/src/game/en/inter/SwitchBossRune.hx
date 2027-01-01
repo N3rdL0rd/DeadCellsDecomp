@@ -487,32 +487,7 @@ class SwitchBossRune extends en.Interactive {
             this.cells.push(cell);
             this.cellsContainer.addChild(cell.root);
         }
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var rtSpriteSmooth: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "alchemyAlcoveMask", n2);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSpriteSmooth != null) {
-            hSprite.smooth = rtSpriteSmooth;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("alchemyAlcoveMask", 0, 0.5, 0.5);
         this.mask = hSprite;
         super.setNormal(this.mask, this._level.norm, 0.76, "MainBackWalls");
         this._level.scroller.addChildAt(this.mask, Const.DP_ROOM_BACK_FX);

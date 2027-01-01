@@ -49,32 +49,7 @@ class MonsterDoor extends en.inter.ZDoor {
     public override function initGfx(): Void {
         super.initGfx();
         this.defLight.killed = true;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "monsterDoorBack", n);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("monsterDoorBack", 0, 0.5, 1);
         this.doorBack = hSprite;
         this.doorBack.blendMode = h2d.BlendMode.None;
         (cast this.doorBack.addShader(new NormalMap(this._level.norm)) : NormalMap);
@@ -83,61 +58,11 @@ class MonsterDoor extends en.inter.ZDoor {
         var tileName: String = (this.isExit ? "monsterDoorOpenedB" : (this.isBroken ? "monsterDoorOpenedA" : "monsterDoorFront"));
         super.initSprite(this._level.slib, tileName, 0.5, cast 1, Const.DP_ROOM_BACK, true, 1.0, this._level.norm);
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.1;
-        var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object> = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "monsterDoorCircleShadow", n2);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = this._level.slib.h_get("monsterDoorCircleShadow", 0, 0.5, 0.1);
         this.shadow = hSprite2;
         this._level.scroller.addChildAt(this.shadow, Const.DP_ROOM_WALLS);
         this.shadow.alpha = 0.4;
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.1;
-        var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object> = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "monsterDoorCircle", n3);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
-        }
+        var hSprite3: HSprite = this._level.slib.h_get("monsterDoorCircle", 0, 0.5, 0.1);
         this.circle = hSprite3;
         this._level.scroller.addChildAt(this.circle, Const.DP_ROOM_WALLS);
         this.circle.blendMode = h2d.BlendMode.None;
@@ -149,84 +74,9 @@ class MonsterDoor extends en.inter.ZDoor {
         this.updateDoorSkin();
         if (this.isBroken) {
             var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
-            var n4: Null<Int> = 0;
-            var centerFactorX4: Null<Float> = 0.0;
-            var centerFactorY4: Null<Float> = 0.0;
-            var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object> = null;
-            if (centerFactorY4 == null) {
-                centerFactorY4 = 0.0;
-            }
-            if (centerFactorX4 == null) {
-                centerFactorX4 = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            var w1: HSprite = new HSprite(loreAtlas, "woodJunk1", n4);
-            if (__dcNp != null) {
-                __dcNp.addChild(w1);
-            }
-            var w1Pivot: SpritePivot = w1.pivot;
-            w1Pivot.centerFactorX = cast(centerFactorX4, Float);
-            w1Pivot.centerFactorY = cast(centerFactorY4, Float);
-            w1Pivot.usingFactor = true;
-            w1Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                w1.smooth = __dcNs;
-            }
-            var n5: Null<Int> = 0;
-            var centerFactorX5: Null<Float> = 0.0;
-            var centerFactorY5: Null<Float> = 0.0;
-            var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object> = null;
-            if (centerFactorY5 == null) {
-                centerFactorY5 = 0.0;
-            }
-            if (centerFactorX5 == null) {
-                centerFactorX5 = 0.0;
-            }
-            if (n5 == null) {
-                n5 = 0;
-            }
-            var w2: HSprite = new HSprite(loreAtlas, "woodJunk2", n5);
-            if (__dcNp != null) {
-                __dcNp.addChild(w2);
-            }
-            var w2Pivot: SpritePivot = w2.pivot;
-            w2Pivot.centerFactorX = cast(centerFactorX5, Float);
-            w2Pivot.centerFactorY = cast(centerFactorY5, Float);
-            w2Pivot.usingFactor = true;
-            w2Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                w2.smooth = __dcNs;
-            }
-            var n6: Null<Int> = 0;
-            var centerFactorX6: Null<Float> = 0.0;
-            var centerFactorY6: Null<Float> = 0.0;
-            var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object> = null;
-            if (centerFactorY6 == null) {
-                centerFactorY6 = 0.0;
-            }
-            if (centerFactorX6 == null) {
-                centerFactorX6 = 0.0;
-            }
-            if (n6 == null) {
-                n6 = 0;
-            }
-            var w3: HSprite = new HSprite(loreAtlas, "woodJunk3", n6);
-            if (__dcNp != null) {
-                __dcNp.addChild(w3);
-            }
-            var w3Pivot: SpritePivot = w3.pivot;
-            w3Pivot.centerFactorX = cast(centerFactorX6, Float);
-            w3Pivot.centerFactorY = cast(centerFactorY6, Float);
-            w3Pivot.usingFactor = true;
-            w3Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                w3.smooth = __dcNs;
-            }
+            var w1: HSprite = loreAtlas.h_get("woodJunk1", 0, 0.0, 0.0);
+            var w2: HSprite = loreAtlas.h_get("woodJunk2", 0, 0.0, 0.0);
+            var w3: HSprite = loreAtlas.h_get("woodJunk3", 0, 0.0, 0.0);
             this._level.scroller.addChildAt(w1, Const.DP_FOREGROUND);
             this._level.scroller.addChildAt(w2, Const.DP_FOREGROUND);
             this._level.scroller.addChildAt(w3, Const.DP_FOREGROUND);

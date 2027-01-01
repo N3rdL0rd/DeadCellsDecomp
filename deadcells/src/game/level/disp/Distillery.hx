@@ -692,16 +692,7 @@ class Distillery extends BiomeDisp {
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         if (fxLevelCandle != null) {
             var sbLampFx: HSpriteBatch = this.sbLampFx;
-            if (sbLampFx.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                sbLampFx.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-            }
-            var light: HSpriteBE = new HSpriteBE(sbLampFx, fxLevelCandle, "fxDistilleryTorches", 0);
-            var light_Pivot: SpritePivot = light.pivot;
-            light_Pivot.centerFactorX = 0.0;
-            light_Pivot.centerFactorY = 0.0;
-            light_Pivot.usingFactor = true;
-            light_Pivot.isUndefined = false;
-            light.updateTile();
+            var light: HSpriteBE = fxLevelCandle.hbe_get(sbLampFx, "fxDistilleryTorches");
             if (light._animManager == null) {
                 light._animManager = new AnimManager(light);
                 if (light.batch != null) {
@@ -1135,24 +1126,7 @@ class Distillery extends BiomeDisp {
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx2: SpriteLib = Assets.fx;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (bgAddBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
-            bgAddBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
-        }
-        var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx2, "fxRadial", 0);
-        var bePivot: SpritePivot = be.pivot;
-        bePivot.centerFactorX = cast(centerFactorX, Float);
-        bePivot.centerFactorY = cast(centerFactorY, Float);
-        bePivot.usingFactor = true;
-        bePivot.isUndefined = false;
-        be.updateTile();
+        var be: HSpriteBE = assetsFx2.hbe_get(bgAddBatch, "fxRadial", 0.5, 0.5);
         be.x = px + pwidth * 0.5;
         be.y = py;
         be.scaleX = pwidth / be.t.width;
@@ -1170,24 +1144,7 @@ class Distillery extends BiomeDisp {
         while (i < nrays) {
             i++;
             var assetsFx3: SpriteLib = Assets.fx;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.0;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (bgAddBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                bgAddBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
-            }
-            be = new HSpriteBE(bgAddBatch, assetsFx3, "fxGodray", 0);
-            var bePivot2: SpritePivot = be.pivot;
-            bePivot2.centerFactorX = cast(centerFactorX2, Float);
-            bePivot2.centerFactorY = cast(centerFactorY2, Float);
-            bePivot2.usingFactor = true;
-            bePivot2.isUndefined = false;
-            be.updateTile();
+            be = assetsFx3.hbe_get(bgAddBatch, "fxGodray", 0.5, 0.0);
             var rng2: Rand = this.rng;
             var x: Float = px + rng2.rand() * pwidth;
             var rng3: Rand = this.rng;

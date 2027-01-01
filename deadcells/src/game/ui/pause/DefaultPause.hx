@@ -573,153 +573,28 @@ class DefaultPause extends Pause {
             return;
         };
         this.btnQuit = makeText7;
-        var n3: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", n3);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("selectMid", 0, 0.5, 0.5);
         this.selection = hSprite;
         this.root.addChildAt(this.selection, 1);
         this.flowMiddleWea = new h2d.Flow(null);
         this.flowMiddleWea.set_isVertical(true);
         this.flowMiddleWea.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.flowMiddleWea, 2);
-        var n4: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        var centerFactorY2: Null<Float> = cast 0;
-        var zzSmooth1: Null<Bool> = null;
-        var flowMiddleWea2: h2d.Object = this.flowMiddleWea;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "arrow", n4);
-        if (flowMiddleWea2 != null) {
-            flowMiddleWea2.addChild(hSprite4);
-        }
-        var pivot3: SpritePivot = hSprite4.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite4.smooth = zzSmooth1;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("arrow", 0, 0, 0, this.flowMiddleWea);
         this.arrowTopWea = hSprite4;
         this.ciSwapWea = ControlIcon.action(20, cast 0, cast 0, this.flowMiddleWea);
         this.ciSwapWea.onSync = this.onResize;
-        var n5: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 0;
-        var centerFactorY3: Null<Float> = cast 0;
-        var zzSmooth2: Null<Bool> = null;
-        var flowMiddleWea3: h2d.Object = this.flowMiddleWea;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowReverse", n5);
-        if (flowMiddleWea3 != null) {
-            flowMiddleWea3.addChild(hSprite5);
-        }
-        var pivot4: SpritePivot = hSprite5.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite5.smooth = zzSmooth2;
-        }
+        var hSprite5: HSprite = Assets.ui.h_get("arrowReverse", 0, 0, 0, this.flowMiddleWea);
         this.arrowBotWea = hSprite5;
         this.flowMiddleSki = new h2d.Flow(null);
         this.flowMiddleSki.set_isVertical(true);
         this.flowMiddleSki.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.flowMiddleSki, 2);
-        var n6: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = cast 0;
-        var centerFactorY4: Null<Float> = cast 0;
-        var zzSmooth3: Null<Bool> = null;
-        var flowMiddleSki2: h2d.Object = this.flowMiddleSki;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrow", n6);
-        if (flowMiddleSki2 != null) {
-            flowMiddleSki2.addChild(hSprite2);
-        }
-        var pivot5: SpritePivot = hSprite2.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite2.smooth = zzSmooth3;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("arrow", 0, 0, 0, this.flowMiddleSki);
         this.arrowTopSki = hSprite2;
         this.ciSwapSki = ControlIcon.action(21, cast 0, cast 0, this.flowMiddleSki);
         this.ciSwapSki.onSync = this.onResize;
-        var n7: Null<Int> = 0;
-        var centerFactorX5: Null<Float> = cast 0;
-        var centerFactorY5: Null<Float> = cast 0;
-        var zzSmooth4: Null<Bool> = null;
-        var flowMiddleSki3: h2d.Object = this.flowMiddleSki;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        if (n7 == null) {
-            n7 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowReverse", n7);
-        if (flowMiddleSki3 != null) {
-            flowMiddleSki3.addChild(hSprite3);
-        }
-        var pivot6: SpritePivot = hSprite3.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY5, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth4 != null) {
-            hSprite3.smooth = zzSmooth4;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("arrowReverse", 0, 0, 0, this.flowMiddleSki);
         this.arrowBotSki = hSprite3;
         this.iiWLeft = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
         this.iiWRight = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
@@ -2628,23 +2503,7 @@ class DefaultPause extends Pause {
             var line: HSprite;
             line = null;
             if (!first) {
-                var zzSmooth: Null<Bool> = null;
-                var flowPerks: h2d.Object;
-                flowPerks = this.flowPerks;
-                var hSprite: HSprite;
-                hSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                if (flowPerks != null) {
-                    flowPerks.addChild(hSprite);
-                }
-                var pivot: SpritePivot;
-                pivot = hSprite.pivot;
-                pivot.centerFactorX = 0.0;
-                pivot.centerFactorY = 0.0;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                if (zzSmooth != null) {
-                    hSprite.smooth = zzSmooth;
-                }
+                var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.flowPerks);
                 line = hSprite;
                 line.alpha = 0.2;
                 this.flowPerks.getProperties(line).horizontalAlign = h2d.Flow.FlowAlign.Middle;

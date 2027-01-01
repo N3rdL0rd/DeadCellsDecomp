@@ -58,37 +58,7 @@ class CellShrine extends en.Interactive {
         }
         this.cellIcons = ([] : Array<{ var e: HSprite; var off: Float; }>);
         for (i in 0...(this.cells > 9 ? 9 : this.cells)) {
-            var n: Null<Int>;
-            n = 0;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.5;
-            var parent: h2d.Object = null;
-            var smooth: Null<Bool> = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "cell", n);
-            if (parent != null) {
-                parent.addChild(e1);
-            }
-            var e1Pivot: SpritePivot;
-            e1Pivot = e1.pivot;
-            e1Pivot.centerFactorX = cast(centerFactorX, Float);
-            e1Pivot.centerFactorY = cast(centerFactorY, Float);
-            e1Pivot.usingFactor = true;
-            e1Pivot.isUndefined = false;
-            if (smooth != null) {
-                e1.smooth = smooth;
-            }
+            var e1: HSprite = Assets.gameElements.h_get("cell", 0, 0.5, 0.5);
             this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
             e1.alpha = 0.7 + Math.random() * 0.20000000000000007;
             this.cellIcons.push({ e: e1, off: Math.random() });

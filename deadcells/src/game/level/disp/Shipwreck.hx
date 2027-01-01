@@ -1881,24 +1881,7 @@ class Shipwreck extends DynamicBiomeDisp {
             this.maskScrollers.push(bgAddMask);
             var addColor: Null<Int> = this.godrayInfos.color;
             var assetsFx2: SpriteLib = Assets.fx;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (bgAddBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
-                bgAddBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
-            }
-            var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx2, "fxRadial", 0);
-            var bePivot: SpritePivot = be.pivot;
-            bePivot.centerFactorX = cast(centerFactorX, Float);
-            bePivot.centerFactorY = cast(centerFactorY, Float);
-            bePivot.usingFactor = true;
-            bePivot.isUndefined = false;
-            be.updateTile();
+            var be: HSpriteBE = assetsFx2.hbe_get(bgAddBatch, "fxRadial", 0.5, 0.5);
             be.x = (xmin + xmax) * 24 * 0.5;
             be.y = ymin * 24;
             be.scaleX = (xmax - xmin) * 24 / be.t.width;
@@ -1917,27 +1900,7 @@ class Shipwreck extends DynamicBiomeDisp {
             for (i in 0...10) {
                 var assetsFx3: SpriteLib;
                 assetsFx3 = Assets.fx;
-                var centerFactorX2: Null<Float>;
-                centerFactorX2 = 0.5;
-                var centerFactorY2: Null<Float>;
-                centerFactorY2 = 0.0;
-                if (centerFactorY2 == null) {
-                    centerFactorY2 = 0.0;
-                }
-                if (centerFactorX2 == null) {
-                    centerFactorX2 = 0.0;
-                }
-                if (bgAddBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                    bgAddBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
-                }
-                be = new HSpriteBE(bgAddBatch, assetsFx3, "fxGodray", 0);
-                var bePivot2: SpritePivot;
-                bePivot2 = be.pivot;
-                bePivot2.centerFactorX = cast(centerFactorX2, Float);
-                bePivot2.centerFactorY = cast(centerFactorY2, Float);
-                bePivot2.usingFactor = true;
-                bePivot2.isUndefined = false;
-                be.updateTile();
+                be = assetsFx3.hbe_get(bgAddBatch, "fxGodray", 0.5, 0.0);
                 x = (xmin : Float) + this.rng.rand() * ((xmax : Float) - (xmin : Float));
                 z = 0.65 + this.rng.rand() * 0.25;
                 y = ymin - (ymax - ymin) * (1.0 - z);

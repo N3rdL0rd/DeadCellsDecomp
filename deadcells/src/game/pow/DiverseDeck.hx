@@ -975,18 +975,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             if (plays == null) {
                 plays = 99999;
             }
-            var p: HSprite = new HSprite(Assets.fxWeapon, "fxThunderSTS", 0, null);
-            if (null != null) {
-                null.addChild(p);
-            }
-            var pPivot: SpritePivot = p.pivot;
-            pPivot.centerFactorX = 0.0;
-            pPivot.centerFactorY = 0.0;
-            pPivot.usingFactor = true;
-            pPivot.isUndefined = false;
-            if (null != null) {
-                p.smooth = null;
-            }
+            var p: HSprite = Assets.fxWeapon.h_get("fxThunderSTS");
             p.get_anim().play("fxThunderSTS", plays, null);
             if (cast(flag, Bool)) {
                 p.get_anim().killAfterPlay();

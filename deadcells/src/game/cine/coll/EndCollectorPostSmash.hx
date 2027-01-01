@@ -41,28 +41,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.onResize();
         var spriteLib: SpriteLib = Assets.getHeroLib(this.hero.getSkinInfo());
         var animGroup: String = "knee";
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var rpSmooth0: Null<Bool> = null;
-        var rpParent0: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(spriteLib, animGroup, 0);
-        if (rpParent0 != null) {
-            rpParent0.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rpSmooth0 != null) {
-            hSprite.smooth = rpSmooth0;
-        }
+        var hSprite: HSprite = spriteLib.h_get(animGroup, 0.5, 0.5);
         this.deadHero = hSprite;
         this.deadHero.set_visible(false);
         var inf: Rows.SkinRow = this.hero.getSkinInfo();
@@ -78,20 +57,7 @@ class EndCollectorPostSmash extends GameCinematic {
             (cast this.deadHero.addShader(new GlowKey(glowColorsData)) : GlowKey);
         }
         pr.Game.ME.curLevel.scroller.addChildAt(this.deadHero, Const.DP_ROOM_FRONT_HERO + 1);
-        var rpSmooth1: Null<Bool> = null;
-        var rpParent1: h2d.Object = null;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (rpParent1 != null) {
-            rpParent1.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rpSmooth1 != null) {
-            hSprite2.smooth = rpSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("walterWhite");
         this.blackBg = hSprite2;
         var blackBgColor: h3d.Vector = this.blackBg.color;
         var value: Null<Float> = 1.0;
@@ -105,28 +71,7 @@ class EndCollectorPostSmash extends GameCinematic {
         blackBgColor.w = (color >>> 24) / 255.0;
         this.blackBg.alpha = 0.0;
         pr.Game.ME.curLevel.scroller.addChildAt(this.blackBg, Const.DP_ROOM_MAIN_BACK);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 1;
-        var rpSmooth2: Null<Bool> = null;
-        var rpParent2: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(pr.Game.ME.curLevel.slib, "endingLight", 0);
-        if (rpParent2 != null) {
-            rpParent2.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX2, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rpSmooth2 != null) {
-            hSprite3.smooth = rpSmooth2;
-        }
+        var hSprite3: HSprite = pr.Game.ME.curLevel.slib.h_get("endingLight", 0.5, 1);
         this.rayOfLight = hSprite3;
         var rayOfLight: HSprite = this.rayOfLight;
         rayOfLight.posChanged = true;

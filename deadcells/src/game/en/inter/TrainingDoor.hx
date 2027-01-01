@@ -37,60 +37,14 @@ class TrainingDoor extends en.Interactive {
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, layer, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 1;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", n);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = Assets.common.h_get("smallDoorMetaNoCell", 0, 1, 1);
         this.hsDoor = hSprite;
         this.hsDoor.blendMode = h2d.BlendMode.None;
         (cast this.hsDoor.addShader(new DefLighted(0.85)) : DefLighted);
         (cast this.hsDoor.addShader(new NormalMap(this.hsDoor.lib.getNormalMapFromSprite(this.hsDoor))) : NormalMap);
         this._level.lDisp.applyLayerConf(this.hsDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 1;
-        var centerFactorY2: Null<Float> = cast 1;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", n2);
-        if (null != null) {
-            null.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
-        }
+        var hSprite2: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 1, 1);
         this.hsDarkDoor = hSprite2;
         this.hsDarkDoor.set_visible(false);
         var hsDarkDoor: HSprite = this.hsDarkDoor;
@@ -98,30 +52,7 @@ class TrainingDoor extends en.Interactive {
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this.hsDoor.addChild(this.hsDarkDoor);
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 1;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", n3);
-        if (null != null) {
-            null.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
-        }
+        var hSprite3: HSprite = this._level.slib.h_get("smallDoorMetaFront", 0, 0.5, 1);
         this.hsFront = hSprite3;
         this.hsFront.blendMode = h2d.BlendMode.None;
         (cast this.hsFront.addShader(new DefLighted(0.85)) : DefLighted);

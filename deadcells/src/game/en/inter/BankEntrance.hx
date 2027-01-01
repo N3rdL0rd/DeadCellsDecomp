@@ -209,28 +209,7 @@ class BankEntrance extends en.Interactive {
         this._level.scroller.addChildAt(this.runeGlow, Const.DP_ROOM_BACK);
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var n6: Null<Int> = 0;
-        var centerFactorX6: Null<Float> = 0.5;
-        var centerFactorY6: Null<Float> = cast 0;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
-            fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", n6);
-        var pivot7: SpritePivot = hSpriteBE.pivot;
-        pivot7.centerFactorX = cast(centerFactorX6, Float);
-        pivot7.centerFactorY = cast(centerFactorY6, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         this.godRays.x = super.get_headX();
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);

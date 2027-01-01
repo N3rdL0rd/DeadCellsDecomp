@@ -29,51 +29,9 @@ class EnterRoomDeathBoss extends GameCinematic {
                 e.destroy();
             }
             var fxDeath: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath);
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var smooth1: Null<Bool> = null;
-            var parent1: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(fxDeath, "AdeleShadow_background", 0);
-            if (parent1 != null) {
-                parent1.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(centerFactorX, Float);
-            pivot2.centerFactorY = cast(centerFactorY, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (smooth1 != null) {
-                hSprite.smooth = smooth1;
-            }
+            var hSprite: HSprite = fxDeath.h_get("AdeleShadow_background", 0.5, 0.5);
             var shadowSprBack: HSprite = hSprite;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.5;
-            var smooth2: Null<Bool> = null;
-            var parent2: h2d.Object = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            var hSprite2: HSprite = new HSprite(fxDeath, "AdeleShadow_foreground", 0);
-            if (parent2 != null) {
-                parent2.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(centerFactorX2, Float);
-            pivot3.centerFactorY = cast(centerFactorY2, Float);
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (smooth2 != null) {
-                hSprite2.smooth = smooth2;
-            }
+            var hSprite2: HSprite = fxDeath.h_get("AdeleShadow_foreground", 0.5, 0.5);
             var shadowSprFront: HSprite = hSprite2;
             pr.Game.ME.curLevel.scroller.addChildAt(shadowSprBack, Const.DP_BACKGROUND);
             pr.Game.ME.curLevel.scroller.addChildAt(shadowSprFront, Const.DP_FOREGROUND);

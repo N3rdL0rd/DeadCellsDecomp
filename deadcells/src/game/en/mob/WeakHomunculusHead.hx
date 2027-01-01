@@ -94,37 +94,7 @@ class WeakHomunculusHead extends Entity {
         }
         var max: Int = (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length;
         for (i in 0...(this.parts.length)) {
-            var n2: Null<Int>;
-            n2 = i % max;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.9;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var parent1: h2d.Object = null;
-            var smooth1: Null<Bool> = null;
-            var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "bodyPart", n2);
-            if (parent1 != null) {
-                parent1.addChild(e1);
-            }
-            var e1Pivot: SpritePivot;
-            e1Pivot = e1.pivot;
-            e1Pivot.centerFactorX = cast(centerFactorX, Float);
-            e1Pivot.centerFactorY = cast(centerFactorY, Float);
-            e1Pivot.usingFactor = true;
-            e1Pivot.isUndefined = false;
-            if (smooth1 != null) {
-                e1.smooth = smooth1;
-            }
+            var e1: HSprite = Assets.gameElements.h_get("bodyPart", i % max, 0.5, 0.9);
             var body2: en.mob.BootlegHomunculus;
             body2 = this.body;
             if (body2._infos == null) {
@@ -149,37 +119,7 @@ class WeakHomunculusHead extends Entity {
             this.backParts[i] = e1;
         }
         for (i in 0...(this.parts.length)) {
-            var n4: Null<Int>;
-            n4 = i % max;
-            var centerFactorX2: Null<Float>;
-            centerFactorX2 = 0.5;
-            var centerFactorY2: Null<Float>;
-            centerFactorY2 = 0.9;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            var parent2: h2d.Object = null;
-            var smooth2: Null<Bool> = null;
-            var e11: HSprite;
-            e11 = new HSprite(Assets.gameElements, "bodyPart", n4);
-            if (parent2 != null) {
-                parent2.addChild(e11);
-            }
-            var e11Pivot: SpritePivot;
-            e11Pivot = e11.pivot;
-            e11Pivot.centerFactorX = cast(centerFactorX2, Float);
-            e11Pivot.centerFactorY = cast(centerFactorY2, Float);
-            e11Pivot.usingFactor = true;
-            e11Pivot.isUndefined = false;
-            if (smooth2 != null) {
-                e11.smooth = smooth2;
-            }
+            var e11: HSprite = Assets.gameElements.h_get("bodyPart", i % max, 0.5, 0.9);
             var flesh2: Int;
             if (i % 3 == 0) {
                 var body3: en.mob.BootlegHomunculus;
@@ -207,32 +147,7 @@ class WeakHomunculusHead extends Entity {
             this._level.scroller.addChildAt(e11, layer);
             this.parts[i] = e11;
         }
-        var n6: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var parent3: h2d.Object = null;
-        var smooth3: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", n6);
-        if (parent3 != null) {
-            parent3.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX3, Float);
-        pivot.centerFactorY = cast(centerFactorY3, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smooth3 != null) {
-            hSprite.smooth = smooth3;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("fxSmallStar", 0, 0.5, 0.5);
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
         eye2.rotation = 1.57;

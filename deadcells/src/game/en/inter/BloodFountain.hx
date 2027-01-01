@@ -43,60 +43,10 @@ class BloodFountain extends en.Interactive {
             }
         }
         if (flag) {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = cast 1;
-            var smooth = null;
-            var spr2: h2d.Object = this.spr;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(this._level.slib, "bloodFountainFlow_noblood", n);
-            if (spr2 != null) {
-                spr2.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(centerFactorX, Float);
-            pivot2.centerFactorY = cast(centerFactorY, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (smooth != null) {
-                hSprite.smooth = smooth;
-            }
+            var hSprite: HSprite = this._level.slib.h_get("bloodFountainFlow_noblood", 0, 0.5, 1, this.spr);
             this.bloodFlow = hSprite;
         } else {
-            var n2: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = cast 1;
-            var smooth2 = null;
-            var spr3: h2d.Object = this.spr;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var hSprite2: HSprite = new HSprite(this._level.slib, "bloodFountainFlow", n2);
-            if (spr3 != null) {
-                spr3.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(centerFactorX2, Float);
-            pivot3.centerFactorY = cast(centerFactorY2, Float);
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (smooth2 != null) {
-                hSprite2.smooth = smooth2;
-            }
+            var hSprite2: HSprite = this._level.slib.h_get("bloodFountainFlow", 0, 0.5, 1, this.spr);
             this.bloodFlow = hSprite2;
         }
         if (this.bloodFlowActive) {

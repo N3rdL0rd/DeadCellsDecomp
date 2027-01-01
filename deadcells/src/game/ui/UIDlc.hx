@@ -83,28 +83,7 @@ class UIDlc extends Process {
     };
         this.boxScroller = UIBox.drawBoxMain(this.mask.width * 0.75, 10.0 * this.get_pixelScale(), 0, 0, 856613, null);
         this.mask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var mask: h2d.Object = this.mask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
-        if (mask != null) {
-            mask.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.mask);
         this.sliderScroller = hSprite;
         this.inter = new h2d.Interactive(0.0, 0.0, this.mask, null);
         this.inter.propagateEvents = true;

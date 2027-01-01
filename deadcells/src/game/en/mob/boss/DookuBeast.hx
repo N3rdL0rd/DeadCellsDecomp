@@ -2279,26 +2279,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             fogShader.contrib = 1.0;
             fogShader.mode = 2;
             fogShader.alpha = 1.0;
-            var centerFactorX: Null<Float> = 0.5;
-            var lockAiAfter: Null<Float> = 0.5;
-            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (lockAiAfter == null) {
-                lockAiAfter = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var alertGradient: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
-            if (parent != null) {
-                parent.addChild(alertGradient);
-            }
-            var alertGradientPivot: SpritePivot = alertGradient.pivot;
-            alertGradientPivot.centerFactorX = cast(centerFactorX, Float);
-            alertGradientPivot.centerFactorY = cast(lockAiAfter, Float);
-            alertGradientPivot.usingFactor = true;
-            alertGradientPivot.isUndefined = false;
-            if (smooth != null) {
-                alertGradient.smooth = smooth;
-            }
+            var alertGradient: HSprite = this._level.slib.h_get("rampRedDookuMeteor", 0.5, 0.5);
             var emitterSpotX: Float = this.lvlDisp.emitterSpot.x;
             var emitterSpotY: Float = this.lvlDisp.emitterSpot.y;
             alertGradient.posChanged = true;
@@ -2313,26 +2294,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             alertGradient.alpha = 0.0;
             this._level.scroller.addChildAt(alertGradient, Const.DP_FOREGROUND_FX);
             this.alertGradients.push(alertGradient);
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            var alertGradient2: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
-            if (parent != null) {
-                parent.addChild(alertGradient2);
-            }
-            var alertGradient1Pivot: SpritePivot = alertGradient2.pivot;
-            alertGradient1Pivot.centerFactorX = cast(centerFactorX2, Float);
-            alertGradient1Pivot.centerFactorY = cast(centerFactorY, Float);
-            alertGradient1Pivot.usingFactor = true;
-            alertGradient1Pivot.isUndefined = false;
-            if (smooth != null) {
-                alertGradient2.smooth = smooth;
-            }
+            var alertGradient2: HSprite = this._level.slib.h_get("rampRedDookuMeteor", 0.5, 0.5);
             var emitterSpotX2: Float = this.lvlDisp.emitterSpot.x;
             var emitterSpotY2: Float = this.lvlDisp.emitterSpot.y;
             alertGradient2.posChanged = true;
@@ -2347,26 +2309,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             alertGradient2.alpha = 0.0;
             this._level.scroller.addChildAt(alertGradient2, Const.DP_FOREGROUND_FX);
             this.alertGradients.push(alertGradient2);
-            var centerFactorX3: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.5;
-            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX3 == null) {
-                centerFactorX3 = 0.0;
-            }
-            var alertGradient3: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
-            if (parent != null) {
-                parent.addChild(alertGradient3);
-            }
-            var alertGradient11Pivot: SpritePivot = alertGradient3.pivot;
-            alertGradient11Pivot.centerFactorX = cast(centerFactorX3, Float);
-            alertGradient11Pivot.centerFactorY = cast(centerFactorY2, Float);
-            alertGradient11Pivot.usingFactor = true;
-            alertGradient11Pivot.isUndefined = false;
-            if (smooth != null) {
-                alertGradient3.smooth = smooth;
-            }
+            var alertGradient3: HSprite = this._level.slib.h_get("rampRedDookuMeteor", 0.5, 0.5);
             var emitterSpotX3: Float = this.lvlDisp.emitterSpot.x;
             var emitterSpotY3: Float = this.lvlDisp.emitterSpot.y;
             alertGradient3.posChanged = true;
@@ -2383,20 +2326,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.alertGradients.push(alertGradient3);
             var createSmoke: ((Int, Int) -> Void) = function(fromMob: Int, offsetY: Int): Void {
                 var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
-                var __dcNp: Null<h2d.Object> = null;
-                var __dcNs: Null<Bool> = null;
-                var alertSmoke: HSprite = new HSprite(fxDooku, "dookuBigSmokeFx",0);
-                if (__dcNp != null) {
-                    __dcNp.addChild(alertSmoke);
-                }
-                var alertSmokePivot: SpritePivot = alertSmoke.pivot;
-                alertSmokePivot.centerFactorX = 0.0;
-                alertSmokePivot.centerFactorY = 0.0;
-                alertSmokePivot.usingFactor = true;
-                alertSmokePivot.isUndefined = false;
-                if (__dcNs != null) {
-                    alertSmoke.smooth = __dcNs;
-                }
+                var alertSmoke: HSprite = fxDooku.h_get("dookuBigSmokeFx");
                 alertSmoke.get_anim().play("dookuBigSmokeFx", 99999, null);
                 var alertSmokePivot2: SpritePivot = alertSmoke.pivot;
                 alertSmokePivot2.centerFactorX = 0.5;
@@ -2995,26 +2925,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd3: tool.Cooldown = this.cd;
                     var frames=Math.ffloor(10.0*this.cd.baseFps*1000.0)/1000.0;var cdInst:tool.Cooldown.ToolCdInst=cd3.fastCheck.get(cd3.key("attachPlayerToHand"));if(cdInst==null || !(frames<cdInst.frames) || !false){if(frames<=0.0 && cdInst!=null){if(cdInst!=null){cd3.cdList.remove(cdInst);cdInst.frames=0.0;cd3.fastCheck.remove(cdInst.k);}}else if(cdInst!=null){cdInst.frames=frames;}else{var ci=new tool.Cooldown.ToolCdInst(1646264320,frames);cd3.fastCheck.set(cd3.key("attachPlayerToHand"), ci);cd3.cdList.push(ci);}}
                     var tryGetAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
-                    var centerFactorX4: Null<Float> = 0.5;
-                    var x2: Null<Float> = 0.5;
-                    var __dcNp: Null<h2d.Object> = null;        var __dcNs: Null<Bool> = null;                    if (x2 == null) {
-                        x2 = 0.0;
-                    }
-                    if (centerFactorX4 == null) {
-                        centerFactorX4 = 0.0;
-                    }
-                    var hSprite: HSprite = new HSprite(tryGetAtlas, "dookuFist",0);
-                    if (__dcNp != null) {
-                        __dcNp.addChild(hSprite);
-                    }
-                    var pivot: SpritePivot = hSprite.pivot;
-                    pivot.centerFactorX = cast(centerFactorX4, Float);
-                    pivot.centerFactorY = cast(x2, Float);
-                    pivot.usingFactor = true;
-                    pivot.isUndefined = false;
-                    if (__dcNs != null) {
-                        hSprite.smooth = __dcNs;
-                    }
+                    var hSprite: HSprite = tryGetAtlas.h_get("dookuFist", 0.5, 0.5);
                     this.dookuFist = hSprite;
                     var dookuFist3: HSprite = this.dookuFist;
                     var leftHandX: Float = this.getLeftHandX();

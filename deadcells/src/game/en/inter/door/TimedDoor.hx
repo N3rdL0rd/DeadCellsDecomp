@@ -82,56 +82,10 @@ class TimedDoor extends en.inter.Door {
         super.initGfx();
         super.initDoorSkin((this.broken ? "timeDoorBroken" : "timeDoor"), "timeDoorSide", "hingeTimeDoor", null, 7, null);
         this.openSideId = "timeDoorSideOpen";
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "timeDoorLightOn", n);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = Assets.common.h_get("timeDoorLightOn", 0, 0.5, 1);
         this.dLight = hSprite;
         this._level.scroller.addChildAt(this.dLight, Const.DP_ROOM_MAIN);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.common, "timeDoorLightOnGlow", n2);
-        if (null != null) {
-            null.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
-        }
+        var hSprite2: HSprite = Assets.common.h_get("timeDoorLightOnGlow", 0, 0.5, 0.5);
         this.dGlow = hSprite2;
         this._level.scroller.addChildAt(this.dGlow, Const.DP_ROOM_MAIN);
         this.dGlow.blendMode = h2d.BlendMode.Add;

@@ -37,20 +37,7 @@ class RewardPopup extends Process {
         var ii: tool.InventItem = tool.InventItem.fromItem(item.id, null);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.controller = Boot.ME.controller.createAccess("RewardPopup", true);
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
         var value: Null<Float> = 1.0;
@@ -73,20 +60,7 @@ class RewardPopup extends Process {
         } else {
             this.title = Assets.makeMedievalText(Lang.t._("NOUVEL OBJET DÉBLOQUÉ !"), null, this.wrapper, null);
         }
-        var zzSmooth1: Null<Bool> = null;
-        var wrapper2: h2d.Object = this.wrapper;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (wrapper2 != null) {
-            wrapper2.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         this.topLine = hSprite2;
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -94,20 +68,7 @@ class RewardPopup extends Process {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.topLine.alpha = cast(v02, Float);
-        var zzSmooth2: Null<Bool> = null;
-        var wrapper3: h2d.Object = this.wrapper;
-        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (wrapper3 != null) {
-            wrapper3.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite3.smooth = zzSmooth2;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         this.botLine = hSprite3;
         var layoutKey2: String = "co_alphaLine";
         var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;

@@ -189,20 +189,7 @@ class AssistMode extends OptionsBase {
         var box: UIBox;
         setPos(this.botFlow, (this.tutoBox.get_outerWidth() - this.botFlow.get_outerWidth() >> 1), ({ box = this.tutoBox.box; box.hei; }) + Std.int(box.padV * box.get_pixelScale()) * 2 - this.botFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 12.0));
     };
-        var zzSmooth: Null<Bool> = null;
-        var botFlow: h2d.Object = this.botFlow;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (botFlow != null) {
-            botFlow.addChild(line);
-        }
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = 0.0;
-        linePivot.centerFactorY = 0.0;
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
-        if (zzSmooth != null) {
-            line.smooth = zzSmooth;
-        }
+        var line: HSprite = Assets.ui.h_get("walterWhite", this.botFlow);
         setScaleX(line, this.tutoBox.get_innerWidth());
         setScaleY(line, this.get_pixelScale());
         line.alpha = 0.2;

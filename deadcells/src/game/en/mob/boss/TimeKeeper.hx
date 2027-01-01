@@ -1376,26 +1376,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function updateShurikenLaunch(forced: Bool = false): Void {
         if (this.shuLaunch == null) {
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "shuriken", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = Assets.gameElements.h_get("shuriken", 0.5, 0.5);
             this.shuLaunch = hSprite;
             this.shuLaunch.set_visible(false);
             this._level.scroller.addChildAt(this.shuLaunch, this.curLayer);
@@ -3255,13 +3236,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
                 if (sp == null) {
-                    sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
-                    var spPivot: SpritePivot;
-                    spPivot = sp.pivot;
-                    spPivot.centerFactorX = 0.5;
-                    spPivot.centerFactorY = 0.5;
-                    spPivot.usingFactor = true;
-                    spPivot.isUndefined = false;
+                    sp = this.spr.lib.h_get(this.spr.groupName, this.spr.frame, 0.5, 0.5);
                     super.setColorMap("timeKeeper", (this.bossRushModifiers.enabled ? "bossRushHard" : "default"), sp);
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
@@ -3388,26 +3363,7 @@ private class RadiusSword {
         this.be = be;
         this.level = be._level;
         this.idx = idx;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.gameElements, "shuriken", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: libs.heaps.slib.SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: libs.heaps.slib.HSprite = Assets.gameElements.h_get("shuriken", 0.5, 0.5);
         this.spr = hSprite;
         this.level.scroller.addChildAt(this.spr, Const.DP_ROOM_FRONT);
         this.spr.alpha = 0.0;
@@ -3471,13 +3427,7 @@ private class RadiusSword {
                 }
             }
             if (sp == null) {
-                sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
-                var spPivot: SpritePivot;
-                spPivot = sp.pivot;
-                spPivot.centerFactorX = 0.5;
-                spPivot.centerFactorY = 0.5;
-                spPivot.usingFactor = true;
-                spPivot.isUndefined = false;
+                sp = this.spr.lib.h_get(this.spr.groupName, this.spr.frame, 0.5, 0.5);
                 var be5: en.mob.boss.TimeKeeper;
                 be5 = this.be;
                 var be6: en.mob.boss.TimeKeeper;

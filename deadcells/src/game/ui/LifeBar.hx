@@ -39,16 +39,7 @@ class LifeBar {
         this.wid = wid;
         this.hei = hei;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (sb.tile.isDisposed() && assetsGameElements.pages.length == 1) {
-            sb.tile.setTexture(assetsGameElements.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sb, assetsGameElements, "white", 0);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsGameElements.hbe_get(sb, "white");
         this.outline = hSpriteBE;
         {
         var outline2: HSpriteBE = this.outline;
@@ -65,16 +56,7 @@ class LifeBar {
         this.outline.scaleX = wid / this.outline.t.width;
         this.outline.scaleY = hei / this.outline.t.height;
         var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (sb.tile.isDisposed() && assetsGameElements2.pages.length == 1) {
-            sb.tile.setTexture(assetsGameElements2.pages[0].innerTex);
-        }
-        var hSpriteBE2: HSpriteBE = new HSpriteBE(sb, assetsGameElements2, "white", 0);
-        var pivot3: SpritePivot = hSpriteBE2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        hSpriteBE2.updateTile();
+        var hSpriteBE2: HSpriteBE = assetsGameElements2.hbe_get(sb, "white");
         this.bg = hSpriteBE2;
         {
         var bg2: HSpriteBE = this.bg;
@@ -187,16 +169,7 @@ class LifeBar {
         this.bg.scaleX = (wid - this.padding * 2) / this.bg.t.width;
         this.bg.scaleY = (hei - this.padding * 2) / this.bg.t.height;
         var assetsGameElements3: SpriteLib = Assets.gameElements;
-        if (sb.tile.isDisposed() && assetsGameElements3.pages.length == 1) {
-            sb.tile.setTexture(assetsGameElements3.pages[0].innerTex);
-        }
-        var hSpriteBE3: HSpriteBE = new HSpriteBE(sb, assetsGameElements3, "white", 0);
-        var pivot4: SpritePivot = hSpriteBE3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        hSpriteBE3.updateTile();
+        var hSpriteBE3: HSpriteBE = assetsGameElements3.hbe_get(sb, "white");
         this.lastMax = hSpriteBE3;
         {
         var lastMax2: HSpriteBE = this.lastMax;
@@ -211,16 +184,7 @@ class LifeBar {
         this.lastMax.a = 0.75;
         this.lastMax.scaleX = 0.0;
         var assetsGameElements4: SpriteLib = Assets.gameElements;
-        if (sb.tile.isDisposed() && assetsGameElements4.pages.length == 1) {
-            sb.tile.setTexture(assetsGameElements4.pages[0].innerTex);
-        }
-        var hSpriteBE4: HSpriteBE = new HSpriteBE(sb, assetsGameElements4, "white", 0);
-        var pivot5: SpritePivot = hSpriteBE4.pivot;
-        pivot5.centerFactorX = 0.0;
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        hSpriteBE4.updateTile();
+        var hSpriteBE4: HSpriteBE = assetsGameElements4.hbe_get(sb, "white");
         this.bar = hSpriteBE4;
         {
         var bar2: HSpriteBE = this.bar;

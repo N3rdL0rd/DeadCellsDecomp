@@ -67,37 +67,7 @@ class MobThrowingAxe extends en.Bullet {
         retinas[2] = cast null;
         this.retinas = retinas;
         for (i in 0...this.retinas.length) {
-            var n: Null<Int>;
-            n = 0;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var parent: Dynamic = null;
-            var smooth: Null<Bool> = null;
-            var e: HSprite;
-            e = new HSprite(Assets.gameElements, "axe", n);
-            if (parent != null) {
-                parent.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (smooth != null) {
-                e.smooth = smooth;
-            }
+            var e: HSprite = Assets.gameElements.h_get("axe", 0, 0.5, 0.5);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
             this.retinas[i] = e;
             e.scaleX = this.rotDir;

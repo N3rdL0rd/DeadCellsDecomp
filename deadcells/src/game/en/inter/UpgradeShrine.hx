@@ -105,30 +105,7 @@ class UpgradeShrine extends en.Interactive {
         }
         super.initSprite(Assets.gameElements, k, 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.glows = ([] : Array<HSprite>);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var e: HSprite = new HSprite(Assets.gameElements, "steleGlow", n);
-        if (null != null) {
-            null.addChild(e);
-        }
-        var ePivot: SpritePivot = e.pivot;
-        ePivot.centerFactorX = cast(centerFactorX, Float);
-        ePivot.centerFactorY = cast(centerFactorY, Float);
-        ePivot.usingFactor = true;
-        ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
-        }
+        var e: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.35;
@@ -144,30 +121,7 @@ class UpgradeShrine extends en.Interactive {
         eColor.z = (color & 255) / 255.0;
         eColor.w = (color >>> 24) / 255.0;
         this.glows.push(e);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 1;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var e1: HSprite = new HSprite(Assets.gameElements, "steleGlow", n2);
-        if (null != null) {
-            null.addChild(e1);
-        }
-        var e1Pivot: SpritePivot = e1.pivot;
-        e1Pivot.centerFactorX = cast(centerFactorX2, Float);
-        e1Pivot.centerFactorY = cast(centerFactorY2, Float);
-        e1Pivot.usingFactor = true;
-        e1Pivot.isUndefined = false;
-        if (null != null) {
-            e1.smooth = null;
-        }
+        var e1: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e1, Const.DP_ROOM_BACK);
         e1.blendMode = h2d.BlendMode.Add;
         e1.alpha = 0.35;
@@ -183,30 +137,7 @@ class UpgradeShrine extends en.Interactive {
         e1Color.z = (color4 & 255) / 255.0;
         e1Color.w = (color4 >>> 24) / 255.0;
         this.glows.push(e1);
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 1;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var e11: HSprite = new HSprite(Assets.gameElements, "steleGlow", n3);
-        if (null != null) {
-            null.addChild(e11);
-        }
-        var e11Pivot: SpritePivot = e11.pivot;
-        e11Pivot.centerFactorX = cast(centerFactorX3, Float);
-        e11Pivot.centerFactorY = cast(centerFactorY3, Float);
-        e11Pivot.usingFactor = true;
-        e11Pivot.isUndefined = false;
-        if (null != null) {
-            e11.smooth = null;
-        }
+        var e11: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e11, Const.DP_ROOM_BACK);
         e11.blendMode = h2d.BlendMode.Add;
         e11.alpha = 0.35;
@@ -222,30 +153,7 @@ class UpgradeShrine extends en.Interactive {
         e11Color.z = (color5 & 255) / 255.0;
         e11Color.w = (color5 >>> 24) / 255.0;
         this.glows.push(e11);
-        var n5: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = cast 1;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        e = new HSprite(Assets.gameElements, "steleGlow", n5);
-        if (null != null) {
-            null.addChild(e);
-        }
-        var ePivot2: SpritePivot = e.pivot;
-        ePivot2.centerFactorX = cast(centerFactorX4, Float);
-        ePivot2.centerFactorY = cast(centerFactorY4, Float);
-        ePivot2.usingFactor = true;
-        ePivot2.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
-        }
+        e = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.35;

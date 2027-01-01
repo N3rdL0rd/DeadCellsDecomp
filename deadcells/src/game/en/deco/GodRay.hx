@@ -30,28 +30,7 @@ class GodRay extends en.Deco {
         super.initGfx();
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 0;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
-            fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", n);
-        var pivot: SpritePivot = hSpriteBE.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         this.godRays.x = (this.cx + this.xr) * 24.0;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);

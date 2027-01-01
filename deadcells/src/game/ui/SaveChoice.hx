@@ -47,20 +47,7 @@ class SaveChoice extends Process {
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(Lang.t._("SAUVEGARDES"), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth0: Null<Bool> = null;
-        var fb2: h2d.Object = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fb2 != null) {
-            fb2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         this.line.alpha = 0.2;
         this.saves = ([] : Array<SaveWindow>);
@@ -108,28 +95,7 @@ class SaveChoice extends Process {
     };
         this.boxScroller = UIBox.drawBoxMain(this.saveMask.width * 0.9, 10.0 * this.get_pixelScale(), 0, 0, 856613, null);
         this.saveMask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var saveMask: h2d.Object = this.saveMask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (saveMask != null) {
-            saveMask.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.saveMask);
         this.sliderScroller = hSprite2;
         this.inter = new h2d.Interactive(0.0, 0.0, this.saveMask, null);
         this.inter.propagateEvents = true;

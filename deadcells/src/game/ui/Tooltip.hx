@@ -82,32 +82,7 @@ class Tooltip extends Window {
                 pointer.parent.removeChild(pointer);
             }
         }
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        var win: Wrapper = this.win;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiTipPointer", n);
-        if (win != null) {
-            win.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("uiTipPointer", 0, 0.5, 1, this.win);
         this.pointer = hSprite;
         if (this.bgColor != null) {
             var bgColor: Int = cast(this.bgColor, Int);

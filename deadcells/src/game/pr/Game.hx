@@ -327,19 +327,7 @@ class Game extends Process implements hxbit.Serializable {
         this.outlines = outlines;
         var outlinesLength: Int = this.outlines.length;
         for (i in 0...outlinesLength) {
-            e = new HSprite(Assets.gameElements, "screenOutline", 0, null);
-            if (null != null) {
-                null.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
-            }
+            e = Assets.gameElements.h_get("screenOutline");
             var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = 0.5;

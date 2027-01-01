@@ -40,26 +40,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         var wid: Float = xmax - xmin;
         var cont: h2d.Object = new h2d.Object(null);
         var bitmap: h2d.Bitmap = new h2d.Bitmap(tileWater, cont);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.0;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.fx, "flatWaterSpec", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: libs.heaps.slib.HSprite = Assets.fx.h_get("flatWaterSpec", 0.5, 0.0);
         var w: { var cont: h2d.Object; var hei: Float; var spec: libs.heaps.slib.HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: xmin, y: ymin, speed: speed, cont: cont, water: bitmap, spec: hSprite };
         var value: Float;
         if (this.spr != null) {

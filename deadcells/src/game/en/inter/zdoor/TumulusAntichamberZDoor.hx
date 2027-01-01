@@ -90,30 +90,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, this.backLayer, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "statuePorteContour", n);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("statuePorteContour", 0, 0.5, 1);
         this.hsFront = hSprite;
         super.setGlowColor(this.getGlowColorAccordingCurrentRoom(), null, null, this.hsFront);
         this.hsFront.blendMode = h2d.BlendMode.None;
@@ -121,30 +98,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         (cast this.hsFront.addShader(new NormalMap(this._level.norm)) : NormalMap);
         this._level.lDisp.applyLayerConf(this.hsFront, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 1;
-        var centerFactorY2: Null<Float> = cast 1;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "fxTumulusTresorDoor", n2);
-        if (null != null) {
-            null.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
-        }
+        var hSprite2: HSprite = this._level.slib.h_get("fxTumulusTresorDoor", 0, 1, 1);
         this.hsDoor = hSprite2;
         this.hsDoor.blendMode = h2d.BlendMode.None;
         (cast this.hsDoor.addShader(new DefLighted(0.85)) : DefLighted);

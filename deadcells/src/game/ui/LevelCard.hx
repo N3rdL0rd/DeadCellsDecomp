@@ -46,32 +46,7 @@ class LevelCard {
                 }
             }
         }
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var frame: HSprite = new HSprite(Assets.ui, frameName, n);
-        if (zzParent != null) {
-            zzParent.addChild(frame);
-        }
-        var framePivot: SpritePivot = frame.pivot;
-        framePivot.centerFactorX = cast(centerFactorX, Float);
-        framePivot.centerFactorY = cast(centerFactorY, Float);
-        framePivot.usingFactor = true;
-        framePivot.isUndefined = false;
-        if (zzSmooth != null) {
-            frame.smooth = zzSmooth;
-        }
+        var frame: HSprite = Assets.ui.h_get(frameName, 0, 0.5, 0.5);
         frame.x = width * 0.5;
         frame.y = height * 0.5;
         var levelDlc: String = this.level.dlc;
@@ -103,20 +78,7 @@ class LevelCard {
         this.levelLogoBitmap.tile.setSize(((width < cardMaxWidth ? width : cardMaxWidth)), (height < cardMaxHeight ? height : cardMaxHeight));
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {
-            var zzSmooth1: Null<Bool> = null;
-            var zzParent1: h2d.Object = null;
-            var bg: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (zzParent1 != null) {
-                zzParent1.addChild(bg);
-            }
-            var bgPivot: SpritePivot = bg.pivot;
-            bgPivot.centerFactorX = 0.0;
-            bgPivot.centerFactorY = 0.0;
-            bgPivot.usingFactor = true;
-            bgPivot.isUndefined = false;
-            if (zzSmooth1 != null) {
-                bg.smooth = zzSmooth1;
-            }
+            var bg: HSprite = Assets.ui.h_get("walterWhite");
             var bgPivot2: SpritePivot = bg.pivot;
             bgPivot2.centerFactorX = 0.5;
             bgPivot2.centerFactorY = 0.5;

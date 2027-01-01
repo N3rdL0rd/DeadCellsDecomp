@@ -247,28 +247,7 @@ class ClockTower extends BiomeDisp {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
             if (m.customId == "bridgeArch") {
-                var centerFactorX: Null<Float> = 0.0;
-                var centerFactorY: Null<Float> = 1.0;
-                var __dcNs: Null<Bool> = null;
-                var __dcNp: Null<h2d.Object> = null;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                e = new HSprite(self.level.slib, "bridgeArch", 0);
-                if (__dcNp != null) {
-                    __dcNp.addChild(e);
-                }
-                ePivot = e.pivot;
-                ePivot.centerFactorX = cast(centerFactorX, Float);
-                ePivot.centerFactorY = cast(centerFactorY, Float);
-                ePivot.usingFactor = true;
-                ePivot.isUndefined = false;
-                if (__dcNs != null) {
-                    e.smooth = __dcNs;
-                }
+                e = self.level.slib.h_get("bridgeArch", 0.0, 1.0);
                 e.blendMode = h2d.BlendMode.None;
                 e.x = mcx * 24;
                 e.y = (mcy + 1) * 24;
@@ -588,16 +567,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                     var y: Float = s.a.y * 24;
                     var arrayPick2: String = rpOwner.rng.arrayPick(cast ids);
                     var levelSlib2: SpriteLib = rpOwner.level.slib;
-                    if (sbGears.tile.isDisposed() && levelSlib2.pages.length == 1) {
-                        sbGears.tile.setTexture(levelSlib2.pages[0].innerTex);
-                    }
-                    var hSpriteBE: HSpriteBE = new HSpriteBE(sbGears, levelSlib2, arrayPick2, 0);
-                    var pivot2: SpritePivot = hSpriteBE.pivot;
-                    pivot2.centerFactorX = 0.0;
-                    pivot2.centerFactorY = 0.0;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                    hSpriteBE.updateTile();
+                    var hSpriteBE: HSpriteBE = levelSlib2.hbe_get(sbGears, arrayPick2);
                     if (hSpriteBE._animManager == null) {
                         hSpriteBE._animManager = new AnimManager(hSpriteBE);
                         if (hSpriteBE.batch != null) {
@@ -635,16 +605,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                     var y2: Float = (s.a.y + i) * 24;
                     var arrayPick3: String = rpOwner.rng.arrayPick(cast ids);
                     var levelSlib3: SpriteLib = rpOwner.level.slib;
-                    if (sbGears.tile.isDisposed() && levelSlib3.pages.length == 1) {
-                        sbGears.tile.setTexture(levelSlib3.pages[0].innerTex);
-                    }
-                    var hSpriteBE2: HSpriteBE = new HSpriteBE(sbGears, levelSlib3, arrayPick3, 0);
-                    var pivot4: SpritePivot = hSpriteBE2.pivot;
-                    pivot4.centerFactorX = 0.0;
-                    pivot4.centerFactorY = 0.0;
-                    pivot4.usingFactor = true;
-                    pivot4.isUndefined = false;
-                    hSpriteBE2.updateTile();
+                    var hSpriteBE2: HSpriteBE = levelSlib3.hbe_get(sbGears, arrayPick3);
                     if (hSpriteBE2._animManager == null) {
                         hSpriteBE2._animManager = new AnimManager(hSpriteBE2);
                         if (hSpriteBE2.batch != null) {

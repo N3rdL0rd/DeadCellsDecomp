@@ -39,28 +39,7 @@ class SideDoor extends en.inter.Exit {
         super.initSprite(this._level.slib, "enterDoorBack", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        var rtSpriteSmooth14: Null<Bool> = null;
-        var rtSpriteParent14: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "enterDoorFront", 0);
-        if (rtSpriteParent14 != null) {
-            rtSpriteParent14.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtSpriteSmooth14 != null) {
-            hSprite.smooth = rtSpriteSmooth14;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("enterDoorFront", 0.5, 1);
         this.front = hSprite;
         (cast this.front.addShader(new DefLighted(0.85)) : DefLighted);
         var nrmShader: NormalMap = new NormalMap(this._level.norm);
@@ -73,28 +52,7 @@ class SideDoor extends en.inter.Exit {
         this._level.scroller.addChildAt(this.front, Const.DP_ROOM_FRONT_HERO);
         this.front.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.front, "MainBackWalls");
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 1;
-        var rtSpriteSmooth46: Null<Bool> = null;
-        var rtSpriteParent46: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "enterDoorGrid", 0);
-        if (rtSpriteParent46 != null) {
-            rtSpriteParent46.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rtSpriteSmooth46 != null) {
-            hSprite2.smooth = rtSpriteSmooth46;
-        }
+        var hSprite2: HSprite = this._level.slib.h_get("enterDoorGrid", 0.5, 1);
         this.grid = hSprite2;
         nrmShader = new NormalMap(this._level.norm);
         var nrmShaderScale__2: h3d.Vector = nrmShader.scale;
@@ -170,28 +128,7 @@ class SideDoor extends en.inter.Exit {
             (cast this.spr.addShader(glow) : GlowKey);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var n4: Null<Int> = 0;
-            var centerFactorX3: Null<Float> = 0.5;
-            var centerFactorY3: Null<Float> = 1.0;
-            if (centerFactorY3 == null) {
-                centerFactorY3 = 0.0;
-            }
-            if (centerFactorX3 == null) {
-                centerFactorX3 = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-                lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-            }
-            var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorGodray", n4);
-            var pivot4: SpritePivot = hSpriteBE.pivot;
-            pivot4.centerFactorX = cast(centerFactorX3, Float);
-            pivot4.centerFactorY = cast(centerFactorY3, Float);
-            pivot4.usingFactor = true;
-            pivot4.isUndefined = false;
-            hSpriteBE.updateTile();
+            var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitDoorGodray", 0, 0.5, 1.0);
             this.gadd = hSpriteBE;
             var gadd2: HSpriteBE = this.gadd;
             gadd2.x = (this.cx + this.xr) * 24.0;

@@ -80,20 +80,7 @@ class CollectorPanel extends Process {
             }
         }
         this.title = Assets.makeMedievalText(titleText, null, this.mainFlow, null);
-        var mainFlow2: FlowBox = this.mainFlow;
-        var zzSmooth: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (mainFlow2 != null) {
-            mainFlow2.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.mainFlow);
         this.separator = hSprite;
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1579,28 +1566,7 @@ class MetaList extends h2d.Flow {
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.listMask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var listMask: h2d.Object = this.listMask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (listMask != null) {
-            listMask.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.listMask);
         this.sliderScroller = hSprite;
         this.nVisibleEntries = this.entries.length;
         this.onResize();

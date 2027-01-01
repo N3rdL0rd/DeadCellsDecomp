@@ -326,18 +326,7 @@ class SewerTtcl extends en.Mob {
         spr.scaleY = 0.75;
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         if (this.sweepAtk != null) {
-            var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = Assets.fxEnemy.h_get("fxDashBeholderA");
             this.fxSweep = hSprite;
             var fxSweepPivot: SpritePivot = this.fxSweep.pivot;
             fxSweepPivot.centerFactorX = 1.0;

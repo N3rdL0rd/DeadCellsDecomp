@@ -161,20 +161,7 @@ class BodyPart extends Entity {
             throw "Unknown group " + customBodyPart;
         }
         var currentGroup: LibGroup = (customBodyPart == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(customBodyPart));
-        var n: Null<Int> = (rndFn_var60 == null ? Std.random : rndFn_var60)(currentGroup.frames.length);
-        if (n == null) {
-            n = 0;
-        }
-        if (sbBodyPartFront.tile.isDisposed() && assetsGameElements.pages.length == 1) {
-            sbBodyPartFront.tile.setTexture(assetsGameElements.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sbBodyPartFront, assetsGameElements, customBodyPart, n);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsGameElements.hbe_get(sbBodyPartFront, customBodyPart, (rndFn_var60 == null ? Std.random : rndFn_var60)(currentGroup.frames.length));
         this.be = hSpriteBE;
         var be2: HSpriteBE = this.be;
         var col: Int = this.col;
@@ -197,20 +184,7 @@ class BodyPart extends Entity {
                 throw "Unknown group " + customBloodBodyPart;
             }
             var currentGroup2: LibGroup = (customBloodBodyPart == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(customBloodBodyPart));
-            var n2: Null<Int> = (rndFn_var147 == null ? Std.random : rndFn_var147)(currentGroup2.frames.length);
-            if (n2 == null) {
-                n2 = 0;
-            }
-            if (sbBodyPartFront2.tile.isDisposed() && assetsGameElements2.pages.length == 1) {
-                sbBodyPartFront2.tile.setTexture(assetsGameElements2.pages[0].innerTex);
-            }
-            var hSpriteBE2: HSpriteBE = new HSpriteBE(sbBodyPartFront2, assetsGameElements2, customBloodBodyPart, n2);
-            var pivot3: SpritePivot = hSpriteBE2.pivot;
-            pivot3.centerFactorX = 0.0;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            hSpriteBE2.updateTile();
+            var hSpriteBE2: HSpriteBE = assetsGameElements2.hbe_get(sbBodyPartFront2, customBloodBodyPart, (rndFn_var147 == null ? Std.random : rndFn_var147)(currentGroup2.frames.length));
             this.blood = hSpriteBE2;
             var blood2: HSpriteBE = this.blood;
             var bloodCol: Int = this.bloodCol;

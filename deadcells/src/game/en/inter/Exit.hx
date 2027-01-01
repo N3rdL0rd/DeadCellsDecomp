@@ -554,35 +554,7 @@ class Exit extends en.Interactive {
         super.fixedUpdate();
         if (this._level.game.data._twitchMode && this.destLevel != null) {
             if (this.twitchIcon == null && tool.vote.NextLevel.isRunning()) {
-                var n: Null<Int>;
-                n = 0;
-                var centerFactorX: Null<Float>;
-                centerFactorX = 0.5;
-                var centerFactorY: Null<Float>;
-                centerFactorY = 0.5;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (n == null) {
-                    n = 0;
-                }
-                var hSprite: HSprite;
-                hSprite = new HSprite(Assets.gameElements, "ok", n);
-                if (null != null) {
-                    null.addChild(hSprite);
-                }
-                var pivot: SpritePivot;
-                pivot = hSprite.pivot;
-                pivot.centerFactorX = cast(centerFactorX, Float);
-                pivot.centerFactorY = cast(centerFactorY, Float);
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
-                }
+                var hSprite: HSprite = Assets.gameElements.h_get("ok", 0, 0.5, 0.5);
                 this.twitchIcon = hSprite;
                 this._level.scroller.addChildAt(this.twitchIcon, Const.DP_CTX_UI);
             }

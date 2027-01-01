@@ -397,20 +397,7 @@ class BeholderTtcl extends en.Mob {
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
-        var rtSpriteSmooth: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSpriteSmooth != null) {
-            hSprite.smooth = rtSpriteSmooth;
-        }
+        var hSprite: HSprite = Assets.fxEnemy.h_get("fxDashBeholderA");
         this.fxSweep = hSprite;
         var fxSweepPivot: SpritePivot = this.fxSweep.pivot;
         fxSweepPivot.centerFactorX = 1.0;

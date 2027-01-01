@@ -158,20 +158,7 @@ class SpeedrunPopUp extends Process {
         this.parent.root.addChildAt(this.bg, Const.ROOT_DP_CINE_BARS);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("speedrunPopUp", true);
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
         var value: Null<Float> = 1.0;
@@ -418,20 +405,7 @@ class SpeedrunPopUp extends Process {
         var lineW11: Float;
         lineW11 = customStageWidth * 0.12;
         fl_timeText = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW11), Lang.sprTime(pr.Game.ME.data.gameTimeS, true, false), h2d.Flow.FlowAlign.Right, 1.15);
-        var zzSmooth1: Null<Bool> = null;
-        var fb2: h2d.Object = this.fb;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fb2 != null) {
-            fb2.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite2;
         this.line.alpha = 0.2;
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 14.0));

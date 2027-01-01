@@ -29,20 +29,7 @@ class GameOver extends Process {
         this.f = new h2d.Flow(this.root);
         this.f.set_isVertical(true);
         this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        var zzSmooth0: Null<Bool> = null;
-        var flow: h2d.Flow = this.f;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "levelNameLine", 0);
-        if (flow != null) {
-            flow.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("levelNameLine", this.f);
         this.topLine = hSprite;
         var topLineColor: h3d.Vector = this.topLine.color;
         var value: Null<Float> = 1.0;
@@ -69,32 +56,7 @@ class GameOver extends Process {
             this.cellText = Assets.makeMedievalText(msg, null, this.f, customFont);
             this.cellText.set_textColor(11620660);
         }
-        var n3: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = cast 1;
-        var zzSmooth1: Null<Bool> = null;
-        var flow2: h2d.Flow = this.f;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "levelNameLine", n3);
-        if (flow2 != null) {
-            flow2.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.gameElements.h_get("levelNameLine", 0, 0, 1, this.f);
         this.botLine = hSprite2;
         var botLineColor: h3d.Vector = this.botLine.color;
         var value2: Null<Float> = 1.0;

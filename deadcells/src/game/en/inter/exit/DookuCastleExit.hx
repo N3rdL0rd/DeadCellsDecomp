@@ -46,28 +46,7 @@ class DookuCastleExit extends en.inter.Exit {
             light.l.setColor(destColor2);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = (this.dir > 0 ? cast 1 : cast 0);
-            var centerFactorY: Null<Float> = 1.0;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-                lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-            }
-            var gadd: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitGroundGlow", n);
-            var gaddPivot: SpritePivot = gadd.pivot;
-            gaddPivot.centerFactorX = cast(centerFactorX, Float);
-            gaddPivot.centerFactorY = cast(centerFactorY, Float);
-            gaddPivot.usingFactor = true;
-            gaddPivot.isUndefined = false;
-            gadd.updateTile();
+            var gadd: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitGroundGlow", 0, (this.dir > 0 ? cast 1 : cast 0), 1.0);
             gadd.scaleX = this.dir;
             var px: Int = (this.dir > 0 ? this._level.map.viewportRect.xMax * 24 : this._level.map.viewportRect.xMin * 24);
             gadd.x = px;

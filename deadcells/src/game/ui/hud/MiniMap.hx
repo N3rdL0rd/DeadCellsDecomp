@@ -532,21 +532,7 @@ class MiniMap extends Process {
         if (this.isFullscreen) {
             this.bgBorders = UIBox.drawBoxValidation(this.innerWid, this.innerHei, MiniMap.INNER_PADDING * 2, MiniMap.INNER_PADDING * 2, false, true);
             this.bgBorders.alpha = this.level.map.biome.uiProps.alphaBlue;
-            var zzSmooth: Null<Bool> = null;
-            var zzParent: h2d.Object = null;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-
-            if (zzParent != null) {
-                zzParent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite");
             this.blackBG = hSprite;
             var blackBGColor: h3d.Vector = this.blackBG.color;
             var value: Null<Float> = 1.0;
@@ -1114,24 +1100,7 @@ class MiniMap extends Process {
         this.fControl.reflow();
         this.setSize(this.innerWid, this.innerHei, this.baseScale);
         for (t in targets) {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var tpSonar: HSprite = new HSprite(Assets.ui, "mapCircleTeleport", n, null);
-            var tpSonarPivot: SpritePivot = tpSonar.pivot;
-            tpSonarPivot.centerFactorX = cast(centerFactorX, Float);
-            tpSonarPivot.centerFactorY = cast(centerFactorY, Float);
-            tpSonarPivot.usingFactor = true;
-            tpSonarPivot.isUndefined = false;
+            var tpSonar: HSprite = Assets.ui.h_get("mapCircleTeleport", 0, 0.5, 0.5);
             var zzSmooth4: Null<Bool> = null;
             if (zzSmooth4 != null) {
                 tpSonar.smooth = zzSmooth4;
@@ -1140,24 +1109,7 @@ class MiniMap extends Process {
             tpSonar.y = t.cy - 1;
             tpSonar.blendMode = h2d.BlendMode.Add;
             this.map.addChildAt(tpSonar, 3);
-            var n2: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.5;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var tpGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", n2, null);
-            var tpGlowPivot: SpritePivot = tpGlow.pivot;
-            tpGlowPivot.centerFactorX = cast(centerFactorX2, Float);
-            tpGlowPivot.centerFactorY = cast(centerFactorY2, Float);
-            tpGlowPivot.usingFactor = true;
-            tpGlowPivot.isUndefined = false;
+            var tpGlow: HSprite = Assets.fx.h_get("fxGlowBlue", 0, 0.5, 0.5);
             var zzSmooth5: Null<Bool> = null;
             if (zzSmooth5 != null) {
                 tpGlow.smooth = zzSmooth5;

@@ -36,32 +36,7 @@ class StartCollectorFightAlt extends GameCinematic {
             var me: pr.Game = pr.Game.ME;
             me.curLevel.scroller.addChildAt(c, Const.DP_ROOM_MAIN);
             cells.push(c);
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var smooth_blueGlow: Null<Bool> = null;
-            var parent_blueGlow: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", n);
-            if (parent_blueGlow != null) {
-                parent_blueGlow.addChild(blueGlow);
-            }
-            var blueGlowPivot: SpritePivot = blueGlow.pivot;
-            blueGlowPivot.centerFactorX = cast(centerFactorX, Float);
-            blueGlowPivot.centerFactorY = cast(centerFactorY, Float);
-            blueGlowPivot.usingFactor = true;
-            blueGlowPivot.isUndefined = false;
-            if (smooth_blueGlow != null) {
-                blueGlow.smooth = smooth_blueGlow;
-            }
+            var blueGlow: HSprite = Assets.fx.h_get("fxGlowBlue", 0, 0.5, 0.5);
             blueGlow.alpha = 0.5;
             blueGlow.blendMode = h2d.BlendMode.Add;
             blueGlow.scaleX = 0.5;

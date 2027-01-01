@@ -47,20 +47,7 @@ class BossPart extends en.deco.Pendulum {
             flag = false;
         }
         if (flag) {
-            var rtSpriteSmooth18: Null<Bool> = null;
-            var rtSpriteParent18: h2d.Object = null;
-            var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName, 0);
-            if (rtSpriteParent18 != null) {
-                rtSpriteParent18.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rtSpriteSmooth18 != null) {
-                hSprite.smooth = rtSpriteSmooth18;
-            }
+            var hSprite: HSprite = Assets.lib.get("atlas/bossRushZone.atlas").h_get("bossRests" + this.bossName);
             this.dc = hSprite;
         } else {
             if (this.bossName != null) {
@@ -72,20 +59,7 @@ class BossPart extends en.deco.Pendulum {
                 flag2 = false;
             }
             if (flag2) {
-                var rtSpriteSmooth40: Null<Bool> = null;
-                var rtSpriteParent40: h2d.Object = null;
-                var hSprite2: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName + "Empty", 0);
-                if (rtSpriteParent40 != null) {
-                    rtSpriteParent40.addChild(hSprite2);
-                }
-                var pivot3: SpritePivot = hSprite2.pivot;
-                pivot3.centerFactorX = 0.0;
-                pivot3.centerFactorY = 0.0;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-                if (rtSpriteSmooth40 != null) {
-                    hSprite2.smooth = rtSpriteSmooth40;
-                }
+                var hSprite2: HSprite = Assets.lib.get("atlas/bossRushZone.atlas").h_get("bossRests" + this.bossName + "Empty");
                 this.dc = hSprite2;
             }
         }

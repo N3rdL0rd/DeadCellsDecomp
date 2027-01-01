@@ -63,34 +63,7 @@ class RotatingAxes extends en.LevelTrap {
         }
         this.chains0 = chains;
         for (i in 0...this.chains0.length) {
-            var n4: Null<Int> = 0;
-            var centerFactorX: Null<Float> = cast 0;
-            var centerFactorY: Null<Float> = 0.5;
-            var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object> = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(Assets.gameElements, "stick", n4);
-            if (__dcNp != null) {
-                __dcNp.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (__dcNs != null) {
-                e.smooth = __dcNs;
-            }
+            var e: HSprite = Assets.gameElements.h_get("stick", 0, 0, 0.5);
             var value2: Float;
             value2 = this.radius / this.chains0.length;
             var iPoint: h2d.col.IPoint;
@@ -161,34 +134,7 @@ class RotatingAxes extends en.LevelTrap {
         }
         this.chains1 = chains2;
         for (i in 0...this.chains1.length) {
-            var n8: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = cast 0;
-            var centerFactorY2: Null<Float> = 0.5;
-            var __dcNs2: Null<Bool> = null;
-            var __dcNp2: Null<h2d.Object> = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n8 == null) {
-                n8 = 0;
-            }
-            var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "stick", n8);
-            if (__dcNp2 != null) {
-                __dcNp2.addChild(e1);
-            }
-            var e1Pivot: SpritePivot;
-            e1Pivot = e1.pivot;
-            e1Pivot.centerFactorX = cast(centerFactorX2, Float);
-            e1Pivot.centerFactorY = cast(centerFactorY2, Float);
-            e1Pivot.usingFactor = true;
-            e1Pivot.isUndefined = false;
-            if (__dcNs2 != null) {
-                e1.smooth = __dcNs2;
-            }
+            var e1: HSprite = Assets.gameElements.h_get("stick", 0, 0, 0.5);
             var value4: Float;
             value4 = this.radius / this.chains1.length;
             var iPoint2: h2d.col.IPoint;
@@ -240,32 +186,7 @@ class RotatingAxes extends en.LevelTrap {
             this._level.scroller.addChildAt(e1, this.curLayer);
             this.chains1[i] = e1;
         }
-        var n9: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var __dcNs3: Null<Bool> = null;
-        var __dcNp3: Null<h2d.Object> = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n9 == null) {
-            n9 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "axeBall", n9);
-        if (__dcNp3 != null) {
-            __dcNp3.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX3, Float);
-        pivot2.centerFactorY = cast(centerFactorY3, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs3 != null) {
-            hSprite.smooth = __dcNs3;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("axeBall", 0, 0.5, 0.5);
         this.axe0 = hSprite;
         this._level.scroller.addChildAt(this.axe0, this.curLayer);
         var axe03: HSprite = this.axe0;
@@ -309,32 +230,7 @@ class RotatingAxes extends en.LevelTrap {
         var scaleX3: Float = value5 / axe02.rawTile.width + 0.2;
         axe03.scaleX = scaleX3;
         axe03.scaleY = scaleX3;
-        var n10: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.5;
-        var __dcNs4: Null<Bool> = null;
-        var __dcNp4: Null<h2d.Object> = null;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n10 == null) {
-            n10 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "axeBall", n10);
-        if (__dcNp4 != null) {
-            __dcNp4.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX4, Float);
-        pivot3.centerFactorY = cast(centerFactorY4, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs4 != null) {
-            hSprite2.smooth = __dcNs4;
-        }
+        var hSprite2: HSprite = Assets.gameElements.h_get("axeBall", 0, 0.5, 0.5);
         this.axe1 = hSprite2;
         this._level.scroller.addChildAt(this.axe1, this.curLayer);
         var axe13: HSprite = this.axe1;

@@ -311,61 +311,11 @@ class Door extends en.Interactive {
         facePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.face, Const.DP_ROOM_BACK);
         if (gradientId == null) {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = cast 0;
-            var centerFactorY: Null<Float> = cast 1;
-            var rtSpriteSmooth32: Null<Bool> = null;
-            var rtSpriteParent32: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", n);
-            if (rtSpriteParent32 != null) {
-                rtSpriteParent32.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(centerFactorX, Float);
-            pivot2.centerFactorY = cast(centerFactorY, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rtSpriteSmooth32 != null) {
-                hSprite.smooth = rtSpriteSmooth32;
-            }
+            var hSprite: HSprite = Assets.gameElements.h_get("whiteGradient", 0, 0, 1);
             this.gradient = hSprite;
         } else {
             var levelAtlas: SpriteLib = this.getLevelAtlas(gradientId);
-            var n2: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = cast 0;
-            var centerFactorY2: Null<Float> = cast 1;
-            var rtSpriteSmooth59: Null<Bool> = null;
-            var rtSpriteParent59: h2d.Object = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var hSprite2: HSprite = new HSprite(levelAtlas, gradientId, n2);
-            if (rtSpriteParent59 != null) {
-                rtSpriteParent59.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(centerFactorX2, Float);
-            pivot3.centerFactorY = cast(centerFactorY2, Float);
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (rtSpriteSmooth59 != null) {
-                hSprite2.smooth = rtSpriteSmooth59;
-            }
+            var hSprite2: HSprite = levelAtlas.h_get(gradientId, 0, 0, 1);
             this.gradient = hSprite2;
         }
         {
@@ -585,32 +535,7 @@ class Door extends en.Interactive {
             side.rawTile.dy = iPoint.y;
             side.rawTile.width;
         } : cast(sideWid, Int));
-        var n13: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 0;
-        var centerFactorY3: Null<Float> = cast 1;
-        var rtSpriteSmooth302: Null<Bool> = null;
-        var rtSpriteParent302: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n13 == null) {
-            n13 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.common, "doorOcclusion", n13);
-        if (rtSpriteParent302 != null) {
-            rtSpriteParent302.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rtSpriteSmooth302 != null) {
-            hSprite3.smooth = rtSpriteSmooth302;
-        }
+        var hSprite3: HSprite = Assets.common.h_get("doorOcclusion", 0, 0, 1);
         this.occlusion = hSprite3;
         this._level.scroller.addChildAt(this.occlusion, Const.DP_ROOM_BACK);
         this.updateDoorSkin();

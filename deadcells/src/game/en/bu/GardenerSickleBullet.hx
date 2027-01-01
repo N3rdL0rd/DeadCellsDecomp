@@ -100,35 +100,7 @@ class GardenerSickleBullet extends en.Bullet {
         for (i in 0...retinasLength) {
             var lib: SpriteLib;
             lib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
-            var n: Null<Int>;
-            n = 0;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(lib, "spin", n);
-            if (null != null) {
-                null.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
-            }
+            var e: HSprite = lib.h_get("spin", 0, 0.5, 0.5);
             e.get_anim().play("spin", null, null).loop(null);
             e.get_anim().suspendForF(2 + 2 * i);
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);

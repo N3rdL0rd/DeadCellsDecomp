@@ -1702,16 +1702,7 @@ class Swamp extends BiomeDisp {
                     group2 = str;
             }
             var levelSlib2: SpriteLib = this.level.slib;
-            if (sbInsects.tile.isDisposed() && levelSlib2.pages.length == 1) {
-                sbInsects.tile.setTexture(levelSlib2.pages[0].innerTex);
-            }
-            var hbe: HSpriteBE = new HSpriteBE(sbInsects, levelSlib2, group2, 0);
-            var hbePivot: SpritePivot = hbe.pivot;
-            hbePivot.centerFactorX = 0.0;
-            hbePivot.centerFactorY = 0.0;
-            hbePivot.usingFactor = true;
-            hbePivot.isUndefined = false;
-            hbe.updateTile();
+            var hbe: HSpriteBE = levelSlib2.hbe_get(sbInsects, group2);
             if (hbe._animManager == null) {
                 hbe._animManager = new AnimManager(hbe);
                 if (hbe.batch != null) {

@@ -61,18 +61,7 @@ class AdeleScythe extends tool.Weapon {
     if (plays == null) {
         plays = 99999;
     }
-    var p: HSprite = new HSprite(Assets.fxWeapon, "FXghostTransformation", 0, null);
-    if (null != null) {
-        null.addChild(p);
-    }
-    var pPivot: SpritePivot = p.pivot;
-    pPivot.centerFactorX = 0.0;
-    pPivot.centerFactorY = 0.0;
-    pPivot.usingFactor = true;
-    pPivot.isUndefined = false;
-    if (null != null) {
-        p.smooth = null;
-    }
+    var p: HSprite = Assets.fxWeapon.h_get("FXghostTransformation");
     p.get_anim().play("FXghostTransformation", plays, null);
     if (cast(queueAnim, Bool)) {
         p.get_anim().killAfterPlay();

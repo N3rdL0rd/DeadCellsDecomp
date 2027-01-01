@@ -61,20 +61,7 @@ class AspectSelect extends Process {
         this.title = Assets.makeMedievalText(Lang.t._("Title"), null, this.fbMain, null);
         this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth0: Null<Bool> = null;
-        var fbMain2: h2d.Object = this.fbMain;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fbMain2 != null) {
-            fbMain2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fbMain);
         this.line = hSprite;
         this.line.alpha = 0.2;
         var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
@@ -84,28 +71,7 @@ class AspectSelect extends Process {
         this.aspectMask = new h2d.Mask(0, 0, this.fbMain);
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.aspectMask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var aspectMask: h2d.Object = this.aspectMask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (aspectMask != null) {
-            aspectMask.addChild(hSprite3);
-        }
-        var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite3.smooth = zzSmooth1;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.aspectMask);
         this.sliderScroller = hSprite3;
         this.aspectInter = new h2d.Interactive(0.0, 0.0, this.aspectMask, null);
         var fn: (Void -> Float);
@@ -204,32 +170,7 @@ class AspectSelect extends Process {
                 p.fb.reflow();
             }
         };
-        var n4: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        var centerFactorY2: Null<Float> = cast 0;
-        var zzSmooth2: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", n4);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(centerFactorX2, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite2.smooth = zzSmooth2;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gt = hSprite2;
         var gt2: HSprite = this.gt;
         gt2.rotation = Math.PI / 2.0;
@@ -243,32 +184,7 @@ class AspectSelect extends Process {
         gtColor.y = (color >> 8 & 255) / 255.0;
         gtColor.z = (color & 255) / 255.0;
         gtColor.w = (color >>> 24) / 255.0;
-        var n6: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 0;
-        var centerFactorY3: Null<Float> = cast 0;
-        var zzSmooth3: Null<Bool> = null;
-        var zzParent1: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", n6);
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX3, Float);
-        pivot5.centerFactorY = cast(centerFactorY3, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite4.smooth = zzSmooth3;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gb = hSprite4;
         var gb2: HSprite = this.gb;
         gb2.rotation = -Math.PI / 2.0;
@@ -2508,20 +2424,7 @@ class AspectSelect extends Process {
             }
             tName.set_text(untranslated);
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbAspect);
-            var zzSmooth: Null<Bool> = null;
-            var zzParent: h2d.Object = null;
-            var subIcon: HSprite = new HSprite(Assets.ui, "unlocked", 0, null);
-            if (zzParent != null) {
-                zzParent.addChild(subIcon);
-            }
-            var subIconPivot: SpritePivot = subIcon.pivot;
-            subIconPivot.centerFactorX = 0.0;
-            subIconPivot.centerFactorY = 0.0;
-            subIconPivot.usingFactor = true;
-            subIconPivot.isUndefined = false;
-            if (zzSmooth != null) {
-                subIcon.smooth = zzSmooth;
-            }
+            var subIcon: HSprite = Assets.ui.h_get("unlocked");
             fbAspect.addChild(subIcon);
             fbAspect.getProperties(subIcon).set_isAbsolute(true);
             fbAspect.onBeforeReflow = () -> {

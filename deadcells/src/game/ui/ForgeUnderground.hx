@@ -77,20 +77,7 @@ class ForgeUnderground extends Process {
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(Lang.t._("FORGE MINEURE"), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth: Null<Bool> = null;
-        var fb2: h2d.Object = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fb2 != null) {
-            fb2.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         var rpGuiKey = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -226,28 +213,7 @@ class ForgeUnderground extends Process {
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.choiceMask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var choiceMask: h2d.Object = this.choiceMask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
-        if (choiceMask != null) {
-            choiceMask.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.choiceMask);
         this.sliderScroller = hSprite;
         this.choicesFlow = new h2d.Flow(this.choiceMask);
         this.choicesFlow.set_isVertical(true);
@@ -372,20 +338,7 @@ class ForgeUnderground extends Process {
             return null;
         }
         if (this.choices.length > 0) {
-            var zzSmooth: Null<Bool> = null;
-            var choicesFlow: h2d.Object = this.choicesFlow;
-            var l: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            if (choicesFlow != null) {
-                choicesFlow.addChild(l);
-            }
-            var lPivot: SpritePivot = l.pivot;
-            lPivot.centerFactorX = 0.0;
-            lPivot.centerFactorY = 0.0;
-            lPivot.usingFactor = true;
-            lPivot.isUndefined = false;
-            if (zzSmooth != null) {
-                l.smooth = zzSmooth;
-            }
+            var l: HSprite = Assets.ui.h_get("walterWhite", this.choicesFlow);
             var layoutKey: String = "co_alphaLine";
             var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {

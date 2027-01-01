@@ -51,20 +51,7 @@ class ReplaceSingleItem extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 2, cast 4);
         this.root.addChild(this.fb);
         this.wrapper = new h2d.Layers(this.fb);
-        var zzSmooth0: Null<Bool> = null;
-        var wrapper2: h2d.Object = this.wrapper;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (wrapper2 != null) {
-            wrapper2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         this.line = hSprite;
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -88,53 +75,11 @@ class ReplaceSingleItem extends Process {
         this.oiDesc = new NewItemDesc(this, oldItem, this.wrapper);
         SynergyUIHandler.setExcludedItems([oldItem]);
         this.oiDesc.alpha = 0.5;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var wrapper3: h2d.Object = this.wrapper;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var zzSmooth1: Null<Bool> = null;
-        var hSprite3: HSprite = new HSprite(Assets.ui, "redCross", 0);
-        if (wrapper3 != null) {
-            wrapper3.addChild(hSprite3);
-        }
-        var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite3.smooth = zzSmooth1;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("redCross", 0.5, 0.5, this.wrapper);
         this.redCross = hSprite3;
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.wrapper.addChild(this.selection);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var wrapper4: h2d.Object = this.wrapper;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var zzSmooth2: Null<Bool> = null;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowDown", 0);
-        if (wrapper4 != null) {
-            wrapper4.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(centerFactorX2, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite2.smooth = zzSmooth2;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("arrowDown", 0.5, 0.5, this.wrapper);
         this.arrowLeft = hSprite2;
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
         nativeArray[0] = cast { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {

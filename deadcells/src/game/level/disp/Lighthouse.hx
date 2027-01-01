@@ -643,16 +643,7 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         var assetsFx2: SpriteLib = Assets.fx;
         var gradientName: String = this.smogGradientName;
-        if (newSB.tile.isDisposed() && assetsFx2.pages.length == 1) {
-            newSB.tile.setTexture(assetsFx2.pages[0].innerTex);
-        }
-        var newSmogGradient: HSpriteBE = new HSpriteBE(newSB, assetsFx2, gradientName, 0);
-        var newSmogGradientPivot: SpritePivot = newSmogGradient.pivot;
-        newSmogGradientPivot.centerFactorX = 0.0;
-        newSmogGradientPivot.centerFactorY = 0.0;
-        newSmogGradientPivot.usingFactor = true;
-        newSmogGradientPivot.isUndefined = false;
-        newSmogGradient.updateTile();
+        var newSmogGradient: HSpriteBE = assetsFx2.hbe_get(newSB, gradientName);
         var newSmogGradientPivot2: SpritePivot = newSmogGradient.pivot;
         newSmogGradientPivot2.centerFactorX = 1.0;
         newSmogGradientPivot2.centerFactorY = 0.5;
@@ -683,16 +674,7 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         var assetsFx3: SpriteLib = Assets.fx;
         var squareName: String = this.smogGradientSquareName;
-        if (newSB.tile.isDisposed() && assetsFx3.pages.length == 1) {
-            newSB.tile.setTexture(assetsFx3.pages[0].innerTex);
-        }
-        var newSmogGradientSquare: HSpriteBE = new HSpriteBE(newSB, assetsFx3, squareName, 0);
-        var newSmogGradientSquarePivot: SpritePivot = newSmogGradientSquare.pivot;
-        newSmogGradientSquarePivot.centerFactorX = 0.0;
-        newSmogGradientSquarePivot.centerFactorY = 0.0;
-        newSmogGradientSquarePivot.usingFactor = true;
-        newSmogGradientSquarePivot.isUndefined = false;
-        newSmogGradientSquare.updateTile();
+        var newSmogGradientSquare: HSpriteBE = assetsFx3.hbe_get(newSB, squareName);
         var newSmogGradientSquarePivot2: SpritePivot = newSmogGradientSquare.pivot;
         newSmogGradientSquarePivot2.centerFactorX = 0.5;
         newSmogGradientSquarePivot2.centerFactorY = 0.0;
@@ -731,16 +713,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 default: "fxLHFire1/fxLHFire";
             }
             var fireSB2: HSpriteBatch = this.fireSB;
-            if (fireSB2.tile.isDisposed() && fxLevelFire.pages.length == 1) {
-                fireSB2.tile.setTexture(fxLevelFire.pages[0].innerTex);
-            }
-            var fx1: HSpriteBE = new HSpriteBE(fireSB2, fxLevelFire, randomPick1, 0);
-            var fx1Pivot: SpritePivot = fx1.pivot;
-            fx1Pivot.centerFactorX = 0.0;
-            fx1Pivot.centerFactorY = 0.0;
-            fx1Pivot.usingFactor = true;
-            fx1Pivot.isUndefined = false;
-            fx1.updateTile();
+            var fx1: HSpriteBE = fxLevelFire.hbe_get(fireSB2, randomPick1);
             if (fx1._animManager == null) {
                 fx1._animManager = new AnimManager(fx1);
                 if (fx1.batch != null) {
@@ -785,16 +758,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 default: "fxLHFire1/fxLHFire";
             }
             var fire2SB2: HSpriteBatch = this.fire2SB;
-            if (fire2SB2.tile.isDisposed() && fxLevelFire.pages.length == 1) {
-                fire2SB2.tile.setTexture(fxLevelFire.pages[0].innerTex);
-            }
-            var fx3: HSpriteBE = new HSpriteBE(fire2SB2, fxLevelFire, randomPick3, 0);
-            var fx3Pivot: SpritePivot = fx3.pivot;
-            fx3Pivot.centerFactorX = 0.0;
-            fx3Pivot.centerFactorY = 0.0;
-            fx3Pivot.usingFactor = true;
-            fx3Pivot.isUndefined = false;
-            fx3.updateTile();
+            var fx3: HSpriteBE = fxLevelFire.hbe_get(fire2SB2, randomPick3);
             if (fx3._animManager == null) {
                 fx3._animManager = new AnimManager(fx3);
                 if (fx3.batch != null) {
@@ -839,16 +803,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 default: "fxLHFire1/fxLHFire";
             }
             var fireSBBack: HSpriteBatch = this.fireSBBack;
-            if (fireSBBack.tile.isDisposed() && fxLevelFire.pages.length == 1) {
-                fireSBBack.tile.setTexture(fxLevelFire.pages[0].innerTex);
-            }
-            var fx2: HSpriteBE = new HSpriteBE(fireSBBack, fxLevelFire, randomPick2, 0);
-            var fx2Pivot: SpritePivot = fx2.pivot;
-            fx2Pivot.centerFactorX = 0.0;
-            fx2Pivot.centerFactorY = 0.0;
-            fx2Pivot.usingFactor = true;
-            fx2Pivot.isUndefined = false;
-            fx2.updateTile();
+            var fx2: HSpriteBE = fxLevelFire.hbe_get(fireSBBack, randomPick2);
             if (fx2._animManager == null) {
                 fx2._animManager = new AnimManager(fx2);
                 if (fx2.batch != null) {
@@ -1552,28 +1507,7 @@ class Lighthouse extends DynamicBiomeDisp {
     public function addWindowFX(k: String, cx: Int, cy: Int, xr: Float, yr: Float): HSpriteBE {
         var levelSlib: SpriteLib = this.level.slib;
         var sbLightWindows: HSpriteBatch = this.sbLightWindows;
-        var n: Null<Int> = 0;
-        var xr2: Null<Float> = xr;
-        var yr2: Null<Float> = yr;
-        if (yr2 == null) {
-            yr2 = 0.0;
-        }
-        if (xr2 == null) {
-            xr2 = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        if (sbLightWindows.tile.isDisposed() && levelSlib.pages.length == 1) {
-            sbLightWindows.tile.setTexture(levelSlib.pages[0].innerTex);
-        }
-        var be: HSpriteBE = new HSpriteBE(sbLightWindows, levelSlib, k, n);
-        var pivot: SpritePivot = be.pivot;
-        pivot.centerFactorX = cast(xr2, Float);
-        pivot.centerFactorY = cast(yr2, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        be.updateTile();
+        var be: HSpriteBE = levelSlib.hbe_get(sbLightWindows, k, 0, xr, yr);
         var x: Float = Std.int((cx + xr) * 24.0);
         var y: Int = Std.int((cy + yr) * 24.0);
         be.x = x;

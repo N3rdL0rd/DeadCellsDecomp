@@ -77,34 +77,7 @@ class TriggerTrap extends en.LevelTrap {
         }
         this.chains = chains;
         for (i in 0...this.chains.length) {
-            var n4: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = 0;
-            var centerFactorY: Null<Float> = 0.5;
-            var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object> = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(Assets.gameElements, "chain", n4, null);
-            if (__dcNp != null) {
-                __dcNp.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX2, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (__dcNs != null) {
-                e.smooth = __dcNs;
-            }
+            var e: HSprite = Assets.gameElements.h_get("chain", 0, 0, 0.5);
             var value2: Float;
             value2 = this.radius / this.chains.length;
             var iPoint: h2d.col.IPoint;
@@ -156,32 +129,7 @@ class TriggerTrap extends en.LevelTrap {
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains[i] = e;
         }
-        var n5: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var __dcNs2: Null<Bool> = null;
-        var __dcNp2: Null<h2d.Object> = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "rondin", n5);
-        if (__dcNp2 != null) {
-            __dcNp2.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY2, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs2 != null) {
-            hSprite.smooth = __dcNs2;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("rondin", 0, 0.5, 0.5);
         this.ball = hSprite;
         if (!this.isTemplateFlipped) {
             var ball2: HSprite = this.ball;

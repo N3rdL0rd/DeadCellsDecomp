@@ -36,20 +36,7 @@ class Loading extends h2d.Layers {
         this.loadingFlow = new h2d.Flow(null);
         this.loadingFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         super.addChildAt(this.loadingFlow, 100);
-        var loadingFlow: h2d.Flow = this.loadingFlow;
-        var zzSmooth: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.loading, "loading", 0, null);
-        if (loadingFlow != null) {
-            loadingFlow.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.loading.h_get("loading", this.loadingFlow);
         hSprite.get_anim().play("loading", 99999, null);
         this.spr = hSprite;
         var anim: AnimManager = this.spr.get_anim();

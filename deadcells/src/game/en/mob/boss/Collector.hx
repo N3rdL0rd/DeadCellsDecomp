@@ -426,26 +426,7 @@ class Collector extends en.mob.Boss {
         this.spr.get_anim().registerTransition("idle", "teleport", "idleTeleport", null, null, null);
         this.spr.get_anim().registerTransition("idle", "ball", "idleBall", null, null, null);
         fxCollector = Assets.tryGetAtlas(DynamicLoadAtlas.FxCollector);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(fxCollector, "fxLaserLoad", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = fxCollector.h_get("fxLaserLoad", 0.5, 0.5);
         this.fxLaserBeam = hSprite;
         var loop: AnimManager = this.fxLaserBeam.get_anim().play("fxLaserLoad", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
@@ -2544,26 +2525,7 @@ class Collector extends en.mob.Boss {
         bytes.setF64(n << 3, -Math.PI * 3.0 / 8.0);
         this.arSBAngle = cast hl.types.ArrayBase.allocF64(bytes, 3);
         if (this.ringPortal == null) {
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.fx, "portalEnterRing", 0);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = Assets.fx.h_get("portalEnterRing", 0.5, 0.5);
             this.ringPortal = hSprite;
             this._level.scroller.addChildAt(this.ringPortal, Const.DP_ROOM_BACK);
         }

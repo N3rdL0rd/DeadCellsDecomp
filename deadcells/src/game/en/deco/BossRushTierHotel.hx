@@ -48,88 +48,13 @@ class BossRushTierHotel extends Entity {
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
         super.initSprite(lib, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.bossRushZone_n));
         var lib2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        var smooth = null;
-        var spr2: h2d.Object = this.spr;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(lib2, "scrollerHotelGlow", n);
-        if (spr2 != null) {
-            spr2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (smooth != null) {
-            hSprite.smooth = smooth;
-        }
+        var hSprite: HSprite = lib2.h_get("scrollerHotelGlow", 0, 0.5, 1, this.spr);
         this.brutalitySprite = hSprite;
         var lib3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n2: Null<Int> = 1;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 1;
-        var smooth2 = null;
-        var spr3: h2d.Object = this.spr;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(lib3, "scrollerHotelGlow", n2);
-        if (spr3 != null) {
-            spr3.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (smooth2 != null) {
-            hSprite2.smooth = smooth2;
-        }
+        var hSprite2: HSprite = lib3.h_get("scrollerHotelGlow", 1, 0.5, 1, this.spr);
         this.tacticSprite = hSprite2;
         var lib4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n3: Null<Int> = 2;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 1;
-        var smooth3 = null;
-        var spr4: h2d.Object = this.spr;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(lib4, "scrollerHotelGlow", n3);
-        if (spr4 != null) {
-            spr4.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (smooth3 != null) {
-            hSprite3.smooth = smooth3;
-        }
+        var hSprite3: HSprite = lib4.h_get("scrollerHotelGlow", 2, 0.5, 1, this.spr);
         this.survivalSprite = hSprite3;
         this.brutalityGlow = new GradientHiLo(0, 0, null);
         this.tacticGlow = new GradientHiLo(0, 0, null);

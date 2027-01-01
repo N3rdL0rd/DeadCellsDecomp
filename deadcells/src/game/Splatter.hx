@@ -300,38 +300,12 @@ class Splatter {
         if (flag) {
             var assetsGameElements3: SpriteLib = Assets.gameElements;
             var curLevelSbSplatters: HSpriteBatch = pr.Game.ME.curLevel.sbSplatters;
-            var tFrame2: Null<Int> = tFrame;
-            if (tFrame2 == null) {
-                tFrame2 = 0;
-            }
-            if (curLevelSbSplatters.tile.isDisposed() && assetsGameElements3.pages.length == 1) {
-                curLevelSbSplatters.tile.setTexture(assetsGameElements3.pages[0].innerTex);
-            }
-            var hSpriteBE: HSpriteBE = new HSpriteBE(curLevelSbSplatters, assetsGameElements3, k + "_noblood", tFrame2);
-            var pivot2: SpritePivot = hSpriteBE.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            hSpriteBE.updateTile();
+            var hSpriteBE: HSpriteBE = assetsGameElements3.hbe_get(curLevelSbSplatters, k + "_noblood", tFrame);
             this.spr = hSpriteBE;
         } else {
             var assetsGameElements4: SpriteLib = Assets.gameElements;
             var curLevelSbSplatters2: HSpriteBatch = pr.Game.ME.curLevel.sbSplatters;
-            var tFrame3: Null<Int> = tFrame;
-            if (tFrame3 == null) {
-                tFrame3 = 0;
-            }
-            if (curLevelSbSplatters2.tile.isDisposed() && assetsGameElements4.pages.length == 1) {
-                curLevelSbSplatters2.tile.setTexture(assetsGameElements4.pages[0].innerTex);
-            }
-            var hSpriteBE2: HSpriteBE = new HSpriteBE(curLevelSbSplatters2, assetsGameElements4, k, tFrame3);
-            var pivot3: SpritePivot = hSpriteBE2.pivot;
-            pivot3.centerFactorX = 0.0;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            hSpriteBE2.updateTile();
+            var hSpriteBE2: HSpriteBE = assetsGameElements4.hbe_get(curLevelSbSplatters2, k, tFrame);
             this.spr = hSpriteBE2;
         }
         var spr2: HSpriteBE = this.spr;

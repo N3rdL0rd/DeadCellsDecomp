@@ -63,20 +63,7 @@ class ReplaceItem extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 2, cast 2);
         this.root.addChild(this.fb);
         this.wrapper = new h2d.Layers(this.fb);
-        var zzSmooth0: Null<Bool> = null;
-        var wrapper2: h2d.Object = this.wrapper;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (wrapper2 != null) {
-            wrapper2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         this.line = hSprite;
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -129,122 +116,17 @@ class ReplaceItem extends Process {
             }
         }
     };
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var wrapper3: h2d.Object = this.wrapper;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite6: HSprite = new HSprite(Assets.ui, "redCross", 0);
-        if (wrapper3 != null) {
-            wrapper3.addChild(hSprite6);
-        }
-        var pivot3: SpritePivot = hSprite6.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite6.smooth = zzSmooth1;
-        }
+        var hSprite6: HSprite = Assets.ui.h_get("redCross", 0.5, 0.5, this.wrapper);
         this.redCross = hSprite6;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var zzSmooth2: Null<Bool> = null;
-        var wrapper4: h2d.Object = this.wrapper;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "redCross", 0);
-        if (wrapper4 != null) {
-            wrapper4.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(centerFactorX2, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite2.smooth = zzSmooth2;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("redCross", 0.5, 0.5, this.wrapper);
         this.redCrossBis = hSprite2;
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.wrapper.addChild(this.selection);
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var zzSmooth3: Null<Bool> = null;
-        var wrapper5: h2d.Object = this.wrapper;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowDown", 0);
-        if (wrapper5 != null) {
-            wrapper5.addChild(hSprite3);
-        }
-        var pivot5: SpritePivot = hSprite3.pivot;
-        pivot5.centerFactorX = cast(centerFactorX3, Float);
-        pivot5.centerFactorY = cast(centerFactorY3, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite3.smooth = zzSmooth3;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("arrowDown", 0.5, 0.5, this.wrapper);
         this.arrowDown = hSprite3;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.5;
-        var zzSmooth4: Null<Bool> = null;
-        var wrapper6: h2d.Object = this.wrapper;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (wrapper6 != null) {
-            wrapper6.addChild(hSprite4);
-        }
-        var pivot6: SpritePivot = hSprite4.pivot;
-        pivot6.centerFactorX = cast(centerFactorX4, Float);
-        pivot6.centerFactorY = cast(centerFactorY4, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth4 != null) {
-            hSprite4.smooth = zzSmooth4;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5, this.wrapper);
         this.arrowLeft = hSprite4;
-        var centerFactorX5: Null<Float> = 0.5;
-        var centerFactorY5: Null<Float> = 0.5;
-        var zzSmooth5: Null<Bool> = null;
-        var wrapper7: h2d.Object = this.wrapper;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (wrapper7 != null) {
-            wrapper7.addChild(hSprite5);
-        }
-        var pivot7: SpritePivot = hSprite5.pivot;
-        pivot7.centerFactorX = cast(centerFactorX5, Float);
-        pivot7.centerFactorY = cast(centerFactorY5, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        if (zzSmooth5 != null) {
-            hSprite5.smooth = zzSmooth5;
-        }
+        var hSprite5: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5, this.wrapper);
         this.arrowRight = hSprite5;
         this.backpackIco = Assets.ui.getTile("btnBackpack");
         var backpackIco: h2d.Tile = this.backpackIco;

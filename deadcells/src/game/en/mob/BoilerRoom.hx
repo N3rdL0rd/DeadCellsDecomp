@@ -198,30 +198,7 @@ class BoilerRoom extends en.Mob {
             }
         }
         var lib: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(lib, "fxEyeGlow", n);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = lib.h_get("fxEyeGlow", 0, 0.5, 0.5);
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
         eye2.rotation = 1.57;

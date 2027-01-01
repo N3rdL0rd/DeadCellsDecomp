@@ -44,52 +44,10 @@ class LineSelector extends Process {
         this.wrapperSkin = new h2d.Object(this.mask);
         this.wrapperSkin.alpha = 0.0;
         this.createObjects();
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         this.leftArrow = hSprite;
         this.root.addChild(this.leftArrow);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var zzParent1: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         this.rightArrow = hSprite2;
         var rightArrow: HSprite = this.rightArrow;
         rightArrow.rotation = Math.PI;

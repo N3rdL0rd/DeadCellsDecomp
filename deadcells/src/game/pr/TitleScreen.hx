@@ -84,36 +84,10 @@ class TitleScreen extends Pkg_ui_Process {
         this.mainFlow = new h2d.Flow(this.root);
         this.mainFlow.set_isVertical(true);
         this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-        var smooth1: Null<Bool> = null;
-        var mainFlow2: h2d.Object = this.mainFlow;
-        var hSprite: HSprite = new HSprite(titleLib, "logo", 0);
-        if (mainFlow2 != null) {
-            mainFlow2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (smooth1 != null) {
-            hSprite.smooth = smooth1;
-        }
+        var hSprite: HSprite = titleLib.h_get("logo", this.mainFlow);
         this.logo = hSprite;
         this.logo.smooth = true;
-        var smooth2: Null<Bool> = null;
-        var mainFlow3: h2d.Object = this.mainFlow;
-        var hSprite2: HSprite = new HSprite(titleLib, "updateBanner", 0);
-        if (mainFlow3 != null) {
-            mainFlow3.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (smooth2 != null) {
-            hSprite2.smooth = smooth2;
-        }
+        var hSprite2: HSprite = titleLib.h_get("updateBanner", this.mainFlow);
         this.updateBtn = hSprite2;
         if (this.updateBtn != null) {
             this.updateBtn.smooth = true;

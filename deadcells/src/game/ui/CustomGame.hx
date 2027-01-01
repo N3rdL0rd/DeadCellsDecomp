@@ -323,43 +323,9 @@ class CustomGame extends Process {
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.mask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var mask: h2d.Object = this.mask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (mask != null) {
-            mask.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite.smooth = zzSmooth1;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.mask);
         this.sliderScroller = hSprite;
-        var zzSmooth2: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite2.smooth = zzSmooth2;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("selectLeftRight");
         this.selection = hSprite2;
         this.mask.addChildAt(this.selection, 0);
         this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
@@ -1740,28 +1706,7 @@ class CustomGame extends Process {
         iconFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         iconFlow.set_minWidth(Std.int(this.get_pixelScale() * 24.0) * 6);
         cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth5: Null<Bool> = null;
-        var zzParent1: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite2);
-        }
-        var pivot5: SpritePivot = hSprite2.pivot;
-        pivot5.centerFactorX = cast(centerFactorX, Float);
-        pivot5.centerFactorY = cast(centerFactorY, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth5 != null) {
-            hSprite2.smooth = zzSmooth5;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var leftArrow: HSprite = hSprite2;
         var pixelScale2: Float = this.get_pixelScale();
         leftArrow.scaleX = pixelScale2;
@@ -1769,28 +1714,7 @@ class CustomGame extends Process {
         iconFlow.addChild(leftArrow);
         iconFlow.getProperties(leftArrow).set_isAbsolute(true);
         leftArrow.set_visible(false);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var zzSmooth6: Null<Bool> = null;
-        var zzParent2: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (zzParent2 != null) {
-            zzParent2.addChild(hSprite3);
-        }
-        var pivot6: SpritePivot = hSprite3.pivot;
-        pivot6.centerFactorX = cast(centerFactorX2, Float);
-        pivot6.centerFactorY = cast(centerFactorY2, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth6 != null) {
-            hSprite3.smooth = zzSmooth6;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var rightArrow: HSprite = hSprite3;
         rightArrow.rotation = Math.PI;
         var pixelScale3: Float = this.get_pixelScale();
@@ -2695,28 +2619,7 @@ class CustomGame extends Process {
         sel.set_width(Std.int(this.get_pixelScale() * 12.0));
         sel.set_height(Std.int(this.get_pixelScale() * 19.0));
         sel.set_visible(false);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth14: Null<Bool> = null;
-        var zzParent3: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (zzParent3 != null) {
-            zzParent3.addChild(hSprite2);
-        }
-        var pivot5: SpritePivot = hSprite2.pivot;
-        pivot5.centerFactorX = cast(centerFactorX, Float);
-        pivot5.centerFactorY = cast(centerFactorY, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth14 != null) {
-            hSprite2.smooth = zzSmooth14;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var upArrow: HSprite = hSprite2;
         upArrow.rotation = Math.PI * 0.5;
         var scaleX2: Float = this.get_pixelScale() * 0.5;
@@ -2725,28 +2628,7 @@ class CustomGame extends Process {
         numFlow.addChild(upArrow);
         numFlow.getProperties(upArrow).set_isAbsolute(true);
         upArrow.set_visible(false);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var zzSmooth15: Null<Bool> = null;
-        var zzParent4: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
-        if (zzParent4 != null) {
-            zzParent4.addChild(hSprite3);
-        }
-        var pivot6: SpritePivot = hSprite3.pivot;
-        pivot6.centerFactorX = cast(centerFactorX2, Float);
-        pivot6.centerFactorY = cast(centerFactorY2, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth15 != null) {
-            hSprite3.smooth = zzSmooth15;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var downArrow: HSprite = hSprite3;
         downArrow.rotation = -Math.PI * 0.5;
         var scaleX: Float = this.get_pixelScale() * 0.5;

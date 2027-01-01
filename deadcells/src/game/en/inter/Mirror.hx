@@ -77,26 +77,7 @@ class Mirror extends en.Interactive {
     public function showMob(instant: Bool = false): Void {
         this.root.removeChildren();
         try {
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(this.libMonsters, this.mobId, 0);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = this.libMonsters.h_get(this.mobId, 0.5, 0.5);
             this.mobSprite = hSprite;
         } catch (var5:Dynamic) {
         }

@@ -62,30 +62,7 @@ class RichterNpc extends en.inter.Npc {
         if (this.progress == 1 && (this._level.map.id == "DookuCastle" || this._level.map.id == "DookuCastleHard")) {
             super.setDepth(Const.DP_ROOM_BACK);
             var atlas: SpriteLib = this._level.lDisp.level.slib;
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = cast 1;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(atlas, "upsideDownCage", n);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = atlas.h_get("upsideDownCage", 0, 0.5, 1);
             this.cage = hSprite;
             this._level.lDisp.applyLayerConf(this.cage, "MainBackProps");
             var cage: HSprite = this.cage;

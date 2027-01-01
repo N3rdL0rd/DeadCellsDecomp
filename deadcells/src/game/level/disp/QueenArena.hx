@@ -145,18 +145,7 @@ class QueenArena extends BiomeDisp {
                 last = i >= nbFlames - 1;
                 var infTileName: String;
                 infTileName = inf.tileName;
-                if (spriteBatch.tile.isDisposed() && fxLevelFire.pages.length == 1) {
-                    spriteBatch.tile.setTexture(fxLevelFire.pages[0].innerTex);
-                }
-                var fx1: HSpriteBE;
-                fx1 = new HSpriteBE(spriteBatch, fxLevelFire, infTileName, 0);
-                var fx1Pivot: SpritePivot;
-                fx1Pivot = fx1.pivot;
-                fx1Pivot.centerFactorX = 0.0;
-                fx1Pivot.centerFactorY = 0.0;
-                fx1Pivot.usingFactor = true;
-                fx1Pivot.isUndefined = false;
-                fx1.updateTile();
+                var fx1: HSpriteBE = fxLevelFire.hbe_get(spriteBatch, infTileName);
                 if (fx1._animManager == null) {
                     fx1._animManager = new AnimManager(fx1);
                     if (fx1.batch != null) {
@@ -202,18 +191,7 @@ class QueenArena extends BiomeDisp {
                 fx1.scaleY = 0.0;
                 var infTileName2: String;
                 infTileName2 = inf.tileName;
-                if (spriteBatch.tile.isDisposed() && fxLevelFire.pages.length == 1) {
-                    spriteBatch.tile.setTexture(fxLevelFire.pages[0].innerTex);
-                }
-                var fx2: HSpriteBE;
-                fx2 = new HSpriteBE(spriteBatch, fxLevelFire, infTileName2, 0);
-                var fx2Pivot: SpritePivot;
-                fx2Pivot = fx2.pivot;
-                fx2Pivot.centerFactorX = 0.0;
-                fx2Pivot.centerFactorY = 0.0;
-                fx2Pivot.usingFactor = true;
-                fx2Pivot.isUndefined = false;
-                fx2.updateTile();
+                var fx2: HSpriteBE = fxLevelFire.hbe_get(spriteBatch, infTileName2);
                 if (fx2._animManager == null) {
                     fx2._animManager = new AnimManager(fx2);
                     if (fx2.batch != null) {

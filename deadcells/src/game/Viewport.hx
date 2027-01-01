@@ -427,20 +427,7 @@ class Viewport extends Process implements hxbit.Serializable {
 
     public function showFocus(x: Float, y: Float, alpha: Float = 1.0): Void {
         if (this.bmpFocus == null) {
-            var rtSpriteSmooth: Null<Bool> = null;
-            var rtSpriteParent: h2d.Object = null;
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "focus", 0);
-            if (rtSpriteParent != null) {
-                rtSpriteParent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (rtSpriteSmooth != null) {
-                hSprite.smooth = rtSpriteSmooth;
-            }
+            var hSprite: HSprite = Assets.gameElements.h_get("focus");
             this.bmpFocus = hSprite;
         }
         {

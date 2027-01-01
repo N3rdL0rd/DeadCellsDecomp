@@ -124,64 +124,14 @@ class ChallengeZDoor extends en.inter.ZDoor {
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, this.backLayer, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 1;
-        var centerFactorY: Null<Float> = cast 1;
-        var rtSpriteSmooth23: Null<Bool> = null;
-        var rtSpriteParent23: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", n2);
-        if (rtSpriteParent23 != null) {
-            rtSpriteParent23.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtSpriteSmooth23 != null) {
-            hSprite.smooth = rtSpriteSmooth23;
-        }
+        var hSprite: HSprite = Assets.common.h_get("smallDoorMetaNoCell", 0, 1, 1);
         this.hsDoor = hSprite;
         this.hsDoor.blendMode = h2d.BlendMode.None;
         (cast this.hsDoor.addShader(new DefLighted(0.85)) : DefLighted);
         (cast this.hsDoor.addShader(new NormalMap(this.hsDoor.lib.getNormalMapFromSprite(this.hsDoor))) : NormalMap);
         this._level.lDisp.applyLayerConf(this.hsDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
-        var n3: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 1;
-        var centerFactorY2: Null<Float> = cast 1;
-        var rtSpriteSmooth53: Null<Bool> = null;
-        var rtSpriteParent53: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", n3);
-        if (rtSpriteParent53 != null) {
-            rtSpriteParent53.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rtSpriteSmooth53 != null) {
-            hSprite2.smooth = rtSpriteSmooth53;
-        }
+        var hSprite2: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 1, 1);
         this.hsDarkDoor = hSprite2;
         this.hsDarkDoor.set_visible(false);
         var hsDarkDoor: HSprite = this.hsDarkDoor;
@@ -189,64 +139,14 @@ class ChallengeZDoor extends en.inter.ZDoor {
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this.hsDoor.addChild(this.hsDarkDoor);
-        var n4: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 1;
-        var rtSpriteSmooth85: Null<Bool> = null;
-        var rtSpriteParent85: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", n4);
-        if (rtSpriteParent85 != null) {
-            rtSpriteParent85.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rtSpriteSmooth85 != null) {
-            hSprite3.smooth = rtSpriteSmooth85;
-        }
+        var hSprite3: HSprite = this._level.slib.h_get("smallDoorMetaFront", 0, 0.5, 1);
         this.hsFront = hSprite3;
         this.hsFront.blendMode = h2d.BlendMode.None;
         (cast this.hsFront.addShader(new DefLighted(0.85)) : DefLighted);
         (cast this.hsFront.addShader(new NormalMap(this.hsFront.lib.getNormalMapFromSprite(this.hsFront))) : NormalMap);
         this._level.lDisp.applyLayerConf(this.hsFront, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
-        var n5: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.5;
-        var rtSpriteSmooth115: Null<Bool> = null;
-        var rtSpriteParent115: h2d.Object = null;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.common, "smallDoorMetaRuneOn", n5);
-        if (rtSpriteParent115 != null) {
-            rtSpriteParent115.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (rtSpriteSmooth115 != null) {
-            hSprite4.smooth = rtSpriteSmooth115;
-        }
+        var hSprite4: HSprite = Assets.common.h_get("smallDoorMetaRuneOn", 0, 0.5, 0.5);
         this.hsIndicator = hSprite4;
         this._level.scroller.addChildAt(this.hsIndicator, this.curLayer);
         this.hsIndicator.blendMode = h2d.BlendMode.Add;

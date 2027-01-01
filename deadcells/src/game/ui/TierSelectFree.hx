@@ -151,100 +151,16 @@ class TierSelectFree extends TierSelect {
     }
 
     public override function firstOnResize(): Void {
-    var zzSmooth0: Null<Bool> = null;
-    var centerFactorX: Null<Float> = 0.5;
-    var centerFactorY: Null<Float> = 1.0;
-    var selection2: h2d.ScaleGrid = this.selection;
-    if (centerFactorY == null) {
-        centerFactorY = 0.0;
-    }
-    if (centerFactorX == null) {
-        centerFactorX = 0.0;
-    }
-    var hSprite: HSprite = new HSprite(Assets.ui, "selectArrowUpOff", 0, null);
-    if (selection2 != null) {
-        selection2.addChild(hSprite);
-    }
-    var pivot2: SpritePivot = hSprite.pivot;
-    pivot2.centerFactorX = cast(centerFactorX, Float);
-    pivot2.centerFactorY = cast(centerFactorY, Float);
-    pivot2.usingFactor = true;
-    pivot2.isUndefined = false;
-    if (zzSmooth0 != null) {
-        hSprite.smooth = zzSmooth0;
-    }
+    var hSprite: HSprite = Assets.ui.h_get("selectArrowUpOff", 0.5, 1.0, this.selection);
     this.arrowUp = hSprite;
-    var zzSmooth1: Null<Bool> = null;
-    var centerFactorX2: Null<Float> = 0.5;
-    var centerFactorY2: Null<Float> = 1.0;
-    var arrowUp3: h2d.Object = this.arrowUp;
-    if (centerFactorY2 == null) {
-        centerFactorY2 = 0.0;
-    }
-    if (centerFactorX2 == null) {
-        centerFactorX2 = 0.0;
-    }
-    var hSprite2: HSprite = new HSprite(Assets.ui, "selectArrowUp", 0, null);
-    if (arrowUp3 != null) {
-        arrowUp3.addChild(hSprite2);
-    }
-    var pivot3: SpritePivot = hSprite2.pivot;
-    pivot3.centerFactorX = cast(centerFactorX2, Float);
-    pivot3.centerFactorY = cast(centerFactorY2, Float);
-    pivot3.usingFactor = true;
-    pivot3.isUndefined = false;
-    if (zzSmooth1 != null) {
-        hSprite2.smooth = zzSmooth1;
-    }
+    var hSprite2: HSprite = Assets.ui.h_get("selectArrowUp", 0.5, 1.0, this.arrowUp);
     this.arrowUpOn = hSprite2;
     var arrowUp2: HSprite = this.arrowUp;
     arrowUp2.x = this.selection.width / 2.0;
     this.arrowUpOn.alpha = 0.0;
-    var zzSmooth2: Null<Bool> = null;
-    var centerFactorX3: Null<Float> = 0.5;
-    var centerFactorY3: Null<Float> = 0.0;
-    var selection3: h2d.ScaleGrid = this.selection;
-    if (centerFactorY3 == null) {
-        centerFactorY3 = 0.0;
-    }
-    if (centerFactorX3 == null) {
-        centerFactorX3 = 0.0;
-    }
-    var hSprite3: HSprite = new HSprite(Assets.ui, "selectArrowDownOff", 0, null);
-    if (selection3 != null) {
-        selection3.addChild(hSprite3);
-    }
-    var pivot4: SpritePivot = hSprite3.pivot;
-    pivot4.centerFactorX = cast(centerFactorX3, Float);
-    pivot4.centerFactorY = cast(centerFactorY3, Float);
-    pivot4.usingFactor = true;
-    pivot4.isUndefined = false;
-    if (zzSmooth2 != null) {
-        hSprite3.smooth = zzSmooth2;
-    }
+    var hSprite3: HSprite = Assets.ui.h_get("selectArrowDownOff", 0.5, 0.0, this.selection);
     this.arrowDown = hSprite3;
-    var zzSmooth3: Null<Bool> = null;
-    var centerFactorX4: Null<Float> = 0.5;
-    var centerFactorY4: Null<Float> = 0.0;
-    var arrowDown3: h2d.Object = this.arrowDown;
-    if (centerFactorY4 == null) {
-        centerFactorY4 = 0.0;
-    }
-    if (centerFactorX4 == null) {
-        centerFactorX4 = 0.0;
-    }
-    var hSprite4: HSprite = new HSprite(Assets.ui, "selectArrowDown", 0, null);
-    if (arrowDown3 != null) {
-        arrowDown3.addChild(hSprite4);
-    }
-    var pivot5: SpritePivot = hSprite4.pivot;
-    pivot5.centerFactorX = cast(centerFactorX4, Float);
-    pivot5.centerFactorY = cast(centerFactorY4, Float);
-    pivot5.usingFactor = true;
-    pivot5.isUndefined = false;
-    if (zzSmooth3 != null) {
-        hSprite4.smooth = zzSmooth3;
-    }
+    var hSprite4: HSprite = Assets.ui.h_get("selectArrowDown", 0.5, 0.0, this.arrowDown);
     this.arrowDownOn = hSprite4;
     var arrowDown2: HSprite = this.arrowDown;
     arrowDown2.x = this.selection.width / 2.0;

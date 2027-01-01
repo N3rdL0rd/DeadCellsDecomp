@@ -7159,32 +7159,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 eye3.parent.removeChild(eye3);
             }
         }
-        var n9: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var smooth: Null<Bool> = null;
-        var parent2: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n9 == null) {
-            n9 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxLineWhiteSharp", n9);
-        if (parent2 != null) {
-            parent2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (smooth != null) {
-            hSprite.smooth = smooth;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("fxLineWhiteSharp", 0, 0.5, 0.5);
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
         eye2.rotation = 1.57;
@@ -7196,32 +7171,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 eyeLeft3.parent.removeChild(eyeLeft3);
             }
         }
-        var n10: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var smooth2: Null<Bool> = null;
-        var parent3: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n10 == null) {
-            n10 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fxSmallStar", n10);
-        if (parent3 != null) {
-            parent3.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (smooth2 != null) {
-            hSprite2.smooth = smooth2;
-        }
+        var hSprite2: HSprite = Assets.fx.h_get("fxSmallStar", 0, 0.5, 0.5);
         this.eyeLeft = hSprite2;
         var eyeLeft2: HSprite = this.eyeLeft;
         eyeLeft2.rotation = 1.57;
@@ -7233,32 +7183,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 eyeRight3.parent.removeChild(eyeRight3);
             }
         }
-        var n11: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var smooth3: Null<Bool> = null;
-        var parent4: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n11 == null) {
-            n11 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.fx, "fxSmallStar", n11);
-        if (parent4 != null) {
-            parent4.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (smooth3 != null) {
-            hSprite3.smooth = smooth3;
-        }
+        var hSprite3: HSprite = Assets.fx.h_get("fxSmallStar", 0, 0.5, 0.5);
         this.eyeRight = hSprite3;
         var eyeRight2: HSprite = this.eyeRight;
         eyeRight2.rotation = 1.57;

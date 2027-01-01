@@ -1136,16 +1136,7 @@ class Cliff extends DynamicBiomeDisp {
             }
             var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
             var sbAddWalls: HSpriteBatch = this.sbAddWalls;
-            if (sbAddWalls.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                sbAddWalls.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-            }
-            var fx: HSpriteBE = new HSpriteBE(sbAddWalls, fxLevelCandle, "fxCliffAlcoveFlame/fxCliffAlcoveFlame", 0);
-            var fxPivot: SpritePivot = fx.pivot;
-            fxPivot.centerFactorX = 0.0;
-            fxPivot.centerFactorY = 0.0;
-            fxPivot.usingFactor = true;
-            fxPivot.isUndefined = false;
-            fx.updateTile();
+            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAddWalls, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
             if (fx._animManager == null) {
                 fx._animManager = new AnimManager(fx);
                 if (fx.batch != null) {
@@ -2047,16 +2038,7 @@ class Cliff extends DynamicBiomeDisp {
         var i: Int = ((Std.int(seed) & 1073741823) : Int) % ((n + 1) : Int);
         var levelSlib: SpriteLib = this.level.slib;
         var group: String = "fxCliffLightning_" + i;
-        if (spriteBatch.tile.isDisposed() && levelSlib.pages.length == 1) {
-            spriteBatch.tile.setTexture(levelSlib.pages[0].innerTex);
-        }
-        var fx: HSpriteBE = new HSpriteBE(spriteBatch, levelSlib, group, 0);
-        var fxPivot: SpritePivot = fx.pivot;
-        fxPivot.centerFactorX = 0.0;
-        fxPivot.centerFactorY = 0.0;
-        fxPivot.usingFactor = true;
-        fxPivot.isUndefined = false;
-        fx.updateTile();
+        var fx: HSpriteBE = levelSlib.hbe_get(spriteBatch, group);
         if (fx._animManager == null) {
             fx._animManager = new AnimManager(fx);
             if (fx.batch != null) {

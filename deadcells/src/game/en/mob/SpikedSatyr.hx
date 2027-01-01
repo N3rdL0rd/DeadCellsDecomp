@@ -87,32 +87,7 @@ class SpikedSatyr extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "chill", "idleChill", null, null, null);
         this.spr.get_anim().registerTransition("defend", "idle", "defendIdle", null, null, null);
-        var n4: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var smoothSprite = null;
-        var parentSprite: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxSpin", n4);
-        if (parentSprite != null) {
-            parentSprite.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smoothSprite != null) {
-            hSprite.smooth = smoothSprite;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("fxSpin", 0, 0.5, 0.5);
         this.spin = hSprite;
         this._level.scroller.addChildAt(this.spin, Const.DP_ROOM_MAIN_FX);
         var spin: HSprite = this.spin;

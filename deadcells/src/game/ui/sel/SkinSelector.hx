@@ -65,28 +65,7 @@ class SkinSelector extends GridSelector {
         this.skinContainer = new h2d.Object(this.root);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/heroSkins_tracks.json"));
         var lib: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var skinContainer2: h2d.Object = this.skinContainer;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(lib, "beheaded_idle", 0);
-        if (skinContainer2 != null) {
-            skinContainer2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = lib.h_get("beheaded_idle", 0.5, 0.5, this.skinContainer);
         this.lockedSprite = hSprite;
         this.lockedSprite.get_anim().play("beheaded_idle", null, null).loop(null);
         this.lockedSprite.get_anim().genSpeed = 0.5;
@@ -151,33 +130,7 @@ class SkinSelector extends GridSelector {
             if (me.user.itemMeta.hasUnlockedItem(s.item)) {
                 var lib: SpriteLib;
                 lib = Assets.lib.get("atlas/heroSkins.atlas");
-                var centerFactorX2: Null<Float>;
-                centerFactorX2 = 0.5;
-                var centerFactorY2: Null<Float>;
-                centerFactorY2 = 0.5;
-                var zzSmooth1: Null<Bool> = null;
-                var skinContainer3: h2d.Object;
-                skinContainer3 = this.skinContainer;
-                if (centerFactorY2 == null) {
-                    centerFactorY2 = 0.0;
-                }
-                if (centerFactorX2 == null) {
-                    centerFactorX2 = 0.0;
-                }
-                var hSprite2: HSprite;
-                hSprite2 = new HSprite(lib, s.model + "_idle", 0);
-                if (skinContainer3 != null) {
-                    skinContainer3.addChild(hSprite2);
-                }
-                var pivot3: SpritePivot;
-                pivot3 = hSprite2.pivot;
-                pivot3.centerFactorX = cast(centerFactorX2, Float);
-                pivot3.centerFactorY = cast(centerFactorY2, Float);
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-                if (zzSmooth1 != null) {
-                    hSprite2.smooth = zzSmooth1;
-                }
+                var hSprite2: HSprite = lib.h_get(s.model + "_idle", 0.5, 0.5, this.skinContainer);
                 spr = hSprite2;
                 spr.get_anim().play(s.model + "_idle", null, null).loop(null);
                 spr.get_anim().genSpeed = 0.5;

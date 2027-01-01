@@ -70,32 +70,7 @@ class BossRushChest extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        var smooth1: Null<Bool> = null;
-        var parent1: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(lib, "chestBossRushRockBack", n);
-        if (parent1 != null) {
-            parent1.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (smooth1 != null) {
-            hSprite.smooth = smooth1;
-        }
+        var hSprite: HSprite = lib.h_get("chestBossRushRockBack", 0, 0.5, 1);
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
         this.rockBack.blendMode = h2d.BlendMode.None;
@@ -104,32 +79,7 @@ class BossRushChest extends en.Interactive {
         super.initSprite(Assets.lib.get("atlas/bossRushZone.atlas"), (this.isOpen ? "chestBossRushOpen" : "chestBossRushClosed"), 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
         var lib2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 1;
-        var smooth2: Null<Bool> = null;
-        var parent2: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(lib2, "chestBossRushRockFront", n2);
-        if (parent2 != null) {
-            parent2.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (smooth2 != null) {
-            hSprite2.smooth = smooth2;
-        }
+        var hSprite2: HSprite = lib2.h_get("chestBossRushRockFront", 0, 0.5, 1);
         this.rockFront = hSprite2;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
         this.rockFront.blendMode = h2d.BlendMode.None;
@@ -142,121 +92,21 @@ class BossRushChest extends en.Interactive {
         rockFront.x = (this.cx + this.xr) * 24.0;
         rockFront.y = (this.cy + this.yr) * 24.0;
         var lib3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var smooth3: Null<Bool> = null;
-        var parent3: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(lib3, "chestBossRushRune", n3);
-        if (parent3 != null) {
-            parent3.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (smooth3 != null) {
-            hSprite3.smooth = smooth3;
-        }
+        var hSprite3: HSprite = lib3.h_get("chestBossRushRune", 0, 0.5, 0.5);
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
         var lib4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n4: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.5;
-        var smooth4: Null<Bool> = null;
-        var parent4: h2d.Object = null;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(lib4, "chestBossRushRuneGlow", n4);
-        if (parent4 != null) {
-            parent4.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (smooth4 != null) {
-            hSprite4.smooth = smooth4;
-        }
+        var hSprite4: HSprite = lib4.h_get("chestBossRushRuneGlow", 0, 0.5, 0.5);
         this.runeGlow = hSprite4;
         this.runeGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.runeGlow, Const.DP_ROOM_BACK);
         var lib5: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n5: Null<Int> = 0;
-        var centerFactorX5: Null<Float> = 0.5;
-        var centerFactorY5: Null<Float> = 0.5;
-        var smooth5: Null<Bool> = null;
-        var parent5: h2d.Object = null;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite5: HSprite = new HSprite(lib5, "ramSkull", n5);
-        if (parent5 != null) {
-            parent5.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY5, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (smooth5 != null) {
-            hSprite5.smooth = smooth5;
-        }
+        var hSprite5: HSprite = lib5.h_get("ramSkull", 0, 0.5, 0.5);
         this.ramSkull = hSprite5;
         this._level.scroller.addChildAt(this.ramSkull, Const.DP_ROOM_BACK);
         this._level.lDisp.applyLayerConf(this.ramSkull, "MainBackWalls");
         var lib6: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var n6: Null<Int> = 0;
-        var centerFactorX6: Null<Float> = 0.5;
-        var centerFactorY6: Null<Float> = 0.5;
-        var smooth6: Null<Bool> = null;
-        var parent6: h2d.Object = null;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var hSprite6: HSprite = new HSprite(lib6, "ramSkull_glow", n6);
-        if (parent6 != null) {
-            parent6.addChild(hSprite6);
-        }
-        var pivot7: SpritePivot = hSprite6.pivot;
-        pivot7.centerFactorX = cast(centerFactorX6, Float);
-        pivot7.centerFactorY = cast(centerFactorY6, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        if (smooth6 != null) {
-            hSprite6.smooth = smooth6;
-        }
+        var hSprite6: HSprite = lib6.h_get("ramSkull_glow", 0, 0.5, 0.5);
         this.ramSkullGlow = hSprite6;
         this.ramSkullGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.ramSkullGlow, Const.DP_ROOM_BACK);
@@ -268,28 +118,7 @@ class BossRushChest extends en.Interactive {
         ramSkullGlow.y = (this.cy + this.yr) * 24.0 - 144.0;
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var n7: Null<Int> = 0;
-        var centerFactorX7: Null<Float> = 0.5;
-        var centerFactorY7: Null<Float> = cast 0;
-        if (centerFactorY7 == null) {
-            centerFactorY7 = 0.0;
-        }
-        if (centerFactorX7 == null) {
-            centerFactorX7 = 0.0;
-        }
-        if (n7 == null) {
-            n7 = 0;
-        }
-        if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
-            fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", n7);
-        var pivot8: SpritePivot = hSpriteBE.pivot;
-        pivot8.centerFactorX = cast(centerFactorX7, Float);
-        pivot8.centerFactorY = cast(centerFactorY7, Float);
-        pivot8.usingFactor = true;
-        pivot8.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         var godRays: HSpriteBE = this.godRays;
         var rtChannelWeight: Float = 1.0;

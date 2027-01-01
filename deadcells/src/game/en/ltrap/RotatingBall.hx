@@ -64,34 +64,7 @@ class RotatingBall extends en.LevelTrap {
         }
         this.chains = chains;
         for (i in 0...this.chains.length) {
-            var n4: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.0;
-            var centerFactorY: Null<Float> = 0.5;
-            var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object> = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(Assets.gameElements, "chain", n4, null);
-            if (__dcNp != null) {
-                __dcNp.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (__dcNs != null) {
-                e.smooth = __dcNs;
-            }
+            var e: HSprite = Assets.gameElements.h_get("chain", 0, 0.0, 0.5);
             var value2: Float;
             value2 = this.radius / this.chains.length;
             var iPoint: h2d.col.IPoint;
@@ -146,32 +119,7 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public function setBallSprite(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (Main.ME != null && Main.ME.options.noBlood == false ? "spikeBall" : "spikeBall_noblood"), n);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get((Main.ME != null && Main.ME.options.noBlood == false ? "spikeBall" : "spikeBall_noblood"), 0, 0.5, 0.5);
         this.ball = hSprite;
         this._level.scroller.addChildAt(this.ball, this.curLayer);
         var ball3: HSprite = this.ball;

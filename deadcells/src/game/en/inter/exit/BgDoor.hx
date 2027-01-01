@@ -171,26 +171,7 @@ class BgDoor extends en.inter.Exit {
             this.initBackgroundGfx(tname);
         }
         var gridOffsetX: Float = (this._level.map.id == "Tumulus" ? 0.55 : 0.5);
-        var gridOffsetX2: Null<Float> = gridOffsetX;
-        var centerFactorY: Null<Float> = (1 : Float);
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (gridOffsetX2 == null) {
-            gridOffsetX2 = 0.0;
-        }
-        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.common, "exitGrid", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot10: libs.heaps.slib.SpritePivot = hSprite.pivot;
-        pivot10.centerFactorX = cast(gridOffsetX2, Float);
-        pivot10.centerFactorY = cast(centerFactorY, Float);
-        pivot10.usingFactor = true;
-        pivot10.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: libs.heaps.slib.HSprite = Assets.common.h_get("exitGrid", 0, gridOffsetX, 1);
         this.grid = hSprite;
         this._level.scroller.addChildAt(this.grid, layer);
         this.grid.blendMode = h2d.BlendMode.None;
@@ -308,28 +289,7 @@ class BgDoor extends en.inter.Exit {
     }
 
     public function initBackgroundGfx(tname: String): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(this.slib, tname + "Background", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = this.slib.h_get(tname + "Background", 0.5, 1);
         this.sprBg = hSprite;
         this._level.scroller.addChildAt(this.sprBg, Const.DP_ROOM_WALLS);
         this.sprBg.blendMode = h2d.BlendMode.None;
@@ -418,28 +378,7 @@ class BgDoor extends en.inter.Exit {
             light.l.setColor(destColor3);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var n4: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 1.0;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-                lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-            }
-            var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorLight", n4);
-            var pivot: SpritePivot = hSpriteBE.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            hSpriteBE.updateTile();
+            var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitDoorLight", 0, 0.5, 1.0);
             this.gadd = hSpriteBE;
             var gadd2: HSpriteBE = this.gadd;
             gadd2.x = (this.cx + this.xr) * 24.0;

@@ -50,28 +50,7 @@ class MobSelector extends GridSelector {
         var sprPivot: SpritePivot;
         this.mobs = ([] : Array<{ var id: String; var spr: HSprite; }>);
         var mobAtlas: SpriteLib = Assets.lib.get("atlas/monsters.atlas");
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var root2: h2d.Object = this.root;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(mobAtlas, "Zombie", 0, null);
-        if (root2 != null) {
-            root2.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX2, Float);
-        pivot.centerFactorY = cast(centerFactorY2, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = mobAtlas.h_get("Zombie", 0.5, 0.5, this.root);
         this.lockedSprite = hSprite;
         (cast this.lockedSprite.addShader(new GradientHiLo(0, 0, null)) : GradientHiLo);
         this.lockedSprite.set_visible(false);
@@ -79,28 +58,7 @@ class MobSelector extends GridSelector {
         for (mob in dataMobs) {
             if (this.mobIsFiltered(mob)) {
                 spr = null;
-                centerFactorX = 0.5;
-                centerFactorY = 0.5;
-                var zzSmooth1: Null<Bool> = null;
-                root3 = this.root;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                spr = new HSprite(mobAtlas, mob.id, 0, null);
-                if (root3 != null) {
-                    root3.addChild(spr);
-                }
-                sprPivot = spr.pivot;
-                sprPivot.centerFactorX = cast(centerFactorX, Float);
-                sprPivot.centerFactorY = cast(centerFactorY, Float);
-                sprPivot.usingFactor = true;
-                sprPivot.isUndefined = false;
-                if (zzSmooth1 != null) {
-                    spr.smooth = zzSmooth1;
-                }
+                spr = mobAtlas.h_get(mob.id, 0.5, 0.5, this.root);
                 spr.set_visible(false);
                 this.mobs.push(cast { id: mob.id, spr: spr });
             }

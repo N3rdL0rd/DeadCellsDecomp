@@ -61,91 +61,16 @@ class HiddenGroundBlock extends en.Interactive {
         var currentGroup2: LibGroup = (str3 == null ? slib3.currentGroup : slib3.groups.get(str3));
         var backSpriteName: String = (currentGroup2 != null ? "override_" + "wallSecretBack" : "wallSecretBack");
         if (backSpriteName == "wallSecretBack") {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var parent: h2d.Object = null;
-            var smooth: Null<Bool> = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, n, null);
-            if (parent != null) {
-                parent.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(centerFactorX, Float);
-            pivot2.centerFactorY = cast(centerFactorY, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (smooth != null) {
-                hSprite.smooth = smooth;
-            }
+            var hSprite: HSprite = Assets.common.h_get(backSpriteName, 0, 0.5, 0.5);
             this.back = hSprite;
         } else {
-            var n2: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.5;
-            var parent2: h2d.Object = null;
-            var smooth2: Null<Bool> = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, n2, null);
-            if (parent2 != null) {
-                parent2.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(centerFactorX2, Float);
-            pivot3.centerFactorY = cast(centerFactorY2, Float);
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (smooth2 != null) {
-                hSprite2.smooth = smooth2;
-            }
+            var hSprite2: HSprite = this._level.slib.h_get(backSpriteName, 0, 0.5, 0.5);
             this.back = hSprite2;
         }
         this.back.blendMode = h2d.BlendMode.None;
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_BACK);
         this._level.lDisp.applyLayerConf(this.back, "MainFrontWalls");
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var parent3: h2d.Object = null;
-        var smooth3: Null<Bool> = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.gameElements, "stompRune", n3, null);
-        if (parent3 != null) {
-            parent3.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (smooth3 != null) {
-            hSprite3.smooth = smooth3;
-        }
+        var hSprite3: HSprite = Assets.gameElements.h_get("stompRune", 0, 0.5, 0.5);
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_FOREGROUND);
         this.rune.blendMode = h2d.BlendMode.Add;

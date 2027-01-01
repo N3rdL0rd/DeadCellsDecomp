@@ -444,6 +444,8 @@ class SpriteLib {
 
 
 	public inline function hbe_get(sb:HSpriteBatch, k:String, ?frame=0, ?xr=0., ?yr=0.) : HSpriteBE {
+		if( sb.tile.isDisposed() && pages.length==1 )
+			sb.tile.setTexture(pages[0].innerTex);
 		var e = new HSpriteBE(sb, this, k, frame);
 		e.setCenterRatio(xr,yr);
 		return e;

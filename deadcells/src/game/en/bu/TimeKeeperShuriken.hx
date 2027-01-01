@@ -98,13 +98,7 @@ class TimeKeeperShuriken extends en.Bullet {
                 }
             }
             if (sp == null) {
-                sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
-                var spPivot: SpritePivot;
-                spPivot = sp.pivot;
-                spPivot.centerFactorX = 0.5;
-                spPivot.centerFactorY = 0.5;
-                spPivot.usingFactor = true;
-                spPivot.isUndefined = false;
+                sp = this.spr.lib.h_get(this.spr.groupName, this.spr.frame, 0.5, 0.5);
                 var be3: en.mob.boss.TimeKeeper;
                 be3 = this.be;
                 if (be3._infos == null) {

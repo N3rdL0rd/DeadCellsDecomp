@@ -369,52 +369,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 if (!user2.itemMeta.hasPermanentItem("BossRune5")) {
                     var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-                    var centerFactorX: Null<Float> = 0.5;
-                    var centerFactorY: Null<Float> = 0.75;
-                    var rtSpriteSmooth33: Null<Bool> = null;
-                    var spr2: h2d.Object = this.spr;
-                    if (centerFactorY == null) {
-                        centerFactorY = 0.0;
-                    }
-                    if (centerFactorX == null) {
-                        centerFactorX = 0.0;
-                    }
-                    var hSprite10: HSprite = new HSprite(lib, "rubyLeft", 0, null);
-                    if (spr2 != null) {
-                        spr2.addChild(hSprite10);
-                    }
-                    var pivot2: SpritePivot = hSprite10.pivot;
-                    pivot2.centerFactorX = cast(centerFactorX, Float);
-                    pivot2.centerFactorY = cast(centerFactorY, Float);
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                    if (rtSpriteSmooth33 != null) {
-                        hSprite10.smooth = rtSpriteSmooth33;
-                    }
+                    var hSprite10: HSprite = lib.h_get("rubyLeft", 0.5, 0.75, this.spr);
                     this.ruby = hSprite10;
                     var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-                    var centerFactorX2: Null<Float> = 0.5;
-                    var centerFactorY2: Null<Float> = 0.75;
-                    var rtSpriteSmooth56: Null<Bool> = null;
-                    var spr3: h2d.Object = this.spr;
-                    if (centerFactorY2 == null) {
-                        centerFactorY2 = 0.0;
-                    }
-                    if (centerFactorX2 == null) {
-                        centerFactorX2 = 0.0;
-                    }
-                    var hSprite11: HSprite = new HSprite(lib2, "rubyLeftAdd", 0, null);
-                    if (spr3 != null) {
-                        spr3.addChild(hSprite11);
-                    }
-                    var pivot3: SpritePivot = hSprite11.pivot;
-                    pivot3.centerFactorX = cast(centerFactorX2, Float);
-                    pivot3.centerFactorY = cast(centerFactorY2, Float);
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                    if (rtSpriteSmooth56 != null) {
-                        hSprite11.smooth = rtSpriteSmooth56;
-                    }
+                    var hSprite11: HSprite = lib2.h_get("rubyLeftAdd", 0.5, 0.75, this.spr);
                     this.rubyGlow = hSprite11;
                     this.rubyGlow.blendMode = h2d.BlendMode.Add;
                 }
@@ -441,292 +399,36 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.body = new h2d.Layers(null);
         this._level.scroller.addChildAt(this.body, Const.DP_ROOM_BACK);
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var n: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.75;
-        var rtSpriteSmooth106: Null<Bool> = null;
-        var rtSpriteParent106: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite12: HSprite = new HSprite(lib, "leftMouthSide", n, null);
-        if (rtSpriteParent106 != null) {
-            rtSpriteParent106.addChild(hSprite12);
-        }
-        var pivot4: SpritePivot = hSprite12.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rtSpriteSmooth106 != null) {
-            hSprite12.smooth = rtSpriteSmooth106;
-        }
+        var hSprite12: HSprite = lib.h_get("leftMouthSide", 0, 0.5, 0.75);
         this.jaws = hSprite12;
         var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.25;
-        var rtSpriteSmooth128: Null<Bool> = null;
-        var rtSpriteParent128: h2d.Object = null;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        var hSprite13: HSprite = new HSprite(lib2, "body", 0, null);
-        if (rtSpriteParent128 != null) {
-            rtSpriteParent128.addChild(hSprite13);
-        }
-        var pivot5: SpritePivot = hSprite13.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (rtSpriteSmooth128 != null) {
-            hSprite13.smooth = rtSpriteSmooth128;
-        }
+        var hSprite13: HSprite = lib2.h_get("body", 0.5, 0.25);
         this.torso = hSprite13;
         var lib3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX5: Null<Float> = 0.66;
-        var centerFactorY5: Null<Float> = 0.5;
-        var rtSpriteSmooth150: Null<Bool> = null;
-        var rtSpriteParent150: h2d.Object = null;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        var hSprite14: HSprite = new HSprite(lib3, "leftShoulder", 0, null);
-        if (rtSpriteParent150 != null) {
-            rtSpriteParent150.addChild(hSprite14);
-        }
-        var pivot6: SpritePivot = hSprite14.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY5, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (rtSpriteSmooth150 != null) {
-            hSprite14.smooth = rtSpriteSmooth150;
-        }
+        var hSprite14: HSprite = lib3.h_get("leftShoulder", 0.66, 0.5);
         this.leftShoulder = hSprite14;
         var lib4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX6: Null<Float> = 0.66;
-        var centerFactorY6: Null<Float> = 0.5;
-        var rtSpriteSmooth172: Null<Bool> = null;
-        var rtSpriteParent172: h2d.Object = null;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(lib4, "leftShoulderBack", 0, null);
-        if (rtSpriteParent172 != null) {
-            rtSpriteParent172.addChild(hSprite);
-        }
-        var pivot7: SpritePivot = hSprite.pivot;
-        pivot7.centerFactorX = cast(centerFactorX6, Float);
-        pivot7.centerFactorY = cast(centerFactorY6, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        if (rtSpriteSmooth172 != null) {
-            hSprite.smooth = rtSpriteSmooth172;
-        }
+        var hSprite: HSprite = lib4.h_get("leftShoulderBack", 0.66, 0.5);
         this.leftShoulderBack = hSprite;
         var lib5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX7: Null<Float> = 0.66;
-        var centerFactorY7: Null<Float> = 0.5;
-        var rtSpriteSmooth194: Null<Bool> = null;
-        var rtSpriteParent194: h2d.Object = null;
-        if (centerFactorY7 == null) {
-            centerFactorY7 = 0.0;
-        }
-        if (centerFactorX7 == null) {
-            centerFactorX7 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(lib5, "leftShoulderGlow", 0, null);
-        if (rtSpriteParent194 != null) {
-            rtSpriteParent194.addChild(hSprite2);
-        }
-        var pivot8: SpritePivot = hSprite2.pivot;
-        pivot8.centerFactorX = cast(centerFactorX7, Float);
-        pivot8.centerFactorY = cast(centerFactorY7, Float);
-        pivot8.usingFactor = true;
-        pivot8.isUndefined = false;
-        if (rtSpriteSmooth194 != null) {
-            hSprite2.smooth = rtSpriteSmooth194;
-        }
+        var hSprite2: HSprite = lib5.h_get("leftShoulderGlow", 0.66, 0.5);
         this.leftShoulderGlow = hSprite2;
         var lib6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX8: Null<Float> = 0.33;
-        var centerFactorY8: Null<Float> = 0.5;
-        var rtSpriteSmooth216: Null<Bool> = null;
-        var rtSpriteParent216: h2d.Object = null;
-        if (centerFactorY8 == null) {
-            centerFactorY8 = 0.0;
-        }
-        if (centerFactorX8 == null) {
-            centerFactorX8 = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(lib6, "rightShoulder", 0, null);
-        if (rtSpriteParent216 != null) {
-            rtSpriteParent216.addChild(hSprite3);
-        }
-        var pivot9: SpritePivot = hSprite3.pivot;
-        pivot9.centerFactorX = cast(centerFactorX8, Float);
-        pivot9.centerFactorY = cast(centerFactorY8, Float);
-        pivot9.usingFactor = true;
-        pivot9.isUndefined = false;
-        if (rtSpriteSmooth216 != null) {
-            hSprite3.smooth = rtSpriteSmooth216;
-        }
+        var hSprite3: HSprite = lib6.h_get("rightShoulder", 0.33, 0.5);
         this.rightShoulder = hSprite3;
         var lib7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX9: Null<Float> = 0.33;
-        var centerFactorY9: Null<Float> = 0.5;
-        var rtSpriteSmooth238: Null<Bool> = null;
-        var rtSpriteParent238: h2d.Object = null;
-        if (centerFactorY9 == null) {
-            centerFactorY9 = 0.0;
-        }
-        if (centerFactorX9 == null) {
-            centerFactorX9 = 0.0;
-        }
-        var hSprite4: HSprite = new HSprite(lib7, "rightShoulderBack", 0, null);
-        if (rtSpriteParent238 != null) {
-            rtSpriteParent238.addChild(hSprite4);
-        }
-        var pivot10: SpritePivot = hSprite4.pivot;
-        pivot10.centerFactorX = cast(centerFactorX9, Float);
-        pivot10.centerFactorY = cast(centerFactorY9, Float);
-        pivot10.usingFactor = true;
-        pivot10.isUndefined = false;
-        if (rtSpriteSmooth238 != null) {
-            hSprite4.smooth = rtSpriteSmooth238;
-        }
+        var hSprite4: HSprite = lib7.h_get("rightShoulderBack", 0.33, 0.5);
         this.rightShoulderBack = hSprite4;
         var lib8: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX10: Null<Float> = 0.33;
-        var centerFactorY10: Null<Float> = 0.5;
-        var rtSpriteSmooth260: Null<Bool> = null;
-        var rtSpriteParent260: h2d.Object = null;
-        if (centerFactorY10 == null) {
-            centerFactorY10 = 0.0;
-        }
-        if (centerFactorX10 == null) {
-            centerFactorX10 = 0.0;
-        }
-        var hSprite5: HSprite = new HSprite(lib8, "rightShoulderGlow", 0, null);
-        if (rtSpriteParent260 != null) {
-            rtSpriteParent260.addChild(hSprite5);
-        }
-        var pivot11: SpritePivot = hSprite5.pivot;
-        pivot11.centerFactorX = cast(centerFactorX10, Float);
-        pivot11.centerFactorY = cast(centerFactorY10, Float);
-        pivot11.usingFactor = true;
-        pivot11.isUndefined = false;
-        if (rtSpriteSmooth260 != null) {
-            hSprite5.smooth = rtSpriteSmooth260;
-        }
+        var hSprite5: HSprite = lib8.h_get("rightShoulderGlow", 0.33, 0.5);
         this.rightShoulderGlow = hSprite5;
-        var centerFactorX11: Null<Float> = 0.66;
-        var centerFactorY11: Null<Float> = 0.5;
-        var rtSpriteSmooth281: Null<Bool> = null;
-        var rtSpriteParent281: h2d.Object = null;
-        if (centerFactorY11 == null) {
-            centerFactorY11 = 0.0;
-        }
-        if (centerFactorX11 == null) {
-            centerFactorX11 = 0.0;
-        }
-        var hSprite6: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (rtSpriteParent281 != null) {
-            rtSpriteParent281.addChild(hSprite6);
-        }
-        var pivot12: SpritePivot = hSprite6.pivot;
-        pivot12.centerFactorX = cast(centerFactorX11, Float);
-        pivot12.centerFactorY = cast(centerFactorY11, Float);
-        pivot12.usingFactor = true;
-        pivot12.isUndefined = false;
-        if (rtSpriteSmooth281 != null) {
-            hSprite6.smooth = rtSpriteSmooth281;
-        }
+        var hSprite6: HSprite = Assets.gameElements.h_get("empty", 0.66, 0.5);
         this.leftShoulderSlots = hSprite6;
-        var centerFactorX12: Null<Float> = 0.33;
-        var centerFactorY12: Null<Float> = 0.5;
-        var rtSpriteSmooth302: Null<Bool> = null;
-        var rtSpriteParent302: h2d.Object = null;
-        if (centerFactorY12 == null) {
-            centerFactorY12 = 0.0;
-        }
-        if (centerFactorX12 == null) {
-            centerFactorX12 = 0.0;
-        }
-        var hSprite7: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (rtSpriteParent302 != null) {
-            rtSpriteParent302.addChild(hSprite7);
-        }
-        var pivot13: SpritePivot = hSprite7.pivot;
-        pivot13.centerFactorX = cast(centerFactorX12, Float);
-        pivot13.centerFactorY = cast(centerFactorY12, Float);
-        pivot13.usingFactor = true;
-        pivot13.isUndefined = false;
-        if (rtSpriteSmooth302 != null) {
-            hSprite7.smooth = rtSpriteSmooth302;
-        }
+        var hSprite7: HSprite = Assets.gameElements.h_get("empty", 0.33, 0.5);
         this.rightShoulderSlots = hSprite7;
-        var centerFactorX13: Null<Float> = 0.66;
-        var centerFactorY13: Null<Float> = 0.5;
-        var rtSpriteSmooth323: Null<Bool> = null;
-        var rtSpriteParent323: h2d.Object = null;
-        if (centerFactorY13 == null) {
-            centerFactorY13 = 0.0;
-        }
-        if (centerFactorX13 == null) {
-            centerFactorX13 = 0.0;
-        }
-        var hSprite8: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (rtSpriteParent323 != null) {
-            rtSpriteParent323.addChild(hSprite8);
-        }
-        var pivot14: SpritePivot = hSprite8.pivot;
-        pivot14.centerFactorX = cast(centerFactorX13, Float);
-        pivot14.centerFactorY = cast(centerFactorY13, Float);
-        pivot14.usingFactor = true;
-        pivot14.isUndefined = false;
-        if (rtSpriteSmooth323 != null) {
-            hSprite8.smooth = rtSpriteSmooth323;
-        }
+        var hSprite8: HSprite = Assets.gameElements.h_get("empty", 0.66, 0.5);
         this.leftShoulderFx = hSprite8;
-        var centerFactorX14: Null<Float> = 0.33;
-        var centerFactorY14: Null<Float> = 0.5;
-        var rtSpriteSmooth344: Null<Bool> = null;
-        var rtSpriteParent344: h2d.Object = null;
-        if (centerFactorY14 == null) {
-            centerFactorY14 = 0.0;
-        }
-        if (centerFactorX14 == null) {
-            centerFactorX14 = 0.0;
-        }
-        var hSprite9: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (rtSpriteParent344 != null) {
-            rtSpriteParent344.addChild(hSprite9);
-        }
-        var pivot15: SpritePivot = hSprite9.pivot;
-        pivot15.centerFactorX = cast(centerFactorX14, Float);
-        pivot15.centerFactorY = cast(centerFactorY14, Float);
-        pivot15.usingFactor = true;
-        pivot15.isUndefined = false;
-        if (rtSpriteSmooth344 != null) {
-            hSprite9.smooth = rtSpriteSmooth344;
-        }
+        var hSprite9: HSprite = Assets.gameElements.h_get("empty", 0.33, 0.5);
         this.rightShoulderFx = hSprite9;
         this.leftShoulderFx.blendMode = h2d.BlendMode.Add;
         this.rightShoulderFx.blendMode = h2d.BlendMode.Add;

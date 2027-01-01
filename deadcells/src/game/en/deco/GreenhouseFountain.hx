@@ -81,26 +81,7 @@ class GreenhouseFountain extends en.Deco {
         smallWaterColor.z = (color2 & 255) / 255.0;
         smallWaterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.smallWater, "MainBackWalls", true);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fx, "pipeWaterSpec", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("pipeWaterSpec", 0.5, 0.5);
         this.spec = hSprite;
         this.spec.get_anim().play("pipeWaterSpec", null, null).loop(null);
         this.spec.get_anim().genSpeed = 0.2;

@@ -715,43 +715,9 @@ class Spiker extends en.Mob {
                             flag5 = false;
                         }
                         if (flag5) {
-                        var eFrame2:Null<Int> = eFrame;
-                        var rpSmooth:Null<Bool> = null;
-                            var rpParent:h2d.Object = null;
-                            if (eFrame2 == null) {
-                            eFrame2 = 0;
-                        }
-                        e = new HSprite(Assets.gameElements, eName + "_noblood", eFrame2);
-                        if (rpParent != null) {
-                                rpParent.addChild(e);
-                        }
-                        var ePivot: SpritePivot = e.pivot;
-                        ePivot.centerFactorX = 0.0;
-                        ePivot.centerFactorY = 0.0;
-                        ePivot.usingFactor = true;
-                        ePivot.isUndefined = false;
-                        if (rpSmooth != null) {
-                                e.smooth = rpSmooth;
-                        }
+                        e = Assets.gameElements.h_get(eName + "_noblood", eFrame);
                     } else {
-                        var eFrame3: Null<Int> = eFrame;
-                        var rpSmooth:Null<Bool> = null;
-                            var rpParent:h2d.Object = null;
-                            if (eFrame3 == null) {
-                            eFrame3 = 0;
-                        }
-                        e = new HSprite(Assets.gameElements, eName, eFrame3);
-                        if (rpParent != null) {
-                                rpParent.addChild(e);
-                        }
-                        var ePivot2: SpritePivot = e.pivot;
-                        ePivot2.centerFactorX = 0.0;
-                        ePivot2.centerFactorY = 0.0;
-                        ePivot2.usingFactor = true;
-                        ePivot2.isUndefined = false;
-                        if (rpSmooth != null) {
-                                e.smooth = rpSmooth;
-                        }
+                        e = Assets.gameElements.h_get(eName, eFrame);
                     }
                     var ePivot3: SpritePivot = e.pivot;
                     ePivot3.centerFactorX = 0.05;

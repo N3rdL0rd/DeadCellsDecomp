@@ -489,28 +489,7 @@ class Cavern extends BiomeDisp {
         super.addPixelTile(this.groupMainProps, t, px, py, null, null, null, null, null, null);
         var assetsFx: SpriteLib = Assets.fx;
         var sbAddProps: HSpriteBatch = this.sbAddProps;
-        var n2: Null<Int> = f;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 1.0;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-            sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var fx: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, "fxMushroom", n2);
-        var fxPivot: SpritePivot = fx.pivot;
-        fxPivot.centerFactorX = cast(centerFactorX, Float);
-        fxPivot.centerFactorY = cast(centerFactorY, Float);
-        fxPivot.usingFactor = true;
-        fxPivot.isUndefined = false;
-        fx.updateTile();
+        var fx: HSpriteBE = assetsFx.hbe_get(sbAddProps, "fxMushroom", f, 0.5, 1.0);
         if (inverted) {
             fx.t.flipY();
         }

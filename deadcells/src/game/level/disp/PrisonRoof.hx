@@ -251,16 +251,7 @@ class PrisonRoof extends BiomeDisp {
                     super.addObject("smallFlag", cx, z.ymax);
                     var lib: SpriteLib = Assets.lib.get("atlas/flag.atlas");
                     var sbFlags: HSpriteBatch = this.sbFlags;
-                    if (sbFlags.tile.isDisposed() && lib.pages.length == 1) {
-                        sbFlags.tile.setTexture(lib.pages[0].innerTex);
-                    }
-                    var be: HSpriteBE = new HSpriteBE(sbFlags, lib, "flagSmall", 0);
-                    var bePivot: SpritePivot = be.pivot;
-                    bePivot.centerFactorX = 0.0;
-                    bePivot.centerFactorY = 0.0;
-                    bePivot.usingFactor = true;
-                    bePivot.isUndefined = false;
-                    be.updateTile();
+                    var be: HSpriteBE = lib.hbe_get(sbFlags, "flagSmall");
                     be.x = cx * 24;
                     be.y = z.ymax * 24 - be.frameData.realHei;
                     if (be._animManager == null) {
@@ -1107,16 +1098,7 @@ class PrisonRoof extends BiomeDisp {
                     super.addObject("flag", pf.cx, pf.cy);
                     var lib: SpriteLib = Assets.lib.get("atlas/flag.atlas");
                     var sbFlags: HSpriteBatch = this.sbFlags;
-                    if (sbFlags.tile.isDisposed() && lib.pages.length == 1) {
-                        sbFlags.tile.setTexture(lib.pages[0].innerTex);
-                    }
-                    var be: HSpriteBE = new HSpriteBE(sbFlags, lib, "flag", 0);
-                    var bePivot: SpritePivot = be.pivot;
-                    bePivot.centerFactorX = 0.0;
-                    bePivot.centerFactorY = 0.0;
-                    bePivot.usingFactor = true;
-                    bePivot.isUndefined = false;
-                    be.updateTile();
+                    var be: HSpriteBE = lib.hbe_get(sbFlags, "flag");
                     be.x = (pf.cx + pf.wid - 2) * 24;
                     be.y = (pf.cy + 1) * 24 - be.frameData.realHei;
                     if (be._animManager == null) {

@@ -147,37 +147,7 @@ class Homunculus extends Entity {
         }
         var max: Int = (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length;
         for (i in 0...this.parts.length) {
-            var n2: Null<Int>;
-            n2 = i % max;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.9;
-            var rtSpriteSmooth38: Null<Bool> = null;
-            var rtSpriteParent38: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "bodyPart", n2);
-            if (rtSpriteParent38 != null) {
-                rtSpriteParent38.addChild(e1);
-            }
-            var e1Pivot: SpritePivot;
-            e1Pivot = e1.pivot;
-            e1Pivot.centerFactorX = cast(centerFactorX, Float);
-            e1Pivot.centerFactorY = cast(centerFactorY, Float);
-            e1Pivot.usingFactor = true;
-            e1Pivot.isUndefined = false;
-            if (rtSpriteSmooth38 != null) {
-                e1.smooth = rtSpriteSmooth38;
-            }
+            var e1: HSprite = Assets.gameElements.h_get("bodyPart", i % max, 0.5, 0.9);
             var e1Color: h3d.Vector;
             e1Color = e1.color;
             var value: Null<Float>;
@@ -197,37 +167,7 @@ class Homunculus extends Entity {
             this.backParts[i] = e1;
         }
         for (i in 0...this.parts.length) {
-            var n4: Null<Int>;
-            n4 = i % max;
-            var centerFactorX2: Null<Float>;
-            centerFactorX2 = 0.5;
-            var centerFactorY2: Null<Float>;
-            centerFactorY2 = 0.9;
-            var rtSpriteSmooth86: Null<Bool> = null;
-            var rtSpriteParent86: h2d.Object = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            var e11: HSprite;
-            e11 = new HSprite(Assets.gameElements, "bodyPart", n4);
-            if (rtSpriteParent86 != null) {
-                rtSpriteParent86.addChild(e11);
-            }
-            var e11Pivot: SpritePivot;
-            e11Pivot = e11.pivot;
-            e11Pivot.centerFactorX = cast(centerFactorX2, Float);
-            e11Pivot.centerFactorY = cast(centerFactorY2, Float);
-            e11Pivot.usingFactor = true;
-            e11Pivot.isUndefined = false;
-            if (rtSpriteSmooth86 != null) {
-                e11.smooth = rtSpriteSmooth86;
-            }
+            var e11: HSprite = Assets.gameElements.h_get("bodyPart", i % max, 0.5, 0.9);
             var color: Int = (i % 3 == 0 ? Const.color("HomunculusColor2") : this.color);
             var e11Color: h3d.Vector;
             e11Color = e11.color;
@@ -245,32 +185,7 @@ class Homunculus extends Entity {
             this._level.scroller.addChildAt(e11, layer);
             this.parts[i] = e11;
         }
-        var n6: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var rtSpriteSmooth128: Null<Bool> = null;
-        var rtSpriteParent128: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", n6);
-        if (rtSpriteParent128 != null) {
-            rtSpriteParent128.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX3, Float);
-        pivot.centerFactorY = cast(centerFactorY3, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSpriteSmooth128 != null) {
-            hSprite.smooth = rtSpriteSmooth128;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("fxSmallStar", 0, 0.5, 0.5);
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
         eye2.rotation = 1.57;

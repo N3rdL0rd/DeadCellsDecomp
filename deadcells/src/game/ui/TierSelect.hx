@@ -1731,20 +1731,7 @@ class TierInfo {
         }
         nameText.set_text(untranslated2);
         this.fName.reflow();
-        var zzSmooth0: Null<Bool> = null;
-        var wrapper3: h2d.Object = this.wrapper;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite",0);
-        if (wrapper3 != null) {
-            wrapper3.addChild(line);
-        }
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = 0.0;
-        linePivot.centerFactorY = 0.0;
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
-        if (zzSmooth0 != null) {
-            line.smooth = zzSmooth0;
-        }
+        var line: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         {
             var n2: Int = wid - Std.int(this.get_pixelScale() * 6.0);
             var iPoint: h2d.col.IPoint;
@@ -1795,20 +1782,7 @@ class TierInfo {
         var y: Float = this.fName.y + this.fName.get_outerHeight() + Std.int(this.get_pixelScale() * 2.0);
         line.x = x;
         line.y = y;
-        var zzSmooth1: Null<Bool> = null;
-        var wrapper4: h2d.Object = this.wrapper;
-        var mainInfoBg: HSprite = new HSprite(Assets.ui, "walterWhite",0);
-        if (wrapper4 != null) {
-            wrapper4.addChild(mainInfoBg);
-        }
-        var mainInfoBgPivot: SpritePivot = mainInfoBg.pivot;
-        mainInfoBgPivot.centerFactorX = 0.0;
-        mainInfoBgPivot.centerFactorY = 0.0;
-        mainInfoBgPivot.usingFactor = true;
-        mainInfoBgPivot.isUndefined = false;
-        if (zzSmooth1 != null) {
-            mainInfoBg.smooth = zzSmooth1;
-        }
+        var mainInfoBg: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         {
             var x2: Int = wid - Std.int(this.get_pixelScale() * 2.0);
             var iPoint2: h2d.col.IPoint;
@@ -1924,32 +1898,7 @@ class TierInfo {
             mainInfoBgColor2.z = (color & 255) / 255.0;
             mainInfoBgColor2.w = (color >>> 24) / 255.0;
         }
-        var n3: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 1;
-        var centerFactorY: Null<Float> = cast 1;
-        var zzSmooth2: Null<Bool> = null;
-        var wrapper5: h2d.Object = this.wrapper;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var affixBg: HSprite = new HSprite(Assets.ui, "gradientBot", n3);
-        if (wrapper5 != null) {
-            wrapper5.addChild(affixBg);
-        }
-        var affixBgPivot: SpritePivot = affixBg.pivot;
-        affixBgPivot.centerFactorX = cast(centerFactorX, Float);
-        affixBgPivot.centerFactorY = cast(centerFactorY, Float);
-        affixBgPivot.usingFactor = true;
-        affixBgPivot.isUndefined = false;
-        if (zzSmooth2 != null) {
-            affixBg.smooth = zzSmooth2;
-        }
+        var affixBg: HSprite = Assets.ui.h_get("gradientBot", 0, 1, 1, this.wrapper);
         var iPoint4: h2d.col.IPoint;
         if (!affixBg.destroyed && affixBg.lib != null && affixBg.groupName != null && affixBg.frameData != null) {
             var affixBgFrameData: FrameData = affixBg.frameData;
@@ -2062,32 +2011,7 @@ class TierInfo {
             affixBgColor2.z = (color & 255) / 255.0;
             affixBgColor2.w = (color >>> 24) / 255.0;
         }
-        var n4: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 1;
-        var centerFactorY2: Null<Float> = cast 1;
-        var zzSmooth3: Null<Bool> = null;
-        var wrapper6: h2d.Object = this.wrapper;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "iconTacticBig", n4);
-        if (wrapper6 != null) {
-            wrapper6.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX2, Float);
-        pivot.centerFactorY = cast(centerFactorY2, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite.smooth = zzSmooth3;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("iconTacticBig", 0, 1, 1, this.wrapper);
         this.scroll = hSprite;
         var scroll2: HSprite = this.scroll;
         scroll2.x = wid;
@@ -2139,20 +2063,7 @@ class TierInfo {
         var y3: Float = mainInfoBg.y + Std.int(value9) + Std.int(this.get_pixelScale() * 2.0);
         descInfo3.x = x5;
         descInfo3.y = y3;
-        var zzSmooth4: Null<Bool> = null;
-        var wrapper7: h2d.Object = this.wrapper;
-        line = new HSprite(Assets.ui, "walterWhite",0);
-        if (wrapper7 != null) {
-            wrapper7.addChild(line);
-        }
-        var linePivot2: SpritePivot = line.pivot;
-        linePivot2.centerFactorX = 0.0;
-        linePivot2.centerFactorY = 0.0;
-        linePivot2.usingFactor = true;
-        linePivot2.isUndefined = false;
-        if (zzSmooth4 != null) {
-            line.smooth = zzSmooth4;
-        }
+        line = Assets.ui.h_get("walterWhite", this.wrapper);
         var n6: Int = wid - Std.int(this.get_pixelScale() * 6.0);
         var iPoint6: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
@@ -2476,20 +2387,7 @@ class TierSelect extends Process {
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(Lang.t._("CHOISISSEZ 1 AMÉLIORATION"), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth: Null<Bool> = null;
-        var fb2: h2d.Object = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fb2 != null) {
-            fb2.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         this.line.alpha = 0.2;
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(1);

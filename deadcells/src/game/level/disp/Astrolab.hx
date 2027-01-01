@@ -110,7 +110,7 @@ class Astrolab extends BiomeDisp {
         this.renderBackground();
     }
 
-    public override function decorateRoom(r: Room): Void { var self: Astrolab = this; super.decorateRoom(r); for (m in r.getMarkersOfType("CustomDeco")) { var mcx: Int = r.x + m.cx; var mcy: Int = r.y + m.cy; switch (m.customId) { case "alcoveBig": { var t: h2d.Tile = this.level.slib.getTile("alcoveBig", 0, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var nextXmin: Int = xmin + 1; var nextYmin: Int = ymin + 1; var n3: Int = xmax - xmin - 2; var prevDiff: Int = ymax - ymin - 1; for (i in 0...prevDiff) { for (i2 in 0...n3) { var centerFactorX: Int = nextXmin + i2 + (nextYmin + i) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n5: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[centerFactorX]; decoGrid[centerFactorX] = varrmw | n5; } } }, null, null); } case "astrolabEntrance": { var t: h2d.Tile = this.level.slib.getTile("alcovesmall", 3, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var diff: Int = xmax - xmin; var diff2: Int = ymax - ymin; for (i3 in 0...diff2) { for (i4 in 0...diff) { var idx: Int = xmin + i4 + (ymin + i3) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n3: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[idx]; decoGrid[idx] = varrmw | n3; } } }, null, null); } case "bridgeArch": { var centerFactorX: Null<Float> = 0.0; var centerFactorY: Null<Float> = 1.0; var ns: Null<Bool> = null; var np: Null<h2d.Object> = null; if (centerFactorY == null) { centerFactorY = 0.0; } if (centerFactorX == null) { centerFactorX = 0.0; } var e: HSprite = new HSprite(self.level.slib, "bridgeArch", 0, null); if (np != null) { np.addChild(e); } var ePivot: SpritePivot = e.pivot; ePivot.centerFactorX = cast(centerFactorX, Float); ePivot.centerFactorY = cast(centerFactorY, Float); ePivot.usingFactor = true; ePivot.isUndefined = false; if (ns != null) { e.smooth = ns; } e.blendMode = h2d.BlendMode.None; e.x = mcx * 24; e.y = (mcy + 1) * 24; self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG); self.sprites.push(e); e.scaleX = m.dir; (cast e.getShader(NormalMap) : NormalMap).scale.x = e.scaleX; } } } this.fxTorch = "fxTorchYellow"; }
+    public override function decorateRoom(r: Room): Void { var self: Astrolab = this; super.decorateRoom(r); for (m in r.getMarkersOfType("CustomDeco")) { var mcx: Int = r.x + m.cx; var mcy: Int = r.y + m.cy; switch (m.customId) { case "alcoveBig": { var t: h2d.Tile = this.level.slib.getTile("alcoveBig", 0, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var nextXmin: Int = xmin + 1; var nextYmin: Int = ymin + 1; var n3: Int = xmax - xmin - 2; var prevDiff: Int = ymax - ymin - 1; for (i in 0...prevDiff) { for (i2 in 0...n3) { var centerFactorX: Int = nextXmin + i2 + (nextYmin + i) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n5: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[centerFactorX]; decoGrid[centerFactorX] = varrmw | n5; } } }, null, null); } case "astrolabEntrance": { var t: h2d.Tile = this.level.slib.getTile("alcovesmall", 3, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var diff: Int = xmax - xmin; var diff2: Int = ymax - ymin; for (i3 in 0...diff2) { for (i4 in 0...diff) { var idx: Int = xmin + i4 + (ymin + i3) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n3: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[idx]; decoGrid[idx] = varrmw | n3; } } }, null, null); } case "bridgeArch": { var e: HSprite = self.level.slib.h_get("bridgeArch", 0.0, 1.0); e.blendMode = h2d.BlendMode.None; e.x = mcx * 24; e.y = (mcy + 1) * 24; self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG); self.sprites.push(e); e.scaleX = m.dir; (cast e.getShader(NormalMap) : NormalMap).scale.x = e.scaleX; } } } this.fxTorch = "fxTorchYellow"; }
 
     public override function canStampOn(df: Int): Bool {
         return super.canStampOn(df) && df & 2 == 0;
@@ -615,28 +615,7 @@ class Astrolab extends BiomeDisp {
                 }
                 var sb: HSpriteBatch = new HSpriteBatch(atlas.pages[0], p);
                 sb.blendMode = h2d.BlendMode.Alpha;
-                var n: Null<Int> = 0;
-                var centerFactorX: Null<Float> = 0.5;
-                var centerFactorY: Null<Float> = 0.5;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (n == null) {
-                    n = 0;
-                }
-                if (sb.tile.isDisposed() && atlas.pages.length == 1) {
-                    sb.tile.setTexture(atlas.pages[0].innerTex);
-                }
-                var hSpriteBE: HSpriteBE = new HSpriteBE(sb, atlas, "galaxie", n);
-                var pivot: SpritePivot = hSpriteBE.pivot;
-                pivot.centerFactorX = cast(centerFactorX, Float);
-                pivot.centerFactorY = cast(centerFactorY, Float);
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                hSpriteBE.updateTile();
+                var hSpriteBE: HSpriteBE = atlas.hbe_get(sb, "galaxie", 0, 0.5, 0.5);
                 var viewport: Viewport = this.level.viewport;
                 var viewportWid: Float = viewport.wid;
                 var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
@@ -646,28 +625,7 @@ class Astrolab extends BiomeDisp {
                 var hei: Float = (lmapBounds4.yMax - lmapBounds4.yMin - viewportHei) * sy + viewportHei;
                 var nstars: Int = Std.int(wid * hei / 576.0);
                 for (i in 0...nstars) {
-                    var n2: Null<Int> = 0;
-                    var centerFactorX2: Null<Float> = cast 0;
-                    var centerFactorY2: Null<Float> = cast 0;
-                    if (centerFactorY2 == null) {
-                        centerFactorY2 = 0.0;
-                    }
-                    if (centerFactorX2 == null) {
-                        centerFactorX2 = 0.0;
-                    }
-                    if (n2 == null) {
-                        n2 = 0;
-                    }
-                    if (sb.tile.isDisposed() && atlas.pages.length == 1) {
-                        sb.tile.setTexture(atlas.pages[0].innerTex);
-                    }
-                    var e: HSpriteBE = new HSpriteBE(sb, atlas, "bg/star", n2);
-                    var ePivot: SpritePivot = e.pivot;
-                    ePivot.centerFactorX = cast(centerFactorX2, Float);
-                    ePivot.centerFactorY = cast(centerFactorY2, Float);
-                    ePivot.usingFactor = true;
-                    ePivot.isUndefined = false;
-                    e.updateTile();
+                    var e: HSpriteBE = atlas.hbe_get(sb, "bg/star", 0, 0, 0);
                     var rng2: Rand = this.rng;
                     var seed2: Float = rng2.seed;
                     var seed: Float = (seed2 * 16807.0) % 2147483647.0;

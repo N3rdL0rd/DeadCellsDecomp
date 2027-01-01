@@ -60,20 +60,7 @@ class UpdatePopUp extends Process {
         if (from != null) {
             from.blur();
         }
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
         var value: Null<Float> = 1.0;
@@ -95,20 +82,7 @@ class UpdatePopUp extends Process {
         this.title = Assets.makeText(Lang.t._("UPDATE_POPUP_TITLE"), 16777215, true, this.fb);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
-        var zzSmooth1: Null<Bool> = null;
-        var fb2: h2d.Object = this.fb;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fb2 != null) {
-            fb2.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite2;
         this.line.alpha = 0.2;
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
@@ -670,20 +644,7 @@ class UpdatePopUp extends Process {
         var spriteNames: Array<String> = ["mid_big", "mid_medium", "mid_small", "mid_verySmall"];
         var spriteHeights: Array<Float> = ([] : Array<Float>);
         for (name in spriteNames) {
-            var zzSmooth5: Null<Bool> = null;
-            var zzParent4: h2d.Object = null;
-            var spr: HSprite = new HSprite(Assets.ui, name, 0);
-            if (zzParent4 != null) {
-                zzParent4.addChild(spr);
-            }
-            var sprPivot: SpritePivot = spr.pivot;
-            sprPivot.centerFactorX = 0.0;
-            sprPivot.centerFactorY = 0.0;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
-            if (zzSmooth5 != null) {
-                spr.smooth = zzSmooth5;
-            }
+            var spr: HSprite = Assets.ui.h_get(name);
             var iPoint4: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
                 var sprFrameData: FrameData = spr.frameData;

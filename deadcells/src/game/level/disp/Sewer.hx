@@ -330,33 +330,7 @@ class Sewer extends BiomeDisp {
                 assetsFx = Assets.fx;
                 var sbAddProps2: HSpriteBatch;
                 sbAddProps2 = this.sbAddProps;
-                var n: Null<Int>;
-                n = 0;
-                var centerFactorX: Null<Float>;
-                centerFactorX = 0.5;
-                var centerFactorY: Null<Float>;
-                centerFactorY = 0.5;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (n == null) {
-                    n = 0;
-                }
-                if (sbAddProps2.tile.isDisposed() && assetsFx.pages.length == 1) {
-                    sbAddProps2.tile.setTexture(assetsFx.pages[0].innerTex);
-                }
-                var gg: HSpriteBE;
-                gg = new HSpriteBE(sbAddProps2, assetsFx, "fxGlowGreen", n);
-                var ggPivot: SpritePivot;
-                ggPivot = gg.pivot;
-                ggPivot.centerFactorX = cast(centerFactorX, Float);
-                ggPivot.centerFactorY = cast(centerFactorY, Float);
-                ggPivot.usingFactor = true;
-                ggPivot.isUndefined = false;
-                gg.updateTile();
+                var gg: HSpriteBE = assetsFx.hbe_get(sbAddProps2, "fxGlowGreen", 0, 0.5, 0.5);
                 gg.scaleX = 2.0;
                 gg.scaleY = 2.0;
                 gg.a = 0.1;
@@ -368,33 +342,7 @@ class Sewer extends BiomeDisp {
                 assetsFx2 = Assets.fx;
                 var sbAddProps3: HSpriteBatch;
                 sbAddProps3 = this.sbAddProps;
-                var n2: Null<Int>;
-                n2 = 0;
-                var centerFactorX2: Null<Float>;
-                centerFactorX2 = 0.5;
-                var centerFactorY2: Null<Float>;
-                centerFactorY2 = 0.5;
-                if (centerFactorY2 == null) {
-                    centerFactorY2 = 0.0;
-                }
-                if (centerFactorX2 == null) {
-                    centerFactorX2 = 0.0;
-                }
-                if (n2 == null) {
-                    n2 = 0;
-                }
-                if (sbAddProps3.tile.isDisposed() && assetsFx2.pages.length == 1) {
-                    sbAddProps3.tile.setTexture(assetsFx2.pages[0].innerTex);
-                }
-                var gg: HSpriteBE;
-                gg = new HSpriteBE(sbAddProps3, assetsFx2, "fxGlowRed", n2);
-                var pivot: SpritePivot;
-                pivot = gg.pivot;
-                pivot.centerFactorX = cast(centerFactorX2, Float);
-                pivot.centerFactorY = cast(centerFactorY2, Float);
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                gg.updateTile();
+                var gg: HSpriteBE = assetsFx2.hbe_get(sbAddProps3, "fxGlowRed", 0, 0.5, 0.5);
                 gg.scaleX = 1.5;
                 gg.scaleY = 1.5;
                 gg.a = 0.1;

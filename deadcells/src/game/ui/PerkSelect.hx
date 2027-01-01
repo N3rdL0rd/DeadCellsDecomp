@@ -81,20 +81,7 @@ class PerkSelect extends Process {
             : Lang.t.get("CHOISISSEZ 1 MUTATION", null));
         }
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth0: Null<Bool> = null;
-        var fbMain2: h2d.Object = this.fbMain;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fbMain2 != null) {
-            fbMain2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fbMain);
         this.line = hSprite;
         this.line.alpha = 0.2;
         var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
@@ -113,28 +100,7 @@ class PerkSelect extends Process {
         this.perkMask = new h2d.Mask(0, 0, this.fbMain);
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.perkMask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var perkMask: h2d.Object = this.perkMask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (perkMask != null) {
-            perkMask.addChild(hSprite3);
-        }
-        var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite3.smooth = zzSmooth1;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.perkMask);
         this.sliderScroller = hSprite3;
         this.perkInter = new h2d.Interactive(0.0, 0.0, this.perkMask, null);
         this.perkInter.onWheel = function(e: hxd.Event) {
@@ -262,21 +228,7 @@ class PerkSelect extends Process {
                         }
                     }
                 }
-                var zzSmooth2: Null<Bool> = null;
-                var perkFlow: h2d.Object = this.perkFlow;
-                l = new HSprite(Assets.ui, "walterWhite", 0);
-                if (perkFlow != null) {
-                    perkFlow.addChild(l);
-                }
-                var lPivot: SpritePivot;
-                lPivot = l.pivot;
-                lPivot.centerFactorX = 0.0;
-                lPivot.centerFactorY = 0.0;
-                lPivot.usingFactor = true;
-                lPivot.isUndefined = false;
-                if (zzSmooth2 != null) {
-                    l.smooth = zzSmooth2;
-                }
+                l = Assets.ui.h_get("walterWhite", this.perkFlow);
                 var v02: Null<Float>;
                 var rpGuiKey = "co_alphaLine";
                 v02 = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -347,32 +299,7 @@ class PerkSelect extends Process {
             }
             return;
         };
-        var n7: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        var centerFactorY2: Null<Float> = cast 0;
-        var zzSmooth3: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n7 == null) {
-            n7 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", n7);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(centerFactorX2, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite2.smooth = zzSmooth3;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gt = hSprite2;
         var gt2: HSprite = this.gt;
         gt2.rotation = Math.PI / 2.0;
@@ -386,32 +313,7 @@ class PerkSelect extends Process {
         gtColor.y = (color2 >> 8 & 255) / 255.0;
         gtColor.z = (color2 & 255) / 255.0;
         gtColor.w = (color2 >>> 24) / 255.0;
-        var n8: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 0;
-        var centerFactorY3: Null<Float> = cast 0;
-        var zzSmooth4: Null<Bool> = null;
-        var zzParent1: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n8 == null) {
-            n8 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", n8);
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX3, Float);
-        pivot5.centerFactorY = cast(centerFactorY3, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth4 != null) {
-            hSprite4.smooth = zzSmooth4;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gb = hSprite4;
         var gb2: HSprite = this.gb;
         gb2.rotation = -Math.PI / 2.0;
@@ -2683,20 +2585,7 @@ class PerkSelect extends Process {
             }
             tName.set_text(untranslated);
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbPerk);
-            var zzSmooth: Null<Bool> = null;
-            var zzParent: h2d.Object = null;
-            var subIcon: HSprite = new HSprite(Assets.ui, "unlocked", 0, null);
-            if (zzParent != null) {
-                zzParent.addChild(subIcon);
-            }
-            var subIconPivot: SpritePivot = subIcon.pivot;
-            subIconPivot.centerFactorX = 0.0;
-            subIconPivot.centerFactorY = 0.0;
-            subIconPivot.usingFactor = true;
-            subIconPivot.isUndefined = false;
-            if (zzSmooth != null) {
-                subIcon.smooth = zzSmooth;
-            }
+            var subIcon: HSprite = Assets.ui.h_get("unlocked");
             fbPerk.addChild(subIcon);
             fbPerk.getProperties(subIcon).set_isAbsolute(true);
             fbPerk.onBeforeReflow = () -> {

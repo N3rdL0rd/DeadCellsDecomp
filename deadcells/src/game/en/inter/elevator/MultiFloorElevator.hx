@@ -102,240 +102,40 @@ class MultiFloorElevator extends en.inter.Elevator {
 
     public override function renderPlatform(): Void {
         var off: Float = this.cWid * 0.5 * 24.0;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = 0.5;
-        var spr: h2d.Object = this.spr;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var rtVisualSmooth24:Null<Bool> = null;
-        var b: HSprite = new HSprite(this._level.slib, "elevator/elevatorBack", n);
-        if (spr != null) {
-            spr.addChild(b);
-        }
-        var bPivot: SpritePivot = b.pivot;
-        bPivot.centerFactorX = cast(centerFactorX, Float);
-        bPivot.centerFactorY = cast(centerFactorY, Float);
-        bPivot.usingFactor = true;
-        bPivot.isUndefined = false;
-        if (rtVisualSmooth24 != null) {
-            b.smooth = rtVisualSmooth24;
-        }
+        var b: HSprite = this._level.slib.h_get("elevator/elevatorBack", 0, 0, 0.5, this.spr);
         b.x = -off;
         b.y += -72.0;
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var rtVisualSmooth52:Null<Bool> = null;
-        var rtVisualParent44:h2d.Object = null;
-        var hSprite: HSprite = new HSprite(this._level.slib, "elevator/elevatorFront", n2);
-        if (rtVisualParent44 != null) {
-            rtVisualParent44.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX2, Float);
-        pivot2.centerFactorY = cast(centerFactorY2, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtVisualSmooth52 != null) {
-            hSprite.smooth = rtVisualSmooth52;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("elevator/elevatorFront", 0, 0, 0.5);
         this.frontElevator = hSprite;
         var frontElevator2: HSprite = this.frontElevator;
         frontElevator2.x = this.spr.x + -off;
         var frontElevator3: HSprite = this.frontElevator;
         frontElevator3.y = this.spr.y + (cast -72);
         this._level.scroller.addChildAt(this.frontElevator, this.frontElevatorLayer);
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 0;
-        var centerFactorY3: Null<Float> = 0.5;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var rtVisualSmooth84:Null<Bool> = null;
-        var rtVisualParent76:h2d.Object = null;
-        var hSprite3: HSprite = new HSprite(this._level.slib, "elevator/ceilGramophone", n3);
-        if (rtVisualParent76 != null) {
-            rtVisualParent76.addChild(hSprite3);
-        }
-        var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(centerFactorX3, Float);
-        pivot3.centerFactorY = cast(centerFactorY3, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rtVisualSmooth84 != null) {
-            hSprite3.smooth = rtVisualSmooth84;
-        }
+        var hSprite3: HSprite = this._level.slib.h_get("elevator/ceilGramophone", 0, 0, 0.5);
         this.gramophone = hSprite3;
         var gramophone2: HSprite = this.gramophone;
         gramophone2.x = this.spr.x + -off + 24.0 + 8.0;
         var gramophone3: HSprite = this.gramophone;
         gramophone3.y = this.spr.y - 96.0 + 10.0;
         this._level.scroller.addChildAt(this.gramophone, this.gramophoneLayer);
-        var n4: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = cast 0;
-        var centerFactorY4: Null<Float> = 0.5;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var rtVisualSmooth117:Null<Bool> = null;
-        var rtVisualParent109:h2d.Object = null;
-        var buttonLeft: HSprite = new HSprite(this._level.slib, "elevator/elevatorUp", n4);
-        if (rtVisualParent109 != null) {
-            rtVisualParent109.addChild(buttonLeft);
-        }
-        var buttonLeftPivot: SpritePivot = buttonLeft.pivot;
-        buttonLeftPivot.centerFactorX = cast(centerFactorX4, Float);
-        buttonLeftPivot.centerFactorY = cast(centerFactorY4, Float);
-        buttonLeftPivot.usingFactor = true;
-        buttonLeftPivot.isUndefined = false;
-        if (rtVisualSmooth117 != null) {
-            buttonLeft.smooth = rtVisualSmooth117;
-        }
+        var buttonLeft: HSprite = this._level.slib.h_get("elevator/elevatorUp", 0, 0, 0.5);
         buttonLeft.x = this.spr.x + -off;
         buttonLeft.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonLeft, this.buttonsLayer);
-        var n5: Null<Int> = 0;
-        var centerFactorX5: Null<Float> = cast 0;
-        var centerFactorY5: Null<Float> = 0.5;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var rtVisualSmooth146:Null<Bool> = null;
-        var rtVisualParent138:h2d.Object = null;
-        var buttonLeftHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorUpActive", n5);
-        if (rtVisualParent138 != null) {
-            rtVisualParent138.addChild(buttonLeftHover);
-        }
-        var buttonLeftHoverPivot: SpritePivot = buttonLeftHover.pivot;
-        buttonLeftHoverPivot.centerFactorX = cast(centerFactorX5, Float);
-        buttonLeftHoverPivot.centerFactorY = cast(centerFactorY5, Float);
-        buttonLeftHoverPivot.usingFactor = true;
-        buttonLeftHoverPivot.isUndefined = false;
-        if (rtVisualSmooth146 != null) {
-            buttonLeftHover.smooth = rtVisualSmooth146;
-        }
+        var buttonLeftHover: HSprite = this._level.slib.h_get("elevator/elevatorUpActive", 0, 0, 0.5);
         buttonLeftHover.x = this.spr.x + -off;
         buttonLeftHover.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonLeftHover, this.buttonsLayer);
-        var n6: Null<Int> = 0;
-        var centerFactorX6: Null<Float> = cast 0;
-        var centerFactorY6: Null<Float> = 0.5;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var rtVisualSmooth175:Null<Bool> = null;
-        var rtVisualParent167:h2d.Object = null;
-        var buttonRight: HSprite = new HSprite(this._level.slib, "elevator/elevatorDown", n6);
-        if (rtVisualParent167 != null) {
-            rtVisualParent167.addChild(buttonRight);
-        }
-        var buttonRightPivot: SpritePivot = buttonRight.pivot;
-        buttonRightPivot.centerFactorX = cast(centerFactorX6, Float);
-        buttonRightPivot.centerFactorY = cast(centerFactorY6, Float);
-        buttonRightPivot.usingFactor = true;
-        buttonRightPivot.isUndefined = false;
-        if (rtVisualSmooth175 != null) {
-            buttonRight.smooth = rtVisualSmooth175;
-        }
+        var buttonRight: HSprite = this._level.slib.h_get("elevator/elevatorDown", 0, 0, 0.5);
         buttonRight.x = this.spr.x + -off + 120.0;
         buttonRight.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonRight, this.buttonsLayer);
-        var n7: Null<Int> = 0;
-        var centerFactorX7: Null<Float> = cast 0;
-        var centerFactorY7: Null<Float> = 0.5;
-        if (centerFactorY7 == null) {
-            centerFactorY7 = 0.0;
-        }
-        if (centerFactorX7 == null) {
-            centerFactorX7 = 0.0;
-        }
-        if (n7 == null) {
-            n7 = 0;
-        }
-        var rtVisualSmooth205:Null<Bool> = null;
-        var rtVisualParent197:h2d.Object = null;
-        var buttonRightHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorDownActive", n7);
-        if (rtVisualParent197 != null) {
-            rtVisualParent197.addChild(buttonRightHover);
-        }
-        var buttonRightHoverPivot: SpritePivot = buttonRightHover.pivot;
-        buttonRightHoverPivot.centerFactorX = cast(centerFactorX7, Float);
-        buttonRightHoverPivot.centerFactorY = cast(centerFactorY7, Float);
-        buttonRightHoverPivot.usingFactor = true;
-        buttonRightHoverPivot.isUndefined = false;
-        if (rtVisualSmooth205 != null) {
-            buttonRightHover.smooth = rtVisualSmooth205;
-        }
+        var buttonRightHover: HSprite = this._level.slib.h_get("elevator/elevatorDownActive", 0, 0, 0.5);
         buttonRightHover.x = this.spr.x + -off + 120.0;
         buttonRightHover.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonRightHover, this.buttonsLayer);
-        var n8: Null<Int> = 0;
-        var centerFactorX8: Null<Float> = cast 0;
-        var centerFactorY8: Null<Float> = 0.5;
-        if (centerFactorY8 == null) {
-            centerFactorY8 = 0.0;
-        }
-        if (centerFactorX8 == null) {
-            centerFactorX8 = 0.0;
-        }
-        if (n8 == null) {
-            n8 = 0;
-        }
-        var rtVisualSmooth235:Null<Bool> = null;
-        var rtVisualParent227:h2d.Object = null;
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fxBlurrySmoke", n8);
-        if (rtVisualParent227 != null) {
-            rtVisualParent227.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(centerFactorX8, Float);
-        pivot4.centerFactorY = cast(centerFactorY8, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rtVisualSmooth235 != null) {
-            hSprite2.smooth = rtVisualSmooth235;
-        }
+        var hSprite2: HSprite = Assets.fx.h_get("fxBlurrySmoke", 0, 0, 0.5);
         this.activeButtonGlow = hSprite2;
         var activeButtonGlow2: HSprite = this.activeButtonGlow;
         activeButtonGlow2.x = this.spr.x + -off + 120.0;

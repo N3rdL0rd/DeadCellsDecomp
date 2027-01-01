@@ -71,18 +71,7 @@ class LavaGiant extends en.LevelTrap {
         sprColor.y = (color >> 8 & 255) / 255.0;
         sprColor.z = (color & 255) / 255.0;
         sprColor.w = (color >>> 24) / 255.0;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "lavaSurface", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("lavaSurface");
         this.surface = hSprite;
         this._level.scroller.addChildAt(this.surface, Const.DP_FOREGROUND);
         var levelMap5: LevelMap = (this._level == null ? null : this._level.map);

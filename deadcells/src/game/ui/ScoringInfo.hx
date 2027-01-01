@@ -50,20 +50,7 @@ class ScoringInfo extends Process {
         super.createRootInLayers(hud.root, Const.ROOT_DP_HUD);
         this.wrapper = new h2d.Object(this.root);
         this.leftPart = new h2d.Object(this.wrapper);
-        var zzSmooth0: Null<Bool> = null;
-        var leftPart: h2d.Object = this.leftPart;
-        var hSprite: HSprite = new HSprite(Assets.ui, "combo", 0);
-        if (leftPart != null) {
-            leftPart.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("combo", this.leftPart);
         this.comboBG = hSprite;
         this.textComboNum = new h2d.Text(Assets.fontOnlyNum16, this.leftPart);
         this.textComboNum.set_textColor(Const.color("ScoreColor"));
@@ -71,37 +58,11 @@ class ScoringInfo extends Process {
         this.textCombo.set_text(Lang.t._("Bonus"));
         this.textCombo.set_textColor(Const.color("ScoreColorDark"));
         this.rightPart = new h2d.Object(this.wrapper);
-        var zzSmooth1: Null<Bool> = null;
-        var rightPart: h2d.Object = this.rightPart;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "score", 0);
-        if (rightPart != null) {
-            rightPart.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("score", this.rightPart);
         this.scoreBG = hSprite2;
         this.textScore = new h2d.Text(Assets.fontOnlyNum16, this.rightPart);
         this.textScore.set_textColor(Const.color("ScoreColor"));
-        var zzSmooth2: Null<Bool> = null;
-        var wrapper2: h2d.Object = this.wrapper;
-        var hSprite3: HSprite = new HSprite(Assets.fx, "fxStrongGlow", 0);
-        if (wrapper2 != null) {
-            wrapper2.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite3.smooth = zzSmooth2;
-        }
+        var hSprite3: HSprite = Assets.fx.h_get("fxStrongGlow", this.wrapper);
         this.fxNovaCombo = hSprite3;
         this.fxNovaCombo.blendMode = h2d.BlendMode.Add;
         var fxNovaComboPivot: SpritePivot = this.fxNovaCombo.pivot;
@@ -122,20 +83,7 @@ class ScoringInfo extends Process {
         var fxNovaCombo: HSprite = this.fxNovaCombo;
         fxNovaCombo.scaleX = 0.0;
         fxNovaCombo.scaleY = 0.0;
-        var zzSmooth3: Null<Bool> = null;
-        var wrapper3: h2d.Object = this.wrapper;
-        var hSprite4: HSprite = new HSprite(Assets.fx, "fxStrongGlow", 0);
-        if (wrapper3 != null) {
-            wrapper3.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = 0.0;
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite4.smooth = zzSmooth3;
-        }
+        var hSprite4: HSprite = Assets.fx.h_get("fxStrongGlow", this.wrapper);
         this.fxNovaTime = hSprite4;
         this.fxNovaTime.blendMode = h2d.BlendMode.Add;
         var fxNovaTimePivot: SpritePivot = this.fxNovaTime.pivot;

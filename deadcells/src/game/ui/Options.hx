@@ -1717,28 +1717,7 @@ class Options extends OptionsBase {
             boxScroller3.y = this.cbmpScroller.height * 0.05;
         }
         this.cbmpScroller.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var cbmpScroller3: h2d.Object = this.cbmpScroller;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (cbmpScroller3 != null) {
-            cbmpScroller3.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite.smooth = zzSmooth1;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.cbmpScroller);
         this.sliderScroller = hSprite;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale2: Float = this.get_pixelScale();

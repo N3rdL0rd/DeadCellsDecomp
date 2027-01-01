@@ -171,18 +171,7 @@ class TopClockTower extends BiomeDisp {
                     levelSlib = this.level.slib;
                     var sbLevelPropsFront: HSpriteBatch;
                     sbLevelPropsFront = this.sbLevelPropsFront;
-                    if (sbLevelPropsFront.tile.isDisposed() && levelSlib.pages.length == 1) {
-                        sbLevelPropsFront.tile.setTexture(levelSlib.pages[0].innerTex);
-                    }
-                    var hbe: HSpriteBE;
-                    hbe = new HSpriteBE(sbLevelPropsFront, levelSlib, id, 0);
-                    var hbePivot: SpritePivot;
-                    hbePivot = hbe.pivot;
-                    hbePivot.centerFactorX = 0.0;
-                    hbePivot.centerFactorY = 0.0;
-                    hbePivot.usingFactor = true;
-                    hbePivot.isUndefined = false;
-                    hbe.updateTile();
+                    var hbe: HSpriteBE = levelSlib.hbe_get(sbLevelPropsFront, id);
                     if (hbe._animManager == null) {
                         hbe._animManager = new AnimManager(hbe);
                         if (hbe.batch != null) {
@@ -285,16 +274,7 @@ class TopClockTower extends BiomeDisp {
 		if (fxLevelCandle != null) {
 			var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
 			var group: String = "fxCandleAlcove_" + (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
-			if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-				sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-			}
-			var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, group, 0);
-			var fxPivot: SpritePivot = fx.pivot;
-			fxPivot.centerFactorX = 0.0;
-			fxPivot.centerFactorY = 0.0;
-			fxPivot.usingFactor = true;
-			fxPivot.isUndefined = false;
-			fx.updateTile();
+			var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, group);
 			if (fx._animManager == null) {
 				fx._animManager = new AnimManager(fx);
 				if (fx.batch != null) {
@@ -338,36 +318,7 @@ class TopClockTower extends BiomeDisp {
         this.runes = ([] : Array<{ var ang: Float; var hs: HSprite; }>);
         for (i in 0...12) {
             var ang: Float = 0.5233333333333333 * i;
-            var n: Null<Int> = i;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.5;
-            var rtSpriteSmooth25: Null<Bool> = null;
-            var rtSpriteParent25: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var rune: HSprite;
-            rune = new HSprite(this.level.slib, "clockRune", n);
-            if (rtSpriteParent25 != null) {
-                rtSpriteParent25.addChild(rune);
-            }
-            var runePivot: SpritePivot;
-            runePivot = rune.pivot;
-            runePivot.centerFactorX = cast(centerFactorX, Float);
-            runePivot.centerFactorY = cast(centerFactorY, Float);
-            runePivot.usingFactor = true;
-            runePivot.isUndefined = false;
-            if (rtSpriteSmooth25 != null) {
-                rune.smooth = rtSpriteSmooth25;
-            }
+            var rune: HSprite = this.level.slib.h_get("clockRune", i, 0.5, 0.5);
             rune.blendMode = h2d.BlendMode.Add;
             var runeX: Float = (this.bossRoom.x + this.clockX + Math.cos(ang) * 7.6) * 24.0;
             var runeY: Float = (this.bossRoom.y + this.clockY + Math.sin(ang) * 7.8) * 24.0;
@@ -378,32 +329,7 @@ class TopClockTower extends BiomeDisp {
             this.level.scroller.addChildAt(rune, Const.DP_ROOM_WALLS_FX);
             this.runes.push({ hs: rune, ang: ang });
         }
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var rtSpriteSmooth62: Null<Bool> = null;
-        var rtSpriteParent62: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(this.level.slib, "clockMinuteHarm", n2);
-        if (rtSpriteParent62 != null) {
-            rtSpriteParent62.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX2, Float);
-        pivot2.centerFactorY = cast(centerFactorY2, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtSpriteSmooth62 != null) {
-            hSprite.smooth = rtSpriteSmooth62;
-        }
+        var hSprite: HSprite = this.level.slib.h_get("clockMinuteHarm", 0, 0.5, 0.5);
         this.minutePointer = hSprite;
         var minutePointer: HSprite = this.minutePointer;
         minutePointer.posChanged = true;
@@ -413,32 +339,7 @@ class TopClockTower extends BiomeDisp {
         x2 = (this.bossRoom.y + this.clockY) * 24;
         @:bypassAccessor minutePointer.y = x2;
         this.level.scroller.addChildAt(this.minutePointer, Const.DP_ROOM_WALLS_FX);
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        var rtSpriteSmooth95: Null<Bool> = null;
-        var rtSpriteParent95: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(this.level.slib, "clockHourArm", n3);
-        if (rtSpriteParent95 != null) {
-            rtSpriteParent95.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX3, Float);
-        pivot3.centerFactorY = cast(centerFactorY3, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rtSpriteSmooth95 != null) {
-            hSprite2.smooth = rtSpriteSmooth95;
-        }
+        var hSprite2: HSprite = this.level.slib.h_get("clockHourArm", 0, 0.5, 0.5);
         this.hourPointer = hSprite2;
         var hourPointer: HSprite = this.hourPointer;
         hourPointer.posChanged = true;
@@ -448,32 +349,7 @@ class TopClockTower extends BiomeDisp {
         x = (this.bossRoom.y + this.clockY) * 24;
         @:bypassAccessor hourPointer.y = x;
         this.level.scroller.addChildAt(this.hourPointer, Const.DP_ROOM_WALLS_FX);
-        var n4: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.5;
-        var rtSpriteSmooth128: Null<Bool> = null;
-        var rtSpriteParent128: h2d.Object = null;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(this.level.slib, "clockCog", n4);
-        if (rtSpriteParent128 != null) {
-            rtSpriteParent128.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX4, Float);
-        pivot4.centerFactorY = cast(centerFactorY4, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rtSpriteSmooth128 != null) {
-            hSprite3.smooth = rtSpriteSmooth128;
-        }
+        var hSprite3: HSprite = this.level.slib.h_get("clockCog", 0, 0.5, 0.5);
         this.circleClockFixed = hSprite3;
         var circleClockFixed: HSprite = this.circleClockFixed;
         circleClockFixed.posChanged = true;
@@ -483,32 +359,7 @@ class TopClockTower extends BiomeDisp {
         x3 = (this.bossRoom.y + this.clockY) * 24;
         @:bypassAccessor circleClockFixed.y = x3;
         this.level.scroller.addChildAt(this.circleClockFixed, Const.DP_ROOM_WALLS_BG);
-        var n5: Null<Int> = 0;
-        var centerFactorX5: Null<Float> = 0.5;
-        var centerFactorY5: Null<Float> = 0.5;
-        var rtSpriteSmooth161: Null<Bool> = null;
-        var rtSpriteParent161: h2d.Object = null;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(this.level.slib, "clockCircle", n5);
-        if (rtSpriteParent161 != null) {
-            rtSpriteParent161.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX5, Float);
-        pivot5.centerFactorY = cast(centerFactorY5, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (rtSpriteSmooth161 != null) {
-            hSprite4.smooth = rtSpriteSmooth161;
-        }
+        var hSprite4: HSprite = this.level.slib.h_get("clockCircle", 0, 0.5, 0.5);
         this.circleClockRotating = hSprite4;
         var circleClockRotating: HSprite = this.circleClockRotating;
         circleClockRotating.posChanged = true;
@@ -613,32 +464,7 @@ class TopClockTower extends BiomeDisp {
             cloudX += 0.4;
             cloudBmp.tile.setPosition(Std.int(cloudX), 0);
         }), null, null);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var rtSpriteSmooth: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var clockBloom: HSprite = new HSprite(this.level.slib, "clockBloom", n);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(clockBloom);
-        }
-        var clockBloomPivot: SpritePivot = clockBloom.pivot;
-        clockBloomPivot.centerFactorX = cast(centerFactorX, Float);
-        clockBloomPivot.centerFactorY = cast(centerFactorY, Float);
-        clockBloomPivot.usingFactor = true;
-        clockBloomPivot.isUndefined = false;
-        if (rtSpriteSmooth != null) {
-            clockBloom.smooth = rtSpriteSmooth;
-        }
+        var clockBloom: HSprite = this.level.slib.h_get("clockBloom", 0, 0.5, 0.5);
         clockBloom.posChanged = true;
         @:bypassAccessor clockBloom.x = (this.bossRoom.x + this.clockX) * 24;
         clockBloom.posChanged = true;

@@ -100,56 +100,17 @@ class Merchant extends en.Interactive {
                     this.initSprite(Assets.lib.get("atlas/librarianMerchantHeal.atlas"), "npcMerchantLibrarianHeal", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianHealFlip", 2, 0.2, () -> this.headFlip);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianHeal", 1, 0.2, null);
-                    var rtSpriteSmooth19: Null<Bool> = null;
-                    var rtSpriteParent19: h2d.Object = null;
-                    desk = new HSprite(Assets.common, "secretShopDeskHealBack", 0, null);
-                    if (rtSpriteParent19 != null) {
-                        rtSpriteParent19.addChild(desk);
-                    }
-                    deskPivot2 = desk.pivot;
-                    deskPivot2.centerFactorX = 0.0;
-                    deskPivot2.centerFactorY = 0.0;
-                    deskPivot2.usingFactor = true;
-                    deskPivot2.isUndefined = false;
-                    if (rtSpriteSmooth19 != null) {
-                        desk.smooth = rtSpriteSmooth19;
-                    }
+                    desk = Assets.common.h_get("secretShopDeskHealBack");
                 case 3:
                     this.initSprite(Assets.lib.get("atlas/librarianMerchantWeapon.atlas"), "npcMerchantLibrarianWeapon", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianWeaponFlip", 2, 0.2, () -> this.headFlip);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianWeapon", 1, 0.2, null);
-                    var rtSpriteSmooth35: Null<Bool> = null;
-                    var rtSpriteParent35: h2d.Object = null;
-                    desk = new HSprite(Assets.common, "secretShopDeskWeapon", 0, null);
-                    if (rtSpriteParent35 != null) {
-                        rtSpriteParent35.addChild(desk);
-                    }
-                    deskPivot3 = desk.pivot;
-                    deskPivot3.centerFactorX = 0.0;
-                    deskPivot3.centerFactorY = 0.0;
-                    deskPivot3.usingFactor = true;
-                    deskPivot3.isUndefined = false;
-                    if (rtSpriteSmooth35 != null) {
-                        desk.smooth = rtSpriteSmooth35;
-                    }
+                    desk = Assets.common.h_get("secretShopDeskWeapon");
                 default:
                     this.initSprite(Assets.lib.get("atlas/librarianMerchant.atlas"), "npcMerchantLibrarian", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianFlip", 2, 0.2, () -> this.headFlip);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarian", 1, 0.2, null);
-                    var rtSpriteSmooth51: Null<Bool> = null;
-                    var rtSpriteParent51: h2d.Object = null;
-                    desk = new HSprite(Assets.common, "secretShopDesk", 0, null);
-                    if (rtSpriteParent51 != null) {
-                        rtSpriteParent51.addChild(desk);
-                    }
-                    deskPivot = desk.pivot;
-                    deskPivot.centerFactorX = 0.0;
-                    deskPivot.centerFactorY = 0.0;
-                    deskPivot.usingFactor = true;
-                    deskPivot.isUndefined = false;
-                    if (rtSpriteSmooth51 != null) {
-                        desk.smooth = rtSpriteSmooth51;
-                    }
+                    desk = Assets.common.h_get("secretShopDesk");
             }
             super.setPosCase(this.cx - this.dir * 2, this.cy, null, null);
             desk.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 4 * this.dir * 24;

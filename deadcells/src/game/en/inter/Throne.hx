@@ -69,30 +69,7 @@ class Throne extends en.Interactive {
             super.setGlitch(true);
             var tmp: SpriteLib = Assets.lib.get("atlas/king.atlas");
         }
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.42;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "trhoneBrokenGlow", n);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("trhoneBrokenGlow", 0, 0.42, 1);
         this.glow = hSprite;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_BACK);
         this.glow.blendMode = h2d.BlendMode.Add;

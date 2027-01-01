@@ -65,76 +65,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public override function initTitleScreen(): Void {
         super.initTitleScreen();
         this.leaves = ([] : Array<{ var e: HSprite; var x: Float; var y: Float; }>);
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.3;
-        var centerFactorY: Null<Float> = 0.5;
-        var rpFiltere: Null<Bool> = null;
-        var wrapper2: h2d.Object = this.wrapper;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var e: HSprite = new HSprite(this.titleLib, "titleLeaves", n2, null);
-        if (wrapper2 != null) {
-            wrapper2.addChild(e);
-        }
-        var ePivot3: SpritePivot = e.pivot;
-        ePivot3.centerFactorX = cast(centerFactorX, Float);
-        ePivot3.centerFactorY = cast(centerFactorY, Float);
-        ePivot3.usingFactor = true;
-        ePivot3.isUndefined = false;
-        if (rpFiltere != null) {
-            e.smooth = rpFiltere;
-        }
+        var e: HSprite = this.titleLib.h_get("titleLeaves", 0, 0.3, 0.5, this.wrapper);
         this.leaves.push({ e: e, x: (545 : Float), y: (251 : Float) });
-        var n3: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.3;
-        var centerFactorY2: Null<Float> = 0.5;
-        var rpFiltere1: Null<Bool> = null;
-        var wrapper3: h2d.Object = this.wrapper;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var e1: HSprite = new HSprite(this.titleLib, "titleLeaves", n3, null);
-        if (wrapper3 != null) {
-            wrapper3.addChild(e1);
-        }
-        var e1Pivot: SpritePivot = e1.pivot;
-        e1Pivot.centerFactorX = cast(centerFactorX2, Float);
-        e1Pivot.centerFactorY = cast(centerFactorY2, Float);
-        e1Pivot.usingFactor = true;
-        e1Pivot.isUndefined = false;
-        if (rpFiltere1 != null) {
-            e1.smooth = rpFiltere1;
-        }
+        var e1: HSprite = this.titleLib.h_get("titleLeaves", 0, 0.3, 0.5, this.wrapper);
         this.leaves.push({ e: e1, x: (545 : Float), y: (251 : Float) });
         this.birds = ([] : Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>);
         var makeBird: ((String, Int) -> HSprite) = function(id: String, c: Int): HSprite {
-        var arg0Wrapper: h2d.Object = this.wrapper;
-        var rpFiltere: Null<Bool> = null;
-        var e: HSprite = new HSprite(Assets.gameElements, id, 0, null);
-        if (arg0Wrapper != null) {
-            arg0Wrapper.addChild(e);
-        }
-        var ePivot: SpritePivot = e.pivot;
-        ePivot.centerFactorX = 0.0;
-        ePivot.centerFactorY = 0.0;
-        ePivot.usingFactor = true;
-        ePivot.isUndefined = false;
-        if (rpFiltere != null) {
-            e.smooth = rpFiltere;
-        }
+        var e: HSprite = Assets.gameElements.h_get(id, this.wrapper);
         e.get_anim().play(id, 99999, null);
         var ePivot2: SpritePivot = e.pivot;
         ePivot2.centerFactorX = 0.5;
@@ -199,40 +136,14 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         e.scaleY *= 0.75;
         this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         this.crowWrapper = new h2d.Object(this.wrapper);
-        var rpFilterhSprite: Null<Bool> = null;
-        var wrapper4: h2d.Object = this.wrapper;
-        var hSprite: HSprite = new HSprite(this.titleLib, "titleBoat", 0, null);
-        if (wrapper4 != null) {
-            wrapper4.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rpFilterhSprite != null) {
-            hSprite.smooth = rpFilterhSprite;
-        }
+        var hSprite: HSprite = this.titleLib.h_get("titleBoat", this.wrapper);
         this.boat = hSprite;
         var boatPivot: SpritePivot = this.boat.pivot;
         boatPivot.centerFactorX = 0.5;
         boatPivot.centerFactorY = 1.0;
         boatPivot.usingFactor = true;
         boatPivot.isUndefined = false;
-        var rpFilterhSprite2: Null<Bool> = null;
-        var wrapper5: h2d.Object = this.wrapper;
-        var hSprite2: HSprite = new HSprite(this.titleLib, "titleBoat", 0, null);
-        if (wrapper5 != null) {
-            wrapper5.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rpFilterhSprite2 != null) {
-            hSprite2.smooth = rpFilterhSprite2;
-        }
+        var hSprite2: HSprite = this.titleLib.h_get("titleBoat", this.wrapper);
         this.reflection = hSprite2;
         var reflectionPivot: SpritePivot = this.reflection.pivot;
         reflectionPivot.centerFactorX = 0.5;
@@ -520,20 +431,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public function addCrow(col: Int, x: Float, y: Float, dir: Int, vy: Float, z: Float, progressive: Bool): Void {
         var spdMul: Float = (progressive ? 0.35 : 1.0);
         var spd: Float = 0.5 + 0.5 * (1.0 - z);
-        var crowWrapper: h2d.Object = this.crowWrapper;
-        var __dcNs: Null<Bool> = null;
-        var e: HSprite = new HSprite(Assets.gameElements, "critterCrowFly", 0, null);
-        if (crowWrapper != null) {
-            crowWrapper.addChild(e);
-        }
-        var ePivot: SpritePivot = e.pivot;
-        ePivot.centerFactorX = 0.0;
-        ePivot.centerFactorY = 0.0;
-        ePivot.usingFactor = true;
-        ePivot.isUndefined = false;
-        if (__dcNs != null) {
-            e.smooth = __dcNs;
-        }
+        var e: HSprite = Assets.gameElements.h_get("critterCrowFly", this.crowWrapper);
         e.get_anim().play("critterCrowFly", 99999, null);
         var anim: AnimManager = e.get_anim();
         var animSpeed: Float = 0.35 + Math.random() * 0.15000000000000002;

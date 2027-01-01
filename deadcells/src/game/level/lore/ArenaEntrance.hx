@@ -17,18 +17,7 @@ class ArenaEntrance extends LoreManager {
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
         if (e.customId == "trevorcabinet") {
             var cabinetSpr: HSprite = super.getSprite("trevorPainting");
-            var cabinetClose: HSprite = new HSprite(loreAtlas, "trevorPaintingOff", 0, null);
-            if (null != null) {
-                null.addChild(cabinetClose);
-            }
-            var cabinetClosePivot: SpritePivot = cabinetClose.pivot;
-            cabinetClosePivot.centerFactorX = 0.0;
-            cabinetClosePivot.centerFactorY = 0.0;
-            cabinetClosePivot.usingFactor = true;
-            cabinetClosePivot.isUndefined = false;
-            if (null != null) {
-                cabinetClose.smooth = null;
-            }
+            var cabinetClose: HSprite = loreAtlas.h_get("trevorPaintingOff");
             cabinetClose.x = cabinetSpr.x;
             cabinetClose.y = cabinetSpr.y;
             this.level.scroller.addChildAt(cabinetClose, Const.DP_ROOM_WALLS);
@@ -47,18 +36,7 @@ class ArenaEntrance extends LoreManager {
         }
         if (e.customId == "syphastatue") {
             var spr: HSprite = super.getSprite("syphaStatue");
-            var sprOff: HSprite = new HSprite(loreAtlas, "syphaStatueOff", 0, null);
-            if (null != null) {
-                null.addChild(sprOff);
-            }
-            var sprOffPivot: SpritePivot = sprOff.pivot;
-            sprOffPivot.centerFactorX = 0.0;
-            sprOffPivot.centerFactorY = 0.0;
-            sprOffPivot.usingFactor = true;
-            sprOffPivot.isUndefined = false;
-            if (null != null) {
-                sprOff.smooth = null;
-            }
+            var sprOff: HSprite = loreAtlas.h_get("syphaStatueOff");
             sprOff.x = spr.x;
             sprOff.y = spr.y;
             this.level.scroller.addChildAt(sprOff, Const.DP_ROOM_BACK_DECO);

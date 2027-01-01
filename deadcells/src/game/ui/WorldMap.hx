@@ -69,20 +69,7 @@ class WorldMap {
         this.specialFrameContainer = new h2d.Object(null);
         this.currentPathContainer = new h2d.Object(null);
         this.dlcLock = new h2d.Object(null);
-        var zzSmooth: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("locked");
         this.dlcLockIcon = hSprite;
         var dlcLockIconPivot: SpritePivot = this.dlcLockIcon.pivot;
         dlcLockIconPivot.centerFactorX = 0.5;

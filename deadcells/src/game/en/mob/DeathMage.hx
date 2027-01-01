@@ -225,30 +225,7 @@ class DeathMage extends en.Mob {
             }
         }
         var lib2: SpriteLib = Assets.lib.get("atlas/deathMageBook.atlas");
-        var n3: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite: HSprite = new HSprite(lib2, "idle", n3);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = lib2.h_get("idle", 0, 0.5, 0.5);
         this.book = hSprite;
         this._level.scroller.addChildAt(this.book, Const.DP_ROOM_MAIN);
         var book: HSprite = this.book;

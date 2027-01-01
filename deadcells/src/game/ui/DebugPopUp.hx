@@ -48,88 +48,24 @@ class DebugPopUp extends Window {
         }
     };
         this.tw.createMs(this.ctrap.alpha, 0>1.0, 300);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.25;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var win2: h2d.Object = this.win;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", n);
-        if (win2 != null) {
-            win2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("uiArrow", 0, 0.25, 0.5, this.win);
         this.focusSpr = hSprite;
         var focusSpr: HSprite = this.focusSpr;
         focusSpr.scaleX *= 2.0;
         focusSpr.scaleY *= 2.0;
-        var zzSmooth1: Null<Bool> = null;
-        var win3: h2d.Object = this.win;
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
-        if (win3 != null) {
-            win3.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.gameElements.h_get("uiCorner", this.win);
         this.fc0 = hSprite2;
         var fc02: HSprite = this.fc0;
         fc02.scaleX = 1.0;
         fc02.scaleY = 1.0;
-        var zzSmooth2: Null<Bool> = null;
-        var win4: h2d.Object = this.win;
-        var hSprite3: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
-        if (win4 != null) {
-            win4.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite3.smooth = zzSmooth2;
-        }
+        var hSprite3: HSprite = Assets.gameElements.h_get("uiCorner", this.win);
         this.fc1 = hSprite3;
         var fc12: HSprite = this.fc1;
         fc12.scaleX = 1.0;
         fc12.scaleY = 1.0;
         var fc13: HSprite = this.fc1;
         fc13.scaleX *= -1.0;
-        var zzSmooth3: Null<Bool> = null;
-        var win5: h2d.Object = this.win;
-        var hSprite4: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
-        if (win5 != null) {
-            win5.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = 0.0;
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite4.smooth = zzSmooth3;
-        }
+        var hSprite4: HSprite = Assets.gameElements.h_get("uiCorner", this.win);
         this.fc2 = hSprite4;
         var fc22: HSprite = this.fc2;
         fc22.scaleX = 1.0;
@@ -138,20 +74,7 @@ class DebugPopUp extends Window {
         fc23.scaleX *= -1.0;
         var fc24: HSprite = this.fc2;
         fc24.scaleY *= -1.0;
-        var zzSmooth4: Null<Bool> = null;
-        var win6: h2d.Object = this.win;
-        var hSprite5: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
-        if (win6 != null) {
-            win6.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = 0.0;
-        pivot6.centerFactorY = 0.0;
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth4 != null) {
-            hSprite5.smooth = zzSmooth4;
-        }
+        var hSprite5: HSprite = Assets.gameElements.h_get("uiCorner", this.win);
         this.fc3 = hSprite5;
         var fc32: HSprite = this.fc3;
         fc32.scaleX = 1.0;

@@ -60,32 +60,7 @@ class CureMachine extends en.Interactive {
         var cells: Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>;
         var info: { var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; };
         super.initGfx();
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var rpSmooth6: Null<Bool> = null;
-        var rpParent6: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(this._level.slib, "cureMachineBack", n);
-        if (rpParent6 != null) {
-            rpParent6.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rpSmooth6 != null) {
-            hSprite.smooth = rpSmooth6;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("cureMachineBack", 0, 0.5, 1);
         this.back = hSprite;
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_BACK);
         this.cellsContainer = new h2d.Mask(112, 398, null);
@@ -100,149 +75,24 @@ class CureMachine extends en.Interactive {
             @:bypassAccessor c.y = value * (i + value2) * 398.0;
             this.cells.push({c:c, scale:c.cellScale, baseY:c.y, speedX:10.0 + Math.random() * 10.0, rangeX:0.25 + Math.random() * 0.25});
         }
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 1;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var rpSmooth5: Null<Bool> = null;
-        var rpParent5: h2d.Object = null;
-        var hSprite2: HSprite = new HSprite(this._level.slib, "cureMachinePotion", n2);
-        if (rpParent5 != null) {
-            rpParent5.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rpSmooth5 != null) {
-            hSprite2.smooth = rpSmooth5;
-        }
+        var hSprite2: HSprite = this._level.slib.h_get("cureMachinePotion", 0, 0.5, 1);
         this.potion = hSprite2;
         this._level.scroller.addChildAt(this.potion, Const.DP_ROOM_MAIN_BACK);
         super.setGlowColor(4376539, null, null, this.potion);
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 1;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var rpSmooth4: Null<Bool> = null;
-        var rpParent4: h2d.Object = null;
-        var hSprite3: HSprite = new HSprite(this._level.slib, "cureMachineWater", n3);
-        if (rpParent4 != null) {
-            rpParent4.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rpSmooth4 != null) {
-            hSprite3.smooth = rpSmooth4;
-        }
+        var hSprite3: HSprite = this._level.slib.h_get("cureMachineWater", 0, 0.5, 1);
         this.smallTankFill = hSprite3;
         this._level.scroller.addChildAt(this.smallTankFill, Const.DP_ROOM_MAIN_BACK);
         super.setGlowColor(4376539, null, null, this.smallTankFill);
         super.initSprite(this._level.slib, "cureMachine", 0.5, cast 1, Const.DP_ROOM_MAIN_BACK, true, null, this._level.norm);
         this.spr.setFrame(2);
-        var n4: Null<Int> = 1;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = cast 1;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var rpSmooth3: Null<Bool> = null;
-        var rpParent3: h2d.Object = null;
-        var hSprite4: HSprite = new HSprite(this._level.slib, "cureMachine", n4);
-        if (rpParent3 != null) {
-            rpParent3.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (rpSmooth3 != null) {
-            hSprite4.smooth = rpSmooth3;
-        }
+        var hSprite4: HSprite = this._level.slib.h_get("cureMachine", 1, 0.5, 1);
         this.frontSmallBlue = hSprite4;
         this.frontSmallBlue.alpha = 0.0;
         this._level.scroller.addChildAt(this.frontSmallBlue, Const.DP_ROOM_MAIN_BACK);
-        var n5: Null<Int> = 0;
-        var centerFactorX5: Null<Float> = 0.5;
-        var centerFactorY5: Null<Float> = cast 1;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var rpSmooth2: Null<Bool> = null;
-        var rpParent2: h2d.Object = null;
-        var hSprite5: HSprite = new HSprite(this._level.slib, "cureMachine", n5);
-        if (rpParent2 != null) {
-            rpParent2.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY5, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (rpSmooth2 != null) {
-            hSprite5.smooth = rpSmooth2;
-        }
+        var hSprite5: HSprite = this._level.slib.h_get("cureMachine", 0, 0.5, 1);
         this.frontBlue = hSprite5;
         this._level.scroller.addChildAt(this.frontBlue, Const.DP_ROOM_MAIN_BACK);
-        var n6: Null<Int> = 1;
-        var centerFactorX6: Null<Float> = 0.5;
-        var centerFactorY6: Null<Float> = 0.5;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var rpSmooth: Null<Bool> = null;
-        var rpParent: h2d.Object = null;
-        var hSprite6: HSprite = new HSprite(this._level.slib, "cureMachineHole", n6);
-        if (rpParent != null) {
-            rpParent.addChild(hSprite6);
-        }
-        var pivot7: SpritePivot = hSprite6.pivot;
-        pivot7.centerFactorX = cast(centerFactorX6, Float);
-        pivot7.centerFactorY = cast(centerFactorY6, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        if (rpSmooth != null) {
-            hSprite6.smooth = rpSmooth;
-        }
+        var hSprite6: HSprite = this._level.slib.h_get("cureMachineHole", 1, 0.5, 0.5);
         this.hole = hSprite6;
         var hole: HSprite = this.hole;
         hole.posChanged = true;

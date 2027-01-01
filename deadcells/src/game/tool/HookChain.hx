@@ -144,32 +144,7 @@ class HookChain extends Process {
             e1.rawTile.dy = iPoint.y;
             d -= e1.rawTile.width;
         }
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 1;
-        var centerFactorY: Null<Float> = 0.5;
-        var __dcNs: Null<Bool> = null;
-        var wrapper3: h2d.Object = this.wrapper;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, n2);
-        if (wrapper3 != null) {
-            wrapper3.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get(idProjectile, 0, 1, 0.5, this.wrapper);
         this.grappling = hSprite;
     }
 
@@ -391,13 +366,7 @@ class HookChain extends Process {
                     }
                 }
                 if (sp == null) {
-                    sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame);
-                    var spPivot: SpritePivot;
-                    spPivot = sp.pivot;
-                    spPivot.centerFactorX = 1.0;
-                    spPivot.centerFactorY = 0.5;
-                    spPivot.usingFactor = true;
-                    spPivot.isUndefined = false;
+                    sp = this.grappling.lib.h_get(this.grappling.groupName, this.grappling.frame, 1.0, 0.5);
                     this.owner._level.scroller.addChildAt(sp, Const.DP_ROOM_MAIN);
                     this.onions.push(sp);
                 }

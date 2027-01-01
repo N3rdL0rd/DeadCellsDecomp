@@ -75,20 +75,7 @@ class ForgeLegendary extends Process {
         this.fb.padBot = cast 10;
         this.title = Assets.makeMedievalText(Lang.t._("FORGE LÉGENDAIRE"), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth: Null<Bool> = null;
-        var fb2: h2d.Object = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fb2 != null) {
-            fb2.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;

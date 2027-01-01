@@ -26,28 +26,7 @@ class HomunculusFlush extends en.Deco {
         super.initSprite(Assets.common, "homonculusFlushBg", 0.5, cast 0, Const.DP_ROOM_BACK_DECO, true, 0.5, null);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainFrontWalls");
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 0;
-        var rtSpriteSmooth: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "homonculusFlushFg", 0);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtSpriteSmooth != null) {
-            hSprite.smooth = rtSpriteSmooth;
-        }
+        var hSprite: HSprite = Assets.common.h_get("homonculusFlushFg", 0.5, 0);
         this.front = hSprite;
         this._level.scroller.addChildAt(this.front, Const.DP_ROOM_FRONT);
         var fx2: Fx = this._level.fx;

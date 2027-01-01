@@ -179,32 +179,7 @@ class BreakableOneWay extends en.Interactive {
         } else {
             currentGroup = slib3.groups.get(t);
         }
-                var n4: Null<Int> = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 1.0;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite: HSprite = new HSprite(slib2, t, n4);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+                var hSprite: HSprite = slib2.h_get(t, (rnd == null ? Std.random : rnd)(currentGroup.frames.length), 0.5, 1.0);
         this.spr = hSprite;
         var spr: HSprite = this.spr;
         spr.x = (cx + 0.5) * 24.0;

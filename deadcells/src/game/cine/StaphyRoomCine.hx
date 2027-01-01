@@ -18,20 +18,7 @@ class StaphyRoomCine extends GameCinematic {
         this.hero = h;
         var x: Float = (manager.cx + manager.xr) * 24.0;
         var y: Float = (manager.cy + manager.yr) * 24.0 - manager.hei * 0.5;
-        var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object> = null;
-        var heart: HSprite = new HSprite(Assets.gameElements, "littleheart", 0);
-        if (__dcNp != null) {
-            __dcNp.addChild(heart);
-        }
-        var heartPivot: SpritePivot = heart.pivot;
-        heartPivot.centerFactorX = 0.0;
-        heartPivot.centerFactorY = 0.0;
-        heartPivot.usingFactor = true;
-        heartPivot.isUndefined = false;
-        if (__dcNs != null) {
-            heart.smooth = __dcNs;
-        }
+        var heart: HSprite = Assets.gameElements.h_get("littleheart");
         this.hero._level.scroller.addChildAt(heart, Const.DP_FOREGROUND_FX);
         heart.alpha = 0.0;
         var heartPivot2: SpritePivot = heart.pivot;

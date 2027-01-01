@@ -157,32 +157,7 @@ class HookChainSurvival extends Process {
             e1.rawTile.dy = iPoint.y;
             d -= e1.rawTile.width;
         }
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var __dcNs: Null<Bool> = null;
-        var wrapper: h2d.Object = this.wrapper;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, n2);
-        if (wrapper != null) {
-            wrapper.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get(idProjectile, 0, 0.5, 0.5, this.wrapper);
         this.grappling = hSprite;
         var glowShader: GlowKey = (cast this.grappling.getShader(GlowKey) : GlowKey);
         if (glowShader == null) {
@@ -446,13 +421,7 @@ class HookChainSurvival extends Process {
                 }
             }
             if (sp == null) {
-                sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame);
-                var spPivot: SpritePivot;
-                spPivot = sp.pivot;
-                spPivot.centerFactorX = 1.0;
-                spPivot.centerFactorY = 0.5;
-                spPivot.usingFactor = true;
-                spPivot.isUndefined = false;
+                sp = this.grappling.lib.h_get(this.grappling.groupName, this.grappling.frame, 1.0, 0.5);
                 var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: 16761666 };

@@ -52,43 +52,9 @@ class CandlePendulum extends en.deco.Pendulum {
             flag = false;
         }
         if (flag) {
-            var dcFrame: Null<Int> = dcFrame;
-            var smoothVal1: Null<Bool> = null;
-            var dcNp1: Null<h2d.Object> = null;
-            if (dcFrame == null) {
-                dcFrame = 0;
-            }
-            dc = new HSprite(this._level.slib, tname + "_noblood", dcFrame, null);
-            if (dcNp1 != null) {
-                dcNp1.addChild(dc);
-            }
-            var dcPivot: SpritePivot = dc.pivot;
-            dcPivot.centerFactorX = 0.0;
-            dcPivot.centerFactorY = 0.0;
-            dcPivot.usingFactor = true;
-            dcPivot.isUndefined = false;
-            if (smoothVal1 != null) {
-                dc.smooth = smoothVal1;
-            }
+            dc = this._level.slib.h_get(tname + "_noblood", dcFrame);
         } else {
-            var dcFrame: Null<Int> = dcFrame;
-            var smoothVal2: Null<Bool> = null;
-            var dcNp2: Null<h2d.Object> = null;
-            if (dcFrame == null) {
-                dcFrame = 0;
-            }
-            dc = new HSprite(this._level.slib, tname, dcFrame, null);
-            if (dcNp2 != null) {
-                dcNp2.addChild(dc);
-            }
-            var dcPivot2: SpritePivot = dc.pivot;
-            dcPivot2.centerFactorX = 0.0;
-            dcPivot2.centerFactorY = 0.0;
-            dcPivot2.usingFactor = true;
-            dcPivot2.isUndefined = false;
-            if (smoothVal2 != null) {
-                dc.smooth = smoothVal2;
-            }
+            dc = this._level.slib.h_get(tname, dcFrame);
         }
         var dcPivot3: SpritePivot = dc.pivot;
         dcPivot3.centerFactorX = 0.5;

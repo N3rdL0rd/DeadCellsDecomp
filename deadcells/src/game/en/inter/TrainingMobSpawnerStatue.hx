@@ -125,30 +125,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         if (this.selectedMob == "NoMob") {
             var loreAtlas: libs.heaps.slib.SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
             if (loreAtlas != null) {
-                var centerFactorX: Null<Float>;
-                centerFactorX = 0.5;
-                var centerFactorY: Null<Float>;
-                centerFactorY = (0 : Float);
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                var hSprite: libs.heaps.slib.HSprite;
-                hSprite = new libs.heaps.slib.HSprite(loreAtlas, "dummyTrainingRoom", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite);
-                }
-                var pivot2: libs.heaps.slib.SpritePivot;
-                pivot2 = hSprite.pivot;
-                pivot2.centerFactorX = cast(centerFactorX, Float);
-                pivot2.centerFactorY = cast(centerFactorY, Float);
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
-                }
+                var hSprite: libs.heaps.slib.HSprite = loreAtlas.h_get("dummyTrainingRoom", 0.5, 0);
                 this.spr = hSprite;
             }
         } else {

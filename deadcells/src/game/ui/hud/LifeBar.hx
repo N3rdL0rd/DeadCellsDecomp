@@ -103,117 +103,37 @@ class LifeBar extends h2d.Object {
         var assetsUi2: SpriteLib = Assets.ui;
         var sb7: HSpriteBatch = this.sb;
         var startEndName2: String = this.getStartEndName();
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 1;
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        if (sb7.tile.isDisposed() && assetsUi2.pages.length == 1) {
-            sb7.tile.setTexture(assetsUi2.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sb7, assetsUi2, startEndName2, n);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsUi2.hbe_get(sb7, startEndName2, 0, 1);
         this.beLeft = hSpriteBE;
         var assetsUi3: SpriteLib = Assets.ui;
         var sb2: HSpriteBatch = this.sb;
         var startEndName: String = this.getStartEndName();
-        if (sb2.tile.isDisposed() && assetsUi3.pages.length == 1) {
-            sb2.tile.setTexture(assetsUi3.pages[0].innerTex);
-        }
-        var hSpriteBE2: HSpriteBE = new HSpriteBE(sb2, assetsUi3, startEndName, 0);
-        var pivot3: SpritePivot = hSpriteBE2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        hSpriteBE2.updateTile();
+        var hSpriteBE2: HSpriteBE = assetsUi3.hbe_get(sb2, startEndName);
         this.beRight = hSpriteBE2;
         var assetsUi4: SpriteLib = Assets.ui;
         var sb3: HSpriteBatch = this.sb;
         var fullName: String = this.getFullName();
-        if (sb3.tile.isDisposed() && assetsUi4.pages.length == 1) {
-            sb3.tile.setTexture(assetsUi4.pages[0].innerTex);
-        }
-        var hSpriteBE3: HSpriteBE = new HSpriteBE(sb3, assetsUi4, fullName, 0);
-        var pivot4: SpritePivot = hSpriteBE3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        hSpriteBE3.updateTile();
+        var hSpriteBE3: HSpriteBE = assetsUi4.hbe_get(sb3, fullName);
         this.beFull = hSpriteBE3;
         var assetsUi5: SpriteLib = Assets.ui;
         var sb4: HSpriteBatch = this.sb;
-        if (sb4.tile.isDisposed() && assetsUi5.pages.length == 1) {
-            sb4.tile.setTexture(assetsUi5.pages[0].innerTex);
-        }
-        var hSpriteBE4: HSpriteBE = new HSpriteBE(sb4, assetsUi5, "lifeDecay", 0);
-        var pivot5: SpritePivot = hSpriteBE4.pivot;
-        pivot5.centerFactorX = 0.0;
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        hSpriteBE4.updateTile();
+        var hSpriteBE4: HSpriteBE = assetsUi5.hbe_get(sb4, "lifeDecay");
         this.beRecover = hSpriteBE4;
         var assetsUi6: SpriteLib = Assets.ui;
         var sb5: HSpriteBatch = this.sb;
-        if (sb5.tile.isDisposed() && assetsUi6.pages.length == 1) {
-            sb5.tile.setTexture(assetsUi6.pages[0].innerTex);
-        }
-        var hSpriteBE5: HSpriteBE = new HSpriteBE(sb5, assetsUi6, "lifeBonusFull", 0);
-        var pivot6: SpritePivot = hSpriteBE5.pivot;
-        pivot6.centerFactorX = 0.0;
-        pivot6.centerFactorY = 0.0;
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        hSpriteBE5.updateTile();
+        var hSpriteBE5: HSpriteBE = assetsUi6.hbe_get(sb5, "lifeBonusFull");
         this.beBonus = hSpriteBE5;
         var assetsUi7: SpriteLib = Assets.ui;
         var sb6: HSpriteBatch = this.sb;
-        if (sb6.tile.isDisposed() && assetsUi7.pages.length == 1) {
-            sb6.tile.setTexture(assetsUi7.pages[0].innerTex);
-        }
-        var hSpriteBE6: HSpriteBE = new HSpriteBE(sb6, assetsUi7, "lifeBonusStartEnd", 0);
-        var pivot7: SpritePivot = hSpriteBE6.pivot;
-        pivot7.centerFactorX = 0.0;
-        pivot7.centerFactorY = 0.0;
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        hSpriteBE6.updateTile();
+        var hSpriteBE6: HSpriteBE = assetsUi7.hbe_get(sb6, "lifeBonusStartEnd");
         this.beBonusRight = hSpriteBE6;
         var assetsUi8: SpriteLib = Assets.ui;
         var sbAdd2: HSpriteBatch = this.sbAdd;
-        if (sbAdd2.tile.isDisposed() && assetsUi8.pages.length == 1) {
-            sbAdd2.tile.setTexture(assetsUi8.pages[0].innerTex);
-        }
-        var hSpriteBE7: HSpriteBE = new HSpriteBE(sbAdd2, assetsUi8, "walterWhite", 0);
-        var pivot8: SpritePivot = hSpriteBE7.pivot;
-        pivot8.centerFactorX = 0.0;
-        pivot8.centerFactorY = 0.0;
-        pivot8.usingFactor = true;
-        pivot8.isUndefined = false;
-        hSpriteBE7.updateTile();
+        var hSpriteBE7: HSpriteBE = assetsUi8.hbe_get(sbAdd2, "walterWhite");
         this.beHealZone = hSpriteBE7;
         var assetsUi9: SpriteLib = Assets.ui;
         var sbAdd3: HSpriteBatch = this.sbAdd;
-        if (sbAdd3.tile.isDisposed() && assetsUi9.pages.length == 1) {
-            sbAdd3.tile.setTexture(assetsUi9.pages[0].innerTex);
-        }
-        var hSpriteBE8: HSpriteBE = new HSpriteBE(sbAdd3, assetsUi9, "alphaRamp", 0);
-        var pivot9: SpritePivot = hSpriteBE8.pivot;
-        pivot9.centerFactorX = 0.0;
-        pivot9.centerFactorY = 0.0;
-        pivot9.usingFactor = true;
-        pivot9.isUndefined = false;
-        hSpriteBE8.updateTile();
+        var hSpriteBE8: HSpriteBE = assetsUi9.hbe_get(sbAdd3, "alphaRamp");
         this.beHealGrad = hSpriteBE8;
         var beHealGrad: HSpriteBE = this.beHealGrad;
         var rtChannelWeight: Float = 1.0;
@@ -696,16 +616,7 @@ class LifeBar extends h2d.Object {
             for (i in 0...tierCount) {
                 if (i == fullStep) {
                     var assetsUi2: SpriteLib = Assets.ui;
-                    if (activeBatchStep.tile.isDisposed() && assetsUi2.pages.length == 1) {
-                        activeBatchStep.tile.setTexture(assetsUi2.pages[0].innerTex);
-                    }
-                    var hSpriteBE: HSpriteBE = new HSpriteBE(activeBatchStep, assetsUi2, "walterWhite", 0);
-                    var pivot2: SpritePivot = hSpriteBE.pivot;
-                    pivot2.centerFactorX = 0.0;
-                    pivot2.centerFactorY = 0.0;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                    hSpriteBE.updateTile();
+                    var hSpriteBE: HSpriteBE = assetsUi2.hbe_get(activeBatchStep, "walterWhite");
                     beBackground = hSpriteBE;
                     var rtChannelWeight53: Float = 1.0;
                     {
@@ -720,16 +631,7 @@ class LifeBar extends h2d.Object {
                     beBackground.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
                     }
                     var assetsUi3: SpriteLib = Assets.ui;
-                    if (activeBatchStep.tile.isDisposed() && assetsUi3.pages.length == 1) {
-                        activeBatchStep.tile.setTexture(assetsUi3.pages[0].innerTex);
-                    }
-                    var hSpriteBE2: HSpriteBE = new HSpriteBE(activeBatchStep, assetsUi3, "walterWhite", 0);
-                    var pivot3: SpritePivot = hSpriteBE2.pivot;
-                    pivot3.centerFactorX = 0.0;
-                    pivot3.centerFactorY = 0.0;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                    hSpriteBE2.updateTile();
+                    var hSpriteBE2: HSpriteBE = assetsUi3.hbe_get(activeBatchStep, "walterWhite");
                     beActiveStep = hSpriteBE2;
                     var rtChannelWeight74: Float = 1.0;
                     {
@@ -745,20 +647,7 @@ class LifeBar extends h2d.Object {
                     }
                     this.fInfection.addChild(activeBatchStep);
                 } else {
-                    var zzSmooth: Null<Bool> = null;
-                    var fInfection: h2d.Object = this.fInfection;
-                    var step: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                    if (fInfection != null) {
-                        fInfection.addChild(step);
-                    }
-                    var stepPivot: SpritePivot = step.pivot;
-                    stepPivot.centerFactorX = 0.0;
-                    stepPivot.centerFactorY = 0.0;
-                    stepPivot.usingFactor = true;
-                    stepPivot.isUndefined = false;
-                    if (zzSmooth != null) {
-                        step.smooth = zzSmooth;
-                    }
+                    var step: HSprite = Assets.ui.h_get("walterWhite", this.fInfection);
                     var stepColor: h3d.Vector = step.color;
                     var value12: Null<Float> = 1.0;
                     if (value12 == null) {

@@ -1678,28 +1678,7 @@ class LevelDisp extends Process {
     public function addFX(k: String, cx: Int, cy: Int, xr: Float, yr: Float): HSpriteBE {
         var assetsFx: SpriteLib = Assets.fx;
         var sbAddProps: HSpriteBatch = this.sbAddProps;
-        var n: Null<Int> = 0;
-        var xr2: Null<Float> = xr;
-        var yr2: Null<Float> = yr;
-        if (yr2 == null) {
-            yr2 = 0.0;
-        }
-        if (xr2 == null) {
-            xr2 = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-            sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var be: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, k, n);
-        var pivot: SpritePivot = be.pivot;
-        pivot.centerFactorX = cast(xr2, Float);
-        pivot.centerFactorY = cast(yr2, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        be.updateTile();
+        var be: HSpriteBE = assetsFx.hbe_get(sbAddProps, k, 0, xr, yr);
         var x: Float = Std.int((cx + xr) * 24.0);
         var y: Int = Std.int((cy + yr) * 24.0);
         be.x = x;

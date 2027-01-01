@@ -51,20 +51,7 @@ class StatsPanel extends Process {
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeText(Lang.t._("PROGRESSION"), null, true, this.fb);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth0: Null<Bool> = null;
-        var fb2: h2d.Object = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fb2 != null) {
-            fb2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         this.line.alpha = 0.2;
         var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
@@ -73,32 +60,7 @@ class StatsPanel extends Process {
         super.createControlLabel(controls);
         this.fStats = new h2d.Flow(this.fb);
         this.fStats.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var fStats4: h2d.Object = this.fStats;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "selectLeftRight", n);
-        if (fStats4 != null) {
-            fStats4.addChild(hSprite3);
-        }
-        var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite3.smooth = zzSmooth1;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("selectLeftRight", 0, 0, 0.5, this.fStats);
         this.selection = hSprite3;
         this.fStats.getProperties(this.selection).set_isAbsolute(true);
         var fCategory: h2d.Flow = new h2d.Flow(this.fStats);
@@ -216,55 +178,9 @@ class StatsPanel extends Process {
         };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.contentMask.addChild(this.boxScroller);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var zzSmooth2: Null<Bool> = null;
-        var contentMask: h2d.Object = this.contentMask;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (contentMask != null) {
-            contentMask.addChild(hSprite4);
-        }
-        var pivot4: SpritePivot = hSprite4.pivot;
-        pivot4.centerFactorX = cast(centerFactorX2, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite4.smooth = zzSmooth2;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.contentMask);
         this.sliderScroller = hSprite4;
-        var n7: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 0;
-        var centerFactorY3: Null<Float> = cast 0;
-        var zzSmooth3: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n7 == null) {
-            n7 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", n7);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite2);
-        }
-        var pivot5: SpritePivot = hSprite2.pivot;
-        pivot5.centerFactorX = cast(centerFactorX3, Float);
-        pivot5.centerFactorY = cast(centerFactorY3, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite2.smooth = zzSmooth3;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gb = hSprite2;
         var gb7: HSprite = this.gb;
         gb7.rotation = -Math.PI / 2.0;
@@ -278,32 +194,7 @@ class StatsPanel extends Process {
         gbColor.y = (color >> 8 & 255) / 255.0;
         gbColor.z = (color & 255) / 255.0;
         gbColor.w = (color >>> 24) / 255.0;
-        var n8: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = cast 0;
-        var centerFactorY4: Null<Float> = cast 0;
-        var zzSmooth4: Null<Bool> = null;
-        var zzParent1: h2d.Object = null;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n8 == null) {
-            n8 = 0;
-        }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "gradientTop", n8);
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX4, Float);
-        pivot6.centerFactorY = cast(centerFactorY4, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth4 != null) {
-            hSprite5.smooth = zzSmooth4;
-        }
+        var hSprite5: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gt = hSprite5;
         var gt5: HSprite = this.gt;
         gt5.rotation = Math.PI / 2.0;
@@ -543,20 +434,7 @@ class StatsPanel extends Process {
             makeText3.onResize();
             b = true;
         }
-        var zzSmooth5: Null<Bool> = null;
-        var fContent2: h2d.Object = this.fContent;
-        var line1: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fContent2 != null) {
-            fContent2.addChild(line1);
-        }
-        var line1Pivot: SpritePivot = line1.pivot;
-        line1Pivot.centerFactorX = 0.0;
-        line1Pivot.centerFactorY = 0.0;
-        line1Pivot.usingFactor = true;
-        line1Pivot.isUndefined = false;
-        if (zzSmooth5 != null) {
-            line1.smooth = zzSmooth5;
-        }
+        var line1: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         line1.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale2: Float = this.get_pixelScale();
         line1.scaleY = pixelScale2;
@@ -669,20 +547,7 @@ class StatsPanel extends Process {
             makeText9.onResize();
             b = true;
         }
-        var zzSmooth6: Null<Bool> = null;
-        var fContent3: h2d.Object = this.fContent;
-        var line2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fContent3 != null) {
-            fContent3.addChild(line2);
-        }
-        var line2Pivot: SpritePivot = line2.pivot;
-        line2Pivot.centerFactorX = 0.0;
-        line2Pivot.centerFactorY = 0.0;
-        line2Pivot.usingFactor = true;
-        line2Pivot.isUndefined = false;
-        if (zzSmooth6 != null) {
-            line2.smooth = zzSmooth6;
-        }
+        var line2: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         line2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale6: Float = this.get_pixelScale();
         line2.scaleY = pixelScale6;
@@ -776,20 +641,7 @@ class StatsPanel extends Process {
             makeText15.onResize();
             b = true;
         }
-        var zzSmooth7: Null<Bool> = null;
-        var fContent4: h2d.Object = this.fContent;
-        var line3: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fContent4 != null) {
-            fContent4.addChild(line3);
-        }
-        var line3Pivot: SpritePivot = line3.pivot;
-        line3Pivot.centerFactorX = 0.0;
-        line3Pivot.centerFactorY = 0.0;
-        line3Pivot.usingFactor = true;
-        line3Pivot.isUndefined = false;
-        if (zzSmooth7 != null) {
-            line3.smooth = zzSmooth7;
-        }
+        var line3: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         line3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale10: Float = this.get_pixelScale();
         line3.scaleY = pixelScale10;
@@ -1260,20 +1112,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(obj) + "@PE}"), null, true, flow);
         }
         {
-            var zzSmooth: Null<Bool> = null;
-            var fContent: h2d.Object = this.fContent;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (fContent != null) {
-                fContent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
@@ -1351,20 +1190,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsGoldSpent) + "@PE}"), null, true, flow);
         }
         {
-            var zzSmooth: Null<Bool> = null;
-            var fContent: h2d.Object = this.fContent;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (fContent != null) {
-                fContent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
@@ -1442,20 +1268,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsCellsSpent) + "@PE}"), null, true, flow);
         }
         {
-            var zzSmooth: Null<Bool> = null;
-            var fContent: h2d.Object = this.fContent;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (fContent != null) {
-                fContent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
@@ -1580,20 +1393,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         {
-            var zzSmooth: Null<Bool> = null;
-            var fContent: h2d.Object = this.fContent;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (fContent != null) {
-                fContent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
@@ -1712,20 +1512,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         {
-            var zzSmooth: Null<Bool> = null;
-            var fContent: h2d.Object = this.fContent;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (fContent != null) {
-                fContent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
@@ -1822,20 +1609,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         {
-            var zzSmooth: Null<Bool> = null;
-            var fContent: h2d.Object = this.fContent;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (fContent != null) {
-                fContent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
@@ -2042,20 +1816,7 @@ class StatsPanel extends Process {
                             hSprite3 = hSprite;
                         } catch (n2:Dynamic) {
                         }
-                        var zzSmooth18: Null<Bool> = null;
-                        var fContent: h2d.Object = this.fContent;
-                        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                        if (fContent != null) {
-                            fContent.addChild(hSprite2);
-                        }
-                        var pivot3: SpritePivot = hSprite2.pivot;
-                        pivot3.centerFactorX = 0.0;
-                        pivot3.centerFactorY = 0.0;
-                        pivot3.usingFactor = true;
-                        pivot3.isUndefined = false;
-                        if (zzSmooth18 != null) {
-                            hSprite2.smooth = zzSmooth18;
-                        }
+                        var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
                         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
                         var pixelScale: Float = this.get_pixelScale();
                         hSprite2.scaleY = pixelScale;
@@ -2365,20 +2126,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         {
-            var zzSmooth: Null<Bool> = null;
-            var fContent: h2d.Object = this.fContent;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            if (fContent != null) {
-                fContent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
@@ -4295,20 +4043,7 @@ class StatsPanel extends Process {
         }
         }
         {
-        var zzSmooth20: Null<Bool> = null;
-        var fContent2: h2d.Object = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (fContent2 != null) {
-            fContent2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth20 != null) {
-            hSprite.smooth = zzSmooth20;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;
@@ -4520,20 +4255,7 @@ class StatsPanel extends Process {
         }
         }
         {
-        var zzSmooth21: Null<Bool> = null;
-        var fContent3: h2d.Object = this.fContent;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (fContent3 != null) {
-            fContent3.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth21 != null) {
-            hSprite2.smooth = zzSmooth21;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale2: Float = this.get_pixelScale();
         hSprite2.scaleY = pixelScale2;
@@ -5545,20 +5267,7 @@ class StatsPanel extends Process {
         }
         }
         {
-        var zzSmooth22: Null<Bool> = null;
-        var fContent4: h2d.Object = this.fContent;
-        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (fContent4 != null) {
-            fContent4.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth22 != null) {
-            hSprite3.smooth = zzSmooth22;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale3: Float = this.get_pixelScale();
         hSprite3.scaleY = pixelScale3;
@@ -6050,20 +5759,7 @@ class StatsPanel extends Process {
         }
         }
         {
-        var zzSmooth23: Null<Bool> = null;
-        var fContent5: h2d.Object = this.fContent;
-        var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (fContent5 != null) {
-            fContent5.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = 0.0;
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth23 != null) {
-            hSprite4.smooth = zzSmooth23;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite4.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale4: Float = this.get_pixelScale();
         hSprite4.scaleY = pixelScale4;
@@ -6235,20 +5931,7 @@ class StatsPanel extends Process {
         }
         }
         {
-        var zzSmooth24: Null<Bool> = null;
-        var fContent6: h2d.Object = this.fContent;
-        var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (fContent6 != null) {
-            fContent6.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = 0.0;
-        pivot6.centerFactorY = 0.0;
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth24 != null) {
-            hSprite5.smooth = zzSmooth24;
-        }
+        var hSprite5: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite5.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale5: Float = this.get_pixelScale();
         hSprite5.scaleY = pixelScale5;

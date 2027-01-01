@@ -55,30 +55,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
                 hsFront.parent.removeChild(hsFront);
             }
         }
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "enigmaDoorFrame", n);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("enigmaDoorFrame", 0, 0.5, 1);
         this.hsFront = hSprite;
         this.hsFront.blendMode = h2d.BlendMode.None;
         (cast this.hsFront.addShader(new DefLighted(0.85)) : DefLighted);
@@ -87,59 +64,13 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
         var runeName1: String = (this.runes == en.inter.zdoor.CliffRuneCombo.BC ? "enigmaRune2" : "enigmaRune1");
         var runeName2: String = (this.runes == en.inter.zdoor.CliffRuneCombo.AB ? "enigmaRune2" : "enigmaRune3");
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.fx, runeName1, n2);
-        if (null != null) {
-            null.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
-        }
+        var hSprite2: HSprite = Assets.fx.h_get(runeName1, 0, 0.5, 0.5);
         this.hsRune1 = hSprite2;
         this._level.scroller.addChildAt(this.hsRune1, Const.DP_ROOM_MAIN_FX);
         var hsRune12: HSprite = this.hsRune1;
         hsRune12.x = (this.cx + this.xr) * 24.0 - 12.0;
         hsRune12.y = (this.cy + this.yr) * 24.0 - 84.0;
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.fx, runeName2, n3);
-        if (null != null) {
-            null.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
-        }
+        var hSprite3: HSprite = Assets.fx.h_get(runeName2, 0, 0.5, 0.5);
         this.hsRune2 = hSprite3;
         this._level.scroller.addChildAt(this.hsRune2, Const.DP_ROOM_MAIN_FX);
         var hsRune22: HSprite = this.hsRune2;

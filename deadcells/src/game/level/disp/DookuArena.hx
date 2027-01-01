@@ -560,16 +560,7 @@ class DookuArena extends DynamicBiomeDisp {
         var i: Int = 1 + ((Std.int(seed) & 1073741823) : Int) % 2;
         var sbLightning: HSpriteBatch = this.sbLightning;
         var group: String = "fxCliffLightning_" + i;
-        if (sbLightning.tile.isDisposed() && fxDooku.pages.length == 1) {
-            sbLightning.tile.setTexture(fxDooku.pages[0].innerTex);
-        }
-        var fx: HSpriteBE = new HSpriteBE(sbLightning, fxDooku, group, 0);
-        var fxPivot: SpritePivot = fx.pivot;
-        fxPivot.centerFactorX = 0.0;
-        fxPivot.centerFactorY = 0.0;
-        fxPivot.usingFactor = true;
-        fxPivot.isUndefined = false;
-        fx.updateTile();
+        var fx: HSpriteBE = fxDooku.hbe_get(sbLightning, group);
         if (fx._animManager == null) {
             fx._animManager = new AnimManager(fx);
             if (fx.batch != null) {
@@ -748,22 +739,7 @@ class DookuArena extends DynamicBiomeDisp {
             for (r in this.lmap.rooms) {
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (m.kind == "CustomDeco" && m.customId == "chandelier") {
-                        var hSprite: HSprite;
-                        var rtSpriteParent: h2d.Object = null;
-                        var rtSpriteSmooth: Null<Bool> = null;
-                        hSprite = new HSprite(this.level.slib, "hotelFx", 0);
-                        if (rtSpriteParent != null) {
-                            rtSpriteParent.addChild(hSprite);
-                        }
-                        var pivot: SpritePivot;
-                        pivot = hSprite.pivot;
-                        pivot.centerFactorX = 0.0;
-                        pivot.centerFactorY = 0.0;
-                        pivot.usingFactor = true;
-                        pivot.isUndefined = false;
-                        if (rtSpriteSmooth != null) {
-                            hSprite.smooth = rtSpriteSmooth;
-                        }
+                        var hSprite: HSprite = this.level.slib.h_get("hotelFx");
                         hSprite.get_anim().play("hotelFx", 99999, null);
                         this.dookuCandle = hSprite;
                         var anim: AnimManager;

@@ -60,38 +60,10 @@ class SuspendedCage extends en.deco.Pendulum {
             flag = false;
         }
         if (flag) {
-            var dcFrame3: Null<Int> = (dcFrame == null ? 0 : dcFrame);
-            var rtSpriteSmooth33: Null<Bool> = null;
-            var rtSpriteParent33: h2d.Object = null;
-            var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", dcFrame3);
-            if (rtSpriteParent33 != null) {
-                rtSpriteParent33.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rtSpriteSmooth33 != null) {
-                hSprite.smooth = rtSpriteSmooth33;
-            }
+            var hSprite: HSprite = this._level.slib.h_get(this.bottomName + "_noblood", dcFrame);
             this.dc = hSprite;
         } else {
-            var dcFrame4: Null<Int> = (dcFrame == null ? 0 : dcFrame);
-            var rtSpriteSmooth48: Null<Bool> = null;
-            var rtSpriteParent48: h2d.Object = null;
-            var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, dcFrame4);
-            if (rtSpriteParent48 != null) {
-                rtSpriteParent48.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = 0.0;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (rtSpriteSmooth48 != null) {
-                hSprite2.smooth = rtSpriteSmooth48;
-            }
+            var hSprite2: HSprite = this._level.slib.h_get(this.bottomName, dcFrame);
             this.dc = hSprite2;
         }
         var dcPivot: SpritePivot = this.dc.pivot;

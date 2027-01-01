@@ -415,28 +415,7 @@ class CursedChest extends en.Interactive {
         rockFront.y = (this.cy + this.yr) * 24.0;
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var n11: Null<Int> = 0;
-        var centerFactorX11: Null<Float> = 0.5;
-        var centerFactorY11: Null<Float> = cast 0;
-        if (centerFactorY11 == null) {
-            centerFactorY11 = 0.0;
-        }
-        if (centerFactorX11 == null) {
-            centerFactorX11 = 0.0;
-        }
-        if (n11 == null) {
-            n11 = 0;
-        }
-        if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
-            fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", n11);
-        var pivot12: SpritePivot = hSpriteBE.pivot;
-        pivot12.centerFactorX = cast(centerFactorX11, Float);
-        pivot12.centerFactorY = cast(centerFactorY11, Float);
-        pivot12.usingFactor = true;
-        pivot12.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         var headX3: Float = this.get_headX();
         this.godRays.x = headX3 + 10.0;

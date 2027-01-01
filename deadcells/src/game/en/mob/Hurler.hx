@@ -170,32 +170,7 @@ class Hurler extends en.Mob {
             }
         }
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Hurler_tracks);
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var smoothSprite = null;
-        var parentSprite: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "explosiveBarrel", n2);
-        if (parentSprite != null) {
-            parentSprite.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smoothSprite != null) {
-            hSprite.smooth = smoothSprite;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("explosiveBarrel", 0, 0.5, 0.5);
         this.barrelSpr = hSprite;
         this._level.scroller.addChildAt(this.barrelSpr, Const.DP_ROOM_BACK);
         var barrelSpr: HSprite = this.barrelSpr;

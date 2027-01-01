@@ -195,20 +195,7 @@ class DeathArenaWall extends en.inter.ForceField {
             curY -= spr.rawTile.width;
             this.wallSprites.push(spr);
         }
-        var rtSpriteSmooth126: Null<Bool> = null;
-        var rtSpriteParent126: h2d.Object = null;
-        var spr: HSprite = new HSprite(Assets.gameElements, "WallHands", 0, null);
-        if (rtSpriteParent126 != null) {
-            rtSpriteParent126.addChild(spr);
-        }
-        var spr1Pivot: SpritePivot = spr.pivot;
-        spr1Pivot.centerFactorX = 0.0;
-        spr1Pivot.centerFactorY = 0.0;
-        spr1Pivot.usingFactor = true;
-        spr1Pivot.isUndefined = false;
-        if (rtSpriteSmooth126 != null) {
-            spr.smooth = rtSpriteSmooth126;
-        }
+        var spr: HSprite = Assets.gameElements.h_get("WallHands");
         var spr1Pivot2: SpritePivot = spr.pivot;
         spr1Pivot2.centerFactorX = 0.0;
         spr1Pivot2.centerFactorY = 0.5;

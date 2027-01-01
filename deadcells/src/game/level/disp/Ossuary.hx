@@ -153,33 +153,7 @@ class Ossuary extends BiomeDisp {
                     assetsFx = Assets.fx;
                     var sbAddProps2: HSpriteBatch;
                     sbAddProps2 = (cast this : Ossuary).sbAddProps;
-                    var n3: Null<Int>;
-                    n3 = 0;
-                    var centerFactorX: Null<Float>;
-                    centerFactorX = 0.5;
-                    var centerFactorY: Null<Float>;
-                    centerFactorY = 0.5;
-                    if (centerFactorY == null) {
-                        centerFactorY = 0.0;
-                    }
-                    if (centerFactorX == null) {
-                        centerFactorX = 0.0;
-                    }
-                    if (n3 == null) {
-                        n3 = 0;
-                    }
-                    if (sbAddProps2.tile.isDisposed() && assetsFx.pages.length == 1) {
-                        sbAddProps2.tile.setTexture(assetsFx.pages[0].innerTex);
-                    }
-                    var hSpriteBE: HSpriteBE;
-                    hSpriteBE = new HSpriteBE(sbAddProps2, assetsFx, "fxGlowRed", n3);
-                    var pivot2: SpritePivot;
-                    pivot2 = hSpriteBE.pivot;
-                    pivot2.centerFactorX = cast(centerFactorX, Float);
-                    pivot2.centerFactorY = cast(centerFactorY, Float);
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                    hSpriteBE.updateTile();
+                    var hSpriteBE: HSpriteBE = assetsFx.hbe_get(sbAddProps2, "fxGlowRed", 0, 0.5, 0.5);
                     hSpriteBE.scaleX = 2.0;
                     hSpriteBE.scaleY = 2.0;
                     hSpriteBE.a = 0.1;
@@ -189,28 +163,7 @@ class Ossuary extends BiomeDisp {
                     assetsCommon = Assets.common;
                     var sbBodySmoke2: HSpriteBatch;
                     sbBodySmoke2 = (cast this : Ossuary).sbBodySmoke;
-                    var centerFactorX2: Null<Float>;
-                    centerFactorX2 = 0.0;
-                    var centerFactorY2: Null<Float>;
-                    centerFactorY2 = 1.0;
-                    if (centerFactorY2 == null) {
-                        centerFactorY2 = 0.0;
-                    }
-                    if (centerFactorX2 == null) {
-                        centerFactorX2 = 0.0;
-                    }
-                    if (sbBodySmoke2.tile.isDisposed() && assetsCommon.pages.length == 1) {
-                        sbBodySmoke2.tile.setTexture(assetsCommon.pages[0].innerTex);
-                    }
-                    var hSpriteBE2: HSpriteBE;
-                    hSpriteBE2 = new HSpriteBE(sbBodySmoke2, assetsCommon, "smokeR", 0);
-                    var pivot3: SpritePivot;
-                    pivot3 = hSpriteBE2.pivot;
-                    pivot3.centerFactorX = cast(centerFactorX2, Float);
-                    pivot3.centerFactorY = cast(centerFactorY2, Float);
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                    hSpriteBE2.updateTile();
+                    var hSpriteBE2: HSpriteBE = assetsCommon.hbe_get(sbBodySmoke2, "smokeR", 0.0, 1.0);
                     hSpriteBE2.x = z.xmin * 24;
                     hSpriteBE2.y = z.ymax * 24;
                     hSpriteBE2.scaleX = addTile2.width / hSpriteBE2.t.width;
@@ -253,33 +206,7 @@ class Ossuary extends BiomeDisp {
                     assetsFx2 = Assets.fx;
                     var sbAddProps3: HSpriteBatch;
                     sbAddProps3 = (cast this : Ossuary).sbAddProps;
-                    var n8: Null<Int>;
-                    n8 = 0;
-                    var centerFactorX3: Null<Float>;
-                    centerFactorX3 = 0.5;
-                    var centerFactorY3: Null<Float>;
-                    centerFactorY3 = 0.5;
-                    if (centerFactorY3 == null) {
-                        centerFactorY3 = 0.0;
-                    }
-                    if (centerFactorX3 == null) {
-                        centerFactorX3 = 0.0;
-                    }
-                    if (n8 == null) {
-                        n8 = 0;
-                    }
-                    if (sbAddProps3.tile.isDisposed() && assetsFx2.pages.length == 1) {
-                        sbAddProps3.tile.setTexture(assetsFx2.pages[0].innerTex);
-                    }
-                    var hSpriteBE3: HSpriteBE;
-                    hSpriteBE3 = new HSpriteBE(sbAddProps3, assetsFx2, "fxGlowRed", n8);
-                    var pivot4: SpritePivot;
-                    pivot4 = hSpriteBE3.pivot;
-                    pivot4.centerFactorX = cast(centerFactorX3, Float);
-                    pivot4.centerFactorY = cast(centerFactorY3, Float);
-                    pivot4.usingFactor = true;
-                    pivot4.isUndefined = false;
-                    hSpriteBE3.updateTile();
+                    var hSpriteBE3: HSpriteBE = assetsFx2.hbe_get(sbAddProps3, "fxGlowRed", 0, 0.5, 0.5);
                     hSpriteBE3.scaleX = 2.0;
                     hSpriteBE3.scaleY = 2.0;
                     hSpriteBE3.a = 0.1;
@@ -289,28 +216,7 @@ class Ossuary extends BiomeDisp {
                     assetsCommon2 = Assets.common;
                     var sbBodySmoke3: HSpriteBatch;
                     sbBodySmoke3 = (cast this : Ossuary).sbBodySmoke;
-                    var centerFactorX4: Null<Float>;
-                    centerFactorX4 = 1.0;
-                    var centerFactorY4: Null<Float>;
-                    centerFactorY4 = 1.0;
-                    if (centerFactorY4 == null) {
-                        centerFactorY4 = 0.0;
-                    }
-                    if (centerFactorX4 == null) {
-                        centerFactorX4 = 0.0;
-                    }
-                    if (sbBodySmoke3.tile.isDisposed() && assetsCommon2.pages.length == 1) {
-                        sbBodySmoke3.tile.setTexture(assetsCommon2.pages[0].innerTex);
-                    }
-                    var hSpriteBE4: HSpriteBE;
-                    hSpriteBE4 = new HSpriteBE(sbBodySmoke3, assetsCommon2, "smokeL", 0);
-                    var pivot5: SpritePivot;
-                    pivot5 = hSpriteBE4.pivot;
-                    pivot5.centerFactorX = cast(centerFactorX4, Float);
-                    pivot5.centerFactorY = cast(centerFactorY4, Float);
-                    pivot5.usingFactor = true;
-                    pivot5.isUndefined = false;
-                    hSpriteBE4.updateTile();
+                    var hSpriteBE4: HSpriteBE = assetsCommon2.hbe_get(sbBodySmoke3, "smokeL", 1.0, 1.0);
                     hSpriteBE4.x = z.xmax * 24;
                     hSpriteBE4.y = z.ymax * 24;
                     hSpriteBE4.scaleX = addTile3.width / hSpriteBE4.t.width;
@@ -354,33 +260,7 @@ class Ossuary extends BiomeDisp {
                     assetsFx3 = Assets.fx;
                     var sbAddProps4: HSpriteBatch;
                     sbAddProps4 = (cast this : Ossuary).sbAddProps;
-                    var n13: Null<Int>;
-                    n13 = 0;
-                    var centerFactorX5: Null<Float>;
-                    centerFactorX5 = 0.5;
-                    var centerFactorY5: Null<Float>;
-                    centerFactorY5 = 0.5;
-                    if (centerFactorY5 == null) {
-                        centerFactorY5 = 0.0;
-                    }
-                    if (centerFactorX5 == null) {
-                        centerFactorX5 = 0.0;
-                    }
-                    if (n13 == null) {
-                        n13 = 0;
-                    }
-                    if (sbAddProps4.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                        sbAddProps4.tile.setTexture(assetsFx3.pages[0].innerTex);
-                    }
-                    var hSpriteBE5: HSpriteBE;
-                    hSpriteBE5 = new HSpriteBE(sbAddProps4, assetsFx3, "fxGlowRed", n13);
-                    var pivot6: SpritePivot;
-                    pivot6 = hSpriteBE5.pivot;
-                    pivot6.centerFactorX = cast(centerFactorX5, Float);
-                    pivot6.centerFactorY = cast(centerFactorY5, Float);
-                    pivot6.usingFactor = true;
-                    pivot6.isUndefined = false;
-                    hSpriteBE5.updateTile();
+                    var hSpriteBE5: HSpriteBE = assetsFx3.hbe_get(sbAddProps4, "fxGlowRed", 0, 0.5, 0.5);
                     hSpriteBE5.scaleX = 2.0;
                     hSpriteBE5.scaleY = 2.0;
                     hSpriteBE5.a = 0.1;
@@ -390,28 +270,7 @@ class Ossuary extends BiomeDisp {
                     assetsCommon3 = Assets.common;
                     var sbBodySmoke4: HSpriteBatch;
                     sbBodySmoke4 = (cast this : Ossuary).sbBodySmoke;
-                    var centerFactorX6: Null<Float>;
-                    centerFactorX6 = 1.0;
-                    var centerFactorY6: Null<Float>;
-                    centerFactorY6 = 1.0;
-                    if (centerFactorY6 == null) {
-                        centerFactorY6 = 0.0;
-                    }
-                    if (centerFactorX6 == null) {
-                        centerFactorX6 = 0.0;
-                    }
-                    if (sbBodySmoke4.tile.isDisposed() && assetsCommon3.pages.length == 1) {
-                        sbBodySmoke4.tile.setTexture(assetsCommon3.pages[0].innerTex);
-                    }
-                    var hSpriteBE6: HSpriteBE;
-                    hSpriteBE6 = new HSpriteBE(sbBodySmoke4, assetsCommon3, "smokeL", 0);
-                    var pivot7: SpritePivot;
-                    pivot7 = hSpriteBE6.pivot;
-                    pivot7.centerFactorX = cast(centerFactorX6, Float);
-                    pivot7.centerFactorY = cast(centerFactorY6, Float);
-                    pivot7.usingFactor = true;
-                    pivot7.isUndefined = false;
-                    hSpriteBE6.updateTile();
+                    var hSpriteBE6: HSpriteBE = assetsCommon3.hbe_get(sbBodySmoke4, "smokeL", 1.0, 1.0);
                     hSpriteBE6.x = z.xmax * 24;
                     hSpriteBE6.y = z.ymax * 24;
                     hSpriteBE6.scaleX = addTile4.width / hSpriteBE6.t.width;
@@ -454,33 +313,7 @@ class Ossuary extends BiomeDisp {
                     assetsFx4 = Assets.fx;
                     var sbAddProps5: HSpriteBatch;
                     sbAddProps5 = (cast this : Ossuary).sbAddProps;
-                    var n16: Null<Int>;
-                    n16 = 0;
-                    var centerFactorX7: Null<Float>;
-                    centerFactorX7 = 0.5;
-                    var centerFactorY7: Null<Float>;
-                    centerFactorY7 = 0.5;
-                    if (centerFactorY7 == null) {
-                        centerFactorY7 = 0.0;
-                    }
-                    if (centerFactorX7 == null) {
-                        centerFactorX7 = 0.0;
-                    }
-                    if (n16 == null) {
-                        n16 = 0;
-                    }
-                    if (sbAddProps5.tile.isDisposed() && assetsFx4.pages.length == 1) {
-                        sbAddProps5.tile.setTexture(assetsFx4.pages[0].innerTex);
-                    }
-                    var hSpriteBE7: HSpriteBE;
-                    hSpriteBE7 = new HSpriteBE(sbAddProps5, assetsFx4, "fxGlowRed", n16);
-                    var pivot8: SpritePivot;
-                    pivot8 = hSpriteBE7.pivot;
-                    pivot8.centerFactorX = cast(centerFactorX7, Float);
-                    pivot8.centerFactorY = cast(centerFactorY7, Float);
-                    pivot8.usingFactor = true;
-                    pivot8.isUndefined = false;
-                    hSpriteBE7.updateTile();
+                    var hSpriteBE7: HSpriteBE = assetsFx4.hbe_get(sbAddProps5, "fxGlowRed", 0, 0.5, 0.5);
                     hSpriteBE7.scaleX = 2.0;
                     hSpriteBE7.scaleY = 2.0;
                     hSpriteBE7.a = 0.1;
@@ -490,28 +323,7 @@ class Ossuary extends BiomeDisp {
                     assetsCommon4 = Assets.common;
                     var sbBodySmoke5: HSpriteBatch;
                     sbBodySmoke5 = (cast this : Ossuary).sbBodySmoke;
-                    var centerFactorX8: Null<Float>;
-                    centerFactorX8 = 0.0;
-                    var centerFactorY8: Null<Float>;
-                    centerFactorY8 = 1.0;
-                    if (centerFactorY8 == null) {
-                        centerFactorY8 = 0.0;
-                    }
-                    if (centerFactorX8 == null) {
-                        centerFactorX8 = 0.0;
-                    }
-                    if (sbBodySmoke5.tile.isDisposed() && assetsCommon4.pages.length == 1) {
-                        sbBodySmoke5.tile.setTexture(assetsCommon4.pages[0].innerTex);
-                    }
-                    var hSpriteBE8: HSpriteBE;
-                    hSpriteBE8 = new HSpriteBE(sbBodySmoke5, assetsCommon4, "smokeR", 0);
-                    var pivot9: SpritePivot;
-                    pivot9 = hSpriteBE8.pivot;
-                    pivot9.centerFactorX = cast(centerFactorX8, Float);
-                    pivot9.centerFactorY = cast(centerFactorY8, Float);
-                    pivot9.usingFactor = true;
-                    pivot9.isUndefined = false;
-                    hSpriteBE8.updateTile();
+                    var hSpriteBE8: HSpriteBE = assetsCommon4.hbe_get(sbBodySmoke5, "smokeR", 0.0, 1.0);
                     hSpriteBE8.x = z.xmin * 24;
                     hSpriteBE8.y = z.ymax * 24;
                     hSpriteBE8.scaleX = addTile5.width / hSpriteBE8.t.width;
@@ -575,33 +387,7 @@ class Ossuary extends BiomeDisp {
                     assetsFx5 = Assets.fx;
                     var sbAddProps6: HSpriteBatch;
                     sbAddProps6 = this.sbAddProps;
-                    var n17: Null<Int>;
-                    n17 = 0;
-                    var centerFactorX9: Null<Float>;
-                    centerFactorX9 = 0.5;
-                    var centerFactorY9: Null<Float>;
-                    centerFactorY9 = 0.5;
-                    if (centerFactorY9 == null) {
-                        centerFactorY9 = 0.0;
-                    }
-                    if (centerFactorX9 == null) {
-                        centerFactorX9 = 0.0;
-                    }
-                    if (n17 == null) {
-                        n17 = 0;
-                    }
-                    if (sbAddProps6.tile.isDisposed() && assetsFx5.pages.length == 1) {
-                        sbAddProps6.tile.setTexture(assetsFx5.pages[0].innerTex);
-                    }
-                    var gg: HSpriteBE;
-                    gg = new HSpriteBE(sbAddProps6, assetsFx5, "fxGlowRed", n17);
-                    var pivot10: SpritePivot;
-                    pivot10 = gg.pivot;
-                    pivot10.centerFactorX = cast(centerFactorX9, Float);
-                    pivot10.centerFactorY = cast(centerFactorY9, Float);
-                    pivot10.usingFactor = true;
-                    pivot10.isUndefined = false;
-                    gg.updateTile();
+                    var gg: HSpriteBE = assetsFx5.hbe_get(sbAddProps6, "fxGlowRed", 0, 0.5, 0.5);
                     gg.scaleX = 2.0;
                     gg.scaleY = 2.0;
                     gg.a = 0.1;
@@ -611,28 +397,7 @@ class Ossuary extends BiomeDisp {
                     assetsCommon5 = Assets.common;
                     var sbBodySmoke6: HSpriteBatch;
                     sbBodySmoke6 = this.sbBodySmoke;
-                    var centerFactorX10: Null<Float>;
-                    centerFactorX10 = 0.5;
-                    var centerFactorY10: Null<Float>;
-                    centerFactorY10 = 1.0;
-                    if (centerFactorY10 == null) {
-                        centerFactorY10 = 0.0;
-                    }
-                    if (centerFactorX10 == null) {
-                        centerFactorX10 = 0.0;
-                    }
-                    if (sbBodySmoke6.tile.isDisposed() && assetsCommon5.pages.length == 1) {
-                        sbBodySmoke6.tile.setTexture(assetsCommon5.pages[0].innerTex);
-                    }
-                    var e: HSpriteBE;
-                    e = new HSpriteBE(sbBodySmoke6, assetsCommon5, "smokeS", 0);
-                    var ePivot: SpritePivot;
-                    ePivot = e.pivot;
-                    ePivot.centerFactorX = cast(centerFactorX10, Float);
-                    ePivot.centerFactorY = cast(centerFactorY10, Float);
-                    ePivot.usingFactor = true;
-                    ePivot.isUndefined = false;
-                    e.updateTile();
+                    var e: HSpriteBE = assetsCommon5.hbe_get(sbBodySmoke6, "smokeS", 0.5, 1.0);
                     e.x = cx * 24 + (t.width >> 1);
                     e.y = (cy + 1) * 24;
                     e.scaleX = t.width / e.t.width;

@@ -97,28 +97,7 @@ class Teleport extends en.Interactive {
         var ldisp: LevelDisp = this._level.lDisp;
         var assetsFx: SpriteLib = Assets.fx;
         var ldispSbAddProps: HSpriteBatch = ldisp.sbAddProps;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        if (ldispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-            ldispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(ldispSbAddProps, assetsFx, "teleportPentagram", n);
-        var pivot: SpritePivot = hSpriteBE.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(ldispSbAddProps, "teleportPentagram", 0, 0.5, 0.5);
         this.pentagram = hSpriteBE;
         this.pentagram.x = (this.cx + this.xr) * 24.0;
         this.pentagram.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;

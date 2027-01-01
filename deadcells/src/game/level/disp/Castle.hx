@@ -259,28 +259,7 @@ class Castle extends BiomeDisp {
                     }
                     super.addDecoLight((posX : Float) + m.width * 0.5 * 24.0, posY + (m.height - 1) * 24, "CastleAlcoveLight");
                 }
-                var centerFactorX: Null<Float> = 0.0;
-                var centerFactorY: Null<Float> = cast 0;
-                var rpSmooth2: Null<Bool> = null;
-                var rpParent2: h2d.Object = null;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                var glow: HSprite = new HSprite(this.level.slib, "alcoveEntranceGlow", 0, null);
-                if (rpParent2 != null) {
-                    rpParent2.addChild(glow);
-                }
-                var glowPivot: SpritePivot = glow.pivot;
-                glowPivot.centerFactorX = cast(centerFactorX, Float);
-                glowPivot.centerFactorY = cast(centerFactorY, Float);
-                glowPivot.usingFactor = true;
-                glowPivot.isUndefined = false;
-                if (rpSmooth2 != null) {
-                    glow.smooth = rpSmooth2;
-                }
+                var glow: HSprite = this.level.slib.h_get("alcoveEntranceGlow", 0.0, 0);
                 glow.x = posX;
                 glow.y = posY;
                 glow.blendMode = h2d.BlendMode.Add;
@@ -447,32 +426,7 @@ class Castle extends BiomeDisp {
                         var py: Int = (cy + 1) * 24;
                         t = super.addPixelTile(this.groupBackWallProps2, t, px, py, 524288, 966722, null, null, null, null);
                         if (t != null && specificJunkGlowName != null && specificJunkGlowName != "") {
-                            var frame2: Null<Int> = frame;
-                            var centerFactorX2: Null<Float> = cast 0;
-                            var centerFactorY2: Null<Float> = cast 1;
-                            var rpSmooth: Null<Bool> = null;
-                            var rpParent: h2d.Object = null;
-                            if (centerFactorY2 == null) {
-                                centerFactorY2 = 0.0;
-                            }
-                            if (centerFactorX2 == null) {
-                                centerFactorX2 = 0.0;
-                            }
-                            if (frame2 == null) {
-                                frame2 = 0;
-                            }
-                            var glow1: HSprite = new HSprite(this.level.slib, specificJunkGlowName, frame2, null);
-                            if (rpParent != null) {
-                                rpParent.addChild(glow1);
-                            }
-                            var glow1Pivot: SpritePivot = glow1.pivot;
-                            glow1Pivot.centerFactorX = cast(centerFactorX2, Float);
-                            glow1Pivot.centerFactorY = cast(centerFactorY2, Float);
-                            glow1Pivot.usingFactor = true;
-                            glow1Pivot.isUndefined = false;
-                            if (rpSmooth != null) {
-                                glow1.smooth = rpSmooth;
-                            }
+                            var glow1: HSprite = this.level.slib.h_get(specificJunkGlowName, frame, 0, 1);
                             glow1.x = px;
                             glow1.y = py;
                             glow1.blendMode = h2d.BlendMode.Add;
@@ -507,16 +461,7 @@ class Castle extends BiomeDisp {
             for (e in this.level.getEntities(en.inter.exit.BgDoor)) {
                 sbAlcovesTorches = this.sbAlcovesTorches;
                 tile = sbAlcovesTorches.tile;
-                if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                    sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-                }
-                fx = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, "fxExitDoor", 0);
-                fxPivot = fx.pivot;
-                fxPivot.centerFactorX = 0.0;
-                fxPivot.centerFactorY = 0.0;
-                fxPivot.usingFactor = true;
-                fxPivot.isUndefined = false;
-                fx.updateTile();
+                fx = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxExitDoor");
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -958,18 +903,7 @@ class Castle extends BiomeDisp {
                     var sbAlcovesTorches: HSpriteBatch;
                     sbAlcovesTorches = this.sbAlcovesTorches;
                     var group: String = "fxCandleAlcoveSmall" + _postFix + "_" + frame;
-                    if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                        sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-                    }
-                    var fx: HSpriteBE;
-                    fx = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, group, 0);
-                    var fxPivot: SpritePivot;
-                    fxPivot = fx.pivot;
-                    fxPivot.centerFactorX = 0.0;
-                    fxPivot.centerFactorY = 0.0;
-                    fxPivot.usingFactor = true;
-                    fxPivot.isUndefined = false;
-                    fx.updateTile();
+                    var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, group);
                     if (fx._animManager == null) {
                         fx._animManager = new AnimManager(fx);
                         if (fx.batch != null) {

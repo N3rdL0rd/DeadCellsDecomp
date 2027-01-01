@@ -55,28 +55,7 @@ class BrambleLigament {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var string: String = Std.string(ind);
             var str: String = "ligamentBramble" + string;
-            var n2: Null<Int> = 0;
-            var centerFactorX: Null<Float> = cast 0;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            if (sb.tile.isDisposed() && assetsGameElements.pages.length == 1) {
-                sb.tile.setTexture(assetsGameElements.pages[0].innerTex);
-            }
-            var e2: HSpriteBE = new HSpriteBE(sb, assetsGameElements, str, n2);
-            var ePivot: SpritePivot = e2.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            e2.updateTile();
+            var e2: HSpriteBE = assetsGameElements.hbe_get(sb, str, 0, 0, 0.5);
             e2.a = alpha;
             e2.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
             this.parts.push(e2);

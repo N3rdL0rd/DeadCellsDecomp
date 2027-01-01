@@ -61,44 +61,10 @@ class CliffCraneCage extends en.deco.Pendulum {
             flag = false;
         }
         if (flag) {
-            var __dcNp: h2d.Object = null;
-            var __dcNs: Null<Bool> = null;
-            var dcFrame2: Null<Int> = dcFrame;
-            if (dcFrame2 == null) {
-                dcFrame2 = 0;
-            }
-            var hSprite: HSprite = new HSprite(this._level.slib, dcName + "_noblood", dcFrame2);
-            if (__dcNp != null) {
-                __dcNp.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (__dcNs != null) {
-                hSprite.smooth = __dcNs;
-            }
+            var hSprite: HSprite = this._level.slib.h_get(dcName + "_noblood", dcFrame);
             this.dc = hSprite;
         } else {
-            var __dcNp: h2d.Object = null;
-            var __dcNs: Null<Bool> = null;
-            var dcFrame3: Null<Int> = dcFrame;
-            if (dcFrame3 == null) {
-                dcFrame3 = 0;
-            }
-            var hSprite2: HSprite = new HSprite(this._level.slib, dcName, dcFrame3);
-            if (__dcNp != null) {
-                __dcNp.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = 0.0;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (__dcNs != null) {
-                hSprite2.smooth = __dcNs;
-            }
+            var hSprite2: HSprite = this._level.slib.h_get(dcName, dcFrame);
             this.dc = hSprite2;
         }
         super.initGfx();
@@ -216,28 +182,7 @@ class CliffCraneCage extends en.deco.Pendulum {
                     sbChain = this.sbChain;
                     var idChain: String;
                     idChain = this.idChain;
-                    var centerFactorX: Null<Float>;
-                    centerFactorX = 0.5;
-                    var centerFactorY: Null<Float>;
-                    centerFactorY = cast 1;
-                    if (centerFactorY == null) {
-                        centerFactorY = 0.0;
-                    }
-                    if (centerFactorX == null) {
-                        centerFactorX = 0.0;
-                    }
-                    if (sbChain.tile.isDisposed() && slib.pages.length == 1) {
-                        sbChain.tile.setTexture(slib.pages[0].innerTex);
-                    }
-                    var hSpriteBE: HSpriteBE;
-                    hSpriteBE = new HSpriteBE(sbChain, slib, idChain, 0);
-                    var pivot: SpritePivot;
-                    pivot = hSpriteBE.pivot;
-                    pivot.centerFactorX = cast(centerFactorX, Float);
-                    pivot.centerFactorY = cast(centerFactorY, Float);
-                    pivot.usingFactor = true;
-                    pivot.isUndefined = false;
-                    hSpriteBE.updateTile();
+                    var hSpriteBE: HSpriteBE = slib.hbe_get(sbChain, idChain, 0.5, 1);
                     c = hSpriteBE;
                     this.chains.push(c);
                 }

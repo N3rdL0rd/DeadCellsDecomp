@@ -39,32 +39,7 @@ class Pointer extends Process {
         Pointer.ALL.push(this);
         this.e = e;
         this.timer = super.secToFrames(sec);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var root: h2d.Layers = this.root;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", n);
-        if (root != null) {
-            root.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("uiPointer", 0, 0, 0.5, this.root);
         this.arrow = hSprite;
         var value: Null<Float> = cast 1;
         var value2: Null<Float> = cast 0;

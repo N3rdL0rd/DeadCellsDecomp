@@ -113,32 +113,7 @@ class AnswerBox extends Process {
         this.tf = new Text(null, null, null);
         this.tf.set_text(str);
         this.root.addChildAt(this.tf, 1);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var parent: h2d.Object = null;
-        var smooth: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", n);
-        if (parent != null) {
-            parent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smooth != null) {
-            hSprite.smooth = smooth;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("uiArrow", 0, 0.5, 0.5);
         this.arrow = hSprite;
         this.arrow.set_visible(false);
         this.root.addChildAt(this.arrow, 2);

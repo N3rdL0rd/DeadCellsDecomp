@@ -219,16 +219,7 @@ class Mage360 extends en.Mob {
         }
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
-            fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "fxMagicOrb", 0);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "fxMagicOrb");
         if (hSpriteBE._animManager == null) {
             hSpriteBE._animManager = new AnimManager(hSpriteBE);
             if (hSpriteBE.batch != null) {
@@ -242,16 +233,7 @@ class Mage360 extends en.Mob {
         this.leftHandOrb = hSpriteBE;
         var assetsFx2: SpriteLib = Assets.fx;
         var fxMidAddSb2: HSpriteBatch = this._level.fx.midAddSb;
-        if (fxMidAddSb2.tile.isDisposed() && assetsFx2.pages.length == 1) {
-            fxMidAddSb2.tile.setTexture(assetsFx2.pages[0].innerTex);
-        }
-        var hSpriteBE2: HSpriteBE = new HSpriteBE(fxMidAddSb2, assetsFx2, "fxMagicOrb", 0);
-        var pivot3: SpritePivot = hSpriteBE2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        hSpriteBE2.updateTile();
+        var hSpriteBE2: HSpriteBE = assetsFx2.hbe_get(fxMidAddSb2, "fxMagicOrb");
         if (hSpriteBE2._animManager == null) {
             hSpriteBE2._animManager = new AnimManager(hSpriteBE2);
             if (hSpriteBE2.batch != null) {

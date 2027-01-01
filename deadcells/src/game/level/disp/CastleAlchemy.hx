@@ -177,24 +177,7 @@ class CastleAlchemy extends Castle {
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx: SpriteLib = Assets.fx;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (bgAddBatch.tile.isDisposed() && assetsFx.pages.length == 1) {
-            bgAddBatch.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx, "fxRadial", 0);
-        var bePivot: SpritePivot = be.pivot;
-        bePivot.centerFactorX = cast(centerFactorX, Float);
-        bePivot.centerFactorY = cast(centerFactorY, Float);
-        bePivot.usingFactor = true;
-        bePivot.isUndefined = false;
-        be.updateTile();
+        var be: HSpriteBE = assetsFx.hbe_get(bgAddBatch, "fxRadial", 0.5, 0.5);
         be.x = (xmin + xmax) * 24 * 0.5;
         be.y = ymin * 24;
         be.scaleX = (xmax - xmin) * 24 / be.t.width;
@@ -213,24 +196,7 @@ class CastleAlchemy extends Castle {
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
             for (i in 0...nrays) {
             var assetsFx3: SpriteLib = Assets.fx;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.0;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (bgAddBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                bgAddBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
-            }
-            var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx3, "fxGodray", 0);
-            var be1Pivot: SpritePivot = be.pivot;
-            be1Pivot.centerFactorX = cast(centerFactorX2, Float);
-            be1Pivot.centerFactorY = cast(centerFactorY2, Float);
-            be1Pivot.usingFactor = true;
-            be1Pivot.isUndefined = false;
-            be.updateTile();
+            var be: HSpriteBE = assetsFx3.hbe_get(bgAddBatch, "fxGodray", 0.5, 0.0);
             var rng2: Rand = this.rng;
             var seed2: Float = rng2.seed;
             var seed: Float = (seed2 * 16807.0) % 2147483647.0;
@@ -284,18 +250,7 @@ class CastleAlchemy extends Castle {
 
     public function addShelvesScroller(posX: Int, posY: Int, maxDelta: Int, name: String, roomX: Int, roomWidth: Int): { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; } {
         var tile: h2d.Tile = this.level.slib.getTile(name);
-        var sprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(this.level.slib, name, 0, null);
-        if (null != null) {
-            null.addChild(sprite);
-        }
-        var spritePivot: libs.heaps.slib.SpritePivot = sprite.pivot;
-        spritePivot.centerFactorX = 0.0;
-        spritePivot.centerFactorY = 0.0;
-        spritePivot.usingFactor = true;
-        spritePivot.isUndefined = false;
-        if (null != null) {
-            sprite.smooth = null;
-        }
+        var sprite: libs.heaps.slib.HSprite = this.level.slib.h_get(name);
         sprite.x = posX;
         sprite.y = posY;
         var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: libs.heaps.slib.HSprite; var xmin: Int; var ymin: Int; } = { xmin: posX, maxDelta: maxDelta, ymin: posY, sprite: sprite, roomX: roomX, roomWidth: roomWidth, delta: (0 : Float) };
@@ -474,18 +429,7 @@ class CastleAlchemy extends Castle {
                     var sbAlcovesTorches: HSpriteBatch;
                     sbAlcovesTorches = this.sbAlcovesTorches;
                     var group: String = 'fxCandle$tileName$tileNameSuffix${_postFix}_' + frame;
-                    if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                        sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-                    }
-                    var fx: HSpriteBE;
-                    fx = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, group, 0);
-                    var fxPivot: SpritePivot;
-                    fxPivot = fx.pivot;
-                    fxPivot.centerFactorX = 0.0;
-                    fxPivot.centerFactorY = 0.0;
-                    fxPivot.usingFactor = true;
-                    fxPivot.isUndefined = false;
-                    fx.updateTile();
+                    var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, group);
                     if (fx._animManager == null) {
                         fx._animManager = new AnimManager(fx);
                         if (fx.batch != null) {
@@ -524,37 +468,7 @@ class CastleAlchemy extends Castle {
                     super.addDecoLight(px + tile.width * 0.5, floorY - 24, "CastleAlcoveLight");
                 }
                 if (tileName == "Alcove") {
-                    var frame2: Null<Int>;
-                    frame2 = frame;
-                    var centerFactorX: Null<Float>;
-                    centerFactorX = 0.0;
-                    var centerFactorY: Null<Float>;
-                    centerFactorY = cast 1;
-                    var rtSpriteSmooth: Null<Bool> = null;
-                    var rtSpriteParent: h2d.Object = null;
-                    if (centerFactorY == null) {
-                        centerFactorY = 0.0;
-                    }
-                    if (centerFactorX == null) {
-                        centerFactorX = 0.0;
-                    }
-                    if (frame2 == null) {
-                        frame2 = 0;
-                    }
-                    var glow: HSprite;
-                    glow = new HSprite(this.level.slib, "alcoveGlow" + _postFix, frame2);
-                    if (rtSpriteParent != null) {
-                        rtSpriteParent.addChild(glow);
-                    }
-                    var glowPivot: SpritePivot;
-                    glowPivot = glow.pivot;
-                    glowPivot.centerFactorX = cast(centerFactorX, Float);
-                    glowPivot.centerFactorY = cast(centerFactorY, Float);
-                    glowPivot.usingFactor = true;
-                    glowPivot.isUndefined = false;
-                    if (rtSpriteSmooth != null) {
-                        glow.smooth = rtSpriteSmooth;
-                    }
+                    var glow: HSprite = this.level.slib.h_get("alcoveGlow" + _postFix, frame, 0.0, 1);
                     glow.x = px;
                     glow.y = floorY;
                     glow.blendMode = h2d.BlendMode.Add;

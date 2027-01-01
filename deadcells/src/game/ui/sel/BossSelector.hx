@@ -196,20 +196,7 @@ class BossSelector extends GridSelector {
             curSection = this.addOrderListSection(curSection);
             curSectionIndex = entryIndex;
         } else {
-            var arrowSmooth: Null<Bool> = null;
-            var arrowParent: h2d.Object = null;
-            var arrow: HSprite = new HSprite(Assets.ui, "listArrowDownOff", 0, null);
-            if (arrowParent != null) {
-                arrowParent.addChild(arrow);
-            }
-            var arrowPivot: SpritePivot = arrow.pivot;
-            arrowPivot.centerFactorX = 0.0;
-            arrowPivot.centerFactorY = 0.0;
-            arrowPivot.usingFactor = true;
-            arrowPivot.isUndefined = false;
-            if (arrowSmooth != null) {
-                arrow.smooth = arrowSmooth;
-            }
+            var arrow: HSprite = Assets.ui.h_get("listArrowDownOff");
             var arrowScale: Float = 0.3 * this.get_pixelScale();
             arrow.scaleX = arrowScale;
             arrow.scaleY = arrowScale;
@@ -281,20 +268,7 @@ class BossSelector extends GridSelector {
     }
 
     public function getBossSpr(i: Int, modified: Bool = false): HSprite {
-        var zzSmooth: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        var boss: HSprite = new HSprite(Assets.ui, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}', 0, null);
-        if (zzParent != null) {
-            zzParent.addChild(boss);
-        }
-        var bossPivot: SpritePivot = boss.pivot;
-        bossPivot.centerFactorX = 0.0;
-        bossPivot.centerFactorY = 0.0;
-        bossPivot.usingFactor = true;
-        bossPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            boss.smooth = zzSmooth;
-        }
+        var boss: HSprite = Assets.ui.h_get('iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}');
         boss.name = "bossSpr";
         return boss;
     }

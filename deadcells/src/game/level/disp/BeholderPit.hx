@@ -65,28 +65,7 @@ class BeholderPit extends BiomeDisp {
                     case "CemBuilding":
                         {
                         var dpRoomWallsBg: Int = Const.DP_ROOM_WALLS_BG;
-                        var centerFactorX: Null<Float> = 0.0;
-                        var centerFactorY: Null<Float> = 1.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY == null) {
-                            centerFactorY = 0.0;
-                        }
-                        if (centerFactorX == null) {
-                            centerFactorX = 0.0;
-                        }
-                        var hSprite: HSprite = new HSprite(rpOwner.level.slib, "buildingTop", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite);
-                        }
-                        var pivot2: SpritePivot = hSprite.pivot;
-                        pivot2.centerFactorX = cast(centerFactorX, Float);
-                        pivot2.centerFactorY = cast(centerFactorY, Float);
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite.smooth = __dcNs;
-                        }
+                        var hSprite: HSprite = rpOwner.level.slib.h_get("buildingTop", 0.0, 1.0);
                         hSprite.blendMode = h2d.BlendMode.None;
                         hSprite.x = mcx * 24;
                         hSprite.y = mcy * 24;
@@ -100,28 +79,7 @@ class BeholderPit extends BiomeDisp {
                         }
                         {
                         var dpRoomWallsBg2: Int = Const.DP_ROOM_WALLS_BG;
-                        var centerFactorX2: Null<Float> = 0.0;
-                        var centerFactorY2: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY2 == null) {
-                            centerFactorY2 = 0.0;
-                        }
-                        if (centerFactorX2 == null) {
-                            centerFactorX2 = 0.0;
-                        }
-                        var hSprite2: HSprite = new HSprite(rpOwner.level.slib, "buildingBot", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite2);
-                        }
-                        var pivot3: SpritePivot = hSprite2.pivot;
-                        pivot3.centerFactorX = cast(centerFactorX2, Float);
-                        pivot3.centerFactorY = cast(centerFactorY2, Float);
-                        pivot3.usingFactor = true;
-                        pivot3.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite2.smooth = __dcNs;
-                        }
+                        var hSprite2: HSprite = rpOwner.level.slib.h_get("buildingBot", 0.0, 0.0);
                         hSprite2.blendMode = h2d.BlendMode.None;
                         hSprite2.x = mcx * 24;
                         hSprite2.y = mcy * 24;
@@ -135,28 +93,7 @@ class BeholderPit extends BiomeDisp {
                         }
                         var x: Int = Std.int((mcx + m.width - 14.5) * 24.0);
                         var dpRoomWallsBg3: Int = Const.DP_ROOM_WALLS_BG;
-                        var centerFactorX3: Null<Float> = 1.0;
-                        var centerFactorY3: Null<Float> = 1.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY3 == null) {
-                            centerFactorY3 = 0.0;
-                        }
-                        if (centerFactorX3 == null) {
-                            centerFactorX3 = 0.0;
-                        }
-                        var e: HSprite = new HSprite(rpOwner.level.slib, "buildingTop", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(e);
-                        }
-                        var ePivot: SpritePivot = e.pivot;
-                        ePivot.centerFactorX = cast(centerFactorX3, Float);
-                        ePivot.centerFactorY = cast(centerFactorY3, Float);
-                        ePivot.usingFactor = true;
-                        ePivot.isUndefined = false;
-                        if (__dcNs != null) {
-                            e.smooth = __dcNs;
-                        }
+                        var e: HSprite = rpOwner.level.slib.h_get("buildingTop", 1.0, 1.0);
                         e.blendMode = h2d.BlendMode.None;
                         e.x = x;
                         e.y = mcy * 24;
@@ -171,28 +108,7 @@ class BeholderPit extends BiomeDisp {
                         (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
                     var x2 = Std.int(((mcx + m.width - 5) * 24 : Float));
                         var dpRoomWallsBg4: Int = Const.DP_ROOM_WALLS_BG;
-                        var centerFactorX4: Null<Float> = 1.0;
-                        var centerFactorY4: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY4 == null) {
-                            centerFactorY4 = 0.0;
-                        }
-                        if (centerFactorX4 == null) {
-                            centerFactorX4 = 0.0;
-                        }
-                        e = new HSprite(rpOwner.level.slib, "buildingBot", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(e);
-                        }
-                        var ePivot2: SpritePivot = e.pivot;
-                        ePivot2.centerFactorX = cast(centerFactorX4, Float);
-                        ePivot2.centerFactorY = cast(centerFactorY4, Float);
-                        ePivot2.usingFactor = true;
-                        ePivot2.isUndefined = false;
-                        if (__dcNs != null) {
-                            e.smooth = __dcNs;
-                        }
+                        e = rpOwner.level.slib.h_get("buildingBot", 1.0, 0.0);
                         e.blendMode = h2d.BlendMode.None;
                         e.x = x2;
                         e.y = mcy * 24;
@@ -205,28 +121,7 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.sprites.push(e);
                         e.scaleX = -1.0;
                         (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
-                        var centerFactorX5: Null<Float> = 0.5;
-                        var centerFactorY5: Null<Float> = 1.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY5 == null) {
-                            centerFactorY5 = 0.0;
-                        }
-                        if (centerFactorX5 == null) {
-                            centerFactorX5 = 0.0;
-                        }
-                        e = new HSprite(this.level.slib, "buildingInterior", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(e);
-                        }
-                        var ePivot3: SpritePivot = e.pivot;
-                        ePivot3.centerFactorX = cast(centerFactorX5, Float);
-                        ePivot3.centerFactorY = cast(centerFactorY5, Float);
-                        ePivot3.usingFactor = true;
-                        ePivot3.isUndefined = false;
-                        if (__dcNs != null) {
-                            e.smooth = __dcNs;
-                        }
+                        e = this.level.slib.h_get("buildingInterior", 0.5, 1.0);
                         e.blendMode = h2d.BlendMode.None;
                         var x3: Float = Std.int((mcx + m.width * 0.5) * 24.0);
                         e.x = x3;
@@ -240,28 +135,7 @@ class BeholderPit extends BiomeDisp {
                     super.addCauldronBrasero(Std.int((mcx + m.width * 0.5 + 5.0) * 24.0), (mcy + m.height) * 24);
                     case "botLeft":
                         var dpRoomWalls: Int = Const.DP_ROOM_WALLS;
-                        var centerFactorX6: Null<Float> = 0.0;
-                        var centerFactorY6: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY6 == null) {
-                            centerFactorY6 = 0.0;
-                        }
-                        if (centerFactorX6 == null) {
-                            centerFactorX6 = 0.0;
-                        }
-                        var hSprite3: HSprite = new HSprite(rpOwner.level.slib, "botLeft", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite3);
-                        }
-                        var pivot4: SpritePivot = hSprite3.pivot;
-                        pivot4.centerFactorX = cast(centerFactorX6, Float);
-                        pivot4.centerFactorY = cast(centerFactorY6, Float);
-                        pivot4.usingFactor = true;
-                        pivot4.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite3.smooth = __dcNs;
-                        }
+                        var hSprite3: HSprite = rpOwner.level.slib.h_get("botLeft", 0.0, 0.0);
                         hSprite3.blendMode = h2d.BlendMode.None;
                         hSprite3.x = mcx * 24;
                         hSprite3.y = mcy * 24;
@@ -272,28 +146,7 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.sprites.push(hSprite3);
                     case "botRight":
                         var dpRoomWalls2: Int = Const.DP_ROOM_WALLS;
-                        var centerFactorX7: Null<Float> = 0.0;
-                        var centerFactorY7: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY7 == null) {
-                            centerFactorY7 = 0.0;
-                        }
-                        if (centerFactorX7 == null) {
-                            centerFactorX7 = 0.0;
-                        }
-                        var hSprite4: HSprite = new HSprite(rpOwner.level.slib, "botRight", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite4);
-                        }
-                        var pivot5: SpritePivot = hSprite4.pivot;
-                        pivot5.centerFactorX = cast(centerFactorX7, Float);
-                        pivot5.centerFactorY = cast(centerFactorY7, Float);
-                        pivot5.usingFactor = true;
-                        pivot5.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite4.smooth = __dcNs;
-                        }
+                        var hSprite4: HSprite = rpOwner.level.slib.h_get("botRight", 0.0, 0.0);
                         hSprite4.blendMode = h2d.BlendMode.None;
                         hSprite4.x = mcx * 24;
                         hSprite4.y = mcy * 24;
@@ -304,28 +157,7 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.sprites.push(hSprite4);
                     case "fluid":
                         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
-                        var centerFactorX8: Null<Float> = 0.0;
-                        var centerFactorY8: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY8 == null) {
-                            centerFactorY8 = 0.0;
-                        }
-                        if (centerFactorX8 == null) {
-                            centerFactorX8 = 0.0;
-                        }
-                        var hSprite5: HSprite = new HSprite(rpOwner.level.slib, "fluid", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite5);
-                        }
-                        var pivot6: SpritePivot = hSprite5.pivot;
-                        pivot6.centerFactorX = cast(centerFactorX8, Float);
-                        pivot6.centerFactorY = cast(centerFactorY8, Float);
-                        pivot6.usingFactor = true;
-                        pivot6.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite5.smooth = __dcNs;
-                        }
+                        var hSprite5: HSprite = rpOwner.level.slib.h_get("fluid", 0.0, 0.0);
                         hSprite5.blendMode = h2d.BlendMode.None;
                         hSprite5.x = mcx * 24;
                         hSprite5.y = mcy * 24;
@@ -336,28 +168,7 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.sprites.push(hSprite5);
                     case "mid":
                         var dpRoomWalls3: Int = Const.DP_ROOM_WALLS;
-                        var centerFactorX9: Null<Float> = 0.0;
-                        var centerFactorY9: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY9 == null) {
-                            centerFactorY9 = 0.0;
-                        }
-                        if (centerFactorX9 == null) {
-                            centerFactorX9 = 0.0;
-                        }
-                        var hSprite6: HSprite = new HSprite(rpOwner.level.slib, "mid", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite6);
-                        }
-                        var pivot7: SpritePivot = hSprite6.pivot;
-                        pivot7.centerFactorX = cast(centerFactorX9, Float);
-                        pivot7.centerFactorY = cast(centerFactorY9, Float);
-                        pivot7.usingFactor = true;
-                        pivot7.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite6.smooth = __dcNs;
-                        }
+                        var hSprite6: HSprite = rpOwner.level.slib.h_get("mid", 0.0, 0.0);
                         hSprite6.blendMode = h2d.BlendMode.None;
                         hSprite6.x = mcx * 24;
                         hSprite6.y = mcy * 24;
@@ -368,28 +179,7 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.sprites.push(hSprite6);
                     case "topLeft":
                         var dpRoomWalls4: Int = Const.DP_ROOM_WALLS;
-                        var centerFactorX10: Null<Float> = 0.0;
-                        var centerFactorY10: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY10 == null) {
-                            centerFactorY10 = 0.0;
-                        }
-                        if (centerFactorX10 == null) {
-                            centerFactorX10 = 0.0;
-                        }
-                        var hSprite7: HSprite = new HSprite(rpOwner.level.slib, "topLeft", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite7);
-                        }
-                        var pivot8: SpritePivot = hSprite7.pivot;
-                        pivot8.centerFactorX = cast(centerFactorX10, Float);
-                        pivot8.centerFactorY = cast(centerFactorY10, Float);
-                        pivot8.usingFactor = true;
-                        pivot8.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite7.smooth = __dcNs;
-                        }
+                        var hSprite7: HSprite = rpOwner.level.slib.h_get("topLeft", 0.0, 0.0);
                         hSprite7.blendMode = h2d.BlendMode.None;
                         hSprite7.x = mcx * 24;
                         hSprite7.y = mcy * 24;
@@ -400,28 +190,7 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.sprites.push(hSprite7);
                     case "topRight":
                         var dpRoomWalls5: Int = Const.DP_ROOM_WALLS;
-                        var centerFactorX11: Null<Float> = 0.0;
-                        var centerFactorY11: Null<Float> = 0.0;
-                    var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object> = null;
-                        if (centerFactorY11 == null) {
-                            centerFactorY11 = 0.0;
-                        }
-                        if (centerFactorX11 == null) {
-                            centerFactorX11 = 0.0;
-                        }
-                        var hSprite8: HSprite = new HSprite(rpOwner.level.slib, "topRight", 0, null);
-                        if (__dcNp != null) {
-                            __dcNp.addChild(hSprite8);
-                        }
-                        var pivot9: SpritePivot = hSprite8.pivot;
-                        pivot9.centerFactorX = cast(centerFactorX11, Float);
-                        pivot9.centerFactorY = cast(centerFactorY11, Float);
-                        pivot9.usingFactor = true;
-                        pivot9.isUndefined = false;
-                        if (__dcNs != null) {
-                            hSprite8.smooth = __dcNs;
-                        }
+                        var hSprite8: HSprite = rpOwner.level.slib.h_get("topRight", 0.0, 0.0);
                         hSprite8.blendMode = h2d.BlendMode.None;
                         hSprite8.x = mcx * 24;
                         hSprite8.y = mcy * 24;
@@ -483,16 +252,7 @@ class BeholderPit extends BiomeDisp {
         if (fxLevelCandle != null && frame > 1) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var group: String = "fxCandlePillar_" + frame;
-            if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-            }
-            var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, group, 0);
-            var fxPivot: SpritePivot = fx.pivot;
-            fxPivot.centerFactorX = 0.0;
-            fxPivot.centerFactorY = 0.0;
-            fxPivot.usingFactor = true;
-            fxPivot.isUndefined = false;
-            fx.updateTile();
+            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, group);
             if (fx._animManager == null) {
                 fx._animManager = new AnimManager(fx);
                 if (fx.batch != null) {
@@ -542,16 +302,7 @@ class BeholderPit extends BiomeDisp {
         super.addPixelTile(this.groupBackWallProps, t, px, py, 786432, null, null, null, null, null);
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
-            if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-            }
-            var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, "fxCandleVault", 0);
-            var fxPivot: SpritePivot = fx.pivot;
-            fxPivot.centerFactorX = 0.0;
-            fxPivot.centerFactorY = 0.0;
-            fxPivot.usingFactor = true;
-            fxPivot.isUndefined = false;
-            fx.updateTile();
+            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxCandleVault");
             if (fx._animManager == null) {
                 fx._animManager = new AnimManager(fx);
                 if (fx.batch != null) {
@@ -699,18 +450,7 @@ class BeholderPit extends BiomeDisp {
             if (fxLevelCandle != null) {
                 var sbAlcovesTorches: HSpriteBatch;
                 sbAlcovesTorches = this.sbAlcovesTorches;
-                if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                    sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-                }
-                var fx: HSpriteBE;
-                fx = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, "fxCandleBones", 0);
-                var fxPivot: SpritePivot;
-                fxPivot = fx.pivot;
-                fxPivot.centerFactorX = 0.0;
-                fxPivot.centerFactorY = 0.0;
-                fxPivot.usingFactor = true;
-                fxPivot.isUndefined = false;
-                fx.updateTile();
+                var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxCandleBones");
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {

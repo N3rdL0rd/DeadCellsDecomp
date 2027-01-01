@@ -45,35 +45,7 @@ class GroundSaw extends en.Active {
         sprPivot.isUndefined = false;
         this.sawSprites = ([] : Array<HSprite>);
         for (s in this.saws) {
-            var n: Null<Int>;
-            n = 0;
-            var centerFactorX: Null<Float>;
-            centerFactorX = 0.5;
-            var centerFactorY: Null<Float>;
-            centerFactorY = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(Assets.gameElements, "saw", n);
-            if (null != null) {
-                null.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
-            }
+            var e: HSprite = Assets.gameElements.h_get("saw", 0, 0.5, 0.5);
             this.sawSprites.push(e);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             var sS: Float;

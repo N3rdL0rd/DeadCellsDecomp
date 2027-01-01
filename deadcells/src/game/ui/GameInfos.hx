@@ -43,28 +43,7 @@ class GameInfos extends Process {
         this.root.addChildAt(this.mainFlow, 1);
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.root.addChildAt(this.boxScroller, 1);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5);
         this.sliderScroller = hSprite;
         this.root.addChildAt(this.sliderScroller, 1);
         if (pr.Game.ME.data.cgData != null || pr.Game.ME.data._twitchMode) {
@@ -92,20 +71,7 @@ class GameInfos extends Process {
                 var user: User = pr.Game.ME.user;
                 var text: Text = Assets.makeText(Lang.t._("Modificateurs Gameplay"), null, true, this.fGameplayMod);
                 this.fGameplayMod.getProperties(text).paddingLeft = (Std.int(this.get_pixelScale() * 2.0));
-                var zzSmooth1: Null<Bool> = null;
-                var arg0FGameplayMod4: h2d.Object = this.fGameplayMod;
-                var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                if (arg0FGameplayMod4 != null) {
-                    arg0FGameplayMod4.addChild(line);
-                }
-                var linePivot: SpritePivot = line.pivot;
-                linePivot.centerFactorX = 0.0;
-                linePivot.centerFactorY = 0.0;
-                linePivot.usingFactor = true;
-                linePivot.isUndefined = false;
-                if (zzSmooth1 != null) {
-                    line.smooth = zzSmooth1;
-                }
+                var line: HSprite = Assets.ui.h_get("walterWhite", this.fGameplayMod);
                 var alphaKey = "co_alphaLine";     var v02: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + alphaKey;
@@ -141,20 +107,7 @@ class GameInfos extends Process {
         this.fBlueprint.padTop = cast 5;
         this.mainFlow.addChild(this.fBlueprint);
         var bpText: Text = Assets.makeText(Lang.t._("Schémas"), null, true, this.fBlueprint);
-        var zzSmooth2: Null<Bool> = null;
-        var fBlueprint2: h2d.Object = this.fBlueprint;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fBlueprint2 != null) {
-            fBlueprint2.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite2.smooth = zzSmooth2;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fBlueprint);
         var line: HSprite = hSprite2;
         var alphaKey = "co_alphaLine";     var v03: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
@@ -357,20 +310,7 @@ class GameInfos extends Process {
                 }
                 var text: Text = Assets.makeText(text2, null, true, this.fBossCell);
                 this.fBossCell.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
-                var zzSmooth4: Null<Bool> = null;
-                var arg0FBossCell4: h2d.Object = this.fBossCell;
-                var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                if (arg0FBossCell4 != null) {
-                    arg0FBossCell4.addChild(line);
-                }
-                var linePivot: SpritePivot = line.pivot;
-                linePivot.centerFactorX = 0.0;
-                linePivot.centerFactorY = 0.0;
-                linePivot.usingFactor = true;
-                linePivot.isUndefined = false;
-                if (zzSmooth4 != null) {
-                    line.smooth = zzSmooth4;
-                }
+                var line: HSprite = Assets.ui.h_get("walterWhite", this.fBossCell);
                 var alphaKey = "co_alphaLine";     var v02: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + alphaKey;
@@ -672,20 +612,7 @@ class GameInfos extends Process {
                 var user: User = pr.Game.ME.user;
                 var text: Text = Assets.makeText(Lang.t._("Niveau d'infection au Malaise : ::level::",{ level: pr.Game.ME.data.infectionTier }), null, true, this.fInfection);
                 this.fInfection.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
-                var zzSmooth5: Null<Bool> = null;
-                var arg0FInfection4: h2d.Object = this.fInfection;
-                var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                if (arg0FInfection4 != null) {
-                    arg0FInfection4.addChild(line);
-                }
-                var linePivot: SpritePivot = line.pivot;
-                linePivot.centerFactorX = 0.0;
-                linePivot.centerFactorY = 0.0;
-                linePivot.usingFactor = true;
-                linePivot.isUndefined = false;
-                if (zzSmooth5 != null) {
-                    line.smooth = zzSmooth5;
-                }
+                var line: HSprite = Assets.ui.h_get("walterWhite", this.fInfection);
                 var alphaKey = "co_alphaLine";     var v02: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + alphaKey;

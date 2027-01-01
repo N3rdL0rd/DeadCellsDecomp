@@ -159,62 +159,12 @@ class ZDoor extends en.Interactive {
         super.initSprite(this._level.slib, tname, 0.5, cast 1, this.backLayer, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var smooth121: Null<Bool> = null;
-        var parent121: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", n);
-        if (parent121 != null) {
-            parent121.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (smooth121 != null) {
-            hSprite.smooth = smooth121;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("uiPointer", 0, 0.5, 0.5);
         this.arrow = hSprite;
         this._level.scroller.addChildAt(this.arrow, Const.DP_ROOM_FRONT);
         var cid: String = this.getClueIconId(false);
         if (cid != null) {
-            var n2: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.5;
-            var smooth46: Null<Bool> = null;
-            var parent46: h2d.Object = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var hSprite2: HSprite = new HSprite(Assets.gameElements, cid, n2);
-            if (parent46 != null) {
-                parent46.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(centerFactorX2, Float);
-            pivot3.centerFactorY = cast(centerFactorY2, Float);
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (smooth46 != null) {
-                hSprite2.smooth = smooth46;
-            }
+            var hSprite2: HSprite = Assets.gameElements.h_get(cid, 0, 0.5, 0.5);
             this.clueIcon = hSprite2;
             this._level.scroller.addChildAt(this.clueIcon, Const.DP_ROOM_BACK);
             this.clueIcon.alpha = 0.4;

@@ -382,28 +382,7 @@ class AncientTemple extends BiomeDisp {
         var l: PointLight = super.addDecoLight(px2, py2, "Torch");
         var assetsFx: SpriteLib = Assets.fx;
         var sbAddProps: HSpriteBatch = this.sbAddProps;
-        var n5: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-            sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var fx: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, "torchATFxBlue", n5);
-        var pivot: SpritePivot = fx.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        fx.updateTile();
+        var fx: HSpriteBE = assetsFx.hbe_get(sbAddProps, "torchATFxBlue", 0, 0.5, 0.5);
         fx.x = px2;
         fx.y = py2;
         fx.a = 0.5;
@@ -463,24 +442,7 @@ class AncientTemple extends BiomeDisp {
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx2: SpriteLib = Assets.fx;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (bgAddBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
-            bgAddBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
-        }
-        var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx2, "fxRadial", 0);
-        var bePivot: SpritePivot = be.pivot;
-        bePivot.centerFactorX = cast(centerFactorX, Float);
-        bePivot.centerFactorY = cast(centerFactorY, Float);
-        bePivot.usingFactor = true;
-        bePivot.isUndefined = false;
-        be.updateTile();
+        var be: HSpriteBE = assetsFx2.hbe_get(bgAddBatch, "fxRadial", 0.5, 0.5);
         be.x = (xmin + xmax) * 24 * 0.5;
         be.y = ymin * 24;
         be.scaleX = (xmax - xmin) * 24 / be.t.width;
@@ -496,24 +458,7 @@ class AncientTemple extends BiomeDisp {
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
         for (i in 0...nrays) {
             var assetsFx3: SpriteLib = Assets.fx;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.0;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (bgAddBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                bgAddBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
-            }
-            var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx3, "fxGodray", 0);
-            var be1Pivot: SpritePivot = be.pivot;
-            be1Pivot.centerFactorX = cast(centerFactorX2, Float);
-            be1Pivot.centerFactorY = cast(centerFactorY2, Float);
-            be1Pivot.usingFactor = true;
-            be1Pivot.isUndefined = false;
-            be.updateTile();
+            var be: HSpriteBE = assetsFx3.hbe_get(bgAddBatch, "fxGodray", 0.5, 0.0);
             var rng2: Rand = this.rng;
             var cx: Float = (xmin : Float) + rng2.rand() * ((xmax : Float) - (xmin : Float));
             var rng3: Rand = this.rng;

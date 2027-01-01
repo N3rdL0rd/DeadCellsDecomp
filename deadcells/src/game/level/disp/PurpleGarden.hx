@@ -528,56 +528,14 @@ class PurpleGarden extends BiomeDisp {
             if (tileName == "windowC") {
                 levelSlib2 = this.level.slib;
                 arg0SbGodRays2 = this.sbGodRays;
-                n = 0;
-                centerFactorX = cast 1;
-                centerFactorY = cast 0;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (n == null) {
-                    n = 0;
-                }
-                if (arg0SbGodRays2.tile.isDisposed() && levelSlib2.pages.length == 1) {
-                    arg0SbGodRays2.tile.setTexture(levelSlib2.pages[0].innerTex);
-                }
-                hSpriteBE = new HSpriteBE(arg0SbGodRays2, levelSlib2, "castleWindowGlow_b", n);
-                pivot = hSpriteBE.pivot;
-                pivot.centerFactorX = cast(centerFactorX, Float);
-                pivot.centerFactorY = cast(centerFactorY, Float);
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                hSpriteBE.updateTile();
+                hSpriteBE = levelSlib2.hbe_get(arg0SbGodRays2, "castleWindowGlow_b", 0, 1, 0);
                 hSpriteBE.x = pixelPosX + wid - 14;
                 hSpriteBE.y = pixelPosY - hei + 18;
             }
         } else {
             var levelSlib: SpriteLib = this.level.slib;
             var arg0SbGodRays: HSpriteBatch = this.sbGodRays;
-            var n2: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = cast 1;
-            var centerFactorY2: Null<Float> = cast 0;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            if (arg0SbGodRays.tile.isDisposed() && levelSlib.pages.length == 1) {
-                arg0SbGodRays.tile.setTexture(levelSlib.pages[0].innerTex);
-            }
-            var godRay: HSpriteBE = new HSpriteBE(arg0SbGodRays, levelSlib, "castleWindowGlow", n2);
-            var godRayPivot: SpritePivot = godRay.pivot;
-            godRayPivot.centerFactorX = cast(centerFactorX2, Float);
-            godRayPivot.centerFactorY = cast(centerFactorY2, Float);
-            godRayPivot.usingFactor = true;
-            godRayPivot.isUndefined = false;
-            godRay.updateTile();
+            var godRay: HSpriteBE = levelSlib.hbe_get(arg0SbGodRays, "castleWindowGlow", 0, 1, 0);
             godRay.x = pixelPosX + wid;
             godRay.y = pixelPosY - hei + 33;
         }

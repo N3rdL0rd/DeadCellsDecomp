@@ -803,26 +803,7 @@ class Pitcher extends en.Mob {
 
     public function updateHardyLaunch(forced: Bool = false): Void {
         if (this.hardyShield == null) {
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "hardyShield", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = Assets.gameElements.h_get("hardyShield", 0.5, 0.5);
             this.hardyShield = hSprite;
             this.hardyShield.set_visible(false);
             this._level.scroller.addChildAt(this.hardyShield, this.curLayer);
@@ -835,26 +816,7 @@ class Pitcher extends en.Mob {
 
     public function updateRockLaunch(forced: Bool = false): Void {
         if (this.rockSprite == null) {
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "groundPart0", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = Assets.gameElements.h_get("groundPart0", 0.5, 0.5);
             this.rockSprite = hSprite;
             this.rockSprite.set_visible(false);
             this._level.scroller.addChildAt(this.rockSprite, this.curLayer);

@@ -26,18 +26,7 @@ class SuspendedLight extends en.deco.SuspendedCage {
         super.initGfx();
         this.m_Light = this._level.lDisp.addDecoLight(this.posX, this.posY, this.m_LightKind);
         if (this.glowName != null) {
-            var hSprite: HSprite = new HSprite(this._level.slib, this.glowName, 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
-            }
+            var hSprite: HSprite = this._level.slib.h_get(this.glowName);
             this.glowSprite = hSprite;
             var glowSpritePivot: SpritePivot = this.glowSprite.pivot;
             glowSpritePivot.centerFactorX = 0.5;

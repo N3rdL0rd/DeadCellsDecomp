@@ -324,32 +324,7 @@ class Grenade extends Entity {
         if (this.destroyed) {
             return;
         }
-        var frame: Null<Int> = this.spr.frame;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var rtSpriteSmooth: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (frame == null) {
-            frame = 0;
-        }
-        var s: HSprite = new HSprite(this.spr.lib, this.spr.groupName, frame);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(s);
-        }
-        var sPivot: SpritePivot = s.pivot;
-        sPivot.centerFactorX = cast(centerFactorX, Float);
-        sPivot.centerFactorY = cast(centerFactorY, Float);
-        sPivot.usingFactor = true;
-        sPivot.isUndefined = false;
-        if (rtSpriteSmooth != null) {
-            s.smooth = rtSpriteSmooth;
-        }
+        var s: HSprite = this.spr.lib.h_get(this.spr.groupName, this.spr.frame, 0.5, 0.5);
         this._level.scroller.addChildAt(s, Const.DP_FOREGROUND);
         s.x = this.spr.x;
         s.y = this.spr.y;

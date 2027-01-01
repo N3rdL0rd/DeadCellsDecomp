@@ -72,32 +72,7 @@ class BossRushDoor extends en.Interactive {
         var slib: SpriteLib = this._level.slib;
         var zero: Int = 0;
         if (glowSpriteName != null && zero >= 0 && slib.groups.exists(glowSpriteName) && (slib.groups.get(glowSpriteName) : LibGroup).frames.length > zero) {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = cast 1;
-            var rtSpriteSmooth49: Null<Bool> = null;
-            var spr: h2d.Object = this.spr;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(this._level.slib, glowSpriteName, n);
-            if (spr != null) {
-                spr.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(centerFactorX, Float);
-            pivot2.centerFactorY = cast(centerFactorY, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rtSpriteSmooth49 != null) {
-                hSprite.smooth = rtSpriteSmooth49;
-            }
+            var hSprite: HSprite = this._level.slib.h_get(glowSpriteName, 0, 0.5, 1, this.spr);
             this.glowSprite = hSprite;
         }
         var bossRushType3: String = this.bossRushType;
@@ -129,28 +104,7 @@ class BossRushDoor extends en.Interactive {
         super.setGlowColor(this.glowColor, null, null, null);
         var assetsFx: SpriteLib = Assets.fx;
         var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 1.0;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-            lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorLight", n2);
-        var pivot3: SpritePivot = hSpriteBE.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitDoorLight", 0, 0.5, 1.0);
         this.gadd = hSpriteBE;
         var gadd2: HSpriteBE = this.gadd;
         gadd2.x = (this.cx + this.xr) * 24.0;
@@ -167,28 +121,7 @@ class BossRushDoor extends en.Interactive {
             gadd3.b = libs.MLib.round(blue + (((glowColor & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
         }
         this.gadd.a = 1.0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 1;
-        var rtSpriteSmooth138: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.common, "exitGrid", 0);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rtSpriteSmooth138 != null) {
-            hSprite2.smooth = rtSpriteSmooth138;
-        }
+        var hSprite2: HSprite = Assets.common.h_get("exitGrid", 0.5, 1);
         this.grid = hSprite2;
         this._level.scroller.addChildAt(this.grid, layer);
         this.grid.blendMode = h2d.BlendMode.None;

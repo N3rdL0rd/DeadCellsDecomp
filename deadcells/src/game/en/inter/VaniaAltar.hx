@@ -54,26 +54,7 @@ class VaniaAltar extends en.inter.ItemAltar {
         }
         this.isEnabled = false;
         super.removeAllLights(false);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "vaniaAltar", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("vaniaAltar", 0.5, 1);
         this.off = hSprite;
         this._level.scroller.addChildAt(this.off, this.curLayer);
         var offNrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));

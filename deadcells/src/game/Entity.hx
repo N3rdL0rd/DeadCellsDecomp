@@ -2712,18 +2712,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         assetsGameElements = Assets.gameElements;
                         var sbUi2: HSpriteBatch;
                         sbUi2 = this._level.sbUi;
-                        if (sbUi2.tile.isDisposed() && assetsGameElements.pages.length == 1) {
-                            sbUi2.tile.setTexture(assetsGameElements.pages[0].innerTex);
-                        }
-                        var hSpriteBE: HSpriteBE;
-                        hSpriteBE = new HSpriteBE(sbUi2, assetsGameElements, iconName, 0);
-                        var pivot2: SpritePivot;
-                        pivot2 = hSpriteBE.pivot;
-                        pivot2.centerFactorX = 0.0;
-                        pivot2.centerFactorY = 0.0;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                        hSpriteBE.updateTile();
+                        var hSpriteBE: HSpriteBE = assetsGameElements.hbe_get(sbUi2, iconName);
                         if (hSpriteBE._animManager == null) {
                             hSpriteBE._animManager = new AnimManager(hSpriteBE);
                             if (hSpriteBE.batch != null) {
@@ -2772,18 +2761,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             sbUi4 = this._level.sbUi;
             var tile: h2d.Tile;
             tile = sbUi4.tile;
-            if (sbUi4.tile.isDisposed() && assetsGameElements3.pages.length == 1) {
-                sbUi4.tile.setTexture(assetsGameElements3.pages[0].innerTex);
-            }
-            var hSpriteBE2: HSpriteBE;
-            hSpriteBE2 = new HSpriteBE(sbUi4, assetsGameElements3, k, 0);
-            var pivot3: SpritePivot;
-            pivot3 = hSpriteBE2.pivot;
-            pivot3.centerFactorX = 0.0;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            hSpriteBE2.updateTile();
+            var hSpriteBE2: HSpriteBE = assetsGameElements3.hbe_get(sbUi4, k);
             var s: StatusIcon;
             s = new StatusIcon(hSpriteBE2);
             s.needToBlink = () -> this.statusNeedsToBlink(null, k);
@@ -2793,16 +2771,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var icons: Array<StatusIcon> = this.icons;
             var assetsGameElements4: SpriteLib = Assets.gameElements;
             var sbUi5: HSpriteBatch = this._level.sbUi;
-            if (sbUi5.tile.isDisposed() && assetsGameElements4.pages.length == 1) {
-                sbUi5.tile.setTexture(assetsGameElements4.pages[0].innerTex);
-            }
-            var hSpriteBE3: HSpriteBE = new HSpriteBE(sbUi5, assetsGameElements4, "hitHeal", 0);
-            var pivot4: SpritePivot = hSpriteBE3.pivot;
-            pivot4.centerFactorX = 0.0;
-            pivot4.centerFactorY = 0.0;
-            pivot4.usingFactor = true;
-            pivot4.isUndefined = false;
-            hSpriteBE3.updateTile();
+            var hSpriteBE3: HSpriteBE = assetsGameElements4.hbe_get(sbUi5, "hitHeal");
             if (hSpriteBE3._animManager == null) {
                 hSpriteBE3._animManager = new AnimManager(hSpriteBE3);
                 if (hSpriteBE3.batch != null) {
@@ -2860,26 +2829,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         iceClones[3] = (null : Dynamic);
         this.iceClones = iceClones;
         for (i in 0...this.iceClones.length) {
-            var frame: Null<Int>;
-            frame = this.spr.frame;
-            var rtSpriteSmooth: Null<Bool> = null;
-            var rtSpriteParent: h2d.Object = null;
-            if (frame == null) {
-                frame = 0;
-            }
-            e = new HSprite(this.spr.lib, this.spr.groupName, frame);
-            if (rtSpriteParent != null) {
-                rtSpriteParent.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (rtSpriteSmooth != null) {
-                e.smooth = rtSpriteSmooth;
-            }
+            e = this.spr.lib.h_get(this.spr.groupName, this.spr.frame);
             this._level.scroller.addChildAt(e, this.curLayer);
             e.pivot.copyFrom(this.spr.pivot);
             var value: Null<Float>;
@@ -2976,26 +2926,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.necromancyClones = necromancyClones3;
         for (i in 0...nbClones) {
-            var frame: Null<Int>;
-            frame = this.spr.frame;
-            var rtSpriteSmooth19: Null<Bool> = null;
-            var rtSpriteParent19: h2d.Object = null;
-            if (frame == null) {
-                frame = 0;
-            }
-            e = new HSprite(this.spr.lib, this.spr.groupName, frame);
-            if (rtSpriteParent19 != null) {
-                rtSpriteParent19.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (rtSpriteSmooth19 != null) {
-                e.smooth = rtSpriteSmooth19;
-            }
+            e = this.spr.lib.h_get(this.spr.groupName, this.spr.frame);
             this._level.scroller.addChildAt(e, this.curLayer);
             this._level.scroller.under(e);
             e.pivot.copyFrom(this.spr.pivot);
@@ -3047,32 +2978,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var distHalo: Float = -(cast 1) * this.sprScaleY * 24.0;
         var colorHalo: Int = -3505411;
-        var n3: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.0;
-        var rtSpriteSmooth161: Null<Bool> = null;
-        var rtSpriteParent161: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var e1: HSprite = new HSprite(Assets.fx, "fxRaisedHalo", n3);
-        if (rtSpriteParent161 != null) {
-            rtSpriteParent161.addChild(e1);
-        }
-        var e1Pivot: SpritePivot = e1.pivot;
-        e1Pivot.centerFactorX = cast(centerFactorX, Float);
-        e1Pivot.centerFactorY = cast(centerFactorY, Float);
-        e1Pivot.usingFactor = true;
-        e1Pivot.isUndefined = false;
-        if (rtSpriteSmooth161 != null) {
-            e1.smooth = rtSpriteSmooth161;
-        }
+        var e1: HSprite = Assets.fx.h_get("fxRaisedHalo", 0, 0.5, 0.0);
         this._level.scroller.addChildAt(e1, this.curLayer);
         this._level.scroller.under(e1);
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: colorHalo }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
@@ -3080,32 +2986,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         (cast e1.addShader(glowShader) : GlowKey);
         e1.set_visible(this.affects[79].length > 0);
         this.necromancyClones[nbClones] = { e: e1, offX: cast 0, offY: distHalo, scaleBonus: cast 0, notActualClone: true, followHead: true };
-        var n4: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.0;
-        var rtSpriteSmooth194: Null<Bool> = null;
-        var rtSpriteParent194: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var e11: HSprite = new HSprite(Assets.fx, "fxRaisedHaloGlow", n4);
-        if (rtSpriteParent194 != null) {
-            rtSpriteParent194.addChild(e11);
-        }
-        var e11Pivot: SpritePivot = e11.pivot;
-        e11Pivot.centerFactorX = cast(centerFactorX2, Float);
-        e11Pivot.centerFactorY = cast(centerFactorY2, Float);
-        e11Pivot.usingFactor = true;
-        e11Pivot.isUndefined = false;
-        if (rtSpriteSmooth194 != null) {
-            e11.smooth = rtSpriteSmooth194;
-        }
+        var e11: HSprite = Assets.fx.h_get("fxRaisedHaloGlow", 0, 0.5, 0.0);
         this._level.scroller.addChildAt(e11, this.curLayer);
         this._level.scroller.under(e11);
         e11.blendMode = h2d.BlendMode.Add;
@@ -3129,26 +3010,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         rockClones[5] = (null : Dynamic);
         this.rockClones = rockClones;
         for (i in 0...this.rockClones.length) {
-            var frame: Null<Int>;
-            frame = this.spr.frame;
-            var rtSpriteSmooth: Null<Bool> = null;
-            var rtSpriteParent: h2d.Object = null;
-            if (frame == null) {
-                frame = 0;
-            }
-            e = new HSprite(this.spr.lib, this.spr.groupName, frame);
-            if (rtSpriteParent != null) {
-                rtSpriteParent.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (rtSpriteSmooth != null) {
-                e.smooth = rtSpriteSmooth;
-            }
+            e = this.spr.lib.h_get(this.spr.groupName, this.spr.frame);
             e.pivot.copyFrom(this.spr.pivot);
             offX = 0;
             offY = 0;

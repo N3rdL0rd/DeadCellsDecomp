@@ -159,16 +159,7 @@ class SecretRooms extends BiomeDisp {
             }
             var levelSlib: SpriteLib = this.level.slib;
             var sbLevelPropsFront: HSpriteBatch = this.sbLevelPropsFront;
-            if (sbLevelPropsFront.tile.isDisposed() && levelSlib.pages.length == 1) {
-                sbLevelPropsFront.tile.setTexture(levelSlib.pages[0].innerTex);
-            }
-            var hbe: HSpriteBE = new HSpriteBE(sbLevelPropsFront, levelSlib, id, 0);
-            var hbePivot: SpritePivot = hbe.pivot;
-            hbePivot.centerFactorX = 0.0;
-            hbePivot.centerFactorY = 0.0;
-            hbePivot.usingFactor = true;
-            hbePivot.isUndefined = false;
-            hbe.updateTile();
+            var hbe: HSpriteBE = levelSlib.hbe_get(sbLevelPropsFront, id);
             if (hbe._animManager == null) {
                 hbe._animManager = new AnimManager(hbe);
                 if (hbe.batch != null) {

@@ -65,57 +65,11 @@ class CellFlask extends en.deco.Pendulum {
             }
             var value: Float = currentGroup.frames.length - 1 + 0.4999 - lo;
             roll = (rnd == null ? Math.random() : rnd());
-            var n: Null<Int> = libs.MLib.round(lo + value * roll);
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var rtSpriteSmooth72: Null<Bool> = null;
-            var rtSpriteParent72: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(slib2, str, n);
-            if (rtSpriteParent72 != null) {
-                rtSpriteParent72.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(centerFactorX, Float);
-            pivot2.centerFactorY = cast(centerFactorY, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rtSpriteSmooth72 != null) {
-                hSprite.smooth = rtSpriteSmooth72;
-            }
+            var hSprite: HSprite = slib2.h_get(str, libs.MLib.round(lo + value * roll), 0.5, 0.5);
             this.flask = hSprite;
             this.invItem = null;
         } else {
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.5;
-            var rtSpriteSmooth95: Null<Bool> = null;
-            var rtSpriteParent95: h2d.Object = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            var hSprite2: HSprite = new HSprite(this._level.slib, this.nameFlask, 0);
-            if (rtSpriteParent95 != null) {
-                rtSpriteParent95.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(centerFactorX2, Float);
-            pivot3.centerFactorY = cast(centerFactorY2, Float);
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (rtSpriteSmooth95 != null) {
-                hSprite2.smooth = rtSpriteSmooth95;
-            }
+            var hSprite2: HSprite = this._level.slib.h_get(this.nameFlask, 0.5, 0.5);
             this.flask = hSprite2;
         }
         this.cont.addChildAt(this.flask, en.deco.CellFlask.DP_FLASK);
@@ -254,56 +208,14 @@ class CellFlask extends en.deco.Pendulum {
                 }
             }
         }
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var smooth1: Null<Bool> = null;
-        var parent1: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, this.nameFlask + "liquid" + colorLiquid, 0);
-        if (parent1 != null) {
-            parent1.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (smooth1 != null) {
-            hSprite.smooth = smooth1;
-        }
+        var hSprite: HSprite = this._level.slib.h_get(this.nameFlask + "liquid" + colorLiquid, 0.5, 0.5);
         this.liquid = hSprite;
         if (flip) {
             var liquid: HSprite = this.liquid;
             liquid.scaleX = -1.0;
         }
         this.cont.addChildAt(this.liquid, en.deco.CellFlask.DP_LIQU);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var smooth2: Null<Bool> = null;
-        var parent2: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fioleGlow" + colorLiquid, 0);
-        if (parent2 != null) {
-            parent2.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (smooth2 != null) {
-            hSprite2.smooth = smooth2;
-        }
+        var hSprite2: HSprite = Assets.fx.h_get("fioleGlow" + colorLiquid, 0.5, 0.5);
         this.glow = hSprite2;
         this.glow.blendMode = h2d.BlendMode.Add;
         var alpha: Float = 0.5 + Math.random() * 0.5;

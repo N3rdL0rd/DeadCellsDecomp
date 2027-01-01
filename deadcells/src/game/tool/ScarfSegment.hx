@@ -253,20 +253,7 @@ class ScarfSegment {
         if (infosSprId == null || frame < 0 || !assetsGameElements.groups.exists(infosSprId) || (assetsGameElements.groups.get(infosSprId) : LibGroup).frames.length <= frame) {
             throw "Unknown group " + infosSprId;
         }
-        var n: Null<Int> = (rnd == null ? Std.random : rnd)(((infosSprId == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(infosSprId))).frames.length);
-        if (n == null) {
-            n = 0;
-        }
-        if (managerSbBack.tile.isDisposed() && assetsGameElements.pages.length == 1) {
-            managerSbBack.tile.setTexture(assetsGameElements.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(managerSbBack, assetsGameElements, infosSprId, n);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = assetsGameElements.hbe_get(managerSbBack, infosSprId, (rnd == null ? Std.random : rnd)(((infosSprId == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(infosSprId))).frames.length));
         this.spr = hSpriteBE;
         var spr2: HSpriteBE = this.spr;
         var pivot3: SpritePivot = spr2.pivot;

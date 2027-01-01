@@ -3417,31 +3417,7 @@ class NewItemDesc extends h2d.Layers {
             flag7 = false;
         }
         if (flag7) {
-            var n9: Null<Int> = 0;
-            var centerFactorX: Null<Float> = cast 1;
-            var centerFactorY: Null<Float> = cast 1;
-            var zzSmooth4:Null<Bool>=null;         var scrollableContent3: h2d.Object = this.scrollableContent;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n9 == null) {
-                n9 = 0;
-            }
-            affixBg = new HSprite(Assets.ui, "gradientBot", n9);
-            if (scrollableContent3 != null) {
-                scrollableContent3.addChild(affixBg);
-            }
-            var affixBgPivot: SpritePivot = affixBg.pivot;
-            affixBgPivot.centerFactorX = cast(centerFactorX, Float);
-            affixBgPivot.centerFactorY = cast(centerFactorY, Float);
-            affixBgPivot.usingFactor = true;
-            affixBgPivot.isUndefined = false;
-            if (zzSmooth4 != null) {
-                affixBg.smooth = zzSmooth4;
-            }
+            affixBg = Assets.ui.h_get("gradientBot", 0, 1, 1, this.scrollableContent);
             { var wid = this.wid;
                 if (!affixBg.destroyed && affixBg.lib != null && affixBg.groupName != null && affixBg.frameData != null) {
                     affixBgFrameData = affixBg.frameData;
@@ -3548,19 +3524,7 @@ class NewItemDesc extends h2d.Layers {
         var a: Array<String> = list;
         if (a.length > 0 || this.ii.hasTag("NoAmmoPerk") || this.ii.hasTag("DualWeaponBase") || this.ii.hasTag("DualWeaponOffhand")) {
             if (descInfo != null) {
-                var zzSmooth5: Null<Bool> = null;             scrollableContent4 = this.scrollableContent;
-                line = new HSprite(Assets.ui, "walterWhite",0);
-                if (scrollableContent4 != null) {
-                    scrollableContent4.addChild(line);
-                }
-                linePivot = line.pivot;
-                linePivot.centerFactorX = 0.0;
-                linePivot.centerFactorY = 0.0;
-                linePivot.usingFactor = true;
-                linePivot.isUndefined = false;
-                if (zzSmooth5 != null) {
-                    line.smooth = zzSmooth5;
-                }
+                line = Assets.ui.h_get("walterWhite", this.scrollableContent);
                 { var wid3 = this.wid;
                     var value16 = Std.int(this.get_pixelScale() * 6.0);
                     var rpPos46: Float = wid3 - value16;

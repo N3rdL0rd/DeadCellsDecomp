@@ -131,30 +131,7 @@ class ExitToAdele extends GameCinematic {
     }
 
     public function setGradient(): Void {
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = (1 : Float);
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.gameElements, "whiteGradient", n, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: libs.heaps.slib.HSprite = Assets.gameElements.h_get("whiteGradient", 0, 1, 0.5);
         this.gradient = hSprite;
         pr.Game.ME.curLevel.scroller.addChildAt(this.gradient, Const.DP_FOREGROUND);
         var gradientColor: h3d.Vector = this.gradient.color;

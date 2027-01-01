@@ -15,32 +15,7 @@ class SpacerLine extends WindowElement {
         super(win);
         this.uHei = cast(uHei, Float);
         this.contentWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        var zzSmooth: Null<Bool> = null;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = cast 0;
-        var contentWrapper = this.contentWrapper;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", n);
-        if (contentWrapper != null) {
-            contentWrapper.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", 0, 0, 0, this.contentWrapper);
         this.line = hSprite;
         var id: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(id) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;

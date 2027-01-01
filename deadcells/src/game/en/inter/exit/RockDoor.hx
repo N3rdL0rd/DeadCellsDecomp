@@ -139,28 +139,7 @@ class RockDoor extends en.inter.Exit {
         this.applyGlowLight();
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         if (this._level.map.infos.id != "Lighthouse" && this._level.map.infos.id != "T_Queen") {
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = cast 1;
-            var rtSpriteSmooth106: Null<Bool> = null;
-            var rtSpriteParent106: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(this._level.slib, "tumulusDoorFx", 0);
-            if (rtSpriteParent106 != null) {
-                rtSpriteParent106.addChild(hSprite);
-            }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(centerFactorX, Float);
-            pivot2.centerFactorY = cast(centerFactorY, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rtSpriteSmooth106 != null) {
-                hSprite.smooth = rtSpriteSmooth106;
-            }
+            var hSprite: HSprite = this._level.slib.h_get("tumulusDoorFx", 0.5, 1);
             this.grid = hSprite;
             this._level.scroller.addChildAt(this.grid, layer);
             this.grid.blendMode = h2d.BlendMode.None;
@@ -171,28 +150,7 @@ class RockDoor extends en.inter.Exit {
         var str: String = tname + "Background";
         var zero: Int = 0;
         if (str != null && zero >= 0 && slib.groups.exists(str) && (slib.groups.get(str) : LibGroup).frames.length > zero) {
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = cast 1;
-            var rtSpriteSmooth135: Null<Bool> = null;
-            var rtSpriteParent135: h2d.Object = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            var hSprite2: HSprite = new HSprite(this._level.slib, tname + "Background", 0);
-            if (rtSpriteParent135 != null) {
-                rtSpriteParent135.addChild(hSprite2);
-            }
-            var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(centerFactorX2, Float);
-            pivot3.centerFactorY = cast(centerFactorY2, Float);
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (rtSpriteSmooth135 != null) {
-                hSprite2.smooth = rtSpriteSmooth135;
-            }
+            var hSprite2: HSprite = this._level.slib.h_get(tname + "Background", 0.5, 1);
             this.sprBg = hSprite2;
             this._level.scroller.addChildAt(this.sprBg, layer);
             this.sprBg.blendMode = h2d.BlendMode.None;
@@ -213,33 +171,7 @@ class RockDoor extends en.inter.Exit {
                 assetsFx = Assets.fx;
                 var lDispSbAddProps: HSpriteBatch;
                 lDispSbAddProps = this._level.lDisp.sbAddProps;
-                var n2: Null<Int>;
-                n2 = 0;
-                var centerFactorX3: Null<Float>;
-                centerFactorX3 = 0.5;
-                var centerFactorY3: Null<Float>;
-                centerFactorY3 = 0.5;
-                if (centerFactorY3 == null) {
-                    centerFactorY3 = 0.0;
-                }
-                if (centerFactorX3 == null) {
-                    centerFactorX3 = 0.0;
-                }
-                if (n2 == null) {
-                    n2 = 0;
-                }
-                if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-                    lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-                }
-                var r: HSpriteBE;
-                r = new HSpriteBE(lDispSbAddProps, assetsFx, t, n2);
-                var rPivot: SpritePivot;
-                rPivot = r.pivot;
-                rPivot.centerFactorX = cast(centerFactorX3, Float);
-                rPivot.centerFactorY = cast(centerFactorY3, Float);
-                rPivot.usingFactor = true;
-                rPivot.isUndefined = false;
-                r.updateTile();
+                var r: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, t, 0, 0.5, 0.5);
                 r.x = (this.cx + this.xr) * 24.0 + p[i << 1];
                 r.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + p[(i << 1) + 1];
                 this.runes.push(r);
@@ -378,28 +310,7 @@ class RockDoor extends en.inter.Exit {
             light.l.setColor(destColor3);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var n4: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 1.0;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n4 == null) {
-                n4 = 0;
-            }
-            if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-                lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-            }
-            var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorLight", n4);
-            var pivot: SpritePivot = hSpriteBE.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            hSpriteBE.updateTile();
+            var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitDoorLight", 0, 0.5, 1.0);
             this.gadd = hSpriteBE;
             var gadd2: HSpriteBE = this.gadd;
             gadd2.x = (this.cx + this.xr) * 24.0;

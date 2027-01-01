@@ -213,23 +213,7 @@ class Elevator extends en.Interactive {
             rnd = (rnd1 == null ? Std.random : rnd1);
             var group: LibGroup;
             group = assetsGameElements2.groups.get("largeChain");
-            var rand: Null<Int>;
-            rand = rnd(group.frames.length);
-            if (rand == null) {
-                rand = 0;
-            }
-            if (bgChains.tile.isDisposed() && assetsGameElements2.pages.length == 1) {
-                bgChains.tile.setTexture(assetsGameElements2.pages[0].innerTex);
-            }
-            var e: HSpriteBE;
-            e = new HSpriteBE(bgChains, assetsGameElements2, "largeChain", rand);
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            e.updateTile();
+            var e: HSpriteBE = assetsGameElements2.hbe_get(bgChains, "largeChain", rnd(group.frames.length));
             var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = 0.5;
@@ -273,23 +257,7 @@ class Elevator extends en.Interactive {
             rnd4 = (rnd2 == null ? Std.random : rnd2);
             var group: LibGroup;
             group = assetsGameElements3.groups.get("largeChain");
-            var n4: Null<Int>;
-            n4 = rnd4(group.frames.length);
-            if (n4 == null) {
-                n4 = 0;
-            }
-            if (mainChainsLeft.tile.isDisposed() && assetsGameElements3.pages.length == 1) {
-                mainChainsLeft.tile.setTexture(assetsGameElements3.pages[0].innerTex);
-            }
-            var e1: HSpriteBE;
-            e1 = new HSpriteBE(mainChainsLeft, assetsGameElements3, "largeChain", n4);
-            var e1Pivot: SpritePivot;
-            e1Pivot = e1.pivot;
-            e1Pivot.centerFactorX = 0.0;
-            e1Pivot.centerFactorY = 0.0;
-            e1Pivot.usingFactor = true;
-            e1Pivot.isUndefined = false;
-            e1.updateTile();
+            var e1: HSpriteBE = assetsGameElements3.hbe_get(mainChainsLeft, "largeChain", rnd4(group.frames.length));
             var e1Pivot2: SpritePivot;
             e1Pivot2 = e1.pivot;
             e1Pivot2.centerFactorX = 0.5;
@@ -330,23 +298,7 @@ class Elevator extends en.Interactive {
             rnd5 = (rnd3 == null ? Std.random : rnd3);
             var group: LibGroup;
             group = assetsGameElements4.groups.get("largeChain");
-            var n6: Null<Int>;
-            n6 = rnd5(group.frames.length);
-            if (n6 == null) {
-                n6 = 0;
-            }
-            if (mainChainsRight.tile.isDisposed() && assetsGameElements4.pages.length == 1) {
-                mainChainsRight.tile.setTexture(assetsGameElements4.pages[0].innerTex);
-            }
-            var e: HSpriteBE;
-            e = new HSpriteBE(mainChainsRight, assetsGameElements4, "largeChain", n6);
-            var pivot2: SpritePivot;
-            pivot2 = e.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            e.updateTile();
+            var e: HSpriteBE = assetsGameElements4.hbe_get(mainChainsRight, "largeChain", rnd5(group.frames.length));
             var pivot3: SpritePivot;
             pivot3 = e.pivot;
             pivot3.centerFactorX = 0.5;

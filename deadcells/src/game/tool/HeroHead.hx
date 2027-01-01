@@ -317,32 +317,7 @@ class HeroHead implements hxbit.Serializable {
             this.initCustomHead();
             this.customHead = true;
         } else {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var smooth: Null<Bool> = null;
-            var parent: h2d.Object = this.parent;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", n);
-            if (parent != null) {
-                parent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (smooth != null) {
-                hSprite.smooth = smooth;
-            }
+            var hSprite: HSprite = Assets.fx.h_get("fxSmallStar", 0, 0.5, 0.5, this.parent);
             this.eye = hSprite;
             var eye2: HSprite = this.eye;
             eye2.rotation = 1.57;

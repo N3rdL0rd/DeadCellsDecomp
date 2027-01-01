@@ -42,20 +42,7 @@ class Confirmation extends Process {
         if (from != null) {
             from.blur();
         }
-        var zzSmooth: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
         var value: Null<Float> = 1.0;

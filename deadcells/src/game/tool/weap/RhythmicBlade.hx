@@ -32,26 +32,7 @@ class RhythmicBlade extends tool.Weapon {
         this.beatFxActivated = false;
         super(o, i);
         this.prevSkillInf = null;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.fx, "fxOudeNoteWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: libs.heaps.slib.SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: libs.heaps.slib.HSprite = Assets.fx.h_get("fxOudeNoteWhite", 0.5, 0.5);
         this.beatFx = hSprite;
         this.currentFxScroller = this.owner._level.scroller;
         this.currentFxScroller.addChildAt(this.beatFx, Const.DP_FOREGROUND_FX);

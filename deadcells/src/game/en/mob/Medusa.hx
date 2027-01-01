@@ -190,18 +190,7 @@ class Medusa extends en.mob.Boss {
             this.sbFx.hasRotationScale = true;
             this._level.scroller.addChildAt(this.sbFx, Const.DP_FOREGROUND_FX);
         }
-        var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/MedusaMultiSnakes.atlas"), "MultiSnakeAtk", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = Assets.lib.get("atlas/MedusaMultiSnakes.atlas").h_get("MultiSnakeAtk");
         this.headSnakes = hSprite;
         (cast this.spr.addShader(new DirLighted()) : DirLighted);
         (cast this.spr.addShader(new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.MedusaMultiSnakes0_n))) : NormalMap);

@@ -380,28 +380,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var x: Float = -this.radius * 0.9;
         var y: Float = this.radius * 0.15;
         var lib2: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 0;
-        var rpSofthSprite: Null<Bool> = null;
-        var contMandible2: h2d.Object = this.contMandible;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var mandible: HSprite = new HSprite(lib2, "giggle", 0);
-        if (contMandible2 != null) {
-            contMandible2.addChild(mandible);
-        }
-        var pivot2: SpritePivot = mandible.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rpSofthSprite != null) {
-            mandible.smooth = rpSofthSprite;
-        }
+        var mandible: HSprite = lib2.h_get("giggle", 0.5, 0, this.contMandible);
         (cast mandible.addShader(new DirLighted()) : DirLighted);
         (cast mandible.addShader(new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n))) : NormalMap);
         mandible.get_anim().unsync();
@@ -425,28 +404,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var x2: Float = -this.radius * 0.75;
         var y2: Float = this.radius * 0.25;
         var lib3: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 0;
-        var rpSofthSprite2: Null<Bool> = null;
-        var contMandible3: h2d.Object = this.contMandible;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var mandible2: HSprite = new HSprite(lib3, "giggle", 0);
-        if (contMandible3 != null) {
-            contMandible3.addChild(mandible2);
-        }
-        var pivot3: SpritePivot = mandible2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (rpSofthSprite2 != null) {
-            mandible2.smooth = rpSofthSprite2;
-        }
+        var mandible2: HSprite = lib3.h_get("giggle", 0.5, 0, this.contMandible);
         (cast mandible2.addShader(new DirLighted()) : DirLighted);
         (cast mandible2.addShader(new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n))) : NormalMap);
         mandible2.get_anim().unsync();
@@ -470,28 +428,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var x3: Float = -this.radius * 0.55;
         var y3: Float = this.radius * 0.5;
         var lib4: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 0;
-        var rpSofthSprite3: Null<Bool> = null;
-        var contMandible4: h2d.Object = this.contMandible;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        var mandible3: HSprite = new HSprite(lib4, "giggle", 0);
-        if (contMandible4 != null) {
-            contMandible4.addChild(mandible3);
-        }
-        var pivot4: SpritePivot = mandible3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (rpSofthSprite3 != null) {
-            mandible3.smooth = rpSofthSprite3;
-        }
+        var mandible3: HSprite = lib4.h_get("giggle", 0.5, 0, this.contMandible);
         (cast mandible3.addShader(new DirLighted()) : DirLighted);
         (cast mandible3.addShader(new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n))) : NormalMap);
         mandible3.get_anim().unsync();
@@ -515,28 +452,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var x4: Float = this.radius * 0.9;
         var y4: Float = this.radius * 0.15;
         var lib5: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = cast 0;
-        var rpSofthSprite4: Null<Bool> = null;
-        var contMandible5: h2d.Object = this.contMandible;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        var mandible4: HSprite = new HSprite(lib5, "giggle", 0);
-        if (contMandible5 != null) {
-            contMandible5.addChild(mandible4);
-        }
-        var pivot5: SpritePivot = mandible4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (rpSofthSprite4 != null) {
-            mandible4.smooth = rpSofthSprite4;
-        }
+        var mandible4: HSprite = lib5.h_get("giggle", 0.5, 0, this.contMandible);
         (cast mandible4.addShader(new DirLighted()) : DirLighted);
         var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         (cast mandible4.addShader(normalMap) : NormalMap);
@@ -568,28 +484,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var x5: Float = this.radius * 0.75;
         var y5: Float = this.radius * 0.25;
         var lib6: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var centerFactorX5: Null<Float> = 0.5;
-        var centerFactorY5: Null<Float> = cast 0;
-        var rpSofthSprite5: Null<Bool> = null;
-        var contMandible6: h2d.Object = this.contMandible;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        var hSprite5: HSprite = new HSprite(lib6, "giggle", 0);
-        if (contMandible6 != null) {
-            contMandible6.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY5, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (rpSofthSprite5 != null) {
-            hSprite5.smooth = rpSofthSprite5;
-        }
+        var hSprite5: HSprite = lib6.h_get("giggle", 0.5, 0, this.contMandible);
         (cast hSprite5.addShader(new DirLighted()) : DirLighted);
         var normalMap2: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         (cast hSprite5.addShader(normalMap2) : NormalMap);
@@ -621,28 +516,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var x6: Float = this.radius * 0.55;
         var y6: Float = this.radius * 0.5;
         var lib7: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var centerFactorX6: Null<Float> = 0.5;
-        var centerFactorY6: Null<Float> = cast 0;
-        var rpSofthSprite6: Null<Bool> = null;
-        var contMandible7: h2d.Object = this.contMandible;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        var hSprite6: HSprite = new HSprite(lib7, "giggle", 0);
-        if (contMandible7 != null) {
-            contMandible7.addChild(hSprite6);
-        }
-        var pivot7: SpritePivot = hSprite6.pivot;
-        pivot7.centerFactorX = cast(centerFactorX6, Float);
-        pivot7.centerFactorY = cast(centerFactorY6, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        if (rpSofthSprite6 != null) {
-            hSprite6.smooth = rpSofthSprite6;
-        }
+        var hSprite6: HSprite = lib7.h_get("giggle", 0.5, 0, this.contMandible);
         (cast hSprite6.addShader(new DirLighted()) : DirLighted);
         var normalMap3: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         (cast hSprite6.addShader(normalMap3) : NormalMap);
@@ -675,146 +549,20 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initSprite(lib, "bodyNaked", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         this.cont = new h2d.Layers(null);
         this._level.scroller.addChildAt(this.cont, Const.DP_ROOM_MAIN);
-        var centerFactorX7: Null<Float> = 0.5;
-        var centerFactorY7: Null<Float> = 0.5;
-        var rpSofthSprite7: Null<Bool> = null;
-        var cont2: h2d.Object = this.cont;
-        if (centerFactorY7 == null) {
-            centerFactorY7 = 0.0;
-        }
-        if (centerFactorX7 == null) {
-            centerFactorX7 = 0.0;
-        }
-        var hSprite7: HSprite = new HSprite(lib, "carapace", 0);
-        if (cont2 != null) {
-            cont2.addChild(hSprite7);
-        }
-        var pivot8: SpritePivot = hSprite7.pivot;
-        pivot8.centerFactorX = cast(centerFactorX7, Float);
-        pivot8.centerFactorY = cast(centerFactorY7, Float);
-        pivot8.usingFactor = true;
-        pivot8.isUndefined = false;
-        if (rpSofthSprite7 != null) {
-            hSprite7.smooth = rpSofthSprite7;
-        }
+        var hSprite7: HSprite = lib.h_get("carapace", 0.5, 0.5, this.cont);
         this.shell = hSprite7;
         var shell: HSprite = this.shell;
         shell.y = -60.0;
         this.contEye = new h2d.Object(this.cont);
-        var centerFactorX8: Null<Float> = 0.5;
-        var centerFactorY8: Null<Float> = 0.5;
-        var rpSofthSprite12: Null<Bool> = null;
-        var contEye2: h2d.Object = this.contEye;
-        if (centerFactorY8 == null) {
-            centerFactorY8 = 0.0;
-        }
-        if (centerFactorX8 == null) {
-            centerFactorX8 = 0.0;
-        }
-        var hSprite12: HSprite = new HSprite(lib, "globe", 0);
-        if (contEye2 != null) {
-            contEye2.addChild(hSprite12);
-        }
-        var pivot9: SpritePivot = hSprite12.pivot;
-        pivot9.centerFactorX = cast(centerFactorX8, Float);
-        pivot9.centerFactorY = cast(centerFactorY8, Float);
-        pivot9.usingFactor = true;
-        pivot9.isUndefined = false;
-        if (rpSofthSprite12 != null) {
-            hSprite12.smooth = rpSofthSprite12;
-        }
+        var hSprite12: HSprite = lib.h_get("globe", 0.5, 0.5, this.contEye);
         this.orbit = hSprite12;
-        var centerFactorX9: Null<Float> = 0.5;
-        var centerFactorY9: Null<Float> = 0.5;
-        var rpSofthSprite8: Null<Bool> = null;
-        var contEye3: h2d.Object = this.contEye;
-        if (centerFactorY9 == null) {
-            centerFactorY9 = 0.0;
-        }
-        if (centerFactorX9 == null) {
-            centerFactorX9 = 0.0;
-        }
-        var hSprite8: HSprite = new HSprite(lib, "iris", 0);
-        if (contEye3 != null) {
-            contEye3.addChild(hSprite8);
-        }
-        var pivot10: SpritePivot = hSprite8.pivot;
-        pivot10.centerFactorX = cast(centerFactorX9, Float);
-        pivot10.centerFactorY = cast(centerFactorY9, Float);
-        pivot10.usingFactor = true;
-        pivot10.isUndefined = false;
-        if (rpSofthSprite8 != null) {
-            hSprite8.smooth = rpSofthSprite8;
-        }
+        var hSprite8: HSprite = lib.h_get("iris", 0.5, 0.5, this.contEye);
         this.eye = hSprite8;
-        var centerFactorX10: Null<Float> = 0.5;
-        var centerFactorY10: Null<Float> = 0.5;
-        var rpSofthSprite9: Null<Bool> = null;
-        var contEye4: h2d.Object = this.contEye;
-        if (centerFactorY10 == null) {
-            centerFactorY10 = 0.0;
-        }
-        if (centerFactorX10 == null) {
-            centerFactorX10 = 0.0;
-        }
-        var hSprite9: HSprite = new HSprite(lib, "reflet", 0);
-        if (contEye4 != null) {
-            contEye4.addChild(hSprite9);
-        }
-        var pivot11: SpritePivot = hSprite9.pivot;
-        pivot11.centerFactorX = cast(centerFactorX10, Float);
-        pivot11.centerFactorY = cast(centerFactorY10, Float);
-        pivot11.usingFactor = true;
-        pivot11.isUndefined = false;
-        if (rpSofthSprite9 != null) {
-            hSprite9.smooth = rpSofthSprite9;
-        }
+        var hSprite9: HSprite = lib.h_get("reflet", 0.5, 0.5, this.contEye);
         this.eyeReflect = hSprite9;
-        var centerFactorX11: Null<Float> = 0.5;
-        var centerFactorY11: Null<Float> = 0.5;
-        var rpSofthSprite10: Null<Bool> = null;
-        var contEye5: h2d.Object = this.contEye;
-        if (centerFactorY11 == null) {
-            centerFactorY11 = 0.0;
-        }
-        if (centerFactorX11 == null) {
-            centerFactorX11 = 0.0;
-        }
-        var hSprite10: HSprite = new HSprite(lib, "peaupiere", 0);
-        if (contEye5 != null) {
-            contEye5.addChild(hSprite10);
-        }
-        var pivot12: SpritePivot = hSprite10.pivot;
-        pivot12.centerFactorX = cast(centerFactorX11, Float);
-        pivot12.centerFactorY = cast(centerFactorY11, Float);
-        pivot12.usingFactor = true;
-        pivot12.isUndefined = false;
-        if (rpSofthSprite10 != null) {
-            hSprite10.smooth = rpSofthSprite10;
-        }
+        var hSprite10: HSprite = lib.h_get("peaupiere", 0.5, 0.5, this.contEye);
         this.eyelid = hSprite10;
-        var centerFactorX12: Null<Float> = 0.5;
-        var centerFactorY12: Null<Float> = 0.5;
-        var rpSofthSprite11: Null<Bool> = null;
-        var cont3: h2d.Object = this.cont;
-        if (centerFactorY12 == null) {
-            centerFactorY12 = 0.0;
-        }
-        if (centerFactorX12 == null) {
-            centerFactorX12 = 0.0;
-        }
-        var hSprite11: HSprite = new HSprite(lib, "mouth", 0);
-        if (cont3 != null) {
-            cont3.addChild(hSprite11);
-        }
-        var pivot13: SpritePivot = hSprite11.pivot;
-        pivot13.centerFactorX = cast(centerFactorX12, Float);
-        pivot13.centerFactorY = cast(centerFactorY12, Float);
-        pivot13.usingFactor = true;
-        pivot13.isUndefined = false;
-        if (rpSofthSprite11 != null) {
-            hSprite11.smooth = rpSofthSprite11;
-        }
+        var hSprite11: HSprite = lib.h_get("mouth", 0.5, 0.5, this.cont);
         this.mouth = hSprite11;
         var mouth: HSprite = this.mouth;
         mouth.y = 65.0;
@@ -2130,32 +1878,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var chainLeft: Array<HSprite> = cast this.chainLeft;
                 if (chainLeft[i] == null) {
                     var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-                    var n2: Null<Int> = 0;
-                    var centerFactorX: Null<Float> = 0.5;
-                    var centerFactorY: Null<Float> = cast 0;
-                    var __dcNs: Null<Bool> = null;
-                    var contChainLeft2: h2d.Object = this.contChainLeft;
-                    if (centerFactorY == null) {
-                        centerFactorY = 0.0;
-                    }
-                    if (centerFactorX == null) {
-                        centerFactorX = 0.0;
-                    }
-                    if (n2 == null) {
-                        n2 = 0;
-                    }
-                    var hSprite: HSprite = new HSprite(lib, "beholderChain", n2);
-                    if (contChainLeft2 != null) {
-                        contChainLeft2.addChild(hSprite);
-                    }
-                    var pivot3: SpritePivot = hSprite.pivot;
-                    pivot3.centerFactorX = cast(centerFactorX, Float);
-                    pivot3.centerFactorY = cast(centerFactorY, Float);
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                    if (__dcNs != null) {
-                        hSprite.smooth = __dcNs;
-                    }
+                    var hSprite: HSprite = lib.h_get("beholderChain", 0, 0.5, 0, this.contChainLeft);
                     (cast hSprite.addShader(new DirLighted()) : DirLighted);
                     var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__2: h3d.Vector = normalMap.scale;
@@ -2217,32 +1940,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var chainRight: Array<HSprite> = cast this.chainRight;
                 if (chainRight[i3] == null) {
                     var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-                    var n5: Null<Int> = 0;
-                    var centerFactorX2: Null<Float> = 0.5;
-                    var centerFactorY2: Null<Float> = cast 0;
-                    var __dcNs: Null<Bool> = null;
-                    var contChainRight2: h2d.Object = this.contChainRight;
-                    if (centerFactorY2 == null) {
-                        centerFactorY2 = 0.0;
-                    }
-                    if (centerFactorX2 == null) {
-                        centerFactorX2 = 0.0;
-                    }
-                    if (n5 == null) {
-                        n5 = 0;
-                    }
-                    var hSprite2: HSprite = new HSprite(lib, "beholderChain", n5);
-                    if (contChainRight2 != null) {
-                        contChainRight2.addChild(hSprite2);
-                    }
-                    var pivot4: SpritePivot = hSprite2.pivot;
-                    pivot4.centerFactorX = cast(centerFactorX2, Float);
-                    pivot4.centerFactorY = cast(centerFactorY2, Float);
-                    pivot4.usingFactor = true;
-                    pivot4.isUndefined = false;
-                    if (__dcNs != null) {
-                        hSprite2.smooth = __dcNs;
-                    }
+                    var hSprite2: HSprite = lib.h_get("beholderChain", 0, 0.5, 0, this.contChainRight);
                     (cast hSprite2.addShader(new DirLighted()) : DirLighted);
                     var normalMap2: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__3: h3d.Vector = normalMap2.scale;
@@ -2303,32 +2001,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (i5 in 0...n7) {
                 if (this.chainTop[i5] == null) {
                     var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-                    var n8: Null<Int> = 0;
-                    var centerFactorX3: Null<Float> = 0.5;
-                    var centerFactorY3: Null<Float> = cast 0;
-                    var __dcNs: Null<Bool> = null;
-                    var contChainTop2: h2d.Object = this.contChainTop;
-                    if (centerFactorY3 == null) {
-                        centerFactorY3 = 0.0;
-                    }
-                    if (centerFactorX3 == null) {
-                        centerFactorX3 = 0.0;
-                    }
-                    if (n8 == null) {
-                        n8 = 0;
-                    }
-                    var hSprite3: HSprite = new HSprite(lib, "beholderChain", n8);
-                    if (contChainTop2 != null) {
-                        contChainTop2.addChild(hSprite3);
-                    }
-                    var pivot5: SpritePivot = hSprite3.pivot;
-                    pivot5.centerFactorX = cast(centerFactorX3, Float);
-                    pivot5.centerFactorY = cast(centerFactorY3, Float);
-                    pivot5.usingFactor = true;
-                    pivot5.isUndefined = false;
-                    if (__dcNs != null) {
-                        hSprite3.smooth = __dcNs;
-                    }
+                    var hSprite3: HSprite = lib.h_get("beholderChain", 0, 0.5, 0, this.contChainTop);
                     (cast hSprite3.addShader(new DirLighted()) : DirLighted);
                     var normalMap3: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__4: h3d.Vector = normalMap3.scale;

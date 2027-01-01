@@ -225,32 +225,7 @@ class HauntedArmor extends en.Mob {
         this.spr.get_anim().registerTransition("idle", "walk", "idleToWalk", null, null, null);
         this.spr.get_anim().registerTransition("atk", "idle", "atkToIdle", null, null, null);
         this.spr.color.w = 0.0;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 1.0;
-        var smoothSprite = null;
-        var parentSprite: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "hauntedArmorStatue", n);
-        if (parentSprite != null) {
-            parentSprite.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smoothSprite != null) {
-            hSprite.smooth = smoothSprite;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("hauntedArmorStatue", 0, 0.5, 1.0);
         this.fakeStatue = hSprite;
         var fakeStatue: HSprite = this.fakeStatue;
         fakeStatue.x = (this.cx + this.xr) * 24.0;

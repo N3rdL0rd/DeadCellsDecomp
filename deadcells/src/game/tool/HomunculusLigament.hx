@@ -25,28 +25,7 @@ class HomunculusLigament {
         while (i < n) {
             i++;
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var n2: Null<Int> = 0;
-            var centerFactorX: Null<Float> = cast 0;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            if (sb.tile.isDisposed() && assetsGameElements.pages.length == 1) {
-                sb.tile.setTexture(assetsGameElements.pages[0].innerTex);
-            }
-            var e: HSpriteBE = new HSpriteBE(sb, assetsGameElements, "ceilTurretLink", n2);
-            var ePivot: SpritePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            e.updateTile();
+            var e: HSpriteBE = assetsGameElements.hbe_get(sb, "ceilTurretLink", 0, 0, 0.5);
             e.a = alpha;
             e.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
             if (color != null) {

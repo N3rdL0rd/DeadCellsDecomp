@@ -67,26 +67,7 @@ class PipeFall extends en.Deco {
         waterColor.z = (color2 & 255) / 255.0;
         waterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.water, "MainBackWalls", true);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "pipeWaterTop", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("pipeWaterTop", 0.5, 1);
         this.top = hSprite;
         var top2: HSprite = this.top;
         top2.x = this.cont.x;
@@ -105,26 +86,7 @@ class PipeFall extends en.Deco {
         topColor.z = (color3 & 255) / 255.0;
         topColor.w = (color3 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.top, Const.DP_ROOM_BACK_DECO);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "pipeWaterSpec", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
-        }
+        var hSprite2: HSprite = Assets.fx.h_get("pipeWaterSpec", 0.5, 0.5);
         this.spec = hSprite2;
         this.spec.get_anim().play("pipeWaterSpec", null, null).loop(null);
         this.spec.get_anim().genSpeed = 0.2;

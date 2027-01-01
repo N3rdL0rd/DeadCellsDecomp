@@ -45,20 +45,7 @@ class CustomItemManager extends Process {
         if (cg != null) {
             cg.blur();
         }
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
         var value: Null<Float> = 1.0;
@@ -107,28 +94,7 @@ class CustomItemManager extends Process {
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.mask.addChild(this.boxScroller);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var mask: h2d.Object = this.mask;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (mask != null) {
-            mask.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.mask);
         this.sliderScroller = hSprite2;
         this.metaItems = metaItems;
         this.showGroup();

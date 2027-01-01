@@ -4373,21 +4373,7 @@ class Fx extends Process {
     }
 
     public function createMask(color: Int, add: Null<Bool> = true): { var proc: Process; var spr: HSprite; } {
-        var e: HSprite;
-        var smoo: Null<Bool> = null;
-        var parent: h2d.Object = null;
-        e = new HSprite(Assets.fx, "fxSquareWhite", 0, null);
-        if (parent != null) {
-            parent.addChild(e);
-        }
-        var ePivot: SpritePivot = e.pivot;
-        ePivot.centerFactorX = 0.0;
-        ePivot.centerFactorY = 0.0;
-        ePivot.usingFactor = true;
-        ePivot.isUndefined = false;
-        if (smoo != null) {
-            e.smooth = smoo;
-        }
+        var e: HSprite = Assets.fx.h_get("fxSquareWhite");
         var eColor: h3d.Vector = e.color;
         var color2: Int;
         var value: Null<Float> = 1.0;
@@ -37475,20 +37461,7 @@ class Fx extends Process {
         var GRID: Int = 24;
         var plays: Null<Int> = 1;
         var queueAnim: Null<Bool> = true;
-        var parent: Null<h2d.Object> = null;
-        var smooth: Null<Bool> = null;
-        var p: HSprite = new HSprite(fxWeap, fxId, 0, null);
-        if (parent != null) {
-            parent.addChild(p);
-        }
-        var pPivot: SpritePivot = p.pivot;
-        pPivot.centerFactorX = 0.0;
-        pPivot.centerFactorY = 0.0;
-        pPivot.usingFactor = true;
-        pPivot.isUndefined = false;
-        if (smooth != null) {
-            p.smooth = smooth;
-        }
+        var p: HSprite = fxWeap.h_get(fxId);
         p.get_anim().play(fxId, plays, null);
         if (cast(queueAnim, Bool)) {
             p.get_anim().killAfterPlay();

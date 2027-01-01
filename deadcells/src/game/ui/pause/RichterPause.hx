@@ -495,32 +495,7 @@ class RichterPause extends Pause {
             return;
         };
         this.btnQuit = makeText7;
-        var n3: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        var zzParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", n3);
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("selectMid", 0, 0.5, 0.5);
         this.selection = hSprite;
         this.root.addChildAt(this.selection, 1);
         this.iiWeapon = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);

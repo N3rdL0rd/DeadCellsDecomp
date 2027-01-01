@@ -467,16 +467,7 @@ class LoreManager implements hxbit.Serializable {
                 } catch (obj:Dynamic) {
                 }
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-                if (spriteBatch.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                    spriteBatch.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-                }
-                fx = new HSpriteBE(spriteBatch, fxLevelCandle, "fxCliffAlcoveFlame/fxCliffAlcoveFlame", 0);
-                var fxPivot: SpritePivot = fx.pivot;
-                fxPivot.centerFactorX = 0.0;
-                fxPivot.centerFactorY = 0.0;
-                fxPivot.usingFactor = true;
-                fxPivot.isUndefined = false;
-                fx.updateTile();
+                fx = fxLevelCandle.hbe_get(spriteBatch, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -598,16 +589,7 @@ class LoreManager implements hxbit.Serializable {
             case "flyingSwordCandles":
                 var spriteBatch = this.get_fx().bgAddSb;
                 var assetsFx: SpriteLib = Assets.fx;
-                if (spriteBatch.tile.isDisposed() && assetsFx.pages.length == 1) {
-                    spriteBatch.tile.setTexture(assetsFx.pages[0].innerTex);
-                }
-                fx = new HSpriteBE(spriteBatch, assetsFx, "fxSwordLoreRoomCandles/fxFlyingSwordCandles", 0);
-                var fxPivot3: SpritePivot = fx.pivot;
-                fxPivot3.centerFactorX = 0.0;
-                fxPivot3.centerFactorY = 0.0;
-                fxPivot3.usingFactor = true;
-                fxPivot3.isUndefined = false;
-                fx.updateTile();
+                fx = assetsFx.hbe_get(spriteBatch, "fxSwordLoreRoomCandles/fxFlyingSwordCandles");
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -1241,50 +1223,8 @@ class LoreManager implements hxbit.Serializable {
                 this.get_fx().attackAnnounce(h);
                 h.bump(-h.dir * 0.15, 0.0, null);
                 var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
-                var centerFactorX: Null<Float> = 0.5;
-                var centerFactorY: Null<Float> = 0.5;
-                var rtSpriteSmooth54: Null<Bool> = null;
-                var rtSpriteParent54: h2d.Object = null;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                var hSprite: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0);
-                if (rtSpriteParent54 != null) {
-                    rtSpriteParent54.addChild(hSprite);
-                }
-                var pivot2: SpritePivot = hSprite.pivot;
-                pivot2.centerFactorX = cast(centerFactorX, Float);
-                pivot2.centerFactorY = cast(centerFactorY, Float);
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-                if (rtSpriteSmooth54 != null) {
-                    hSprite.smooth = rtSpriteSmooth54;
-                }
-                var centerFactorX2: Null<Float> = 0.5;
-                var centerFactorY2: Null<Float> = 0.5;
-                var rtSpriteSmooth74: Null<Bool> = null;
-                var rtSpriteParent74: h2d.Object = null;
-                if (centerFactorY2 == null) {
-                    centerFactorY2 = 0.0;
-                }
-                if (centerFactorX2 == null) {
-                    centerFactorX2 = 0.0;
-                }
-                var hSprite2: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0);
-                if (rtSpriteParent74 != null) {
-                    rtSpriteParent74.addChild(hSprite2);
-                }
-                var pivot3: SpritePivot = hSprite2.pivot;
-                pivot3.centerFactorX = cast(centerFactorX2, Float);
-                pivot3.centerFactorY = cast(centerFactorY2, Float);
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-                if (rtSpriteSmooth74 != null) {
-                    hSprite2.smooth = rtSpriteSmooth74;
-                }
+                var hSprite: HSprite = friendAtlas.h_get("update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0.5, 0.5);
+                var hSprite2: HSprite = friendAtlas.h_get("update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0.5, 0.5);
                 var glows: Array<HSprite> = [hSprite, hSprite2];
                 for (glow in glows) {
                     h._level.scroller.addChildAt(glow, Const.DP_ROOM_BACK_FX);
