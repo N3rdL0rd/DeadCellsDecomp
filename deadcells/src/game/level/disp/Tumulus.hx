@@ -598,12 +598,7 @@ class Tumulus extends BiomeDisp {
         var t: h2d.Tile = this.level.slib.getTile("candle" + variant, 0, 0.5, 1.0, null);
         this.groupMainProps.add(Std.int(px), Std.int(py), t);
         var fx: HSpriteBE = super.addLightFX("fxCandle" + variant);
-        var fxPivot: SpritePivot = fx.pivot;
-        fxPivot.centerFactorX = 0.5;
-        fxPivot.centerFactorY = 1.0;
-        fxPivot.usingFactor = true;
-        fxPivot.isUndefined = false;
-        fx.updateTile();
+        fx.setCenterRatio(0.5, 1.0);
         fx.x = px;
         fx.y = py;
         if (fx._animManager == null) {
@@ -639,12 +634,7 @@ class Tumulus extends BiomeDisp {
         switch (deckEntryName) {
             case "floorJunk/candleA":
                 fx = super.addLightFX("fxCandleA");
-                var fxPivot: SpritePivot = fx.pivot;
-                fxPivot.centerFactorX = 0.0;
-                fxPivot.centerFactorY = 1.0;
-                fxPivot.usingFactor = true;
-                fxPivot.isUndefined = false;
-                fx.updateTile();
+                fx.setCenterRatio(0.0, 1.0);
                 fx.x = px;
                 fx.y = py;
                 if (fx._animManager == null) {
@@ -673,12 +663,7 @@ class Tumulus extends BiomeDisp {
                 super.addDecoLight(px + deckEntry.tile.width / 2.0, py - deckEntry.tile.height, "TumulusCandle");
             case "floorJunk/candleB":
                 fx = super.addLightFX("fxCandleB");
-                var fxPivot2: SpritePivot = fx.pivot;
-                fxPivot2.centerFactorX = 0.0;
-                fxPivot2.centerFactorY = 1.0;
-                fxPivot2.usingFactor = true;
-                fxPivot2.isUndefined = false;
-                fx.updateTile();
+                fx.setCenterRatio(0.0, 1.0);
                 fx.x = px + 1.0;
                 fx.y = py;
                 if (fx._animManager == null) {
@@ -708,12 +693,7 @@ class Tumulus extends BiomeDisp {
             case "floorJunk/pillar":
                 if (deckEntry.id > 1) {
                     fx = super.addLightFX("fxCandlePillar_" + deckEntry.id);
-                    var fxPivot3: SpritePivot = fx.pivot;
-                    fxPivot3.centerFactorX = 0.0;
-                    fxPivot3.centerFactorY = 1.0;
-                    fxPivot3.usingFactor = true;
-                    fxPivot3.isUndefined = false;
-                    fx.updateTile();
+                    fx.setCenterRatio(0.0, 1.0);
                     fx.x = px + 1.0;
                     fx.y = py;
                     if (fx._animManager == null) {
@@ -735,12 +715,7 @@ class Tumulus extends BiomeDisp {
             case "floorJunk/vault":
                 if (deckEntry.id == 0) {
                     fx = super.addLightFX("fxCandleVault");
-                    var fxPivot4: SpritePivot = fx.pivot;
-                    fxPivot4.centerFactorX = 0.0;
-                    fxPivot4.centerFactorY = 1.0;
-                    fxPivot4.usingFactor = true;
-                    fxPivot4.isUndefined = false;
-                    fx.updateTile();
+                    fx.setCenterRatio(0.0, 1.0);
                     fx.x = px;
                     fx.y = py;
                     if (fx._animManager == null) {

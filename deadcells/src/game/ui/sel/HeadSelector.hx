@@ -103,11 +103,7 @@ class HeadSelector extends GridSelector {
         if (headContainer != null) {
             headContainer.addChild(hSprite);
         }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        hSprite.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
         if (zzSmooth != null) {
             hSprite.smooth = zzSmooth;
         }

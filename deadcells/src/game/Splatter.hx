@@ -273,12 +273,7 @@ class Splatter {
             this.spr = hSpriteBE2;
         }
         var spr2: HSpriteBE = this.spr;
-        var pivot4: SpritePivot = spr2.pivot;
-        pivot4.centerFactorX = 0.5;
-        pivot4.centerFactorY = 0.5;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        spr2.updateTile();
+        spr2.setCenterRatio(0.5, 0.5);
         var spr3: HSpriteBE = this.spr;
         var col2: Int = cast(col, Int);
         spr3.colorize(col2);

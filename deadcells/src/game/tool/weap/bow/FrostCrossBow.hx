@@ -207,11 +207,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot: SpritePivot = bSpr.pivot;
-                pivot.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
+                bSpr.setCenterRatio(bSpr.lib.defaultCenterX, bSpr.lib.defaultCenterY);
             }
         }
         if ("iceArrow" != bSpr.groupName) {

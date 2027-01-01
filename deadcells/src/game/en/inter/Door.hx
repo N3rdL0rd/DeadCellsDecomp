@@ -293,18 +293,10 @@ class Door extends en.Interactive {
             lib = Assets.common;
         }
         this.hinge = new HSprite(((lib == Assets.common ? this.getLevelAtlas(hingeId) : lib)), hingeId);
-        var hingePivot: SpritePivot = this.hinge.pivot;
-        hingePivot.centerFactorX = 0.5;
-        hingePivot.centerFactorY = 1.0;
-        hingePivot.usingFactor = true;
-        hingePivot.isUndefined = false;
+        this.hinge.setCenterRatio(0.5, 1.0);
         this._level.scroller.addChildAt(this.hinge, Const.DP_ROOM_BACK);
         this.face = new HSprite(((lib == Assets.common ? this.getLevelAtlas(faceId) : lib)), faceId);
-        var facePivot: SpritePivot = this.face.pivot;
-        facePivot.centerFactorX = 0.0;
-        facePivot.centerFactorY = 1.0;
-        facePivot.usingFactor = true;
-        facePivot.isUndefined = false;
+        this.face.setCenterRatio(0.0, 1.0);
         this._level.scroller.addChildAt(this.face, Const.DP_ROOM_BACK);
         if (gradientId == null) {
             var hSprite: HSprite = Assets.gameElements.h_get("whiteGradient", 0, 0, 1);
@@ -474,11 +466,7 @@ class Door extends en.Interactive {
         this._level.scroller.addChildAt(this.gradient, Const.DP_ROOM_BACK);
         this.closedSideId = sideId;
         this.side = new HSprite(((lib == Assets.common ? this.getLevelAtlas(sideId) : lib)), sideId);
-        var sidePivot: SpritePivot = this.side.pivot;
-        sidePivot.centerFactorX = 0.5;
-        sidePivot.centerFactorY = 1.0;
-        sidePivot.usingFactor = true;
-        sidePivot.isUndefined = false;
+        this.side.setCenterRatio(0.5, 1.0);
         this._level.scroller.addChildAt(this.side, Const.DP_ROOM_BACK);
         this.sideWid = (sideWid == null ? {
             var side: HSprite = this.side;

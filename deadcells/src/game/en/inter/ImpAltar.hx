@@ -34,11 +34,7 @@ class ImpAltar extends en.Interactive {
         var __dcNs: Null<Bool> = null;
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
         var lightSpr: HSprite = loreAtlas.h_get("RoR_impAltar_light", __dcNs, this.spr);
-        var lightSprPivot2: SpritePivot = lightSpr.pivot;
-        lightSprPivot2.centerFactorX = 0.5;
-        lightSprPivot2.centerFactorY = 1.0;
-        lightSprPivot2.usingFactor = true;
-        lightSprPivot2.isUndefined = false;
+        lightSpr.setCenterRatio(0.5, 1.0);
         lightSpr.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         lightSpr.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         this._level.scroller.addChildAt(lightSpr, Const.DP_ROOM_MAIN);

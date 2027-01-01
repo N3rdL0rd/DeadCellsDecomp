@@ -334,12 +334,7 @@ class ChainSegment {
         var hSpriteBE: HSpriteBE = lib.hbe_get(managerChainSpriteBatch, group, n2);
         this.sprite = hSpriteBE;
         var sprite: HSpriteBE = this.sprite;
-        var pivot3: SpritePivot = sprite.pivot;
-        pivot3.centerFactorX = _offsetX / 20.0;
-        pivot3.centerFactorY = 0.5;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        sprite.updateTile();
+        sprite.setCenterRatio(_offsetX / 20.0, 0.5);
         this.endX = 0.0;
         this.endY = 0.0;
         this.angle = 0.0;

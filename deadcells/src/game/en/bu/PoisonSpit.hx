@@ -61,11 +61,7 @@ class PoisonSpit extends en.Bullet {
             var hSprite: HSprite = assetsGameElements2.h_get("bodyPart", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent);
             this.sec = hSprite;
         }
-        var secPivot: SpritePivot = this.sec.pivot;
-        secPivot.centerFactorX = 0.5;
-        secPivot.centerFactorY = 0.5;
-        secPivot.usingFactor = true;
-        secPivot.isUndefined = false;
+        this.sec.setCenterRatio(0.5, 0.5);
         this._level.scroller.addChildAt(this.sec, Const.DP_ROOM_BACK);
         var secondaryColor: Int = this.secondaryColor;
         this.sec.colorize(secondaryColor);

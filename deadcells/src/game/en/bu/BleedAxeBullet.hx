@@ -50,11 +50,7 @@ class BleedAxeBullet extends en.Bullet {
         a.sprScaleY = dir * sprScaleY2;
         a.baseAng += this.dir * 0.25;
         a.setGlowColor(this.glowColIn, this.glowColOut, null, null);
-        var sprPivot: SpritePivot = a.spr.pivot;
-        sprPivot.centerFactorX = 0.68;
-        sprPivot.centerFactorY = 0.2;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        a.spr.setCenterRatio(0.68, 0.2);
     }
 
     public override function initGfx(): Void {

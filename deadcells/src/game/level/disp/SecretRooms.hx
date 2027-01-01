@@ -158,12 +158,7 @@ class SecretRooms extends BiomeDisp {
                 }
             }
             hbe._animManager.genSpeed = 0.25;
-            var hbePivot2: SpritePivot = hbe.pivot;
-            hbePivot2.centerFactorX = 0.5;
-            hbePivot2.centerFactorY = 0.5;
-            hbePivot2.usingFactor = true;
-            hbePivot2.isUndefined = false;
-            hbe.updateTile();
+            hbe.setCenterRatio(0.5, 0.5);
             hbe.x = px * 24.0;
             hbe.y = z.ymin * 24;
             var rng7: Rand = this.rng;

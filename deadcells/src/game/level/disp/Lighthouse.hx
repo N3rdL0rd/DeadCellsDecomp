@@ -637,12 +637,7 @@ class Lighthouse extends DynamicBiomeDisp {
         var assetsFx2: SpriteLib = Assets.fx;
         var gradientName: String = this.smogGradientName;
         var newSmogGradient: HSpriteBE = assetsFx2.hbe_get(newSB, gradientName);
-        var newSmogGradientPivot2: SpritePivot = newSmogGradient.pivot;
-        newSmogGradientPivot2.centerFactorX = 1.0;
-        newSmogGradientPivot2.centerFactorY = 0.5;
-        newSmogGradientPivot2.usingFactor = true;
-        newSmogGradientPivot2.isUndefined = false;
-        newSmogGradient.updateTile();
+        newSmogGradient.setCenterRatio(1.0, 0.5);
         {
         var smogGradientFrontColor: Int;
         smogGradientFrontColor = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
@@ -662,12 +657,7 @@ class Lighthouse extends DynamicBiomeDisp {
         var assetsFx3: SpriteLib = Assets.fx;
         var squareName: String = this.smogGradientSquareName;
         var newSmogGradientSquare: HSpriteBE = assetsFx3.hbe_get(newSB, squareName);
-        var newSmogGradientSquarePivot2: SpritePivot = newSmogGradientSquare.pivot;
-        newSmogGradientSquarePivot2.centerFactorX = 0.5;
-        newSmogGradientSquarePivot2.centerFactorY = 0.0;
-        newSmogGradientSquarePivot2.usingFactor = true;
-        newSmogGradientSquarePivot2.isUndefined = false;
-        newSmogGradientSquare.updateTile();
+        newSmogGradientSquare.setCenterRatio(0.5, 0.0);
         {
         var smogGradientFrontColor2: Int = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
         newSmogGradientSquare.colorize(smogGradientFrontColor2);
@@ -695,12 +685,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             var fireSB2: HSpriteBatch = this.fireSB;
             var fx1: HSpriteBE = fxLevelFire.hbe_getAndPlay(fireSB2, randomPick1);
-            var fx1Pivot2: SpritePivot = fx1.pivot;
-            fx1Pivot2.centerFactorX = 0.5;
-            fx1Pivot2.centerFactorY = 0.5;
-            fx1Pivot2.usingFactor = true;
-            fx1Pivot2.isUndefined = false;
-            fx1.updateTile();
+            fx1.setCenterRatio(0.5, 0.5);
             fx1.scaleX = rnd(0.7, 0.9);
             fx1.scaleY = rnd(0.7, 0.9);
             fx1.x = cx * 24 + rnd(-12.0, 12.0);
@@ -730,12 +715,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             var fire2SB2: HSpriteBatch = this.fire2SB;
             var fx3: HSpriteBE = fxLevelFire.hbe_getAndPlay(fire2SB2, randomPick3);
-            var fx3Pivot2: SpritePivot = fx3.pivot;
-            fx3Pivot2.centerFactorX = 0.5;
-            fx3Pivot2.centerFactorY = 0.5;
-            fx3Pivot2.usingFactor = true;
-            fx3Pivot2.isUndefined = false;
-            fx3.updateTile();
+            fx3.setCenterRatio(0.5, 0.5);
             fx3.scaleX = rnd(0.7, 0.9);
             fx3.scaleY = rnd(0.7, 0.9);
             fx3.x = cx * 24 + rnd(-12.0, 12.0);
@@ -765,12 +745,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             var fireSBBack: HSpriteBatch = this.fireSBBack;
             var fx2: HSpriteBE = fxLevelFire.hbe_getAndPlay(fireSBBack, randomPick2);
-            var fx2Pivot2: SpritePivot = fx2.pivot;
-            fx2Pivot2.centerFactorX = 0.5;
-            fx2Pivot2.centerFactorY = 0.5;
-            fx2Pivot2.usingFactor = true;
-            fx2Pivot2.isUndefined = false;
-            fx2.updateTile();
+            fx2.setCenterRatio(0.5, 0.5);
             fx2.scaleX = rnd(0.7, 0.9);
             fx2.scaleY = rnd(0.7, 0.9);
             fx2.x = cx * 24 + rnd(-12.0, 12.0);

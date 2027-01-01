@@ -174,28 +174,16 @@ class Bullet extends Entity {
         if (sprGroupName4 == null) {
             var aSpr5: HSprite = a.spr;
             var centerFactorX: Float = 0.7 + Math.random() * 0.10000000000000009;
-            var pivot6: SpritePivot = aSpr5.pivot;
-            pivot6.centerFactorX = centerFactorX;
-            pivot6.centerFactorY = 0.5;
-            pivot6.usingFactor = true;
-            pivot6.isUndefined = false;
+            aSpr5.setCenterRatio(centerFactorX, 0.5);
         } else {
             if (sprGroupName4 == "auraShard") {
                 var aSpr6: HSprite = a.spr;
                 var centerFactorX2: Float = 0.9 + Math.random() * 0.09999999999999998;
-                var pivot7: SpritePivot = aSpr6.pivot;
-                pivot7.centerFactorX = centerFactorX2;
-                pivot7.centerFactorY = 0.5;
-                pivot7.usingFactor = true;
-                pivot7.isUndefined = false;
+                aSpr6.setCenterRatio(centerFactorX2, 0.5);
             } else {
                 var aSpr7: HSprite = a.spr;
                 var centerFactorX3: Float = 0.7 + Math.random() * 0.10000000000000009;
-                var pivot8: SpritePivot = aSpr7.pivot;
-                pivot8.centerFactorX = centerFactorX3;
-                pivot8.centerFactorY = 0.5;
-                pivot8.usingFactor = true;
-                pivot8.isUndefined = false;
+                aSpr7.setCenterRatio(centerFactorX3, 0.5);
             }
         }
         var value: Float = this.sprScaleX + this.sprScaleY;
@@ -746,11 +734,7 @@ class Bullet extends Entity {
         s.y = this.spr.y;
         s.scaleX = this.spr.scaleX;
         s.scaleY = this.spr.scaleY;
-        var sPivot2: SpritePivot = s.pivot;
-        sPivot2.centerFactorX = 0.5;
-        sPivot2.centerFactorY = 0.5;
-        sPivot2.usingFactor = true;
-        sPivot2.isUndefined = false;
+        s.setCenterRatio(0.5, 0.5);
         var sColor: h3d.Vector = s.color;
         var sprColor: h3d.Vector = this.spr.color;
         var w2: Float = sprColor.w;

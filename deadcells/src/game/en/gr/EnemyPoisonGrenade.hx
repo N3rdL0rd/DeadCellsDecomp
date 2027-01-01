@@ -32,11 +32,7 @@ class EnemyPoisonGrenade extends en.Grenade {
             var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("bodyPart") : LibGroup).frames.length);
             spr.set(assetsGameElements, "bodyPart", n);
         }
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 0.5);
         super.colorize(7503382, null);
         this.sprScaleX = this.sprScaleY = 1.8;
         super.set_sprAlpha(0.9);
@@ -51,11 +47,7 @@ class EnemyPoisonGrenade extends en.Grenade {
             var hSprite: HSprite = assetsGameElements2.h_get("bodyPart", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent);
             this.sec = hSprite;
         }
-        var secPivot: SpritePivot = this.sec.pivot;
-        secPivot.centerFactorX = 0.5;
-        secPivot.centerFactorY = 0.5;
-        secPivot.usingFactor = true;
-        secPivot.isUndefined = false;
+        this.sec.setCenterRatio(0.5, 0.5);
         this._level.scroller.addChildAt(this.sec, Const.DP_ROOM_BACK);
         this.sec.colorize(10662943);
         var sec: HSprite = this.sec;

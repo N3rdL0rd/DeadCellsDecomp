@@ -37,11 +37,7 @@ class SuspendedChest extends en.deco.Pendulum {
         var currentGroup: LibGroup = (bottomName == null ? slib.currentGroup : slib.groups.get(bottomName));
         var hSprite: HSprite = slib.h_get(bottomName, (rtChooser == null ? Std.random : rtChooser)(currentGroup.frames.length), rtParent);
         this.dc = hSprite;
-        var dcPivot: SpritePivot = this.dc.pivot;
-        dcPivot.centerFactorX = 0.5;
-        dcPivot.centerFactorY = 0.5;
-        dcPivot.usingFactor = true;
-        dcPivot.isUndefined = false;
+        this.dc.setCenterRatio(0.5, 0.5);
         if (this.flipX) {
             var dc2: HSprite = this.dc;
             dc2.scaleX *= -1.0;

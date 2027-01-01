@@ -43,12 +43,7 @@ class TriggerTorch extends en.Deco {
         }
         torchStartFx.get_anim().onEnd(function() {
             var light: HSpriteBE = this.bd.addLightFX(this.bd.fxTorch);
-            var light_Pivot: SpritePivot = light.pivot;
-            light_Pivot.centerFactorX = 0.5;
-            light_Pivot.centerFactorY = 0.5;
-            light_Pivot.usingFactor = true;
-            light_Pivot.isUndefined = false;
-            light.updateTile();
+            light.setCenterRatio(0.5, 0.5);
             var cellY: Float = this.cy + this.yr;
             light.x = (this.cx + this.xr) * 24.0;
             light.y = cellY * 24.0;

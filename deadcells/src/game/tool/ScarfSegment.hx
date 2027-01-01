@@ -256,12 +256,7 @@ class ScarfSegment {
         var hSpriteBE: HSpriteBE = assetsGameElements.hbe_get(managerSbBack, infosSprId, (rnd == null ? Std.random : rnd)(((infosSprId == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(infosSprId))).frames.length));
         this.spr = hSpriteBE;
         var spr2: HSpriteBE = this.spr;
-        var pivot3: SpritePivot = spr2.pivot;
-        pivot3.centerFactorX = 0.1;
-        pivot3.centerFactorY = 0.5;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        spr2.updateTile();
+        spr2.setCenterRatio(0.1, 0.5);
         if (this.infos.color != null) {
             var spr3: HSpriteBE = this.spr;
             var infosColor: Int = cast(this.infos.color, Int);

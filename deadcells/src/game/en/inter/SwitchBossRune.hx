@@ -123,11 +123,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (fb2 != null) {
             fb2.addChild(line);
         }
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = cast(centerFactorX, Float);
-        linePivot.centerFactorY = cast(centerFactorY, Float);
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
+        line.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
         if (rtSpriteSmooth != null) {
             line.smooth = rtSpriteSmooth;
         }

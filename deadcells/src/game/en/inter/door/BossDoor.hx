@@ -49,11 +49,7 @@ class BossDoor extends en.inter.Door {
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.2;
             }
-            var bgFxPivot: SpritePivot = this.bgFx.pivot;
-            bgFxPivot.centerFactorX = 0.5;
-            bgFxPivot.centerFactorY = 0.865;
-            bgFxPivot.usingFactor = true;
-            bgFxPivot.isUndefined = false;
+            this.bgFx.setCenterRatio(0.5, 0.865);
             this._level.scroller.addChildAt(this.bgFx, Const.DP_ROOM_MAIN_BACK);
         }
     }

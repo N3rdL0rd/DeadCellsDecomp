@@ -39,11 +39,7 @@ class AdeleScythe extends tool.Weapon {
     var lvl: pr.Level = mob._level;
     lvl.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_scytheGhost_spawn, (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, null, null, null);
     var p: HSprite = Assets.fxWeapon.h_getAndPlay("FXghostTransformation", 1, true);
-    var pPivot2: SpritePivot = p.pivot;
-    pPivot2.centerFactorX = 0.5;
-    pPivot2.centerFactorY = 0.5;
-    pPivot2.usingFactor = true;
-    pPivot2.isUndefined = false;
+    p.setCenterRatio(0.5, 0.5);
     var anim: AnimManager = p.get_anim();
     if (!anim.destroyed && anim.stack.length > 0) {
         anim.stack[anim.stack.length - 1].speed = 0.5;

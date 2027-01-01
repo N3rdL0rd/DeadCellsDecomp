@@ -81,12 +81,7 @@ class Paw extends tool.Chain {
                             sprite.lib.addChild(sprite);
                         }
                         if (sprite.pivot.isUndefined) {
-                            var pivot2: SpritePivot = sprite.pivot;
-                            pivot2.centerFactorX = sprite.lib.defaultCenterX;
-                            pivot2.centerFactorY = sprite.lib.defaultCenterY;
-                            pivot2.usingFactor = true;
-                            pivot2.isUndefined = false;
-                            sprite.updateTile();
+                            sprite.setCenterRatio(sprite.lib.defaultCenterX, sprite.lib.defaultCenterY);
                         }
                     }
                     if (clawSpriteName != null && clawSpriteName != sprite.groupName) {
@@ -135,12 +130,7 @@ class Paw extends tool.Chain {
                             sprite2.lib.addChild(sprite2);
                         }
                         if (sprite2.pivot.isUndefined) {
-                            var pivot3: SpritePivot = sprite2.pivot;
-                            pivot3.centerFactorX = sprite2.lib.defaultCenterX;
-                            pivot3.centerFactorY = sprite2.lib.defaultCenterY;
-                            pivot3.usingFactor = true;
-                            pivot3.isUndefined = false;
-                            sprite2.updateTile();
+                            sprite2.setCenterRatio(sprite2.lib.defaultCenterX, sprite2.lib.defaultCenterY);
                         }
                     }
                     if ("paw" != sprite2.groupName) {

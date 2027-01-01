@@ -158,11 +158,7 @@ class CeilTurret extends en.active.Turret {
         var e: HSprite = assetsGameElements.h_get("ceilTurretBalloon", rtChooser2((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length), rtParent);
         this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
         this.balloons.push(e);
-        var ePivot2: SpritePivot = e.pivot;
-        ePivot2.centerFactorX = 0.5;
-        ePivot2.centerFactorY = 1.0;
-        ePivot2.usingFactor = true;
-        ePivot2.isUndefined = false;
+        e.setCenterRatio(0.5, 1.0);
     }
 
     public override function onOutOfGameChange(): Void {
@@ -331,11 +327,7 @@ class CeilTurret extends en.active.Turret {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot: SpritePivot = bSpr.pivot;
-                pivot.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
+                bSpr.setCenterRatio(bSpr.lib.defaultCenterX, bSpr.lib.defaultCenterY);
             }
         }
         if ("organicArrow" != bSpr.groupName) {
@@ -476,11 +468,7 @@ class CeilTurret extends en.active.Turret {
             var e: HSprite = assetsGameElements.h_get("ceilTurretBalloon", rtSpriteRandom((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length), rtSpriteParent71);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
             this.balloons.push(e);
-            var ePivot2: SpritePivot = e.pivot;
-            ePivot2.centerFactorX = 0.5;
-            ePivot2.centerFactorY = 1.0;
-            ePivot2.usingFactor = true;
-            ePivot2.isUndefined = false;
+            e.setCenterRatio(0.5, 1.0);
             var scaleX: Float = 0.6 + Math.random() * 0.20000000000000007;
             e.scaleX = scaleX;
             e.scaleY = scaleX;
@@ -497,11 +485,7 @@ class CeilTurret extends en.active.Turret {
             var e: HSprite = assetsGameElements2.h_get("ceilTurretBalloon", rtSpriteRandom2((assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length), rtSpriteParent106);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
             this.balloons.push(e);
-            var ePivot2: SpritePivot = e.pivot;
-            ePivot2.centerFactorX = 0.5;
-            ePivot2.centerFactorY = 1.0;
-            ePivot2.usingFactor = true;
-            ePivot2.isUndefined = false;
+            e.setCenterRatio(0.5, 1.0);
             var scaleX2: Float = 0.9 + Math.random() * 0.09999999999999998;
             e.scaleX = scaleX2;
             e.scaleY = scaleX2;
@@ -518,11 +502,7 @@ class CeilTurret extends en.active.Turret {
             var e: HSprite = assetsGameElements3.h_get("ceilTurretBalloon", rtSpriteRandom3((assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length), rtSpriteParent141);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
             this.balloons.push(e);
-            var ePivot2: SpritePivot = e.pivot;
-            ePivot2.centerFactorX = 0.5;
-            ePivot2.centerFactorY = 1.0;
-            ePivot2.usingFactor = true;
-            ePivot2.isUndefined = false;
+            e.setCenterRatio(0.5, 1.0);
             var scaleX3: Float = 0.9 + Math.random() * 0.09999999999999998;
             e.scaleX = scaleX3;
             e.scaleY = scaleX3;
@@ -539,11 +519,7 @@ class CeilTurret extends en.active.Turret {
             var e: HSprite = assetsGameElements4.h_get("ceilTurretBalloon", rtSpriteRandom4((assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length), rtSpriteParent176);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
             this.balloons.push(e);
-            var ePivot4: SpritePivot = e.pivot;
-            ePivot4.centerFactorX = 0.5;
-            ePivot4.centerFactorY = 1.0;
-            ePivot4.usingFactor = true;
-            ePivot4.isUndefined = false;
+            e.setCenterRatio(0.5, 1.0);
             var scaleX4: Float = 0.6 + Math.random() * 0.20000000000000007;
             e.scaleX = scaleX4;
             e.scaleY = scaleX4;
@@ -626,11 +602,7 @@ class CeilTurret extends en.active.Turret {
                 var rpRandom2: ((Int) -> Int) = (rpRandom == null ? Std.random : rpRandom);
                 e = assetsGameElements.h_get("ceilTurretLink", rpRandom2((assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length), rpParent);
                 this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
-                var ePivot2: SpritePivot = e.pivot;
-                ePivot2.centerFactorX = 0.05;
-                ePivot2.centerFactorY = 0.5;
-                ePivot2.usingFactor = true;
-                ePivot2.isUndefined = false;
+                e.setCenterRatio(0.05, 0.5);
                 var x: Float = (this.cx + this.xr) * 24.0 + Math.random() * 6.0 * (Std.random(2) * 2 - 1);
                 var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
                 e.x = x;

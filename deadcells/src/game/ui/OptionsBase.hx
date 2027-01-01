@@ -493,11 +493,7 @@ class OptionsBase extends Process {
         if ((instant || prevWid == null || !prevWid.selectionIsMiddle || prevWid.isSlider) && this.widgets[this.curWidgetId].selectionIsMiddle) {
                 var selection5: HSprite = this.selection;
                                 selection5.set(null, "selectMid");
-                var selectionPivot: SpritePivot = this.selection.pivot;
-                selectionPivot.centerFactorX = 0.5;
-                selectionPivot.centerFactorY = 0.5;
-                selectionPivot.usingFactor = true;
-                selectionPivot.isUndefined = false;
+                this.selection.setCenterRatio(0.5, 0.5);
         } else if ((instant || prevWid == null || prevWid.selectionIsMiddle || prevWid.isSlider) && !this.widgets[this.curWidgetId].selectionIsMiddle) {
                     var selection = this.selection;
                                         selection.set(null, "selectLeftRight");
@@ -813,11 +809,7 @@ class OptionsBase extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rtY = bmp.lib.defaultCenterY;
-                    var pivot2: SpritePivot = bmp.pivot;
-                    pivot2.centerFactorX = bmp.lib.defaultCenterX;
-                    pivot2.centerFactorY = rtY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rtY);
                 }
             }
             if (g != null && g != bmp.groupName) {
@@ -1429,11 +1421,7 @@ class OptionsBase extends Process {
                 }
                 if (slider.pivot.isUndefined) {
                     var rtY = slider.lib.defaultCenterY;
-                    var pivot2: SpritePivot = slider.pivot;
-                    pivot2.centerFactorX = slider.lib.defaultCenterX;
-                    pivot2.centerFactorY = rtY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    slider.setCenterRatio(slider.lib.defaultCenterX, rtY);
                 }
             }
             if (g != null && g != slider.groupName) {
@@ -1870,11 +1858,7 @@ class OptionsBase extends Process {
                 }
                 if (arrowL.pivot.isUndefined) {
                     var rpDefY = arrowL.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot = arrowL.pivot;
-                    pivot2.centerFactorX = arrowL.lib.defaultCenterX;
-                    pivot2.centerFactorY = rpDefY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    arrowL.setCenterRatio(arrowL.lib.defaultCenterX, rpDefY);
                 }
             }
             if (groupName != null && groupName != arrowL.groupName) {
@@ -1926,11 +1910,7 @@ class OptionsBase extends Process {
                 }
                 if (arrowR.pivot.isUndefined) {
                     var rpDefY = arrowR.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot = arrowR.pivot;
-                    pivot2.centerFactorX = arrowR.lib.defaultCenterX;
-                    pivot2.centerFactorY = rpDefY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    arrowR.setCenterRatio(arrowR.lib.defaultCenterX, rpDefY);
                 }
             }
             if (groupName6 != null && groupName6 != arrowR.groupName) {

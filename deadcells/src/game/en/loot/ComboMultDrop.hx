@@ -22,11 +22,7 @@ class ComboMultDrop extends en.Loot {
         this.tailColor = 7412989;
         this.needSightToMagnet = true;
         if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 1.0;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 1.0);
         }
         @:bypassAccessor this.floating = false;
     }

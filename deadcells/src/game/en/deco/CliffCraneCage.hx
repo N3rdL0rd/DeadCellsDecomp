@@ -67,11 +67,7 @@ class CliffCraneCage extends en.deco.Pendulum {
             this.dc = hSprite2;
         }
         super.initGfx();
-        var dcPivot: SpritePivot = this.dc.pivot;
-        dcPivot.centerFactorX = 0.5;
-        dcPivot.centerFactorY = 0.5;
-        dcPivot.usingFactor = true;
-        dcPivot.isUndefined = false;
+        this.dc.setCenterRatio(0.5, 0.5);
         this.cont.addChild(this.dc);
         this.nrmShader = new NormalMap(this._level.norm);
         (cast this.dc.addShader(this.nrmShader) : NormalMap);

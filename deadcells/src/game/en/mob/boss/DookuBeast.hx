@@ -2111,11 +2111,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var createSmoke: ((Int, Int) -> Void) = function(fromMob: Int, offsetY: Int): Void {
                 var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
                 var alertSmoke: HSprite = fxDooku.h_getAndPlay("dookuBigSmokeFx");
-                var alertSmokePivot2: SpritePivot = alertSmoke.pivot;
-                alertSmokePivot2.centerFactorX = 0.5;
-                alertSmokePivot2.centerFactorY = 0.5;
-                alertSmokePivot2.usingFactor = true;
-                alertSmokePivot2.isUndefined = false;
+                alertSmoke.setCenterRatio(0.5, 0.5);
                 var anim: AnimManager = alertSmoke.get_anim();
                 var speed2: Float = 0.8 + Math.random() * 0.30000000000000004;
                 if (!anim.destroyed && anim.stack.length > 0) {

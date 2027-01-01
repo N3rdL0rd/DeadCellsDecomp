@@ -62,11 +62,7 @@ class MagicBow extends tool.weap.BaseBow {
                     bulletSpr.lib.addChild(bulletSpr);
                 }
                 if (bulletSpr.pivot.isUndefined) {
-                    var pivot: SpritePivot = bulletSpr.pivot;
-                    pivot.centerFactorX = bulletSpr.lib.defaultCenterX;
-                    pivot.centerFactorY = bulletSpr.lib.defaultCenterY;
-                    pivot.usingFactor = true;
-                    pivot.isUndefined = false;
+                    bulletSpr.setCenterRatio(bulletSpr.lib.defaultCenterX, bulletSpr.lib.defaultCenterY);
                 }
             }
             if ("magicalArrow" != bulletSpr.groupName) {

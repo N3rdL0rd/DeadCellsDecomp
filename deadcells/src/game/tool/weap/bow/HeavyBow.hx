@@ -16,11 +16,7 @@ class HeavyBow extends tool.weap.BaseBow {
         super(o, i);
         this.touchGroundSfx = hxd.Res.sfx.weapon.weapon_metal_hit_floor;
         this.bulletSprite = new HSprite(Assets.gameElements, "heavyArrow");
-        var bulletSpritePivot: SpritePivot = this.bulletSprite.pivot;
-        bulletSpritePivot.centerFactorX = 0.5;
-        bulletSpritePivot.centerFactorY = 0.5;
-        bulletSpritePivot.usingFactor = true;
-        bulletSpritePivot.isUndefined = false;
+        this.bulletSprite.setCenterRatio(0.5, 0.5);
         this.owner._level.scroller.addChildAt(this.bulletSprite, Const.DP_ROOM_FRONT_HERO);
         this.bulletSprite.set_visible(false);
         for (s in this.skills) {
@@ -70,11 +66,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot: SpritePivot = bSpr.pivot;
-                pivot.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
+                bSpr.setCenterRatio(bSpr.lib.defaultCenterX, bSpr.lib.defaultCenterY);
             }
         }
         var groupKey = "heavyArrow";

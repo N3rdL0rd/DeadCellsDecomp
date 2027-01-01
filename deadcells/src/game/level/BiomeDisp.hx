@@ -2637,12 +2637,7 @@ class BiomeDisp extends LevelDisp {
         super.addPixelTile(this.groupBackWallProps, t, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         this.lightPoints.push(new tool.CPoint(px2, py2));
         var light: HSpriteBE = this.addLightFX(this.fxTorch);
-        var light_Pivot: SpritePivot = light.pivot;
-        light_Pivot.centerFactorX = 0.5;
-        light_Pivot.centerFactorY = 0.5;
-        light_Pivot.usingFactor = true;
-        light_Pivot.isUndefined = false;
-        light.updateTile();
+        light.setCenterRatio(0.5, 0.5);
         light.x = px2;
         light.y = py2;
         if (light._animManager == null) {
@@ -2801,12 +2796,7 @@ class BiomeDisp extends LevelDisp {
         var t: h2d.Tile = Assets.common.getTile("brasero", 0, 0.5, 1.0, null);
         this.groupMainPropsTop.add(px, py, t);
         var light: HSpriteBE = this.addLightFX(this.fxBrasero);
-        var light_Pivot: SpritePivot = light.pivot;
-        light_Pivot.centerFactorX = 0.5;
-        light_Pivot.centerFactorY = 0.5;
-        light_Pivot.usingFactor = true;
-        light_Pivot.isUndefined = false;
-        light.updateTile();
+        light.setCenterRatio(0.5, 0.5);
         light.x = px;
         light.y = py - t.height;
         if (light._animManager == null) {
@@ -2896,12 +2886,7 @@ class BiomeDisp extends LevelDisp {
         this.groupMainPropsTop.add(px, py, t);
         if (lighted) {
             var light: HSpriteBE = this.addLightFX(this.fxCauldron);
-            var light_Pivot: SpritePivot = light.pivot;
-            light_Pivot.centerFactorX = 0.5;
-            light_Pivot.centerFactorY = 0.5;
-            light_Pivot.usingFactor = true;
-            light_Pivot.isUndefined = false;
-            light.updateTile();
+            light.setCenterRatio(0.5, 0.5);
             light.x = px;
             light.y = py - t.height;
             if (light._animManager == null) {
@@ -2997,12 +2982,7 @@ class BiomeDisp extends LevelDisp {
         var t: h2d.Tile = Assets.common.getTile("candle" + variant, 0, 0.5, 1.0, null);
         this.groupMainPropsTop.add(px, py, t);
         var fx: HSpriteBE = this.addLightFX("fxCandle" + variant);
-        var fxPivot: SpritePivot = fx.pivot;
-        fxPivot.centerFactorX = 0.5;
-        fxPivot.centerFactorY = 1.0;
-        fxPivot.usingFactor = true;
-        fxPivot.isUndefined = false;
-        fx.updateTile();
+        fx.setCenterRatio(0.5, 1.0);
         fx.x = px;
         fx.y = py;
         if (fx._animManager == null) {
@@ -3261,12 +3241,7 @@ class BiomeDisp extends LevelDisp {
         super.addDecoLight(px - 108.0, py - 12, "CandleCollector");
         super.addDecoLight(px + 96.0, py - 12, "CandleCollector");
         var fx: HSpriteBE = this.addLightFX("fxCandleEliteRight");
-        var fxPivot: SpritePivot = fx.pivot;
-        fxPivot.centerFactorX = 0.5;
-        fxPivot.centerFactorY = 1.0;
-        fxPivot.usingFactor = true;
-        fxPivot.isUndefined = false;
-        fx.updateTile();
+        fx.setCenterRatio(0.5, 1.0);
         fx.x = px;
         fx.y = py;
         if (fx._animManager == null) {
@@ -3294,12 +3269,7 @@ class BiomeDisp extends LevelDisp {
         }
         fx._animManager.unsync();
         fx = this.addLightFX("fxCandleEliteLeft");
-        var fxPivot2: SpritePivot = fx.pivot;
-        fxPivot2.centerFactorX = 0.5;
-        fxPivot2.centerFactorY = 1.0;
-        fxPivot2.usingFactor = true;
-        fxPivot2.isUndefined = false;
-        fx.updateTile();
+        fx.setCenterRatio(0.5, 1.0);
         fx.x = px;
         fx.y = py;
         if (fx._animManager == null) {
@@ -3364,11 +3334,7 @@ class BiomeDisp extends LevelDisp {
                 if (!loop.destroyed && loop.stack.length > 0) {
                     loop.stack[loop.stack.length - 1].speed = 0.05;
                 }
-                var hsprPivot: SpritePivot = hspr.pivot;
-                hsprPivot.centerFactorX = 0.5;
-                hsprPivot.centerFactorY = 1.0;
-                hsprPivot.usingFactor = true;
-                hsprPivot.isUndefined = false;
+                hspr.setCenterRatio(0.5, 1.0);
                 hspr.x = px;
                 hspr.y = py;
                 this.level.scroller.addChildAt(hspr, Const.DP_ROOM_BACK_DECO);
@@ -3446,12 +3412,7 @@ class BiomeDisp extends LevelDisp {
             } else { flag2 = true; }
             if (!flag2) {
                 var fx: HSpriteBE = this.addLightFX("fxCandleCollectorLeft");
-                var fxPivot: SpritePivot = fx.pivot;
-                fxPivot.centerFactorX = 0.0;
-                fxPivot.centerFactorY = 1.0;
-                fxPivot.usingFactor = true;
-                fxPivot.isUndefined = false;
-                fx.updateTile();
+                fx.setCenterRatio(0.0, 1.0);
                 fx.x = x;
                 fx.y = py + 6;
                 if (fx._animManager == null) {
@@ -3480,12 +3441,7 @@ class BiomeDisp extends LevelDisp {
                 var animManager2: AnimManager = fx._animManager;
                 animManager2.unsync();
                 fx = this.addLightFX("fxCandleCollectorRight");
-                var fxPivot2: SpritePivot = fx.pivot;
-                fxPivot2.centerFactorX = 0.0;
-                fxPivot2.centerFactorY = 1.0;
-                fxPivot2.usingFactor = true;
-                fxPivot2.isUndefined = false;
-                fx.updateTile();
+                fx.setCenterRatio(0.0, 1.0);
                 fx.x = x;
                 fx.y = py + 6;
                 if (fx._animManager == null) {
@@ -3710,11 +3666,7 @@ class BiomeDisp extends LevelDisp {
                                     }
                                     var randomFn2 = randomFn == null ? Std.random : randomFn;
                                     var junk: HSprite = assetsCommon.h_get("foundryJunk", randomFn2(assetsCommon.groups.get("foundryJunk").frames.length), spriteParent);
-                                    var junkPivot2: SpritePivot = junk.pivot;
-                                    junkPivot2.centerFactorX = 0.5;
-                                    junkPivot2.centerFactorY = 1.0;
-                                    junkPivot2.usingFactor = true;
-                                    junkPivot2.isUndefined = false;
+                                    junk.setCenterRatio(0.5, 1.0);
                                     var none: h2d.BlendMode = h2d.BlendMode.None;
                                     junk.blendMode = none;
                                     (cast junk.addShader(new NormalMap(junk.lib.getNormalMapFromSprite(junk))) : NormalMap);
@@ -3751,11 +3703,7 @@ class BiomeDisp extends LevelDisp {
                                         }
                                         var randomFn3 = randomFn == null ? Std.random : randomFn;
                                         var junk1: HSprite = assetsCommon2.h_get(str, randomFn3(currentGroup.frames.length), spriteParent);
-                                        var junk1Pivot2: SpritePivot = junk1.pivot;
-                                        junk1Pivot2.centerFactorX = 0.5;
-                                        junk1Pivot2.centerFactorY = 1.0;
-                                        junk1Pivot2.usingFactor = true;
-                                        junk1Pivot2.isUndefined = false;
+                                        junk1.setCenterRatio(0.5, 1.0);
                                         var none2: h2d.BlendMode = h2d.BlendMode.None;
                                         junk1.blendMode = none2;
                                         (cast junk1.addShader(new NormalMap(junk1.lib.getNormalMapFromSprite(junk1))) : NormalMap);

@@ -56,12 +56,7 @@ class Bat extends Critter {
             this.cy -= d;
         }
         var spr2: HSpriteBE = this.spr;
-        var pivot: SpritePivot = spr2.pivot;
-        pivot.centerFactorX = 0.5;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        spr2.updateTile();
+        spr2.setCenterRatio(0.5, 0.5);
         var spr6: HSpriteBE = this.spr;
         if (spr6._animManager == null) {
             spr6._animManager = new AnimManager(spr6);

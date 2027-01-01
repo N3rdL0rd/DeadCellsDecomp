@@ -65,11 +65,7 @@ class PurpleBridge extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         this.bridgeSpr = new HSprite(this._level.slib, "pontLevisTile");
-        var bridgeSprPivot: SpritePivot = this.bridgeSpr.pivot;
-        bridgeSprPivot.centerFactorX = 1.0;
-        bridgeSprPivot.centerFactorY = 0.5;
-        bridgeSprPivot.usingFactor = true;
-        bridgeSprPivot.isUndefined = false;
+        this.bridgeSpr.setCenterRatio(1.0, 0.5);
         this._level.scroller.addChildAt(this.bridgeSpr, Const.DP_FOREGROUND_BG);
         var bridgeSpr2: HSprite = this.bridgeSpr;
         var iPoint: h2d.col.IPoint;
@@ -109,11 +105,7 @@ class PurpleBridge extends en.Interactive {
         bridgeSpr2.rawTile.dy = iPoint.y;
         var offsetX: Int = bridgeSpr2.rawTile.width;
         var endBridge: HSprite = new HSprite(this._level.slib, "pontLevisEnd", this.bridgeSpr);
-        var endBridgePivot: SpritePivot = endBridge.pivot;
-        endBridgePivot.centerFactorX = 1.0;
-        endBridgePivot.centerFactorY = 0.5;
-        endBridgePivot.usingFactor = true;
-        endBridgePivot.isUndefined = false;
+        endBridge.setCenterRatio(1.0, 0.5);
         var value: Float = (this.gapLength + 0.5) * 24.0;
         var iPoint2: h2d.col.IPoint;
         if (!endBridge.destroyed && endBridge.lib != null && endBridge.groupName != null && endBridge.frameData != null) {
@@ -157,11 +149,7 @@ class PurpleBridge extends en.Interactive {
                 break;
             }
             var middleBridge: HSprite = new HSprite(this._level.slib, "pontLevisTile", this.bridgeSpr);
-            var middleBridgePivot: SpritePivot = middleBridge.pivot;
-            middleBridgePivot.centerFactorX = 1.0;
-            middleBridgePivot.centerFactorY = 0.5;
-            middleBridgePivot.usingFactor = true;
-            middleBridgePivot.isUndefined = false;
+            middleBridge.setCenterRatio(1.0, 0.5);
             middleBridge.x = -offsetX;
             var iPoint3: h2d.col.IPoint;
             if (!middleBridge.destroyed && middleBridge.lib != null && middleBridge.groupName != null && middleBridge.frameData != null) {
@@ -254,11 +242,7 @@ class PurpleBridge extends en.Interactive {
         this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_E_front"));
         for (spr in this.mechaSpr) {
             this._level.scroller.addChildAt(spr, Const.DP_FOREGROUND);
-            var sprPivot: SpritePivot = spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 0.5;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            spr.setCenterRatio(0.5, 0.5);
             spr.x = this.bridgeSpr.x;
             spr.y = this.bridgeSpr.y;
         }

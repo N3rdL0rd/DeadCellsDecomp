@@ -254,12 +254,7 @@ class BeholderPit extends BiomeDisp {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var group: String = "fxCandlePillar_" + frame;
             var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
-            var fxPivot2: SpritePivot = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
+            fx.setCenterRatio(0.5, 1.0);
             fx.x = px;
             fx.y = py;
             if (fx._animManager == null) {
@@ -294,12 +289,7 @@ class BeholderPit extends BiomeDisp {
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleVault");
-            var fxPivot2: SpritePivot = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
+            fx.setCenterRatio(0.5, 1.0);
             fx.x = px;
             fx.y = py;
             if (fx._animManager == null) {
@@ -429,12 +419,7 @@ class BeholderPit extends BiomeDisp {
                 var sbAlcovesTorches: HSpriteBatch;
                 sbAlcovesTorches = this.sbAlcovesTorches;
                 var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleBones");
-                var fxPivot2: SpritePivot = fx.pivot;
-                fxPivot2.centerFactorX = 0.5;
-                fxPivot2.centerFactorY = 1.0;
-                fxPivot2.usingFactor = true;
-                fxPivot2.isUndefined = false;
-                fx.updateTile();
+                fx.setCenterRatio(0.5, 1.0);
                 fx.x = candleX;
                 fx.y = floorY;
                 if (fx._animManager == null) {

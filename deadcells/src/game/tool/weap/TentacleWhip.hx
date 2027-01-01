@@ -339,11 +339,7 @@ class TentacleWhip extends tool.Weapon {
             }
         }
         this.owner._level.scroller.addChildAt(this.spr, cast(curLayer, Int));
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = cast(xr, Float);
-        sprPivot.centerFactorY = cast(yr, Float);
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(cast(xr, Float), cast(yr, Float));
         this.spr.onAnimManAlloc = function(a) { a.genSpeed = 0.5; };
         var spr3: HSprite = this.spr;
         var owner3: en.Hero = this.owner;

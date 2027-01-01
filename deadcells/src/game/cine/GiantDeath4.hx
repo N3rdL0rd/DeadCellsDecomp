@@ -37,27 +37,15 @@ class GiantDeath4 extends GameCinematic {
         var hSprite: HSprite = lib.h_get("explosionHead", __dcNs, this.boss.spr);
         this.bossHeadFx = hSprite;
         this.bossHeadFx.blendMode = h2d.BlendMode.Add;
-        var bossHeadFxPivot: SpritePivot = this.bossHeadFx.pivot;
-        bossHeadFxPivot.centerFactorX = this.boss.spr.pivot.centerFactorX;
-        bossHeadFxPivot.centerFactorY = this.boss.spr.pivot.centerFactorY;
-        bossHeadFxPivot.usingFactor = true;
-        bossHeadFxPivot.isUndefined = false;
+        this.bossHeadFx.setCenterRatio(this.boss.spr.pivot.centerFactorX, this.boss.spr.pivot.centerFactorY);
         var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var hSprite2: HSprite = lib2.h_get("explosionMouth", __dcNs, this.boss.jaws);
         this.bossJawsFx = hSprite2;
         this.bossJawsFx.blendMode = h2d.BlendMode.Add;
-        var bossJawsFxPivot: SpritePivot = this.bossJawsFx.pivot;
-        bossJawsFxPivot.centerFactorX = this.boss.jaws.pivot.centerFactorX;
-        bossJawsFxPivot.centerFactorY = this.boss.jaws.pivot.centerFactorY;
-        bossJawsFxPivot.usingFactor = true;
-        bossJawsFxPivot.isUndefined = false;
+        this.bossJawsFx.setCenterRatio(this.boss.jaws.pivot.centerFactorX, this.boss.jaws.pivot.centerFactorY);
         var hSprite3: HSprite = Assets.fx.h_get("fxGlowWhite", __dcNs, this.boss.spr);
         this.bossGlobalFx = hSprite3;
-        var bossGlobalFxPivot: SpritePivot = this.bossGlobalFx.pivot;
-        bossGlobalFxPivot.centerFactorX = 0.5;
-        bossGlobalFxPivot.centerFactorY = 0.5;
-        bossGlobalFxPivot.usingFactor = true;
-        bossGlobalFxPivot.isUndefined = false;
+        this.bossGlobalFx.setCenterRatio(0.5, 0.5);
         this.bossGlobalFx.blendMode = h2d.BlendMode.Add;
         var bossGlobalFx: HSprite = this.bossGlobalFx;
         bossGlobalFx.y = -24.0;
@@ -156,11 +144,7 @@ class GiantDeath4 extends GameCinematic {
         this.boss.rightHand.spr.get_anim().play("handReward", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function() {
-        var sprPivot: SpritePivot = this.boss.rightHand.spr.pivot;
-        sprPivot.centerFactorX = 0.85;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.boss.rightHand.spr.setCenterRatio(0.85, 0.5);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.5, null);
@@ -213,11 +197,7 @@ class GiantDeath4 extends GameCinematic {
         this.boss.rightHand.spr.get_anim().play("rightHandClosed", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function() {
-        var sprPivot: SpritePivot = this.boss.rightHand.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.boss.rightHand.spr.setCenterRatio(0.5, 0.5);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");

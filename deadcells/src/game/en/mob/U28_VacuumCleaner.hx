@@ -792,11 +792,7 @@ class U28_VacuumCleaner extends en.Mob {
                     throw "Unknown group " + "goldGorgerOrgue";
                 }
                 var e: HSprite = fxGoldGorger.h_get("goldGorgerOrgue", (__dcRandom == null ? Std.random : __dcRandom)((fxGoldGorger.groups.get("goldGorgerOrgue") : LibGroup).frames.length), __dcNp);
-                var ePivot2: SpritePivot = e.pivot;
-                ePivot2.centerFactorX = 0.5;
-                ePivot2.centerFactorY = 0.95;
-                ePivot2.usingFactor = true;
-                ePivot2.isUndefined = false;
+                e.setCenterRatio(0.5, 0.95);
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
                 e.x = spawnPosX;
                 e.y = spawnPosY;

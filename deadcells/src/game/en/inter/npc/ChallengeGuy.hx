@@ -34,11 +34,7 @@ class ChallengeGuy extends en.inter.Npc {
         this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null);
         this.glowSpr = new HSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdleGlow");
         this._level.scroller.addChildAt(this.glowSpr, this.curLayer);
-        var glowSprPivot: SpritePivot = this.glowSpr.pivot;
-        glowSprPivot.centerFactorX = 0.5;
-        glowSprPivot.centerFactorY = 1.0;
-        glowSprPivot.usingFactor = true;
-        glowSprPivot.isUndefined = false;
+        this.glowSpr.setCenterRatio(0.5, 1.0);
         this.glowSpr.onAnimManAlloc = function(a: AnimManager): Void {
             a.genSpeed = 0.5;
         };

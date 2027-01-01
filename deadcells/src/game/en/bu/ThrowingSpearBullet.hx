@@ -37,11 +37,7 @@ class ThrowingSpearBullet extends en.Bullet {
 
     public override function initAmmo(a: en.loot.Ammo): Void {
         super.initAmmo(a);
-        var sprPivot: SpritePivot = a.spr.pivot;
-        sprPivot.centerFactorX = 0.88;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        a.spr.setCenterRatio(0.88, 0.5);
         var value: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         a.sprScaleX = a.sprScaleY = value * 0.8;
         a.setGlowColor(this.glowColIn, this.glowColOut, null, null);

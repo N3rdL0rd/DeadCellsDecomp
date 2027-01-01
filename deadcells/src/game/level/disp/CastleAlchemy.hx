@@ -369,12 +369,7 @@ class CastleAlchemy extends Castle {
                     sbAlcovesTorches = this.sbAlcovesTorches;
                     var group: String = 'fxCandle$tileName$tileNameSuffix${_postFix}_' + frame;
                     var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
-                    var fxPivot2: SpritePivot = fx.pivot;
-                    fxPivot2.centerFactorX = 0.0;
-                    fxPivot2.centerFactorY = 1.0;
-                    fxPivot2.usingFactor = true;
-                    fxPivot2.isUndefined = false;
-                    fx.updateTile();
+                    fx.setCenterRatio(0.0, 1.0);
                     fx.x = px;
                     fx.y = floorY;
                     if (fx._animManager == null) {

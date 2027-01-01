@@ -429,19 +429,11 @@ class CollectorBomb extends en.Grenade {
         super.initGfx();
         var spr: HSprite = this.spr;
                 spr.set(null, "ennemyGrenadeBoss");
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 0.5);
         var hSprite: HSprite = Assets.gameElements.h_get("ennemyGrenadeGlowBoss");
         this.glow = hSprite;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN_FX);
-        var glowPivot: SpritePivot = this.glow.pivot;
-        glowPivot.centerFactorX = 0.5;
-        glowPivot.centerFactorY = 0.5;
-        glowPivot.usingFactor = true;
-        glowPivot.isUndefined = false;
+        this.glow.setCenterRatio(0.5, 0.5);
         this.glow.blendMode = h2d.BlendMode.Add;
         super.set_easeSpritePos(true);
     }

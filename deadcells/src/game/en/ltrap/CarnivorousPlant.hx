@@ -63,11 +63,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var initSpritePlant: ((String, Int, h3d.mat.Texture) -> HSprite) = function(groupName: String, layer: Int, nrmTex: h3d.mat.Texture): HSprite {
         var spr: HSprite = new HSprite(Assets.gameElements, groupName);
         this._level.scroller.addChildAt(spr, layer);
-        var sprPivot: SpritePivot = spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.75;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        spr.setCenterRatio(0.5, 0.75);
         (cast spr.addShader(new DirLighted()) : DirLighted);
         var cellX: Float = this.cx + this.xr;
         var cellY: Float = this.cy + this.yr;

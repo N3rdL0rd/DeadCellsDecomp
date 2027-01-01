@@ -202,11 +202,7 @@ class Scissor extends tool.Weapon {
                     ownerSpr.lib.addChild(ownerSpr);
                 }
                 if (ownerSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot = ownerSpr.pivot;
-                    pivot2.centerFactorX = ownerSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = ownerSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    ownerSpr.setCenterRatio(ownerSpr.lib.defaultCenterX, ownerSpr.lib.defaultCenterY);
                 }
             }
             if (groupName2 != null && groupName2 != ownerSpr.groupName) {
@@ -272,11 +268,7 @@ class Scissor extends tool.Weapon {
                             ownerSpr2.lib.addChild(ownerSpr2);
                         }
                         if (ownerSpr2.pivot.isUndefined) {
-                            var pivot3: SpritePivot = ownerSpr2.pivot;
-                            pivot3.centerFactorX = ownerSpr2.lib.defaultCenterX;
-                            pivot3.centerFactorY = ownerSpr2.lib.defaultCenterY;
-                            pivot3.usingFactor = true;
-                            pivot3.isUndefined = false;
+                            ownerSpr2.setCenterRatio(ownerSpr2.lib.defaultCenterX, ownerSpr2.lib.defaultCenterY);
                         }
                     }
                     if (groupName5 != null && groupName5 != ownerSpr2.groupName) {

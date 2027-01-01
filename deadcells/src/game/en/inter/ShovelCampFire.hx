@@ -70,11 +70,7 @@ class ShovelCampFire extends en.Interactive {
         var fire: HSprite = this.fire;
         fire.x = (this.cx + this.xr) * 24.0;
         fire.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var firePivot: SpritePivot = this.fire.pivot;
-        firePivot.centerFactorX = 0.6;
-        firePivot.centerFactorY = 0.5;
-        firePivot.usingFactor = true;
-        firePivot.isUndefined = false;
+        this.fire.setCenterRatio(0.6, 0.5);
         this.fire.get_anim().play("fxLHFireSmall", null, null).loop(null);
         var anim: AnimManager = this.fire.get_anim();
         var speed: Float = 0.4 + Math.random() * 0.19999999999999996;

@@ -108,11 +108,7 @@ class UpdatePopUp extends Process {
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite3);
         }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
+        hSprite3.setCenterRatio(0.0, 0.0);
         if (zzSmooth3 != null) {
             hSprite3.smooth = zzSmooth3;
         }

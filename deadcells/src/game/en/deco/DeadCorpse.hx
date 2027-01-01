@@ -55,11 +55,7 @@ class DeadCorpse extends en.deco.Pendulum {
             if (dcNp1 != null) {
                 dcNp1.addChild(dc);
             }
-            var dcPivot: SpritePivot = dc.pivot;
-            dcPivot.centerFactorX = 0.0;
-            dcPivot.centerFactorY = 0.0;
-            dcPivot.usingFactor = true;
-            dcPivot.isUndefined = false;
+            dc.setCenterRatio(0.0, 0.0);
             if (smoothVal1 != null) {
                 dc.smooth = smoothVal1;
             }
@@ -74,20 +70,12 @@ class DeadCorpse extends en.deco.Pendulum {
             if (dcNp2 != null) {
                 dcNp2.addChild(dc);
             }
-            var dcPivot2: SpritePivot = dc.pivot;
-            dcPivot2.centerFactorX = 0.0;
-            dcPivot2.centerFactorY = 0.0;
-            dcPivot2.usingFactor = true;
-            dcPivot2.isUndefined = false;
+            dc.setCenterRatio(0.0, 0.0);
             if (smoothVal2 != null) {
                 dc.smooth = smoothVal2;
             }
         }
-        var dcPivot3: SpritePivot = dc.pivot;
-        dcPivot3.centerFactorX = 0.5;
-        dcPivot3.centerFactorY = 0.5;
-        dcPivot3.usingFactor = true;
-        dcPivot3.isUndefined = false;
+        dc.setCenterRatio(0.5, 0.5);
         this.cont.addChild(dc);
         this.nrmShader = new NormalMap(this._level.norm);
         (cast dc.addShader(this.nrmShader) : NormalMap);

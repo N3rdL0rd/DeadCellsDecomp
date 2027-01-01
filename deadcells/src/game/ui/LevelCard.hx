@@ -79,11 +79,7 @@ class LevelCard {
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {
             var bg: HSprite = Assets.ui.h_get("walterWhite");
-            var bgPivot2: SpritePivot = bg.pivot;
-            bgPivot2.centerFactorX = 0.5;
-            bgPivot2.centerFactorY = 0.5;
-            bgPivot2.usingFactor = true;
-            bgPivot2.isUndefined = false;
+            bg.setCenterRatio(0.5, 0.5);
             bg.colorize(0);
             bg.alpha = 0.5;
             bg.scaleX = width;

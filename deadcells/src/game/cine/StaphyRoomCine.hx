@@ -21,11 +21,7 @@ class StaphyRoomCine extends GameCinematic {
         var heart: HSprite = Assets.gameElements.h_get("littleheart");
         this.hero._level.scroller.addChildAt(heart, Const.DP_FOREGROUND_FX);
         heart.alpha = 0.0;
-        var heartPivot2: SpritePivot = heart.pivot;
-        heartPivot2.centerFactorX = 0.5;
-        heartPivot2.centerFactorY = 0.5;
-        heartPivot2.usingFactor = true;
-        heartPivot2.isUndefined = false;
+        heart.setCenterRatio(0.5, 0.5);
         this.cm.create({
             500;
             this.hero.lookAt(manager);

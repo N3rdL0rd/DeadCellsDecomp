@@ -151,11 +151,7 @@ class CarmillaMask extends en.Interactive {
                 if (spr2 != null) {
                     spr2.addChild(blood);
                 }
-                var bloodPivot: SpritePivot = blood.pivot;
-                bloodPivot.centerFactorX = 0.0;
-                bloodPivot.centerFactorY = 0.0;
-                bloodPivot.usingFactor = true;
-                bloodPivot.isUndefined = false;
+                blood.setCenterRatio(0.0, 0.0);
                 if (smooth != null) {
                     blood.smooth = smooth;
                 }
@@ -167,20 +163,12 @@ class CarmillaMask extends en.Interactive {
                 if (spr3 != null) {
                     spr3.addChild(blood);
                 }
-                var bloodPivot2: SpritePivot = blood.pivot;
-                bloodPivot2.centerFactorX = 0.0;
-                bloodPivot2.centerFactorY = 0.0;
-                bloodPivot2.usingFactor = true;
-                bloodPivot2.isUndefined = false;
+                blood.setCenterRatio(0.0, 0.0);
                 if (smooth2 != null) {
                     blood.smooth = smooth2;
                 }
             }
-            var bloodPivot3: SpritePivot = blood.pivot;
-            bloodPivot3.centerFactorX = 0.5;
-            bloodPivot3.centerFactorY = 1.0;
-            bloodPivot3.usingFactor = true;
-            bloodPivot3.isUndefined = false;
+            blood.setCenterRatio(0.5, 1.0);
             blood.setFrame(blood.group.frames.length - 1);
             blood.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
             blood.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
@@ -208,11 +196,7 @@ class CarmillaMask extends en.Interactive {
         } else {
             blood = loreAtlas.h_getAndPlay("carmillaPixelAnimLoop", this.spr);
         }
-        var bloodPivot3: SpritePivot = blood.pivot;
-        bloodPivot3.centerFactorX = 0.5;
-        bloodPivot3.centerFactorY = 1.0;
-        bloodPivot3.usingFactor = true;
-        bloodPivot3.isUndefined = false;
+        blood.setCenterRatio(0.5, 1.0);
         blood.get_anim().stack[0].speed = 0.1;
         blood.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
         blood.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;

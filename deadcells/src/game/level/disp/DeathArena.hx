@@ -288,11 +288,7 @@ class DeathArena extends BiomeDisp {
     public function addGlowFx(inf: Data.Level_parallax): Void {
         var glowFxSpr: HSprite = new HSprite(this.level.slib, "fx_glow");
         this.level.scroller.addChildAt(glowFxSpr, Const.DP_BACKGROUND);
-        var glowFxSprPivot: SpritePivot = glowFxSpr.pivot;
-        glowFxSprPivot.centerFactorX = 0.5;
-        glowFxSprPivot.centerFactorY = 0.5;
-        glowFxSprPivot.usingFactor = true;
-        glowFxSprPivot.isUndefined = false;
+        glowFxSpr.setCenterRatio(0.5, 0.5);
         (cast glowFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         glowFxSpr.alpha = cast(propsAlpha, Float);
@@ -308,22 +304,14 @@ class DeathArena extends BiomeDisp {
     public function addFogFx(inf: Data.Level_parallax): Void {
         var fogFxSpr1: HSprite = new HSprite(this.level.slib, "fx_fog1");
         this.level.scroller.addChildAt(fogFxSpr1, Const.DP_BACKGROUND);
-        var fogFxSpr1Pivot: SpritePivot = fogFxSpr1.pivot;
-        fogFxSpr1Pivot.centerFactorX = 0.5;
-        fogFxSpr1Pivot.centerFactorY = 0.5;
-        fogFxSpr1Pivot.usingFactor = true;
-        fogFxSpr1Pivot.isUndefined = false;
+        fogFxSpr1.setCenterRatio(0.5, 0.5);
         (cast fogFxSpr1.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         fogFxSpr1.alpha = cast(propsAlpha, Float);
         fogFxSpr1.blendMode = this.getBlendMode(inf);
         var fogFxSpr2: HSprite = new HSprite(this.level.slib, "fx_fog2");
         this.level.scroller.addChildAt(fogFxSpr2, Const.DP_BACKGROUND);
-        var fogFxSpr2Pivot: SpritePivot = fogFxSpr2.pivot;
-        fogFxSpr2Pivot.centerFactorX = 0.5;
-        fogFxSpr2Pivot.centerFactorY = 0.5;
-        fogFxSpr2Pivot.usingFactor = true;
-        fogFxSpr2Pivot.isUndefined = false;
+        fogFxSpr2.setCenterRatio(0.5, 0.5);
         (cast fogFxSpr2.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha2: Null<Float> = inf.props.alpha;
         fogFxSpr2.alpha = cast(propsAlpha2, Float);
@@ -336,11 +324,7 @@ class DeathArena extends BiomeDisp {
     public function addGhostFx(inf: Data.Level_parallax): Void {
         var ghostFxSpr: HSprite = new HSprite(this.level.slib, "fx_ghost1");
         this.level.scroller.addChildAt(ghostFxSpr, Const.DP_BACKGROUND);
-        var ghostFxSprPivot: SpritePivot = ghostFxSpr.pivot;
-        ghostFxSprPivot.centerFactorX = 0.5;
-        ghostFxSprPivot.centerFactorY = 0.5;
-        ghostFxSprPivot.usingFactor = true;
-        ghostFxSprPivot.isUndefined = false;
+        ghostFxSpr.setCenterRatio(0.5, 0.5);
         (cast ghostFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         ghostFxSpr.alpha = cast(propsAlpha, Float);
@@ -356,11 +340,7 @@ class DeathArena extends BiomeDisp {
     public function addPhantomFx(inf: Data.Level_parallax): Void {
         var phantomFxSpr: HSprite = new HSprite(this.level.slib, "fx_phantom");
         this.level.scroller.addChildAt(phantomFxSpr, Const.DP_BACKGROUND);
-        var phantomFxSprPivot: SpritePivot = phantomFxSpr.pivot;
-        phantomFxSprPivot.centerFactorX = 0.5;
-        phantomFxSprPivot.centerFactorY = 0.5;
-        phantomFxSprPivot.usingFactor = true;
-        phantomFxSprPivot.isUndefined = false;
+        phantomFxSpr.setCenterRatio(0.5, 0.5);
         (cast phantomFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         phantomFxSpr.alpha = cast(propsAlpha, Float);
@@ -376,22 +356,14 @@ class DeathArena extends BiomeDisp {
     public function addSpectreFx(inf: Data.Level_parallax): Void {
         var spectreFxSpr1: HSprite = new HSprite(this.level.slib, "fx_spectre1");
         this.level.scroller.addChildAt(spectreFxSpr1, Const.DP_BACKGROUND);
-        var spectreFxSpr1Pivot: SpritePivot = spectreFxSpr1.pivot;
-        spectreFxSpr1Pivot.centerFactorX = 0.5;
-        spectreFxSpr1Pivot.centerFactorY = 0.5;
-        spectreFxSpr1Pivot.usingFactor = true;
-        spectreFxSpr1Pivot.isUndefined = false;
+        spectreFxSpr1.setCenterRatio(0.5, 0.5);
         (cast spectreFxSpr1.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         spectreFxSpr1.alpha = cast(propsAlpha, Float);
         spectreFxSpr1.blendMode = this.getBlendMode(inf);
         var spectreFxSpr2: HSprite = new HSprite(this.level.slib, "fx_spectre2");
         this.level.scroller.addChildAt(spectreFxSpr2, Const.DP_BACKGROUND);
-        var spectreFxSpr2Pivot: SpritePivot = spectreFxSpr2.pivot;
-        spectreFxSpr2Pivot.centerFactorX = 0.5;
-        spectreFxSpr2Pivot.centerFactorY = 0.5;
-        spectreFxSpr2Pivot.usingFactor = true;
-        spectreFxSpr2Pivot.isUndefined = false;
+        spectreFxSpr2.setCenterRatio(0.5, 0.5);
         (cast spectreFxSpr2.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha2: Null<Float> = inf.props.alpha;
         spectreFxSpr2.alpha = cast(propsAlpha2, Float);
@@ -404,11 +376,7 @@ class DeathArena extends BiomeDisp {
     public function addSpectreLoopFx(inf: Data.Level_parallax): Void {
         var spectreLoopFxSpr: HSprite = new HSprite(this.level.slib, "fx_spectre3");
         this.level.scroller.addChildAt(spectreLoopFxSpr, Const.DP_BACKGROUND);
-        var spectreLoopFxSprPivot: SpritePivot = spectreLoopFxSpr.pivot;
-        spectreLoopFxSprPivot.centerFactorX = 0.5;
-        spectreLoopFxSprPivot.centerFactorY = 0.5;
-        spectreLoopFxSprPivot.usingFactor = true;
-        spectreLoopFxSprPivot.isUndefined = false;
+        spectreLoopFxSpr.setCenterRatio(0.5, 0.5);
         (cast spectreLoopFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         spectreLoopFxSpr.alpha = cast(propsAlpha, Float);

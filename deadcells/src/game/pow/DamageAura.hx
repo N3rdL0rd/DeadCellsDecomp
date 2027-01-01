@@ -137,11 +137,7 @@ class DamageAura extends Power {
                 n = rtSpriteRandom2(n);
                 var hSprite: HSprite = assetsGameElements.h_get("auraShard", n, rtSpriteParent);
                 e = hSprite;
-                var ePivot: SpritePivot = e.pivot;
-                ePivot.centerFactorX = 0.5;
-                ePivot.centerFactorY = 0.5;
-                ePivot.usingFactor = true;
-                ePivot.isUndefined = false;
+                e.setCenterRatio(0.5, 0.5);
                 this.owner._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
                 this.parts.push(e);
             }

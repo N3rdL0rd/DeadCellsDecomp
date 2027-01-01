@@ -136,12 +136,7 @@ class VaniaTorch extends Entity {
         }
         this.lightSpr = bd.addLightFX(bd.fxTorch);
         var lightSpr2: HSpriteBE = this.lightSpr;
-        var pivot: SpritePivot = lightSpr2.pivot;
-        pivot.centerFactorX = 0.5;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        lightSpr2.updateTile();
+        lightSpr2.setCenterRatio(0.5, 0.5);
         {
         var lightSpr3: HSpriteBE = this.lightSpr;
         var x = (this.cx + this.xr) * 24.0;

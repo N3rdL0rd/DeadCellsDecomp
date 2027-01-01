@@ -44,11 +44,7 @@ class MobStatue extends Entity {
         if (this.spr == null) {
             throw this.lMob.kind + " is not handled for MobStatue";
         }
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 0.5);
         var sprLib: SpriteLib = this.spr.lib;
         if (sprLib.exists("atkA")) {
             var spr2: HSprite = this.spr;
@@ -66,11 +62,7 @@ class MobStatue extends Entity {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
-                    var pivot2: SpritePivot = spr2.pivot;
-                    pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                    pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    spr2.setCenterRatio(spr2.lib.defaultCenterX, spr2.lib.defaultCenterY);
                 }
             }
             if ("atkA" != spr2.groupName) {
@@ -131,11 +123,7 @@ class MobStatue extends Entity {
                     spr3.lib.addChild(spr3);
                 }
                 if (spr3.pivot.isUndefined) {
-                    var pivot3: SpritePivot = spr3.pivot;
-                    pivot3.centerFactorX = spr3.lib.defaultCenterX;
-                    pivot3.centerFactorY = spr3.lib.defaultCenterY;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
+                    spr3.setCenterRatio(spr3.lib.defaultCenterX, spr3.lib.defaultCenterY);
                 }
             }
             if (groupName4 != null && groupName4 != spr3.groupName) {
@@ -170,11 +158,7 @@ class MobStatue extends Entity {
         (cast this.spr.addShader(new Stone(this.cont, this.brig)) : Stone);
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
         if (this.lMob.kind == "Shielder") {
-            var sprPivot2: SpritePivot = this.spr.pivot;
-            sprPivot2.centerFactorX = 0.5;
-            sprPivot2.centerFactorY = 1.0;
-            sprPivot2.usingFactor = true;
-            sprPivot2.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 1.0);
         }
         this.nrmShader = (cast this.spr.getShader(NormalMap) : NormalMap);
         this.spr.blendMode = h2d.BlendMode.None;

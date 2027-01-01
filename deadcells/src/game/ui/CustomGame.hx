@@ -125,11 +125,7 @@ class CGWidget extends h2d.Flow {
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "metaLock", n);
         super.addChild(hSprite);
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        hSprite.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
         var zzSmooth: Null<Bool> = null;
         if (zzSmooth != null) {
             hSprite.smooth = zzSmooth;
@@ -1627,11 +1623,7 @@ class CustomGame extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rpDefY = bmp.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot = bmp.pivot;
-                    pivot2.centerFactorX = bmp.lib.defaultCenterX;
-                    pivot2.centerFactorY = rpDefY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rpDefY);
                 }
             }
             if (groupName != null && groupName != bmp.groupName) {
@@ -1963,11 +1955,7 @@ class CustomGame extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rpDefY = bmp.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot = bmp.pivot;
-                    pivot2.centerFactorX = bmp.lib.defaultCenterX;
-                    pivot2.centerFactorY = rpDefY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rpDefY);
                 }
             }
             if (groupName != null && groupName != bmp.groupName) {
@@ -2408,11 +2396,7 @@ class CustomGame extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rpDefY = bmp.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot = bmp.pivot;
-                    pivot2.centerFactorX = bmp.lib.defaultCenterX;
-                    pivot2.centerFactorY = rpDefY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rpDefY);
                 }
             }
             if (groupName != null && groupName != bmp.groupName) {

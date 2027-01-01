@@ -214,11 +214,7 @@ class BehemothHammer extends tool.Weapon {
             var ownerSpr: h2d.Object = this.owner.spr;
             var p: HSprite = Assets.fxWeapon.h_getAndPlay(atkFx, plays, flag, ownerSpr);
             p.x += 25.0;
-            var pPivot2: SpritePivot = p.pivot;
-            pPivot2.centerFactorX = 0.5;
-            pPivot2.centerFactorY = 0.5;
-            pPivot2.usingFactor = true;
-            pPivot2.isUndefined = false;
+            p.setCenterRatio(0.5, 0.5);
             (cast p.addShader(new GradientHiLo(13243412, 16754944, null)) : GradientHiLo);
         }
         if (!this.disableSounds && this.skills != null && super.get_curSkill() != null) {

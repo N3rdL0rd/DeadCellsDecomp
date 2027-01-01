@@ -38,11 +38,7 @@ class GroundSaw extends en.Active {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "sawBase", cast 0, null, null, null, null, null);
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.0;
-        sprPivot.centerFactorY = 0.1;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.0, 0.1);
         this.sawSprites = ([] : Array<HSprite>);
         for (s in this.saws) {
             var e: HSprite = Assets.gameElements.h_get("saw", 0, 0.5, 0.5);

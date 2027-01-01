@@ -939,11 +939,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             var headY: Float = e.get_headY();
             p.x = headX;
             p.y = headY;
-            var pPivot2: SpritePivot = p.pivot;
-            pPivot2.centerFactorX = 0.5;
-            pPivot2.centerFactorY = 0.5;
-            pPivot2.usingFactor = true;
-            pPivot2.isUndefined = false;
+            p.setCenterRatio(0.5, 0.5);
             this.owner._level.scroller.addChildAt(p, Const.DP_FOREGROUND);
             (cast this.owner : en.Hero).activeSkillsManager.onSkillSuccess(this.item, this.posId);
             if (!atk.isSuccess()) {

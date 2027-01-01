@@ -24,11 +24,7 @@ class HealDrop extends en.Loot {
         this.magnetDist = 3.0;
         this.tailColor = 16749082;
         if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 1.0;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 1.0);
         }
         @:bypassAccessor this.floating = false;
         this.needSightToMagnet = false;
@@ -80,11 +76,7 @@ class HealDrop extends en.Loot {
         this.dr *= -0.3;
         var spr: HSprite = this.spr;
         spr.rotation *= 0.75;
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 1.0;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 1.0);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("landedOnce", 99999.0 * this.cd.baseFps, false);
         if (!this.cd.hasSetS("leechBounce", 99999.0, false)) {

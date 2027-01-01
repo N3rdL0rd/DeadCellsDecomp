@@ -28,11 +28,7 @@ class SuspendedLight extends en.deco.SuspendedCage {
         if (this.glowName != null) {
             var hSprite: HSprite = this._level.slib.h_get(this.glowName);
             this.glowSprite = hSprite;
-            var glowSpritePivot: SpritePivot = this.glowSprite.pivot;
-            glowSpritePivot.centerFactorX = 0.5;
-            glowSpritePivot.centerFactorY = 0.5;
-            glowSpritePivot.usingFactor = true;
-            glowSpritePivot.isUndefined = false;
+            this.glowSprite.setCenterRatio(0.5, 0.5);
             this.glowSprite.blendMode = h2d.BlendMode.Add;
             var glowSpriteColor: h3d.Vector = this.glowSprite.color;
             var m_LightColor: h3d.Vector = this.m_Light.color;

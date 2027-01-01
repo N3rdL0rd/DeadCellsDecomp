@@ -67,11 +67,7 @@ class Torch extends en.Bullet {
             this.sec = hSprite;
         }
         this._level.scroller.addChildAt(this.sec, Const.DP_ROOM_BACK);
-        var secPivot: SpritePivot = this.sec.pivot;
-        secPivot.centerFactorX = 0.5;
-        secPivot.centerFactorY = 0.5;
-        secPivot.usingFactor = true;
-        secPivot.isUndefined = false;
+        this.sec.setCenterRatio(0.5, 0.5);
         this.sec.alpha = 0.3;
         this.sec.blendMode = h2d.BlendMode.Add;
         this.createBulletLight(16724736, 2);

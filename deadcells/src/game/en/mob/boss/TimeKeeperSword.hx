@@ -410,11 +410,7 @@ class TimeKeeperSword extends Entity {
             }
             if (sp == null) {
                 sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
-                var spPivot: SpritePivot = sp.pivot;
-                spPivot.centerFactorX = 0.5;
-                spPivot.centerFactorY = 0.0;
-                spPivot.usingFactor = true;
-                spPivot.isUndefined = false;
+                sp.setCenterRatio(0.5, 0.0);
                 var be2: en.mob.boss.TimeKeeper = this.be;
                 var be3: en.mob.boss.TimeKeeper = this.be;
                 if (be3._infos == null) {

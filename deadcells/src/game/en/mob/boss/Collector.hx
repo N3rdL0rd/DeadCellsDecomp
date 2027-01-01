@@ -1752,11 +1752,7 @@ class Collector extends en.mob.Boss {
             }
             var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
             var e: HSprite = assetsFxEnemy.h_get("golemOrgue", rtChooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length), rtParent);
-            var ePivot2: SpritePivot = e.pivot;
-            ePivot2.centerFactorX = 0.5;
-            ePivot2.centerFactorY = 0.95;
-            ePivot2.usingFactor = true;
-            ePivot2.isUndefined = false;
+            e.setCenterRatio(0.5, 0.95);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             e.x = (tcx + 0.2 + 0.6 * i / n) * 24.0;
             e.y = (tcy + 1) * 24;

@@ -53,11 +53,7 @@ class DeathScythe extends Entity {
         this.spr.get_anim().play("lanceFaux", null, null).loop(null);
         this.scytheFx = new HSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath), "FXAtkCharge_Faux");
         this._level.scroller.addChildAt(this.scytheFx, Const.DP_ROOM_BACK_FX);
-        var scytheFxPivot: SpritePivot = this.scytheFx.pivot;
-        scytheFxPivot.centerFactorX = 0.5;
-        scytheFxPivot.centerFactorY = 0.55;
-        scytheFxPivot.usingFactor = true;
-        scytheFxPivot.isUndefined = false;
+        this.scytheFx.setCenterRatio(0.5, 0.55);
         this.scytheFx.get_anim().play("FXAtkCharge_Faux", null, null).loop(null);
         var scytheFx: HSprite = this.scytheFx;
         scytheFx.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);

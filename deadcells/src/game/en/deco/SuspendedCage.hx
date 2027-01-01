@@ -65,11 +65,7 @@ class SuspendedCage extends en.deco.Pendulum {
             var hSprite2: HSprite = this._level.slib.h_get(this.bottomName, dcFrame);
             this.dc = hSprite2;
         }
-        var dcPivot: SpritePivot = this.dc.pivot;
-        dcPivot.centerFactorX = 0.5;
-        dcPivot.centerFactorY = 0.5;
-        dcPivot.usingFactor = true;
-        dcPivot.isUndefined = false;
+        this.dc.setCenterRatio(0.5, 0.5);
         if (this.flipX) {
             var dc2: HSprite = this.dc;
             dc2.scaleX *= -1.0;

@@ -75,11 +75,7 @@ class RollingBomb extends en.Grenade {
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var str: String = this.isFromHero ? "cannonballAlly" : "cannonball";
         spr.set(assetsGameElements, str);
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 0.5);
         var hSprite: HSprite = Assets.gameElements.h_get(this.isFromHero ? "cannonballAllyLight" : "cannonballLight", 0.5, 0.5);
         this.reflectLight = hSprite;
         this._level.scroller.addChildAt(this.reflectLight, Const.DP_FOREGROUND);

@@ -95,11 +95,7 @@ class Worm extends en.Mob {
                     gSpr.lib.addChild(gSpr);
                 }
                 if (gSpr.pivot.isUndefined) {
-                    var pivot: SpritePivot = gSpr.pivot;
-                    pivot.centerFactorX = gSpr.lib.defaultCenterX;
-                    pivot.centerFactorY = gSpr.lib.defaultCenterY;
-                    pivot.usingFactor = true;
-                    pivot.isUndefined = false;
+                    gSpr.setCenterRatio(gSpr.lib.defaultCenterX, gSpr.lib.defaultCenterY);
                 }
             }
             if ("egg" != gSpr.groupName) {

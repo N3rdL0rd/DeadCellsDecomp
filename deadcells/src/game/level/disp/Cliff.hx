@@ -790,12 +790,7 @@ class Cliff extends DynamicBiomeDisp {
             var sbAddWalls: HSpriteBatch = this.sbAddWalls;
             var light: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAddWalls, "fxCliffCandle_0/fxCliffCandle_0");
             this.lightFX.push(light);
-            var light_Pivot2: SpritePivot = light.pivot;
-            light_Pivot2.centerFactorX = 0.5;
-            light_Pivot2.centerFactorY = 0.5;
-            light_Pivot2.usingFactor = true;
-            light_Pivot2.isUndefined = false;
-            light.updateTile();
+            light.setCenterRatio(0.5, 0.5);
             light.x = flameX;
             light.y = flameY;
             if (light._animManager == null) {
@@ -1068,12 +1063,7 @@ class Cliff extends DynamicBiomeDisp {
             var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
             var sbAddWalls: HSpriteBatch = this.sbAddWalls;
             var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAddWalls, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
-            var fxPivot2: SpritePivot = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
+            fx.setCenterRatio(0.5, 1.0);
             fx.x = px;
             fx.y = floorY;
             if (fx._animManager == null) {
@@ -1870,12 +1860,7 @@ class Cliff extends DynamicBiomeDisp {
         var levelSlib: SpriteLib = this.level.slib;
         var group: String = "fxCliffLightning_" + i;
         var fx: HSpriteBE = levelSlib.hbe_getAndPlay(spriteBatch, group, 1);
-        var fxPivot2: SpritePivot = fx.pivot;
-        fxPivot2.centerFactorX = inf.pivotX;
-        fxPivot2.centerFactorY = inf.pivotY;
-        fxPivot2.usingFactor = true;
-        fxPivot2.isUndefined = false;
-        fx.updateTile();
+        fx.setCenterRatio(inf.pivotX, inf.pivotY);
         var rng3: Rand = this.rng;
         var value: Float = this.level.viewport.wid - 10;
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;

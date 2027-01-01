@@ -403,12 +403,7 @@ class LoreManager implements hxbit.Serializable {
                 }
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
                 fx = fxLevelCandle.hbe_getAndPlay(spriteBatch, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
-                var fxPivot2: SpritePivot = fx.pivot;
-                fxPivot2.centerFactorX = 0.5;
-                fxPivot2.centerFactorY = 1.0;
-                fxPivot2.usingFactor = true;
-                fxPivot2.isUndefined = false;
-                fx.updateTile();
+                fx.setCenterRatio(0.5, 1.0);
                 {
                     var x = sprite.x;
                     var iPoint: h2d.col.IPoint;

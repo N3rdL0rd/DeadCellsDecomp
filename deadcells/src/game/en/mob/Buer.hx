@@ -53,11 +53,7 @@ class Buer extends en.Mob {
         var fxBuer: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxBuer);
         if (fxBuer != null) {
             this.backFx = new HSprite(fxBuer, "fxBuerIdle");
-            var backFxPivot: SpritePivot = this.backFx.pivot;
-            backFxPivot.centerFactorX = 0.5;
-            backFxPivot.centerFactorY = 0.5;
-            backFxPivot.usingFactor = true;
-            backFxPivot.isUndefined = false;
+            this.backFx.setCenterRatio(0.5, 0.5);
             this.backFx.alpha = 0.5;
             this._level.scroller.addChildAt(this.backFx, Const.DP_ROOM_BACK_FX);
         }

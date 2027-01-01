@@ -144,12 +144,7 @@ class QueenArena extends BiomeDisp {
                 var fx1: HSpriteBE = fxLevelFire.hbe_getAndPlay(spriteBatch, infTileName);
                 var parallax_Bounds3: h2d.col.Bounds = parallax_.bounds;
                 var posX: Float = (parallax_Bounds3.xMax - parallax_Bounds3.xMin) * cast(inf.fill.fromX, Float) + i * width;
-                var fx1Pivot2: SpritePivot = fx1.pivot;
-                fx1Pivot2.centerFactorX = inf.pivotX;
-                fx1Pivot2.centerFactorY = inf.pivotY;
-                fx1Pivot2.usingFactor = true;
-                fx1Pivot2.isUndefined = false;
-                fx1.updateTile();
+                fx1.setCenterRatio(inf.pivotX, inf.pivotY);
                 fx1.scaleX = cast(inf.scaling.scaleX, Float) * (last ? 1.0 : 0.5 + Math.random());
                 fx1.scaleY = cast(inf.scaling.scaleY, Float) * (last ? 1.0 : 0.5 + Math.random());
                 fx1.x = posX;
@@ -183,12 +178,7 @@ class QueenArena extends BiomeDisp {
                 }
                 var animManager2: AnimManager = fx2._animManager;
                 fx2._animManager.play(infTileName2, 99999, null);
-                var fx2Pivot2: SpritePivot = fx2.pivot;
-                fx2Pivot2.centerFactorX = inf.pivotX;
-                fx2Pivot2.centerFactorY = inf.pivotY;
-                fx2Pivot2.usingFactor = true;
-                fx2Pivot2.isUndefined = false;
-                fx2.updateTile();
+                fx2.setCenterRatio(inf.pivotX, inf.pivotY);
                 fx2.scaleX = cast(inf.scaling.scaleX, Float) * (last ? 1.0 : 0.5 + Math.random());
                 fx2.scaleY = cast(inf.scaling.scaleY, Float) * (last ? 1.0 : 0.5 + Math.random());
                 fx2.x = -posX;

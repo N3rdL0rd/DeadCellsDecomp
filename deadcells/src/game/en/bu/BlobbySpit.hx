@@ -49,11 +49,7 @@ class BlobbySpit extends en.Bullet {
             }
             var sub: HSprite = assetsGameElements2.h_get("bodyPart", (rtSpriteRandom10 == null ? Std.random : rtSpriteRandom10)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent20);
             this._level.scroller.addChildAt(sub, Const.DP_ROOM_BACK);
-            var subPivot2: SpritePivot = sub.pivot;
-            subPivot2.centerFactorX = 0.5;
-            subPivot2.centerFactorY = 0.5;
-            subPivot2.usingFactor = true;
-            subPivot2.isUndefined = false;
+            sub.setCenterRatio(0.5, 0.5);
             sub.colorize(2065076);
             sub.scaleX = 1.8;
             sub.scaleY = 1.8;
@@ -72,11 +68,7 @@ class BlobbySpit extends en.Bullet {
             }
             var sub1: HSprite = assetsGameElements3.h_get("bodyPart", (rtSpriteRandom58 == null ? Std.random : rtSpriteRandom58)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent68);
             this._level.scroller.addChildAt(sub1, Const.DP_ROOM_BACK);
-            var sub1Pivot2: SpritePivot = sub1.pivot;
-            sub1Pivot2.centerFactorX = 0.5;
-            sub1Pivot2.centerFactorY = 0.5;
-            sub1Pivot2.usingFactor = true;
-            sub1Pivot2.isUndefined = false;
+            sub1.setCenterRatio(0.5, 0.5);
             sub1.colorize(2065076);
             sub1.scaleX = 1.8;
             sub1.scaleY = 1.8;

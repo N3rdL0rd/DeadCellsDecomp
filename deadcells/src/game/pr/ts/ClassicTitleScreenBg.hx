@@ -26,11 +26,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         this.bg = hSprite;
         var hSprite2: HSprite = titleLib.h_get("titleFrontLand", wrapper);
         this.front = hSprite2;
-        var frontPivot: SpritePivot = this.front.pivot;
-        frontPivot.centerFactorX = 0.0;
-        frontPivot.centerFactorY = 1.0;
-        frontPivot.usingFactor = true;
-        frontPivot.isUndefined = false;
+        this.front.setCenterRatio(0.0, 1.0);
         var cdA: Cooldown = this.cd;
         var cdB: Cooldown = this.cd;
         cdA.setF("crow", (1.0 + Math.random() * 2.0) * cdB.baseFps, true, null);
@@ -48,11 +44,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         this.birds = ([] : Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>);
         var makeBird: ((String, Int) -> HSprite) = function(id: String, c: Int): HSprite {
         var e: HSprite = Assets.gameElements.h_getAndPlay(id, this.wrapper);
-        var ePivot2: SpritePivot = e.pivot;
-        ePivot2.centerFactorX = 0.5;
-        ePivot2.centerFactorY = 0.5;
-        ePivot2.usingFactor = true;
-        ePivot2.isUndefined = false;
+        e.setCenterRatio(0.5, 0.5);
         e.get_anim().unsync();
         var anim: AnimManager = e.get_anim();
         var speed: Float = 0.15 + Math.random() * 0.05000000000000002;
@@ -104,18 +96,10 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         this.crowWrapper = new h2d.Object(this.wrapper);
         var hSprite: HSprite = this.titleLib.h_get("titleBoat", this.wrapper);
         this.boat = hSprite;
-        var boatPivot: SpritePivot = this.boat.pivot;
-        boatPivot.centerFactorX = 0.5;
-        boatPivot.centerFactorY = 1.0;
-        boatPivot.usingFactor = true;
-        boatPivot.isUndefined = false;
+        this.boat.setCenterRatio(0.5, 1.0);
         var hSprite2: HSprite = this.titleLib.h_get("titleBoat", this.wrapper);
         this.reflection = hSprite2;
-        var reflectionPivot: SpritePivot = this.reflection.pivot;
-        reflectionPivot.centerFactorX = 0.5;
-        reflectionPivot.centerFactorY = 1.0;
-        reflectionPivot.usingFactor = true;
-        reflectionPivot.isUndefined = false;
+        this.reflection.setCenterRatio(0.5, 1.0);
         this.grass = ([] : Array<{ var alpha: Float; var dr: Float; var e: HSprite; var ox: Float; var oy: Float; var r: Float; var s: Float; }>);
         var n: Int = 140;
         for (i in 0...n) {
@@ -127,11 +111,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 throw "Unknown group " + "titleFrontGrass";
             }
             e = titleLib.h_get("titleFrontGrass", (rpRandom == null ? Std.random : rpRandom)((titleLib.groups.get("titleFrontGrass") : LibGroup).frames.length), wrapper6);
-            var ePivot5: SpritePivot = e.pivot;
-            ePivot5.centerFactorX = 0.5;
-            ePivot5.centerFactorY = 0.5;
-            ePivot5.usingFactor = true;
-            ePivot5.isUndefined = false;
+            e.setCenterRatio(0.5, 0.5);
             e.alpha = 0.75 + Math.random() * 0.15000000000000002;
             this.grass.push({ e: e, ox: Math.random() * 25.0 * (Std.random(2) * 2 - 1) + 400 * i / n, oy: -16.0 + Math.random() * 4.0 + 26 * i / n, s: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1), r: Math.random() * 0.3 * (Std.random(2) * 2 - 1), dr: 0.04 + Math.random() * 0.07999999999999999, alpha: e.alpha });
         }
@@ -388,11 +368,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             anim.stack[anim.stack.length - 1].speed = animSpeed;
         }
         e.get_anim().unsync();
-        var ePivot2: SpritePivot = e.pivot;
-        ePivot2.centerFactorX = 0.5;
-        ePivot2.centerFactorY = 0.5;
-        ePivot2.usingFactor = true;
-        ePivot2.isUndefined = false;
+        e.setCenterRatio(0.5, 0.5);
         e.colorize(col);
         var scaleX: Float = (0.5 + Math.random() * 0.19999999999999996) * (1.0 - z);
         e.scaleX = scaleX;

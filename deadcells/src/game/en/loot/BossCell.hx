@@ -21,11 +21,7 @@ class BossCell extends en.Loot {
         super(lvl, x, y);
         this.item = tool.InventItem.fromItem(k, null);
         if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 0.5;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 0.5);
         }
         @:bypassAccessor this.floating = true;
         this.tailColor = 16749082;

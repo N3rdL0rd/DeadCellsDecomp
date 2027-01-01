@@ -68,11 +68,7 @@ class WiggleWhip extends tool.Weapon {
         this.wigglingChain.getEndY = () -> this.displayBoulderPosY();
         this.wigglingChain.setVisible(false);
         this.chainBoulderSprite = new HSprite(Assets.gameElements, "wiggleWhipBall");
-        var chainBoulderSpritePivot: SpritePivot = this.chainBoulderSprite.pivot;
-        chainBoulderSpritePivot.centerFactorX = 0.5;
-        chainBoulderSpritePivot.centerFactorY = 0.5;
-        chainBoulderSpritePivot.usingFactor = true;
-        chainBoulderSpritePivot.isUndefined = false;
+        this.chainBoulderSprite.setCenterRatio(0.5, 0.5);
         this.chainBoulderSprite.set_visible(false);
         this.shouldUpdateChain = false;
         this.isPlayingWiggleSound = false;

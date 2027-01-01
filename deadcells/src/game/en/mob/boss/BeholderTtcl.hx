@@ -383,11 +383,7 @@ class BeholderTtcl extends en.Mob {
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
         var hSprite: HSprite = Assets.fxEnemy.h_get("fxDashBeholderA");
         this.fxSweep = hSprite;
-        var fxSweepPivot: SpritePivot = this.fxSweep.pivot;
-        fxSweepPivot.centerFactorX = 1.0;
-        fxSweepPivot.centerFactorY = 1.0;
-        fxSweepPivot.usingFactor = true;
-        fxSweepPivot.isUndefined = false;
+        this.fxSweep.setCenterRatio(1.0, 1.0);
         this.fxSweep.get_anim().play("fxDashBeholderA", null, null).loop(null);
         this.fxSweep.get_anim().genSpeed = 0.5;
         this.fxSweep.alpha = 0.0;

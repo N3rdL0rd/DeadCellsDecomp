@@ -59,11 +59,7 @@ class Librarian extends en.Mob {
             this.sbFx.hasRotationScale = true;
             this._level.scroller.addChildAt(this.sbFx, Const.DP_FOREGROUND_FX);
             this.fxLaserBeam = new HSprite(fxLibrarian, "fxLaserLoad");
-            var fxLaserBeamPivot: SpritePivot = this.fxLaserBeam.pivot;
-            fxLaserBeamPivot.centerFactorX = 0.5;
-            fxLaserBeamPivot.centerFactorY = 0.5;
-            fxLaserBeamPivot.usingFactor = true;
-            fxLaserBeamPivot.isUndefined = false;
+            this.fxLaserBeam.setCenterRatio(0.5, 0.5);
             var loop: AnimManager = this.fxLaserBeam.get_anim().play("fxLaserLoad", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.5;

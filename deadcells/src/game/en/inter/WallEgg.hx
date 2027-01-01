@@ -184,11 +184,7 @@ class WallEgg extends en.Interactive {
             var currentGroup: LibGroup = (str == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(str));
             var hSprite: HSprite = assetsGameElements2.h_get(str, (picker == null ? Std.random : picker)(currentGroup.frames.length), rpParent8);
             this.core2 = hSprite;
-            var core2Pivot: SpritePivot = this.core2.pivot;
-            core2Pivot.centerFactorX = 0.5;
-            core2Pivot.centerFactorY = 0.5;
-            core2Pivot.usingFactor = true;
-            core2Pivot.isUndefined = false;
+            this.core2.setCenterRatio(0.5, 0.5);
             this._level.scroller.addChildAt(this.core2, Const.DP_FOREGROUND);
             this.core2.blendMode = h2d.BlendMode.None;
             var core: HSprite = this.core2;
@@ -266,11 +262,7 @@ class WallEgg extends en.Interactive {
                     var picker2: ((Int) -> Int) = (picker == null ? Std.random : picker);
                     e = assetsGameElements.h_get("eggLink", picker2((assetsGameElements.groups.get("eggLink"):LibGroup).frames.length), rpParent7);
                     this._level.scroller.addChildAt(e,Const.DP_FOREGROUND); e.blendMode=h2d.BlendMode.None; this._level.lDisp.applyLayerConf(e,"MainFrontWalls");
-                    var ePivot4: SpritePivot = e.pivot;
-                    ePivot4.centerFactorX = 0.05;
-                    ePivot4.centerFactorY = 0.5;
-                    ePivot4.usingFactor = true;
-                    ePivot4.isUndefined = false;
+                    e.setCenterRatio(0.05, 0.5);
                     var newX=(this.cx+this.xr)*24.0+Math.random()*6.0*(Std.random(2)*2-1);
                     var newY=(this.cy+this.yr)*24.0-this.hei*0.5+Math.random()*5.0*(Std.random(2)*2-1);
                     e.posChanged=true; @:bypassAccessor e.x=newX; e.posChanged=true; @:bypassAccessor e.y=newY;
@@ -381,11 +373,7 @@ class WallEgg extends en.Interactive {
             var picker3: ((Int) -> Int) = (picker == null ? Std.random : picker);
             var e = assetsGameElements3.h_get("wallEggVein", picker3((assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length), rpParent6);
             this.veins.push(e);
-            var ePivot12: SpritePivot = e.pivot;
-            ePivot12.centerFactorX = 0.5;
-            ePivot12.centerFactorY = 0.5;
-            ePivot12.usingFactor = true;
-            ePivot12.isUndefined = false;
+            e.setCenterRatio(0.5, 0.5);
             var eColor2: h3d.Vector = e.color;
             var value5: Null<Float> = 1.0;
             if (value5 == null) {
@@ -423,11 +411,7 @@ class WallEgg extends en.Interactive {
             var picker4: ((Int) -> Int) = (picker == null ? Std.random : picker);
             var e1: HSprite = assetsGameElements4.h_get("wallEggVein", picker4((assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length), rpParent5);
             this.veins.push(e1);
-            var e1Pivot2: SpritePivot = e1.pivot;
-            e1Pivot2.centerFactorX = 0.5;
-            e1Pivot2.centerFactorY = 0.5;
-            e1Pivot2.usingFactor = true;
-            e1Pivot2.isUndefined = false;
+            e1.setCenterRatio(0.5, 0.5);
             var e1Color: h3d.Vector = e1.color;
             var value7: Null<Float> = 1.0;
             if (value7 == null) {
@@ -465,11 +449,7 @@ class WallEgg extends en.Interactive {
             var picker5: ((Int) -> Int) = (picker == null ? Std.random : picker);
             var e11: HSprite = assetsGameElements5.h_get("wallEggVein", picker5((assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length), rpParent4);
             this.veins.push(e11);
-            var e11Pivot2: SpritePivot = e11.pivot;
-            e11Pivot2.centerFactorX = 0.5;
-            e11Pivot2.centerFactorY = 0.5;
-            e11Pivot2.usingFactor = true;
-            e11Pivot2.isUndefined = false;
+            e11.setCenterRatio(0.5, 0.5);
             e11.colorize(14100572);
             var x4: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             var y4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
@@ -501,11 +481,7 @@ class WallEgg extends en.Interactive {
             var e = assetsGameElements6.h_get("wallEggGib", picker6((assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length), rpParent3);
             e.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
-            var ePivot14: SpritePivot = e.pivot;
-            ePivot14.centerFactorX = 0.5;
-            ePivot14.centerFactorY = 0.1;
-            ePivot14.usingFactor = true;
-            ePivot14.isUndefined = false;
+            e.setCenterRatio(0.5, 0.1);
             var x5: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 0.0 / (n - 1);
             e.posChanged = true;
             @:bypassAccessor e.x = x5;
@@ -540,11 +516,7 @@ class WallEgg extends en.Interactive {
             var e1 = assetsGameElements7.h_get("wallEggGib", picker7((assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length), rpParent2);
             e1.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
-            var e1Pivot4: SpritePivot = e1.pivot;
-            e1Pivot4.centerFactorX = 0.5;
-            e1Pivot4.centerFactorY = 0.1;
-            e1Pivot4.usingFactor = true;
-            e1Pivot4.isUndefined = false;
+            e1.setCenterRatio(0.5, 0.1);
             var x6: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 12.0 / (n - 1);
             e1.posChanged = true;
             @:bypassAccessor e1.x = x6;
@@ -579,11 +551,7 @@ class WallEgg extends en.Interactive {
             var e11 = assetsGameElements8.h_get("wallEggGib", picker8((assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length), rpParent);
             e11.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e11, "MainFrontWalls");
-            var e11Pivot4: SpritePivot = e11.pivot;
-            e11Pivot4.centerFactorX = 0.5;
-            e11Pivot4.centerFactorY = 0.1;
-            e11Pivot4.usingFactor = true;
-            e11Pivot4.isUndefined = false;
+            e11.setCenterRatio(0.5, 0.1);
             var x7: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 24.0 / (n - 1);
             e11.posChanged = true;
             @:bypassAccessor e11.x = x7;

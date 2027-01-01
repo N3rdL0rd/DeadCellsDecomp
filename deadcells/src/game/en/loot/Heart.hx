@@ -44,11 +44,7 @@ class Heart extends en.Loot {
         super.setDepth(Const.DP_FOREGROUND);
         var hSprite: HSprite = Assets.fx.h_get("forbidden", __dcNs, this.spr);
         this.forbiddenFx = hSprite;
-        var forbiddenFxPivot: SpritePivot = this.forbiddenFx.pivot;
-        forbiddenFxPivot.centerFactorX = 0.5;
-        forbiddenFxPivot.centerFactorY = 0.5;
-        forbiddenFxPivot.usingFactor = true;
-        forbiddenFxPivot.isUndefined = false;
+        this.forbiddenFx.setCenterRatio(0.5, 0.5);
         var forbiddenFx: HSprite = this.forbiddenFx;
         forbiddenFx.scaleX = 0.8;
         forbiddenFx.scaleY = 0.8;

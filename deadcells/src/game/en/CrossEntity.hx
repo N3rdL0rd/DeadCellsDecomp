@@ -23,11 +23,7 @@ class CrossFake extends HSprite {
     public function new() {
         super(Assets.gameElements, "crossAvrilFlat");
         super.set_visible(false);
-        var pivot: SpritePivot = this.pivot;
-        pivot.centerFactorX = 0.5;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        this.setCenterRatio(0.5, 0.5);
     }
 
     public function init(parentCross: en.CrossEntity, posX: Float, posY: Float, dx: Float, dr: Float, alpha: Float): Void {

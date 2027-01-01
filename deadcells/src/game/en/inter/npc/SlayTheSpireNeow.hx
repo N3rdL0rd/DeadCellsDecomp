@@ -53,11 +53,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         var mouth: HSprite = this.mouth;
         mouth.x = (this.cx + this.xr) * 24.0 + 216.0;
         mouth.y = (this.cy + this.yr) * 24.0 + (cast -24) - 1.0;
-        var mouthPivot: SpritePivot = this.mouth.pivot;
-        mouthPivot.centerFactorX = 0.0;
-        mouthPivot.centerFactorY = 1.0;
-        mouthPivot.usingFactor = true;
-        mouthPivot.isUndefined = false;
+        this.mouth.setCenterRatio(0.0, 1.0);
         (cast this.mouth.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.mouth, Const.DP_ROOM_MAIN);
         this.back = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBack");
@@ -65,11 +61,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         back.x = (this.cx + this.xr) * 24.0;
         back.y = (this.cy + this.yr) * 24.0 + (cast -264);
         this.back.get_anim().registerStateAnim("whaleBack", 0, 0.05, () -> true);
-        var backPivot: SpritePivot = this.back.pivot;
-        backPivot.centerFactorX = 0.0;
-        backPivot.centerFactorY = 1.0;
-        backPivot.usingFactor = true;
-        backPivot.isUndefined = false;
+        this.back.setCenterRatio(0.0, 1.0);
         (cast this.back.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_MAIN);
         var holeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeA");
@@ -85,11 +77,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         holeC.y = (this.cy + this.yr) * 24.0 + -204.0;
         this.noses.push(holeC);
         for (n in this.noses) {
-            var nPivot: SpritePivot = n.pivot;
-            nPivot.centerFactorX = 0.0;
-            nPivot.centerFactorY = 1.0;
-            nPivot.usingFactor = true;
-            nPivot.isUndefined = false;
+            n.setCenterRatio(0.0, 1.0);
             (cast n.addShader(new DirLighted()) : DirLighted);
             this._level.scroller.addChildAt(n, Const.DP_ROOM_MAIN);
         }
@@ -107,11 +95,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         eyeC.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeC);
         for (e in this.eyes) {
-            var ePivot: SpritePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 1.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
+            e.setCenterRatio(0.0, 1.0);
             (cast e.addShader(new DirLighted()) : DirLighted);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         }

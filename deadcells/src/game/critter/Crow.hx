@@ -47,12 +47,7 @@ class Crow extends Critter {
         var owner587: Cooldown = this.cd;
         cd4.setF("proxCheck", Math.random() * 0.3 * owner587.baseFps, true, null);
         var spr2: HSpriteBE = this.spr;
-        var pivot: SpritePivot = spr2.pivot;
-        pivot.centerFactorX = 0.5;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        spr2.updateTile();
+        spr2.setCenterRatio(0.5, 0.5);
         var spr8: HSpriteBE = this.spr;
         if (spr8._animManager == null) {
             spr8._animManager = new AnimManager(spr8);

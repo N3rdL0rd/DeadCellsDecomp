@@ -73,11 +73,7 @@ class Bar extends h2d.Object {
         }
         var hSprite7: HSprite = new HSprite(Assets.ui, "walterWhite", n6);
         super.addChild(hSprite7);
-        var pivot8: SpritePivot = hSprite7.pivot;
-        pivot8.centerFactorX = cast(centerFactorX5, Float);
-        pivot8.centerFactorY = cast(centerFactorY, Float);
-        pivot8.usingFactor = true;
-        pivot8.isUndefined = false;
+        hSprite7.setCenterRatio(cast(centerFactorX5, Float), cast(centerFactorY, Float));
         var zzSmooth6: Null<Bool> = null;
         if (zzSmooth6 != null) {
             hSprite7.smooth = zzSmooth6;

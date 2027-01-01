@@ -179,11 +179,7 @@ class DeathChain extends Entity {
                 }
                 if (firstTimeCaught) {
                     this.chainGrabSprite = new HSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath), "fx_AdelechainGrab");
-                    var chainGrabSpritePivot: SpritePivot = this.chainGrabSprite.pivot;
-                    chainGrabSpritePivot.centerFactorX = 0.5;
-                    chainGrabSpritePivot.centerFactorY = 1.0;
-                    chainGrabSpritePivot.usingFactor = true;
-                    chainGrabSpritePivot.isUndefined = false;
+                    this.chainGrabSprite.setCenterRatio(0.5, 1.0);
                     var chainGrabSprite2: HSprite = this.chainGrabSprite;
                     chainGrabSprite2.x = this.target.spr.x;
                     chainGrabSprite2.y = this.target.spr.y + 72.0;

@@ -953,11 +953,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         }
         this._level.scroller.addChildAt(this.spr, this.curLayer);
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = cast(xr, Float);
-        sprPivot.centerFactorY = cast(yr, Float);
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(cast(xr, Float), cast(yr, Float));
         this.spr.onAnimManAlloc = function(a) { a.genSpeed = 0.5; };
         var spr3: HSprite = this.spr;
         var targetSprPosX: Float = this.get_targetSprPosX();
@@ -2936,12 +2932,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 default: "affectDmgUp3";
             }
             var i: HSpriteBE = new HSpriteBE(sbUi3, assetsGameElements2, hSpriteBE4, 0);
-            var i1Pivot: SpritePivot = i.pivot;
-            i1Pivot.centerFactorX = 0.0;
-            i1Pivot.centerFactorY = 0.0;
-            i1Pivot.usingFactor = true;
-            i1Pivot.isUndefined = false;
-            i.updateTile();
+            i.setCenterRatio(0.0, 0.0);
             if (i != null) {
                 this.icons.push(new StatusIcon(i));
             }

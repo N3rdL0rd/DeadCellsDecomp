@@ -125,11 +125,7 @@ class Loot extends Entity {
 
     @:extern inline function set_floating(v: Bool): Bool {
         if (this.spr != null) {
-            var sprPivot: libs.heaps.slib.SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = (v ? 0.5 : 1.0);
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, (v ? 0.5 : 1.0));
         }
         return this.floating = v;
     }
@@ -152,11 +148,7 @@ class Loot extends Entity {
         this.magnetDist = Const.value0("LootMagnetDist");
         this.pickDist = cast Const.value0("LootPickDist");
         if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 0.5;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 0.5);
         }
         @:bypassAccessor this.floating = true;
         this.baseWeight = 0.0;
@@ -208,11 +200,7 @@ class Loot extends Entity {
     public override function initSprite(lib: SpriteLib, group: String, xr: Null<Float> = 0.5, yr: Null<Float> = 1.0, layer: Null<Int>, lighted: Null<Bool> = false, depth: Null<Float>, nrmTex: h3d.mat.Texture): Void {
         super.initSprite(lib, group, xr, yr, layer, lighted, depth, nrmTex);
         if (this.floating) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 0.5;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 0.5);
         }
     }
 

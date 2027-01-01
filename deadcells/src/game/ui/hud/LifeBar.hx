@@ -201,12 +201,7 @@ class LifeBar extends h2d.Object {
                     beLeft.lib.addChild(beLeft);
                 }
                 if (beLeft.pivot.isUndefined) {
-                    var pivot2: SpritePivot = beLeft.pivot;
-                    pivot2.centerFactorX = beLeft.lib.defaultCenterX;
-                    pivot2.centerFactorY = beLeft.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                    beLeft.updateTile();
+                    beLeft.setCenterRatio(beLeft.lib.defaultCenterX, beLeft.lib.defaultCenterY);
                 }
             }
             if (startEndName != null && startEndName != beLeft.groupName) {
@@ -255,12 +250,7 @@ class LifeBar extends h2d.Object {
                     beRight.lib.addChild(beRight);
                 }
                 if (beRight.pivot.isUndefined) {
-                    var pivot3: SpritePivot = beRight.pivot;
-                    pivot3.centerFactorX = beRight.lib.defaultCenterX;
-                    pivot3.centerFactorY = beRight.lib.defaultCenterY;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                    beRight.updateTile();
+                    beRight.setCenterRatio(beRight.lib.defaultCenterX, beRight.lib.defaultCenterY);
                 }
             }
             if (startEndName2 != null && startEndName2 != beRight.groupName) {
@@ -309,12 +299,7 @@ class LifeBar extends h2d.Object {
                     beFull.lib.addChild(beFull);
                 }
                 if (beFull.pivot.isUndefined) {
-                    var pivot4: SpritePivot = beFull.pivot;
-                    pivot4.centerFactorX = beFull.lib.defaultCenterX;
-                    pivot4.centerFactorY = beFull.lib.defaultCenterY;
-                    pivot4.usingFactor = true;
-                    pivot4.isUndefined = false;
-                    beFull.updateTile();
+                    beFull.setCenterRatio(beFull.lib.defaultCenterX, beFull.lib.defaultCenterY);
                 }
             }
             if (fullName != null && fullName != beFull.groupName) {

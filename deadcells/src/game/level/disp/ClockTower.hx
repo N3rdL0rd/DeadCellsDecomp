@@ -567,12 +567,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                     }
                     var animManager: AnimManager = hSpriteBE._animManager;
                     animManager.genSpeed = 0.25;
-                    var pivot3: SpritePivot = hSpriteBE.pivot;
-                    pivot3.centerFactorX = 0.5;
-                    pivot3.centerFactorY = 0.5;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                    hSpriteBE.updateTile();
+                    hSpriteBE.setCenterRatio(0.5, 0.5);
                     hSpriteBE.x = x;
                     hSpriteBE.y = y;
                     var rng2: Rand = rpOwner.rng;
@@ -605,12 +600,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                     }
                     var animManager2: AnimManager = hSpriteBE2._animManager;
                     animManager2.genSpeed = 0.25;
-                    var pivot5: SpritePivot = hSpriteBE2.pivot;
-                    pivot5.centerFactorX = 0.5;
-                    pivot5.centerFactorY = 0.5;
-                    pivot5.usingFactor = true;
-                    pivot5.isUndefined = false;
-                    hSpriteBE2.updateTile();
+                    hSpriteBE2.setCenterRatio(0.5, 0.5);
                     hSpriteBE2.x = x2;
                     hSpriteBE2.y = y2;
                     var rng3: Rand = rpOwner.rng;

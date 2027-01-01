@@ -211,12 +211,7 @@ class Castle extends BiomeDisp {
                         sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                     }
                     var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, "fxCandleAlcoveEntrance", 0);
-                    var fxPivot: SpritePivot = fx.pivot;
-                    fxPivot.centerFactorX = 0.0;
-                    fxPivot.centerFactorY = 0.0;
-                    fxPivot.usingFactor = true;
-                    fxPivot.isUndefined = false;
-                    fx.updateTile();
+                    fx.setCenterRatio(0.0, 0.0);
                     if (fx._animManager == null) {
                         fx._animManager = new AnimManager(fx);
                         if (fx.batch != null) {
@@ -227,12 +222,7 @@ class Castle extends BiomeDisp {
                         }
                     }
                     fx._animManager.play("fxCandleAlcoveEntrance", 99999, null);
-                    var fxPivot2: SpritePivot = fx.pivot;
-                    fxPivot2.centerFactorX = 0.0;
-                    fxPivot2.centerFactorY = 0.0;
-                    fxPivot2.usingFactor = true;
-                    fxPivot2.isUndefined = false;
-                    fx.updateTile();
+                    fx.setCenterRatio(0.0, 0.0);
                     fx.x = posX;
                     fx.y = posY;
                     if (fx._animManager == null) {
@@ -851,12 +841,7 @@ class Castle extends BiomeDisp {
                     sbAlcovesTorches = this.sbAlcovesTorches;
                     var group: String = "fxCandleAlcoveSmall" + _postFix + "_" + frame;
                     var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
-                    var fxPivot2: SpritePivot = fx.pivot;
-                    fxPivot2.centerFactorX = 0.0;
-                    fxPivot2.centerFactorY = 1.0;
-                    fxPivot2.usingFactor = true;
-                    fxPivot2.isUndefined = false;
-                    fx.updateTile();
+                    fx.setCenterRatio(0.0, 1.0);
                     fx.x = px;
                     fx.y = floorY;
                     if (fx._animManager == null) {

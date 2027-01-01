@@ -216,12 +216,7 @@ class LifeBar {
 				if (sb2.tile.isDisposed() && assetsGameElements.pages.length == 1)
 					sb2.tile.setTexture(assetsGameElements.pages[0].innerTex);
 				var e: HSpriteBE = new HSpriteBE(sb2, assetsGameElements, "white", 0);
-				var p: SpritePivot = e.pivot;
-				p.centerFactorX = 0.0;
-				p.centerFactorY = 0.0;
-				p.usingFactor = true;
-				p.isUndefined = false;
-				e.updateTile();
+				e.setCenterRatio(0.0, 0.0);
 				var c: Int = this.lineCol;
 				e.colorize(c);
 				e.scaleX = 1.0 / e.t.width;

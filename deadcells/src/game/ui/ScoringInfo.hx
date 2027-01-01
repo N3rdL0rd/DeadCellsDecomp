@@ -65,11 +65,7 @@ class ScoringInfo extends Process {
         var hSprite3: HSprite = Assets.fx.h_get("fxStrongGlow", this.wrapper);
         this.fxNovaCombo = hSprite3;
         this.fxNovaCombo.blendMode = h2d.BlendMode.Add;
-        var fxNovaComboPivot: SpritePivot = this.fxNovaCombo.pivot;
-        fxNovaComboPivot.centerFactorX = 0.5;
-        fxNovaComboPivot.centerFactorY = 0.5;
-        fxNovaComboPivot.usingFactor = true;
-        fxNovaComboPivot.isUndefined = false;
+        this.fxNovaCombo.setCenterRatio(0.5, 0.5);
         this.fxNovaCombo.colorize(Const.color("ScoreColor"));
         var fxNovaCombo: HSprite = this.fxNovaCombo;
         fxNovaCombo.scaleX = 0.0;
@@ -77,11 +73,7 @@ class ScoringInfo extends Process {
         var hSprite4: HSprite = Assets.fx.h_get("fxStrongGlow", this.wrapper);
         this.fxNovaTime = hSprite4;
         this.fxNovaTime.blendMode = h2d.BlendMode.Add;
-        var fxNovaTimePivot: SpritePivot = this.fxNovaTime.pivot;
-        fxNovaTimePivot.centerFactorX = 0.5;
-        fxNovaTimePivot.centerFactorY = 0.5;
-        fxNovaTimePivot.usingFactor = true;
-        fxNovaTimePivot.isUndefined = false;
+        this.fxNovaTime.setCenterRatio(0.5, 0.5);
         this.fxNovaTime.colorize(15863053);
         var fxNovaTime: HSprite = this.fxNovaTime;
         fxNovaTime.scaleX = 0.0;

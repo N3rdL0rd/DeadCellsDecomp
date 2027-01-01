@@ -63,11 +63,7 @@ class BossPart extends en.deco.Pendulum {
         }
         if (this.dc != null) {
             super.createLight(16777215, 0.5, 7.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
-            var dcPivot: SpritePivot = this.dc.pivot;
-            dcPivot.centerFactorX = 0.5;
-            dcPivot.centerFactorY = 0.5;
-            dcPivot.usingFactor = true;
-            dcPivot.isUndefined = false;
+            this.dc.setCenterRatio(0.5, 0.5);
             this.cont.addChild(this.dc);
             this.nrmShader = new NormalMap(this.dc.lib.getNormalMapFromSprite(this.dc));
             (cast this.dc.addShader(this.nrmShader) : NormalMap);

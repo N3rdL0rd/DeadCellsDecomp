@@ -49,12 +49,7 @@ class Critter {
         this.reactivateMaxF = 60.0 * (10.0 + Math.random() * 10.0);
         this.spr = new HSpriteBE(this.level.sbCritters, Assets.gameElements, "todoPink");
         var spr: HSpriteBE = this.spr;
-        var pivot: SpritePivot = spr.pivot;
-        pivot.centerFactorX = 0.5;
-        pivot.centerFactorY = 1.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        spr.updateTile();
+        spr.setCenterRatio(0.5, 1.0);
         this.spr.visible = false;
     }
 

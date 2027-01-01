@@ -579,12 +579,7 @@ class BodyPart extends Entity {
             }
             be2.rotation = rotation + value2 * 0.7;
             var be3: HSpriteBE = this.be;
-            var pivot: SpritePivot = be3.pivot;
-            pivot.centerFactorX = 0.5;
-            pivot.centerFactorY = 1.1;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            be3.updateTile();
+            be3.setCenterRatio(0.5, 1.1);
         }
         if (this.bounces < this.maxBounces) {
             this.dx *= 0.8;
@@ -679,12 +674,7 @@ class BodyPart extends Entity {
         var pivot: SpritePivot = this.be.pivot;
         if (this.haveBlood) {
             var blood2: HSpriteBE = this.blood;
-            var pivot2: SpritePivot = blood2.pivot;
-            pivot2.centerFactorX = pivot.centerFactorX;
-            pivot2.centerFactorY = pivot.centerFactorY;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            blood2.updateTile();
+            blood2.setCenterRatio(pivot.centerFactorX, pivot.centerFactorY);
             var blood3: HSpriteBE = this.blood;
             blood3.x = this.be.x;
             blood3.y = this.be.y;

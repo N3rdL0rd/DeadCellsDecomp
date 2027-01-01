@@ -32,11 +32,7 @@ class Blueprint extends en.Loot {
         var r: String = Cdb.getBlueprintRarity(k);
         this.rarity = (r != null ? r : "Always");
         if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 1.0;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 1.0);
         }
         @:bypassAccessor this.floating = false;
         this.tailColor = 16749082;

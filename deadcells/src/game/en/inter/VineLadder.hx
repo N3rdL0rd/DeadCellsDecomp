@@ -261,11 +261,7 @@ class VineLadder extends en.Interactive {
                 (cast addShader2 : NormalMap);
                 var addShader3: hxsl.Shader = e.addShader(glowShader);
                 (cast addShader3 : GlowKey);
-                var ePivot2: SpritePivot = e.pivot;
-                ePivot2.centerFactorX = 0.5;
-                ePivot2.centerFactorY = 0.5;
-                ePivot2.usingFactor = true;
-                ePivot2.isUndefined = false;
+                e.setCenterRatio(0.5, 0.5);
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
                 e.x = (this.cx + this.xr) * 24.0;
                 e.y = (y + 0.5) * 24.0;
@@ -307,11 +303,7 @@ class VineLadder extends en.Interactive {
                 (cast addShader4 : NormalMap);
                 var addShader5: hxsl.Shader = e.addShader(glowShader);
                 (cast addShader5 : GlowKey);
-                var ePivot4: SpritePivot = e.pivot;
-                ePivot4.centerFactorX = 0.5;
-                ePivot4.centerFactorY = 0.5;
-                ePivot4.usingFactor = true;
-                ePivot4.isUndefined = false;
+                e.setCenterRatio(0.5, 0.5);
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
                 e.x = (this.cx + this.xr) * 24.0;
                 e.y = (y + 0.5) * 24.0;

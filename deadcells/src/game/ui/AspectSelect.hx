@@ -2452,11 +2452,7 @@ class AspectSelect extends Process {
                                     }
                                     if (subIcon.pivot.isUndefined) {
                                         var rtY = subIcon.lib.defaultCenterY;
-                                        var pivot2: SpritePivot = subIcon.pivot;
-                                        pivot2.centerFactorX = subIcon.lib.defaultCenterX;
-                                        pivot2.centerFactorY = rtY;
-                                        pivot2.usingFactor = true;
-                                        pivot2.isUndefined = false;
+                                        subIcon.setCenterRatio(subIcon.lib.defaultCenterX, rtY);
                                     }
                                 }
                                 if ("unlocked" != subIcon.groupName) {

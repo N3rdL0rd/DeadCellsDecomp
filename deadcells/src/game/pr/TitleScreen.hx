@@ -110,11 +110,7 @@ class TitleScreen extends Pkg_ui_Process {
         if (mainFlow4 != null) {
             mainFlow4.addChild(hSprite3);
         }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX, Float);
-        pivot4.centerFactorY = cast(centerFactorY, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
+        hSprite3.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
         if (smooth3 != null) {
             hSprite3.smooth = smooth3;
         }

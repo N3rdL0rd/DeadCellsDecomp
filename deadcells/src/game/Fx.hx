@@ -7797,11 +7797,7 @@ class Fx extends Process {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = 0.5 * cinfAnimSpd2 * attackSpeed;
         }
-        var pPivot2: SpritePivot = p.pivot;
-        pPivot2.centerFactorX = 0.5;
-        pPivot2.centerFactorY = 0.5;
-        pPivot2.usingFactor = true;
-        pPivot2.isUndefined = false;
+        p.setCenterRatio(0.5, 0.5);
         if (cinf.fxProps != null && cinf.fxProps.fxScale != null) {
             var dyn: Float = cast(cinf.fxProps.fxScale[0], Float);
             p.scaleX = dyn;
@@ -7834,11 +7830,7 @@ class Fx extends Process {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = 0.5 * (speed < 0.0 ? -speed : speed);
         }
-        var pPivot2: SpritePivot = p.pivot;
-        pPivot2.centerFactorX = 0.5;
-        pPivot2.centerFactorY = 0.5;
-        pPivot2.usingFactor = true;
-        pPivot2.isUndefined = false;
+        p.setCenterRatio(0.5, 0.5);
         var hasInner: Bool = innerColorOverride != null;
         if (hasInner) {
             (cast p.addShader(new GradientHiLo((cast (outerColorOverride != null) : Bool) ? cast(outerColorOverride, Int) : cast(innerColorOverride, Int), cast(innerColorOverride, Int), null)) : GradientHiLo);
@@ -7855,11 +7847,7 @@ class Fx extends Process {
             var eSpr: h2d.Object = e.spr;
             var hSprite: HSprite = fxTimeKeeper.h_getAndPlay(id, play2, flag, eSpr);
             sprite = hSprite;
-            var spritePivot: SpritePivot = sprite.pivot;
-            spritePivot.centerFactorX = 0.5;
-            spritePivot.centerFactorY = 0.5;
-            spritePivot.usingFactor = true;
-            spritePivot.isUndefined = false;
+            sprite.setCenterRatio(0.5, 0.5);
             var anim: AnimManager = sprite.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = 0.5;
@@ -32663,11 +32651,7 @@ class Fx extends Process {
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.3;
         }
-        var pPivot2: SpritePivot = p.pivot;
-        pPivot2.centerFactorX = 0.5;
-        pPivot2.centerFactorY = 0.5;
-        pPivot2.usingFactor = true;
-        pPivot2.isUndefined = false;
+        p.setCenterRatio(0.5, 0.5);
         p.get_anim().killAfterPlay();
         p.x = (from2.cx + from2.xr) * 24.0 + from2.dir * 40;
         p.y = (from2.cy + from2.yr) * 24.0 - from2.hei * 0.5 + 30.0;

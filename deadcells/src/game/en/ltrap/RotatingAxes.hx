@@ -400,11 +400,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe02.lib.addChild(axe02);
                             }
                             if (axe02.pivot.isUndefined) {
-                                var pivot2: SpritePivot = axe02.pivot;
-                                pivot2.centerFactorX = axe02.lib.defaultCenterX;
-                                pivot2.centerFactorY = axe02.lib.defaultCenterY;
-                                pivot2.usingFactor = true;
-                                pivot2.isUndefined = false;
+                                axe02.setCenterRatio(axe02.lib.defaultCenterX, axe02.lib.defaultCenterY);
                             }
                         }
                         if ("axeBallBlood" != axe02.groupName) {
@@ -463,11 +459,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe12.lib.addChild(axe12);
                             }
                             if (axe12.pivot.isUndefined) {
-                                var pivot3: SpritePivot = axe12.pivot;
-                                pivot3.centerFactorX = axe12.lib.defaultCenterX;
-                                pivot3.centerFactorY = axe12.lib.defaultCenterY;
-                                pivot3.usingFactor = true;
-                                pivot3.isUndefined = false;
+                                axe12.setCenterRatio(axe12.lib.defaultCenterX, axe12.lib.defaultCenterY);
                             }
                         }
                         if ("axeBallBlood" != axe12.groupName) {

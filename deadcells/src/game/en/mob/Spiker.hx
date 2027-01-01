@@ -261,11 +261,7 @@ class Spiker extends en.Mob {
                     } else {
                         e = Assets.gameElements.h_get(eName, eFrame);
                     }
-                    var ePivot3: SpritePivot = e.pivot;
-                    ePivot3.centerFactorX = 0.05;
-                    ePivot3.centerFactorY = 0.5;
-                    ePivot3.usingFactor = true;
-                    ePivot3.isUndefined = false;
+                    e.setCenterRatio(0.05, 0.5);
                     var this5: en.mob.Spiker = this;
                     var level2: pr.Level = this5._level;
                     level2.scroller.addChildAt(e, Const.DP_ROOM_FRONT);

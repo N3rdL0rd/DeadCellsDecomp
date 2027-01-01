@@ -831,11 +831,7 @@ class LogManager extends Process {
         if (bmp != null) {
             bmp.addChild(outline);
         }
-        var outlinePivot: SpritePivot = outline.pivot;
-        outlinePivot.centerFactorX = 0.0;
-        outlinePivot.centerFactorY = 0.0;
-        outlinePivot.usingFactor = true;
-        outlinePivot.isUndefined = false;
+        outline.setCenterRatio(0.0, 0.0);
         if (zzSmooth5 != null) {
             outline.smooth = zzSmooth5;
         }

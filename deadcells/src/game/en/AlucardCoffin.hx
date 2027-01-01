@@ -44,11 +44,7 @@ class AlucardCoffin extends Entity {
             if (smooth != null) hSprite.smooth = smooth;
             this.glow_wireframe = hSprite;
         }
-        var glow_wireframePivot: SpritePivot = this.glow_wireframe.pivot;
-        glow_wireframePivot.centerFactorX = 0.5;
-        glow_wireframePivot.centerFactorY = 1.0;
-        glow_wireframePivot.usingFactor = true;
-        glow_wireframePivot.isUndefined = false;
+        this.glow_wireframe.setCenterRatio(0.5, 1.0);
         this.glow_wireframe.blendMode = h2d.BlendMode.Add;
         var glow_wireframe: HSprite = this.glow_wireframe;
         glow_wireframe.x = this.spr.x;
@@ -79,11 +75,7 @@ class AlucardCoffin extends Entity {
         var atlas: SpriteLib = this._level.lDisp.level.slib;
         var hSprite: HSprite = atlas.h_get("ukood_coffin_glow", __dcNs, __dcNp);
         this.glow = hSprite;
-        var glowPivot: SpritePivot = this.glow.pivot;
-        glowPivot.centerFactorX = 0.5;
-        glowPivot.centerFactorY = 1.0;
-        glowPivot.usingFactor = true;
-        glowPivot.isUndefined = false;
+        this.glow.setCenterRatio(0.5, 1.0);
         this.glow.blendMode = h2d.BlendMode.Add;
         var glow: HSprite = this.glow;
         glow.x = this.spr.x;

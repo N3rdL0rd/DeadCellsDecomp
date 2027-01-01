@@ -25,11 +25,7 @@ class TwitchEnemyGrenade extends en.Grenade {
         var hSprite: HSprite = Assets.gameElements.h_get("ennemyGrenadeGlow");
         this.glow = hSprite;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN_FX);
-        var glowPivot: SpritePivot = this.glow.pivot;
-        glowPivot.centerFactorX = 0.5;
-        glowPivot.centerFactorY = 0.5;
-        glowPivot.usingFactor = true;
-        glowPivot.isUndefined = false;
+        this.glow.setCenterRatio(0.5, 0.5);
         this.glow.blendMode = h2d.BlendMode.Add;
     }
 

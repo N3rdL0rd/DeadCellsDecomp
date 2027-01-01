@@ -56,11 +56,7 @@ class CandlePendulum extends en.deco.Pendulum {
         } else {
             dc = this._level.slib.h_get(tname, dcFrame);
         }
-        var dcPivot3: SpritePivot = dc.pivot;
-        dcPivot3.centerFactorX = 0.5;
-        dcPivot3.centerFactorY = 0.5;
-        dcPivot3.usingFactor = true;
-        dcPivot3.isUndefined = false;
+        dc.setCenterRatio(0.5, 0.5);
         this.cont.addChild(dc);
         this.nrmShader = new NormalMap(this._level.norm);
         (cast dc.addShader(this.nrmShader) : NormalMap);

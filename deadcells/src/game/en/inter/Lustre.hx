@@ -45,12 +45,7 @@ class Lustre extends en.Interactive {
         var assetsFx: SpriteLib = Assets.fx;
         var sb2: HSpriteBatch = this.sb;
         var light: HSpriteBE = assetsFx.hbe_getAndPlay(sb2, "fxTorchBlue");
-        var light_Pivot2: SpritePivot = light.pivot;
-        light_Pivot2.centerFactorX = 0.5;
-        light_Pivot2.centerFactorY = 0.5;
-        light_Pivot2.usingFactor = true;
-        light_Pivot2.isUndefined = false;
-        light.updateTile();
+        light.setCenterRatio(0.5, 0.5);
         light.x = px;
         light.y = py;
         if (light._animManager == null) {

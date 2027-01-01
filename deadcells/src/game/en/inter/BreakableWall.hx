@@ -113,11 +113,7 @@ class BreakableWall extends en.Interactive {
                 } else {
                     tile = this._level.slib.h_get("dirt", this.root);
                 }
-                var tilePivot3: SpritePivot = tile.pivot;
-                tilePivot3.centerFactorX = 0.5;
-                tilePivot3.centerFactorY = 0.5;
-                tilePivot3.usingFactor = true;
-                tilePivot3.isUndefined = false;
+                tile.setCenterRatio(0.5, 0.5);
                 var px: Float = (-this.cwid * 0.5 + x + 0.5) * 24.0;
                 var py: Float = (-this.chei + y + 0.5) * 24.0;
                 tile.x = px;

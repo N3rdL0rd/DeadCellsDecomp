@@ -81,11 +81,7 @@ class SharkAmmo extends en.loot.Ammo {
             var value2: Float = Math.random() * 7.0;
             super.setPosPixel(eCellX * 24.0 - bDir * (8.0 + value2), (this.cy + this.yr) * 24.0);
         }
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.55;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.55, 0.5);
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.snappedEnt = e;
         var victimIsHero: Bool = false;

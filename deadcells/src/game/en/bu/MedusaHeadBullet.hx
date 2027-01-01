@@ -147,11 +147,7 @@ class MedusaHeadBullet extends en.Bullet {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/MedusaHead.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.MedusaHead0_n));
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 0.5);
         var spr: HSprite = this.spr;
         spr.rotation = 0.0;
         this.spr.get_anim().play("AtkMedusaSpinning", null, null).loop(null);

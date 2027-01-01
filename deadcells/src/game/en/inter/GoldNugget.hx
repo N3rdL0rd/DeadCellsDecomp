@@ -60,11 +60,7 @@ class GoldNugget extends en.Interactive {
             }
             var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
             var s: HSprite = assetsCommon.h_get("goldNugget", rtSpriteRandom2((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length), rtSpriteParent);
-            var sPivot2: SpritePivot = s.pivot;
-            sPivot2.centerFactorX = 0.5;
-            sPivot2.centerFactorY = 0.5;
-            sPivot2.usingFactor = true;
-            sPivot2.isUndefined = false;
+            s.setCenterRatio(0.5, 0.5);
             this._level.scroller.addChildAt(s, Const.DP_ROOM_BACK);
             this.shards[i] = s;
         }

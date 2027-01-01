@@ -145,11 +145,7 @@ class HookChainTimeKeeper extends Process {
                 e1Color.z = (coordX & 255) / 255.0;
                 e1Color.w = (coordX >>> 24) / 255.0;
             }
-            var e1Pivot2: SpritePivot = e1.pivot;
-            e1Pivot2.centerFactorX = 1.0;
-            e1Pivot2.centerFactorY = 0.5;
-            e1Pivot2.usingFactor = true;
-            e1Pivot2.isUndefined = false;
+            e1.setCenterRatio(1.0, 0.5);
             this.parts.push(e1);
             var iPoint2: h2d.col.IPoint;
             if (!e1.destroyed && e1.lib != null && e1.groupName != null && e1.frameData != null) {

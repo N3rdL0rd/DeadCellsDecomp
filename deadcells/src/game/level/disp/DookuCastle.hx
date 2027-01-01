@@ -1132,11 +1132,7 @@ class DookuCastle extends BiomeDisp {
             var speedX: Float = BG_SPEED_X + (1.0 - BG_SPEED_X) * lerpVal;
             var speedY: Float = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * lerpVal;
             var statueParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } = this.addCustomParallaxElement("statue", curStatueX * 24, ymax * 24, speedX, speedY);
-            var spritePivot: SpritePivot = statueParallax.sprite.pivot;
-            spritePivot.centerFactorX = 0.5;
-            spritePivot.centerFactorY = 1.0;
-            spritePivot.usingFactor = true;
-            spritePivot.isUndefined = false;
+            statueParallax.sprite.setCenterRatio(0.5, 1.0);
             curStatueX += 12;
         }
         var curColumnX: Float = xmin;

@@ -654,11 +654,7 @@ class SaveWindow extends h2d.Layers {
                 }
                 var gbBot: HSprite = new HSprite(Assets.ui, "gradientBot", n2);
                 super.addChild(gbBot);
-                var gbBotPivot: SpritePivot = gbBot.pivot;
-                gbBotPivot.centerFactorX = cast(centerFactorX, Float);
-                gbBotPivot.centerFactorY = cast(centerFactorY, Float);
-                gbBotPivot.usingFactor = true;
-                gbBotPivot.isUndefined = false;
+                gbBot.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
                 if (zzSmooth0 != null) {
                     gbBot.smooth = zzSmooth0;
                 }
@@ -688,11 +684,7 @@ class SaveWindow extends h2d.Layers {
                 }
                 var gbTop: HSprite = new HSprite(Assets.ui, "gradientBot", n4);
                 super.addChild(gbTop);
-                var gbTopPivot: SpritePivot = gbTop.pivot;
-                gbTopPivot.centerFactorX = cast(centerFactorX2, Float);
-                gbTopPivot.centerFactorY = cast(centerFactorY2, Float);
-                gbTopPivot.usingFactor = true;
-                gbTopPivot.isUndefined = false;
+                gbTop.setCenterRatio(cast(centerFactorX2, Float), cast(centerFactorY2, Float));
                 if (zzSmooth1 != null) {
                     gbTop.smooth = zzSmooth1;
                 }
@@ -733,11 +725,7 @@ class SaveWindow extends h2d.Layers {
                 }
                 var logo: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", n5);
                 super.addChild(logo);
-                var logoPivot: SpritePivot = logo.pivot;
-                logoPivot.centerFactorX = cast(centerFactorX3, Float);
-                logoPivot.centerFactorY = cast(centerFactorY3, Float);
-                logoPivot.usingFactor = true;
-                logoPivot.isUndefined = false;
+                logo.setCenterRatio(cast(centerFactorX3, Float), cast(centerFactorY3, Float));
                 if (zzSmooth2 != null) {
                     logo.smooth = zzSmooth2;
                 }
@@ -770,11 +758,7 @@ class SaveWindow extends h2d.Layers {
         var zzSmooth3: Null<Bool> = null;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(line);
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = 0.0;
-        linePivot.centerFactorY = 0.0;
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
+        line.setCenterRatio(0.0, 0.0);
         if (zzSmooth3 != null) {
             line.smooth = zzSmooth3;
         }
@@ -903,11 +887,7 @@ class SaveWindow extends h2d.Layers {
         var zzSmooth4: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(hSprite);
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        hSprite.setCenterRatio(0.0, 0.0);
         if (zzSmooth4 != null) {
             hSprite.smooth = zzSmooth4;
         }
@@ -979,11 +959,7 @@ class SaveWindow extends h2d.Layers {
         var zzSmooth5: Null<Bool> = null;
         line = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(line);
-        var linePivot2: SpritePivot = line.pivot;
-        linePivot2.centerFactorX = 0.0;
-        linePivot2.centerFactorY = 0.0;
-        linePivot2.usingFactor = true;
-        linePivot2.isUndefined = false;
+        line.setCenterRatio(0.0, 0.0);
         if (zzSmooth5 != null) {
             line.smooth = zzSmooth5;
         }

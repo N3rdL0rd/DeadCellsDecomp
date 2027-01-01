@@ -583,11 +583,7 @@ class TeslaCoil extends en.active.Turret {
                         spr2.lib.addChild(spr2);
                     }
                     if (spr2.pivot.isUndefined) {
-                        var pivot2: SpritePivot = spr2.pivot;
-                        pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                        pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
+                        spr2.setCenterRatio(spr2.lib.defaultCenterX, spr2.lib.defaultCenterY);
                     }
                 }
                 if ("turretCoilOn" != spr2.groupName) {
@@ -707,11 +703,7 @@ class TeslaCoil extends en.active.Turret {
                         spr4.lib.addChild(spr4);
                     }
                     if (spr4.pivot.isUndefined) {
-                        var pivot3: SpritePivot = spr4.pivot;
-                        pivot3.centerFactorX = spr4.lib.defaultCenterX;
-                        pivot3.centerFactorY = spr4.lib.defaultCenterY;
-                        pivot3.usingFactor = true;
-                        pivot3.isUndefined = false;
+                        spr4.setCenterRatio(spr4.lib.defaultCenterX, spr4.lib.defaultCenterY);
                     }
                 }
                 if ("turretCoil" != spr4.groupName) {

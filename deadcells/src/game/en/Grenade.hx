@@ -322,11 +322,7 @@ class Grenade extends Entity {
         s.y = this.spr.y;
         s.scaleX = this.spr.scaleX;
         s.scaleY = this.spr.scaleY;
-        var sPivot2: SpritePivot = s.pivot;
-        sPivot2.centerFactorX = 0.5;
-        sPivot2.centerFactorY = 0.5;
-        sPivot2.usingFactor = true;
-        sPivot2.isUndefined = false;
+        s.setCenterRatio(0.5, 0.5);
         var sColor: h3d.Vector = s.color;
         var sprColor: h3d.Vector = this.spr.color;
         var t: Int = (((Std.int(({ var v: Float = sprColor.w; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499) << 24) | Std.int(({ var v: Float = sprColor.x; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499) << 16) | Std.int(({ var v: Float = sprColor.y; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499) << 8) | Std.int(({ var v: Float = sprColor.z; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499);

@@ -94,11 +94,7 @@ class HookChainSurvival extends Process {
             var currentGroup: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
             var e1: HSprite = assetsGameElements.h_get(k, (rnd == null ? Std.random : rnd)(currentGroup.frames.length), par);
             this.owner._level.scroller.addChildAt(e1, Const.DP_ROOM_FRONT_HERO);
-            var e1Pivot2: SpritePivot = e1.pivot;
-            e1Pivot2.centerFactorX = 1.0;
-            e1Pivot2.centerFactorY = 0.5;
-            e1Pivot2.usingFactor = true;
-            e1Pivot2.isUndefined = false;
+            e1.setCenterRatio(1.0, 0.5);
             this.parts.push(e1);
             var iPoint: h2d.col.IPoint;
             if (!e1.destroyed && e1.lib != null && e1.groupName != null && e1.frameData != null) {

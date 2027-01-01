@@ -187,19 +187,9 @@ class Mage360 extends en.Mob {
         var rightHandOrb2: HSpriteBE = this.rightHandOrb;
         rightHandOrb2.colorize(7819992);
         var leftHandOrb3: HSpriteBE = this.leftHandOrb;
-        var pivot4: SpritePivot = leftHandOrb3.pivot;
-        pivot4.centerFactorX = 0.5;
-        pivot4.centerFactorY = 0.5;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        leftHandOrb3.updateTile();
+        leftHandOrb3.setCenterRatio(0.5, 0.5);
         var rightHandOrb3: HSpriteBE = this.rightHandOrb;
-        var pivot5: SpritePivot = rightHandOrb3.pivot;
-        pivot5.centerFactorX = 0.5;
-        pivot5.centerFactorY = 0.5;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        rightHandOrb3.updateTile();
+        rightHandOrb3.setCenterRatio(0.5, 0.5);
     }
 
     public override function dispose(): Void {

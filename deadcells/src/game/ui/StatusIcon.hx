@@ -30,12 +30,7 @@ class StatusIcon {
             animManager.stack[animManager.stack.length - 1].speed = 0.2;
         }
         var icon3: HSpriteBE = this.icon;
-        var pivot: SpritePivot = icon3.pivot;
-        pivot.centerFactorX = 0.5;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        icon3.updateTile();
+        icon3.setCenterRatio(0.5, 0.5);
         this.set_visible(true);
     }
 

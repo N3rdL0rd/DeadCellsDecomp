@@ -133,11 +133,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         }
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN_BACK);
         this.spr.get_anim().stopWithoutStateAnims(null, null);
-        var sprPivot: libs.heaps.slib.SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = this.offsetY;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, this.offsetY);
         (cast this.spr.addShader(new shader.Stone(1.25, 3.0)) : shader.Stone);
         this.nrmShader = (cast this.spr.getShader(shader.NormalMap) : shader.NormalMap);
         this.spr.blendMode = h2d.BlendMode.None;

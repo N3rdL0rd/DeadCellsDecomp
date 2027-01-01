@@ -110,11 +110,7 @@ class HydraSpell extends tool.Weapon {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
-        var fxCirclePivot: SpritePivot = this.fxCircle.pivot;
-        fxCirclePivot.centerFactorX = 0.5;
-        fxCirclePivot.centerFactorY = 0.5;
-        fxCirclePivot.usingFactor = true;
-        fxCirclePivot.isUndefined = false;
+        this.fxCircle.setCenterRatio(0.5, 0.5);
         this.fxCircle.get_anim().stopOnLastFrame();
         if (this.isLastCycle()) {
             this.fxCircle.get_anim().onEnd(() -> this.deleteFxCircle());

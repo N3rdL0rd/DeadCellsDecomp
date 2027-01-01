@@ -39,11 +39,7 @@ class ThrownRock extends en.Bullet {
         var sprScaleY2: Float = this.sprScaleY;
         a.sprScaleY = dir * sprScaleY2;
         a.baseAng += this.dir * 0.25;
-        var sprPivot: SpritePivot = a.spr.pivot;
-        sprPivot.centerFactorX = 0.68;
-        sprPivot.centerFactorY = 0.2;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        a.spr.setCenterRatio(0.68, 0.2);
     }
 
     public override function initGfx(): Void {

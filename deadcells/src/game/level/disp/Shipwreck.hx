@@ -167,12 +167,7 @@ class Shipwreck extends DynamicBiomeDisp {
         super.addPixelTile(this.groupBackWallProps, t, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         this.lightPoints.push(new tool.CPoint(px2, py2));
         var light: HSpriteBE = (this.horizonY < py2 ? super.addLightFX("fxTorchTurquoise") : super.addLightFX("fxTorchYellow"));
-        var light_Pivot: SpritePivot = light.pivot;
-        light_Pivot.centerFactorX = 0.5;
-        light_Pivot.centerFactorY = 0.5;
-        light_Pivot.usingFactor = true;
-        light_Pivot.isUndefined = false;
-        light.updateTile();
+        light.setCenterRatio(0.5, 0.5);
         light.x = px2;
         light.y = py2;
         if (light._animManager == null) {
@@ -1211,11 +1206,7 @@ class Shipwreck extends DynamicBiomeDisp {
     public function addFish(inner: Int, outer: Int): Void {
         this.fishSprite = new HSprite(Assets.gameElements, "AnchorWeapon");
         this.level.scroller.addChildAt(this.fishSprite, Const.DP_BACKGROUND);
-        var fishSpritePivot: SpritePivot = this.fishSprite.pivot;
-        fishSpritePivot.centerFactorX = 0.5;
-        fishSpritePivot.centerFactorY = 0.5;
-        fishSpritePivot.usingFactor = true;
-        fishSpritePivot.isUndefined = false;
+        this.fishSprite.setCenterRatio(0.5, 0.5);
         var fishSprite: HSprite = this.fishSprite;
         fishSprite.x = 48.0;
         fishSprite.y = (this.horizonCY + 2) * 24;

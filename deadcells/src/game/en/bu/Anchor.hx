@@ -110,11 +110,7 @@ class Anchor extends en.Bullet {
         a.spr.pivot.copyFrom(this.spr.pivot);
         var aSpr2: HSprite = a.spr;
         var centerFactorX: Float = 0.7 + Math.random() * 0.10000000000000009;
-        var pivot: SpritePivot = aSpr2.pivot;
-        pivot.centerFactorX = centerFactorX;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        aSpr2.setCenterRatio(centerFactorX, 0.5);
         var value: Float = this.sprScaleX + this.sprScaleY;
         a.sprScaleX = a.sprScaleY = value * 0.5;
         a.ang = a.baseAng + (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);

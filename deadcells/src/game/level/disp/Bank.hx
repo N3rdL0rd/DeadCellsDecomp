@@ -216,12 +216,7 @@ class Bank extends BiomeDisp {
                         candleLights.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                     }
                     var fx: HSpriteBE = new HSpriteBE(candleLights, fxLevelCandle, "fxCandleChandelierBank", 0);
-                    var fxPivot: SpritePivot = fx.pivot;
-                    fxPivot.centerFactorX = 0.0;
-                    fxPivot.centerFactorY = 0.0;
-                    fxPivot.usingFactor = true;
-                    fxPivot.isUndefined = false;
-                    fx.updateTile();
+                    fx.setCenterRatio(0.0, 0.0);
                     if (fx._animManager == null) {
                         fx._animManager = new AnimManager(fx);
                         if (fx.batch != null) {

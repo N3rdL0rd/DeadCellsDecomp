@@ -70,11 +70,7 @@ class Ammo extends en.Loot {
         this.magnetMaxDurationS = 0.7;
         this.tailColor = 16749082;
         if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 1.0;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 1.0);
         }
         @:bypassAccessor this.floating = false;
         this.needSightToMagnet = false;
@@ -189,11 +185,7 @@ class Ammo extends en.Loot {
         }
         var spr: HSprite = this.spr;
         var centerFactorX: Float = 0.7 + Math.random() * 0.15000000000000002;
-        var pivot: SpritePivot = spr.pivot;
-        pivot.centerFactorX = centerFactorX;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        spr.setCenterRatio(centerFactorX, 0.5);
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.snappedEnt = e;
         var cd2: tool.Cooldown = this.cd;
@@ -351,11 +343,7 @@ class Ammo extends en.Loot {
             }
         }
         this.snappedEnt = null;
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 0.5);
         super.cancelVelocities();
         this.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         this.dy = -(0.7 + Math.random() * 0.20000000000000007);
@@ -373,11 +361,7 @@ class Ammo extends en.Loot {
             this.doCustomFx();
         }
         if (this.magneting) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 0.5;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
+            this.spr.setCenterRatio(0.5, 0.5);
             this.ang += 0.3 * super.get_tmod();
             this.spr.alpha = 0.4;
         } else {

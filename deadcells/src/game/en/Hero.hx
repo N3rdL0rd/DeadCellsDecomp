@@ -1169,11 +1169,7 @@ class Hero extends Entity {
         for (i in 0...trailLength) {
             e = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
-            var ePivot: SpritePivot = e.pivot;
-            ePivot.centerFactorX = 0.5;
-            ePivot.centerFactorY = 0.5;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
+            e.setCenterRatio(0.5, 0.5);
             var eColor: h3d.Vector = e.color;
             var value: Null<Float> = 1.0;
             if (value == null) {
@@ -7759,12 +7755,7 @@ class Hero extends Entity {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var sbUi: HSpriteBatch = this._level.sbUi;
             var i: HSpriteBE = assetsGameElements.hbe_get(sbUi, "affectInfectionFull");
-            var iPivot2: SpritePivot = i.pivot;
-            iPivot2.centerFactorX = 0.5;
-            iPivot2.centerFactorY = 0.5;
-            iPivot2.usingFactor = true;
-            iPivot2.isUndefined = false;
-            i.updateTile();
+            i.setCenterRatio(0.5, 0.5);
             this.icons.push(new StatusIcon(i));
         }
     }
@@ -10793,38 +10784,22 @@ class Hero extends Entity {
             darknessDeferred2.y = headY;
             this.darknessHoles = new Array();
             {var s: HSprite = Assets.fx.h_get("fxDarknessHalo", this.darknessDeferred);
-                var sPivot2: SpritePivot = s.pivot;
-                sPivot2.centerFactorX = 0.5;
-                sPivot2.centerFactorY = 0.5;
-                sPivot2.usingFactor = true;
-                sPivot2.isUndefined = false;
+                s.setCenterRatio(0.5, 0.5);
                 var rotation: Float = Math.random() * 6.28;
                 s.rotation = rotation;
                 this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * (0 % 2 == 0 ? -1 : 1), scale:1.0});}
             {var s: HSprite = Assets.fx.h_get("fxDarknessHalo", this.darknessDeferred);
-                var s1Pivot2: SpritePivot = s.pivot;
-                s1Pivot2.centerFactorX = 0.5;
-                s1Pivot2.centerFactorY = 0.5;
-                s1Pivot2.usingFactor = true;
-                s1Pivot2.isUndefined = false;
+                s.setCenterRatio(0.5, 0.5);
                 var rotation2: Float = Math.random() * 6.28;
                 s.rotation = rotation2;
                 this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * 2.0 * (1 % 2 == 0 ? -1 : 1), scale:0.8});}
             {var s: HSprite = Assets.fx.h_get("fxDarknessHalo", this.darknessDeferred);
-                var s11Pivot2: SpritePivot = s.pivot;
-                s11Pivot2.centerFactorX = 0.5;
-                s11Pivot2.centerFactorY = 0.5;
-                s11Pivot2.usingFactor = true;
-                s11Pivot2.isUndefined = false;
+                s.setCenterRatio(0.5, 0.5);
                 var rotation3: Float = Math.random() * 6.28;
                 s.rotation = rotation3;
                 this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * 3.0 * (2 % 2 == 0 ? -1 : 1), scale:0.6});}
             {var s = Assets.fx.h_get("fxDarknessHalo", this.darknessDeferred);
-                var sPivot4: SpritePivot = s.pivot;
-                sPivot4.centerFactorX = 0.5;
-                sPivot4.centerFactorY = 0.5;
-                sPivot4.usingFactor = true;
-                sPivot4.isUndefined = false;
+                s.setCenterRatio(0.5, 0.5);
                 var rotation4: Float = Math.random() * 6.28;
                 s.rotation = rotation4;
                 this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * 4.0 * (3 % 2 == 0 ? -1 : 1), scale:0.3999999999999999});}

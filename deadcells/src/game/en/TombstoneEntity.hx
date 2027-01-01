@@ -128,11 +128,7 @@ class TombstoneEntity extends Entity {
         super.set_easeSpritePos(true);
         var sprName: String = (Math.random() > 0.5 ? "earthClodA" : "earthClodB");
         this.groundSprite = new HSprite(Assets.gameElements, sprName, this.spr);
-        var groundSpritePivot: SpritePivot = this.groundSprite.pivot;
-        groundSpritePivot.centerFactorX = 0.5;
-        groundSpritePivot.centerFactorY = 0.5;
-        groundSpritePivot.usingFactor = true;
-        groundSpritePivot.isUndefined = false;
+        this.groundSprite.setCenterRatio(0.5, 0.5);
         var groundSprite2: HSprite = this.groundSprite;
         groundSprite2.x = 0.0;
         groundSprite2.y = 0.0;

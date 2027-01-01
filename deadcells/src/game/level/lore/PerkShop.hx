@@ -61,11 +61,7 @@ class PerkShop extends LoreManager {
             var e: en.inter.Examinable = super.getExaminable("pile");
             var size: Int = this.size;
                         s.set(null, "shopPerk", size);
-            var sPivot: SpritePivot = s.pivot;
-            sPivot.centerFactorX = 0.5;
-            sPivot.centerFactorY = 0.0;
-            sPivot.usingFactor = true;
-            sPivot.isUndefined = false;
+            s.setCenterRatio(0.5, 0.0);
             s.x = (e.cx + e.xr) * 24.0;
         }
     }

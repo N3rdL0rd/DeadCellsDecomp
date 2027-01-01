@@ -32,11 +32,7 @@ class HangedDeadBody extends en.deco.Pendulum {
         var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
         var hSprite: HSprite = slib.h_get("cadavre", rtChooser2((slib.groups.get("cadavre") : LibGroup).frames.length), rtParent);
         this.dc = hSprite;
-        var dcPivot: SpritePivot = this.dc.pivot;
-        dcPivot.centerFactorX = 0.5;
-        dcPivot.centerFactorY = 0.5;
-        dcPivot.usingFactor = true;
-        dcPivot.isUndefined = false;
+        this.dc.setCenterRatio(0.5, 0.5);
         this.cont.addChild(this.dc);
         this.nrmShader = new NormalMap(this._level.norm);
         (cast this.dc.addShader(this.nrmShader) : NormalMap);

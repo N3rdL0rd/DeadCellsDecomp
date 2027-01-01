@@ -480,11 +480,7 @@ class LoreDeco {
         var mPixelWid: Int = this.m.width * 24;
         var sprPixelWid: Int = this.sprite.frameData.realWid;
         var sprPixelHei: Int = this.sprite.frameData.realHei;
-        var spritePivot: SpritePivot = this.sprite.pivot;
-        spritePivot.centerFactorX = 0.5;
-        spritePivot.centerFactorY = 0.5;
-        spritePivot.usingFactor = true;
-        spritePivot.isUndefined = false;
+        this.sprite.setCenterRatio(0.5, 0.5);
         var offset: String = this.offset;
         switch (offset) {
             case "Bottom":

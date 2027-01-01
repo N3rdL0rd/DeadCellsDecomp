@@ -28,11 +28,7 @@ class TrainingPuppet extends en.deco.Pendulum {
         }
         var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
         var dc: HSprite = slib.h_get("puppet", rtChooser2((slib.groups.get("puppet") : LibGroup).frames.length), rtParent);
-        var dcPivot2: SpritePivot = dc.pivot;
-        dcPivot2.centerFactorX = 0.5;
-        dcPivot2.centerFactorY = 0.5;
-        dcPivot2.usingFactor = true;
-        dcPivot2.isUndefined = false;
+        dc.setCenterRatio(0.5, 0.5);
         this.cont.addChild(dc);
         this.nrmShader = new NormalMap(this._level.norm);
         (cast dc.addShader(this.nrmShader) : NormalMap);

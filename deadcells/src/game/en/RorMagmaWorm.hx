@@ -55,11 +55,7 @@ class RorMagmaWorm extends Entity {
         while (i < 10) {
             i++;
             var bodySpr: HSprite = new HSprite(friendsAtlas, "magmaWorm_body");
-            var bodySprPivot: SpritePivot = bodySpr.pivot;
-            bodySprPivot.centerFactorX = 0.5;
-            bodySprPivot.centerFactorY = 0.5;
-            bodySprPivot.usingFactor = true;
-            bodySprPivot.isUndefined = false;
+            bodySpr.setCenterRatio(0.5, 0.5);
             this.spr.addChild(bodySpr);
             var iPoint: h2d.col.IPoint;
             if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
@@ -106,11 +102,7 @@ class RorMagmaWorm extends Entity {
             this.bodySprites.push(bodySpr);
         }
         var tailSpr: HSprite = new HSprite(friendsAtlas, "magmaWorm_tail");
-        var tailSprPivot: SpritePivot = tailSpr.pivot;
-        tailSprPivot.centerFactorX = 0.5;
-        tailSprPivot.centerFactorY = 0.5;
-        tailSprPivot.usingFactor = true;
-        tailSprPivot.isUndefined = false;
+        tailSpr.setCenterRatio(0.5, 0.5);
         this.spr.addChild(tailSpr);
         var iPoint2: h2d.col.IPoint;
         if (!tailSpr.destroyed && tailSpr.lib != null && tailSpr.groupName != null && tailSpr.frameData != null) {

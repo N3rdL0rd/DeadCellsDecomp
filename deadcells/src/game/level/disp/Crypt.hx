@@ -291,12 +291,7 @@ class Crypt extends BiomeDisp {
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleVault");
-            var fxPivot2: SpritePivot = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
+            fx.setCenterRatio(0.5, 1.0);
             fx.x = px;
             fx.y = py;
             if (fx._animManager == null) {

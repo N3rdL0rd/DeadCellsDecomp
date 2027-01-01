@@ -71,11 +71,7 @@ class WorldMap {
         this.dlcLock = new h2d.Object(null);
         var hSprite: HSprite = Assets.ui.h_get("locked");
         this.dlcLockIcon = hSprite;
-        var dlcLockIconPivot: SpritePivot = this.dlcLockIcon.pivot;
-        dlcLockIconPivot.centerFactorX = 0.5;
-        dlcLockIconPivot.centerFactorY = 0.5;
-        dlcLockIconPivot.usingFactor = true;
-        dlcLockIconPivot.isUndefined = false;
+        this.dlcLockIcon.setCenterRatio(0.5, 0.5);
         this.dlcLock.addChild(this.dlcLockIcon);
     }
 

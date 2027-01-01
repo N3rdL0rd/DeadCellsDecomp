@@ -26,11 +26,7 @@ class CannonBullet extends en.Bullet {
         var spr: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
                 spr.set(assetsGameElements, "cannonballAlly");
-        var sprPivot: SpritePivot = this.spr.pivot;
-        sprPivot.centerFactorX = 0.5;
-        sprPivot.centerFactorY = 0.5;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
+        this.spr.setCenterRatio(0.5, 0.5);
         var hSprite: HSprite = Assets.gameElements.h_get("cannonballAllyLight", 0.5, 0.5);
         this.reflectLight = hSprite;
         this._level.scroller.addChildAt(this.reflectLight, Const.DP_FOREGROUND);

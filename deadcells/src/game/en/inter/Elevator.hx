@@ -180,12 +180,7 @@ class Elevator extends en.Interactive {
             var rnd: ((Int) -> Int) = (rnd1 == null ? Std.random : rnd1);
             var group: LibGroup = assetsGameElements2.groups.get("largeChain");
             var e: HSpriteBE = assetsGameElements2.hbe_get(bgChains, "largeChain", rnd(group.frames.length));
-            var ePivot2: SpritePivot = e.pivot;
-            ePivot2.centerFactorX = 0.5;
-            ePivot2.centerFactorY = 0.0;
-            ePivot2.usingFactor = true;
-            ePivot2.isUndefined = false;
-            e.updateTile();
+            e.setCenterRatio(0.5, 0.0);
             e.y = y * 24;
         }
         var cbmpBack3: h2d.Mask = this.cbmpBack;
@@ -215,12 +210,7 @@ class Elevator extends en.Interactive {
             var rnd4: ((Int) -> Int) = (rnd2 == null ? Std.random : rnd2);
             var group: LibGroup = assetsGameElements3.groups.get("largeChain");
             var e1: HSpriteBE = assetsGameElements3.hbe_get(mainChainsLeft, "largeChain", rnd4(group.frames.length));
-            var e1Pivot2: SpritePivot = e1.pivot;
-            e1Pivot2.centerFactorX = 0.5;
-            e1Pivot2.centerFactorY = 0.0;
-            e1Pivot2.usingFactor = true;
-            e1Pivot2.isUndefined = false;
-            e1.updateTile();
+            e1.setCenterRatio(0.5, 0.0);
             e1.y = y * 24;
         }
         var assetsGameElements6: SpriteLib = Assets.gameElements;
@@ -247,12 +237,7 @@ class Elevator extends en.Interactive {
             var rnd5: ((Int) -> Int) = (rnd3 == null ? Std.random : rnd3);
             var group: LibGroup = assetsGameElements4.groups.get("largeChain");
             var e: HSpriteBE = assetsGameElements4.hbe_get(mainChainsRight, "largeChain", rnd5(group.frames.length));
-            var pivot3: SpritePivot = e.pivot;
-            pivot3.centerFactorX = 0.5;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            e.updateTile();
+            e.setCenterRatio(0.5, 0.0);
             e.y = y * 24;
         }
         this.offSetLeft = hChain - hChainLeft;

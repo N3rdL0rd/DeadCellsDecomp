@@ -130,12 +130,7 @@ class Rat extends Critter {
         }
         spr8._animManager.stopWithStateAnims();
         var spr9: HSpriteBE = this.spr;
-        var pivot: SpritePivot = spr9.pivot;
-        pivot.centerFactorX = 0.5;
-        pivot.centerFactorY = 1.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        spr9.updateTile();
+        spr9.setCenterRatio(0.5, 1.0);
         var spr11: HSpriteBE = this.spr;
         spr11.colorize(Const.color("TransitionMaskColor"));
     }

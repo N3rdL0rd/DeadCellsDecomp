@@ -621,11 +621,7 @@ class NewItemDesc extends h2d.Layers {
         if (ii11._itemData.group != Data.Item_group.Talisman) {
             var zzSmooth0: Null<Bool> = null;         var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop",0);
             super.addChild(hSprite);
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            hSprite.setCenterRatio(0.0, 0.0);
             if (zzSmooth0 != null) {
                 hSprite.smooth = zzSmooth0;
             }
@@ -2682,11 +2678,7 @@ class NewItemDesc extends h2d.Layers {
         if (flag6) {
             var zzSmooth3: Null<Bool> = null;         var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite",0);
             super.addChild(hSprite4);
-            var pivot7: SpritePivot = hSprite4.pivot;
-            pivot7.centerFactorX = 0.0;
-            pivot7.centerFactorY = 0.0;
-            pivot7.usingFactor = true;
-            pivot7.isUndefined = false;
+            hSprite4.setCenterRatio(0.0, 0.0);
             if (zzSmooth3 != null) {
                 hSprite4.smooth = zzSmooth3;
             }

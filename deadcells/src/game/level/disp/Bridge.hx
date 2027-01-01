@@ -390,12 +390,7 @@ class Bridge extends BiomeDisp {
                 sbCaustics2.tile.setTexture(levelSlib.pages[0].innerTex);
             }
             var caustic: HSpriteBE = new HSpriteBE(sbCaustics2, levelSlib, "fxCaustic", 0);
-            var causticPivot: SpritePivot = caustic.pivot;
-            causticPivot.centerFactorX = 0.0;
-            causticPivot.centerFactorY = 0.0;
-            causticPivot.usingFactor = true;
-            causticPivot.isUndefined = false;
-            caustic.updateTile();
+            caustic.setCenterRatio(0.0, 0.0);
             caustic.x = cx * 24;
             caustic.y = value2 * 24.0;
             if (caustic._animManager == null) {
@@ -434,12 +429,7 @@ class Bridge extends BiomeDisp {
                 sbCaustics3.tile.setTexture(levelSlib2.pages[0].innerTex);
             }
             caustic = new HSpriteBE(sbCaustics3, levelSlib2, "fxPillarCaustic", 0);
-            var causticPivot2: SpritePivot = caustic.pivot;
-            causticPivot2.centerFactorX = cast(centerFactorX, Float);
-            causticPivot2.centerFactorY = 0.0;
-            causticPivot2.usingFactor = true;
-            causticPivot2.isUndefined = false;
-            caustic.updateTile();
+            caustic.setCenterRatio(cast(centerFactorX, Float), 0.0);
             caustic.x = cx * 24;
             caustic.y = value2 * 24.0;
             if (caustic._animManager == null) {

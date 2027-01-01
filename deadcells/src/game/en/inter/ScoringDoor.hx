@@ -55,11 +55,7 @@ class ScoringDoor extends en.Interactive {
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        hSprite.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }

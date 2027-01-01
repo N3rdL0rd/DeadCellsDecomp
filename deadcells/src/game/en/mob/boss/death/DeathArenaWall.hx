@@ -88,11 +88,7 @@ class DeathArenaWall extends en.inter.ForceField {
             }
             var spr: HSprite = assetsGameElements.h_get("WallCorps", (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length), rtSpriteParent25);
             lastFrame = spr.frame;
-            var sprPivot2: SpritePivot = spr.pivot;
-            sprPivot2.centerFactorX = 0.5;
-            sprPivot2.centerFactorY = 0.5;
-            sprPivot2.usingFactor = true;
-            sprPivot2.isUndefined = false;
+            spr.setCenterRatio(0.5, 0.5);
             spr.rotation += Math.PI / 2.0;
             spr.scaleY = dirToHero;
             spr.x = posX;
@@ -180,11 +176,7 @@ class DeathArenaWall extends en.inter.ForceField {
             this.wallSprites.push(spr);
         }
         var spr: HSprite = Assets.gameElements.h_get("WallHands");
-        var spr1Pivot2: SpritePivot = spr.pivot;
-        spr1Pivot2.centerFactorX = 0.0;
-        spr1Pivot2.centerFactorY = 0.5;
-        spr1Pivot2.usingFactor = true;
-        spr1Pivot2.isUndefined = false;
+        spr.setCenterRatio(0.0, 0.5);
         spr.rotation += Math.PI / 2.0;
         spr.scaleY = dirToHero;
         spr.x = posX;

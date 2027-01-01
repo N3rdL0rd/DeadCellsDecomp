@@ -1667,12 +1667,7 @@ class Swamp extends BiomeDisp {
             }
             var animManager2: AnimManager = hbe._animManager;
             hbe._animManager.genSpeed = 1.0;
-            var hbePivot2: SpritePivot = hbe.pivot;
-            hbePivot2.centerFactorX = 0.5;
-            hbePivot2.centerFactorY = 0.5;
-            hbePivot2.usingFactor = true;
-            hbePivot2.isUndefined = false;
-            hbe.updateTile();
+            hbe.setCenterRatio(0.5, 0.5);
             var insect: { var cd: Float; var dx: Float; var dy: Float; var hbe: HSpriteBE; var type: InsectType; } = { type: type, hbe: hbe, dx: 1.0, dy: 0.0, cd: 0.0 };
             this.resetInsect(insect);
             this.flyingInsects.push(insect);

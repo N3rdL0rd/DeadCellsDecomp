@@ -178,12 +178,7 @@ class Cemetery extends BiomeDisp {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var group: String = "fxCandlePillar_" + frame;
             var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
-            var fxPivot2: SpritePivot = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
+            fx.setCenterRatio(0.5, 1.0);
             fx.x = px;
             fx.y = py;
             if (fx._animManager == null) {
@@ -219,12 +214,7 @@ class Cemetery extends BiomeDisp {
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleVault");
-            var fxPivot2: SpritePivot = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
+            fx.setCenterRatio(0.5, 1.0);
             fx.x = px;
             fx.y = py;
             if (fx._animManager == null) {
@@ -291,12 +281,7 @@ class Cemetery extends BiomeDisp {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var fxName: String = "fxCandleAlcoveMedium_" + frame;
             var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, fxName);
-            var fxPivot2: SpritePivot = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
+            fx.setCenterRatio(0.5, 1.0);
             fx.x = px;
             fx.y = floorY;
             if (fx._animManager == null) {
@@ -332,12 +317,7 @@ class Cemetery extends BiomeDisp {
                 var sbAlcovesTorches: HSpriteBatch;
                 sbAlcovesTorches = this.sbAlcovesTorches;
                 var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleBones");
-                var fxPivot2: SpritePivot = fx.pivot;
-                fxPivot2.centerFactorX = 0.5;
-                fxPivot2.centerFactorY = 1.0;
-                fxPivot2.usingFactor = true;
-                fxPivot2.isUndefined = false;
-                fx.updateTile();
+                fx.setCenterRatio(0.5, 1.0);
                 fx.x = candleX;
                 fx.y = floorY;
                 if (fx._animManager == null) {
@@ -402,11 +382,7 @@ class Cemetery extends BiomeDisp {
                 p.y = rpYP;
                 if (fxLevelFire != null) {
                     var e: HSprite = fxLevelFire.h_getAndPlay("fxWillo/fxWillo", p);
-                    var ePivot2: SpritePivot = e.pivot;
-                    ePivot2.centerFactorX = 0.5;
-                    ePivot2.centerFactorY = 1.0;
-                    ePivot2.usingFactor = true;
-                    ePivot2.isUndefined = false;
+                    e.setCenterRatio(0.5, 1.0);
                     var scaleX: Float = scrollX * scrollX * scrollX;
                     e.scaleX = scaleX;
                     e.scaleY = scaleX;

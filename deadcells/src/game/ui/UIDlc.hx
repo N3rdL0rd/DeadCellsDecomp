@@ -556,11 +556,7 @@ class DLCWindow extends h2d.Layers {
         var zzSmooth: Null<Bool> = null;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(line);
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = 0.0;
-        linePivot.centerFactorY = 0.0;
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
+        line.setCenterRatio(0.0, 0.0);
         if (zzSmooth != null) {
             line.smooth = zzSmooth;
         }

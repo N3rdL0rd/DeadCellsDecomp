@@ -64,11 +64,7 @@ class CryptDemon extends en.inter.Npc {
         if (__dcNp != null) {
             __dcNp.addChild(flame);
         }
-        var pivot2: SpritePivot = flame.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        flame.setCenterRatio(0.0, 0.0);
         if (__dcNs != null) {
             flame.smooth = __dcNs;
         }
@@ -76,20 +72,12 @@ class CryptDemon extends en.inter.Npc {
         this.flame = flame;
         this._level.scroller.addChildAt(this.flame, Const.DP_ROOM_MAIN);
         this.flame.get_anim().genSpeed = spd * 2.0;
-        var flamePivot: SpritePivot = this.flame.pivot;
-        flamePivot.centerFactorX = 0.5;
-        flamePivot.centerFactorY = 1.0;
-        flamePivot.usingFactor = true;
-        flamePivot.isUndefined = false;
+        this.flame.setCenterRatio(0.5, 1.0);
         this.flame.blendMode = h2d.BlendMode.Add;
         var rimLight: HSprite = Assets.lib.get("atlas/cryptDemon.atlas").h_get("cryptDemonRimLight", __dcNs, __dcNp);
         this.rimLight = rimLight;
         this._level.scroller.addChildAt(this.rimLight, Const.DP_ROOM_MAIN);
-        var rimLightPivot: SpritePivot = this.rimLight.pivot;
-        rimLightPivot.centerFactorX = 0.5;
-        rimLightPivot.centerFactorY = 1.0;
-        rimLightPivot.usingFactor = true;
-        rimLightPivot.isUndefined = false;
+        this.rimLight.setCenterRatio(0.5, 1.0);
         super.createConfLight("CryptDemonFlame");
     }
 

@@ -2056,11 +2056,7 @@ class Weapon {
                 }
                 var pivotIsUndefined: Bool = bSpr.pivot.isUndefined;
                 if (pivotIsUndefined) {
-                    var pivot2: SpritePivot = bSpr.pivot;
-                    pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    bSpr.setCenterRatio(bSpr.lib.defaultCenterX, bSpr.lib.defaultCenterY);
                 }
             }
             if ("magicArrow" != bSpr.groupName) {
@@ -2129,11 +2125,7 @@ class Weapon {
                 }
                 var pivotIsUndefined2: Bool = bSpr2.pivot.isUndefined;
                 if (pivotIsUndefined2) {
-                    var pivot3: SpritePivot = bSpr2.pivot;
-                    pivot3.centerFactorX = bSpr2.lib.defaultCenterX;
-                    pivot3.centerFactorY = bSpr2.lib.defaultCenterY;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
+                    bSpr2.setCenterRatio(bSpr2.lib.defaultCenterX, bSpr2.lib.defaultCenterY);
                 }
             }
             if ("magicArrow" != bSpr2.groupName) {
@@ -2202,11 +2194,7 @@ class Weapon {
                     bSpr3.lib.addChild(bSpr3);
                 }
                 if (bSpr3.pivot.isUndefined) {
-                    var pivot4: SpritePivot = bSpr3.pivot;
-                    pivot4.centerFactorX = bSpr3.lib.defaultCenterX;
-                    pivot4.centerFactorY = bSpr3.lib.defaultCenterY;
-                    pivot4.usingFactor = true;
-                    pivot4.isUndefined = false;
+                    bSpr3.setCenterRatio(bSpr3.lib.defaultCenterX, bSpr3.lib.defaultCenterY);
                 }
             }
             if ("magicArrow" != bSpr3.groupName) {

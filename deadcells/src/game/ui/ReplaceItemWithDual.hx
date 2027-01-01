@@ -493,11 +493,7 @@ class ReplaceItemWithDual extends Process {
         if (zzParent0 != null) {
             zzParent0.addChild(circleLeft);
         }
-        var circleLeftPivot: SpritePivot = circleLeft.pivot;
-        circleLeftPivot.centerFactorX = cast(centerFactorX, Float);
-        circleLeftPivot.centerFactorY = cast(centerFactorY, Float);
-        circleLeftPivot.usingFactor = true;
-        circleLeftPivot.isUndefined = false;
+        circleLeft.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
         var zzSmooth7: Null<Bool> = null;
         if (zzSmooth7 != null) {
             circleLeft.smooth = zzSmooth7;
@@ -523,11 +519,7 @@ class ReplaceItemWithDual extends Process {
         if (zzParent1 != null) {
             zzParent1.addChild(circleRight);
         }
-        var circleRightPivot: SpritePivot = circleRight.pivot;
-        circleRightPivot.centerFactorX = cast(centerFactorX2, Float);
-        circleRightPivot.centerFactorY = cast(centerFactorY2, Float);
-        circleRightPivot.usingFactor = true;
-        circleRightPivot.isUndefined = false;
+        circleRight.setCenterRatio(cast(centerFactorX2, Float), cast(centerFactorY2, Float));
         var zzSmooth8: Null<Bool> = null;
         if (zzSmooth8 != null) {
             circleRight.smooth = zzSmooth8;

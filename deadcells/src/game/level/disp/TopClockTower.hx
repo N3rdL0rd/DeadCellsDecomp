@@ -150,12 +150,7 @@ class TopClockTower extends BiomeDisp {
                         }
                     }
                     hbe._animManager.genSpeed = 0.25;
-                    var hbePivot2: SpritePivot = hbe.pivot;
-                    hbePivot2.centerFactorX = 0.5;
-                    hbePivot2.centerFactorY = 0.5;
-                    hbePivot2.usingFactor = true;
-                    hbePivot2.isUndefined = false;
-                    hbe.updateTile();
+                    hbe.setCenterRatio(0.5, 0.5);
                     switch (id) {
                         case "engrenageBig":
                             startX += 2;
@@ -242,12 +237,7 @@ class TopClockTower extends BiomeDisp {
 			var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
 			var group: String = "fxCandleAlcove_" + (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
 			var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
-			var fxPivot2: SpritePivot = fx.pivot;
-			fxPivot2.centerFactorX = 0.5;
-			fxPivot2.centerFactorY = 1.0;
-			fxPivot2.usingFactor = true;
-			fxPivot2.isUndefined = false;
-			fx.updateTile();
+			fx.setCenterRatio(0.5, 1.0);
 			fx.x = px;
 			fx.y = floorY;
 			if (fx._animManager == null) {

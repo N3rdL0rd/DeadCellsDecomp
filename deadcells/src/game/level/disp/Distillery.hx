@@ -684,12 +684,7 @@ class Distillery extends BiomeDisp {
             var sbLampFx: HSpriteBatch = this.sbLampFx;
             var light: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbLampFx, "fxDistilleryTorches");
             this.lightFX.push(light);
-            var light_Pivot2: SpritePivot = light.pivot;
-            light_Pivot2.centerFactorX = 0.5;
-            light_Pivot2.centerFactorY = 1.0;
-            light_Pivot2.usingFactor = true;
-            light_Pivot2.isUndefined = false;
-            light.updateTile();
+            light.setCenterRatio(0.5, 1.0);
             light.x = px;
             light.y = py + 48.0 - 2.0;
             if (light._animManager == null) {

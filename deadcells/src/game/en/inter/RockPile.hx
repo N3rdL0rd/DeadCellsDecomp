@@ -49,11 +49,7 @@ class RockPile extends en.Interactive {
             var scaleX: Float = 0.9 + Math.random() * 0.20000000000000007;
             e.scaleX = scaleX;
             e.scaleY = scaleX;
-            var ePivot2: SpritePivot = e.pivot;
-            ePivot2.centerFactorX = 0.5;
-            ePivot2.centerFactorY = 0.5;
-            ePivot2.usingFactor = true;
-            ePivot2.isUndefined = false;
+            e.setCenterRatio(0.5, 0.5);
             if (i == 0) {
                 e.x = this.hole.x;
                 e.y = this.hole.y;
