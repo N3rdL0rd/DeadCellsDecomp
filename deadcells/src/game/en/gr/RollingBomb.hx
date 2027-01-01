@@ -44,7 +44,7 @@ class RollingBomb extends en.Grenade {
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 - 12.0;
+        return this.getFootY() - 12.0;
     }
 
     public override function init(): Void {
@@ -78,7 +78,7 @@ class RollingBomb extends en.Grenade {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_pirate_balls_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_pirate_balls_hit, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -132,7 +132,7 @@ class RollingBomb extends en.Grenade {
                 }
             }
             if (this.explodeSound != null) {
-                this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
             }
             super.destroy();
         }
@@ -186,7 +186,7 @@ class RollingBomb extends en.Grenade {
                         }
                     }
                     if (this.explodeSound != null) {
-                        this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                        this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
                     }
                     super.destroy();
                 }
@@ -211,7 +211,7 @@ class RollingBomb extends en.Grenade {
         }
         if (flag && !this.isFromHero) {
             this.announced = true;
-            this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this);
+            this._level.fx.attackAnnounceFree(this.getFootX(), this.getCenterY(), this);
         }
     }
 
@@ -268,7 +268,7 @@ class RollingBomb extends en.Grenade {
                     }
                 }
                 if (this.explodeSound != null) {
-                    this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
                 }
                 super.destroy();
             }

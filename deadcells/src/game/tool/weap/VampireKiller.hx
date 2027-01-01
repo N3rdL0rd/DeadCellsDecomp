@@ -23,15 +23,11 @@ class VampireKiller extends tool.Weapon {
         if (super.get_cycle() == 2) {
             this.owner._level.viewport.shakeS(0.5, 1.1, 0.2);
             var levelMap: LevelMap = this.owner._level.map;
-            var owner4: en.Hero = this.owner;
-            var n: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0 + this.owner.dir * 4);
-            var owner5: en.Hero = this.owner;
-            var ownerCy: Int = Std.int((owner5.cy + owner5.yr) * 24.0 / 24.0);
+            var n: Int = Std.int(this.owner.getFootX() / 24.0 + this.owner.dir * 4);
+            var ownerCy: Int = Std.int(this.owner.getFootY() / 24.0);
             var outOfBounds: Bool = n < 0 || n >= levelMap.wid || ownerCy < 0 || ownerCy >= levelMap.hei || levelMap.collisions[n + ownerCy * levelMap.wid] & 1 != 0;
             if (outOfBounds) {
-                var owner2: en.Hero = this.owner;
-                var owner3: en.Hero = this.owner;
-                this.owner._level.fx.stoneExplosion((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 4 * 24, (owner3.cy + owner3.yr) * 24.0, 24.0, 3355443, false, null);
+                this.owner._level.fx.stoneExplosion(this.owner.getFootX() + this.owner.dir * 4 * 24, this.owner.getFootY(), 24.0, 3355443, false, null);
             }
         }
         var owner6: en.Hero = this.owner;

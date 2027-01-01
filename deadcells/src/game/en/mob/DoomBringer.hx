@@ -315,7 +315,7 @@ class DoomBringer extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("soundWaveFx") && !this.cd.hasSetF("soundWaveFxUpdate", 0.08 * this.cd.baseFps, false)) {
-            this._level.fx.doomBringerSoundWave((this.cx + this.xr) * 24.0 + 19 * this.dir, (this.cy + this.yr) * 24.0 - 11.0);
+            this._level.fx.doomBringerSoundWave(this.getFootX() + 19 * this.dir, this.getFootY() - 11.0);
         }
     }
 

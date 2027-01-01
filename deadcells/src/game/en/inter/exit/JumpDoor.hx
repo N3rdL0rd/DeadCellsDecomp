@@ -34,7 +34,7 @@ class JumpDoor extends en.inter.Exit {
     public override function preUpdate(): Void {
         super.preUpdate();
         if (this.destColor != null) {
-            this._level.fx.exitDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.destColor, Int));
+            this._level.fx.exitDust(this.getFootX(), this.getCenterY(), cast(this.destColor, Int));
         }
     }
 

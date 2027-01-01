@@ -9,10 +9,8 @@ class MvFly extends tool.AutoMove {
 
     public function new(entity: Entity) {
         super(entity);
-        var parent2: Entity = this.parent;
-        this.tx = (parent2.cx + parent2.xr) * 24.0;
-        var parent3: Entity = this.parent;
-        this.ty = (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5;
+        this.tx = this.parent.getFootX();
+        this.ty = this.parent.getCenterY();
     }
 
     public override function goto(cx: Int, cy: Int): Bool {
@@ -52,17 +50,13 @@ class MvFly extends tool.AutoMove {
         if (this.target == null) {
             return;
         }
-        var parent2: Entity = this.parent;
-        var parent3: Entity = this.parent;
-        var a: Float = Math.atan2(this.ty - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5), this.tx - (parent3.cx + parent3.xr) * 24.0);
+        var a: Float = Math.atan2(this.ty - this.parent.getCenterY(), this.tx - this.parent.getFootX());
         var s: Float = 0.04 * this.speed;
         if (this.linear) {
             s = this.speed;
         }
-        var parent4: Entity = this.parent;
-        var parentX: Float = (parent4.cx + parent4.xr) * 24.0;
-        var parent5: Entity = this.parent;
-        var parentCenterY: Float = (parent5.cy + parent5.yr) * 24.0 - parent5.hei * 0.5;
+        var parentX: Float = this.parent.getFootX();
+        var parentCenterY: Float = this.parent.getCenterY();
         var tx2: Float = this.tx;
         if ((parentX - tx2) * (parentX - tx2) + (parentCenterY - this.ty) * (parentCenterY - this.ty) >= 64.0) {
             if (this.linear) {

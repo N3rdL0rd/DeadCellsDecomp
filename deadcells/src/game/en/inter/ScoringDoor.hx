@@ -148,18 +148,18 @@ class ScoringDoor extends en.Interactive {
         if (user.itemMeta.hasPermanentItem("ScoringKey")) {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
-                gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 20.0, 1, (null:Void->Void));
+                gc.heroWalkUntil(by, this.getFootX() - 20.0, 1, (null:Void->Void));
                 end("walk");
                 by.spr.get_anim().play("knocking", null, null).loop(null);
                 300 >> this._level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.8, null, null);
                 300 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
-                300 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
+                300 >> this._level.fx.knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
                 550 >> this._level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null);
                 550 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
-                550 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
+                550 >> this._level.fx.knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
                 800 >> this._level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null);
                 800 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
-                800 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
+                800 >> this._level.fx.knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
                 800;
                 this.isOpening = true;
                 by.spr.get_anim().stopWithStateAnims();
@@ -175,7 +175,7 @@ class ScoringDoor extends en.Interactive {
                 end("endOpening");
                 this._level.viewport.shakeS(1.0, 0.0, 1.0);
                 500;
-                gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0, 1, (null:Void->Void));
+                gc.heroWalkUntil(by, this.getFootX(), 1, (null:Void->Void));
                 end("walk");
                 by.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
                 by.spr.get_anim().play("walkOut", null, null);
@@ -204,7 +204,7 @@ class ScoringDoor extends en.Interactive {
         me.launchGame(this._level.game.isScoring() ? LaunchMode.LoadSave : LaunchMode.NewScoringGame, null, null);
     };
         } else {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, this.getFootX(), this.getCenterY(), null, null, null);
             by.sayAside(Lang.t._("Impossible de l'ouvrir..."));
         }
     }
@@ -217,7 +217,7 @@ class ScoringDoor extends en.Interactive {
         if (this.spr != null) {
             x = this.spr.x;
         } else {
-            x = (this.cx + this.xr) * 24.0;
+            x = this.getFootX();
         }
         @:bypassAccessor glowDoor.x = x;
         glowDoor.posChanged = true;
@@ -225,7 +225,7 @@ class ScoringDoor extends en.Interactive {
         if (this.spr != null) {
             y = this.spr.y;
         } else {
-            y = (this.cy + this.yr) * 24.0;
+            y = this.getFootY();
         }
         @:bypassAccessor glowDoor.y = y;
         if (!this.isOpening) {
@@ -415,7 +415,7 @@ class ScoringDoor extends en.Interactive {
         if (this.spr != null) {
             value3 = this.spr.x;
         } else {
-            value3 = (this.cx + this.xr) * 24.0;
+            value3 = this.getFootX();
         }
         var leftDoor3: libs.heaps.slib.HSprite = this.leftDoor;
         var iPoint5: h2d.col.IPoint;
@@ -464,7 +464,7 @@ class ScoringDoor extends en.Interactive {
         if (this.spr != null) {
             y2 = this.spr.y;
         } else {
-            y2 = (this.cy + this.yr) * 24.0;
+            y2 = this.getFootY();
         }
         @:bypassAccessor leftDoor2.y = y2;
         var rightDoor6: libs.heaps.slib.HSprite = this.rightDoor;
@@ -472,7 +472,7 @@ class ScoringDoor extends en.Interactive {
         if (this.spr != null) {
             value4 = this.spr.x;
         } else {
-            value4 = (this.cx + this.xr) * 24.0;
+            value4 = this.getFootX();
         }
         var rightDoor7: libs.heaps.slib.HSprite = this.rightDoor;
         var iPoint6: h2d.col.IPoint;
@@ -521,24 +521,24 @@ class ScoringDoor extends en.Interactive {
         if (this.spr != null) {
             y3 = this.spr.y;
         } else {
-            y3 = (this.cy + this.yr) * 24.0;
+            y3 = this.getFootY();
         }
         @:bypassAccessor rightDoor6.y = y3;
         var circleClock: libs.heaps.slib.HSprite = this.circleClock;
         circleClock.posChanged = true;
-        @:bypassAccessor circleClock.x = (this.cx + this.xr) * 24.0;
+        @:bypassAccessor circleClock.x = this.getFootX();
         circleClock.posChanged = true;
-        @:bypassAccessor circleClock.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        @:bypassAccessor circleClock.y = this.getCenterY();
         var minutesClock2: libs.heaps.slib.HSprite = this.minutesClock;
         minutesClock2.posChanged = true;
-        @:bypassAccessor minutesClock2.x = (this.cx + this.xr) * 24.0;
+        @:bypassAccessor minutesClock2.x = this.getFootX();
         minutesClock2.posChanged = true;
-        @:bypassAccessor minutesClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        @:bypassAccessor minutesClock2.y = this.getCenterY();
         var hourClock2: libs.heaps.slib.HSprite = this.hourClock;
         hourClock2.posChanged = true;
-        @:bypassAccessor hourClock2.x = (this.cx + this.xr) * 24.0;
+        @:bypassAccessor hourClock2.x = this.getFootX();
         hourClock2.posChanged = true;
-        @:bypassAccessor hourClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        @:bypassAccessor hourClock2.y = this.getCenterY();
         var minutesClock3: libs.heaps.slib.HSprite = this.minutesClock;
         var rotation: Float = minutesClock3.rotation + super.get_tmod() / 10.0 * this.speedClock;
         minutesClock3.posChanged = true;

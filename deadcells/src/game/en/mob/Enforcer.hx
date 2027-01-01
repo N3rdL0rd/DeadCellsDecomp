@@ -114,8 +114,8 @@ class Enforcer extends en.Mob {
             if (aTarget == null) {
                 group = this.dir;
             } else {
-                var rpPosX = (this.cx + this.xr) * 24.0;
-                group = ((aTarget.cx + aTarget.xr) * 24.0 < rpPosX ? -1 : 1);
+                var rpPosX = this.getFootX();
+                group = (aTarget.getFootX() < rpPosX ? -1 : 1);
             }
             this.dir = group;
         }
@@ -126,12 +126,12 @@ class Enforcer extends en.Mob {
         atk.dynOnAttackAnim = () -> {
         this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
-        this._level.fx.landDirt((this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0, (this.cy + this.yr) * 24.0);
+        this._level.fx.landDirt(this.getFootX() + this.dir * inf.radius * 24.0, this.getFootY());
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         return;
         };
         atk.dynOnChargeComplete = () -> {
-        var p: HParticle = this._level.fx.playEnmAnimTop(fxs.get(skillName), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.2, atk.getCastSpeed(), null);
+        var p: HParticle = this._level.fx.playEnmAnimTop(fxs.get(skillName), this.getFootX(), this.getFootY(), this.dir, 1.2, atk.getCastSpeed(), null);
         if (!this.shielded) {
             p.colorize(14756869);
         }
@@ -258,12 +258,12 @@ class Enforcer extends en.Mob {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd.hasSetS("blockedFx", 0.2, false)) {
-                this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
+                this._level.fx.hitLines(this.getFootX(), this.getCenterY(), this.dir, 16777215, null);
             }
             if (this.shielded && this.affects[28].length <= 0 && (this.shieldHealth -= a.finalMissedDmg) <= 0.0) {
                 this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_enforcer_shield_break, this, null, null, null);
                 this._level.fx.flashMask(2142719, 0.1);
-                this._level.fx.wood((this.cx + this.xr) * 24.0 + 20.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, 25, this.dir);
+                this._level.fx.wood(this.getFootX() + 20.0, this.getCenterY() - 20.0, 25, this.dir);
                 if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                     a.source.bump(-a.source.dir * 0.1, -0.3, null);
                 }
@@ -400,7 +400,7 @@ class Enforcer extends en.Mob {
             }
             var aTarget4: Entity = this.aTarget;
             var dir: Int = this.dir;
-            var dir3: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (aTarget4 == null ? this.dir : (aTarget4.getFootX() < this.getFootX() ? -1 : 1));
             var inRange: Bool;
             if (dir == dir3) {
                 var aTarget2: Entity = this.aTarget;
@@ -438,7 +438,7 @@ class Enforcer extends en.Mob {
         for (b in this._level.getEntities(en.Bullet)) {
             var dir: Int;
             dir = this.dir;
-            var dir3: Int = (b == null ? this.dir : ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (b == null ? this.dir : (b.getFootX() < this.getFootX() ? -1 : 1));
             var inRange: Bool;
             if (dir == dir3) {
                 var dx: Float = b.cx + b.xr - (this.cx + this.xr);
@@ -464,7 +464,7 @@ class Enforcer extends en.Mob {
         for (b in this._level.getEntities(en.inter.ExplosiveBarrel)) {
             var dir: Int;
             dir = this.dir;
-            var dir3: Int = (b == null ? this.dir : ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (b == null ? this.dir : (b.getFootX() < this.getFootX() ? -1 : 1));
             var inRange: Bool;
             if (dir == dir3) {
                 var dx: Float = b.cx + b.xr - (this.cx + this.xr);

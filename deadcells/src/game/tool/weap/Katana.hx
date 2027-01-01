@@ -69,13 +69,9 @@ class Katana extends tool.Weapon {
             this.tryTeleport();
             super.playReleaseSfx(null, null);
             this.katanaChargeF = 0;
-            var owner4: en.Hero = this.owner;
-            var owner2: en.Hero = this.owner;
-            this.owner._level.fx.leavesBurst((owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, this.owner.dir);
+            this.owner._level.fx.leavesBurst(this.owner.getFootX(), this.owner.getFootY(), this.owner.dir);
             if (this.owner.hasSkin(null, "KatanaZero")) {
-                var owner5: en.Hero = this.owner;
-                var owner3: en.Hero = this.owner;
-                this.owner._level.fx.katanaZeroHitLine((owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI));
+                this.owner._level.fx.katanaZeroHitLine(this.owner.getFootX() + -this.owner.dir * 10 * 24, this.owner.getCenterY(), this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI));
             }
             this.nextIsChargeAtk = false;
             tpAtk = true;
@@ -87,9 +83,7 @@ class Katana extends tool.Weapon {
             super.setCritFeedback(0.7);
         } else {
             if (super.get_cycle() == 2) {
-                var owner6: en.Hero = this.owner;
-                var owner7: en.Hero = this.owner;
-                this.owner._level.fx.stoneExplosion((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 2 * 24, (owner7.cy + owner7.yr) * 24.0, 19.200000000000003, 4940167, null, null);
+                this.owner._level.fx.stoneExplosion(this.owner.getFootX() + this.owner.dir * 2 * 24, this.owner.getFootY(), 19.200000000000003, 4940167, null, null);
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.stomp_char3, 0.5, null, null);
                 this.owner._level.viewport.shakeS(0.3, 0.5, 0.3);
             }
@@ -155,24 +149,24 @@ class Katana extends tool.Weapon {
             }
             if (this.owner.dir == 1) {
                 this.mobsToHit.sort(function(a: en.Mob, b: en.Mob): Int {
-                    var value2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-                    var value5: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    var value2: Float = (a.spr != null ? a.spr.x : a.getFootX());
+                    var value5: Float = (b.spr != null ? b.spr.x : b.getFootX());
                     if (value2 < value5) {
                         return -1;
                     }
-                    var value6: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-                    var value7: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    var value6: Float = (a.spr != null ? a.spr.x : a.getFootX());
+                    var value7: Float = (b.spr != null ? b.spr.x : b.getFootX());
                     return (value7 < value6 ? 1 : 0);
                 });
             } else {
                 this.mobsToHit.sort(function(a: en.Mob, b: en.Mob): Int {
-                    var value2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-                    var value5: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    var value2: Float = (a.spr != null ? a.spr.x : a.getFootX());
+                    var value5: Float = (b.spr != null ? b.spr.x : b.getFootX());
                     if (value5 < value2) {
                         return -1;
                     }
-                    var value6: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-                    var value7: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    var value6: Float = (a.spr != null ? a.spr.x : a.getFootX());
+                    var value7: Float = (b.spr != null ? b.spr.x : b.getFootX());
                     return (value6 < value7 ? 1 : 0);
                 });
             }
@@ -215,9 +209,7 @@ class Katana extends tool.Weapon {
         super.areaCounterBullet(cBullet, speedMul);
         this.owner._level.fx.flashMask(9353156, 0.2, 0.1);
         this.owner._level.fx.frontShieldHit(this.owner, 6921449);
-        var owner3: en.Hero = this.owner;
-        var owner2: en.Hero = this.owner;
-        this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
+        this.owner._level.fx.hitLines(this.owner.getFootX(), this.owner.getCenterY(), this.owner.dir, 16777215, null);
         var levelAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
         levelAudio.playEvent(hxd.Res.sfx.env.hit_crit, 0.8, 1.2 + Math.random() * 0.19999999999999996, null);
     }
@@ -312,15 +304,9 @@ class Katana extends tool.Weapon {
             this.switcher = -1;
         }
         var randY: Int = Std.random(8);
-        var owner12: en.Hero = this.owner;
-        var owner13: en.Hero = this.owner;
-        this.owner._level.fx.entityTeleport((owner12.cx + owner12.xr) * 24.0, (owner13.cy + owner13.yr) * 24.0 - owner13.hei * 0.5, (lastPosCx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), false, false);
-        var owner14: en.Hero = this.owner;
-        var owner4: en.Hero = this.owner;
-        this.owner._level.fx.katanaLine((owner14.cx + owner14.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5 + randY * this.switcher, (lastPosCx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5 - randY * this.switcher, 16761905, 7020459, null, null);
-        var owner15: en.Hero = this.owner;
-        var owner5: en.Hero = this.owner;
-        this.owner._level.fx.katanaLine((owner15.cx + owner15.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 + randY * this.switcher, (lastPosCx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5 - randY * this.switcher, 16777215, 16777215, true, null);
+        this.owner._level.fx.entityTeleport(this.owner.getFootX(), this.owner.getCenterY(), (lastPosCx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), false, false);
+        this.owner._level.fx.katanaLine(this.owner.getFootX(), this.owner.getCenterY() + randY * this.switcher, (lastPosCx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5 - randY * this.switcher, 16761905, 7020459, null, null);
+        this.owner._level.fx.katanaLine(this.owner.getFootX(), this.owner.getCenterY() + randY * this.switcher, (lastPosCx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5 - randY * this.switcher, 16777215, 16777215, true, null);
         if (!this.owner.safeTpTo(lastPosCx, tcy, txr, 1.0, true)) {
             return;
         }
@@ -446,8 +432,8 @@ class Katana extends tool.Weapon {
         }
     }
 
-    public function addDashKillWithoutHit(): Void { this.dashKillWithoutHitCount++; if (this.dashKillWithoutHitCount >= cast(Data.truelle.byId.get("KatanaKillWithoutHit").value0, Float) && !this.owner._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this.owner._level.game.hero.hasBlueprint("KatanaZero")) { this.owner._level.game.user.itemMeta.unlockItem("KatanaZero"); this.owner._level.game.log.blueprint("KatanaZero", "Enigma", true, false); this.owner._level.viewport.shakeS(0.4, 0.4, 0.4); var owner4: en.Hero = this.owner; var owner2: en.Hero = this.owner; this.owner._level.fx.dust((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 16777215);
-    this.owner._level.fx.flashMask(16777215, 0.3, 1); var owner5: en.Hero = this.owner; var owner3: en.Hero = this.owner; var fx2: Fx = this.owner._level.fx; fx2.katanaZeroHitLine((owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI)); } }
+    public function addDashKillWithoutHit(): Void { this.dashKillWithoutHitCount++; if (this.dashKillWithoutHitCount >= cast(Data.truelle.byId.get("KatanaKillWithoutHit").value0, Float) && !this.owner._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this.owner._level.game.hero.hasBlueprint("KatanaZero")) { this.owner._level.game.user.itemMeta.unlockItem("KatanaZero"); this.owner._level.game.log.blueprint("KatanaZero", "Enigma", true, false); this.owner._level.viewport.shakeS(0.4, 0.4, 0.4); var owner4: en.Hero = this.owner; var owner2: en.Hero = this.owner; this.owner._level.fx.dust(owner4.getCenterY(), owner2.getCenterY(), 48.0, 60, 16777215);
+    this.owner._level.fx.flashMask(16777215, 0.3, 1); var owner5: en.Hero = this.owner; var owner3: en.Hero = this.owner; var fx2: Fx = this.owner._level.fx; fx2.katanaZeroHitLine(owner5.getFootX() + -this.owner.dir * 10 * 24, owner3.getCenterY(), this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI)); } }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         this.dashKillWithoutHitCount = 0;

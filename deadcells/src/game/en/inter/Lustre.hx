@@ -78,8 +78,8 @@ class Lustre extends en.Interactive {
 
     public override function onTouchGround(): Void {
         super.onTouchGround();
-        this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this._level.fx.lustreHit((this.cx + this.xr) * 24.0, Std.int((this.cy + this.yr) * 24.0 - this.hei * 0.5 - 24.0), 16777215, null);
+        this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
+        this._level.fx.lustreHit(this.getFootX(), Std.int(this.getCenterY() - 24.0), 16777215, null);
     }
 
     public override function postUpdate(): Void {

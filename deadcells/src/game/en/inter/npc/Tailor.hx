@@ -90,7 +90,7 @@ class Tailor extends en.inter.Npc {
                 end;
                 this.closeAllSays();
                 this.setHeadFlip(true);
-                this._level.viewport.goTo((skinner.cx + skinner.xr) * 24.0, (skinner.cy + skinner.yr) * 24.0 - skinner.hei * 0.5 - 100.0, null);
+                this._level.viewport.goTo(skinner.getFootX(), skinner.getCenterY() - 100.0, null);
                 2000;
                 this.say(Lang.t._("J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur."), null, null, null);
                 end;
@@ -167,8 +167,8 @@ class Tailor extends en.inter.Npc {
         ];
         this.sayAside(txts[Std.random(txts.length)]);
         this.spr.get_anim().play("taylorDance", 10, null).setSpeed(0.5);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.npc.skinner_cissor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this.spr.get_anim().onEachLoop(function(): Void { var target = this._level.lAudio; target.playEventAt(hxd.Res.sfx.npc.skinner_cissor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); });
+        this._level.lAudio.playEventAt(hxd.Res.sfx.npc.skinner_cissor, this.getFootX(), this.getCenterY(), null, null, null);
+        this.spr.get_anim().onEachLoop(function(): Void { var target = this._level.lAudio; target.playEventAt(hxd.Res.sfx.npc.skinner_cissor, this.getFootX(), this.getCenterY(), null, null, null); });
     }
 
     public override function onFocus(): Void {
@@ -304,7 +304,7 @@ class Tailor extends en.inter.Npc {
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = this.dir;
-            var dir3: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             var tooFar: Bool;
             if (dir != dir3) {
                 var dx: Float = this._level.game.hero.cx - this.cx;

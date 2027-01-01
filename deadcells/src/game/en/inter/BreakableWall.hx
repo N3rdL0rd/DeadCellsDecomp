@@ -201,7 +201,7 @@ class BreakableWall extends en.Interactive {
         if (this.shake > 0.0) {
             for (i in 0...this.blocks.length) {
                 var x: Float;
-                x = (this.cx + this.xr) * 24.0 - this.cwid * 24 * 0.5 + (i % (this.cwid : Int) + 0.5) * 24.0 - this.root.x;
+                x = this.getFootX() - this.cwid * 24 * 0.5 + (i % (this.cwid : Int) + 0.5) * 24.0 - this.root.x;
                 var block: HSprite = this.blocks[i];
                 var random: Float;
                 random = Math.random();
@@ -209,8 +209,8 @@ class BreakableWall extends en.Interactive {
             }
         }
         var canister: HSprite = this.canister;
-        canister.x = (this.cx + this.xr) * 24.0;
-        canister.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        canister.x = this.getFootX();
+        canister.y = this.getCenterY();
         this.glowRatio += 0.02;
         if (this.glowRatio >= Math.PI) {
             this.glowRatio = 0.0;
@@ -264,10 +264,10 @@ class BreakableWall extends en.Interactive {
 
     public function failBreak(source: Entity): Void {
         var dirTo = if (source == null) this.dir else {
-            (source.cx + source.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1;
+            source.getFootX() < this.getFootX() ? -1 : 1;
         };
         this.shake = 1.5;
-        this._level.fx.hitLines((this.cx + this.xr) * 24.0 + 24.0 * (this.cwid * 0.5) * dirTo, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dirTo, 16777215, null);
+        this._level.fx.hitLines(this.getFootX() + 24.0 * (this.cwid * 0.5) * dirTo, this.getCenterY(), dirTo, 16777215, null);
     }
 
     public override function canReceiveAttack(a: tool.atk.AttackData): Bool {

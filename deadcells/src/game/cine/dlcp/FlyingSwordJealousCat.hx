@@ -23,7 +23,7 @@ class FlyingSwordJealousCat extends GameCinematic {
             cat.lookAt(sword);
             200;
             this.catTp();
-            sword.move.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * sword.dirTo(cat), (cat.cy + cat.yr) * 24.0 - 24.0);
+            sword.move.gotoPixel((cat.getFootX()) - 36.0 * sword.dirTo(cat), cat.getFootY() - 24.0);
             end("targetReached");
             sword.lockAiS(99999.0);
             500;
@@ -68,7 +68,7 @@ class FlyingSwordJealousCat extends GameCinematic {
             };
             1500;
             this.hero.spr.get_anim().stopWithStateAnims();
-            this.heroWalkUntil(this.hero, (cat.cx + cat.xr) * 24.0 - this.hero.dir * 0.8 * 24.0, this.hero.dir, (null : (Void -> Void)));
+            this.heroWalkUntil(this.hero, cat.getFootX() - this.hero.dir * 0.8 * 24.0, this.hero.dir, (null : (Void -> Void)));
             end("walk");
             300;
             this.hero.spr.get_anim().play("Petting", null, null).loop(null);

@@ -31,7 +31,7 @@ class Crusher extends en.Active {
         super.initGfx();
         super.initSprite(Assets.gameElements, "trinket", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         var la: level.LevelAudio = this._level.lAudio;
-        var e: Event = la.playEventAt(hxd.Res.sfx.active.active_crusher_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        var e: Event = la.playEventAt(hxd.Res.sfx.active.active_crusher_loop, this.getFootX(), this.getFootY(), 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
         super.setGlowColor(47871, null, null, null);
     }
@@ -63,7 +63,7 @@ class Crusher extends en.Active {
         var rand: Float;
         var randSign: Float;
         var rand2: Float;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_crusher_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_crusher_release, this.getFootX(), this.getFootY(), null, null, null);
         this._level.viewport.shakeS(0.2, 0.75, 0.5);
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
         while (c.hasNext()) {
@@ -78,7 +78,7 @@ class Crusher extends en.Active {
                 hasColl = false;
             }
             if (hasColl) {
-                this._level.fx.crush((this.cx + this.xr) * 24.0 + c2.dx * 24, (this.cy + this.yr) * 24.0 + c2.dy * 24, 6439167, null);
+                this._level.fx.crush(this.getFootX() + c2.dx * 24, this.getFootY() + c2.dy * 24, 6439167, null);
             }
         }
         var itemData: Data.Item;
@@ -128,7 +128,7 @@ class Crusher extends en.Active {
         }
         this.maxUses--;
         if (this.maxUses <= 0) {
-            this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10511423, 5255455, 0.7);
+            this._level.fx.solidExplosion(this.getFootX(), this.getCenterY(), 10511423, 5255455, 0.7);
             super.kill();
         }
     }
@@ -266,7 +266,7 @@ class Crusher extends en.Active {
                         hasColl = false;
                     }
                     if (hasColl) {
-                        this._level.fx.electricGround((c.dx + c.e.cx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 3.0, 6439167);
+                        this._level.fx.electricGround((c.dx + c.e.cx + 0.5) * 24.0, this.getFootY() - 3.0, 6439167);
                     }
                 }
             }

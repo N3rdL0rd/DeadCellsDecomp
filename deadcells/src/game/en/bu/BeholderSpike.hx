@@ -14,7 +14,7 @@ class BeholderSpike extends en.Bullet {
         this.radius = 12.0;
         this.maxDist = 2399976.0;
         this.ignoreWalls = true;
-        super.initOrigin((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
+        super.initOrigin(from.getFootX(), from.getCenterY());
         this.colLayer = 16;
     }
 
@@ -43,7 +43,7 @@ class BeholderSpike extends en.Bullet {
 
     public override function onHitWall(): Void {
         super.removeAllLights(false);
-        this._level.fx.bulletHit(this.cx * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), super.getTailColor(), this.hitLightIntensity * 0.5);
+        this._level.fx.bulletHit(this.cx * 24, this.getCenterY(), Math.atan2(this.dy + this.bdy, this.dx + this.bdx), super.getTailColor(), this.hitLightIntensity * 0.5);
         super.destroy();
     }
 
@@ -52,6 +52,6 @@ class BeholderSpike extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, 1826069);
+        this._level.fx.dotsExplosion(this.getFootX(), this.getCenterY(), 24.0, 1826069);
     }
 }

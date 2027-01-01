@@ -192,8 +192,8 @@ class Active extends Entity {
     public override function onDie(): Void {
         super.onDie();
         this.triggerOnDestroyAffixes();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_depop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4678275, 8672070, 0.7);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_depop, this.getFootX(), this.getCenterY(), null, null, null);
+        this._level.fx.solidExplosion(this.getFootX(), this.getCenterY(), 4678275, 8672070, 0.7);
     }
 
     public function triggerOnDestroyAffixes(): Void {
@@ -217,7 +217,7 @@ class Active extends Entity {
             g.throwFree(0.0, -0.5);
             g.onTrigger = () -> {
                 var e: tool.Team.TeamIterator;
-                this._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, cast(x2.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
+                this._level.fx.minorDeflagration(g.getFootX(), g.getCenterY(), cast(x2.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
                 var parent2: Entity = this.parent;
                 if (parent2._team == null) {
                     e = null;
@@ -354,7 +354,7 @@ class Active extends Entity {
         }
         if (this.item.hasAffix("IceOnStop")) {
             var inf = Data.affix.byId.get("IceOnStop");
-            this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, null);
+            this._level.fx.frostNova(this.getFootX(), this.getCenterY(), cast(inf.props.radius, Float) * 24.0, null);
             var e:tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;

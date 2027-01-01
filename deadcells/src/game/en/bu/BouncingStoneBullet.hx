@@ -161,7 +161,7 @@ class BouncingStoneBullet extends en.Bullet {
             tool.atk.AttackUtils.hit(this.atk, e);
         }
         this.onBulletHit(e, this.atk);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.mainColor, 96.0, this.hitLightIntensity, null, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), this.mainColor, 96.0, this.hitLightIntensity, null, null);
         if (this.atk != null && this.atk.hitResult == HitResult.Block) {
             super.block(true);
         } else {
@@ -177,7 +177,7 @@ class BouncingStoneBullet extends en.Bullet {
                 }
                 if (this.cd.has("heroTouch")) {
                     this._level.viewport.shakeS(0.3, 0.3, 0.2);
-                    FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 150.0, 0.33, 0.6, null);
+                    FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 16711680, 150.0, 0.33, 0.6, null);
                 }
             }
             super.onReachSomething();
@@ -223,13 +223,13 @@ class BouncingStoneBullet extends en.Bullet {
         if (this.spr != null) {
             value3 = this.spr.x;
         } else {
-            value3 = (this.cx + this.xr) * 24.0;
+            value3 = this.getFootX();
         }
         var value4: Float;
         if (this.spr != null) {
             value4 = this.spr.y;
         } else {
-            value4 = (this.cy + this.yr) * 24.0;
+            value4 = this.getFootY();
         }
         b.initOrigin(value3, value4);
         var bSpr: libs.heaps.slib.HSprite = b.spr;
@@ -261,7 +261,7 @@ class BouncingStoneBullet extends en.Bullet {
             return;
         }
         this.dx *= -1.0;
-        this._level.fx.bulletHit((this.cx + 1) * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (wDir == 1 ? Math.PI : 0.0), this.mainColor, this.hitLightIntensity * 0.5);
+        this._level.fx.bulletHit((this.cx + 1) * 24, this.getCenterY(), (wDir == 1 ? Math.PI : 0.0), this.mainColor, this.hitLightIntensity * 0.5);
         var n: Int;
         if (wDir == -1) {
             var dy2: Float = this.dy;
@@ -280,7 +280,7 @@ class BouncingStoneBullet extends en.Bullet {
             return;
         }
         this.dy *= -1.0;
-        this._level.fx.bulletHit((this.cx + 1) * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.PI / 2.0, this.mainColor, this.hitLightIntensity * 0.5);
+        this._level.fx.bulletHit((this.cx + 1) * 24, this.getCenterY(), Math.PI / 2.0, this.mainColor, this.hitLightIntensity * 0.5);
         this.playCollisionAnim(this.cx + 1, this.cy, this.dir);
         this.onCollision();
     }
@@ -299,10 +299,10 @@ class BouncingStoneBullet extends en.Bullet {
         this.cy += 1;
         this.yr = 1.0;
         this.dy *= -1.0;
-        var x: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        var y: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var x: Float = (this.spr != null ? this.spr.x : this.getFootX());
+        var y: Float = (this.spr != null ? this.spr.y : this.getFootY());
         super.setPosPixel(x, y);
-        this._level.fx.bulletHit((this.cx + 1) * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.PI * 1.5, this.mainColor, this.hitLightIntensity * 0.5);
+        this._level.fx.bulletHit((this.cx + 1) * 24, this.getCenterY(), Math.PI * 1.5, this.mainColor, this.hitLightIntensity * 0.5);
         var part: HParticle = this.playCollisionAnim(this.cx + (this.dir == 1 ? 0 : 1), this.cy + 1, -this.dir);
         part.rotation = Math.PI;
         this.onCollision();
@@ -323,9 +323,9 @@ class BouncingStoneBullet extends en.Bullet {
         }
         if (this.cd.has("heroTouch")) {
             this._level.viewport.shakeS(0.12, 0.12, 0.15);
-            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 150.0, 0.2, 0.5, null);
+            FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 16777215, 150.0, 0.2, 0.5, null);
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_boucingStone_hit, (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_boucingStone_hit, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
         this.accelerate();
 }
 
@@ -370,7 +370,7 @@ class BouncingStoneBullet extends en.Bullet {
         if (this.ceilingHitCy == this.cy) {
             this.delayedTouchCeil();
         }
-        this._level.fx.tailBall(this, (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), 16777215, false, 1.5, null);
+        this._level.fx.tailBall(this, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), 16777215, false, 1.5, null);
     }
 
     public function checkTouchParent(): Void {
@@ -383,10 +383,8 @@ class BouncingStoneBullet extends en.Bullet {
         }
         if (!flag && !this.cd.has("preventCatch") && !this.cd.has("heroTouch")) {
             if (this.parent.affects[3].length <= 0) {
-                var parent4: Entity = this.parent;
-                var dx: Float = (this.cx + this.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0;
-                var parent2: Entity = this.parent;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+                var dx: Float = this.getFootX() - this.parent.getFootX();
+                var centerY: Float = this.getCenterY() - this.parent.getCenterY();
                 if (Math.sqrt(dx * dx + centerY * centerY) < this.parent.radius + this.pickupWidth) {
                     this.heroTouch();
                 }
@@ -401,7 +399,7 @@ class BouncingStoneBullet extends en.Bullet {
         if (Std.is(this.parent, en.Hero)) {
             (cast this.parent : en.Hero).setHeadMode(tool.HeadMode.Fire(8785673, 8785673), 3.0, this.baseInventItem.permanentId);
         }
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.mainColor, 96.0, this.hitLightIntensity, null, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), this.mainColor, 96.0, this.hitLightIntensity, null, null);
         this.accelerate(3);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("preventCatch", 99999.0 * this.cd.baseFps, false);

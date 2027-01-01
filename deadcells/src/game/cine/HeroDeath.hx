@@ -104,12 +104,10 @@ class HeroDeath extends HeroDeathBase {
         super.repeat(function(r: Float) { this.hom.dx = this.hom.dir * 0.02; }, 1.5, 0.1);
         this.tw.createMs(this.hom.bodyScale, 0.1>0.8, TType.TEaseIn, 1100.0);
         this.repeat(function(_arg: Float) {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var x: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
+        var x: Float = this.corpse.getFootX() - this.corpse.dir * 22;
         var arg0Corpse3: en.HeroDeadCorpse = this.corpse;
         var arg0CorpseCellY: Float = arg0Corpse3.cy + arg0Corpse3.yr;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        this.fxHomunculusExit(x, arg0CorpseCellY * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
+        this.fxHomunculusExit(x, arg0CorpseCellY * 24.0 - 6.0, this.corpse.getFootY(), this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
     }, 0.9, 0.1);
     }
 

@@ -85,7 +85,7 @@ class S_HeroChicken extends en.Mob {
                     }
                 }
             }
-            var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, null, null);
+            var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 25, this.getCenterY(), this.dir, 0.35, null, null);
             p.a = 0.5;
         };
             atk.dynOnTouchEntity = (e) -> {
@@ -281,7 +281,7 @@ absDiff;
         if (this.destroyed) {
             return;
         }
-        this._level.fx.chickenWormDeath((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Std.random(2) * 2 - 1, 1263213);
+        this._level.fx.chickenWormDeath(this.getFootX(), this.getCenterY(), Std.random(2) * 2 - 1, 1263213);
         super.destroy();
     }
 
@@ -313,7 +313,7 @@ absDiff;
         }
         if (!this.cd.has("alive")) {
             this.depop();
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_sidekick_worm_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_sidekick_worm_die, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 

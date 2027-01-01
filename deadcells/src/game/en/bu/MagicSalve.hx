@@ -45,16 +45,16 @@ class MagicSalve extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
+        var a: Float = Math.atan2(this.getCenterY() - e.getCenterY(), this.getFootX() - e.getFootX());
         var d: Float = 8.0 + Math.random() * 4.0;
-        this._level.fx.electricHit((e.cx + e.xr) * 24.0 + Math.cos(a) * d, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * d, this.colorIn);
+        this._level.fx.electricHit(e.getFootX() + Math.cos(a) * d, e.getCenterY() + Math.sin(a) * d, this.colorIn);
         super.onTouchValidTarget(e);
     }
 
     public override function playBlockSound(): Void {
         if (this.hasSound) {
             var lAudio: LevelAudio = this._level.lAudio;
-            lAudio.playEventAt(hxd.Res.sfx.env.magic_arrow_hit, (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+            lAudio.playEventAt(hxd.Res.sfx.env.magic_arrow_hit, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
         }
     }
 

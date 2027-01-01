@@ -231,7 +231,7 @@ class DarknessRemover extends en.Interactive {
         if (this.spr != null) {
             x = this.spr.x;
         } else {
-            x = (this.cx + this.xr) * 24.0;
+            x = this.getFootX();
         }
         @:bypassAccessor specular.x = x;
         specular.posChanged = true;
@@ -239,7 +239,7 @@ class DarknessRemover extends en.Interactive {
         if (this.spr != null) {
             y = this.spr.y;
         } else {
-            y = (this.cy + this.yr) * 24.0;
+            y = this.getFootY();
         }
         @:bypassAccessor specular.y = y;
         this.deferred.set_visible(this.active && !this.depleted);
@@ -321,14 +321,14 @@ class DarknessRemover extends en.Interactive {
                 @:bypassAccessor cS5.scaleY = scaleX;
                 i++;
             }
-            var flag2: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); }) && !this.cd.hasSetS("fx", 0.06, false) && ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.deferred.x - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.deferred.y - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
+            var flag2: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.getFootX() - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.getCenterY() - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); }) && !this.cd.hasSetS("fx", 0.06, false) && ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.deferred.x - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.deferred.y - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
             if (flag2) {
                 if (this.permanent) {
                     this._level.fx.darknessRemoverCore(this.deferred.x, this.deferred.y, r, this.getParticuleColor(), 1.0);
                     this._level.fx.darknessRemoverGlassSphere(super.get_headX(), super.get_headY(), 20.0, this.getParticuleColorBright(), true);
                 } else {
-                    this._level.fx.darknessRemoverCore((this.cx + this.xr) * 24.0 + Math.cos(pr.Game.ME.ftime * 0.03), (this.cy + this.yr) * 24.0 - 45.0 + Math.sin(pr.Game.ME.ftime * 0.02), r, this.getParticuleColor(), 0.7);
-                    this._level.fx.darknessRemoverGlassSphere((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 9.0, this.getParticuleColorBright(), false);
+                    this._level.fx.darknessRemoverCore(this.getFootX() + Math.cos(pr.Game.ME.ftime * 0.03), this.getFootY() - 45.0 + Math.sin(pr.Game.ME.ftime * 0.02), r, this.getParticuleColor(), 0.7);
+                    this._level.fx.darknessRemoverGlassSphere(this.getFootX(), this.getFootY() - 45.0, 9.0, this.getParticuleColorBright(), false);
                 }
             }
         } else {
@@ -337,18 +337,18 @@ class DarknessRemover extends en.Interactive {
             }
         }
         if (!this.depleted && !this.active) {
-            var flag3: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
+            var flag3: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.getFootX() - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.getCenterY() - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
             if (flag3 && !this.cd.hasSetS("offFx", 0.06, false)) {
-                this._level.fx.darknessRemoverOff((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 9.0, this.getParticuleColor());
+                this._level.fx.darknessRemoverOff(this.getFootX(), this.getFootY() - 45.0, 9.0, this.getParticuleColor());
             }
-            var flag4: Bool = ({ var vp: Viewport = this._level.viewport; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + 250 : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + 250 : Float); }); });
+            var flag4: Bool = ({ var vp: Viewport = this._level.viewport; var dx: Float = this.getFootX() - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + 250 : Float) >= adx && ({ var dy: Float = this.getCenterY() - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + 250 : Float); }); });
             if (flag4 && !this.cd.hasSetS("helperFx", 0.06, false)) {
-                this._level.fx.darknessRemoverOffHelper((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 240.0, 11611730);
+                this._level.fx.darknessRemoverOffHelper(this.getFootX(), this.getFootY() - 45.0, 240.0, 11611730);
             }
         }
         if (this.cachedLights != null && this.cachedLights.length > 0) {
             var l: tool.EntityLight = this.cachedLights[0];
-            l.offY = super.get_headY() - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            l.offY = super.get_headY() - this.getCenterY();
             if (!this.permanent && !this.active) {
                 var intensity: Float = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                 l.invalidateDebug = true;
@@ -518,7 +518,7 @@ class DarknessRemover extends en.Interactive {
                 if (value21 == null) {
                     value21 = 1.0;
                 }
-                FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, lightColor, 120.0, value21, null, null);
+                FlashLight.create(this._level, this.getFootX(), this.getCenterY(), lightColor, 120.0, value21, null, null);
                 this._level.lAudio.playEventAt(hxd.Res.sfx.env.item_break1, super.get_headX(), super.get_headY(), null, null, null);
                 var levelMap2: LevelMap = this.getLevelMap();
                 var n2: Null<Int> = 3;

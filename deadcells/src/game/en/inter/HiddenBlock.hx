@@ -112,7 +112,7 @@ class HiddenBlock extends en.Interactive {
         this._level.scroller.addChildAt(this.rune, Const.DP_FOREGROUND);
         this.rune.blendMode = h2d.BlendMode.Add;
         this.lightSegment = this._level.scroller.lightVisibility.createDynamicWall();
-        this.lightSegment.setValues((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 0.1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 24.0 + 0.1);
+        this.lightSegment.setValues(this.getFootX(), this.getFootY() - 0.1, this.getFootX(), this.getFootY() - 24.0 + 0.1);
     }
 
     public override function initSprite(lib: SpriteLib, group: String, xr: Null<Float> = 0.5, yr: Null<Float> = 1.0, layer: Null<Int>, lighted: Null<Bool> = false, depth: Null<Float>, nrmTex: h3d.mat.Texture): Void {
@@ -128,19 +128,19 @@ class HiddenBlock extends en.Interactive {
         this.hitDistort = 1.0;
         if (a.source != null) {
             var aSource: Entity = a.source;
-            var dir:Int = aSource != null ? ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) : this.dir;
+            var dir:Int = aSource != null ? (aSource.getFootX() < this.getFootX() ? -1 : 1) : this.dir;
             dir = (dir >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir) {
                 this.onDirChange(dir);
             }
             @:bypassAccessor this.dir = dir;
-            this.lightSegment.x = (this.cx + this.xr) * 24.0 + 11.76 * -this.dir;
-            this._level.fx.hiddenBlockHit(this.dir == 1 ? (this.cx + this.xr) * 24.0 + this.radius : (this.cx + this.xr) * 24.0 - this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 4940167);
+            this.lightSegment.x = this.getFootX() + 11.76 * -this.dir;
+            this._level.fx.hiddenBlockHit(this.dir == 1 ? this.getFootX() + this.radius : this.getFootX() - this.radius, this.getCenterY(), this.dir, 4940167);
         }
         if (this.life <= 0) {
-            this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], this.getFootX(), this.getCenterY(), null, null, null);
         } else {
-            this._level.lAudio.playEventAt(this.dmgSounds[Std.random(this.dmgSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.dmgSounds[Std.random(this.dmgSounds.length)], this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -183,7 +183,7 @@ class HiddenBlock extends en.Interactive {
         if (flag) {
             this.levelUpLoot();
         }
-        this._level.fx.hiddenBlockExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 4940167);
+        this._level.fx.hiddenBlockExplosion(this.getFootX(), this.getCenterY(), this.dir, 4940167);
         var gameLog: LogManager = this._level.game.log;
         var text: String = Lang.t._("Secret découvert");
         var itemKind: tool.InventItemKind = this.item.kind;
@@ -363,8 +363,8 @@ class HiddenBlock extends en.Interactive {
         rune.x = this.spr.x;
         rune.y = this.spr.y;
         var back2: HSprite = this.back;
-        back2.x = (this.cx + this.xr) * 24.0;
-        back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        back2.x = this.getFootX();
+        back2.y = this.getCenterY();
         var back3: HSprite = this.back;
         back3.scaleX = this.spr.scaleX;
         if (this.item != null && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
@@ -487,12 +487,12 @@ class HiddenBlock extends en.Interactive {
         if (by == null) {
             return super.canBeHitBy(by);
         }
-        if ((by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) != this.dir) {
+        if ((by == null ? this.dir : (by.getFootX() < this.getFootX() ? -1 : 1)) != this.dir) {
             if (this.getLevelMap().hasColl(this.cx - this.dir, this.cy)) {
                 return false;
             }
         }
-        if (!this.getLevelMap().hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 1) && !this.getLevelMap().hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 2)) {
+        if (!this.getLevelMap().hasColl(this.cx + (by == null ? this.dir : (by.getFootX() < this.getFootX() ? -1 : 1)), this.cy + 1) && !this.getLevelMap().hasColl(this.cx + (by == null ? this.dir : (by.getFootX() < this.getFootX() ? -1 : 1)), this.cy + 2)) {
             return false;
         }
         return super.canBeHitBy(by) && by.cy >= this.cy;

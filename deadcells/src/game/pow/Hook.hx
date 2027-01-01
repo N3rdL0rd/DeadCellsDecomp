@@ -165,10 +165,10 @@ class Hook extends Power {
         if (hookSource == null) {
             itemData = 99999.0;
         } else {
-            var ownerX: Float = (owner.cx + owner.xr) * 24.0;
-            var ownerCenterY: Float = (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5;
-            var hookSourceX: Float = (hookSource.cx + hookSource.xr) * 24.0;
-            var itemData6: Float = (hookSource.cy + hookSource.yr) * 24.0 - hookSource.hei * 0.5;
+            var ownerX: Float = owner.getFootX();
+            var ownerCenterY: Float = owner.getCenterY();
+            var hookSourceX: Float = hookSource.getFootX();
+            var itemData6: Float = hookSource.getCenterY();
             itemData = Math.sqrt((ownerX - hookSourceX) * (ownerX - hookSourceX) + (ownerCenterY - itemData6) * (ownerCenterY - itemData6));
         }
         if (itemData > 36.0) {

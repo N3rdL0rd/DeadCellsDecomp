@@ -58,8 +58,8 @@ class PressurePlate extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cogs: HSprite = this.cogs;
-        cogs.x = (this.cx + this.xr) * 24.0;
-        cogs.y = (this.cy + this.yr) * 24.0 - 1.0;
+        cogs.x = this.getFootX();
+        cogs.y = this.getFootY() - 1.0;
         var spr: HSprite = this.spr;
         spr.y += (this.active ? -1 : 4);
         if (this.active && this.spr.get_colorMatrix() != null) {
@@ -81,7 +81,7 @@ class PressurePlate extends en.Interactive {
             this.spr.set_colorMatrix(h3d.Matrix.L(values));
         }
         if (this.active && !this.cd.hasSetS("fx", 0.06, false) && !this.multiUse) {
-            this._level.fx.pressurePlate((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16762368);
+            this._level.fx.pressurePlate(this.getFootX(), this.getFootY(), 16762368);
         }
     }
 
@@ -305,7 +305,7 @@ class PressurePlate extends en.Interactive {
                 var value = e.isOnGround();
                 var inRange: Bool;
                 if (value) {
-                    var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                    var delta = e.getFootX() - this.getFootX();
                     inRange = (delta < 0.0 ? -delta : delta) <= 18.0;
                 } else inRange = false;
                 var tr0_var361_2: Bool;
@@ -323,7 +323,7 @@ class PressurePlate extends en.Interactive {
                 var value2 = e.isOnGround();
                 var inRange: Bool;
                 if (value2) {
-                    var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                    var delta = e.getFootX() - this.getFootX();
                     inRange = (delta < 0.0 ? -delta : delta) <= 18.0;
                 } else inRange = false;
                 var tr1_var361_2: Bool;
@@ -341,7 +341,7 @@ class PressurePlate extends en.Interactive {
                 var value3 = e.isOnGround();
                 var inRange: Bool;
                 if (value3) {
-                    var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                    var delta = e.getFootX() - this.getFootX();
                     inRange = (delta < 0.0 ? -delta : delta) <= 18.0;
                 } else inRange = false;
                 var tr2_var361_2: Bool;

@@ -205,16 +205,16 @@ class Spikes extends en.LevelTrap {
         }
         this.inGround = false;
         var viewport: Viewport = this._level.viewport;
-        var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var dx: Float = this.getFootX() - viewport.x;
         var flag: Bool;
         if (((viewport.wid >> 1) + 48 : Float) >= (dx < 0.0 ? -dx : dx)) {
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            var dy: Float = this.getCenterY() - viewport.y;
             flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + 48 : Float);
         } else {
             flag = false;
         }
         if (flag) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_spike, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_spike, this.getFootX(), this.getCenterY(), 0.25, null, null);
         }
         if (!ignoreOnOut && this.onOut != null) {
             this.onOut();
@@ -333,7 +333,7 @@ class Spikes extends en.LevelTrap {
                                 spr.set(null, bloodySprite);
             }
         }
-        angB = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        angB = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX()));
         e.bump(Math.cos(angB) * 0.1, Math.sin(angB) * 0.1, null);
         if (e.cd.has("handHooked")) {
             Achievements.setAchievement(EAchievement.FEAT_HANDHOOK_SPIKES);
@@ -350,8 +350,8 @@ class Spikes extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr: HSprite = this.spr;
-        var x: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang + 1.57) * 24.0 * 0.5;
-        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang + 1.57) * 24.0 * 0.5;
+        var x: Float = this.getFootX() + Math.cos(this.ang + 1.57) * 24.0 * 0.5;
+        var y: Float = this.getCenterY() + Math.sin(this.ang + 1.57) * 24.0 * 0.5;
         spr.x = x;
         spr.y = y;
     }

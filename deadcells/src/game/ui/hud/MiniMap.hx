@@ -1064,7 +1064,7 @@ class MiniMap extends Process {
         var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast this.target.targets : Array<Entity>));
         dh.remove(function(element1) return element1 == this.target.current);
         dh.remove(function(element2) {
-            var ang: Float = (element2 == null ? 0.0 : Math.atan2((element2.cy + element2.yr) * 24.0 - element2.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element2.cx + element2.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
+            var ang: Float = (element2 == null ? 0.0 : Math.atan2(element2.getCenterY() - ref.getCenterY(), element2.getFootX() - ref.getFootX()));
             var ta2: Float = ta;
             while (ta2 < -3.141592653589793) {
                 ta2 += 6.283185307179586;
@@ -1089,7 +1089,7 @@ class MiniMap extends Process {
             return (value3 < 0.0 ? -value3 : value3) > 1.57;
         });
         dh.score(function(element3) {
-            var ang: Float = (element3 == null ? 0.0 : Math.atan2((element3.cy + element3.yr) * 24.0 - element3.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element3.cx + element3.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
+            var ang: Float = (element3 == null ? 0.0 : Math.atan2(element3.getCenterY() - ref.getCenterY(), element3.getFootX() - ref.getFootX()));
             var ta3: Float = ta;
             while (ta3 < -3.141592653589793) {
                 ta3 += 6.283185307179586;

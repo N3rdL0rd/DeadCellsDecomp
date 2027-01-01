@@ -125,8 +125,8 @@ class SideDoor extends en.inter.Exit {
             var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitDoorGodray", 0, 0.5, 1.0);
             this.gadd = hSpriteBE;
             var gadd2: HSpriteBE = this.gadd;
-            gadd2.x = (this.cx + this.xr) * 24.0;
-            gadd2.y = (this.cy + this.yr) * 24.0;
+            gadd2.x = this.getFootX();
+            gadd2.y = this.getFootY();
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
             gadd3.colorize(destColor4);
@@ -150,7 +150,7 @@ class SideDoor extends en.inter.Exit {
     public override function preUpdate(): Void {
         super.preUpdate();
         if (this.destColor != null) {
-            this._level.fx.exitDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.destColor, Int));
+            this._level.fx.exitDust(this.getFootX(), this.getCenterY(), cast(this.destColor, Int));
         }
     }
 

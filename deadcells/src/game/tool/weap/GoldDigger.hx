@@ -82,18 +82,14 @@ class GoldDigger extends tool.Weapon {
                     throw "cycle exceed";
             }
             if (super.isLastCycle()) {
-                var owner3: en.Hero = this.owner;
-                var owner4: en.Hero = this.owner;
-                this.owner._level.fx.radiusExplosion((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24 * 3, (owner4.cy + owner4.yr) * 24.0, 3.5, 12292352, 0.25);
+                this.owner._level.fx.radiusExplosion(this.owner.getFootX() + this.owner.dir * 24 * 3, this.owner.getFootY(), 3.5, 12292352, 0.25);
                 var owner5: en.Hero = this.owner;
                 var item3: tool.InventItem = this.item;
                 var offsetCx: Int = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
                 var assetsFxTile: tool.FxTileCache = Assets.fxTile;
                 new pow.SeismicStomp(owner5, item3, false, true, offsetCx, 16777215, null, assetsFxTile._fxBigGoldenRock[Std.random(assetsFxTile._fxBigGoldenRock.length)], null);
             }
-            var owner6: en.Hero = this.owner;
-            var owner7: en.Hero = this.owner;
-            this.owner._level.fx.groundStones((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 24 * 3, (owner7.cy + owner7.yr) * 24.0, null, null);
+            this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * 3, this.owner.getFootY(), null, null);
         }
         var item4: tool.InventItem = this.item;
         var inf: Data.Item = item4.getItemData();
@@ -145,14 +141,14 @@ class GoldDigger extends tool.Weapon {
     }
 
     public function drop(amount: Int, from: Entity): Void {
-        var fromCenterY: Float = ((from.cy + from.yr) * 24.0 - from.hei * 0.5) / 24.0;
+        var fromCenterY: Float = from.getCenterY() / 24.0;
         var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGold(amount), this.owner._level, from.cx, Std.int(fromCenterY));
         droppedGold.dy = -(0.3 + Math.random() * 0.2);
         var value2: Float = -0.15 + Math.random() * 0.55;
         var owner: en.Hero = this.owner;
         droppedGold.dx = value2 * (from == null ? owner.dir : {
-            var ownerX = (owner.cx + owner.xr) * 24.0;
-            (from.cx + from.xr) * 24.0 < ownerX ? -1 : 1;
+            var ownerX = owner.getFootX();
+            from.getFootX() < ownerX ? -1 : 1;
         });
     }
 

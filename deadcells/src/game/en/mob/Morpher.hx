@@ -95,7 +95,7 @@ class Morpher extends en.Mob {
         atk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("atk", null, null);
             atk.playReleaseSfx(null, null);
-            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
         };
         atk.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
@@ -106,7 +106,7 @@ class Morpher extends en.Mob {
         s.setTimers(inf1.charge, inf1.coolDown, null);
         s.dynOnInterrupt = function(_arg): Void { this.phase = 0; };
         s.dynOnChargeStart = function(): Void { this.phase = 2; };
-        s.dynOnCharging = function(inf): Void { this._level.fx.morpherAnnounce((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf1.radius * 24.0, inf, 14361636, 16760576); };
+        s.dynOnCharging = function(inf): Void { this._level.fx.morpherAnnounce(this.getFootX(), this.getCenterY(), inf1.radius * 24.0, inf, 14361636, 16760576); };
         s.dynOnExecute = (inf) -> {
         this.spr.get_anim().stopWithStateAnims();
         this.lockAiS(99999.0);
@@ -159,7 +159,7 @@ class Morpher extends en.Mob {
         g.throwFree(Math.random() * 0.7 * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.39999999999999997));
         var h: en.Hero = this._level.game.hero;
         g.onTrigger = () -> {
-        this._level.fx.gibExplosion((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
+        this._level.fx.gibExplosion(g.getFootX(), g.getCenterY());
         var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
         var e: en.Mob = en.Mob.create(inf3.props.mobId.toString(), h._level, g.cx, g.cy, Std.int(value5));
         e.setNemesisTarget(h);
@@ -180,7 +180,7 @@ class Morpher extends en.Mob {
         g.throwFree(Math.random() * 0.7 * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.39999999999999997));
         var h: en.Hero = this._level.game.hero;
         g.onTrigger = () -> {
-        this._level.fx.gibExplosion((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
+        this._level.fx.gibExplosion(g.getFootX(), g.getCenterY());
         var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
         var e: en.Mob = en.Mob.create(inf4.props.mobId.toString(), h._level, g.cx, g.cy, Std.int(value5));
         e.setNemesisTarget(h);
@@ -219,7 +219,7 @@ class Morpher extends en.Mob {
             }
             if (dist <= 10.0 && super.get_pf() != null) {
                 var pf: Platform = super.get_pf();
-                var dir: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (h == null ? this.dir : (h.getFootX() < this.getFootX() ? -1 : 1));
                 var tx: Int = (-dir == -1 ? pf.left : pf.left + pf.wid - 1);
                 if (this.cx == tx && this.cy == this.cy) {
                     super.lookAtDelayed(h);
@@ -287,9 +287,9 @@ class Morpher extends en.Mob {
         var flag2: Bool;
         if (inRange) {
             var viewport: Viewport = this._level.viewport;
-            var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+            var dx: Float = this.getFootX() - viewport.x;
             if ((dx < 0.0 ? -dx : dx) <= (viewport.wid >> 1) + -5) {
-                var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+                var dy: Float = this.getCenterY() - viewport.y;
                 flag2 = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + -5 : Float);
             } else {
                 flag2 = false;

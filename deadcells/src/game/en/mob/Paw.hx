@@ -238,14 +238,14 @@ class AnimatedPaw {
         if (arg0ParentMob.spr != null) {
             return arg0ParentMob.spr.x;
         }
-        return (arg0ParentMob.cx + arg0ParentMob.xr) * 24.0;
+        return arg0ParentMob.getFootX();
     };
         this.paw.getStartY = function(): Float {
         var arg0ParentMob: en.Mob = this.parentMob;
         if (arg0ParentMob.spr != null) {
             return arg0ParentMob.spr.y;
         }
-        return (arg0ParentMob.cy + arg0ParentMob.yr) * 24.0;
+        return arg0ParentMob.getFootY();
     };
     }
 

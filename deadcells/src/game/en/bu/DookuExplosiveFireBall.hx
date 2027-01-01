@@ -49,8 +49,8 @@ class DookuExplosiveFireBall extends en.Bullet {
 
     public function explode(): Void {
         var r: Float = this.explosionRadius * 24.0;
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 16711680, 10027008);
-        this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), r, 16711680, 10027008);
+        this._level.fx.magicBallVanish(this.getFootX(), this.getCenterY(), this.color);
         var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.1, 0.1);
@@ -70,10 +70,10 @@ class DookuExplosiveFireBall extends en.Bullet {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e2.getFootX();
+                    var eCenterY: Float = e2.getCenterY();
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 flag = distSq <= r * r;
@@ -84,7 +84,7 @@ class DookuExplosiveFireBall extends en.Bullet {
                 this.atk.addTag(9);
                 tool.atk.AttackUtils.hit(this.atk, e2);
                 if (this.atk.isSuccess()) {
-                    var dir: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e2 == null ? this.dir : (e2.getFootX() < this.getFootX() ? -1 : 1));
                     e2.bump(dir * 0.3, -0.2, null);
                 }
             }
@@ -114,6 +114,6 @@ class DookuExplosiveFireBall extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
+        this._level.fx.dotsExplosion(this.getFootX(), this.getCenterY(), 24.0, this.color);
     }
 }

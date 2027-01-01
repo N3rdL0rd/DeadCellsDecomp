@@ -107,7 +107,7 @@ var item: tool.InventItem;
 item.getItemData().props.power2; }, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                     e.setAffectS(8, (cast(super.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(70, 1, 8, null)));
                     e.bump(-this.owner.dir * cast(this.wInfos.strikeChain[1].props.bump, Float), -0.4, null);
-                    this.owner._level.fx.tailLineFree((e.cx + e.xr) * 24.0 - this.owner.dir * 24, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (e.cx + e.xr) * 24.0 - this.owner.dir * 206, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16717848, 0.6, 1.5, 0.6);
+                    this.owner._level.fx.tailLineFree(e.getFootX() - this.owner.dir * 24, e.getCenterY(), e.getFootX() - this.owner.dir * 206, e.getCenterY(), 16717848, 0.6, 1.5, 0.6);
                     e.cd.setS("handHooked", 0.5, false);
                 }
             }

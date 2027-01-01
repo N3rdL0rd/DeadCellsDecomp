@@ -159,7 +159,7 @@ class SewerCreature extends en.inter.Npc {
                 gc.cm.create({
                     this.h.cancelVelocities();
                     this._level.viewport.track(this, null);
-                    gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 0.5, -this.dir, (null : (Void -> Void)));
+                    gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 0.5, -this.dir, (null : (Void -> Void)));
                     end("walk");
                     this.h.spr.get_anim().play("interact", null, null).loop(null);
                     if (this.willShow) {
@@ -226,7 +226,7 @@ class SewerCreature extends en.inter.Npc {
                 gc.cm.create({
                     h.cancelVelocities();
                     this._level.viewport.track(this, null);
-                    gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 8, this.dir, (null : (Void -> Void)));
+                    gc.heroWalkUntil(h, this.getFootX() - this.dir * 24 * 8, this.dir, (null : (Void -> Void)));
                     1500 >> @:step {
                         var text=Lang.t._("HEY TOI !");
                         this.say(text, 12589080, null, null);
@@ -284,7 +284,7 @@ class SewerCreature extends en.inter.Npc {
                     this.say(Lang.t._("C'est ici qu'elle se trouve ! La... MA rune se trouve un peu plus bas !"), null, null, null);
                     end;
                     this.closeAllSays();
-                    gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 139.2 * this.dir, -this.dir, (null : (Void -> Void)));
+                    gc.heroWalkUntil(h, this.getFootX() - 139.2 * this.dir, -this.dir, (null : (Void -> Void)));
                     end("walk");
                     h.spr.get_anim().play("remain", null, null);
                     1200;
@@ -310,7 +310,7 @@ class SewerCreature extends en.inter.Npc {
                     this.say(Lang.t._("Hey, par ici !"), null, null, null);
                     end;
                     this.closeAllSays();
-                    gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
+                    gc.heroWalkUntil(h, this.getFootX() + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
                     end("walk");
                     this.say(Lang.t._("J'ai vu ton combat, c'était plutôt impressionant."), null, null, null);
                     end;

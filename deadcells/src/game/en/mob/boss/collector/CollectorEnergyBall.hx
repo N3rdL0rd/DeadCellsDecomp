@@ -43,9 +43,9 @@ class CollectorEnergyBall extends Entity {
     }
 
     public function launchTo(e: Entity): Void {
-        var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX()));
         this.dx = Math.cos(ang) * cast(this.inf.props.speed, Float);
-        var ang2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        var ang2: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX()));
         this.dy = Math.sin(ang2) * cast(this.inf.props.speed, Float);
     }
 
@@ -76,9 +76,9 @@ class CollectorEnergyBall extends Entity {
     public override function kill(): Void {
         super.kill();
         this._level.viewport.shakeS(Math.random(), Math.random(), 1.0);
-        this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16773012);
+        this._level.fx.radiusExplosion(this.getFootX(), this.getCenterY(), this.radius, 16773012);
         var lAudio = this._level.lAudio;
-        lAudio.playEventAt(hxd.Res.sfx.env.explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.env.explode, this.getFootX(), this.getCenterY(), null, null, null);
         var coll: en.mob.boss.Collector = this.coll;
         if (coll.life <= 0 || coll.destroyed) {
             super.destroy();
@@ -95,7 +95,7 @@ class CollectorEnergyBall extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr: HSprite = this.spr;
-        spr.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.radius;
+        spr.y = (this.spr != null ? this.spr.y : this.getFootY()) - this.radius;
         if (this.cd.hasSetF("onion", 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
         }

@@ -16,13 +16,11 @@ class Whip extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
-        var owner2:en.Hero = this.owner;
-        var ownerX:Float = (owner2.cx + owner2.xr) * 24.0;
+        var ownerX:Float = this.owner.getFootX();
         var ownerDir:Float = this.owner.dir;
         var area:tool.Area = this.areas != null ? this.areas[super.get_cycle()] : null;
         var hitX:Float = ownerX + ownerDir * area.widPx;
-        var owner3:en.Hero = this.owner;
-        var hitY:Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
+        var hitY:Float = this.owner.getCenterY();
         if (!this.hasBelmontSkin()) {
             this.owner._level.fx.whipHit(hitX, hitY, cast(super.get_curSkillInf().glowColor, Int));
         }
@@ -66,18 +64,18 @@ class Whip extends tool.Weapon {
                         value = pa.x;
                     } else {
                         var relativeTo2: Entity = pa.relativeTo;
-                        value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + pa.x * pa.relativeTo.dir;
+                        value = relativeTo2.getFootX() + pa.x * pa.relativeTo.dir;
                     }
                     var flag2: Bool;
-                    if (value >= (e.cx + e.xr) * 24.0 - e.radius - pa.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                    if (value >= e.getFootX() - e.radius - pa.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                         var value2: Float;
                         if (pa.relativeTo == null) {
                             value2 = pa.x;
                         } else {
                             var relativeTo3: Entity = pa.relativeTo;
-                            value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + pa.x * pa.relativeTo.dir;
+                            value2 = relativeTo3.getFootX() + pa.x * pa.relativeTo.dir;
                         }
-                        flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + pa.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag2 = value2 < e.getFootX() + e.radius + pa.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag2 = false;
                     }
@@ -89,13 +87,13 @@ class Whip extends tool.Weapon {
                         } else {
                             if (pa.relativeTo.affects[0].length > 0) {
                                 var relativeTo4: Entity = pa.relativeTo;
-                                value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - pa.relativeTo.hei * 0.5 + pa.y;
+                                value3 = relativeTo4.getFootY() - pa.relativeTo.hei * 0.5 + pa.y;
                             } else {
                                 var relativeTo5: Entity = pa.relativeTo;
-                                value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + pa.y;
+                                value3 = relativeTo5.getCenterY() + pa.y;
                             }
                         }
-                        flag3 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - pa.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag3 = value3 >= e.getCenterY() - e.hei * 0.5 - pa.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag3 = false;
                     }
@@ -106,13 +104,13 @@ class Whip extends tool.Weapon {
                         } else {
                             if (pa.relativeTo.affects[0].length > 0) {
                                 var relativeTo6: Entity = pa.relativeTo;
-                                value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - pa.relativeTo.hei * 0.5 + pa.y;
+                                value4 = relativeTo6.getFootY() - pa.relativeTo.hei * 0.5 + pa.y;
                             } else {
                                 var relativeTo7: Entity = pa.relativeTo;
-                                value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + pa.y;
+                                value4 = relativeTo7.getCenterY() + pa.y;
                             }
                         }
-                        flag = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + pa.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag = value4 < e.getCenterY() + e.hei * 0.5 + pa.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag = false;
                     }
@@ -122,18 +120,18 @@ class Whip extends tool.Weapon {
                         value5 = pa.x;
                     } else {
                         var relativeTo8: Entity = pa.relativeTo;
-                        value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + pa.x * pa.relativeTo.dir;
+                        value5 = relativeTo8.getFootX() + pa.x * pa.relativeTo.dir;
                     }
                     var flag4: Bool;
-                    if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - pa.widPx * 0.5) {
+                    if (value5 >= e.getFootX() - e.radius - pa.widPx * 0.5) {
                         var value6: Float;
                         if (pa.relativeTo == null) {
                             value6 = pa.x;
                         } else {
                             var relativeTo9: Entity = pa.relativeTo;
-                            value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + pa.x * pa.relativeTo.dir;
+                            value6 = relativeTo9.getFootX() + pa.x * pa.relativeTo.dir;
                         }
-                        flag4 = value6 < (e.cx + e.xr) * 24.0 + e.radius + pa.widPx * 0.5;
+                        flag4 = value6 < e.getFootX() + e.radius + pa.widPx * 0.5;
                     } else {
                         flag4 = false;
                     }
@@ -145,13 +143,13 @@ class Whip extends tool.Weapon {
                         } else {
                             if (pa.relativeTo.affects[0].length > 0) {
                                 var relativeTo10: Entity = pa.relativeTo;
-                                value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - pa.relativeTo.hei * 0.5 + pa.y;
+                                value7 = relativeTo10.getFootY() - pa.relativeTo.hei * 0.5 + pa.y;
                             } else {
                                 var relativeTo11: Entity = pa.relativeTo;
-                                value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + pa.y;
+                                value7 = relativeTo11.getCenterY() + pa.y;
                             }
                         }
-                        flag5 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - pa.heiPx * 0.5;
+                        flag5 = value7 >= e.getCenterY() - e.hei * 0.5 - pa.heiPx * 0.5;
                     } else {
                         flag5 = false;
                     }
@@ -162,13 +160,13 @@ class Whip extends tool.Weapon {
                         } else {
                             if (pa.relativeTo.affects[0].length > 0) {
                                 var relativeTo12: Entity = pa.relativeTo;
-                                value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - pa.relativeTo.hei * 0.5 + pa.y;
+                                value8 = relativeTo12.getFootY() - pa.relativeTo.hei * 0.5 + pa.y;
                             } else {
                                 var relativeTo13: Entity = pa.relativeTo;
-                                value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + pa.y;
+                                value8 = relativeTo13.getCenterY() + pa.y;
                             }
                         }
-                        flag = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + pa.heiPx * 0.5;
+                        flag = value8 < e.getCenterY() + e.hei * 0.5 + pa.heiPx * 0.5;
                     } else {
                         flag = false;
                     }
@@ -180,7 +178,7 @@ class Whip extends tool.Weapon {
                         value9 = pa.x;
                     } else {
                         var relativeTo14: Entity = pa.relativeTo;
-                        value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + pa.x * pa.relativeTo.dir;
+                        value9 = relativeTo14.getFootX() + pa.x * pa.relativeTo.dir;
                     }
                     var value10: Float;
                     if (pa.relativeTo == null) {
@@ -188,14 +186,14 @@ class Whip extends tool.Weapon {
                     } else {
                         if (pa.relativeTo.affects[0].length > 0) {
                             var relativeTo15: Entity = pa.relativeTo;
-                            value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - pa.relativeTo.hei * 0.5 + pa.y;
+                            value10 = relativeTo15.getFootY() - pa.relativeTo.hei * 0.5 + pa.y;
                         } else {
                             var relativeTo16: Entity = pa.relativeTo;
-                            value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + pa.y;
+                            value10 = relativeTo16.getCenterY() + pa.y;
                         }
                     }
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (pa.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (pa.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
@@ -203,18 +201,18 @@ class Whip extends tool.Weapon {
                         value13 = pa.x;
                     } else {
                         var relativeTo17: Entity = pa.relativeTo;
-                        value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + pa.x * pa.relativeTo.dir;
+                        value13 = relativeTo17.getFootX() + pa.x * pa.relativeTo.dir;
                     }
                     var flag6: Bool;
-                    if ((e.cx + e.xr) * 24.0 >= value13 - pa.widPx * 0.5 - e.radius * 0.75) {
+                    if (e.getFootX() >= value13 - pa.widPx * 0.5 - e.radius * 0.75) {
                         var value14: Float;
                         if (pa.relativeTo == null) {
                             value14 = pa.x;
                         } else {
                             var relativeTo18: Entity = pa.relativeTo;
-                            value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + pa.x * pa.relativeTo.dir;
+                            value14 = relativeTo18.getFootX() + pa.x * pa.relativeTo.dir;
                         }
-                        flag6 = (e.cx + e.xr) * 24.0 < value14 + pa.widPx * 0.5 + e.radius * 0.75;
+                        flag6 = e.getFootX() < value14 + pa.widPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag6 = false;
                     }
@@ -226,13 +224,13 @@ class Whip extends tool.Weapon {
                         } else {
                             if (pa.relativeTo.affects[0].length > 0) {
                                 var relativeTo19: Entity = pa.relativeTo;
-                                value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - pa.relativeTo.hei * 0.5 + pa.y;
+                                value15 = relativeTo19.getFootY() - pa.relativeTo.hei * 0.5 + pa.y;
                             } else {
                                 var relativeTo20: Entity = pa.relativeTo;
-                                value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + pa.y;
+                                value15 = relativeTo20.getCenterY() + pa.y;
                             }
                         }
-                        flag7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - pa.heiPx * 0.5 - e.radius * 0.75;
+                        flag7 = e.getCenterY() >= value15 - pa.heiPx * 0.5 - e.radius * 0.75;
                     } else {
                         flag7 = false;
                     }
@@ -243,13 +241,13 @@ class Whip extends tool.Weapon {
                         } else {
                             if (pa.relativeTo.affects[0].length > 0) {
                                 var relativeTo21: Entity = pa.relativeTo;
-                                value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - pa.relativeTo.hei * 0.5 + pa.y;
+                                value16 = relativeTo21.getFootY() - pa.relativeTo.hei * 0.5 + pa.y;
                             } else {
                                 var relativeTo22: Entity = pa.relativeTo;
-                                value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + pa.y;
+                                value16 = relativeTo22.getCenterY() + pa.y;
                             }
                         }
-                        flag = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + pa.heiPx * 0.5 + e.radius * 0.75;
+                        flag = e.getCenterY() < value16 + pa.heiPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag = false;
                     }
@@ -323,18 +321,18 @@ class Whip extends tool.Weapon {
                             value = area.x;
                         } else {
                             var areaRelativeTo: Entity = area.relativeTo;
-                            value = (areaRelativeTo.cx + areaRelativeTo.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value = areaRelativeTo.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag3: Bool;
-                        if (value >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= e.getFootX() - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
                                 var areaRelativeTo2: Entity = area.relativeTo;
-                                value2 = (areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value2 = areaRelativeTo2.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag3 = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value2 < e.getFootX() + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -346,13 +344,13 @@ class Whip extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo3: Entity = area.relativeTo;
-                                    value4 = (areaRelativeTo3.cy + areaRelativeTo3.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value4 = areaRelativeTo3.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo4: Entity = area.relativeTo;
-                                    value4 = (areaRelativeTo4.cy + areaRelativeTo4.yr) * 24.0 - areaRelativeTo4.hei * 0.5 + area.y;
+                                    value4 = areaRelativeTo4.getCenterY() + area.y;
                                 }
                             }
-                            flag4 = value4 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag4 = value4 >= e.getCenterY() - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag4 = false;
                         }
@@ -363,13 +361,13 @@ class Whip extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo5: Entity = area.relativeTo;
-                                    value5 = (areaRelativeTo5.cy + areaRelativeTo5.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value5 = areaRelativeTo5.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo6: Entity = area.relativeTo;
-                                    value5 = (areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0 - areaRelativeTo6.hei * 0.5 + area.y;
+                                    value5 = areaRelativeTo6.getCenterY() + area.y;
                                 }
                             }
-                            flag2 = value5 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value5 < e.getCenterY() + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -379,18 +377,18 @@ class Whip extends tool.Weapon {
                             value6 = area.x;
                         } else {
                             var areaRelativeTo7: Entity = area.relativeTo;
-                            value6 = (areaRelativeTo7.cx + areaRelativeTo7.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value6 = areaRelativeTo7.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag5: Bool;
-                        if (value6 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
+                        if (value6 >= e.getFootX() - e.radius - area.widPx * 0.5) {
                             var value7: Float;
                             if (area.relativeTo == null) {
                                 value7 = area.x;
                             } else {
                                 var areaRelativeTo8: Entity = area.relativeTo;
-                                value7 = (areaRelativeTo8.cx + areaRelativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value7 = areaRelativeTo8.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag5 = value7 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
+                            flag5 = value7 < e.getFootX() + e.radius + area.widPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -402,13 +400,13 @@ class Whip extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo9: Entity = area.relativeTo;
-                                    value8 = (areaRelativeTo9.cy + areaRelativeTo9.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value8 = areaRelativeTo9.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo10: Entity = area.relativeTo;
-                                    value8 = (areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0 - areaRelativeTo10.hei * 0.5 + area.y;
+                                    value8 = areaRelativeTo10.getCenterY() + area.y;
                                 }
                             }
-                            flag6 = value8 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
+                            flag6 = value8 >= e.getCenterY() - e.hei * 0.5 - area.heiPx * 0.5;
                         } else {
                             flag6 = false;
                         }
@@ -419,13 +417,13 @@ class Whip extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo11: Entity = area.relativeTo;
-                                    value9 = (areaRelativeTo11.cy + areaRelativeTo11.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value9 = areaRelativeTo11.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo12: Entity = area.relativeTo;
-                                    value9 = (areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0 - areaRelativeTo12.hei * 0.5 + area.y;
+                                    value9 = areaRelativeTo12.getCenterY() + area.y;
                                 }
                             }
-                            flag2 = value9 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
+                            flag2 = value9 < e.getCenterY() + e.hei * 0.5 + area.heiPx * 0.5;
                         } else {
                             flag2 = false;
                         }
@@ -437,7 +435,7 @@ class Whip extends tool.Weapon {
                             value3 = area.x;
                         } else {
                             var areaRelativeTo13: Entity = area.relativeTo;
-                            value3 = (areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value3 = areaRelativeTo13.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
                         if (area.relativeTo == null) {
@@ -445,14 +443,14 @@ class Whip extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo14: Entity = area.relativeTo;
-                                value10 = (areaRelativeTo14.cy + areaRelativeTo14.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value10 = areaRelativeTo14.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo15: Entity = area.relativeTo;
-                                value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
+                                value10 = areaRelativeTo15.getCenterY() + area.y;
                             }
                         }
-                        var eX: Float = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var eX: Float = e.getFootX();
+                        var eCenterY: Float = e.getCenterY();
                         flag2 = (value3 - eX) * (value3 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
@@ -460,18 +458,18 @@ class Whip extends tool.Weapon {
                             value13 = area.x;
                         } else {
                             var areaRelativeTo16: Entity = area.relativeTo;
-                            value13 = (areaRelativeTo16.cx + areaRelativeTo16.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value13 = areaRelativeTo16.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag8: Bool;
-                        if ((e.cx + e.xr) * 24.0 >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
+                        if (e.getFootX() >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
                             var value14: Float;
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
                                 var areaRelativeTo17: Entity = area.relativeTo;
-                                value14 = (areaRelativeTo17.cx + areaRelativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value14 = areaRelativeTo17.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag8 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
+                            flag8 = e.getFootX() < value14 + area.widPx * 0.5 + e.radius * 0.75;
                         } else {
                             flag8 = false;
                         }
@@ -483,13 +481,13 @@ class Whip extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo18: Entity = area.relativeTo;
-                                    value15 = (areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value15 = areaRelativeTo18.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo19: Entity = area.relativeTo;
-                                    value15 = (areaRelativeTo19.cy + areaRelativeTo19.yr) * 24.0 - areaRelativeTo19.hei * 0.5 + area.y;
+                                    value15 = areaRelativeTo19.getCenterY() + area.y;
                                 }
                             }
-                            flag9 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
+                            flag9 = e.getCenterY() >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
                         } else {
                             flag9 = false;
                         }
@@ -500,13 +498,13 @@ class Whip extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo20: Entity = area.relativeTo;
-                                    value16 = (areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value16 = areaRelativeTo20.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo21: Entity = area.relativeTo;
-                                    value16 = (areaRelativeTo21.cy + areaRelativeTo21.yr) * 24.0 - areaRelativeTo21.hei * 0.5 + area.y;
+                                    value16 = areaRelativeTo21.getCenterY() + area.y;
                                 }
                             }
-                            flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + area.heiPx * 0.5 + e.radius * 0.75;
+                            flag2 = e.getCenterY() < value16 + area.heiPx * 0.5 + e.radius * 0.75;
                         } else {
                             flag2 = false;
                         }

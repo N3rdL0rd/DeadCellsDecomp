@@ -249,8 +249,8 @@ class Comboter extends en.Mob {
                     if (e == null) {
                         dir = this.dir;
                     } else {
-                        var rpPosX = (this.cx + this.xr) * 24.0;
-                        dir = ((e.cx + e.xr) * 24.0 < rpPosX ? -1 : 1);
+                        var rpPosX = this.getFootX();
+                        dir = (e.getFootX() < rpPosX ? -1 : 1);
                     }
                     e.bump(dir * 0.1, 0.2, null);
                 }
@@ -316,8 +316,8 @@ class Comboter extends en.Mob {
                     if (inf == null) {
                         dir = this.dir;
                     } else {
-                        var rpPosX = (this.cx + this.xr) * 24.0;
-                        dir = ((inf.cx + inf.xr) * 24.0 < rpPosX ? -1 : 1);
+                        var rpPosX = this.getFootX();
+                        dir = (inf.getFootX() < rpPosX ? -1 : 1);
                     }
                     inf.bump(dir * 0.5, -0.2, null);
                 }
@@ -335,7 +335,7 @@ class Comboter extends en.Mob {
         slash2.dynOnChargeStart = () -> {
             this.spr.get_anim().stopWithoutStateAnims("atk", 6);
             slash2.playChargeSfx(null, null);
-            this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 0.6, (this.cy + this.yr) * 24.0 - 72.0, inf2.charge, 10862801);
+            this._level.fx.chargeStarFree(this.getFootX() - this.dir * 24 * 0.6, this.getFootY() - 72.0, inf2.charge, 10862801);
             return;
         };
         slash2.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
@@ -350,8 +350,8 @@ class Comboter extends en.Mob {
             }
             while (e.hasNext()) {
                 var e: Entity = e.next();
-                var value19: Float = (e.cx + e.xr) * 24.0 - inf;
-                if ((value19 < 0.0 ? -value19 : value19) <= 14.399999999999999 && y >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0 && y - ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0) <= 72.0 && !e.cd.has("slash2Hit" + this.__uid)) {
+                var value19: Float = e.getFootX() - inf;
+                if ((value19 < 0.0 ? -value19 : value19) <= 14.399999999999999 && y >= e.getCenterY() - 24.0 && y - (e.getCenterY() - 24.0) <= 72.0 && !e.cd.has("slash2Hit" + this.__uid)) {
                     e.cd.setF("slash2Hit" + this.__uid, 0.5 * e.cd.baseFps, false);
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
                     if (a.isSuccess()) {
@@ -360,8 +360,8 @@ class Comboter extends en.Mob {
                         if (e == null) {
                             dir5 = this.dir;
                         } else {
-                            var rpPosX = (this.cx + this.xr) * 24.0;
-                            dir5 = ((e.cx + e.xr) * 24.0 < rpPosX ? -1 : 1);
+                            var rpPosX = this.getFootX();
+                            dir5 = (e.getFootX() < rpPosX ? -1 : 1);
                         }
                         e.bump(dir5 * 0.2, 0.3, null);
                     }
@@ -432,8 +432,8 @@ class Comboter extends en.Mob {
                 if (inf == null) {
                     dir2 = this.dir;
                 } else {
-                    var rpPosX = (this.cx + this.xr) * 24.0;
-                    dir2 = ((inf.cx + inf.xr) * 24.0 < rpPosX ? -1 : 1);
+                    var rpPosX = this.getFootX();
+                    dir2 = (inf.getFootX() < rpPosX ? -1 : 1);
                 }
                 inf.bump(dir2 * 0.2, 0.3, null);
                 inf.cd.setF("slash2Hit" + this.__uid, 0.5 * inf.cd.baseFps, false);
@@ -494,8 +494,8 @@ class Comboter extends en.Mob {
                 if (aTarget == null) {
                     dir3 = this.dir;
                 } else {
-                    var rpPosX = (this.cx + this.xr) * 24.0;
-                    dir3 = ((aTarget.cx + aTarget.xr) * 24.0 < rpPosX ? -1 : 1);
+                    var rpPosX = this.getFootX();
+                    dir3 = (aTarget.getFootX() < rpPosX ? -1 : 1);
                 }
                 var aTarget4: Entity;
                 var dir4: Int;
@@ -588,7 +588,7 @@ class Comboter extends en.Mob {
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var dir: Int = this.dir;
-            var dir3: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (aTarget2 == null ? this.dir : (aTarget2.getFootX() < this.getFootX() ? -1 : 1));
             flag = dir == dir3;
         } else {
             flag = false;

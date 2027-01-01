@@ -62,15 +62,13 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var cy: Int = this.owner.cy - 2;
         var throughWall: Bool = levelMap.hasColl(cx, cy) || !this.owner.sightCheckCase(cx, this.owner.cy - 2, false, (null : Null<Int>));
         if (throughWall) {
-            var owner3: en.Hero = this.owner;
-            return (owner3.cx + owner3.xr) * 24.0;
+            return this.owner.getFootX();
         }
         return px;
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - 48.0 + 10.0;
+        return this.owner.getFootY() - 48.0 + 10.0;
     }
 
     public override function playShootAnim(): Void {

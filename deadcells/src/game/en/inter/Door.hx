@@ -549,7 +549,7 @@ class Door extends en.Interactive {
             this.tw.createMs(this.fxOpenFactor, 0>this.openFactor, TType.TEaseOut, (durationMs != null ? (cast(durationMs, Int) : Float) : null));
         }
         this.cd.setS("keepOpen", 2.0, false);
-        this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(this.openSfx, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public function close(delayMs: Int = 400): Void {
@@ -578,7 +578,7 @@ class Door extends en.Interactive {
     }
 
     public function openWithAKick(by: en.Hero): Void {
-        this.dir = (this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1;
+        this.dir = this.getFootX() < by.getFootX() ? -1 : 1;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
@@ -590,13 +590,13 @@ class Door extends en.Interactive {
         }
         by.bump(this.dir * 0.4, 0.0, null);
         this._level.fx.flashMask(16777215, 0.04, 0.5);
-        this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 14332798, null);
+        this._level.fx.hitLines(this.getFootX(), this.getCenterY(), this.dir, 14332798, null);
         this.set_closed(false);
         this._level.viewport.bumpDir(this.dir, null);
         this.openFactor = 1.0;
 
         this.tw.createMs(this.fxOpenFactor, 50.0|0>1.0, TType.TLinear, 200).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
-        this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(this.openSfx, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public function openFast(dir: Int, finalFactor: Null<Float> = 0.7): Void {
@@ -604,12 +604,12 @@ class Door extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         this._level.fx.flashMask(16777215, 0.04, 0.5);
-        this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dir, 14332798, null);
+        this._level.fx.hitLines(this.getFootX(), this.getCenterY(), dir, 14332798, null);
         this.set_closed(false);
         this._level.viewport.bumpDir(dir, null);
         this.openFactor = 1.0;
         this.tw.createMs(this.fxOpenFactor, 50.0|0>1.0, TType.TLinear, 200).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(cast(finalFactor, Float), TType.TEaseOut, cast 1500);
-        this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(this.openSfx, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public function closeFast(cb: (Void -> Void)): Void {
@@ -621,7 +621,7 @@ class Door extends en.Interactive {
         this.tw.createMs(this.fxOpenFactor, 0.0, TType.TEaseIn, 230).end(() -> {
         this._level.lAudio.playEventOn(hxd.Res.sfx.inter.door_close, this, 0.75, null, null);
         this._level.viewport.shakeS(0.7, 0.4, 1.5);
-        this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 14332798, null);
+        this._level.fx.hitLines(this.getFootX(), this.getCenterY(), -this.dir, 14332798, null);
         if (cb != null) {
             cb();
         }
@@ -651,8 +651,8 @@ class Door extends en.Interactive {
             a.source.bdx *= 0.5;
             a.source.bump(-a.dirSourceToTarget() * 0.04, 0.0, null);
         }
-        this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8933662, null);
-        this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 25, this.lastHitDir);
+        this._level.fx.hitLines(this.getFootX(), this.getCenterY(), this.lastHitDir, 8933662, null);
+        this._level.fx.wood(this.getFootX(), this.getCenterY(), 25, this.lastHitDir);
         this.tw.createMs(this.fxOpenFactor, 0.08 + Math.random() * 0.039999999999999994>0.0, TType.TLinear, 150.0);
         var carrier2: Entity;
         if (a.carrier != null) {
@@ -680,7 +680,7 @@ class Door extends en.Interactive {
             this.tw.createMs(this.fxOpenFactor, 0.08 + Math.random() * 0.039999999999999994>0.0, TType.TLinear, 150.0);
         }
         if (!this._breakable && (!this.locked || (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) && this.tryToUnlock((cast a.source : en.Hero)))) {
-            this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8933662, null);
+            this._level.fx.hitLines(this.getFootX(), this.getCenterY(), this.lastHitDir, 8933662, null);
             this.locked = false;
             this.open(this.lastHitDir, 150, null);
         }
@@ -688,7 +688,7 @@ class Door extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             cd2.setF("shake", (0.06 + Math.random() * 0.06) * cd3.baseFps, false);
-            this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
+            this._level.fx.hitLines(this.getFootX(), this.getCenterY(), -this.lastHitDir, 9220541, null);
             if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 a.source.bump(this.lastHitDir * 0.03, 0.0, null);
             }
@@ -705,8 +705,8 @@ class Door extends en.Interactive {
     }
 
     public function doorExplosionFx(): Void {
-        this._level.fx.doorExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 14063996);
-        this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 50, this.lastHitDir);
+        this._level.fx.doorExplosion(this.getFootX(), this.getCenterY(), this.lastHitDir, 14063996);
+        this._level.fx.wood(this.getFootX(), this.getCenterY(), 50, this.lastHitDir);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
     }
 
@@ -761,7 +761,7 @@ class Door extends en.Interactive {
                 e.cd.setF("doorStuned", 3.0*e.cd.baseFps, false);
             }
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, this.getFootX(), this.getCenterY(), null, null, null);
         if (this._level.game.hasGameplayMod(GameplayMod.ExplodingDoors)) {
             var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g.init();
@@ -772,7 +772,7 @@ class Door extends en.Interactive {
             var fx: Fx = this._level.fx;
             var r: Float = cast Const.value0("TwitchModDoorRadius");
             var all: Array<Entity> = this._level.entities;
-            g.onAboutToExplode = () -> fx.warnCircle((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 0.3, null);
+            g.onAboutToExplode = () -> fx.warnCircle(g.getFootX(), g.getCenterY(), r * 24.0, 0.3, null);
             g.onTrigger = () -> {
                 var dist: Float;
                 var distSq: Float;
@@ -786,7 +786,7 @@ class Door extends en.Interactive {
                 var this3: en.inter.Door;
                 var baseDmg: Dynamic;
                 var brutalityTier3: Int;
-                fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, 8401798);
+                fx.deflagration(g.getFootX(), g.getCenterY(), r * 24.0, 16711680, 8401798);
                 var i: Int = 0;
                 while(i<all.length){
                     var e=all[i];
@@ -863,7 +863,7 @@ class Door extends en.Interactive {
         if (this._closed && !this.broken && this.life > 0 && !this.destroyed) {
             if (this.lightSegment == null) {
                 this.lightSegment = this._level.scroller.lightVisibility.createDynamicWall();
-                this.lightSegment.setValues((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 0.1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - Std.int(this.hei / 24.0) * 24 + 0.1);
+                this.lightSegment.setValues(this.getFootX(), this.getFootY() - 0.1, this.getFootX(), this.getFootY() - Std.int(this.hei / 24.0) * 24 + 0.1);
             }
         } else {
             if (this.lightSegment != null) {
@@ -879,7 +879,7 @@ class Door extends en.Interactive {
             for (e in this._level.getEntities(en.Homunculus)) {
                 var inRange: Bool;
                 if (e.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= e.cy) {
-                    if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
+                    if (e.dir == (this.getFootX() < e.getFootX() ? -1 : 1)) {
                         var dx: Float = e.cx - this.cx;
                         inRange = (dx < 0.0 ? -dx : dx) <= 1.0;
                     } else {
@@ -895,18 +895,18 @@ class Door extends en.Interactive {
             for (h in this._level.getEntities(en.Hero)) {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= h.cy) {
                     if (h.canBreakDoors()) {
-                        if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
+                        if (h.dir == (this.getFootX() < h.getFootX() ? -1 : 1)) {
                             var dx: Float = h.cx - this.cx;
                             if ((dx < 0.0 ? -dx : dx) <= 1.0 && !this.cd.hasSetF("heroHit", this.cd.baseFps, false)) {
                                 tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                             }
                         }
                     }
-                    var dx: Float = (this.cx + this.xr) * 24.0 - (h.cx + h.xr) * 24.0;
+                    var dx: Float = this.getFootX() - h.getFootX();
                     var flag2: Bool;
                     if ((dx < 0.0 ? -dx : dx) <= 31.200000000000003) {
                         if (h.affects[96].length > 0) {
-                            if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
+                            if (h.dir == (this.getFootX() < h.getFootX() ? -1 : 1)) {
                                 var value4: Float = h.dx + h.bdx;
                                 flag2 = (value4 < 0.0 ? -value4 : value4) >= 0.1;
                             } else {
@@ -942,9 +942,9 @@ class Door extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hinge2: HSprite = this.hinge;
-        hinge2.x = ((this.cx + this.xr) * 24.0);
+        hinge2.x = (this.getFootX());
         var hinge3: HSprite = this.hinge;
-        hinge3.y = ((this.cy + this.yr) * 24.0);
+        hinge3.y = (this.getFootY());
         var spr2: HSprite = this.spr;
         var x: Float = spr2.x - Std.int(this.dir * this.sideWid * 0.5);
         spr2.x = x;
@@ -1343,11 +1343,11 @@ class Door extends en.Interactive {
         super.onActivate(by, longPress);
         if (!this.locked || this.tryToUnlock(by)) {
             this.locked = false;
-            var byPos: Float = (by.cx + by.xr) * 24.0;
-            this.open(((this.cx + this.xr) * 24.0 < byPos ? -1 : 1), null, null);
+            var byPos: Float = by.getFootX();
+            this.open((this.getFootX() < byPos ? -1 : 1), null, null);
         }
         if (this.locked) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 

@@ -140,7 +140,7 @@ class KingsFinger extends en.Mob {
             flag = false;
         }
         if (!flag) {
-            this._level.fx.electricCharge((this.cx + this.xr) * 24.0 + this.dir * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, 15373589, r);
+            this._level.fx.electricCharge(this.getFootX() + this.dir * 24, this.getCenterY() + 10.0, 15373589, r);
         }
     };
         atk.dynOnAttackAnim = () -> {
@@ -178,7 +178,7 @@ class KingsFinger extends en.Mob {
         var left: Int;
         this.setDepth(Const.DP_FOREGROUND);
         var aTarget2: Entity = this.aTarget;
-        var dx: Float = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf3.props.move, Float);
+        var dx: Float = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1)) * cast(inf3.props.move, Float);
         if (this.life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
@@ -235,7 +235,7 @@ class KingsFinger extends en.Mob {
         if (aTarget2 == null) {
             dir3 = this.dir;
         } else {
-            dir3 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            dir3 = ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1);
         }
         this.dir = dir3;
         var flag2: Bool;
@@ -243,7 +243,7 @@ class KingsFinger extends en.Mob {
             var pf: Platform = this.get_pf();
             var cx2: Int = this.cx;
             var aTarget3: Entity = this.aTarget;
-            flag2 = (-(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2) >= 5;
+            flag2 = (-(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1)) == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2) >= 5;
         } else {
             flag2 = false;
         }
@@ -269,11 +269,11 @@ class KingsFinger extends en.Mob {
         if (aTarget2 == null) {
             dir3 = this.dir;
         } else {
-            dir3 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            dir3 = ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1);
         }
         this.dir = dir3;
         var aTarget3: Entity = this.aTarget;
-        var dx: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.move, Float);
+        var dx: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1)) * cast(inf2.props.move, Float);
         var negHeight: Float = -cast(inf2.props.height, Float);
         if (this.life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
@@ -316,14 +316,14 @@ class KingsFinger extends en.Mob {
         while (e.hasNext()) {
             var e2: Entity = e.next();
             if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this) && !(e2.cy + e2.yr < scy - (cast(inf.props.height, Float) - 1.0)) && scy >= e2.cy) {
-                var value3: Float = (e2.cx + e2.xr) * 24.0 - scx * 24.0;
+                var value3: Float = e2.getFootX() - scx * 24.0;
                 if ((value3 < 0.0 ? -value3 : value3) <= 48.0 && !e2.cd.hasSetF("stompHit", cast(inf.props.effectCD, Float) * e2.cd.baseFps, false)) {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     a.addTag(7);
                     a.addTag(9);
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
-                        var dir: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (e2 == null ? this.dir : (e2.getFootX() < this.getFootX() ? -1 : 1));
                         e2.bump(dir * cast(inf.props.bump, Float), 0.3, null);
                     }
                     if (Std.is(e2, en.Hero)) {
@@ -427,9 +427,9 @@ class KingsFinger extends en.Mob {
                 if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this)) {
                     var dir: Int;
                     dir = this.dir;
-                    var dir3: Int = (e2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1));
+                    var dir3: Int = (e2 == null ? this.dir : (this.getFootX() > e2.getFootX() ? -1 : 1));
                     if (dir == dir3) {
-                        var dx: Float = (this.cx + this.xr) * 24.0 - (e2.cx + e2.xr) * 24.0;
+                        var dx: Float = this.getFootX() - e2.getFootX();
                         flag6 = (dx < 0.0 ? -dx : dx) <= 86.4;
                     } else {
                         flag6 = false;
@@ -462,7 +462,7 @@ class KingsFinger extends en.Mob {
                 }
             }
             var aTarget: Entity = this.aTarget;
-            var dir4: Int = (aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
+            var dir4: Int = (aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1));
             if (dir4 != this.dir) {
                 var cd4: tool.Cooldown = this.cd;
                 var frames: Float = cast(inf.props.stayDuration, Float) * this.cd.baseFps;

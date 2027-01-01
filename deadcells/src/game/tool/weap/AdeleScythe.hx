@@ -37,7 +37,7 @@ class AdeleScythe extends tool.Weapon {
         return;
     }
     var lvl: pr.Level = mob._level;
-    lvl.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_scytheGhost_spawn, (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, null, null, null);
+    lvl.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_scytheGhost_spawn, mob.getFootX(), mob.getCenterY(), null, null, null);
     var p: HSprite = Assets.fxWeapon.h_getAndPlay("FXghostTransformation", 1, true);
     p.setCenterRatio(0.5, 0.5);
     var anim: AnimManager = p.get_anim();
@@ -47,7 +47,7 @@ class AdeleScythe extends tool.Weapon {
     p.get_anim().killAfterPlay();
     var mobCellX: Float = mob.cx + mob.xr;
     p.x = mobCellX * 24.0;
-    var y: Float = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
+    var y: Float = mob.getCenterY();
     p.y = y;
     lvl.scroller.addChildAt(p, Const.DP_ROOM_BACK_FX);
     var sprData: SprData = new SprData();
@@ -61,7 +61,7 @@ class AdeleScythe extends tool.Weapon {
         var ghost: en.pet.AdeleScytheGhost = new en.pet.AdeleScytheGhost(lvl, mob.cx, mob.cy, tier, tier, lvl.game.hero, item, sprData);
         ghost.init();
         ghost.dir = mob.dir;
-        ghost.setPosPixel((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - 1.0);
+        ghost.setPosPixel(mob.getFootX(), mob.getFootY() - 1.0);
         ghost.set_sprAlpha(0.0);
         ghost.tw.createMs(ghost.sprAlpha, 0>0.85, 300.0);
         return;
@@ -155,7 +155,7 @@ class AdeleScythe extends tool.Weapon {
         }
         if (super.get_cycle() != 3 && _cycle == -1) {
             var owner: en.Hero = this.owner;
-            var dir: Int = (e == null ? owner.dir : ((e.cx + e.xr) * 24.0 < (owner.cx + owner.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (e == null ? owner.dir : (e.getFootX() < owner.getFootX() ? -1 : 1));
             var value: Float = dir * 0.15;
             if (e.life > 0 && !e.destroyed) {
                 var n: Int = (value > 0.0 ? 1 : -1);
@@ -218,18 +218,18 @@ class AdeleScythe extends tool.Weapon {
                             value = a.x;
                         } else {
                             var aRelativeTo: Entity = a.relativeTo;
-                            value = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
+                            value = aRelativeTo.getFootX() + a.x * a.relativeTo.dir;
                         }
                         var flag3: Bool;
-                        if (value >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= e.getFootX() - e.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (a.relativeTo == null) {
                                 value2 = a.x;
                             } else {
                                 var aRelativeTo2: Entity = a.relativeTo;
-                                value2 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value2 = aRelativeTo2.getFootX() + a.x * a.relativeTo.dir;
                             }
-                            flag3 = value2 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value2 < e.getFootX() + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -241,13 +241,13 @@ class AdeleScythe extends tool.Weapon {
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo3: Entity = a.relativeTo;
-                                    value3 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value3 = aRelativeTo3.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo4: Entity = a.relativeTo;
-                                    value3 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
+                                    value3 = aRelativeTo4.getCenterY() + a.y;
                                 }
                             }
-                            flag4 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag4 = value3 >= e.getCenterY() - e.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag4 = false;
                         }
@@ -258,13 +258,13 @@ class AdeleScythe extends tool.Weapon {
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo5: Entity = a.relativeTo;
-                                    value4 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value4 = aRelativeTo5.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo6: Entity = a.relativeTo;
-                                    value4 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
+                                    value4 = aRelativeTo6.getCenterY() + a.y;
                                 }
                             }
-                            flag2 = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value4 < e.getCenterY() + e.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -274,18 +274,18 @@ class AdeleScythe extends tool.Weapon {
                             value5 = a.x;
                         } else {
                             var aRelativeTo7: Entity = a.relativeTo;
-                            value5 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
+                            value5 = aRelativeTo7.getFootX() + a.x * a.relativeTo.dir;
                         }
                         var flag5: Bool;
-                        if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx * 0.5) {
+                        if (value5 >= e.getFootX() - e.radius - a.widPx * 0.5) {
                             var value6: Float;
                             if (a.relativeTo == null) {
                                 value6 = a.x;
                             } else {
                                 var aRelativeTo8: Entity = a.relativeTo;
-                                value6 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value6 = aRelativeTo8.getFootX() + a.x * a.relativeTo.dir;
                             }
-                            flag5 = value6 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
+                            flag5 = value6 < e.getFootX() + e.radius + a.widPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -297,13 +297,13 @@ class AdeleScythe extends tool.Weapon {
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo9: Entity = a.relativeTo;
-                                    value7 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value7 = aRelativeTo9.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo10: Entity = a.relativeTo;
-                                    value7 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
+                                    value7 = aRelativeTo10.getCenterY() + a.y;
                                 }
                             }
-                            flag6 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.heiPx * 0.5;
+                            flag6 = value7 >= e.getCenterY() - e.hei * 0.5 - a.heiPx * 0.5;
                         } else {
                             flag6 = false;
                         }
@@ -314,13 +314,13 @@ class AdeleScythe extends tool.Weapon {
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo11: Entity = a.relativeTo;
-                                    value8 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value8 = aRelativeTo11.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo12: Entity = a.relativeTo;
-                                    value8 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
+                                    value8 = aRelativeTo12.getCenterY() + a.y;
                                 }
                             }
-                            flag2 = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.heiPx * 0.5;
+                            flag2 = value8 < e.getCenterY() + e.hei * 0.5 + a.heiPx * 0.5;
                         } else {
                             flag2 = false;
                         }
@@ -332,7 +332,7 @@ class AdeleScythe extends tool.Weapon {
                             value9 = a.x;
                         } else {
                             var aRelativeTo13: Entity = a.relativeTo;
-                            value9 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
+                            value9 = aRelativeTo13.getFootX() + a.x * a.relativeTo.dir;
                         }
                         var value10: Float;
                         if (a.relativeTo == null) {
@@ -340,14 +340,14 @@ class AdeleScythe extends tool.Weapon {
                         } else {
                             if (a.relativeTo.affects[0].length > 0) {
                                 var aRelativeTo14: Entity = a.relativeTo;
-                                value10 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                value10 = aRelativeTo14.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                             } else {
                                 var aRelativeTo15: Entity = a.relativeTo;
-                                value10 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
+                                value10 = aRelativeTo15.getCenterY() + a.y;
                             }
                         }
-                        var eX: Float = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var eX: Float = e.getFootX();
+                        var eCenterY: Float = e.getCenterY();
                         flag2 = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
@@ -355,18 +355,18 @@ class AdeleScythe extends tool.Weapon {
                             value13 = a.x;
                         } else {
                             var aRelativeTo16: Entity = a.relativeTo;
-                            value13 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
+                            value13 = aRelativeTo16.getFootX() + a.x * a.relativeTo.dir;
                         }
                         var flag7: Bool;
-                        if ((e.cx + e.xr) * 24.0 >= value13 - a.widPx * 0.5 - e.radius * 0.75) {
+                        if (e.getFootX() >= value13 - a.widPx * 0.5 - e.radius * 0.75) {
                             var value14: Float;
                             if (a.relativeTo == null) {
                                 value14 = a.x;
                             } else {
                                 var aRelativeTo17: Entity = a.relativeTo;
-                                value14 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value14 = aRelativeTo17.getFootX() + a.x * a.relativeTo.dir;
                             }
-                            flag7 = (e.cx + e.xr) * 24.0 < value14 + a.widPx * 0.5 + e.radius * 0.75;
+                            flag7 = e.getFootX() < value14 + a.widPx * 0.5 + e.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -378,13 +378,13 @@ class AdeleScythe extends tool.Weapon {
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo18: Entity = a.relativeTo;
-                                    value15 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value15 = aRelativeTo18.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo19: Entity = a.relativeTo;
-                                    value15 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
+                                    value15 = aRelativeTo19.getCenterY() + a.y;
                                 }
                             }
-                            flag9 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - a.heiPx * 0.5 - e.radius * 0.75;
+                            flag9 = e.getCenterY() >= value15 - a.heiPx * 0.5 - e.radius * 0.75;
                         } else {
                             flag9 = false;
                         }
@@ -395,13 +395,13 @@ class AdeleScythe extends tool.Weapon {
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo20: Entity = a.relativeTo;
-                                    value16 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value16 = aRelativeTo20.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo21: Entity = a.relativeTo;
-                                    value16 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
+                                    value16 = aRelativeTo21.getCenterY() + a.y;
                                 }
                             }
-                            flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + a.heiPx * 0.5 + e.radius * 0.75;
+                            flag2 = e.getCenterY() < value16 + a.heiPx * 0.5 + e.radius * 0.75;
                         } else {
                             flag2 = false;
                         }

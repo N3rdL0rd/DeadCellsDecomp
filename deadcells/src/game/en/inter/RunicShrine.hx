@@ -430,11 +430,11 @@ class RunicShrine extends en.Interactive {
             icon5.rotation = rotation;
         }
         if (this.item != null && !this.cd.hasSetS("fx", 0.06, false) && !this.isSealed) {
-            this._level.fx.upgradeShrine((this.cx + this.xr) * 24.0 + 2.0, (this.cy + this.yr) * 24.0 - 26.400000000000002 + 2.0, this.getColor());
+            this._level.fx.upgradeShrine(this.getFootX() + 2.0, this.getFootY() - 26.400000000000002 + 2.0, this.getColor());
         }
         var glowingCells: HSprite = this.glowingCells;
-        glowingCells.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + (this.neededRunes > 3 ? 1 : 0);
-        glowingCells.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - (this.neededRunes > 3 ? 41 : 43);
+        glowingCells.x = (this.spr != null ? this.spr.x : this.getFootX()) + (this.neededRunes > 3 ? 1 : 0);
+        glowingCells.y = (this.spr != null ? this.spr.y : this.getFootY()) - (this.neededRunes > 3 ? 41 : 43);
         var value: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.glowingCells.alpha = 0.8 + value;
     }

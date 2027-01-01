@@ -148,12 +148,12 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         var item3: tool.InventItem = this.item;
         var echoGr: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(parent, item2, cast(item3.getItemData().props.duration, Float));
         echoGr.init();
-        echoGr.setPosPixel((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0);
+        echoGr.setPosPixel(e.getFootX(), e.getFootY());
         echoGr.throwFree(0.0, -(0.4 + Math.random() * 0.29999999999999993));
         return;
     };
             }
         }
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, 48.0, 1.5, 1.5, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 7625956, 48.0, 1.5, 1.5, null);
     }
 }

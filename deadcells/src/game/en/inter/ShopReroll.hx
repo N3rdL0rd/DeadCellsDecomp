@@ -77,8 +77,8 @@ class ShopReroll extends en.Interactive {
         super.postUpdate();
         {
             var icon: h2d.Bitmap = this.icon;
-            icon.x = (this.cx + this.xr) * 24.0;
-            icon.y = (this.cy + this.yr) * 24.0 - 55.0;
+            icon.x = this.getFootX();
+            icon.y = this.getFootY() - 55.0;
         }
         this.icon.set_visible(this.visible);
         if (this.visible && Std.int(cast 0) > 0 && !this.permanentLT.visible) {
@@ -115,7 +115,7 @@ class ShopReroll extends en.Interactive {
         }
         if (this._level.game.data.money < Std.int(cast 0)) {
             super.popError(Lang.t._("Pas assez d'or !"), null);
-            this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 2);
+            this._level.fx.refusal(this.getFootX(), this.getCenterY(), cast 2);
             return;
         }
         if (Std.int(cast 0) > 0) {
@@ -242,7 +242,7 @@ class ShopReroll extends en.Interactive {
     }
 
     public function destroyWithFx(): Void {
-        this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 8625594, 12428917, null);
+        this._level.fx.jarExplosion(this.getFootX(), this.getCenterY(), 8625594, 12428917, null);
         super.destroy();
     }
 

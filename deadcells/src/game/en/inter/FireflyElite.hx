@@ -44,17 +44,17 @@ class FireflyElite extends en.Interactive {
         super.disableAllPhysics();
         this.parentMob = m;
         super.set_team(this._level.teamMob);
-        this.tx = (this.cx + this.xr) * 24.0;
-        this.ty = (this.cy + this.yr) * 24.0;
+        this.tx = this.getFootX();
+        this.ty = this.getFootY();
         this.isAlwaysUpdated = true;
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function initGfx(): Void {
@@ -76,7 +76,7 @@ class FireflyElite extends en.Interactive {
         if (parentMobATarget == null) {
             shootAng = 0.0;
         } else {
-            shootAng = Math.atan2((parentMobATarget.cy + parentMobATarget.yr) * 24.0 - parentMobATarget.hei * 0.5 - this.get_shootY(), (parentMobATarget.cx + parentMobATarget.xr) * 24.0 - this.get_shootX());
+            shootAng = Math.atan2(parentMobATarget.getCenterY() - this.get_shootY(), parentMobATarget.getFootX() - this.get_shootX());
         }
         this.shootAng = shootAng;
         var t: Float = this.skillInf.charge;
@@ -101,7 +101,7 @@ class FireflyElite extends en.Interactive {
         spr4.y = y;
         if (!this.cd.hasSetS("shieldFx", 0.03, false)) {
             var fx2: Fx = this._level.fx;
-            fx2.subTeleporter(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.color);
+            fx2.subTeleporter(((this.spr != null ? this.spr.x : this.getFootX())), ((this.spr != null ? this.spr.y : this.getFootY())), this.color);
         }
     }
 
@@ -151,7 +151,7 @@ class FireflyElite extends en.Interactive {
             if (this.parentMob != null && this.parentMob.aTarget != null) {
                 this.shootAng += {
                                 var parentMobATarget4: Entity = this.parentMob.aTarget;
-                var ang: Float = (parentMobATarget4 == null ? 0.0 : Math.atan2((parentMobATarget4.cy + parentMobATarget4.yr) * 24.0 - parentMobATarget4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parentMobATarget4.cx + parentMobATarget4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                var ang: Float = (parentMobATarget4 == null ? 0.0 : Math.atan2(parentMobATarget4.getCenterY() - this.getCenterY(), parentMobATarget4.getFootX() - this.getFootX()));
                 var shootAng: Float = this.shootAng;
                 var ang2: Float = ang;
                 while (ang2 < -3.141592653589793) {
@@ -182,13 +182,11 @@ class FireflyElite extends en.Interactive {
             if (ownerAtRange) {
                 var parentMob3: en.Mob = this.parentMob;
                 var parentMobATarget5: Entity = this.parentMob.aTarget;
-                var dir: Int = (parentMobATarget5 == null ? parentMob3.dir : ((parentMob3.cx + parentMob3.xr) * 24.0 > (parentMobATarget5.cx + parentMobATarget5.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (parentMobATarget5 == null ? parentMob3.dir : (parentMob3.getFootX() > parentMobATarget5.getFootX() ? -1 : 1));
                 a = -1.57 - dir * 0.7;
                 var d: Float = cast(this.skillInf.props.distance, Float) * 24.0;
-                var parentMobATarget: Entity = this.parentMob.aTarget;
-                this.tx = (parentMobATarget.cx + parentMobATarget.xr) * 24.0 + Math.cos(a) * d;
-                var parentMobATarget2: Entity = this.parentMob.aTarget;
-                this.ty = (parentMobATarget2.cy + parentMobATarget2.yr) * 24.0 - parentMobATarget2.hei * 0.5 + Math.sin(a) * d;
+                this.tx = this.parentMob.aTarget.getFootX() + Math.cos(a) * d;
+                this.ty = this.parentMob.aTarget.getCenterY() + Math.sin(a) * d;
             } else {
                 this.tx = this.parent.get_headX();
                 this.ty = this.parent.get_headY() - 20.0;
@@ -197,10 +195,10 @@ class FireflyElite extends en.Interactive {
         if (this.shootCount <= 0 && !(0.0 < this.shoot.chargeF)) {
             var tx2: Float = this.tx;
             var ty2: Float = this.ty;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             if (Math.sqrt((xPx - tx2) * (xPx - tx2) + (centerY - ty2) * (centerY - ty2)) >= 20.0) {
-                a = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
+                a = Math.atan2(this.ty - this.getFootY(), this.tx - this.getFootX());
                 this.dx += Math.cos(a) * cast(this.skillInf.props.speed, Float);
                 this.dy += Math.sin(a) * cast(this.skillInf.props.speed, Float);
             } else {
@@ -219,8 +217,8 @@ class FireflyElite extends en.Interactive {
             }
             var tx3: Float = this.tx;
             var ty3: Float = this.ty;
-            var xPx2: Float = (this.cx + this.xr) * 24.0;
-            var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx2: Float = this.getFootX();
+            var centerY2: Float = this.getCenterY();
             var flag2: Bool;
             if (Math.sqrt((xPx2 - tx3) * (xPx2 - tx3) + (centerY2 - ty3) * (centerY2 - ty3)) <= 40.0 && ownerAtRange) {
                 var parentMobATarget6: Entity = this.parentMob.aTarget;

@@ -26,7 +26,7 @@ class ExitLevelBarque extends GameCinematic {
             }
             hero.collisionMode = CollisionMode.IgnoreWalls;
             hero._level.viewport.track(barqueExit, null);
-            this.heroWalkUntil(hero, (barqueExit.cx + barqueExit.xr) * 24.0 + barqueExit.dir * 2 * 24, -barqueExit.dir, () -> this.cm.signal(null));
+            this.heroWalkUntil(hero, barqueExit.getFootX() + barqueExit.dir * 2 * 24, -barqueExit.dir, () -> this.cm.signal(null));
             end;
             hero.setDepth(Const.DP_FOREGROUND_BG);
             hero._level.viewport.stopTracking();

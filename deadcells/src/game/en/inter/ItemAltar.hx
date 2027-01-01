@@ -220,13 +220,13 @@ class ItemAltar extends en.Interactive {
         var aLink: HSprite = a.link;
         aLink.posChanged = true;
         aLinkGlow.posChanged = true;
-        var value: Float = (a.cx + a.xr) * 24.0 + (b.cx + b.xr) * 24.0;
+        var value: Float = a.getFootX() + b.getFootX();
         @:bypassAccessor aLinkGlow.x = @:bypassAccessor aLink.x = value * 0.5;
         var aLinkGlow2: HSprite = a.linkGlow;
         var aLink2: HSprite = a.link;
         aLink2.posChanged = true;
         aLinkGlow2.posChanged = true;
-        var value2: Float = (a.cy + a.yr) * 24.0 - a.hei * 0.5 + ((b.cy + b.yr) * 24.0 - b.hei * 0.5);
+        var value2: Float = a.getCenterY() + b.getCenterY();
         @:bypassAccessor aLinkGlow2.y = @:bypassAccessor aLink2.y = value2 * 0.5 - 6.0;
         var levelMap: LevelMap = this.getLevelMap();
         var n3: Null<Int> = 3;
@@ -345,7 +345,7 @@ class ItemAltar extends en.Interactive {
         if (lp) {
             if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
                 this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
-                this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                this._level.fx.itemSold(this.getFootX(), this.getCenterY());
                 var _createMoney: ((Int) -> Void) = (v) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
         e.allocateTo(by);
@@ -582,7 +582,7 @@ class ItemAltar extends en.Interactive {
         super.postUpdate();
         if (this.icon != null) {
             var icon2: Icon = this.icon;
-            icon2.x = (this.cx + this.xr) * 24.0;
+            icon2.x = this.getFootX();
             var icon3: Icon = this.icon;
             var y: Float = super.get_headY() - 8.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * 3.0;
             icon3.y = y;

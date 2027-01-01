@@ -31,12 +31,12 @@ class AlucardDeath extends GameCinematic {
                     dir = npc.dir;
                 } else {
                     var npcCellX: Float = npc.cx + npc.xr;
-                    dir = ((hero.cx + hero.xr) * 24.0 < npcCellX * 24.0 ? -1 : 1);
+                    dir = (hero.getFootX() < npcCellX * 24.0 ? -1 : 1);
                 }
                 npc.dir = dir;
             };
-            pr.Game.ME.curLevel.tw.createMs(npc.spr.x, basePosX>(npc.cx + npc.xr) * 24.0, TType.TBurnIn, 2000);
-            pr.Game.ME.curLevel.tw.createMs(npc.spr.y, basePosY>(npc.cy + npc.yr) * 24.0, TType.TBurnIn, 2000);
+            pr.Game.ME.curLevel.tw.createMs(npc.spr.x, basePosX>npc.getFootX(), TType.TBurnIn, 2000);
+            pr.Game.ME.curLevel.tw.createMs(npc.spr.y, basePosY>npc.getFootY(), TType.TBurnIn, 2000);
             2000;
             npc.spr.get_anim().play("alucardMorphBat", null, null).reverse().setSpeed(0.4).onEnd(() -> this.cm.signal("next"));
             end("next");
@@ -44,7 +44,7 @@ class AlucardDeath extends GameCinematic {
             end("next1");
             npc.spr.get_anim().play("alucardCoffinTP", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next2"));
             pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);
-            pr.Game.ME.curLevel.fx.landHeavy((npc.cx + npc.xr) * 24.0, (npc.cy + npc.yr) * 24.0, null, null);
+            pr.Game.ME.curLevel.fx.landHeavy(npc.getFootX(), npc.getFootY(), null, null);
             end("next2");
             npc.spr.get_anim().stopWithStateAnims();
             npc.hei = 60.0;

@@ -17,7 +17,7 @@ class MeetCollector extends GameCinematic {
         this.onSkip = this.onComplete;
         this.disableShowHUD = true;
         this.cm.create({
-            this.heroWalkUntil(hero, (coll.cx + coll.xr) * 24.0 - 48.0, 1, () -> this.cm.signal("walk"));
+            this.heroWalkUntil(hero, coll.getFootX() - 48.0, 1, () -> this.cm.signal("walk"));
             coll.lookAt(hero);
             end("walk");
             500;

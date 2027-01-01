@@ -54,8 +54,8 @@ class Merman extends en.mob.Archer {
                     var b: en.bu.FireBall = new en.bu.FireBall(this, a, ang, 0.5);
                     b.init();
                     var diffHeight: Float = i * 22 - (this.elite ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
-                    b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
-                    this._level.fx.mermanFireBall((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, 11 * 2.0, b);
+                    b.setPosPixel(b.getFootX(), b.getCenterY() + diffHeight);
+                    this._level.fx.mermanFireBall(b.getFootX(), b.getCenterY(), this.dir, 11 * 2.0, b);
                     b.maxDist = Const.value0("ShootRange") * 2.0 * 24.0;
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 0.5;

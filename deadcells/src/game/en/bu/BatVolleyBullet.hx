@@ -92,7 +92,7 @@ class BatVolleyBullet extends en.Bullet {
     public override function onStep(): Void {
         var self = this;
         var levelMap: LevelMap = this.getLevelMap();
-        var x: Float = this.spr == null ? (this.cx + this.xr) * 24.0 : this.spr.x;
+        var x: Float = this.spr == null ? this.getFootX() : this.spr.x;
         var nextX: Int = Std.int((x + this.dir * 15) / 24.0);
         var hasCollOnNextSpot: Bool = levelMap.hasColl(nextX, this.cy);
         if (hasCollOnNextSpot && !this.destroyed) {

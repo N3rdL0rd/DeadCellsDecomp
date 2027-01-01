@@ -221,8 +221,7 @@ class HiddenTrigger extends en.Interactive {
                                             var fx2: Fx = this._level.fx;
                                             var gameHero: en.Hero = this._level.game.hero;
                                             var hei: Float = (gameHero.cx+gameHero.xr)*24.0;
-                                            var gameHero2: en.Hero = this._level.game.hero;
-                                            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+                                            var gameHeroCenterY: Float = this._level.game.hero.getCenterY();
                                             var random: Float = Math.random();
                                             var rand: Null<Float> = 0.4 + Math.random() * 0.19999999999999996;
                                             var value6: Null<Float> = 1.0;
@@ -1676,7 +1675,7 @@ class HiddenTrigger extends en.Interactive {
         var defaultCheck: Bool = true;
         if (this.genericEventId != null && this.genericEventId == "bankElevatorFailsafe") {
             for (e in this._level.getEntities(en.inter.ItemDrop)) {
-                if ((e.cx + e.xr) * 24.0 >= this.r.x && (e.cx + e.xr) * 24.0 < this.r.x + this.r.w && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= this.r.y && this.r.y + this.r.h >= (e.cy + e.yr) * 24.0 - e.hei * 0.5) {
+                if (e.getFootX() >= this.r.x && e.getFootX() < this.r.x + this.r.w && e.getCenterY() >= this.r.y && this.r.y + this.r.h >= e.getCenterY()) {
                     this.trigger(e);
                 }
             }
@@ -1684,12 +1683,12 @@ class HiddenTrigger extends en.Interactive {
         }
         if (defaultCheck) {
             for (e in this._team.members) {
-                if ((e.cx + e.xr) * 24.0 >= this.r.x && (e.cx + e.xr) * 24.0 < this.r.x + this.r.w && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= this.r.y && this.r.y + this.r.h >= (e.cy + e.yr) * 24.0 - e.hei * 0.5) {
+                if (e.getFootX() >= this.r.x && e.getFootX() < this.r.x + this.r.w && e.getCenterY() >= this.r.y && this.r.y + this.r.h >= e.getCenterY()) {
                     this.trigger(e);
                 }
             }
             for (e in this._level.getEntities(en.Homunculus)) {
-                if ((e.cx + e.xr) * 24.0 >= this.r.x && (e.cx + e.xr) * 24.0 < this.r.x + this.r.w && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= this.r.y && this.r.y + this.r.h >= (e.cy + e.yr) * 24.0 - e.hei * 0.5) {
+                if (e.getFootX() >= this.r.x && e.getFootX() < this.r.x + this.r.w && e.getCenterY() >= this.r.y && this.r.y + this.r.h >= e.getCenterY()) {
                     this.trigger(e);
                 }
             }

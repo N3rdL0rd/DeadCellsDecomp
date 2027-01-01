@@ -59,7 +59,7 @@ class ScoringGuy extends en.inter.Npc {
     };
             gc.cm.create({
                 this._level.viewport.track(this, null);
-                gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.6, -this.dir, (null : (Void -> Void)));
+                gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2.6, -this.dir, (null : (Void -> Void)));
                 end("walk");
                 this.say(Lang.t._("Alors comme ça, on est venu chercher un peu de challenge ?"), null, null, null);
                 end;

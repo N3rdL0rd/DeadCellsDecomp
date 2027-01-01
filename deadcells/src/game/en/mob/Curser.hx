@@ -22,11 +22,11 @@ class Curser extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 50;
+        return this.getFootX() + this.dir * 50;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 44.0;
+        return this.getFootY() - 44.0;
     }
 
     public override function initGfx(): Void {

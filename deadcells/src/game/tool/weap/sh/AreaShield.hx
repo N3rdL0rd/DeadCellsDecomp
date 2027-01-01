@@ -23,9 +23,7 @@ class AreaShield extends tool.weap.BaseShield {
 
     public function areaEffect(excluded: Entity, crit: Bool): Void {
         var pickLimit: Null<Int> = null;
-        var owner2: en.Hero = this.owner;
-        var owner3: en.Hero = this.owner;
-        this.owner._level.fx.radiusExplosion((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, cast(super.get_curSkillInf().props.range, Float), 33023);
+        this.owner._level.fx.radiusExplosion(this.owner.getFootX(), this.owner.getCenterY(), cast(super.get_curSkillInf().props.range, Float), 33023);
         var areaEffectHasKilled: Bool = false;
         var owner4: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
@@ -170,7 +168,7 @@ class AreaShield extends tool.weap.BaseShield {
             var e: Entity = sourceAtk.source;
             var d: Float = e.distToCeilCase(null);
             if (d <= 16.0) {
-                this.owner._level.fx.ceilLightningBolt((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - d * 24.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, 0.5 + Math.random() * 0.5, 33023, 8214950, 0.66, true, null);
+                this.owner._level.fx.ceilLightningBolt(e.getFootX(), e.getFootY() - d * 24.0, e.getFootX(), e.getFootY(), 0.5 + Math.random() * 0.5, 33023, 8214950, 0.66, true, null);
             }
         }
         var source: Entity = (sourceAtk != null && (sourceAtk.hasTag(18) || sourceAtk.source != null && sourceAtk.carrier == null && !sourceAtk.hasTag(14) && !sourceAtk.hasTag(29)) ? sourceAtk.source : null);

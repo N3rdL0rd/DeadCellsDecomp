@@ -152,10 +152,10 @@ class TailorDaughter extends en.inter.Npc {
     public function openHeadSelectUI(): Void {
         if (!this.cd.hasSetS("lockUI", 1.5, false)) {
             this._level.viewport.tweenZoom(1.25, 250.0);
-            this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
+            this._level.viewport.showFocus(this.getFootX(), this.getCenterY() - 120.0);
             var viewport3: Viewport = this._level.viewport;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
+            var xPx: Float = this.getFootX();
+            var y: Float = this.getCenterY() - 120.0;
             viewport3.tw.createMs(viewport3.realX, xPx, 500.0);
             viewport3.tw.createMs(viewport3.realY, y, 500.0);
             var cd2: Cooldown = viewport3.cd;

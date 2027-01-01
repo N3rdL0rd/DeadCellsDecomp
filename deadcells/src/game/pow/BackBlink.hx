@@ -128,11 +128,11 @@ class BackBlink extends Power {
         });
         dh.score(function(element1) {
             var trSelf = this.owner;
-            return trSelf.dir == (element1 == null ? trSelf.dir : ((trSelf.cx + trSelf.xr) * 24.0 > (element1.cx + element1.xr) * 24.0 ? -1 : 1)) ? 2.0 : 0.0;
+            return trSelf.dir == (element1 == null ? trSelf.dir : (trSelf.getFootX() > element1.getFootX() ? -1 : 1)) ? 2.0 : 0.0;
         });
         dh.score(function(element2) {
             var trSelf = this.owner;
-            return element2.dir == (trSelf == null ? element2.dir : ((element2.cx + element2.xr) * 24.0 > (trSelf.cx + trSelf.xr) * 24.0 ? -1 : 1)) ? 1.0 : 0.0;
+            return element2.dir == (trSelf == null ? element2.dir : (element2.getFootX() > trSelf.getFootX() ? -1 : 1)) ? 1.0 : 0.0;
         });
         dh.score(function(element3) {
             distance = element3.getLifeRatio();
@@ -183,7 +183,7 @@ class BackBlink extends Power {
             (cast this.owner : en.Hero).cancelVelocities();
             var posDir: Int = -e.dir;
             var owner9: Entity = this.owner;
-            var from: tool.FPoint = new tool.FPoint((owner9.cx + owner9.xr) * 24.0, (owner9.cy + owner9.yr) * 24.0 - owner9.hei * 0.5);
+            var from: tool.FPoint = new tool.FPoint(owner9.getFootX(), owner9.getCenterY());
             var tcx: Int = e.cx;
             this.owner.disableRepellingForS(0.4, null);
             (cast this.owner : en.Hero).safeTpTo(e.cx + posDir * Math.floor(e.radius / 24.0), e.cy, (posDir == 1 ? 0.95 : 0.05), e.yr, false);
@@ -241,7 +241,7 @@ class BackBlink extends Power {
             }
             var owner10: Entity = this.owner;
             var owner2: Entity = this.owner;
-            var dir3: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (e == null ? owner2.dir : (e.getFootX() < owner2.getFootX() ? -1 : 1));
             owner10.dir = dir3;
             Boot.ME.slowMo(0.18, 0.1, null, null);
             var owner11: Entity = this.owner;
@@ -290,9 +290,7 @@ class BackBlink extends Power {
                     other2.setAffectS(25, 2.0);
                 }
             }
-            var owner12: Entity = this.owner;
-            var owner13: Entity = this.owner;
-            this.owner._level.fx.shadowStep(from.x, from.y, (owner12.cx + owner12.xr) * 24.0, (owner13.cy + owner13.yr) * 24.0 - owner13.hei * 0.5, 11258065);
+            this.owner._level.fx.shadowStep(from.x, from.y, this.owner.getFootX(), this.owner.getCenterY(), 11258065);
             if (e._infos == null) {
                 e._infos = Data.mob.byId.get(e.type);
             }
@@ -312,13 +310,11 @@ class BackBlink extends Power {
                 flag3 = false;
             }
             if (!flag3) {
-                var owner14: Entity = this.owner;
-                var owner15: Entity = this.owner;
-                this.owner._level.fx.smokeBomb((owner14.cx + owner14.xr) * 24.0, (owner15.cy + owner15.yr) * 24.0 - owner15.hei * 0.5, 48.0, 13319224, null, null);
+                this.owner._level.fx.smokeBomb(this.owner.getFootX(), this.owner.getCenterY(), 48.0, 13319224, null, null);
             }
             var oCd2: tool.Cooldown = o.cd;
             oCd2.setF("activeSkillFailed", 0.2 * o.cd.baseFps, false);
         }
-        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_phaser, (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_phaser, o.getFootX(), o.getCenterY(), 0.8, null, null);
     }
 }

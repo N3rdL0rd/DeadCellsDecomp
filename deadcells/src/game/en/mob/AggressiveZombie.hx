@@ -84,7 +84,7 @@ class AggressiveZombie extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", this.getFootX(), this.getFootY(), this.dir, cast 1, atk.getCastSpeed(), null);
         };
         atk.dynOnExecute = (this_) -> {
         var absDiff: Float;
@@ -142,7 +142,7 @@ class AggressiveZombie extends en.Mob {
         return;
     };
         atk1.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxAgressiveZombieAtkB/fxAgressiveZombieAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkB/fxAgressiveZombieAtkB", this.getFootX(), this.getFootY(), this.dir, cast 1, atk1.getCastSpeed(), null);
         };
         atk1.dynOnExecute = (inf) -> {
         var absDiff: Float;
@@ -200,7 +200,7 @@ class AggressiveZombie extends en.Mob {
         return;
     };
         atk2.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", (this.cx + this.xr) * 24.0 + this.dir * 20, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", this.getFootX() + this.dir * 20, this.getFootY(), this.dir, cast 1, atk2.getCastSpeed(), null);
         };
         atk2.dynOnExecute = (inf) -> {
         var absDiff: Float;
@@ -261,7 +261,7 @@ class AggressiveZombie extends en.Mob {
         return;
     };
         atk3.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxAgressiveZombieAtkC/fxAgressiveZombieAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkC/fxAgressiveZombieAtkC", this.getFootX(), this.getFootY(), this.dir, cast 1, atk3.getCastSpeed(), null);
         };
         atk3.dynOnExecute = (inf) -> {
         var left: Float;
@@ -288,7 +288,7 @@ class AggressiveZombie extends en.Mob {
             }
         }
         this._level.viewport.shakeS(0.0, 0.6, 0.5);
-        this._level.fx.landHeavy((this.cx + this.xr) * 24.0 + this.dir * 85, (this.cy + this.yr) * 24.0, null, null);
+        this._level.fx.landHeavy(this.getFootX() + this.dir * 85, this.getFootY(), null, null);
         atk3.playHitSfx(null, null);
         this.cd.setF("swapLock", inf3.lockAiAfter * this.cd.baseFps, false);
         return;
@@ -310,8 +310,8 @@ class AggressiveZombie extends en.Mob {
         atk4.dynOnExecute = (inf) -> {
         this.resetQueuedOldSkill();
         this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
-        this._level.fx.jumpFrom((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 16711680);
-        var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 0.5, cast 1, false);
+        this._level.fx.jumpFrom(this.getFootX(), this.getFootY(), this.dir, 16711680);
+        var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", this.getFootX(), this.getFootY(), 1, 0.5, cast 1, false);
         fx.a = 0.4;
         var fxT: h2d.Tile = fx.t;
         fxT.dx = -Std.int(0.5 * fxT.width);
@@ -338,15 +338,15 @@ class AggressiveZombie extends en.Mob {
         this.swapSkill = s;
         s.setTimers(inf5.charge, inf5.coolDown, inf5.lockAiAfter);
         s.dynOnExecute = (inf) -> {
-        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 2654423);
+        this._level.fx.chargeStarFree(this.getFootX(), this.getCenterY(), 0.5, 2654423);
         if (!this.moveBlocked()) {
-            this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast(s.data, Int) + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 2654423);
+            this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), (cast(s.data, Int) + 0.5) * 24.0, this.getCenterY(), 2654423);
             this.cancelVelocities();
             this.get_mvWalk().hJump((cast(s.data, Int) : Int) - this.cx, 0.33, cast(inf5.props.speed, Float), false);
             this.disableRepellingForS(cast(inf5.props.duration, Float), true);
             this.setAffectS(5, cast(inf5.props.duration, Float));
             var aTarget: Entity = this.aTarget;
-            this.dir = -(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
+            this.dir = -(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1));
             this.cd.setF("swapping", cast(inf5.props.duration, Float) * this.cd.baseFps, false);
             this.aTarget.cd.setF("suspendAutoAim", 1.5 * this.aTarget.cd.baseFps, false);
             atk5.playReleaseSfx(null, null);
@@ -412,8 +412,8 @@ class AggressiveZombie extends en.Mob {
             this._level.fx.tailLine(this, 16711680, 0.7, 3.0, null);
         }
         if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && this.spr.frame == en.mob.AggressiveZombie.METAL_LEG_HIT_FRAME) {
-            this._level.fx.metalOnGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1711940, 11376235);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_broadsword, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.6, null, null);
+            this._level.fx.metalOnGround(this.getFootX(), this.getFootY(), 1711940, 11376235);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_broadsword, this.getFootX(), this.getFootY(), 0.6, null, null);
             var hero2: en.Hero = pr.Game.ME.hero;
             var flag3: Bool = hero2.isOnGround();
             var inRange: Bool;
@@ -504,7 +504,7 @@ class AggressiveZombie extends en.Mob {
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         if (super.distToGroundCase() <= 1.5) {
             super.getOldSkill("jump").playHitSfx(null, null);
-            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, null, null);
+            this._level.fx.landHeavy(this.getFootX(), (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, null, null);
         }
     }
 
@@ -547,18 +547,18 @@ class AggressiveZombie extends en.Mob {
                                     rpHit0Var17 = jumpHit.x;
                                 } else {
                                     var rpHit0Relativeto2: Entity = jumpHit.relativeTo;
-                                    rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                    rpHit0Var17 = rpHit0Relativeto2.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var22: Bool;
-                                if (rpHit0Var17 >= (e.cx + e.xr) * 24.0 - e.radius - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (rpHit0Var17 >= e.getFootX() - e.radius - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var rpHit0Var64: Float;
                                     if (jumpHit.relativeTo == null) {
                                         rpHit0Var64 = jumpHit.x;
                                     } else {
                                         var rpHit0Relativeto3: Entity = jumpHit.relativeTo;
-                                        rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                        rpHit0Var64 = rpHit0Relativeto3.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                     }
-                                    rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var22 = rpHit0Var64 < e.getFootX() + e.radius + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var22 = false;
                                 }
@@ -570,13 +570,13 @@ class AggressiveZombie extends en.Mob {
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto4: Entity = jumpHit.relativeTo;
-                                            rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var95 = rpHit0Relativeto4.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
                                             var rpHit0Relativeto5: Entity = jumpHit.relativeTo;
-                                            rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var95 = rpHit0Relativeto5.getCenterY() + jumpHit.y;
                                         }
                                     }
-                                    rpHit0Var26 = rpHit0Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var26 = rpHit0Var95 >= e.getCenterY() - e.hei * 0.5 - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var26 = false;
                                 }
@@ -587,13 +587,13 @@ class AggressiveZombie extends en.Mob {
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto6: Entity = jumpHit.relativeTo;
-                                            rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var153 = rpHit0Relativeto6.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
                                             var rpHit0Relativeto7: Entity = jumpHit.relativeTo;
-                                            rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var153 = rpHit0Relativeto7.getCenterY() + jumpHit.y;
                                         }
                                     }
-                                    flag = rpHit0Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag = rpHit0Var153 < e.getCenterY() + e.hei * 0.5 + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -603,18 +603,18 @@ class AggressiveZombie extends en.Mob {
                                     rpHit0Var215 = jumpHit.x;
                                 } else {
                                     var rpHit0Relativeto8: Entity = jumpHit.relativeTo;
-                                    rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                    rpHit0Var215 = rpHit0Relativeto8.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var266: Bool;
-                                if (rpHit0Var215 >= (e.cx + e.xr) * 24.0 - e.radius - jumpHit.widPx * 0.5) {
+                                if (rpHit0Var215 >= e.getFootX() - e.radius - jumpHit.widPx * 0.5) {
                                     var rpHit0Var241: Float;
                                     if (jumpHit.relativeTo == null) {
                                         rpHit0Var241 = jumpHit.x;
                                     } else {
                                         var rpHit0Relativeto9: Entity = jumpHit.relativeTo;
-                                        rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                        rpHit0Var241 = rpHit0Relativeto9.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                     }
-                                    rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + jumpHit.widPx * 0.5;
+                                    rpHit0Var266 = rpHit0Var241 < e.getFootX() + e.radius + jumpHit.widPx * 0.5;
                                 } else {
                                     rpHit0Var266 = false;
                                 }
@@ -626,13 +626,13 @@ class AggressiveZombie extends en.Mob {
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto10: Entity = jumpHit.relativeTo;
-                                            rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var268 = rpHit0Relativeto10.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
                                             var rpHit0Relativeto11: Entity = jumpHit.relativeTo;
-                                            rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var268 = rpHit0Relativeto11.getCenterY() + jumpHit.y;
                                         }
                                     }
-                                    rpHit0Var321 = rpHit0Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - jumpHit.heiPx * 0.5;
+                                    rpHit0Var321 = rpHit0Var268 >= e.getCenterY() - e.hei * 0.5 - jumpHit.heiPx * 0.5;
                                 } else {
                                     rpHit0Var321 = false;
                                 }
@@ -643,13 +643,13 @@ class AggressiveZombie extends en.Mob {
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto12: Entity = jumpHit.relativeTo;
-                                            rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var323 = rpHit0Relativeto12.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
                                             var rpHit0Relativeto13: Entity = jumpHit.relativeTo;
-                                            rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var323 = rpHit0Relativeto13.getCenterY() + jumpHit.y;
                                         }
                                     }
-                                    flag = rpHit0Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + jumpHit.heiPx * 0.5;
+                                    flag = rpHit0Var323 < e.getCenterY() + e.hei * 0.5 + jumpHit.heiPx * 0.5;
                                 } else {
                                     flag = false;
                                 }
@@ -661,7 +661,7 @@ class AggressiveZombie extends en.Mob {
                                     rpHit0Var16 = jumpHit.x;
                                 } else {
                                     var rpHit0Relativeto14: Entity = jumpHit.relativeTo;
-                                    rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                    rpHit0Var16 = rpHit0Relativeto14.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var396: Float;
                                 if (jumpHit.relativeTo == null) {
@@ -669,14 +669,14 @@ class AggressiveZombie extends en.Mob {
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto15: Entity = jumpHit.relativeTo;
-                                        rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                        rpHit0Var396 = rpHit0Relativeto15.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
                                         var rpHit0Relativeto16: Entity = jumpHit.relativeTo;
-                                        rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + jumpHit.y;
+                                        rpHit0Var396 = rpHit0Relativeto16.getCenterY() + jumpHit.y;
                                     }
                                 }
-                                var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
-                                var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                var rpHit0Var438: Float = e.getFootX();
+                                var rpHit0Var448: Float = e.getCenterY();
                                 flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit0Var476: Float;
@@ -684,18 +684,18 @@ class AggressiveZombie extends en.Mob {
                                     rpHit0Var476 = jumpHit.x;
                                 } else {
                                     var rpHit0Relativeto17: Entity = jumpHit.relativeTo;
-                                    rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                    rpHit0Var476 = rpHit0Relativeto17.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var534: Bool;
-                                if ((e.cx + e.xr) * 24.0 >= rpHit0Var476 - jumpHit.widPx * 0.5 - e.radius * 0.75) {
+                                if (e.getFootX() >= rpHit0Var476 - jumpHit.widPx * 0.5 - e.radius * 0.75) {
                                     var rpHit0Var506: Float;
                                     if (jumpHit.relativeTo == null) {
                                         rpHit0Var506 = jumpHit.x;
                                     } else {
                                         var rpHit0Relativeto18: Entity = jumpHit.relativeTo;
-                                        rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                        rpHit0Var506 = rpHit0Relativeto18.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                     }
-                                    rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + jumpHit.widPx * 0.5 + e.radius * 0.75;
+                                    rpHit0Var534 = e.getFootX() < rpHit0Var506 + jumpHit.widPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     rpHit0Var534 = false;
                                 }
@@ -707,13 +707,13 @@ class AggressiveZombie extends en.Mob {
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto19: Entity = jumpHit.relativeTo;
-                                            rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var537 = rpHit0Relativeto19.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
                                             var rpHit0Relativeto20: Entity = jumpHit.relativeTo;
-                                            rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var537 = rpHit0Relativeto20.getCenterY() + jumpHit.y;
                                         }
                                     }
-                                    rpHit0Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit0Var537 - jumpHit.heiPx * 0.5 - e.radius * 0.75;
+                                    rpHit0Var592 = e.getCenterY() >= rpHit0Var537 - jumpHit.heiPx * 0.5 - e.radius * 0.75;
                                 } else {
                                     rpHit0Var592 = false;
                                 }
@@ -724,13 +724,13 @@ class AggressiveZombie extends en.Mob {
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto21: Entity = jumpHit.relativeTo;
-                                            rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var595 = rpHit0Relativeto21.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
                                             var rpHit0Relativeto22: Entity = jumpHit.relativeTo;
-                                            rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + jumpHit.y;
+                                            rpHit0Var595 = rpHit0Relativeto22.getCenterY() + jumpHit.y;
                                         }
                                     }
-                                    flag = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit0Var595 + jumpHit.heiPx * 0.5 + e.radius * 0.75;
+                                    flag = e.getCenterY() < rpHit0Var595 + jumpHit.heiPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -778,7 +778,7 @@ class AggressiveZombie extends en.Mob {
             var aTarget3: Entity = this.aTarget;
             var dir6: Int = this.dir;
             var dir: Int;
-            if (aTarget3 == null) { dir = this.dir; } else if ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0) { dir = -1; } else { dir = 1; }
+            if (aTarget3 == null) { dir = this.dir; } else if (this.getFootX() > aTarget3.getFootX()) { dir = -1; } else { dir = 1; }
             flag5 = dir6 == dir;
         } else {
             flag5 = false;
@@ -817,7 +817,7 @@ class AggressiveZombie extends en.Mob {
             var aTarget5: Entity = this.aTarget;
             var aTarget6: Entity = this.aTarget;
             var dir7: Int;
-            if (aTarget6 == null) { dir7 = this.dir; } else if ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0) { dir7 = -1; } else { dir7 = 1; }
+            if (aTarget6 == null) { dir7 = this.dir; } else if (this.getFootX() > aTarget6.getFootX()) { dir7 = -1; } else { dir7 = 1; }
             var absDiff: Float;
             if (aTarget5.get_pf() == null) {
                 absDiff = 0.0;
@@ -838,7 +838,7 @@ class AggressiveZombie extends en.Mob {
                 var aTarget7: Entity = this.aTarget;
                 var aTargetCx: Float = this.aTarget.cx;
                 var dir8: Int;
-                if (aTarget7 == null) { dir8 = this.dir; } else if ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0) { dir8 = -1; } else { dir8 = 1; }
+                if (aTarget7 == null) { dir8 = this.dir; } else if (this.getFootX() > aTarget7.getFootX()) { dir8 = -1; } else { dir8 = 1; }
                 this.swapSkill.prepare(Std.int(aTargetCx + dir8 * cast(inf.props.distance, Float)));
                 var cd5: tool.Cooldown = this.cd;
                 cd5.setF("swapLock", 1.2 * this.cd.baseFps, false);

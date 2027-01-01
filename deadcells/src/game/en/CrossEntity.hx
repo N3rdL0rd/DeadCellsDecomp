@@ -180,7 +180,7 @@ class CrossEntity extends Entity {
     public function initFakeCross(i: Int): Void {
         var fakeCross: en.CrossEntity.CrossFake = new en.CrossEntity.CrossFake();
         this.parent._level.scroller.addChildAt(fakeCross, Const.DP_ROOM_BACK_FX);
-        fakeCross.init(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx, cast(this.infos.props.speed2, Float), cast(this.infos.props.power[i], Float));
+        fakeCross.init(this, this.getFootX(), this.getCenterY(), this.dx, cast(this.infos.props.speed2, Float), cast(this.infos.props.power[i], Float));
         var color: Int;
         var propsColor: Null<Int> = this.infos.props.color;
         var propsColor2: Null<Int> = this.infos.props.color2;
@@ -212,7 +212,7 @@ class CrossEntity extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function shouldSave(): Bool {
@@ -316,7 +316,7 @@ class CrossEntity extends Entity {
                 if (this.registerBeginCounter < 0) {
                     this.registerBeginCounter = this.counter;
                 }
-                this.registeredPos.push((this.cx + this.xr) * 24.0);
+                this.registeredPos.push(this.getFootX());
             }
         } else {
             var canBeDestroyed: Bool = true;
@@ -433,11 +433,11 @@ class CrossEntity extends Entity {
             }
             @:bypassAccessor item.ammo = maxAmmo3;
             HUD.ME.updateAmmo(this.item);
-            this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, 9742526);
+            this._level.fx.chargeStarFree(this.getFootX(), this.getCenterY(), 0.3, 9742526);
         }
         var fakeCrossesLength: Int = this.fakeCrosses.length;
         for (i in 0...fakeCrossesLength) {
-            this.fakeCrosses[i].fadeOut((this.cx + this.xr) * 24.0);
+            this.fakeCrosses[i].fadeOut(this.getFootX());
         }
         this.active = false;
         this.visible = false;

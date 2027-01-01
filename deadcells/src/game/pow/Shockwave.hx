@@ -57,10 +57,8 @@ class Shockwave extends Power {
         Boot.ME.slowMo(0.25, 0.8, null, null);
         this.owner._level.fx.flashMask(5417449);
         var fx3: Fx = this.owner._level.fx;
-        var owner7: Entity = this.owner;
-        var ownerX: Float = (owner7.cx + owner7.xr) * 24.0;
-        var owner2: Entity = this.owner;
-        var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
+        var ownerX: Float = this.owner.getFootX();
+        var ownerCenterY: Float = this.owner.getCenterY();
         var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
@@ -70,10 +68,8 @@ class Shockwave extends Power {
         }
         fx3.dispShockWave(ownerX, ownerCenterY, cast(itemData.props.distance, Float) * 24.0, null, null);
         var fx2: Fx = this.owner._level.fx;
-        var owner8: Entity = this.owner;
-        var ownerX2: Float = (owner8.cx + owner8.xr) * 24.0;
-        var owner3: Entity = this.owner;
-        var ownerCenterY2: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
+        var ownerX2: Float = this.owner.getFootX();
+        var ownerCenterY2: Float = this.owner.getCenterY();
         var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
@@ -198,7 +194,7 @@ class Shockwave extends Power {
                     e.setAffectS(104, 0.66, Const.scaleHeroValueToTier(propsPower, this.tier) * (1.0 + this.item.getDamageBonus()), null);
                     if (a.hasAffix("SuperBump")) {
                         var owner13: Entity = this.owner;
-                        var dir = e == null ? owner13.dir : ((owner13.cx + owner13.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+                        var dir = e == null ? owner13.dir : (owner13.getFootX() > e.getFootX() ? -1 : 1);
                         var itemData8: Data.Item;
                         if (this.item == null) {
                             itemData8 = null;
@@ -218,7 +214,7 @@ class Shockwave extends Power {
                         e.bump(value8, negRand * cast(affix2.props.radius, Float) * 1.1, null);
                     } else {
                         var owner14: Entity = this.owner;
-                        var dir2 = e == null ? owner14.dir : ((owner14.cx + owner14.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+                        var dir2 = e == null ? owner14.dir : (owner14.getFootX() > e.getFootX() ? -1 : 1);
                         var itemData9: Data.Item;
                         if (this.item == null) {
                             itemData9 = null;
@@ -230,7 +226,7 @@ class Shockwave extends Power {
                     }
                 } else {
                     var owner15: Entity = this.owner;
-                    e.bump((e == null ? owner15.dir : ((owner15.cx + owner15.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * 0.1, 0.0, null);
+                    e.bump((e == null ? owner15.dir : (owner15.getFootX() > e.getFootX() ? -1 : 1)) * 0.1, 0.0, null);
                 }
             }
         }
@@ -289,7 +285,7 @@ class Shockwave extends Power {
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(this.owner) && this.owner.isOpponent(e)) {
                 for (g in e.counter(this.item, this.tier, false)) {
                     var owner17: Entity = this.owner;
-                    g.dx = (e == null ? owner17.dir : ((owner17.cx + owner17.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996);
+                    g.dx = (e == null ? owner17.dir : (owner17.getFootX() > e.getFootX() ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996);
                 }
             }
         }
@@ -328,7 +324,7 @@ class Shockwave extends Power {
                 if (e == null) {
                     ang = 0.0;
                 } else {
-                    ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner19.cx + owner19.xr) * 24.0);
+                    ang = Math.atan2(e.getCenterY() - owner19.getCenterY(), e.getFootX() - owner19.getFootX());
                 }
                 var owner20: Entity = this.owner;
                 var itemData13: Data.Item;

@@ -33,8 +33,8 @@ class TwitchUpItemFound extends GameCinematic {
             end("walk");
             hero.spr.get_anim().play("idleCastA", null, null).setSpeed(1.0).stopOnLastFrame();
             if (!fromShrine) {
-                this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
-                this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
+                this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 25, TType.TEaseIn, 250.0);
+                this.tw.createMs(this.icon.y, hero.getFootY() - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
             }
             320;
             if (fromShrine) {

@@ -362,54 +362,54 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function get_headX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public function get_headY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei;
+        return this.getFootY() - this.hei;
     }
 
     public function get_targetSprPosX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0;
+        return this.getFootY();
     }
 
     public function get_globalSprX(): Float {
-        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
         return value * this._level.scroller.scaleX + this._level.scroller.x;
     }
 
     public function get_globalSprY(): Float {
-        var value: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.y : this.getFootY());
         return value * this._level.scroller.scaleY + this._level.scroller.y;
     }
 
     public function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 10;
+        return this.getFootX() + this.dir * 10;
     }
 
     public function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - (this.affects[0].length > 0 ? 23 : 30);
+        return this.getFootY() - (this.affects[0].length > 0 ? 23 : 30);
     }
 
     public function get_interactX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public function get_interactY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public function get_globalUiX(): Float {
-        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
         return value * this._level.scroller.scaleX + this._level.scroller.x;
     }
 
     public function get_globalUiY(): Float {
-        var value: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.y : this.getFootY());
         return value * this._level.scroller.scaleY + this._level.scroller.y;
     }
 
@@ -1386,10 +1386,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (hasColl) {
             return this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
-            var gCx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var gCenterCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-            var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+            var gCx: Int = Std.int(this.getFootX() / 24.0);
+            var gCenterCy: Int = Std.int(this.getCenterY() / 24.0);
+            var eCx: Int = Std.int(e.getFootX() / 24.0);
+            var eCenterCy: Int = Std.int(e.getCenterY() / 24.0);
             if (spotType != null) {
                 var x1: Int = gCx;
                 var y1: Int = gCenterCy;
@@ -1789,7 +1789,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function lookAt(e: Entity): Void {
-        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         this.dir = dir;
     }
 
@@ -2011,8 +2011,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function bumpAwayFrom(e: Entity, pow: Null<Float> = 1.0, ignoreResist: Null<Bool> = false): Void {
-        var sourceX = (e.cx + e.xr) * 24.0;
-        var direction = (this.cx + this.xr) * 24.0 < sourceX ? -1 : 1;
+        var sourceX = e.getFootX();
+        var direction = this.getFootX() < sourceX ? -1 : 1;
         this.bump(direction * (0.3 + Math.random() * 0.10000000000000003) * cast(pow, Float),
             -(0.2 + Math.random() * 0.09999999999999998) * cast(pow, Float), ignoreResist);
     }
@@ -2371,12 +2371,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function isFacing(e: Entity): Bool {
-        var dir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         return dir == this.dir;
     }
 
     public function isBehind(e: Entity): Bool {
-        var dir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         return dir == e.dir;
     }
 
@@ -2595,9 +2595,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.onAffectChange(x, false);
             switch (x) {
                 case 111, 113:
-                    this._level.fx.singleUseBuffApplied((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir);
+                    this._level.fx.singleUseBuffApplied(this.getFootX(), this.getCenterY(), -this.dir);
                     var lAudio = this._level.lAudio;
-                    lAudio.playEventAt(hxd.Res.sfx.env.hit_singleBuff, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    lAudio.playEventAt(hxd.Res.sfx.env.hit_singleBuff, this.getFootX(), this.getCenterY(), null, null, null);
             }
         }
     }
@@ -2706,7 +2706,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 for (c in this.rockClones) {
                     c.e.set_visible(false);
                 }
-                this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
+                this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), null);
                 if (this.spr._animManager != null) {
                     this.spr.get_anim().unsuspend();
                 }
@@ -3251,7 +3251,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.countAffect(88) == 1) {
             this.minTimeAffect(88, 0.7);
         }
-        this._level.fx.oilDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24 * r);
+        this._level.fx.oilDeflagration(this.getFootX(), this.getCenterY(), 24 * r);
     }
 
     public function colorBlend(m: h3d.Matrix, c: Int, q: Float): Void {
@@ -3961,7 +3961,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getCurFallHeight(): Float {
-        var dy: Float = (this.cy + this.yr) * 24.0 - this.fallStartY;
+        var dy: Float = this.getFootY() - this.fallStartY;
         var value2: Float = (this.cd.has("inDeepWater") ? 0.5 : 1.0);
         return (dy < 0.0 ? 0.0 : dy) / 24.0 / (cast Const.value0("FloorHeight")) * value2;
     }
@@ -3978,14 +3978,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (this._level.viewport != null) {
                 viewport = this._level.viewport;
                 onScreenPadding = this.onScreenPadding;
-                var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+                var dx: Float = this.getFootX() - viewport.x;
                 absDx = (dx < 0.0 ? -dx : dx);
             } else {
                 return false;
             }
             var absDy: Float;
             if ((viewport.wid >> 1) + onScreenPadding >= absDx) {
-                var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+                var dy: Float = this.getCenterY() - viewport.y;
                 absDy = (dy < 0.0 ? -dy : dy);
             } else {
                 return false;
@@ -4034,7 +4034,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getAdjustedWeightFactor(against: Entity): Float {
-        var dir: Int = (against == null ? this.dir : ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (against == null ? this.dir : (against.getFootX() < this.getFootX() ? -1 : 1));
         var flag: Bool;
         if (dir == -1) {
             var value: Float;
@@ -4051,7 +4051,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (flag) {
             return 0.2;
         }
-        var dir2: Int = (against == null ? this.dir : ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (against == null ? this.dir : (against.getFootX() < this.getFootX() ? -1 : 1));
         var flag2: Bool;
         if (dir2 == -1) {
             var value3: Float;
@@ -4070,7 +4070,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (flag2) {
             return 50.0;
         }
-        var dir3: Int = (against == null ? this.dir : ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir3: Int = (against == null ? this.dir : (against.getFootX() < this.getFootX() ? -1 : 1));
         var flag3: Bool;
         if (dir3 == 1) {
             var value6: Float;
@@ -4089,7 +4089,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (flag3) {
             return 0.2;
         }
-        var dir4: Int = (against == null ? this.dir : ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir4: Int = (against == null ? this.dir : (against.getFootX() < this.getFootX() ? -1 : 1));
         var flag4: Bool;
         if (dir4 == 1) {
             var value9: Float;
@@ -4178,10 +4178,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     if (hasColl) {
                         tr0_var361_2 = this.sightCheckCase(target.cx - 1, target.cy, (null : Null<Int>)) || this.sightCheckCase(target.cx + 1, target.cy, (null : Null<Int>));
                     } else {
-                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var targetCx: Int = Std.int((target.cx + target.xr) * 24.0 / 24.0);
-                        var targetCenterCy: Int = Std.int(((target.cy + target.yr) * 24.0 - target.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int(this.getFootX() / 24.0);
+                        var centerCy: Int = Std.int(this.getCenterY() / 24.0);
+                        var targetCx: Int = Std.int(target.getFootX() / 24.0);
+                        var targetCenterCy: Int = Std.int(target.getCenterY() / 24.0);
                         if (tr0_rtLimit0 != null) {
                             var tr0_var127: Int = cx;
                             var tr0_var29: Int = centerCy;
@@ -4862,7 +4862,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var flag11: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if(flag11||this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab||this.dy<=0.){this.fallStartY=(this.cy+this.yr)*24.;}else{
-            var fallStartY2_2:Float;        var yPx: Float = (this.cy + this.yr) * 24.0;
+            var fallStartY2_2:Float;        var yPx: Float = this.getFootY();
             var fallStartY2: Float = this.fallStartY;
             if (yPx < fallStartY2) {
                 fallStartY2_2 = yPx;
@@ -5095,7 +5095,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.onTouchGround();
             var curFallHeight: Float = this.getCurFallHeight();
             this.onLand(curFallHeight);
-            this.fallStartY = (this.cy + this.yr) * 24.0;
+            this.fallStartY = this.getFootY();
         }
         this.dy*=this.hasGravity?this.gravityFrict:(this.collisionMode==CollisionMode.Ladder?0.5:this.frict);var dy=this.dy;
         if ((dy < 0.0 ? -dy : dy) <= 0.01) {
@@ -5333,7 +5333,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             flag12 = false;
         }
         if (flag12) {
-            this._level.fx.bloodDrop(this, (this.cx + this.xr) * 24.0 + Math.random() * 9.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-20.0 + Math.random() * 30.0), 52977, 24045);
+            this._level.fx.bloodDrop(this, this.getFootX() + Math.random() * 9.0 * (Std.random(2) * 2 - 1), this.getCenterY() + (-20.0 + Math.random() * 30.0), 52977, 24045);
         }
         if (this.detectsWater) {
             var levelMap7: LevelMap = this.getLevelMap();
@@ -5348,10 +5348,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (flag14) {
                 var levelMap8: LevelMap = this.getLevelMap();
                 this.lastWaterY = levelMap8.getWaterSurfaceY(this.cx, this.cy);
-                if ((this.cy + this.yr) * 24.0 >= this.lastWaterY) {
+                if (this.getFootY() >= this.lastWaterY) {
                     if (!this.cd.has("inWater")) {
                         this.onEnterWater();
-                        this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
+                        this._level.fx.waterHeavyHit(this.getFootX(), this.lastWaterY);
                     }
                     var levelMap9: LevelMap = this.getLevelMap();
                     var spotK5: Int = 5;                var cellIdx: Int = this.cx + (this.cy - 1) * levelMap9.wid;
@@ -5370,13 +5370,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     cd33.setF("inWater", 0.3 * this.cd.baseFps, false);
                 }
             }
-            if (this.cd.has("inWater") && (this.cy + this.yr) * 24.0 < this.lastWaterY) {
+            if (this.cd.has("inWater") && this.getFootY() < this.lastWaterY) {
                 this.onLeaveWater();
                 var cd34: tool.Cooldown = this.cd;
                 cd34.unset("inWater");
                 var cd35: tool.Cooldown = this.cd;
                 cd35.unset("inDeepWater");
-                this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
+                this._level.fx.waterHeavyHit(this.getFootX(), this.lastWaterY);
             }
             if (this.cd.has("inWater")) {
                 if (this.affects[88].length > 0) {
@@ -5441,9 +5441,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         flag17 = false;
                     }
                     if (flag17) {
-                        var parent5: Entity = this.parent;
-                        var parent2: Entity = this.parent;
-                        this._level.fx.powerLink((parent5.cx + parent5.xr) * 24.0, (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.random() * 3.0, 7458145, null);
+                        this._level.fx.powerLink(this.parent.getFootX(), this.parent.getCenterY(), this.getFootX(), this.getCenterY(), Math.random() * 3.0, 7458145, null);
                     }
                     var flag19: Bool;
                     if (this.affects[37].length > 0) {
@@ -5461,7 +5459,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         flag19 = false;
                     }
                     if (flag19) {
-                        this._level.fx.noPower((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                        this._level.fx.noPower(this.getFootX(), this.getCenterY());
                     }
                 } else {
                     this.setAffectS(37, 0.1);

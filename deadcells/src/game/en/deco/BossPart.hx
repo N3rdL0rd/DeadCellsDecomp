@@ -91,7 +91,7 @@ class BossPart extends en.deco.Pendulum {
             en.deco.BossPart.tingleSounds = [hxd.Res.sfx.env.chain_bottle1, hxd.Res.sfx.env.chain_bottle2, hxd.Res.sfx.env.chain_bottle3, hxd.Res.sfx.env.chain_bottle4];
         }
         if (fromHero) {
-            this._level.lAudio.playEventAt(en.deco.BossPart.tingleSounds[Std.random(en.deco.BossPart.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+            this._level.lAudio.playEventAt(en.deco.BossPart.tingleSounds[Std.random(en.deco.BossPart.tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
         }
     }
 

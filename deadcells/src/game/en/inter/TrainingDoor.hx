@@ -134,7 +134,7 @@ class TrainingDoor extends en.Interactive {
 
     public function open(): Void {
         this.isOpen = true;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron2, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron2, this.getFootX(), this.getCenterY(), null, null, null);
         this.hsDarkDoor.set_visible(true);
         this.tw.createMs(this.hsDoor.scaleX, 0.2, TType.TEaseIn, 400.0).end(function() {
 
@@ -145,15 +145,15 @@ class TrainingDoor extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsFront2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        hsFront2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
         var hsDoor: HSprite = this.hsDoor;
-        hsDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27.0;
-        hsDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsDoor.x = (this.spr != null ? this.spr.x : this.getFootX()) + 27.0;
+        hsDoor.y = (this.spr != null ? this.spr.y : this.getFootY());
         if (!this.cd.hasSetS("shineFx", 0.06, false)) {
-            this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
+            this._level.fx.challengeDoorBrasero(this.getFootX(), this.getFootY() - 84.0, 6650264);
         }
     }
 

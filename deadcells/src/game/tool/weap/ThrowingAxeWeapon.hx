@@ -7,8 +7,7 @@ class ThrowingAxeWeapon extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - cast(this.itemInf.props.height, Float);
+        return this.owner.getFootY() - cast(this.itemInf.props.height, Float);
     }
 
     public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
@@ -40,9 +39,7 @@ class ThrowingAxeWeapon extends tool.Weapon {
 
     public override function updateAmmoHud(): Void {
         super.updateAmmoHud();
-        var owner2: en.Hero = this.owner;
-        var owner3: en.Hero = this.owner;
-        this.owner._level.fx.chargeStarFree((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 0.3, 9742526);
+        this.owner._level.fx.chargeStarFree(this.owner.getFootX(), this.owner.getCenterY(), 0.3, 9742526);
     }
 
     public override function onExecute(): Bool {

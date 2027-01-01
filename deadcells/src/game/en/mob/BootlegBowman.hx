@@ -142,11 +142,11 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * cast(super.getOldSkillInfos("bowShoot").props.x, Float);
+        return this.getFootX() + this.dir * cast(super.getOldSkillInfos("bowShoot").props.x, Float);
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5 + cast(super.getOldSkillInfos("bowShoot").props.y, Float);
+        return this.getCenterY() + cast(super.getOldSkillInfos("bowShoot").props.y, Float);
     }
 
     public override function initSkills(): Void {
@@ -169,8 +169,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                 var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
                 for (i in 0...(this.elite ? 2 : 1)) {
                     var b: en.Bullet = en.Bullet.shoot(this, a, ang, 0.5);
-                    b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + i * 22);
-                    this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+                    b.setPosPixel(b.getFootX(), b.getCenterY() + i * 22);
+                    this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
                     b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 1.0;
@@ -230,7 +230,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         if (hero == null) {
             return false;
         }
-        var dangerDist: Float = cast(this.infos.props.range, Float) * (hero.get_pf() == super.get_pf() ? 2 : 1) * (((this.cx + this.xr) * 24.0 < (hero.cx + hero.xr) * 24.0 ? -1 : 1) == hero.dir ? 1.5 : 1.0);
+        var dangerDist: Float = cast(this.infos.props.range, Float) * (hero.get_pf() == super.get_pf() ? 2 : 1) * ((this.getFootX() < hero.getFootX() ? -1 : 1) == hero.dir ? 1.5 : 1.0);
         if (hero == null) {
             dist = 99999.0;
         } else {
@@ -610,7 +610,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                     var diff: Int = jumpOriginCx - aTarget3.cx;
                     var aTarget4: Entity = owner.aTarget;
                     var all10: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i8];
-                    all10.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget4 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) ? -100.0 : 0.0);
+                    all10.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget4 == null ? owner.dir : (owner.getFootX() > aTarget4.getFootX() ? -1 : 1)) ? -100.0 : 0.0);
                 }
             }
             for (i9 in 0...(chooser.elementsCount)) {
@@ -623,7 +623,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                     var diff: Int = jumpOriginCx2 - cx7;
                     var aTarget5: Entity = owner.aTarget;
                     var all12: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i9];
-                    all12.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget5 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)) ? -50.0 : 0.0);
+                    all12.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget5 == null ? owner.dir : (owner.getFootX() > aTarget5.getFootX() ? -1 : 1)) ? -50.0 : 0.0);
                 }
             }
         }

@@ -26,7 +26,7 @@ class CollectorBomb extends en.Grenade {
         this.triggerOnTouchOpponent = false;
         super.setPosCase(x, y, null, null);
         var levelMap: LevelMap = this.getLevelMap();
-        this.distGround = (levelMap.getGroundY(this.cx, this.cy) + 1) * 24 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this.distGround = (levelMap.getGroundY(this.cx, this.cy) + 1) * 24 - this.getCenterY();
         super.disableFakePhysics();
     }
 
@@ -73,7 +73,7 @@ class CollectorBomb extends en.Grenade {
         var value2: Float;
         var dist2: Float;
         var distSq: Float;
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.explosionRadius, 16729927, 4717055);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), this.explosionRadius, 16729927, 4717055);
         var collector: en.mob.boss.Collector = this.collector;
         if (collector._team == null) {
             o = null;
@@ -102,10 +102,10 @@ class CollectorBomb extends en.Grenade {
                     if ((Std.is(o, en.inter.Door) || Std.is(o, en.active.EtheralDoorSocle)) && (this.getLevelMap()).hasColl(o.cx, o.cy)) {
                         sightCheckCase = (!(this.sightCheckCase((o.cx - 1), o.cy, (null : Null<Int>))) ? this.sightCheckCase((o.cx + 1), o.cy, (null : Null<Int>)) : true);
                     } else {
-                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var oCx: Int = Std.int((o.cx + o.xr) * 24.0 / 24.0);
-                        var oCenterCy: Int = Std.int(((o.cy + o.yr) * 24.0 - o.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int(this.getFootX() / 24.0);
+                        var centerCy: Int = Std.int(this.getCenterY() / 24.0);
+                        var oCx: Int = Std.int(o.getFootX() / 24.0);
+                        var oCenterCy: Int = Std.int(o.getCenterY() / 24.0);
                         if (pickLimit != null) {
                             var n10: Int = cx;
                             var n3: Int = centerCy;
@@ -409,12 +409,12 @@ class CollectorBomb extends en.Grenade {
     public override function postUpdate(): Void {
         super.postUpdate();
         var glow: HSprite = this.glow;
-        glow.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-        glow.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+        glow.x = this.spr != null ? this.spr.x : this.getFootX();
+        glow.y = this.spr != null ? this.spr.y : this.getFootY();
         this.glow.alpha = 0.7 + Math.random() * 0.30000000000000004;
         if (!this.cd.hasSetS("fxTick", 0.2, false)) {
             if (this.target == null) {
-                this._level.fx.showGrenadeTarget(this, (this.cx + this.xr) * 24.0, this.getLevelMap().getGroundY(this.cx, this.cy) * 24 + 24, this.explosionRadius);
+                this._level.fx.showGrenadeTarget(this, this.getFootX(), this.getLevelMap().getGroundY(this.cx, this.cy) * 24 + 24, this.explosionRadius);
             } else {
                 this._level.fx.showGrenadeTarget(this, this.target.x, this.target.y, this.explosionRadius);
             }

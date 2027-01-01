@@ -28,7 +28,7 @@ class CaltropBase extends Entity {
         for (e in this._level.getEntities(en.Mob)) {
             var flag: Bool;
             if (e._targetable && e.isOpponent(this.hero) && e.cy == this.cy) {
-                var value: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                var value: Float = e.getFootX() - this.getFootX();
                 value = value < 0.0 ? -value : value;
                 flag = value < 24.0;
             } else {

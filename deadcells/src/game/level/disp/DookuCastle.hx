@@ -1333,8 +1333,8 @@ class DookuCastle extends BiomeDisp {
     public function moveHauntedArmorsToAlcoves(): Void {
         var hauntedArmors: Array<en.mob.HauntedArmor> = this.level.getEntities(en.mob.HauntedArmor);
         for (e in hauntedArmors) {
-            var closestX: Float = (e.cx + e.xr) * 24.0;
-            var closestY: Float = (e.cy + e.yr) * 24.0;
+            var closestX: Float = e.getFootX();
+            var closestY: Float = e.getFootY();
             var smallestDist: Float = 99999.0;
             var closestAlcoveIndex: Int = 0;
             var alcovePositionsLength: Int = this.alcovePositions.length;
@@ -1342,8 +1342,8 @@ class DookuCastle extends BiomeDisp {
                 var alcovePos: { var x: Float; var y: Float; } = this.alcovePositions[i];
                 var alcovePosX: Float = alcovePos.x;
                 var alcovePosY: Float = alcovePos.y;
-                var eX: Float = (e.cx + e.xr) * 24.0;
-                var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var eX: Float = e.getFootX();
+                var eCenterY: Float = e.getCenterY();
                 var dist: Float = Math.sqrt((eX - alcovePosX) * (eX - alcovePosX) + (eCenterY - alcovePosY) * (eCenterY - alcovePosY));
                 if (dist < smallestDist) {
                     smallestDist = dist;

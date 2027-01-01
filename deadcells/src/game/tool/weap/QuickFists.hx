@@ -142,9 +142,9 @@ class QuickFists extends tool.Weapon {
     public function explode(e: Entity): Void {
         var affInf = Data.affix.byId.get("OmaeWaMou");
         var range: Null<Float> = affInf.props.radius;
-        this.owner._level.fx.minorDeflagration((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast(range, Float) * 24.0, 16777215, 0.5);
+        this.owner._level.fx.minorDeflagration(e.getFootX(), e.getCenterY(), cast(range, Float) * 24.0, 16777215, 0.5);
         this.owner._level.viewport.shakeS(0.6, 0.6, 0.2);
-        this.owner._level.fx.dispShockWave((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1.0, null, null);
+        this.owner._level.fx.dispShockWave(e.getFootX(), e.getCenterY(), 1.0, null, null);
         var entitiesToHit: Array<Entity> = ([] : Array<Entity>);
         var typeof: Type.ValueType;
         var rtLimit2: Float;

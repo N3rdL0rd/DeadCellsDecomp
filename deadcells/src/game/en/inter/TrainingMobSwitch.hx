@@ -84,7 +84,7 @@ class TrainingMobSwitch extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, this.getFootX(), this.getFootY(), null, null, null);
         this._level.fx.activateATSwitch(this, 16744448);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 16744448);
         for (spawner in this.linkedSpawners) {

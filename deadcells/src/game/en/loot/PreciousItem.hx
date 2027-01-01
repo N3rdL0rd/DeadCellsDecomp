@@ -52,12 +52,12 @@ class PreciousItem extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         var icon: Icon = this.icon;
-        icon.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        icon.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        icon.x = (this.spr != null ? this.spr.x : this.getFootX());
+        icon.y = (this.spr != null ? this.spr.y : this.getFootY());
         if (!this.cd.has("moneyShine")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
-            this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            this._level.fx.moneyShine(this.getFootX(), this.getCenterY());
         }
     }
 
@@ -72,7 +72,7 @@ class PreciousItem extends en.Loot {
     public override function pickUp(h: en.Hero): Void {
         var prettifyPrice: Int;
         super.pickUp(h);
-        this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.pickUpMoney(this.getFootX(), this.getCenterY());
         var item2: tool.InventItem = this.item;
         var kind2: tool.InventItemKind = item2.kind;
         switch (kind2) {

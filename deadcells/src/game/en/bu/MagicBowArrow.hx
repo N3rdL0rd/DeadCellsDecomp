@@ -53,7 +53,7 @@ class MagicBowArrow extends en.Bullet {
             if (this.target != null && this.target.life > 0) {
                 var target: Entity;
                 target = this.target;
-                var targetAng: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                var targetAng: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.getCenterY(), target.getFootX() - this.getFootX()));
                 var diffAng: Float = (en.bu.MagicBowArrow.mod(targetAng - this.currAng + Math.PI, 2.0 * Math.PI) - Math.PI) / 1.9;
                 if (this.homingAngleThreshold < diffAng) {
                     this.currAng += this.homingAngleThreshold;

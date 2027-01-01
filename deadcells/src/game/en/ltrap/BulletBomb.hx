@@ -29,21 +29,21 @@ class BulletBomb extends en.LevelTrap {
         this.shootSkill = new OldSkill("shoot", this, null);
         this.shootSkill.setTimers(Const.value0("TrapBombTiming"), Const.value1("TrapBombTiming"), null);
         this.shootSkill.dynOnChargeStart = function() {
-        this._level.fx.bombTrapTrigger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16711680);
+        this._level.fx.bombTrapTrigger(this.getFootX(), this.getCenterY(), this.radius, 16711680);
         this.baseAng = Math.random() * 6.28;
     };
-        this.shootSkill.dynOnCharging = function(r): Void { this._level.fx.bombTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 3443659); };
+        this.shootSkill.dynOnCharging = function(r): Void { this._level.fx.bombTrapCharge(this.getFootX(), this.getCenterY(), r, 3443659); };
         this.shootSkill.dynOnExecute = function(_arg) {
             this.scount = Std.int(cast Const.value0("TrapBombShooting"));
         };
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function dispose(): Void {
@@ -74,7 +74,7 @@ class BulletBomb extends en.LevelTrap {
             var value15: Float;
             value15 = 0.3 * i / (n - 1);
             b.bulletDelayF = (0.03 + value15 <= 0.0 ? 0.0 : 60.0 * (0.03 + value15));
-            b.onBulletDelayDone = () -> this._level.fx.bombTrapShoot((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), c);
+            b.onBulletDelayDone = () -> this._level.fx.bombTrapShoot(this.getFootX(), this.getCenterY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), c);
         }
     }
 
@@ -97,13 +97,13 @@ class BulletBomb extends en.LevelTrap {
                     dist = 99999.0;
                 } else {
                     var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
+                    xPx = this.getFootX();
                     var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    centerY = this.getCenterY();
                     var eX: Float;
-                    eX = (e2.cx + e2.xr) * 24.0;
+                    eX = e2.getFootX();
                     var eCenterY: Float;
-                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    eCenterY = e2.getCenterY();
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
                 if (this.radius + e2.radius >= dist) {

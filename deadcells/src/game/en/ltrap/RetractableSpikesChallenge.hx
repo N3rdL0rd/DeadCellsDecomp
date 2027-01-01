@@ -39,7 +39,7 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
         super.goOut(instant, ignoreOnOut);
-        this._level.fx.lightningWall((this.cx + this.xr) * 24.0 - 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, 0.0, (this.cd.has("hitSomething") ? 16776960 : 54015), (this.cd.has("hitSomething") ? 16721408 : 10114219), true, true);
+        this._level.fx.lightningWall(this.getFootX() - 12.0, this.getCenterY(), this.getFootX() + 12.0, this.getCenterY(), 0.0, 0.0, (this.cd.has("hitSomething") ? 16776960 : 54015), (this.cd.has("hitSomething") ? 16721408 : 10114219), true, true);
     }
 
     public override function postUpdate(): Void {
@@ -60,7 +60,7 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
             flag = !flag2;
         }
         if (flag) {
-            this._level.fx.lightningWall((this.cx + this.xr) * 24.0 - 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, 0.0, (this.cd.has("hitSomething") ? 16776960 : 54015), (this.cd.has("hitSomething") ? 16721408 : 10114219), true, true);
+            this._level.fx.lightningWall(this.getFootX() - 12.0, this.getCenterY(), this.getFootX() + 12.0, this.getCenterY(), 0.0, 0.0, (this.cd.has("hitSomething") ? 16776960 : 54015), (this.cd.has("hitSomething") ? 16721408 : 10114219), true, true);
         }
     }
 

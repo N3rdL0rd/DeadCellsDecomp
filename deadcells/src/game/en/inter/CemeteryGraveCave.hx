@@ -79,8 +79,8 @@ class CemeteryGraveCave extends en.Interactive {
             var keySpr: h2d.Bitmap = this.getKeySprite();
             this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK);
             this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls");
-            keySpr.x = (this.cx + this.xr) * 24.0 + 7.0;
-            keySpr.y = (this.cy + this.yr) * 24.0 - 60.0;
+            keySpr.x = this.getFootX() + 7.0;
+            keySpr.y = this.getFootY() - 60.0;
             var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glow.getGlowData(0);
             glowData.power = 1.0;
             this.glow.setGlowDatas([glowData]);
@@ -187,7 +187,7 @@ class CemeteryGraveCave extends en.Interactive {
         by.interruptHeroSkills();
         if (this.hasKey()) {
             var gc: GameCinematic = new GameCinematic();
-            var standX = (this.cx + this.xr) * 24.0 - 36.0;
+            var standX = this.getFootX() - 36.0;
             var keySpr: h2d.Bitmap = this.getKeySprite();
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{inner:-32640}];
             var glowPower=4.0;
@@ -205,14 +205,14 @@ class CemeteryGraveCave extends en.Interactive {
                 100;
                 this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND);
                 by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
-                this.tw.createMs(keySpr.x, (by.cx + by.xr) * 24.0 + by.dir * 20>(by.cx + by.xr) * 24.0, 300.0);
-                this.tw.createMs(keySpr.y, (by.cy + by.yr) * 24.0 - by.hei * 0.5>by.get_headY() - 30.0, 450.0);
+                this.tw.createMs(keySpr.x, by.getFootX() + by.dir * 20>by.getFootX(), 300.0);
+                this.tw.createMs(keySpr.y, by.getCenterY()>by.get_headY() - 30.0, 450.0);
                 450;
                 this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568);
                 800;
                 by.spr.get_anim().stopWithStateAnims();
-                this.tw.createMs(keySpr.x, (this.cx + this.xr) * 24.0 + 7.0, TType.TEase, 800.0);
-                this.tw.createMs(keySpr.y, (this.cy + this.yr) * 24.0 - 60.0, TType.TEase, 800.0);
+                this.tw.createMs(keySpr.x, this.getFootX() + 7.0, TType.TEase, 800.0);
+                this.tw.createMs(keySpr.y, this.getFootY() - 60.0, TType.TEase, 800.0);
                 800;
                 this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568);
                 this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK);
@@ -237,7 +237,7 @@ class CemeteryGraveCave extends en.Interactive {
             });
         } else {
             var gc: GameCinematic = new GameCinematic();
-            var standX = (this.cx + this.xr) * 24.0 - 36.0;
+            var standX = this.getFootX() - 36.0;
             gc.cm.create({
                 this._level.viewport.track(this, null);
                 if (by.cx != standX) {

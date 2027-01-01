@@ -38,9 +38,9 @@ class PurpleElevator extends SimpleElevator {
         if (this.cy != this.yTop && this.cy != this.yBottom) {
             var yBottom: Int = (this.isGoingTo(this.yTop) ? this.yBottom : this.yTop);
             this.ty = (yBottom + 1) * 24;
-            this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
-            if ((this.cy + this.yr) * 24.0 != this.ty) {
-                this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this.moveDir = (this.getFootY() < this.ty ? 1 : -1);
+            if (this.getFootY() != this.ty) {
+                this._level.lAudio.playEventAt(this.sfxElevatorStart, this.getFootX(), this.getFootY(), null, null, null);
                 var playEventOn: Event;
                 playEventOn = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
                 playEventOn.fadeInTime = 1.5;
@@ -54,7 +54,7 @@ class PurpleElevator extends SimpleElevator {
     public function refusal(hero: en.Hero): Void {
         hero.closeSay();
         hero.say(Lang.t._("DLCP_ELEVATOR_BLOCKED_ALUCARD || Quand on essaie d'intéragir avec l'ascenseur bloqué par alucard"), null, null, null);
-        this._level.fx.refusal((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null);
+        this._level.fx.refusal(hero.getFootX(), hero.getCenterY(), null);
     }
 
     public override function initChains(): Void {

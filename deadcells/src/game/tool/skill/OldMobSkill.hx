@@ -731,18 +731,18 @@ class OldMobSkill extends OldSkill {
                                     value4 = a.x;
                                 } else {
                                     var a1RelativeTo: Entity = a.relativeTo;
-                                    value4 = (a1RelativeTo.cx + a1RelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value4 = a1RelativeTo.getFootX() + a.x * a.relativeTo.dir;
                                 }
                                 var flag4: Bool;
-                                if (value4 >= (aTarget.cx + aTarget.xr) * 24.0 - aTarget.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value4 >= aTarget.getFootX() - aTarget.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value5: Float;
                                     if (a.relativeTo == null) {
                                         value5 = a.x;
                                     } else {
                                         var a1RelativeTo2: Entity = a.relativeTo;
-                                        value5 = (a1RelativeTo2.cx + a1RelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                        value5 = a1RelativeTo2.getFootX() + a.x * a.relativeTo.dir;
                                     }
-                                    flag4 = value5 < (aTarget.cx + aTarget.xr) * 24.0 + aTarget.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag4 = value5 < aTarget.getFootX() + aTarget.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag4 = false;
                                 }
@@ -754,13 +754,13 @@ class OldMobSkill extends OldSkill {
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var a1RelativeTo3: Entity = a.relativeTo;
-                                            value6 = (a1RelativeTo3.cy + a1RelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value6 = a1RelativeTo3.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var a1RelativeTo4: Entity = a.relativeTo;
-                                            value6 = (a1RelativeTo4.cy + a1RelativeTo4.yr) * 24.0 - a1RelativeTo4.hei * 0.5 + a.y;
+                                            value6 = a1RelativeTo4.getCenterY() + a.y;
                                         }
                                     }
-                                    flag5 = value6 >= (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - aTarget.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag5 = value6 >= aTarget.getCenterY() - aTarget.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag5 = false;
                                 }
@@ -771,13 +771,13 @@ class OldMobSkill extends OldSkill {
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var a1RelativeTo5: Entity = a.relativeTo;
-                                            value7 = (a1RelativeTo5.cy + a1RelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value7 = a1RelativeTo5.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var a1RelativeTo6: Entity = a.relativeTo;
-                                            value7 = (a1RelativeTo6.cy + a1RelativeTo6.yr) * 24.0 - a1RelativeTo6.hei * 0.5 + a.y;
+                                            value7 = a1RelativeTo6.getCenterY() + a.y;
                                         }
                                     }
-                                    flag3 = value7 < (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 + aTarget.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag3 = value7 < aTarget.getCenterY() + aTarget.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag3 = false;
                                 }
@@ -787,18 +787,18 @@ class OldMobSkill extends OldSkill {
                                     value8 = a.x;
                                 } else {
                                     var a1RelativeTo7: Entity = a.relativeTo;
-                                    value8 = (a1RelativeTo7.cx + a1RelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value8 = a1RelativeTo7.getFootX() + a.x * a.relativeTo.dir;
                                 }
                                 var flag6: Bool;
-                                if (value8 >= (aTarget.cx + aTarget.xr) * 24.0 - aTarget.radius - a.widPx * 0.5) {
+                                if (value8 >= aTarget.getFootX() - aTarget.radius - a.widPx * 0.5) {
                                     var value9: Float;
                                     if (a.relativeTo == null) {
                                         value9 = a.x;
                                     } else {
                                         var a1RelativeTo8: Entity = a.relativeTo;
-                                        value9 = (a1RelativeTo8.cx + a1RelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                        value9 = a1RelativeTo8.getFootX() + a.x * a.relativeTo.dir;
                                     }
-                                    flag6 = value9 < (aTarget.cx + aTarget.xr) * 24.0 + aTarget.radius + a.widPx * 0.5;
+                                    flag6 = value9 < aTarget.getFootX() + aTarget.radius + a.widPx * 0.5;
                                 } else {
                                     flag6 = false;
                                 }
@@ -810,13 +810,13 @@ class OldMobSkill extends OldSkill {
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var a1RelativeTo9: Entity = a.relativeTo;
-                                            value10 = (a1RelativeTo9.cy + a1RelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value10 = a1RelativeTo9.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var a1RelativeTo10: Entity = a.relativeTo;
-                                            value10 = (a1RelativeTo10.cy + a1RelativeTo10.yr) * 24.0 - a1RelativeTo10.hei * 0.5 + a.y;
+                                            value10 = a1RelativeTo10.getCenterY() + a.y;
                                         }
                                     }
-                                    flag7 = value10 >= (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - aTarget.hei * 0.5 - a.heiPx * 0.5;
+                                    flag7 = value10 >= aTarget.getCenterY() - aTarget.hei * 0.5 - a.heiPx * 0.5;
                                 } else {
                                     flag7 = false;
                                 }
@@ -827,13 +827,13 @@ class OldMobSkill extends OldSkill {
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var a1RelativeTo11: Entity = a.relativeTo;
-                                            value11 = (a1RelativeTo11.cy + a1RelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value11 = a1RelativeTo11.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var a1RelativeTo12: Entity = a.relativeTo;
-                                            value11 = (a1RelativeTo12.cy + a1RelativeTo12.yr) * 24.0 - a1RelativeTo12.hei * 0.5 + a.y;
+                                            value11 = a1RelativeTo12.getCenterY() + a.y;
                                         }
                                     }
-                                    flag3 = value11 < (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 + aTarget.hei * 0.5 + a.heiPx * 0.5;
+                                    flag3 = value11 < aTarget.getCenterY() + aTarget.hei * 0.5 + a.heiPx * 0.5;
                                 } else {
                                     flag3 = false;
                                 }
@@ -845,7 +845,7 @@ class OldMobSkill extends OldSkill {
                                     value12 = a.x;
                                 } else {
                                     var a1RelativeTo13: Entity = a.relativeTo;
-                                    value12 = (a1RelativeTo13.cx + a1RelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value12 = a1RelativeTo13.getFootX() + a.x * a.relativeTo.dir;
                                 }
                                 var value13: Float;
                                 if (a.relativeTo == null) {
@@ -853,14 +853,14 @@ class OldMobSkill extends OldSkill {
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var a1RelativeTo14: Entity = a.relativeTo;
-                                        value13 = (a1RelativeTo14.cy + a1RelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value13 = a1RelativeTo14.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var a1RelativeTo15: Entity = a.relativeTo;
-                                        value13 = (a1RelativeTo15.cy + a1RelativeTo15.yr) * 24.0 - a1RelativeTo15.hei * 0.5 + a.y;
+                                        value13 = a1RelativeTo15.getCenterY() + a.y;
                                     }
                                 }
-                                var aTargetX: Float = (aTarget.cx + aTarget.xr) * 24.0;
-                                var aTargetCenterY: Float = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5;
+                                var aTargetX: Float = aTarget.getFootX();
+                                var aTargetCenterY: Float = aTarget.getCenterY();
                                 flag3 = (value12 - aTargetX) * (value12 - aTargetX) + (value13 - aTargetCenterY) * (value13 - aTargetCenterY) <= (a.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius);
                             } else {
                                 var value16: Float;
@@ -868,18 +868,18 @@ class OldMobSkill extends OldSkill {
                                     value16 = a.x;
                                 } else {
                                     var a1RelativeTo16: Entity = a.relativeTo;
-                                    value16 = (a1RelativeTo16.cx + a1RelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value16 = a1RelativeTo16.getFootX() + a.x * a.relativeTo.dir;
                                 }
                                 var flag8: Bool;
-                                if ((aTarget.cx + aTarget.xr) * 24.0 >= value16 - a.widPx * 0.5 - aTarget.radius * 0.75) {
+                                if (aTarget.getFootX() >= value16 - a.widPx * 0.5 - aTarget.radius * 0.75) {
                                     var value17: Float;
                                     if (a.relativeTo == null) {
                                         value17 = a.x;
                                     } else {
                                         var a1RelativeTo17: Entity = a.relativeTo;
-                                        value17 = (a1RelativeTo17.cx + a1RelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                        value17 = a1RelativeTo17.getFootX() + a.x * a.relativeTo.dir;
                                     }
-                                    flag8 = (aTarget.cx + aTarget.xr) * 24.0 < value17 + a.widPx * 0.5 + aTarget.radius * 0.75;
+                                    flag8 = aTarget.getFootX() < value17 + a.widPx * 0.5 + aTarget.radius * 0.75;
                                 } else {
                                     flag8 = false;
                                 }
@@ -891,13 +891,13 @@ class OldMobSkill extends OldSkill {
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var a1RelativeTo18: Entity = a.relativeTo;
-                                            value18 = (a1RelativeTo18.cy + a1RelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value18 = a1RelativeTo18.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var a1RelativeTo19: Entity = a.relativeTo;
-                                            value18 = (a1RelativeTo19.cy + a1RelativeTo19.yr) * 24.0 - a1RelativeTo19.hei * 0.5 + a.y;
+                                            value18 = a1RelativeTo19.getCenterY() + a.y;
                                         }
                                     }
-                                    flag9 = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 >= value18 - a.heiPx * 0.5 - aTarget.radius * 0.75;
+                                    flag9 = aTarget.getCenterY() >= value18 - a.heiPx * 0.5 - aTarget.radius * 0.75;
                                 } else {
                                     flag9 = false;
                                 }
@@ -908,13 +908,13 @@ class OldMobSkill extends OldSkill {
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var a1RelativeTo20: Entity = a.relativeTo;
-                                            value19 = (a1RelativeTo20.cy + a1RelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value19 = a1RelativeTo20.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var a1RelativeTo21: Entity = a.relativeTo;
-                                            value19 = (a1RelativeTo21.cy + a1RelativeTo21.yr) * 24.0 - a1RelativeTo21.hei * 0.5 + a.y;
+                                            value19 = a1RelativeTo21.getCenterY() + a.y;
                                         }
                                     }
-                                    flag3 = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 < value19 + a.heiPx * 0.5 + aTarget.radius * 0.75;
+                                    flag3 = aTarget.getCenterY() < value19 + a.heiPx * 0.5 + aTarget.radius * 0.75;
                                 } else {
                                     flag3 = false;
                                 }
@@ -2369,7 +2369,7 @@ class OldMobSkill extends OldSkill {
                         aTarget = (cast this.owner : en.Mob).aTarget;
                         var dir: Int;
                         dir = owner.dir;
-                        var dir3: Int = (aTarget == null ? owner.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (owner.cx + owner.xr) * 24.0 ? -1 : 1));
+                        var dir3: Int = (aTarget == null ? owner.dir : (aTarget.getFootX() < owner.getFootX() ? -1 : 1));
                         flag = dir != dir3;
                     } else {
                         flag = false;

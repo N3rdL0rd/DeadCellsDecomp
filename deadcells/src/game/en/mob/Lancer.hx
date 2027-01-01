@@ -179,18 +179,18 @@ class Lancer extends en.Mob {
                                 value9 = areaHor2.x;
                             } else {
                                 var relativeTo2: Entity = areaHor2.relativeTo;
-                                value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value9 = relativeTo2.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value9 >= o.getFootX() - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value10: Float;
                                 if (areaHor2.relativeTo == null) {
                                     value10 = areaHor2.x;
                                 } else {
                                     var relativeTo3: Entity = areaHor2.relativeTo;
-                                    value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                    value10 = relativeTo3.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                                 }
-                                flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value10 < o.getFootX() + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -202,13 +202,13 @@ class Lancer extends en.Mob {
                                 } else {
                                     if (areaHor2.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = areaHor2.relativeTo;
-                                        value11 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                        value11 = relativeTo4.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                     } else {
                                         var relativeTo5: Entity = areaHor2.relativeTo;
-                                        value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
+                                        value11 = relativeTo5.getCenterY() + areaHor2.y;
                                     }
                                 }
-                                flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value11 >= o.getCenterY() - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -219,13 +219,13 @@ class Lancer extends en.Mob {
                                 } else {
                                     if (areaHor2.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = areaHor2.relativeTo;
-                                        value12 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                        value12 = relativeTo6.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                     } else {
                                         var relativeTo7: Entity = areaHor2.relativeTo;
-                                        value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                        value12 = relativeTo7.getCenterY() + areaHor2.y;
                                     }
                                 }
-                                flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value12 < o.getCenterY() + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -235,18 +235,18 @@ class Lancer extends en.Mob {
                                 value14 = areaHor2.x;
                             } else {
                                 var relativeTo8: Entity = areaHor2.relativeTo;
-                                value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value14 = relativeTo8.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx * 0.5) {
+                            if (value14 >= o.getFootX() - o.radius - areaHor2.widPx * 0.5) {
                                 var value15: Float;
                                 if (areaHor2.relativeTo == null) {
                                     value15 = areaHor2.x;
                                 } else {
                                     var relativeTo9: Entity = areaHor2.relativeTo;
-                                    value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                    value15 = relativeTo9.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                                 }
-                                flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx * 0.5;
+                                flag4 = value15 < o.getFootX() + o.radius + areaHor2.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -258,13 +258,13 @@ class Lancer extends en.Mob {
                                 } else {
                                     if (areaHor2.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = areaHor2.relativeTo;
-                                        value16 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                        value16 = relativeTo10.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                     } else {
                                         var relativeTo11: Entity = areaHor2.relativeTo;
-                                        value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
+                                        value16 = relativeTo11.getCenterY() + areaHor2.y;
                                     }
                                 }
-                                flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.heiPx * 0.5;
+                                flag5 = value16 >= o.getCenterY() - o.hei * 0.5 - areaHor2.heiPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -275,13 +275,13 @@ class Lancer extends en.Mob {
                                 } else {
                                     if (areaHor2.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = areaHor2.relativeTo;
-                                        value17 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                        value17 = relativeTo12.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                     } else {
                                         var relativeTo13: Entity = areaHor2.relativeTo;
-                                        value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                        value17 = relativeTo13.getCenterY() + areaHor2.y;
                                     }
                                 }
-                                flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.heiPx * 0.5;
+                                flag = value17 < o.getCenterY() + o.hei * 0.5 + areaHor2.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -293,7 +293,7 @@ class Lancer extends en.Mob {
                                 value18 = areaHor2.x;
                             } else {
                                 var relativeTo14: Entity = areaHor2.relativeTo;
-                                value18 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value18 = relativeTo14.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
                             var value19: Float;
                             if (areaHor2.relativeTo == null) {
@@ -301,14 +301,14 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = areaHor2.relativeTo;
-                                    value19 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value19 = relativeTo15.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo16: Entity = areaHor2.relativeTo;
-                                    value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
+                                    value19 = relativeTo16.getCenterY() + areaHor2.y;
                                 }
                             }
-                            var oX: Float = (o.cx + o.xr) * 24.0;
-                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            var oX: Float = o.getFootX();
+                            var oCenterY: Float = o.getCenterY();
                             flag = (value18 - oX) * (value18 - oX) + (value19 - oCenterY) * (value19 - oCenterY) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value22: Float;
@@ -316,18 +316,18 @@ class Lancer extends en.Mob {
                                 value22 = areaHor2.x;
                             } else {
                                 var relativeTo17: Entity = areaHor2.relativeTo;
-                                value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value22 = relativeTo17.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
                             var flag6: Bool;
-                            if ((o.cx + o.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
+                            if (o.getFootX() >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
                                 var value23: Float;
                                 if (areaHor2.relativeTo == null) {
                                     value23 = areaHor2.x;
                                 } else {
                                     var relativeTo18: Entity = areaHor2.relativeTo;
-                                    value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                    value23 = relativeTo18.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                                 }
-                                flag6 = (o.cx + o.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
+                                flag6 = o.getFootX() < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -339,13 +339,13 @@ class Lancer extends en.Mob {
                                 } else {
                                     if (areaHor2.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = areaHor2.relativeTo;
-                                        value24 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                        value24 = relativeTo19.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                     } else {
                                         var relativeTo20: Entity = areaHor2.relativeTo;
-                                        value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
+                                        value24 = relativeTo20.getCenterY() + areaHor2.y;
                                     }
                                 }
-                                flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
+                                flag7 = o.getCenterY() >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -356,13 +356,13 @@ class Lancer extends en.Mob {
                                 } else {
                                     if (areaHor2.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = areaHor2.relativeTo;
-                                        value25 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                        value25 = relativeTo21.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                     } else {
                                         var relativeTo22: Entity = areaHor2.relativeTo;
-                                        value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                        value25 = relativeTo22.getCenterY() + areaHor2.y;
                                     }
                                 }
-                                flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
+                                flag = o.getCenterY() < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -381,7 +381,7 @@ class Lancer extends en.Mob {
                 value26 = areaHor5.x;
             } else {
                 var relativeTo23: Entity = areaHor5.relativeTo;
-                value26 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + areaHor5.x * areaHor5.relativeTo.dir;
+                value26 = relativeTo23.getFootX() + areaHor5.x * areaHor5.relativeTo.dir;
             }
             var rpStart = Std.int(value26 - areaHor5.widPx * 0.5);
                     var areaHor3: tool.Area = this.areaHor;
@@ -390,7 +390,7 @@ class Lancer extends en.Mob {
                 value28 = areaHor3.x;
             } else {
                 var relativeTo24: Entity = areaHor3.relativeTo;
-                value28 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + areaHor3.x * areaHor3.relativeTo.dir;
+                value28 = relativeTo24.getFootX() + areaHor3.x * areaHor3.relativeTo.dir;
             }
             var n4: Int = Std.int(value28 + areaHor3.widPx * 0.5);
             for (e2 in rpStart...n4) {
@@ -403,10 +403,10 @@ class Lancer extends en.Mob {
                 } else {
                     if (areaHor4.relativeTo.affects[0].length > 0) {
                         var relativeTo25: Entity = areaHor4.relativeTo;
-                        value30 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - areaHor4.relativeTo.hei * 0.5 + areaHor4.y;
+                        value30 = relativeTo25.getFootY() - areaHor4.relativeTo.hei * 0.5 + areaHor4.y;
                     } else {
                         var relativeTo26: Entity = areaHor4.relativeTo;
-                        value30 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + areaHor4.y;
+                        value30 = relativeTo26.getCenterY() + areaHor4.y;
                     }
                 }
                 var cy: Int = Std.int(value30 / 24.0);
@@ -430,10 +430,10 @@ class Lancer extends en.Mob {
                 } else {
                     if (areaHor6.relativeTo.affects[0].length > 0) {
                         var relativeTo27: Entity = areaHor6.relativeTo;
-                        value31 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - areaHor6.relativeTo.hei * 0.5 + areaHor6.y;
+                        value31 = relativeTo27.getFootY() - areaHor6.relativeTo.hei * 0.5 + areaHor6.y;
                     } else {
                         var relativeTo28: Entity = areaHor6.relativeTo;
-                        value31 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + areaHor6.y;
+                        value31 = relativeTo28.getCenterY() + areaHor6.y;
                     }
                 }
                 var this2: en.mob.Lancer = this;
@@ -466,7 +466,7 @@ class Lancer extends en.Mob {
         atk1.dynOnCharging = (r) -> {};
         atk1.dynOnAttackAnim = function() {
         this.spr.get_anim().play("atk", null, null).setSpeed(2.0);
-        this.atkFx = this._level.fx.playEnmAnimTop("lancerFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, cast 2, null);
+        this.atkFx = this._level.fx.playEnmAnimTop("lancerFxAtk", this.getFootX(), this.getFootY(), this.dir, cast 1, cast 2, null);
     };
         atk1.dynOnExecute = (r) -> {
         var pf: Platform;
@@ -541,18 +541,18 @@ class Lancer extends en.Mob {
                             value9 = areaHor2.x;
                         } else {
                             var relativeTo2: Entity = areaHor2.relativeTo;
-                            value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value9 = relativeTo2.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= o.getFootX() - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaHor2.relativeTo == null) {
                                 value10 = areaHor2.x;
                             } else {
                                 var relativeTo3: Entity = areaHor2.relativeTo;
-                                value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value10 = relativeTo3.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < o.getFootX() + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -564,13 +564,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo4: Entity = areaHor2.relativeTo;
-                                    value11 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value11 = relativeTo4.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo5: Entity = areaHor2.relativeTo;
-                                    value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
+                                    value11 = relativeTo5.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= o.getCenterY() - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -581,13 +581,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo6: Entity = areaHor2.relativeTo;
-                                    value12 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value12 = relativeTo6.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo7: Entity = areaHor2.relativeTo;
-                                    value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                    value12 = relativeTo7.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < o.getCenterY() + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -597,18 +597,18 @@ class Lancer extends en.Mob {
                             value14 = areaHor2.x;
                         } else {
                             var relativeTo8: Entity = areaHor2.relativeTo;
-                            value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value14 = relativeTo8.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx * 0.5) {
+                        if (value14 >= o.getFootX() - o.radius - areaHor2.widPx * 0.5) {
                             var value15: Float;
                             if (areaHor2.relativeTo == null) {
                                 value15 = areaHor2.x;
                             } else {
                                 var relativeTo9: Entity = areaHor2.relativeTo;
-                                value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value15 = relativeTo9.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx * 0.5;
+                            flag4 = value15 < o.getFootX() + o.radius + areaHor2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -620,13 +620,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo10: Entity = areaHor2.relativeTo;
-                                    value16 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value16 = relativeTo10.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo11: Entity = areaHor2.relativeTo;
-                                    value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
+                                    value16 = relativeTo11.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.heiPx * 0.5;
+                            flag5 = value16 >= o.getCenterY() - o.hei * 0.5 - areaHor2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -637,13 +637,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo12: Entity = areaHor2.relativeTo;
-                                    value17 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value17 = relativeTo12.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo13: Entity = areaHor2.relativeTo;
-                                    value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                    value17 = relativeTo13.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.heiPx * 0.5;
+                            flag = value17 < o.getCenterY() + o.hei * 0.5 + areaHor2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -655,7 +655,7 @@ class Lancer extends en.Mob {
                             value18 = areaHor2.x;
                         } else {
                             var relativeTo14: Entity = areaHor2.relativeTo;
-                            value18 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value18 = relativeTo14.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var value19: Float;
                         if (areaHor2.relativeTo == null) {
@@ -663,14 +663,14 @@ class Lancer extends en.Mob {
                         } else {
                             if (areaHor2.relativeTo.affects[0].length > 0) {
                                 var relativeTo15: Entity = areaHor2.relativeTo;
-                                value19 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                value19 = relativeTo15.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                             } else {
                                 var relativeTo16: Entity = areaHor2.relativeTo;
-                                value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
+                                value19 = relativeTo16.getCenterY() + areaHor2.y;
                             }
                         }
-                        var oX: Float = (o.cx + o.xr) * 24.0;
-                        var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        var oX: Float = o.getFootX();
+                        var oCenterY: Float = o.getCenterY();
                         flag = (value18 - oX) * (value18 - oX) + (value19 - oCenterY) * (value19 - oCenterY) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
@@ -678,18 +678,18 @@ class Lancer extends en.Mob {
                             value22 = areaHor2.x;
                         } else {
                             var relativeTo17: Entity = areaHor2.relativeTo;
-                            value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value22 = relativeTo17.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o.cx + o.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
+                        if (o.getFootX() >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaHor2.relativeTo == null) {
                                 value23 = areaHor2.x;
                             } else {
                                 var relativeTo18: Entity = areaHor2.relativeTo;
-                                value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value23 = relativeTo18.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
+                            flag6 = o.getFootX() < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -701,13 +701,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo19: Entity = areaHor2.relativeTo;
-                                    value24 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value24 = relativeTo19.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo20: Entity = areaHor2.relativeTo;
-                                    value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
+                                    value24 = relativeTo20.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
+                            flag7 = o.getCenterY() >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -718,13 +718,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo21: Entity = areaHor2.relativeTo;
-                                    value25 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value25 = relativeTo21.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo22: Entity = areaHor2.relativeTo;
-                                    value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                    value25 = relativeTo22.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
+                            flag = o.getCenterY() < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -855,18 +855,18 @@ class Lancer extends en.Mob {
                             value9 = areaHor2.x;
                         } else {
                             var relativeTo2: Entity = areaHor2.relativeTo;
-                            value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value9 = relativeTo2.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= o.getFootX() - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaHor2.relativeTo == null) {
                                 value10 = areaHor2.x;
                             } else {
                                 var relativeTo3: Entity = areaHor2.relativeTo;
-                                value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value10 = relativeTo3.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < o.getFootX() + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -878,13 +878,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo4: Entity = areaHor2.relativeTo;
-                                    value11 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value11 = relativeTo4.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo5: Entity = areaHor2.relativeTo;
-                                    value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
+                                    value11 = relativeTo5.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= o.getCenterY() - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -895,13 +895,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo6: Entity = areaHor2.relativeTo;
-                                    value12 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value12 = relativeTo6.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo7: Entity = areaHor2.relativeTo;
-                                    value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                    value12 = relativeTo7.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < o.getCenterY() + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -911,18 +911,18 @@ class Lancer extends en.Mob {
                             value14 = areaHor2.x;
                         } else {
                             var relativeTo8: Entity = areaHor2.relativeTo;
-                            value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value14 = relativeTo8.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx * 0.5) {
+                        if (value14 >= o.getFootX() - o.radius - areaHor2.widPx * 0.5) {
                             var value15: Float;
                             if (areaHor2.relativeTo == null) {
                                 value15 = areaHor2.x;
                             } else {
                                 var relativeTo9: Entity = areaHor2.relativeTo;
-                                value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value15 = relativeTo9.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx * 0.5;
+                            flag4 = value15 < o.getFootX() + o.radius + areaHor2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -934,13 +934,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo10: Entity = areaHor2.relativeTo;
-                                    value16 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value16 = relativeTo10.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo11: Entity = areaHor2.relativeTo;
-                                    value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
+                                    value16 = relativeTo11.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.heiPx * 0.5;
+                            flag5 = value16 >= o.getCenterY() - o.hei * 0.5 - areaHor2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -951,13 +951,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo12: Entity = areaHor2.relativeTo;
-                                    value17 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value17 = relativeTo12.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo13: Entity = areaHor2.relativeTo;
-                                    value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                    value17 = relativeTo13.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.heiPx * 0.5;
+                            flag = value17 < o.getCenterY() + o.hei * 0.5 + areaHor2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -969,7 +969,7 @@ class Lancer extends en.Mob {
                             value18 = areaHor2.x;
                         } else {
                             var relativeTo14: Entity = areaHor2.relativeTo;
-                            value18 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value18 = relativeTo14.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var value19: Float;
                         if (areaHor2.relativeTo == null) {
@@ -977,14 +977,14 @@ class Lancer extends en.Mob {
                         } else {
                             if (areaHor2.relativeTo.affects[0].length > 0) {
                                 var relativeTo15: Entity = areaHor2.relativeTo;
-                                value19 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                value19 = relativeTo15.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                             } else {
                                 var relativeTo16: Entity = areaHor2.relativeTo;
-                                value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
+                                value19 = relativeTo16.getCenterY() + areaHor2.y;
                             }
                         }
-                        var oX: Float = (o.cx + o.xr) * 24.0;
-                        var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        var oX: Float = o.getFootX();
+                        var oCenterY: Float = o.getCenterY();
                         flag = (value18 - oX) * (value18 - oX) + (value19 - oCenterY) * (value19 - oCenterY) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
@@ -992,18 +992,18 @@ class Lancer extends en.Mob {
                             value22 = areaHor2.x;
                         } else {
                             var relativeTo17: Entity = areaHor2.relativeTo;
-                            value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            value22 = relativeTo17.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o.cx + o.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
+                        if (o.getFootX() >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaHor2.relativeTo == null) {
                                 value23 = areaHor2.x;
                             } else {
                                 var relativeTo18: Entity = areaHor2.relativeTo;
-                                value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                value23 = relativeTo18.getFootX() + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
+                            flag6 = o.getFootX() < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1015,13 +1015,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo19: Entity = areaHor2.relativeTo;
-                                    value24 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value24 = relativeTo19.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo20: Entity = areaHor2.relativeTo;
-                                    value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
+                                    value24 = relativeTo20.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
+                            flag7 = o.getCenterY() >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1032,13 +1032,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
                                     var relativeTo21: Entity = areaHor2.relativeTo;
-                                    value25 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    value25 = relativeTo21.getFootY() - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
                                     var relativeTo22: Entity = areaHor2.relativeTo;
-                                    value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                    value25 = relativeTo22.getCenterY() + areaHor2.y;
                                 }
                             }
-                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
+                            flag = o.getCenterY() < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1057,7 +1057,7 @@ class Lancer extends en.Mob {
             value40 = areaHor5.x;
         } else {
             var relativeTo23: Entity = areaHor5.relativeTo;
-            value40 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + areaHor5.x * areaHor5.relativeTo.dir;
+            value40 = relativeTo23.getFootX() + areaHor5.x * areaHor5.relativeTo.dir;
         }
         var rpStart = Std.int(value40 - areaHor5.widPx * 0.5);
                     var areaHor3: tool.Area = this.areaHor;
@@ -1066,7 +1066,7 @@ class Lancer extends en.Mob {
             value41 = areaHor3.x;
         } else {
             var relativeTo24: Entity = areaHor3.relativeTo;
-            value41 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + areaHor3.x * areaHor3.relativeTo.dir;
+            value41 = relativeTo24.getFootX() + areaHor3.x * areaHor3.relativeTo.dir;
         }
         var n7: Int = Std.int(value41 + areaHor3.widPx * 0.5);
         for (i in rpStart...n7) {
@@ -1079,10 +1079,10 @@ class Lancer extends en.Mob {
             } else {
                 if (areaHor4.relativeTo.affects[0].length > 0) {
                     relativeTo25 = areaHor4.relativeTo;
-                    value42 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - areaHor4.relativeTo.hei * 0.5 + areaHor4.y;
+                    value42 = relativeTo25.getFootY() - areaHor4.relativeTo.hei * 0.5 + areaHor4.y;
                 } else {
                     relativeTo26 = areaHor4.relativeTo;
-                    value42 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + areaHor4.y;
+                    value42 = relativeTo26.getCenterY() + areaHor4.y;
                 }
             }
             var cy: Int = Std.int(value42 / 24.0);
@@ -1106,10 +1106,10 @@ class Lancer extends en.Mob {
             } else {
                 if (areaHor6.relativeTo.affects[0].length > 0) {
                     relativeTo27 = areaHor6.relativeTo;
-                    value43 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - areaHor6.relativeTo.hei * 0.5 + areaHor6.y;
+                    value43 = relativeTo27.getFootY() - areaHor6.relativeTo.hei * 0.5 + areaHor6.y;
                 } else {
                     relativeTo28 = areaHor6.relativeTo;
-                    value43 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + areaHor6.y;
+                    value43 = relativeTo28.getCenterY() + areaHor6.y;
                 }
             }
             var this4: en.mob.Lancer = this;
@@ -1170,7 +1170,7 @@ class Lancer extends en.Mob {
             value45 = areaVertUp2.x;
         } else {
             var relativeTo2: Entity = areaVertUp2.relativeTo;
-            value45 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+            value45 = relativeTo2.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
         }
         var areaVertUp3: tool.Area = this.areaVertUp;
         if (areaVertUp3.relativeTo == null) {
@@ -1178,10 +1178,10 @@ class Lancer extends en.Mob {
         } else {
             if (areaVertUp3.relativeTo.affects[0].length > 0) {
                 relativeTo3 = areaVertUp3.relativeTo;
-                value46 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - areaVertUp3.relativeTo.hei * 0.5 + areaVertUp3.y;
+                value46 = relativeTo3.getFootY() - areaVertUp3.relativeTo.hei * 0.5 + areaVertUp3.y;
             } else {
                 relativeTo4 = areaVertUp3.relativeTo;
-                value46 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + areaVertUp3.y;
+                value46 = relativeTo4.getCenterY() + areaVertUp3.y;
             }
         }
         this._level.fx.warningLancer(this, value45, value46 - this.areaVertUp.heiPx * 0.5, false, atk, 11408113);
@@ -1264,18 +1264,18 @@ class Lancer extends en.Mob {
                             value9 = areaVertUp2.x;
                         } else {
                             var relativeTo2: Entity = areaVertUp2.relativeTo;
-                            value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            value9 = relativeTo2.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= o.getFootX() - o.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaVertUp2.relativeTo == null) {
                                 value10 = areaVertUp2.x;
                             } else {
                                 var relativeTo3: Entity = areaVertUp2.relativeTo;
-                                value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                value10 = relativeTo3.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < o.getFootX() + o.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -1288,13 +1288,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
                                     var relativeTo4: Entity = areaVertUp2.relativeTo;
-                                    value11 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    value11 = relativeTo4.getFootY() - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
                                     var relativeTo5: Entity = areaVertUp2.relativeTo;
-                                    value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp2.y;
+                                    value11 = relativeTo5.getCenterY() + areaVertUp2.y;
                                 }
                             }
-                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= o.getCenterY() - o.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -1305,13 +1305,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
                                     var relativeTo6: Entity = areaVertUp2.relativeTo;
-                                    value12 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    value12 = relativeTo6.getFootY() - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
                                     var relativeTo7: Entity = areaVertUp2.relativeTo;
-                                    value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp2.y;
+                                    value12 = relativeTo7.getCenterY() + areaVertUp2.y;
                                 }
                             }
-                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < o.getCenterY() + o.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1321,18 +1321,18 @@ class Lancer extends en.Mob {
                             value14 = areaVertUp2.x;
                         } else {
                             var relativeTo8: Entity = areaVertUp2.relativeTo;
-                            value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            value14 = relativeTo8.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp2.widPx * 0.5) {
+                        if (value14 >= o.getFootX() - o.radius - areaVertUp2.widPx * 0.5) {
                             var value15: Float;
                             if (areaVertUp2.relativeTo == null) {
                                 value15 = areaVertUp2.x;
                             } else {
                                 var relativeTo9: Entity = areaVertUp2.relativeTo;
-                                value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                value15 = relativeTo9.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp2.widPx * 0.5;
+                            flag4 = value15 < o.getFootX() + o.radius + areaVertUp2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -1344,13 +1344,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
                                     var relativeTo10: Entity = areaVertUp2.relativeTo;
-                                    value16 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    value16 = relativeTo10.getFootY() - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
                                     var relativeTo11: Entity = areaVertUp2.relativeTo;
-                                    value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp2.y;
+                                    value16 = relativeTo11.getCenterY() + areaVertUp2.y;
                                 }
                             }
-                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp2.heiPx * 0.5;
+                            flag5 = value16 >= o.getCenterY() - o.hei * 0.5 - areaVertUp2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -1361,13 +1361,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
                                     var relativeTo12: Entity = areaVertUp2.relativeTo;
-                                    value17 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    value17 = relativeTo12.getFootY() - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
                                     var relativeTo13: Entity = areaVertUp2.relativeTo;
-                                    value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp2.y;
+                                    value17 = relativeTo13.getCenterY() + areaVertUp2.y;
                                 }
                             }
-                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp2.heiPx * 0.5;
+                            flag = value17 < o.getCenterY() + o.hei * 0.5 + areaVertUp2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -1379,7 +1379,7 @@ class Lancer extends en.Mob {
                             value18 = areaVertUp2.x;
                         } else {
                             var relativeTo14: Entity = areaVertUp2.relativeTo;
-                            value18 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            value18 = relativeTo14.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
                         var value19: Float;
                         if (areaVertUp2.relativeTo == null) {
@@ -1387,14 +1387,14 @@ class Lancer extends en.Mob {
                         } else {
                             if (areaVertUp2.relativeTo.affects[0].length > 0) {
                                 var relativeTo15: Entity = areaVertUp2.relativeTo;
-                                value19 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                value19 = relativeTo15.getFootY() - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                             } else {
                                 var relativeTo16: Entity = areaVertUp2.relativeTo;
-                                value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp2.y;
+                                value19 = relativeTo16.getCenterY() + areaVertUp2.y;
                             }
                         }
-                        var oX: Float = (o.cx + o.xr) * 24.0;
-                        var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        var oX: Float = o.getFootX();
+                        var oCenterY: Float = o.getCenterY();
                         flag = (value18 - oX) * (value18 - oX) + (value19 - oCenterY) * (value19 - oCenterY) <= (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
@@ -1402,18 +1402,18 @@ class Lancer extends en.Mob {
                             value22 = areaVertUp2.x;
                         } else {
                             var relativeTo17: Entity = areaVertUp2.relativeTo;
-                            value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            value22 = relativeTo17.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o.cx + o.xr) * 24.0 >= value22 - areaVertUp2.widPx * 0.5 - o.radius * 0.75) {
+                        if (o.getFootX() >= value22 - areaVertUp2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaVertUp2.relativeTo == null) {
                                 value23 = areaVertUp2.x;
                             } else {
                                 var relativeTo18: Entity = areaVertUp2.relativeTo;
-                                value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                value23 = relativeTo18.getFootX() + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaVertUp2.widPx * 0.5 + o.radius * 0.75;
+                            flag6 = o.getFootX() < value23 + areaVertUp2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1425,13 +1425,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
                                     var relativeTo19: Entity = areaVertUp2.relativeTo;
-                                    value24 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    value24 = relativeTo19.getFootY() - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
                                     var relativeTo20: Entity = areaVertUp2.relativeTo;
-                                    value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp2.y;
+                                    value24 = relativeTo20.getCenterY() + areaVertUp2.y;
                                 }
                             }
-                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaVertUp2.heiPx * 0.5 - o.radius * 0.75;
+                            flag7 = o.getCenterY() >= value24 - areaVertUp2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1442,13 +1442,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
                                     var relativeTo21: Entity = areaVertUp2.relativeTo;
-                                    value25 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    value25 = relativeTo21.getFootY() - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
                                     var relativeTo22: Entity = areaVertUp2.relativeTo;
-                                    value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp2.y;
+                                    value25 = relativeTo22.getCenterY() + areaVertUp2.y;
                                 }
                             }
-                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaVertUp2.heiPx * 0.5 + o.radius * 0.75;
+                            flag = o.getCenterY() < value25 + areaVertUp2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1510,7 +1510,7 @@ class Lancer extends en.Mob {
             value45 = areaVertBot2.x;
         } else {
             var relativeTo2: Entity = areaVertBot2.relativeTo;
-            value45 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+            value45 = relativeTo2.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
         }
         var areaVertBot3: tool.Area = this.areaVertBot;
         if (areaVertBot3.relativeTo == null) {
@@ -1518,10 +1518,10 @@ class Lancer extends en.Mob {
         } else {
             if (areaVertBot3.relativeTo.affects[0].length > 0) {
                 relativeTo3 = areaVertBot3.relativeTo;
-                value46 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - areaVertBot3.relativeTo.hei * 0.5 + areaVertBot3.y;
+                value46 = relativeTo3.getFootY() - areaVertBot3.relativeTo.hei * 0.5 + areaVertBot3.y;
             } else {
                 relativeTo4 = areaVertBot3.relativeTo;
-                value46 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + areaVertBot3.y;
+                value46 = relativeTo4.getCenterY() + areaVertBot3.y;
             }
         }
         this._level.fx.warningLancer(this, value45, value46 + this.areaVertBot.heiPx * 0.5, false, atk, 11408113);
@@ -1604,18 +1604,18 @@ class Lancer extends en.Mob {
                             value9 = areaVertBot2.x;
                         } else {
                             var relativeTo2: Entity = areaVertBot2.relativeTo;
-                            value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            value9 = relativeTo2.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= o.getFootX() - o.radius - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaVertBot2.relativeTo == null) {
                                 value10 = areaVertBot2.x;
                             } else {
                                 var relativeTo3: Entity = areaVertBot2.relativeTo;
-                                value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                value10 = relativeTo3.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < o.getFootX() + o.radius + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -1628,13 +1628,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
                                     var relativeTo4: Entity = areaVertBot2.relativeTo;
-                                    value11 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    value11 = relativeTo4.getFootY() - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
                                     var relativeTo5: Entity = areaVertBot2.relativeTo;
-                                    value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertBot2.y;
+                                    value11 = relativeTo5.getCenterY() + areaVertBot2.y;
                                 }
                             }
-                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= o.getCenterY() - o.hei * 0.5 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -1645,13 +1645,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
                                     var relativeTo6: Entity = areaVertBot2.relativeTo;
-                                    value12 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    value12 = relativeTo6.getFootY() - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
                                     var relativeTo7: Entity = areaVertBot2.relativeTo;
-                                    value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertBot2.y;
+                                    value12 = relativeTo7.getCenterY() + areaVertBot2.y;
                                 }
                             }
-                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < o.getCenterY() + o.hei * 0.5 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1661,18 +1661,18 @@ class Lancer extends en.Mob {
                             value14 = areaVertBot2.x;
                         } else {
                             var relativeTo8: Entity = areaVertBot2.relativeTo;
-                            value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            value14 = relativeTo8.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertBot2.widPx * 0.5) {
+                        if (value14 >= o.getFootX() - o.radius - areaVertBot2.widPx * 0.5) {
                             var value15: Float;
                             if (areaVertBot2.relativeTo == null) {
                                 value15 = areaVertBot2.x;
                             } else {
                                 var relativeTo9: Entity = areaVertBot2.relativeTo;
-                                value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                value15 = relativeTo9.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaVertBot2.widPx * 0.5;
+                            flag4 = value15 < o.getFootX() + o.radius + areaVertBot2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -1684,13 +1684,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
                                     var relativeTo10: Entity = areaVertBot2.relativeTo;
-                                    value16 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    value16 = relativeTo10.getFootY() - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
                                     var relativeTo11: Entity = areaVertBot2.relativeTo;
-                                    value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertBot2.y;
+                                    value16 = relativeTo11.getCenterY() + areaVertBot2.y;
                                 }
                             }
-                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertBot2.heiPx * 0.5;
+                            flag5 = value16 >= o.getCenterY() - o.hei * 0.5 - areaVertBot2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -1701,13 +1701,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
                                     var relativeTo12: Entity = areaVertBot2.relativeTo;
-                                    value17 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    value17 = relativeTo12.getFootY() - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
                                     var relativeTo13: Entity = areaVertBot2.relativeTo;
-                                    value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertBot2.y;
+                                    value17 = relativeTo13.getCenterY() + areaVertBot2.y;
                                 }
                             }
-                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertBot2.heiPx * 0.5;
+                            flag = value17 < o.getCenterY() + o.hei * 0.5 + areaVertBot2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -1719,7 +1719,7 @@ class Lancer extends en.Mob {
                             value18 = areaVertBot2.x;
                         } else {
                             var relativeTo14: Entity = areaVertBot2.relativeTo;
-                            value18 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            value18 = relativeTo14.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
                         var value19: Float;
                         if (areaVertBot2.relativeTo == null) {
@@ -1727,14 +1727,14 @@ class Lancer extends en.Mob {
                         } else {
                             if (areaVertBot2.relativeTo.affects[0].length > 0) {
                                 var relativeTo15: Entity = areaVertBot2.relativeTo;
-                                value19 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                value19 = relativeTo15.getFootY() - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                             } else {
                                 var relativeTo16: Entity = areaVertBot2.relativeTo;
-                                value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot2.y;
+                                value19 = relativeTo16.getCenterY() + areaVertBot2.y;
                             }
                         }
-                        var oX: Float = (o.cx + o.xr) * 24.0;
-                        var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        var oX: Float = o.getFootX();
+                        var oCenterY: Float = o.getCenterY();
                         flag = (value18 - oX) * (value18 - oX) + (value19 - oCenterY) * (value19 - oCenterY) <= (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
@@ -1742,18 +1742,18 @@ class Lancer extends en.Mob {
                             value22 = areaVertBot2.x;
                         } else {
                             var relativeTo17: Entity = areaVertBot2.relativeTo;
-                            value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            value22 = relativeTo17.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o.cx + o.xr) * 24.0 >= value22 - areaVertBot2.widPx * 0.5 - o.radius * 0.75) {
+                        if (o.getFootX() >= value22 - areaVertBot2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaVertBot2.relativeTo == null) {
                                 value23 = areaVertBot2.x;
                             } else {
                                 var relativeTo18: Entity = areaVertBot2.relativeTo;
-                                value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                value23 = relativeTo18.getFootX() + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaVertBot2.widPx * 0.5 + o.radius * 0.75;
+                            flag6 = o.getFootX() < value23 + areaVertBot2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1765,13 +1765,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
                                     var relativeTo19: Entity = areaVertBot2.relativeTo;
-                                    value24 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    value24 = relativeTo19.getFootY() - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
                                     var relativeTo20: Entity = areaVertBot2.relativeTo;
-                                    value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertBot2.y;
+                                    value24 = relativeTo20.getCenterY() + areaVertBot2.y;
                                 }
                             }
-                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaVertBot2.heiPx * 0.5 - o.radius * 0.75;
+                            flag7 = o.getCenterY() >= value24 - areaVertBot2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1782,13 +1782,13 @@ class Lancer extends en.Mob {
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
                                     var relativeTo21: Entity = areaVertBot2.relativeTo;
-                                    value25 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    value25 = relativeTo21.getFootY() - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
                                     var relativeTo22: Entity = areaVertBot2.relativeTo;
-                                    value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertBot2.y;
+                                    value25 = relativeTo22.getCenterY() + areaVertBot2.y;
                                 }
                             }
-                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaVertBot2.heiPx * 0.5 + o.radius * 0.75;
+                            flag = o.getCenterY() < value25 + areaVertBot2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }

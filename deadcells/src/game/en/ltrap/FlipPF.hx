@@ -105,7 +105,7 @@ class FlipPF extends en.LevelTrap {
         this.tw.createMs(this.spr.rotation, this.spr.rotation + Math.PI, TType.TElasticStart, 900.0);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("closePF", this.cd.baseFps, false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_rotatingPlatform, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_rotatingPlatform, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public function close(): Void {

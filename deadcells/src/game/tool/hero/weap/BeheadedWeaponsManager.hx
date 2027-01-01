@@ -244,9 +244,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         if (this.backpackRollAttackArea == null) {
                             this.backpackRollAttackArea = new tool.Area(cast(inf.props.width, Float) * 24.0, cast(inf.props.height, Float) * 24.0);
                         }
-                        var hero3: en.Hero = this.hero;
-                        var hero2: en.Hero = this.hero;
-                        this.backpackRollAttackArea.setAbsolutePos((hero3.cx + hero3.xr) * 24.0 + this.hero.dir * cast(inf.props.width, Float) * 0.5 * 24.0, (hero2.cy + hero2.yr) * 24.0 - cast(inf.props.height, Float) * 0.5 * 24.0);
+                        this.backpackRollAttackArea.setAbsolutePos(this.hero.getFootX() + this.hero.dir * cast(inf.props.width, Float) * 0.5 * 24.0, this.hero.getFootY() - cast(inf.props.height, Float) * 0.5 * 24.0);
                         var p: HSprite = this.hero._level.fx.playWeaponFx(this.hero, "fxRollslash", 1.0, null, null, null);
                         p.alpha = 0.9;
                         p.blendMode = h2d.BlendMode.Add;
@@ -371,7 +369,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 cx += hero4.xr;
                 cx *= 24.0;
                 cx -= this.hero.radius * 0.5;
-                flag = cx <= (e2.cx + e2.xr) * 24.0 + e2.radius * 0.5;
+                flag = cx <= e2.getFootX() + e2.radius * 0.5;
             } else {
                 flag = false;
             }
@@ -382,7 +380,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 cx += hero6.xr;
                 cx *= 24.0;
                 cx += this.hero.radius * 0.5;
-                flag2 = cx >= (e2.cx + e2.xr) * 24.0 - e2.radius * 0.5;
+                flag2 = cx >= e2.getFootX() - e2.radius * 0.5;
             } else {
                 flag2 = false;
             }
@@ -393,7 +391,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 cx += hero8.yr;
                 cx *= 24.0;
                 cx -= this.hero.hei;
-                flag3 = cx <= (e2.cy + e2.yr) * 24.0;
+                flag3 = cx <= e2.getFootY();
             } else {
                 flag3 = false;
             }
@@ -403,7 +401,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 cx = hero10.cy;
                 cx += hero10.yr;
                 cx *= 24.0;
-                flag4 = cx >= (e2.cy + e2.yr) * 24.0 - e2.hei;
+                flag4 = cx >= e2.getFootY() - e2.hei;
             } else {
                 flag4 = false;
             }
@@ -420,18 +418,18 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 value = backpackRollAttackArea.x;
                             } else {
                                 var relativeTo3: Entity = backpackRollAttackArea.relativeTo;
-                                value = ((relativeTo3.cx + relativeTo3.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
+                                value = (relativeTo3.getFootX()) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var flag6: Bool;
-                            if (value >= (((e2.cx + e2.xr) * 24.0) - e2.radius) - backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= ((e2.getFootX()) - e2.radius) - backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (backpackRollAttackArea.relativeTo == null) {
                                     value2 = backpackRollAttackArea.x;
                                 } else {
                                     var relativeTo4: Entity = backpackRollAttackArea.relativeTo;
-                                    value2 = ((relativeTo4.cx + relativeTo4.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
+                                    value2 = (relativeTo4.getFootX()) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                                 }
-                                flag6 = value2 < (((e2.cx + e2.xr) * 24.0) + e2.radius) + backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag6 = value2 < ((e2.getFootX()) + e2.radius) + backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -443,13 +441,13 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo7: Entity = backpackRollAttackArea.relativeTo;
-                                        value3 = ((relativeTo7.cy + relativeTo7.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
+                                        value3 = (relativeTo7.getFootY()) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
                                         var relativeTo9: Entity = backpackRollAttackArea.relativeTo;
-                                        value3 = ((relativeTo9.cy + relativeTo9.yr) * 24.0) - relativeTo9.hei * 0.5 + backpackRollAttackArea.y;
+                                        value3 = (relativeTo9.getFootY()) - relativeTo9.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
-                                flag7 = value3 >= ((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) - e2.hei * 0.5) - backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag7 = value3 >= (((e2.getFootY()) - e2.hei * 0.5) - e2.hei * 0.5) - backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -460,13 +458,13 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo11: Entity = backpackRollAttackArea.relativeTo;
-                                        value4 = ((relativeTo11.cy + relativeTo11.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
+                                        value4 = (relativeTo11.getFootY()) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
                                         var relativeTo13: Entity = backpackRollAttackArea.relativeTo;
-                                        value4 = ((relativeTo13.cy + relativeTo13.yr) * 24.0) - relativeTo13.hei * 0.5 + backpackRollAttackArea.y;
+                                        value4 = (relativeTo13.getFootY()) - relativeTo13.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
-                                flag5 = value4 < ((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) + e2.hei * 0.5) + backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag5 = value4 < (((e2.getFootY()) - e2.hei * 0.5) + e2.hei * 0.5) + backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -476,18 +474,18 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 value5 = backpackRollAttackArea.x;
                             } else {
                                 var relativeTo14: Entity = backpackRollAttackArea.relativeTo;
-                                value5 = ((relativeTo14.cx + relativeTo14.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
+                                value5 = (relativeTo14.getFootX()) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var flag8: Bool;
-                            if (value5 >= (((e2.cx + e2.xr) * 24.0) - e2.radius) - backpackRollAttackArea.widPx * 0.5) {
+                            if (value5 >= ((e2.getFootX()) - e2.radius) - backpackRollAttackArea.widPx * 0.5) {
                                 var value6: Float;
                                 if (backpackRollAttackArea.relativeTo == null) {
                                     value6 = backpackRollAttackArea.x;
                                 } else {
                                     var relativeTo16: Entity = backpackRollAttackArea.relativeTo;
-                                    value6 = ((relativeTo16.cx + relativeTo16.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
+                                    value6 = (relativeTo16.getFootX()) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                                 }
-                                flag8 = value6 < (((e2.cx + e2.xr) * 24.0) + e2.radius) + backpackRollAttackArea.widPx * 0.5;
+                                flag8 = value6 < ((e2.getFootX()) + e2.radius) + backpackRollAttackArea.widPx * 0.5;
                             } else {
                                 flag8 = false;
                             }
@@ -499,13 +497,13 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = backpackRollAttackArea.relativeTo;
-                                        value7 = ((relativeTo19.cy + relativeTo19.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
+                                        value7 = (relativeTo19.getFootY()) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
                                         var relativeTo21: Entity = backpackRollAttackArea.relativeTo;
-                                        value7 = ((relativeTo21.cy + relativeTo21.yr) * 24.0) - relativeTo21.hei * 0.5 + backpackRollAttackArea.y;
+                                        value7 = (relativeTo21.getFootY()) - relativeTo21.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
-                                flag9 = value7 >= ((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) - e2.hei * 0.5) - backpackRollAttackArea.heiPx * 0.5;
+                                flag9 = value7 >= (((e2.getFootY()) - e2.hei * 0.5) - e2.hei * 0.5) - backpackRollAttackArea.heiPx * 0.5;
                             } else {
                                 flag9 = false;
                             }
@@ -516,13 +514,13 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo23: Entity = backpackRollAttackArea.relativeTo;
-                                        value8 = ((relativeTo23.cy + relativeTo23.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
+                                        value8 = (relativeTo23.getFootY()) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
                                         var relativeTo25: Entity = backpackRollAttackArea.relativeTo;
-                                        value8 = ((relativeTo25.cy + relativeTo25.yr) * 24.0) - relativeTo25.hei * 0.5 + backpackRollAttackArea.y;
+                                        value8 = (relativeTo25.getFootY()) - relativeTo25.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
-                                flag5 = value8 < ((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) + e2.hei * 0.5) + backpackRollAttackArea.heiPx * 0.5;
+                                flag5 = value8 < (((e2.getFootY()) - e2.hei * 0.5) + e2.hei * 0.5) + backpackRollAttackArea.heiPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -533,7 +531,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 cx = backpackRollAttackArea.x;
                             } else {
                                 var relativeTo26: Entity = backpackRollAttackArea.relativeTo;
-                                cx = (relativeTo26.cx + relativeTo26.xr) * 24.0 + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
+                                cx = relativeTo26.getFootX() + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var value9: Float;
                             if (backpackRollAttackArea.relativeTo == null) {
@@ -541,32 +539,32 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             } else {
                                 if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
                                     var relativeTo29: Entity = backpackRollAttackArea.relativeTo;
-                                    value9 = (relativeTo29.cy + relativeTo29.yr) * 24.0 - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
+                                    value9 = relativeTo29.getFootY() - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                 } else {
                                     var relativeTo31: Entity = backpackRollAttackArea.relativeTo;
-                                    value9 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - relativeTo31.hei * 0.5 + backpackRollAttackArea.y;
+                                    value9 = relativeTo31.getCenterY() + backpackRollAttackArea.y;
                                 }
                             }
-                            var eX: Float = (e2.cx + e2.xr) * 24.0;
-                            var eCenterY: Float = ((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5;
+                            var eX: Float = e2.getFootX();
+                            var eCenterY: Float = (e2.getFootY()) - e2.hei * 0.5;
                             flag5 = (cx - eX) * (cx - eX) + (value9 - eCenterY) * (value9 - eCenterY) <= ((backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5) + e2.radius) * ((backpackRollAttackArea.widPx / 24.0) * 24.0 * 0.5 + e2.radius);
                         } else {
                             if (backpackRollAttackArea.relativeTo == null) {
                                 cx = backpackRollAttackArea.x;
                             } else {
                                 var relativeTo32: Entity = backpackRollAttackArea.relativeTo;
-                                cx = (relativeTo32.cx + relativeTo32.xr) * 24.0 + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
+                                cx = relativeTo32.getFootX() + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var flag10: Bool;
-                            if (((e2.cx + e2.xr) * 24.0) >= (cx - backpackRollAttackArea.widPx * 0.5) - e2.radius * 0.75) {
+                            if ((e2.getFootX()) >= (cx - backpackRollAttackArea.widPx * 0.5) - e2.radius * 0.75) {
                                 var value12: Float;
                                 if (backpackRollAttackArea.relativeTo == null) {
                                     value12 = backpackRollAttackArea.x;
                                 } else {
                                     var relativeTo34: Entity = backpackRollAttackArea.relativeTo;
-                                    value12 = (relativeTo34.cx + relativeTo34.xr) * 24.0 + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
+                                    value12 = relativeTo34.getFootX() + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                                 }
-                                flag10 = (e2.cx + e2.xr) * 24.0 < (value12 + backpackRollAttackArea.widPx * 0.5) + e2.radius * 0.75;
+                                flag10 = e2.getFootX() < (value12 + backpackRollAttackArea.widPx * 0.5) + e2.radius * 0.75;
                             } else {
                                 flag10 = false;
                             }

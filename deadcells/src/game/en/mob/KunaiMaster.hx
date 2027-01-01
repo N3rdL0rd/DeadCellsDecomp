@@ -38,7 +38,7 @@ class KunaiMaster extends en.Mob {
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 40.8;
+        return this.getFootY() - 40.8;
     }
 
     public override function onBreach(attackData: tool.atk.AttackData): Void {
@@ -202,7 +202,7 @@ class KunaiMaster extends en.Mob {
                 if (arg0ATarget2 == null) {
                     dir = this.dir;
                 } else {
-                    dir = ((this.cx + this.xr) * 24.0 > (arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 ? -1 : 1);
+                    dir = (this.getFootX() > arg0ATarget2.getFootX() ? -1 : 1);
                 }
             } else {
                 return false;
@@ -296,7 +296,7 @@ class KunaiMaster extends en.Mob {
         var inf2: Data.Mob_skill = super.getOldSkillInfos("swap");
         this.swapSkill = new OldSkill(inf2.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swapSkill.data, Int), 7628951);
-        this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
+        this._level.fx.smokeBomb(this.getFootX(), this.getCenterY(), 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swapSkill.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swapSkill.data, Int) * 0.4, 0.0, null);
         this.swapSkill.playReleaseSfx(null, null);
@@ -314,9 +314,9 @@ class KunaiMaster extends en.Mob {
         this.cd.setF("fleeing", cast(inf3.props.duration, Float) * this.cd.baseFps, false);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget: Entity = this.aTarget;
-        mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf3.props.distance, Float), 0.5, cast(inf3.props.speed, Float), false);
+        mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1)) * cast(inf3.props.distance, Float), 0.5, cast(inf3.props.speed, Float), false);
         this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
-        this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
+        this._level.fx.landSmoke(this.getFootX(), this.getFootY(), null);
         this.fleeSkill.playReleaseSfx(null, null);
         this.flewOnce = true;
         return;
@@ -375,7 +375,7 @@ class KunaiMaster extends en.Mob {
 
     public function getClampedShootAng(e: Entity, baseAng: Float, maxAngDelta: Float): Float {
         var dir: Int = this.dir;
-        var dir3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir3: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         var flag: Bool;
         if (dir == dir3) {
             var dist: Float;
@@ -399,7 +399,7 @@ class KunaiMaster extends en.Mob {
         if (flag) {
             return (this.dir == 1 ? 0.0 : 3.14) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         }
-        var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - super.get_shootX()));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - super.get_shootX()));
         var a: Float = ang + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         var value6: Float = a;
         while (value6 < -3.141592653589793) {
@@ -510,7 +510,7 @@ class KunaiMaster extends en.Mob {
                     distToTarget = Math.sqrt(distSq);
                 }
                 var aTarget2: Entity = this.aTarget;
-                var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
@@ -531,7 +531,7 @@ class KunaiMaster extends en.Mob {
                     var aTarget3: Entity = this.aTarget;
                     var swapSkill: OldSkill;
                     swapSkill = this.swapSkill;
-                    swapSkill.prepare(((aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) : Int));
+                    swapSkill.prepare(((aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1)) : Int));
                 } else {
                     if (hasSpaceToJumpBack && (this.fleeRange >= distToTarget || !this.flewOnce)) {
                         if (!super.moveBlocked() && super.lookAtDelayed(this.aTarget) && this.fleeSkill.isReady()) {
@@ -549,7 +549,7 @@ class KunaiMaster extends en.Mob {
                 }
             } else {
                 var aTarget5: Entity = this.aTarget;
-                var dir2: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
+                var dir2: Int = (aTarget5 == null ? this.dir : (this.getFootX() > aTarget5.getFootX() ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
@@ -574,7 +574,7 @@ class KunaiMaster extends en.Mob {
                         this.move.stop();
                     } else {
                         var aTarget6: Entity = this.aTarget;
-                        var dir3: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
+                        var dir3: Int = (aTarget6 == null ? this.dir : (this.getFootX() > aTarget6.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -595,7 +595,7 @@ class KunaiMaster extends en.Mob {
                             move = this.move;
                             var pf4: Platform = super.get_pf();
                             var aTarget7: Entity = this.aTarget;
-                            move.goto(((aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
+                            move.goto(((aTarget7 == null ? this.dir : (this.getFootX() > aTarget7.getFootX() ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                         } else {
                             this.move.stop();
                         }

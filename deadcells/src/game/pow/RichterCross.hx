@@ -28,7 +28,6 @@ class RichterCross extends Power {
     }
 
     public function get_shootY(): Float {
-        var owner: Entity = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - this.throwHeight;
+        return this.owner.getFootY() - this.throwHeight;
     }
 }

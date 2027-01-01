@@ -248,13 +248,9 @@ class DiveAttack extends tool.HeroMainSkill {
             this.hero._level.fx.flashMask(cast(color, Int), 0.15, 0.1);
         }
         if (!this.hero._level.map.hasMarker("ReflectWater", this.hero.cx, this.hero.cy)) {
-            var hero7: en.Hero = this.hero;
-            var hero3: en.Hero = this.hero;
-            this.hero._level.fx.landHeavy((hero7.cx + hero7.xr) * 24.0, (hero3.cy + hero3.yr) * 24.0, null, null);
+            this.hero._level.fx.landHeavy(this.hero.getFootX(), this.hero.getFootY(), null, null);
         }
-        var hero8: en.Hero = this.hero;
-        var hero9: en.Hero = this.hero;
-        FlashLight.create(this.hero._level, (hero8.cx + hero8.xr) * 24.0, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, cast(color, Int), 24 * r, 1.5, 1.5, null);
+        FlashLight.create(this.hero._level, this.hero.getFootX(), this.hero.getCenterY(), cast(color, Int), 24 * r, 1.5, 1.5, null);
         this.hero._level.viewport.shakeS(0.5, 1.0, 0.3);
         for (ox in -r...(r + 1)) {
             var flag:Bool;
@@ -276,15 +272,12 @@ class DiveAttack extends tool.HeroMainSkill {
                         var hero17: en.Hero = this.hero;
                         var heroDelayer: Delayer = hero17.delayer;
                         heroDelayer.addS(null, () -> {
-                            var hero2: en.Hero = this.hero;
-                            this.hero._level.fx.waterHeavyHit((hero2.cx + hero2.xr) * 24.0 + ox * 24, this.hero.lastWaterY);
+                            this.hero._level.fx.waterHeavyHit(this.hero.getFootX() + ox * 24, this.hero.lastWaterY);
                             return;
                         }, (ox < 0 ? -ox : ox) * 0.1);
                     }
                 } else {
-                    var hero18: en.Hero = this.hero;
-                    var hero19: en.Hero = this.hero;
-                    this.hero._level.fx.diveAttack((hero18.cx + hero18.xr) * 24.0 + ox * 24, (hero19.cy + hero19.yr) * 24.0, cast(color, Int), (high ? 1.0 : 0.7) * ((ox < 0 ? -ox : ox) == r ? 0.4 : 0.7));
+                    this.hero._level.fx.diveAttack(this.hero.getFootX() + ox * 24, this.hero.getFootY(), cast(color, Int), (high ? 1.0 : 0.7) * ((ox < 0 ? -ox : ox) == r ? 0.4 : 0.7));
                 }
             }
         }
@@ -379,7 +372,7 @@ class DiveAttack extends tool.HeroMainSkill {
             if (tr1_var361_2) {
                 e.setAffectS(16, 0.7);
                 var hero28: en.Hero = this.hero;
-                var dir:Int = (e == null ? hero28.dir : ((hero28.cx + hero28.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+                var dir:Int = (e == null ? hero28.dir : (hero28.getFootX() > e.getFootX() ? -1 : 1));
                 var direction:Float = dir;
                 var rand = (cast((null : Null<Bool>), Bool) ? (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1) : 0.2 + Math.random() * 0.09999999999999998);
                 e.bump(direction * rand, 0.0, null);
@@ -480,10 +473,10 @@ class DiveAttack extends tool.HeroMainSkill {
             if (s == null) {
                 distSq = 99999.0;
             } else {
-                var x1 = (hero64.cx + hero64.xr) * 24.0;
-                var y1 = (hero64.cy + hero64.yr) * 24.0 - hero64.hei * 0.5;
-                var x2 = (s.cx + s.xr) * 24.0;
-                var y2 = (s.cy + s.yr) * 24.0 - s.hei * 0.5;
+                var x1 = hero64.getFootX();
+                var y1 = hero64.getCenterY();
+                var x2 = s.getFootX();
+                var y2 = s.getCenterY();
                 distSq = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
             }
             if (r * r >= distSq) {

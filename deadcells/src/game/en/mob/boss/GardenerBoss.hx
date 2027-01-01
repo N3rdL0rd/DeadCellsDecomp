@@ -138,7 +138,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public function set_isHittable(v: Bool): Bool {
@@ -490,11 +490,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hoe_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this._level.fx.stoneExplosion((this.cx + 3 * this.dir) * 24, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hoe_release, this.getFootX(), this.getCenterY(), null, null, null);
+        this._level.fx.stoneExplosion((this.cx + 3 * this.dir) * 24, this.getFootY(), 1.0, 5388842, false, null);
     };
         this.atkHoe.dynOnChargeComplete = function() {
-        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkHoe", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, this.currentSpeed * this.atkHoe.getCastSpeed(), true, 0.7);
+        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkHoe", this.getFootX(), this.getFootY(), this.dir, 1.0, this.currentSpeed * this.atkHoe.getCastSpeed(), true, 0.7);
         this._level.fx.attachToEntity(p, this, null, null);
     };
         this.atkHoe.dynOnTouchEntity = (e2) -> {
@@ -518,7 +518,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atkPitchFork.playChargeSfx(null, null);
         this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         this.spr.get_anim().setSpeed(cast(inf.chargeAnimSpd, Float) * this.currentSpeed);
-        this._level.fx.lineFork((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        this._level.fx.lineFork(this.getFootX(), this.getFootY());
         return;
     };
         atkPitchFork.dynOnAttackAnim = () -> {
@@ -537,12 +537,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd4: tool.Cooldown = this.cd;
         cd4.unset("comeBackCeiling");
         this.cd.setF("comeBackCeiling", 0.8 / this.currentSpeed * this.cd.baseFps, false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_pitchfork, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_pitchfork, this.getFootX(), this.getCenterY(), null, null, null);
         return;
     };
         atkPitchFork.dynOnChargeComplete = () -> {
         atkPitchFork.playReleaseSfx(null, null);
-        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkFork", (this.cx + this.xr) * 24.0 + 12.0 * this.dir, (this.cy + this.yr) * 24.0, this.dir, 1.0, this.currentSpeed * atkPitchFork.getCastSpeed(), true, 0.7);
+        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkFork", this.getFootX() + 12.0 * this.dir, this.getFootY(), this.dir, 1.0, this.currentSpeed * atkPitchFork.getCastSpeed(), true, 0.7);
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -569,7 +569,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atkSickle.playChargeSfx(null, null);
         this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         this.spr.get_anim().setSpeed(this.currentSpeed);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_sickleAtk, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_sickleAtk, this.getFootX(), this.getCenterY(), null, null, null);
         return;
     };
         atkSickle.dynOnAttackAnim = () -> {
@@ -577,7 +577,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().stopOnLastFrame();
         this.spr.get_anim().setSpeed(this.currentSpeed);
         this.sickleThrow(false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_weapon_sickles, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_weapon_sickles, this.getFootX(), this.getCenterY(), null, null, null);
         return;
     };
         atkSickle.dynOnChargeComplete = function(): Void { atkSickle.playReleaseSfx(null, null); };
@@ -602,7 +602,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atkSickle2.playChargeSfx(null, null);
         this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
         this.spr.get_anim().setSpeed(this.currentSpeed);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_sickleAtk, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_sickleAtk, this.getFootX(), this.getCenterY(), null, null, null);
         return;
     };
         atkSickle2.dynOnAttackAnim = () -> {
@@ -610,7 +610,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().setSpeed(this.currentSpeed);
         this.sickleThrow(true);
         this.spr.get_anim().onEnd(this.endAirSickle);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_weapon_sickles, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_weapon_sickles, this.getFootX(), this.getCenterY(), null, null, null);
         return;
     };
         atkSickle2.dynOnChargeComplete = function(): Void { atkSickle2.playReleaseSfx(null, null); };
@@ -642,7 +642,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atkShovel.playChargeSfx(null, null);
         this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
         this.spr.get_anim().setSpeed(this.currentSpeed);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelAtk, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelAtk, this.getFootX(), this.getCenterY(), null, null, null);
         return;
     };
         atkShovel.dynOnAttackAnim = () -> {
@@ -660,7 +660,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atkShovel.dynOnChargeComplete = () -> {
         atkShovel.playReleaseSfx(null, null);
-        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkShovel", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, this.currentSpeed * atkShovel.getCastSpeed(), true, 0.7);
+        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkShovel", this.getFootX(), this.getFootY(), this.dir, 1.0, this.currentSpeed * atkShovel.getCastSpeed(), true, 0.7);
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -678,7 +678,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         if (a.isSuccess() && Std.is(e, en.Hero)) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shovel_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shovel_hit, this.getFootX(), this.getCenterY(), null, null, null);
         }
         return;
     };
@@ -710,7 +710,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             (cast this.mushesCx.splice(this.mushesCx.indexOf(this.mushes[0].cx + 1, null), 1) : Array<Int>);
             this.mushes.splice(0, 1);
         }
-        this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
+        this._level.fx.stoneExplosion(this.getFootX(), this.getFootY(), 1.0, 5388842, false, null);
         this.spr.get_anim().play(inf5.execAnim, null, null);
         this.spr.get_anim().onEnd(this.shovelUpEnd);
         return;
@@ -746,7 +746,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.cd.setF("addLigament", 0.15 * this.cd.baseFps, false);
         this.cd.setF("isHittableTimer", 1.0 / this.currentSpeed * this.cd.baseFps, false);
         this.spr.get_anim().onEnd(this.vineEnd);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_ligaments, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_ligaments, this.getFootX(), this.getCenterY(), null, null, null);
         return;
     };
         atkVine.dynOnChargeComplete = () -> {
@@ -925,7 +925,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.dy = 0.0;
                 this.corruptOrExplodeMushroom(1);
                 this.spr.get_anim().pauseCurrentAnim();
-                this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, this.roomFloorY * 24, 1.0, 5388842, false, null);
+                this._level.fx.stoneExplosion(this.getFootX(), this.roomFloorY * 24, 1.0, 5388842, false, null);
                 this.bdy = 0.0;
                 var cd5: tool.Cooldown = this.cd;
                 cd5.unset("forkStuck");
@@ -952,7 +952,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (gameHero == null) {
                     dir = this.dir;
                 } else {
-                    dir = ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+                    dir = (this.getFootX() > gameHero.getFootX() ? -1 : 1);
                 }
                 this.dir = dir;
             case "isHittableTimer":
@@ -980,13 +980,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd10: tool.Cooldown = this.cd;
                 cd10.unset("sporeAtk");
             case "throwSpores":
-                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_throwtorch_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_throwtorch_release, this.getFootX(), this.getCenterY(), null, null, null);
                 this.createSpores();
                 var i: Int = 0;
                 var rand: Int = 5 + Std.random(6);
                 while (i < rand) {
                     i++;
-                    this._level.fx.swampButterFly((this.cx + this.xr) * 24.0 - 1.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0, this.butterflyColors[Std.random(6)]);
+                    this._level.fx.swampButterFly(this.getFootX() - 1.0, this.getCenterY() - 72.0, this.butterflyColors[Std.random(6)]);
                 }
             case "turnBackLookAtHero":
                 var gameHero2: en.Hero = this._level.game.hero;
@@ -994,7 +994,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (gameHero2 == null) {
                     dir3 = this.dir;
                 } else {
-                    dir3 = ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1);
+                    dir3 = (this.getFootX() > gameHero2.getFootX() ? -1 : 1);
                 }
                 this.dir = dir3;
                 this.spr.get_anim().play("introAngryLoop", null, null).loop(null);
@@ -1281,13 +1281,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var n: Int = this.tw_roomLeftPointX + offsetX;
                 var n2: Int = this.tw_roomTopLeftPointY + offsetY;
-                var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
+                var value2: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 var ty: Float = value2 - this.hei / 2.0;
                 var eOffX: Float = e.offX;
                 var eOffY: Float = e.offY;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var dist: Float = Math.sqrt((xPx - eOffX) * (xPx - eOffX) + (centerY - eOffY) * (centerY - eOffY));
                 var value7: Float = dist / ((cast Const.value0("HomMaxDist")) * 24.0);
                 var fx: Float = n;
@@ -1313,13 +1313,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var n3: Int = this.tw_roomLeftPointX + offsetX;
                 var n4: Int = this.tw_roomTopLeftPointY + offsetY;
-                var value10: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var value11: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var value10: Float = (this.spr != null ? this.spr.x : this.getFootX());
+                var value11: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 var ty: Float = value11 - this.hei / 2.0;
                 var eOffX2: Float = e.offX;
                 var eOffY2: Float = e.offY;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var dist: Float = Math.sqrt((xPx - eOffX2) * (xPx - eOffX2) + (centerY - eOffY2) * (centerY - eOffY2));
                 var value16: Float = dist / ((cast Const.value0("HomMaxDist")) * 24.0);
                 var fx: Float = n3;
@@ -1345,13 +1345,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var n5: Int = this.tw_roomLeftPointX + offsetX;
                 var n6: Int = this.tw_roomTopLeftPointY + offsetY;
-                var value19: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var value20: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var value19: Float = (this.spr != null ? this.spr.x : this.getFootX());
+                var value20: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 var ty: Float = value20 - this.hei / 2.0;
                 var eOffX3: Float = e.offX;
                 var eOffY3: Float = e.offY;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var dist: Float = Math.sqrt((xPx - eOffX3) * (xPx - eOffX3) + (centerY - eOffY3) * (centerY - eOffY3));
                 var value25: Float = dist / ((cast Const.value0("HomMaxDist")) / 2.0 * 24.0);
                 var fx: Float = n5;
@@ -1377,13 +1377,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var dx: Int = this.tw_roomRightPointX - offsetX;
                 var n8: Int = this.tw_roomTopRightPointY + offsetY;
-                var value28: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var value29: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var value28: Float = (this.spr != null ? this.spr.x : this.getFootX());
+                var value29: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 var ty: Float = value29 - this.hei / 2.0;
                 var eOffX4: Float = e.offX;
                 var eOffY4: Float = e.offY;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var dist: Float = Math.sqrt((xPx - eOffX4) * (xPx - eOffX4) + (centerY - eOffY4) * (centerY - eOffY4));
                 var value34: Float = dist / ((cast Const.value0("HomMaxDist")) / 2.0 * 24.0);
                 var dx2: Float = dx;
@@ -1409,13 +1409,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var dx: Int = this.tw_roomRightPointX - offsetX;
                 var n10: Int = this.tw_roomTopRightPointY + offsetY;
-                var value37: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var value38: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var value37: Float = (this.spr != null ? this.spr.x : this.getFootX());
+                var value38: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 var ty: Float = value38 - this.hei / 2.0;
                 var eOffX5: Float = e.offX;
                 var eOffY5: Float = e.offY;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var dist: Float = Math.sqrt((xPx - eOffX5) * (xPx - eOffX5) + (centerY - eOffY5) * (centerY - eOffY5));
                 var value43: Float = dist / ((cast Const.value0("HomMaxDist")) * 24.0);
                 var dx2: Float = dx;
@@ -1439,8 +1439,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var n11: Int = this.tw_roomRightPointX + offsetX;
                 var n12: Int = this.tw_roomTopRightPointY + offsetY;
-                var value46: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var value47: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var value46: Float = (this.spr != null ? this.spr.x : this.getFootX());
+                var value47: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 var ty: Float = value47 - this.hei / 2.0;
                 var value49: Float;
                 if (this.isLigamentComingBack()) {
@@ -1448,8 +1448,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var eOffX6: Float = e.offX;
                     var eOffY6: Float = e.offY;
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
                     var value52: Float = Math.sqrt((xPx - eOffX6) * (xPx - eOffX6) + (centerY - eOffY6) * (centerY - eOffY6)) / ((cast Const.value0("HomMaxDist")) * 24.0);
                     value49 = (value52 < 0.0 ? 0.0 : (value52 > 1.0 ? 1.0 : value52));
                 }
@@ -1491,8 +1491,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.hero.gravity = Const.value0("Gravity");
         }
         if (this.isWateringIntroAnim) {
-            this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 60 + 2.0, (this.cy + this.yr) * 24.0 - 25.0, 1, this.waterColorLight);
-            this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 60 - 2.0, (this.cy + this.yr) * 24.0 - 25.0, -1, this.waterColorLight);
+            this._level.fx.waterSpout(this.getFootX() + this.dir * 60 + 2.0, this.getFootY() - 25.0, 1, this.waterColorLight);
+            this._level.fx.waterSpout(this.getFootX() + this.dir * 60 - 2.0, this.getFootY() - 25.0, -1, this.waterColorLight);
         }
         var hasSetS:Bool = this.cd.hasSetS("step", 0.2, false);
         var flag2: Bool;
@@ -1510,7 +1510,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             flag3 = false;
         }
         if (flag3) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_run, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_run, this.getFootX(), this.getCenterY(), null, null, null);
         }
         var roomAt: Room;
         if (this._level == null) {
@@ -1611,12 +1611,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function attackOnLigaments(): Void {
         var gameHero: en.Hero = this._level.game.hero;
-        var side: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var side: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
         if (side == -1) {
-            var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
             var n: Int = Std.int(value - 15.0);
             this.tw.createMs(this.tw_roomLeftPointX, n, TType.TEaseOut, 300.0);
-            var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var value2: Float = (this.spr != null ? this.spr.y : this.getFootY());
             var value3: Float = value2 - this.hei / 4.0;
             var value4: Int = Std.int(value3);
             this.tw.createMs(this.tw_roomTopLeftPointY, value4, TType.TEaseOut, 300.0).end(function(): Void {
@@ -1627,10 +1627,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.leftLigamentAttacked = true;
         } else {
-            var value5: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var value5: Float = (this.spr != null ? this.spr.x : this.getFootX());
             var n2: Int = Std.int(value5 + 15.0);
             this.tw.createMs(this.tw_roomRightPointX, n2, TType.TEaseOut, 300.0);
-            var value6: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var value6: Float = (this.spr != null ? this.spr.y : this.getFootY());
             var value7: Float = value6 - this.hei / 4.0;
             var value8: Int = Std.int(value7);
             this.tw.createMs(this.tw_roomTopRightPointY, value8, TType.TEaseOut, 300.0).end(function(): Void {
@@ -1649,17 +1649,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.leftLigamentAttacked = true;
         var cd2: tool.Cooldown = this.cd;
         cd2.unset("addLigament");
-        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
         var n: Int = Std.int(value - 15.0);
         this.tw.createMs(this.tw_roomLeftPointX, n, TType.TEaseOut, 200.0);
-        var value2: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value2: Float = (this.spr != null ? this.spr.x : this.getFootX());
         var n2: Int = Std.int(value2 + 15.0);
         this.tw.createMs(this.tw_roomRightPointX, n2, TType.TEaseOut, 200.0);
-        var value3: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value3: Float = (this.spr != null ? this.spr.y : this.getFootY());
         var value4: Float = value3 - this.hei / 4.0;
         var value5: Int = Std.int(value4);
         this.tw.createMs(this.tw_roomTopLeftPointY, value5, TType.TEaseOut, 200.0);
-        var value6: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value6: Float = (this.spr != null ? this.spr.y : this.getFootY());
         var value7: Float = value6 - this.hei / 4.0;
         var value8: Int = Std.int(value7);
         this.tw.createMs(this.tw_roomTopRightPointY, value8, TType.TEaseOut, 200.0).end(() -> this.removeLigament_exe());
@@ -1709,15 +1709,15 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.preUpdate();
         if (!this.isLigamentRemoval && this.upLigamentFromSource) {
             if (this.leftLigamentAttacked) {
-                var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
                 this.tw_roomLeftPointX = Std.int(value - 5.0);
-                var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var value2: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 this.tw_roomTopLeftPointY = Std.int(value2 - this.hei / 4.0);
             } else {
                 if (this.rightLigamentAttacked) {
-                    var value3: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                    var value3: Float = (this.spr != null ? this.spr.x : this.getFootX());
                     this.tw_roomRightPointX = Std.int(value3 + 5.0);
-                    var value4: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                    var value4: Float = (this.spr != null ? this.spr.y : this.getFootY());
                     this.tw_roomTopRightPointY = Std.int(value4 - this.hei / 4.0);
                 }
             }
@@ -1740,13 +1740,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.roomRightPointX = Std.int((roomOffsetX2 + roomAt.wid / 1.75) * 24.0);
         this.roomTopPointY = Std.int((this.roomOffsetY + 1) * 24);
-        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
         this.tw_roomLeftPointX = Std.int(value - 15.0);
-        var value2: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value2: Float = (this.spr != null ? this.spr.x : this.getFootX());
         this.tw_roomRightPointX = Std.int(value2 + 15.0);
-        var value3: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value3: Float = (this.spr != null ? this.spr.y : this.getFootY());
         this.tw_roomTopLeftPointY = Std.int(value3 - this.hei);
-        var value4: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value4: Float = (this.spr != null ? this.spr.y : this.getFootY());
         this.tw_roomTopRightPointY = Std.int(value4 - this.hei);
         this.tw.createMs(this.tw_roomLeftPointX, this.roomLeftPointX, TType.TEaseOut, 400.0);
         this.tw.createMs(this.tw_roomRightPointX, this.roomRightPointX, TType.TEaseOut, 400.0);
@@ -1900,7 +1900,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.isOnGround() && this.aTarget != null && this.aTarget.life > 0 && !super.hasSkillCharging() && !this.isDashing && this.midRangeMax >= distC) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = this.dir;
-            var dir3: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             if (dir != dir3 && !this.spawnCarn) {
                 this.dir = -this.dir;
             }
@@ -2006,7 +2006,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onCeiling = false;
             this.onCeilingPitchFork = false;
             this.nextStep(null);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_stomp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_stomp, this.getFootX(), this.getCenterY(), null, null, null);
             return;
         }
         if (this.action == en.mob.boss.BossAction.Sickles && this.cd.has("endAirSickle")) {
@@ -2017,19 +2017,19 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             this.lockAiS(super.getOldSkillInfos("stomp").coolDown);
             this.cd.unset("endAirSickle");
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
             this.spr.get_anim().play("stompLand", null, null).stopOnLastFrame();
-            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, null, null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, null, null);
             this.onCeiling = false;
             this.onCeilingPitchFork = false;
-            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
+            this._level.fx.landHeavy(this.getFootX(), this.getFootY(), null, null);
             return;
         }
         if (this.action == en.mob.boss.BossAction.Sickles && !this.cd.has("loadSickle") && !this.sicklesFloatingAround) {
             this.set_isHittable(true);
             this.cd.setF("loadSickle", 1.0 / this.currentSpeed * this.cd.baseFps, false);
-            this._level.fx.mushroomAnnounce(this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0);
-            this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 8206400, 5188388, cast 1);
+            this._level.fx.mushroomAnnounce(this.spr != null ? this.spr.x : this.getFootX(), this.getFootY(), 1.0);
+            this._level.fx.solidExplosion(this.getFootX(), this.getFootY(), 8206400, 5188388, cast 1);
             this.spr.get_anim().stopWithStateAnims();
             this.onCeiling = false;
             this.onCeilingPitchFork = false;
@@ -2146,11 +2146,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.gravity = 0.0;
             this.dy = 0.0;
             if (!this.cd.has("wateringAnticipation")) {
-                this._level.fx.waterShower((this.cx + this.xr) * 24.0 + this.dir * 20, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 55.0, 30.0, 10.0, this.waterPoisonColorLight);
-                this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 15 + 25.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 65.0, 1, this.waterPoisonColorLight);
-                this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 15 - 15.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 65.0, -1, this.waterPoisonColorLight);
+                this._level.fx.waterShower(this.getFootX() + this.dir * 20, this.getCenterY() + 55.0, 30.0, 10.0, this.waterPoisonColorLight);
+                this._level.fx.waterSpout(this.getFootX() + this.dir * 15 + 25.0, this.getCenterY() + 65.0, 1, this.waterPoisonColorLight);
+                this._level.fx.waterSpout(this.getFootX() + this.dir * 15 - 15.0, this.getCenterY() + 65.0, -1, this.waterPoisonColorLight);
                 if (this.cd.hasSetF("rootSpiked", 0.5 * this.cd.baseFps, false)) {
-                    this._level.fx.mushSpores((this.cx + this.xr) * 24.0, (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, -0.5 + Math.random(), 0, 0.2);
+                    this._level.fx.mushSpores(this.getFootX(), (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, -0.5 + Math.random(), 0, 0.2);
                     var oldSkill: OldSkill = super.getOldSkill("wateringCan");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "wateringCan";
@@ -2455,22 +2455,22 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.Sickles;
         this.gravity = 0.065 * 3 * this.currentSpeed;
         this.hasGravity = true;
-        this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 100.0, null);
+        this._level.fx.attackAnnounceFree(this.getFootX(), this.getFootY() + 100.0, null);
         this.spr.get_anim().play("stomp", null, null).loop(null);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("endAirSickle", 1.25 * this.cd.baseFps, false);
         var ox: Int = 3;
-        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack(this.getFootX() + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 2;
-        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack(this.getFootX() + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 1;
-        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack(this.getFootX() + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 0;
-        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack(this.getFootX() + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = -1;
-        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack(this.getFootX() + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = -2;
-        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack(this.getFootX() + ox * 24, this.getLevelMap().getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
     }
 
     public function atkSickleReverse(s: en.mob.boss.gardener.Sickle): Void {
@@ -2574,16 +2574,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.isBuried && this.cd.has("burrying") && !this.cd.has("shovelDelay")) {
             this.spr.get_anim().resumeCurrentAnim();
             if (!this.cd.hasSetS("dig", 0.75, false)) {
-                this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
-                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_burry, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.fx.stoneExplosion(this.getFootX(), this.getFootY(), 1.0, 5388842, false, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_burry, this.getFootX(), this.getCenterY(), null, null, null);
             }
             var frames: Float = this.cd.getF("burrying");
             if (frames / this.cd.baseFps < 1.0 / this.currentSpeed && this.mushes.length > 0) {
                 var mushe: en.mob.boss.gardener.Mushroom = this.mushes[0];
-                var distXFirstMush: Float = ((mushe.cx + mushe.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
+                var distXFirstMush: Float = (mushe.getFootX() - this.getFootX()) / 100.0;
                 this.dx = distXFirstMush;
                 if (!this.cd.hasSetS("burriedRun", 0.25, false)) {
-                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelDig, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelDig, this.getFootX(), this.getCenterY(), null, null, null);
                 }
             }
             var frames2: Float = this.cd.getF("burrying");
@@ -2599,7 +2599,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.action = en.mob.boss.BossAction.ShovelUp;
                         this.spr.get_anim().stopWithStateAnims();
                         this.mushes[0].willBeThrown = true;
-                        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_digUp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_digUp, this.getFootX(), this.getCenterY(), null, null, null);
                         var oldSkill: OldSkill = super.getOldSkill("shovelUp");
                         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                             throw "Not a OldMobSkill: " + "shovelUp";
@@ -2638,11 +2638,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 spr2.scaleX = -1.0;
                                 this.xr = 0.5;
                             }
-                            this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
+                            this._level.fx.stoneExplosion(this.getFootX(), this.getFootY(), 1.0, 5388842, false, null);
                             this.spr.get_anim().stopWithStateAnims();
                             this.spr.get_anim().play("shovelAppear", null, null);
                             this.spr.get_anim().stack[0].speed = this.currentSpeed;
-                            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_rise, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_rise, this.getFootX(), this.getCenterY(), null, null, null);
                         }
                     }
             }
@@ -2682,8 +2682,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             cd3.setS("shovelMiddleDisappear", super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed, false);
             this.spr.get_anim().onEnd(this.shovelDisappear_end);
-            this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hide, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.fx.stoneExplosion(this.getFootX(), this.getFootY(), 1.0, 5388842, false, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hide, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -2697,7 +2697,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function unBuried(): Void {
         if (this.isBuried && !this.cd.has("shovelEndAppear")) {
-            this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, null, null);
+            this._level.fx.stoneExplosion(this.getFootX(), this.getFootY(), 1.0, 5388842, null, null);
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("shovelEndAppear", null, null);
             this.spr.get_anim().stack[0].speed = this.currentSpeed;
@@ -2705,7 +2705,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             this.cd.setF("shovelEndAppear", super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * cd2.baseFps, false);
             this.spr.get_anim().onEnd(this.shovelEndAppear_end);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_rise, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_rise, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -3017,7 +3017,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             gc.cm.chain({
                 1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_die, this.getFootX(), this.getCenterY(), null, null, null);
                 2000;
                 this.kill();
                 gc.destroyed = true;

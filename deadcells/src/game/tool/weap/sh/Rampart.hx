@@ -45,9 +45,7 @@ class Rampart extends tool.weap.BaseShield {
                 if (aSourceAlive) {
                     super.onShieldBlock(a, false);
                     this.owner._level.fx.frontShieldHit(this.owner, 6921449);
-                    var owner3: en.Hero = this.owner;
-                    var owner2: en.Hero = this.owner;
-                    this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
+                    this.owner._level.fx.hitLines(this.owner.getFootX(), this.owner.getCenterY(), this.owner.dir, 16777215, null);
                     this.playHitSfx(null, null);
                     super.shieldCounterAttack(a, false);
                 }

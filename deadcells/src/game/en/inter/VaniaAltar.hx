@@ -68,7 +68,7 @@ class VaniaAltar extends en.inter.ItemAltar {
         super.postUpdate();
         if (this.icon != null) {
             var icon2: Icon = this.icon;
-            icon2.x = (this.cx + this.xr) * 24.0;
+            icon2.x = this.getFootX();
             var icon3: Icon = this.icon;
             var y: Float = super.get_headY() + 8.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * 2.0;
             icon3.y = y;

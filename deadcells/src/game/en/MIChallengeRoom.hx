@@ -156,12 +156,8 @@ class MIChallengeRoom extends Entity {
     public function tpFeedback(from: tool.FPoint): Void {
         var la: level.LevelAudio = this._level.lAudio;
         la.playEvent(hxd.Res.sfx.env.trap_electric_tp, null, null, null);
-        var hero2: en.Hero = this.hero;
-        var hero3: en.Hero = this.hero;
-        this._level.fx.entityTeleport(from.x, from.y, (hero2.cx + hero2.xr) * 24.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, 16711680);
-        var hero4: en.Hero = this.hero;
-        var hero5: en.Hero = this.hero;
-        this._level.fx.heroRespawnArrival((hero4.cx + hero4.xr) * 24.0 + this.hero.dir * 5, (hero5.cy + hero5.yr) * 24.0, 13796397);
+        this._level.fx.entityTeleport(from.x, from.y, this.hero.getFootX(), this.hero.getCenterY(), 16711680);
+        this._level.fx.heroRespawnArrival(this.hero.getFootX() + this.hero.dir * 5, this.hero.getFootY(), 13796397);
     }
 
     public function endChallenge(win: Bool = false): Void {
@@ -180,7 +176,7 @@ class MIChallengeRoom extends Entity {
                 this.getRespawnSpot();
             }
             var hero3: en.Hero = this.hero;
-            var from: tool.FPoint = new tool.FPoint((hero3.cx + hero3.xr) * 24.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5);
+            var from: tool.FPoint = new tool.FPoint(hero3.getFootX(), hero3.getCenterY());
             this.hero.setPosCase(this.respawnSpot.cx, this.respawnSpot.cy, null, null);
             this.tpFeedback(from);
             this.retryCount++;

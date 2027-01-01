@@ -52,7 +52,7 @@ class FaceFlask extends Power {
         (cast this.owner : en.Hero).spr.get_anim().play("AtkBlasphemousFlaskA", null, null).onEnd(function() {
         var arg0Owner: en.Hero = (cast this.owner : en.Hero);
         var arg0Owner2: en.Hero = (cast this.owner : en.Hero);
-        this.owner._level.fx.playAnimOld("fxBlasphemousFlask", (arg0Owner.cx + arg0Owner.xr) * 24.0, (arg0Owner2.cy + arg0Owner2.yr) * 24.0, (cast this.owner : en.Hero).dir, null, null, null);
+        this.owner._level.fx.playAnimOld("fxBlasphemousFlask", arg0Owner.getFootX(), arg0Owner2.getFootY(), (cast this.owner : en.Hero).dir, null, null, null);
         (cast this.owner : en.Hero).spr.get_anim().play("AtkBlasphemousFlaskB", null, null);
     });
         var owner3: en.Hero = (cast this.owner : en.Hero);
@@ -108,7 +108,7 @@ class FaceFlask extends Power {
             Boot.ME.slowMo(1.0, 0.4, true, null);
             var owner4: en.Hero = (cast this.owner : en.Hero);
             var owner3: en.Hero = (cast this.owner : en.Hero);
-            this.owner._level.fx.dust((owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 48.0, 60, 16711680);
+            this.owner._level.fx.dust(owner4.getFootX(), owner3.getCenterY(), 48.0, 60, 16711680);
             this.owner._level.fx.flashMask(16777215, 0.2, 1);
             this.owner._level.fx.globalShield((cast this.owner : en.Hero), 16711680, 5.0, false, null);
         } else {
@@ -123,7 +123,7 @@ class FaceFlask extends Power {
         var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_flask_use;
         var owner5: en.Hero = (cast this.owner : en.Hero);
         var owner6: en.Hero = (cast this.owner : en.Hero);
-        lAudio.playEventAt(loadCache, (owner5.cx + owner5.xr) * 24.0, (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5, null, null, null);
+        lAudio.playEventAt(loadCache, owner5.getFootX(), owner6.getCenterY(), null, null, null);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

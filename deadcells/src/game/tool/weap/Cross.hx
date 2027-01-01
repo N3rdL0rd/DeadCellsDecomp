@@ -17,8 +17,7 @@ class Cross extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - this.throwHeight;
+        return this.owner.getFootY() - this.throwHeight;
     }
 
     public override function onExecute(): Bool {

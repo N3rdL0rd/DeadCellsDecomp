@@ -87,8 +87,8 @@ class MoneyDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         if (this._level.game.data.money < cast(this.get_price(), Int)) {
-            this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.fx.refusal(this.getFootX(), this.getCenterY(), null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, this.getFootX(), this.getCenterY(), null, null, null);
             return;
         }
         this.locked = false;
@@ -96,7 +96,7 @@ class MoneyDoor extends en.inter.Door {
         var price: Int = cast(this.get_price(), Int);
         by.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: price }), 16744448);
         this._level.fx.flashMask(15979416, 0.2, 0.3);
-        super.open(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), 400, 0.8);
+        super.open((this.getFootX() < by.getFootX() ? -1 : 1), 400, 0.8);
         this._level.game.addScore(this, Std.int(cast Const.value0("ScoreGoldDoor")));
         super.disableBar();
     }

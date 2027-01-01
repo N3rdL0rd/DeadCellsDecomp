@@ -28,7 +28,7 @@ class GreenhouseFountain extends en.Deco {
         this.waterSurfaceY = 24.0 * (this.cy + 4.3);
         this.onScreenPadding = 144;
         var la: level.LevelAudio = this._level.lAudio;
-        la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.2);
+        la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, this.getFootX(), this.getFootY(), 0.2);
     }
 
     public override function initGfx(): Void {
@@ -45,7 +45,7 @@ class GreenhouseFountain extends en.Deco {
         var color: Int = levelMap.biome.water;
         this.cont = new h2d.Object(null);
         var cont2: h2d.Object = this.cont;
-        cont2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        cont2.x = (this.spr != null ? this.spr.x : this.getFootX());
         cont2.y = this.waterSurfaceY - this.heiWater;
         var cont3: h2d.Object = this.cont;
         var scaleX: Float = 0.4 + Math.random() * 0.19999999999999996;
@@ -116,10 +116,10 @@ class GreenhouseFountain extends en.Deco {
         this.water.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
         this.smallWater.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
         if (!this.cd.hasSetF("wfx", 0.15 * this.cd.baseFps, false)) {
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + 0.0 * (this.widWater * 0.25), this.waterSurfaceY);
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + this.widWater * 0.25, this.waterSurfaceY);
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + 2.0 * (this.widWater * 0.25), this.waterSurfaceY);
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + 3.0 * (this.widWater * 0.25), this.waterSurfaceY);
+            this._level.fx.waterSmallHit(this.getFootX() - this.widWater * 0.3 + 0.0 * (this.widWater * 0.25), this.waterSurfaceY);
+            this._level.fx.waterSmallHit(this.getFootX() - this.widWater * 0.3 + this.widWater * 0.25, this.waterSurfaceY);
+            this._level.fx.waterSmallHit(this.getFootX() - this.widWater * 0.3 + 2.0 * (this.widWater * 0.25), this.waterSurfaceY);
+            this._level.fx.waterSmallHit(this.getFootX() - this.widWater * 0.3 + 3.0 * (this.widWater * 0.25), this.waterSurfaceY);
         }
     }
 

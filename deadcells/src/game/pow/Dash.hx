@@ -159,8 +159,8 @@ class Dash extends Power {
             rtPaired26882Obj.playEvent(hxd.Res.sfx.enm.enm_berserk_release2, null, null, null);
         }
         this.startCX = o.cx;
-        this.startX = (o.cx + o.xr) * 24.0;
-        this.startY = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+        this.startX = o.getFootX();
+        this.startY = o.getCenterY();
         (cast this.owner : en.Hero).cancelMainSkills(null);
         (cast this.owner : en.Hero).cancelVelocities();
         var owner6: en.Hero = (cast this.owner : en.Hero);
@@ -278,10 +278,8 @@ class Dash extends Power {
         if (!this.isDashing) {
             return;
         }
-        var owner2: Entity = this.owner;
-        var dx: Float = this.startX - (owner2.cx + owner2.xr) * 24.0;
-        var owner3: Entity = this.owner;
-        var dx2: Float = this.prevX - (owner3.cx + owner3.xr) * 24.0;
+        var dx: Float = this.startX - this.owner.getFootX();
+        var dx2: Float = this.prevX - this.owner.getFootX();
         var w: Float = Math.min((dx < 0.0 ? -dx : dx), (dx2 < 0.0 ? -dx2 : dx2)) + 24.0;
         var dashHitArea: tool.Area = new tool.Area(w, (cast this.owner : en.Hero).bodyHei * 24.0);
         dashHitArea.setRelativePos(this.owner, -(w / 2.0) + 12.0, 0.0);
@@ -842,8 +840,7 @@ class Dash extends Power {
                 }
             }
         }
-        var owner9: Entity = this.owner;
-        var dx3: Float = this.startX - (owner9.cx + owner9.xr) * 24.0;
+        var dx3: Float = this.startX - this.owner.getFootX();
         var left_to_dash: Float = this.range * 24.0 - (dx3 < 0.0 ? -dx3 : dx3);
         var dir: Int = this.dir;
         var itemData3: Data.Item;
@@ -899,8 +896,7 @@ class Dash extends Power {
             this.endDash();
         }
         super.fixedUpdate();
-        var owner10: Entity = this.owner;
-        var dx4: Float = this.prevX - (owner10.cx + owner10.xr) * 24.0;
+        var dx4: Float = this.prevX - this.owner.getFootX();
         var movedThisFrame: Bool = (dx4 < 0.0 ? -dx4 : dx4) > 0.1;
         if (!movedThisFrame && this.didntMoveLastFrame || this.owner.dx == 0.0 || this.owner.isUnconscious() || this.owner.bdx != 0.0 || this.owner.bdy != 0.0) {
             this.endDash();
@@ -912,8 +908,7 @@ class Dash extends Power {
                 this.didntMoveLastFrame = false;
             }
         }
-        var owner11: Entity = this.owner;
-        this.prevX = (owner11.cx + owner11.xr) * 24.0;
+        this.prevX = this.owner.getFootX();
     }
 
     public override function postUpdate(): Void {
@@ -950,7 +945,7 @@ class Dash extends Power {
                 this.owner._level.fx.timeKeeperDashSparkDirect(this.owner, this.prevSprX);
                 var owner: Entity;
                 owner = this.owner;
-                var prevSprX: Float = (owner.spr != null ? owner.spr.x : (owner.cx + owner.xr) * 24.0);
+                var prevSprX: Float = (owner.spr != null ? owner.spr.x : owner.getFootX());
                 this.prevSprX = prevSprX;
             }
         }

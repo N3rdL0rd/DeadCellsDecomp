@@ -13,8 +13,7 @@ class IceShards extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onExecute(): Bool {
@@ -73,7 +72,7 @@ class IceShards extends tool.Weapon {
         var r: Float = cast(item3.getItemData().props.distance, Float) * 24.0;
         this.playHitSfx(null, null);
         var fx2: Fx = this.owner._level.fx;
-        fx2.smallIceGrenade((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, r, 9944774, 0.4);
+        fx2.smallIceGrenade(b.getFootX(), b.getCenterY(), r, 9944774, 0.4);
         var owner3: en.Hero = this.owner;
         if (owner3._team == null) {
             e = null;
@@ -89,10 +88,10 @@ class IceShards extends tool.Weapon {
                 if (e == null) {
                     rpDist = 99999.0;
                 } else {
-                    var rpX = (b.cx + b.xr) * 24.0;
-                    var rpY = (b.cy + b.yr) * 24.0 - b.hei * 0.5;
-                    var rpEX = (e.cx + e.xr) * 24.0;
-                    var rpEY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var rpX = b.getFootX();
+                    var rpY = b.getCenterY();
+                    var rpEX = e.getFootX();
+                    var rpEY = e.getCenterY();
                     rpDist = Math.sqrt((rpX - rpEX) * (rpX - rpEX) + (rpY - rpEY) * (rpY - rpEY));
                 }
                 flag21 = rpDist <= r + e.radius;

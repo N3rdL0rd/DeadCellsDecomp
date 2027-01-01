@@ -86,11 +86,11 @@ class BossRushChest extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack: HSprite = this.rockBack;
-        rockBack.x = (this.cx + this.xr) * 24.0;
-        rockBack.y = (this.cy + this.yr) * 24.0;
+        rockBack.x = this.getFootX();
+        rockBack.y = this.getFootY();
         var rockFront: HSprite = this.rockFront;
-        rockFront.x = (this.cx + this.xr) * 24.0;
-        rockFront.y = (this.cy + this.yr) * 24.0;
+        rockFront.x = this.getFootX();
+        rockFront.y = this.getFootY();
         var lib3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var hSprite3: HSprite = lib3.h_get("chestBossRushRune", 0, 0.5, 0.5);
         this.rune = hSprite3;
@@ -111,11 +111,11 @@ class BossRushChest extends en.Interactive {
         this.ramSkullGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.ramSkullGlow, Const.DP_ROOM_BACK);
         var ramSkull: HSprite = this.ramSkull;
-        ramSkull.x = (this.cx + this.xr) * 24.0;
-        ramSkull.y = (this.cy + this.yr) * 24.0 - 144.0;
+        ramSkull.x = this.getFootX();
+        ramSkull.y = this.getFootY() - 144.0;
         var ramSkullGlow: HSprite = this.ramSkullGlow;
-        ramSkullGlow.x = (this.cx + this.xr) * 24.0;
-        ramSkullGlow.y = (this.cy + this.yr) * 24.0 - 144.0;
+        ramSkullGlow.x = this.getFootX();
+        ramSkullGlow.y = this.getFootY() - 144.0;
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
@@ -372,8 +372,8 @@ class BossRushChest extends en.Interactive {
         var value6: Float = 1.0 - d / 9.0;
         var int: Float = (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6));
         var rune: HSprite = this.rune;
-        rune.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune.y = (this.cy + this.yr) * 24.0 - 52.0;
+        rune.x = this.getFootX() - this.dir * 8;
+        rune.y = this.getFootY() - 52.0;
         var runeGlow: HSprite = this.runeGlow;
         runeGlow.x = this.rune.x;
         runeGlow.y = this.rune.y;
@@ -383,11 +383,11 @@ class BossRushChest extends en.Interactive {
         this.rune.alpha = 0.6 + 0.4 * int;
         this.ramSkullGlow.set_visible(this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen)));
         if (!this.isOpen) {
-            this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
+            this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var rtClock = this.cd;
             var rtRate = this.cd;
             if (!rtClock.hasSetF("shine", (0.1 + Math.random() * 0.1) * rtRate.baseFps, false)) {
-                this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
+                this._level.fx.bigChestShine(this.getFootX(), this.getFootY(), 80.4, 62.400000000000006);
             }
         }
         var flag: Bool;
@@ -406,7 +406,7 @@ class BossRushChest extends en.Interactive {
             flag = false;
         }
         if (flag) {
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 2575891);
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 35.0, 64.80000000000001, 2575891);
         }
         if (this.isOpen) {
             var rtSprite = this.godRays;
@@ -447,11 +447,11 @@ class BossRushChest extends en.Interactive {
                             var maxVel: Int = 50;
                             var negMaxVel: Float = -maxVel;
                             var spwnPos: Float = negMaxVel + Math.random() * (maxVel - negMaxVel);
-                            e2.setPosPixel((this.cx + this.xr) * 24.0 + spwnPos, (this.cy + this.yr) * 24.0 - 30.0);
+                            e2.setPosPixel(this.getFootX() + spwnPos, this.getFootY() - 30.0);
                             e2.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
                             e2.dy = -(0.3 + Math.random() * 0.3);
                         } else {
-                            e2.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+                            e2.setPosPixel(this.getFootX() - 10.0, this.getFootY() - 30.0);
                             e2.dy = -0.15;
                             e2.floatForS((this.contentPopIdx == 0 ? 1.0 : 0.1), (this.contentPopIdx == 0 ? cast 0 : (((this.contentPopIdx : Int) % 2 == 0 ? 1 : -1) * (0.35 + this.contentPopIdx * (0.02 + Math.random() * 0.030000000000000002)))), -(0.07 + Math.random() * 0.04999999999999999));
                         }
@@ -483,7 +483,7 @@ class BossRushChest extends en.Interactive {
             blueprint.init();
             bp = blueprint;
         }
-        bp.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+        bp.setPosPixel(this.getFootX() - 10.0, this.getFootY() - 30.0);
         bp.dx = (0.05 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
         bp.dy = -(0.25 + Math.random() * 0.25);
         bp.hitDistort = 1.0;
@@ -585,12 +585,12 @@ class BossRushChest extends en.Interactive {
         this._level.fx.flashMask(8936388, 0.3, 0.6);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
-        this.delayer.addS(null, function(): Void { FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null); }, 0.2);
+        this.delayer.addS(null, function(): Void { FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null); }, 0.2);
         this._level.viewport.tweenZoom(1.0, 500.0);
         this.isFocused = false;
         var spr: HSprite = this.spr;
         spr.set(null, "chestBossRushOpen");
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bossrush_chest, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bossrush_chest, this.getFootX(), this.getFootY(), null, null, null);
         if (this.blueprints != null && this.blueprints.length > 0) {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("dropBlueprint", 0.2 * this.cd.baseFps, false);

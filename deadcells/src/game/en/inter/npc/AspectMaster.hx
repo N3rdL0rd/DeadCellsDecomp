@@ -94,7 +94,7 @@ class AspectMaster extends en.inter.Npc {
                 this.h.lookAt(this);
                 this._level.viewport.track(this, null);
                 400;
-                gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null:Void->Void));
+                gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null:Void->Void));
                 end;
                 100;
                 this.say(Lang.t._("Hello! I just arrived here! || Doc Guillain first dialog"), null, null, null);
@@ -145,7 +145,7 @@ class AspectMaster extends en.inter.Npc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             this.headFlip = dir != this.dir;
         } else {
             this.headFlip = false;

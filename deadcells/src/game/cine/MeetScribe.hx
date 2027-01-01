@@ -14,7 +14,7 @@ class MeetScribe extends GameCinematic {
         super.closeAllSays();
         this.cm.create({
             pr.Game.ME.curLevel.viewport.track(scr, null);
-            this.heroWalkUntil(hero, (scr.cx + scr.xr) * 24.0 + scr.dir * 24 * 2.6, -scr.dir, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, scr.getFootX() + scr.dir * 24 * 2.6, -scr.dir, (null : (Void -> Void)));
             end;
             100;
             hero.lookAt(scr);

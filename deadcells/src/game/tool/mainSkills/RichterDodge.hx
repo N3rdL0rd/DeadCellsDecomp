@@ -153,16 +153,14 @@ class RichterDodge extends tool.mainSkills.Dodge {
         this.hero.cancelMainSkills(tool.mainSkills.DiveAttack);
         this.hero.ignoreGround = null;
         var hero10: en.Hero = this.hero;
-        FlashLight.create(hero10._level, (hero10.cx + hero10.xr) * 24.0, (hero10.cy + hero10.yr) * 24.0 - hero10.hei * 0.5, 24831, 96.0, 1.0, null, null);
+        FlashLight.create(hero10._level, hero10.getFootX(), hero10.getCenterY(), 24831, 96.0, 1.0, null, null);
         this.hero.stopClimbing();
         var hero11: en.Hero = this.hero;
         var flag4: Bool = (hero11._level != null)
             && ((hero11.getLevelMap()) != null)
             && ((hero11.getLevelMap()).hasColl(hero11.cx, (hero11.cy + 1)) && hero11.yr >= (hero11.getLevelMap()).getGroundYr(hero11.cx, hero11.cy, hero11.xr, hero11.yr) && hero11.dy == 0.0 || !hero11.ignoreSlopes && Math.abs(hero11.dy) < 0.1 && ({ var levelMap: LevelMap = hero11.getLevelMap(); var cx: Int = hero11.cx; var cy: Int = hero11.cy; cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; }));
         if (flag4) {
-            var hero12: en.Hero = this.hero;
-            var hero4: en.Hero = this.hero;
-            this.hero._level.fx.dodgeStart((hero12.cx + hero12.xr) * 24.0, (hero4.cy + hero4.yr) * 24.0, -this.hero.dir, 33023);
+            this.hero._level.fx.dodgeStart(this.hero.getFootX(), this.hero.getFootY(), -this.hero.dir, 33023);
         }
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.purpleDLC_richterMode_dash, 0.66, null, null);
         this.hero.removeAllAffects(100);
@@ -197,10 +195,10 @@ class RichterDodge extends tool.mainSkills.Dodge {
                         if (e2 == null) {
                             distSq = 99999.0;
                         } else {
-                            var heroX: Float = (hero3.cx + hero3.xr) * 24.0;
-                            var heroCenterY: Float = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
-                            var eX: Float = (e2.cx + e2.xr) * 24.0;
-                            var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            var heroX: Float = hero3.getFootX();
+                            var heroCenterY: Float = hero3.getCenterY();
+                            var eX: Float = e2.getFootX();
+                            var eCenterY: Float = e2.getCenterY();
                             distSq = (heroX - eX) * (heroX - eX) + (heroCenterY - eCenterY) * (heroCenterY - eCenterY);
                         }
                         flag = distSq <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);

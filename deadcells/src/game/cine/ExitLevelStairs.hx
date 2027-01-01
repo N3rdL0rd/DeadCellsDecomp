@@ -12,7 +12,7 @@ class ExitLevelStairs extends GameCinematic {
         super();
         var nextMusic: String = (to != null ? Data.level.byId.get(to).props.musicLoop : null);
         this.cm.create({
-            this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 10.0, 1, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, exit.getFootX() - 10.0, 1, (null : (Void -> Void)));
             HUD.ME.hide(null);
             if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
                 Audio.ME.stopMusic(1.6);

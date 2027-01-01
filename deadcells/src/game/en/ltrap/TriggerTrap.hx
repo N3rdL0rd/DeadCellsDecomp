@@ -147,8 +147,8 @@ class TriggerTrap extends en.LevelTrap {
         this.triggered = true;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("triggerCD", Const.value0("MobAttackAnnounce") * this.cd.baseFps, false);
-        this._level.fx.triggerTrapSparks((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius);
-        this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null);
+        this._level.fx.triggerTrapSparks(this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius);
+        this._level.fx.attackAnnounceFree(this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.env.trap_log, null, null, null);
     }
 
@@ -214,10 +214,10 @@ class TriggerTrap extends en.LevelTrap {
             }
             while (e.hasNext()) {
                 var e2: Entity = e.next();
-                var offsetX: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-                var offsetY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-                var eX: Float = (e2.cx + e2.xr) * 24.0;
-                var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                var offsetX: Float = this.getFootX() + Math.cos(this.ang) * this.radius;
+                var offsetY: Float = this.getCenterY() + Math.sin(this.ang) * this.radius;
+                var eX: Float = e2.getFootX();
+                var eCenterY: Float = e2.getCenterY();
                 if (Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY)) <= this.bRadius + e2.radius && !e2.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                     var value5: Float;
                     var a: tool.atk.AttackData;
@@ -265,15 +265,15 @@ class TriggerTrap extends en.LevelTrap {
             }
             if (anyHit) {
                 var rtPaired7654Obj = this._level.lAudio;
-                rtPaired7654Obj.playEventAt(hxd.Res.sfx.env.trap_log_hit, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null, null, null);
+                rtPaired7654Obj.playEventAt(hxd.Res.sfx.env.trap_log_hit, this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, null, null, null);
             }
         }
     }
 
     public function isBallInCollision(): Bool {
         var levelMap: LevelMap = this._level.map;
-        var n: Int = Std.int(((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius) * 0.041666666666666664);
-        var n2: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius) * 0.041666666666666664);
+        var n: Int = Std.int((this.getFootX() + Math.cos(this.ang) * this.radius) * 0.041666666666666664);
+        var n2: Int = Std.int((this.getCenterY() + Math.sin(this.ang) * this.radius) * 0.041666666666666664);
         var collision: Int;
         if (n >= 0 && n < levelMap.wid && n2 >= 0 && n2 < levelMap.hei) {
             collision = levelMap.collisions[n + n2 * levelMap.wid];
@@ -296,15 +296,15 @@ class TriggerTrap extends en.LevelTrap {
                 ball = this.ball;
                                 ball.set(null, "rondinBroken");
             }
-            this._level.fx.wood((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius - dir * 36, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 100, dir);
+            this._level.fx.wood(this.getFootX() + Math.cos(this.ang) * this.radius - dir * 36, this.getCenterY() + Math.sin(this.ang) * this.radius, 100, dir);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr: HSprite = this.spr;
-        spr.x = (this.cx + this.xr) * 24.0;
-        spr.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        spr.x = this.getFootX();
+        spr.y = this.getCenterY();
         if (this.hit) {
             this.updateGlobalAlpha();
         }
@@ -317,16 +317,16 @@ class TriggerTrap extends en.LevelTrap {
             var cellX: Float = this.cx + this.xr;
             var value2: Float = Math.cos(this.ang) * i * this.radius / this.chains.length;
             e.x = cellX * 24.0 + value2;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var value4: Float = Math.sin(this.ang) * i * this.radius / this.chains.length;
             e.y = centerY + value4;
             e.rotation = this.ang;
         }
         var ball2: HSprite = this.ball;
-        var x: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+        var x: Float = this.getFootX() + Math.cos(this.ang) * this.radius;
         ball2.x = x;
         var ball3: HSprite = this.ball;
-        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+        var y: Float = this.getCenterY() + Math.sin(this.ang) * this.radius;
         ball3.y = y;
     }
 

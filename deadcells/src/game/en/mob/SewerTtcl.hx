@@ -185,7 +185,7 @@ class SewerTtcl extends en.Mob {
         var inf: Data.Mob_skill = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
-        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
+        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_charge, this.getFootX(), this.getCenterY(), null, null, null); };
         this.strokeAtk.dynOnExecute = (this_) -> {
         var n: Float;
         var value: Float;
@@ -203,7 +203,7 @@ class SewerTtcl extends en.Mob {
                 throw "this bLevel " + this.bLevel + " is not handled";
         }
         this.lockAiS(lockAiAfter2 * n + 0.5);
-        this._level.fx.tentacleOut((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20.0);
+        this._level.fx.tentacleOut(this.getFootX(), this.getFootY(), 20.0);
         var anim: AnimManager = this.spr.get_anim();
         anim.play("groundTentacleAtk" + this.idLevel, null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -471,7 +471,7 @@ class SewerTtcl extends en.Mob {
                 if (this.aTarget != null) {
                     var aTarget: Entity;
                     aTarget = this.aTarget;
-                    var dir2: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir2: Int = (aTarget == null ? this.dir : (aTarget.getFootX() < this.getFootX() ? -1 : 1));
                     flag = dir2 != this.dir;
                 } else {
                     flag = true;
@@ -519,7 +519,7 @@ class SewerTtcl extends en.Mob {
             }
         }
         if (this.isInGround && !this.cd.hasSetS("dirtSpout", 0.05, false)) {
-            this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
+            this._level.fx.dirtSpout(this.getFootX(), this.getFootY(), (this.dx != 0.0 ? 20.0 : 10.0));
         }
         if (this.fxSweep != null) {
             var fxSweep2: HSprite = this.fxSweep;
@@ -554,7 +554,7 @@ class SewerTtcl extends en.Mob {
     }
 
     public override function contactAttack(e: Entity): Void {
-        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         if (dir != this.dir) {
             return;
         }

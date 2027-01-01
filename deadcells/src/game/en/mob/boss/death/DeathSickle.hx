@@ -88,17 +88,14 @@ class DeathSickle extends Entity {
             return;
         }
         if (!this.cd.has("waitMove") && this.target != null && this.target.life > 0) {
-            var target5: Entity = this.target;
-            var target2: Entity = this.target;
-            var toTarget: tool.FPoint = new tool.FPoint((target5.cx + target5.xr) * 24.0 - (this.cx + this.xr) * 24.0, (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
+            var toTarget: tool.FPoint = new tool.FPoint(this.target.getFootX() - this.getFootX(), this.target.getCenterY() - this.getCenterY());
             toTarget.normalize();
             var move: tool.mv.MvFly = this.move;
             var target3: Entity = this.target;
             var targetCellX: Float = target3.cx + target3.xr;
             var toTargetX: Float = toTarget.x;
             var rand: Float = 2.5 + Math.random();
-            var target4: Entity = this.target;
-            move.gotoPixel(targetCellX * 24.0 + toTargetX * rand * 24.0, (target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 + toTarget.y * (2.5 + Math.random()) * 24.0, true);
+            move.gotoPixel(targetCellX * 24.0 + toTargetX * rand * 24.0, this.target.getCenterY() + toTarget.y * (2.5 + Math.random()) * 24.0, true);
             return;
         }
     }
@@ -115,8 +112,8 @@ class DeathSickle extends Entity {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.kill();
-        this._level.fx.deathSickleDestroy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4678275);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_Death_scytheSmall_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.fx.deathSickleDestroy(this.getFootX(), this.getCenterY(), 4678275);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_Death_scytheSmall_break, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

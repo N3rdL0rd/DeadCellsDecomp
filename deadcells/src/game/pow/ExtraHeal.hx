@@ -371,9 +371,7 @@ class ExtraHeal extends Power {
             }
             (cast this.owner : en.Hero).setHeadMode(tool.HeadMode.Electric(c, c), duration, null);
             this.owner._level.fx.flashMask(c);
-            var owner5: Entity = this.owner;
-            var owner2: Entity = this.owner;
-            FlashLight.create(this.owner._level, (owner5.cx + owner5.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, c, 192.0, cast 2, cast 2, null);
+            FlashLight.create(this.owner._level, this.owner.getFootX(), this.owner.getCenterY(), c, 192.0, cast 2, cast 2, null);
             this.owner._level.fx.heroHeadPopFinal((cast this.owner : en.Hero), c, null, null);
             this.owner._level.viewport.shakeS(0.2, 0.8, 1.0);
         }

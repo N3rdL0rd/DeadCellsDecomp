@@ -29,7 +29,7 @@ class FastGrenade extends en.gr.GrenadeSkill {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this._level.fx.sparkBomb(((this.spr != null) ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, ((this.spr != null) ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
+        this._level.fx.sparkBomb(((this.spr != null) ? this.spr.x : this.getFootX()) + this.radius * this.dir, ((this.spr != null) ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
@@ -221,7 +221,7 @@ class FastGrenade extends en.gr.GrenadeSkill {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, propsPower3 * ratio);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
-                e.bump(0.4 * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * ratio, ratio * -0.2);
+                e.bump(0.4 * (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * ratio, ratio * -0.2);
             }
         }
         var item6: tool.InventItem = this.item;
@@ -382,8 +382,8 @@ class FastGrenade extends en.gr.GrenadeSkill {
             }
         }
         var level2: pr.Level = this._level;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var item8: tool.InventItem = this.item;
         if (item8._itemData == null) {
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -420,8 +420,8 @@ class FastGrenade extends en.gr.GrenadeSkill {
         }
         FlashLight.create(level2, xPx, centerY, 7625956, cast(item8._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var xPx2: Float = (this.cx + this.xr) * 24.0;
-        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = this.getFootX();
+        var centerY2: Float = this.getCenterY();
         var item9: tool.InventItem = this.item;
         if (item9._itemData == null) {
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

@@ -10,7 +10,7 @@ import libs.heaps.slib.SpritePivot;
 class KnivesCircle extends Power {
     public function new(owner: Entity, i: tool.InventItem) {
         super(owner, i);
-        this.owner._level.fx.radiusExplosion((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 72.0, 16711680);
+        this.owner._level.fx.radiusExplosion(owner.getFootX(), owner.getCenterY(), 72.0, 16711680);
         if (Std.is(owner, en.Hero)) {
             (cast this.owner : en.Hero).airControl();
         }

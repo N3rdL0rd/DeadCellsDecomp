@@ -23,10 +23,9 @@ class HomunculusFountainExit extends GameCinematic {
             throw "Homunculus not found!";
         }
         this.hom.detachFromHero();
-        this.hom.setPosPixel((fountain.cx + fountain.xr) * 24.0 - 55.199999999999996, (fountain.cy + fountain.yr) * 24.0 - 24.0);
+        this.hom.setPosPixel(fountain.getFootX() - 55.199999999999996, fountain.getFootY() - 24.0);
         this.hom.hasGravity = false;
-        var hom: en.Homunculus = this.hom;
-        var baseY: Float = (hom.cy + hom.yr) * 24.0;
+        var baseY: Float = this.hom.getFootY();
         var insideVol: Float = 0.3;
         this.cm.create({
             pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1500.0);
@@ -48,14 +47,14 @@ class HomunculusFountainExit extends GameCinematic {
             this.hom.visible = false;
             pr.Game.ME.curLevel.fx.throneFountainEnterDrips(this.hom.getFootX(), this.hom.getCenterY() + 5.0, this.hom.color);
             500 >> @:step {
-                var arg0Hom: en.Homunculus = (this).hom;
-                var arg0Hom2: en.Homunculus = (this).hom;
-                pr.Game.ME.curLevel.fx.throneFountainEnterDrips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0 - arg0Hom2.hei * 0.5 + 5.0, (this).hom.color);
+                var arg0Hom: en.Homunculus = this.hom;
+                var arg0Hom2: en.Homunculus = this.hom;
+                pr.Game.ME.curLevel.fx.throneFountainEnterDrips(arg0Hom.getFootX(), arg0Hom2.getCenterY() + 5.0, this.hom.color);
             };
             @:step {
                 var arg0Hom: en.Homunculus = this.hom;
                 var arg0Hom2: en.Homunculus = this.hom;
-                pr.Game.ME.curLevel.fx.drips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0, 15, this.hom.color, true, cast 8);
+                pr.Game.ME.curLevel.fx.drips(arg0Hom.getFootX(), arg0Hom2.getFootY(), 15, this.hom.color, true, cast 8);
             };
             500;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null);

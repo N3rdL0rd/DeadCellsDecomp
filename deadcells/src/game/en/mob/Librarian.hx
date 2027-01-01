@@ -129,7 +129,7 @@ class Librarian extends en.Mob {
                 value = laserBeamArea2.x;
             } else {
                 relativeTo2 = laserBeamArea2.relativeTo;
-                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                value = relativeTo2.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
             }
             var laserBeamArea3: tool.Area = this.laserBeamArea;
             if (laserBeamArea3.relativeTo == null) {
@@ -137,21 +137,21 @@ class Librarian extends en.Mob {
             } else {
                 if (laserBeamArea3.relativeTo.affects[0].length > 0) {
                     relativeTo3 = laserBeamArea3.relativeTo;
-                    value2 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
+                    value2 = relativeTo3.getFootY() - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
                 } else {
                     relativeTo4 = laserBeamArea3.relativeTo;
-                    value2 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
+                    value2 = relativeTo4.getCenterY() + laserBeamArea3.y;
                 }
             }
             var fy: Float = value2 - laserBeamArea3.heiPx * 0.5;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var xPx: Float = this.getFootX();
             var groundPx: Int = this.getGround() * 24;
             fx2.collectorChargeLaserBeam(this, value, fy, xPx, groundPx, 14477078, 16733440);
         }
         return;
     };
         this.laserBeamSkill.dynOnAttackAnim = function() {
-        var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxLibrarian, "fxLaserBeam", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.laserBeamSkill.getCastSpeed());
+        var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxLibrarian, "fxLaserBeam", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.laserBeamSkill.getCastSpeed());
         this.spr.get_anim().play("atk", null, null);
         this._level.fx.attachToEntity(p, this, null, null);
     };
@@ -227,17 +227,17 @@ class Librarian extends en.Mob {
                             value6 = laserBeamArea2.x;
                         } else {
                             relativeTo2 = laserBeamArea2.relativeTo;
-                            value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value6 = relativeTo2.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value6 >= (o.cx + o.xr) * 24.0 - o.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value6 >= o.getFootX() - o.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value7 = laserBeamArea2.x;
                             } else {
                                 relativeTo3 = laserBeamArea2.relativeTo;
-                                value7 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                                value7 = relativeTo3.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag4 = value7 < (o.cx + o.xr) * 24.0 + o.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag4 = value7 < o.getFootX() + o.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag4 = false;
                         }
@@ -248,13 +248,13 @@ class Librarian extends en.Mob {
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo4 = laserBeamArea2.relativeTo;
-                                    value8 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value8 = relativeTo4.getFootY() - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo5 = laserBeamArea2.relativeTo;
-                                    value8 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + laserBeamArea2.y;
+                                    value8 = relativeTo5.getCenterY() + laserBeamArea2.y;
                                 }
                             }
-                            flag5 = value8 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag5 = value8 >= o.getCenterY() - o.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag5 = false;
                         }
@@ -264,13 +264,13 @@ class Librarian extends en.Mob {
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo6 = laserBeamArea2.relativeTo;
-                                    value9 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value9 = relativeTo6.getFootY() - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo7 = laserBeamArea2.relativeTo;
-                                    value9 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea2.y;
+                                    value9 = relativeTo7.getCenterY() + laserBeamArea2.y;
                                 }
                             }
-                            flag3 = value9 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value9 < o.getCenterY() + o.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -279,17 +279,17 @@ class Librarian extends en.Mob {
                             value10 = laserBeamArea2.x;
                         } else {
                             relativeTo8 = laserBeamArea2.relativeTo;
-                            value10 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value10 = relativeTo8.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if (value10 >= (o.cx + o.xr) * 24.0 - o.radius - laserBeamArea2.widPx * 0.5) {
+                        if (value10 >= o.getFootX() - o.radius - laserBeamArea2.widPx * 0.5) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value11 = laserBeamArea2.x;
                             } else {
                                 relativeTo9 = laserBeamArea2.relativeTo;
-                                value11 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                                value11 = relativeTo9.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag6 = value11 < (o.cx + o.xr) * 24.0 + o.radius + laserBeamArea2.widPx * 0.5;
+                            flag6 = value11 < o.getFootX() + o.radius + laserBeamArea2.widPx * 0.5;
                         } else {
                             flag6 = false;
                         }
@@ -300,13 +300,13 @@ class Librarian extends en.Mob {
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo10 = laserBeamArea2.relativeTo;
-                                    value12 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value12 = relativeTo10.getFootY() - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo11 = laserBeamArea2.relativeTo;
-                                    value12 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + laserBeamArea2.y;
+                                    value12 = relativeTo11.getCenterY() + laserBeamArea2.y;
                                 }
                             }
-                            flag7 = value12 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
+                            flag7 = value12 >= o.getCenterY() - o.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
                         } else {
                             flag7 = false;
                         }
@@ -316,13 +316,13 @@ class Librarian extends en.Mob {
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo12 = laserBeamArea2.relativeTo;
-                                    value13 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value13 = relativeTo12.getFootY() - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo13 = laserBeamArea2.relativeTo;
-                                    value13 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + laserBeamArea2.y;
+                                    value13 = relativeTo13.getCenterY() + laserBeamArea2.y;
                                 }
                             }
-                            flag3 = value13 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
+                            flag3 = value13 < o.getCenterY() + o.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
                         } else {
                             flag3 = false;
                         }
@@ -333,38 +333,38 @@ class Librarian extends en.Mob {
                             value14 = laserBeamArea2.x;
                         } else {
                             relativeTo14 = laserBeamArea2.relativeTo;
-                            value14 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value14 = relativeTo14.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         if (laserBeamArea2.relativeTo == null) {
                             value15 = laserBeamArea2.y;
                         } else {
                             if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                 relativeTo15 = laserBeamArea2.relativeTo;
-                                value15 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                value15 = relativeTo15.getFootY() - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                             } else {
                                 relativeTo16 = laserBeamArea2.relativeTo;
-                                value15 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + laserBeamArea2.y;
+                                value15 = relativeTo16.getCenterY() + laserBeamArea2.y;
                             }
                         }
-                        var oX = (o.cx + o.xr) * 24.0;
-                        var oCenterY = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        var oX = o.getFootX();
+                        var oCenterY = o.getCenterY();
                         flag3 = (value14 - oX) * (value14 - oX) + (value15 - oCenterY) * (value15 - oCenterY) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         if (laserBeamArea2.relativeTo == null) {
                             value16 = laserBeamArea2.x;
                         } else {
                             relativeTo17 = laserBeamArea2.relativeTo;
-                            value16 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value16 = relativeTo17.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag8: Bool;
-                        if ((o.cx + o.xr) * 24.0 >= value16 - laserBeamArea2.widPx * 0.5 - o.radius * 0.75) {
+                        if (o.getFootX() >= value16 - laserBeamArea2.widPx * 0.5 - o.radius * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value17 = laserBeamArea2.x;
                             } else {
                                 relativeTo18 = laserBeamArea2.relativeTo;
-                                value17 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                                value17 = relativeTo18.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag8 = (o.cx + o.xr) * 24.0 < value17 + laserBeamArea2.widPx * 0.5 + o.radius * 0.75;
+                            flag8 = o.getFootX() < value17 + laserBeamArea2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag8 = false;
                         }
@@ -375,13 +375,13 @@ class Librarian extends en.Mob {
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo19 = laserBeamArea2.relativeTo;
-                                    value18 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value18 = relativeTo19.getFootY() - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo20 = laserBeamArea2.relativeTo;
-                                    value18 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + laserBeamArea2.y;
+                                    value18 = relativeTo20.getCenterY() + laserBeamArea2.y;
                                 }
                             }
-                            flag9 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value18 - laserBeamArea2.heiPx * 0.5 - o.radius * 0.75;
+                            flag9 = o.getCenterY() >= value18 - laserBeamArea2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag9 = false;
                         }
@@ -391,13 +391,13 @@ class Librarian extends en.Mob {
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo21 = laserBeamArea2.relativeTo;
-                                    value19 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value19 = relativeTo21.getFootY() - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo22 = laserBeamArea2.relativeTo;
-                                    value19 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + laserBeamArea2.y;
+                                    value19 = relativeTo22.getCenterY() + laserBeamArea2.y;
                                 }
                             }
-                            flag3 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value19 + laserBeamArea2.heiPx * 0.5 + o.radius * 0.75;
+                            flag3 = o.getCenterY() < value19 + laserBeamArea2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -497,13 +497,13 @@ class Librarian extends en.Mob {
         }
         if (noColl) {
             viewport = this._level.viewport;
-            var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+            var dx: Float = this.getFootX() - viewport.x;
             absDx = (dx < 0.0 ? -dx : dx);
         } else {
             return false;
         }
         if ((viewport.wid >> 1) + -50 >= absDx) {
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            var dy: Float = this.getCenterY() - viewport.y;
             absDy = (dy < 0.0 ? -dy : dy);
         } else {
             return false;
@@ -618,10 +618,8 @@ class Librarian extends en.Mob {
                 var r: Float = framesToSec / (laserBeamSkill2.framesToSec(laserBeamSkill2.coolDownMaxF) * 4.0) * 6.28 - 1.57;
                 var range: Float = (cast(this.infos.props.range, Float) + Math.random() * (Std.random(2) * 2 - 1)) * 24.0;
                 var dest3: tool.FPoint = this.dest;
-                var aTarget4: Entity = this.aTarget;
-                var x: Float = (aTarget4.cx + aTarget4.xr) * 24.0 + range * Math.cos(r);
-                var aTarget2: Entity = this.aTarget;
-                var y: Float = (aTarget2.cy + aTarget2.yr) * 24.0 + range * Math.sin(r);
+                var x: Float = this.aTarget.getFootX() + range * Math.cos(r);
+                var y: Float = this.aTarget.getFootY() + range * Math.sin(r);
                 dest3.x = x;
                 dest3.y = y;
             }
@@ -654,14 +652,14 @@ class Librarian extends en.Mob {
                     if (this.affects[23].length <= 0) {
                         super.lookAt(this.aTarget);
                         var aTarget2: Entity = this.aTarget;
-                        var value: Float = (aTarget2.spr != null ? aTarget2.spr.x : (aTarget2.cx + aTarget2.xr) * 24.0);
-                        var value2: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                        var value: Float = (aTarget2.spr != null ? aTarget2.spr.x : aTarget2.getFootX());
+                        var value2: Float = (this.spr != null ? this.spr.x : this.getFootX());
                         var value3: Float = (value - value2) / 300.0;
                         var aTargetDx: Float = this.aTarget.dx;
                         this.dx = value3 + aTargetDx;
                         var belowATargetCy: Int = this.aTarget.cy + 1;
                         var nextHeight: Float = cast(super.getOldSkillInfos("laserBeam").props.height, Float) + 1.0;
-                        this.dy = ((belowATargetCy - nextHeight) * 24.0 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 100.0;
+                        this.dy = ((belowATargetCy - nextHeight) * 24.0 + this.hei * 0.5 - this.getFootY()) / 100.0;
                     } else {
                         super.cancelVelocities();
                     }
@@ -678,10 +676,10 @@ class Librarian extends en.Mob {
                 if (aTarget3 == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var aTargetX: Float = (aTarget3.cx + aTarget3.xr) * 24.0;
-                    var aTargetCenterY: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var aTargetX: Float = aTarget3.getFootX();
+                    var aTargetCenterY: Float = aTarget3.getCenterY();
                     dist = Math.sqrt((xPx - aTargetX) * (xPx - aTargetX) + (centerY - aTargetCenterY) * (centerY - aTargetCenterY));
                 }
                 if (this._infos == null) {
@@ -708,8 +706,8 @@ class Librarian extends en.Mob {
         super.postUpdate();
         if (this.isUsingLasers) {
             var fxLaserBeam2: HSprite = this.fxLaserBeam;
-            fxLaserBeam2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            fxLaserBeam2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            fxLaserBeam2.x = (this.spr != null ? this.spr.x : this.getFootX());
+            fxLaserBeam2.y = (this.spr != null ? this.spr.y : this.getFootY());
             var fxLaserBeam3: HSprite = this.fxLaserBeam;
             var alpha2: Float = fxLaserBeam3.alpha;
             var n: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
@@ -722,7 +720,7 @@ class Librarian extends en.Mob {
                     value = laserBeamArea2.x;
                 } else {
                     var relativeTo2: Entity = laserBeamArea2.relativeTo;
-                    value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                    value = relativeTo2.getFootX() + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                 }
                 var laserBeamArea3: tool.Area = this.laserBeamArea;
                 var value2: Float;
@@ -731,10 +729,10 @@ class Librarian extends en.Mob {
                 } else {
                     if (laserBeamArea3.relativeTo.affects[0].length > 0) {
                         var relativeTo3: Entity = laserBeamArea3.relativeTo;
-                        value2 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
+                        value2 = relativeTo3.getFootY() - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
                     } else {
                         var relativeTo4: Entity = laserBeamArea3.relativeTo;
-                        value2 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
+                        value2 = relativeTo4.getCenterY() + laserBeamArea3.y;
                     }
                 }
                 this._level.fx.collectorPreparingLaserBeam(value, value2 - laserBeamArea3.heiPx * 0.5, 14477078, 16733440, this);
@@ -744,7 +742,7 @@ class Librarian extends en.Mob {
                     value3 = laserBeamArea4.x;
                 } else {
                     var relativeTo5: Entity = laserBeamArea4.relativeTo;
-                    value3 = (relativeTo5.cx + relativeTo5.xr) * 24.0 + laserBeamArea4.x * laserBeamArea4.relativeTo.dir;
+                    value3 = relativeTo5.getFootX() + laserBeamArea4.x * laserBeamArea4.relativeTo.dir;
                 }
                 var laserBeamArea5: tool.Area = this.laserBeamArea;
                 var value4: Float;
@@ -753,13 +751,13 @@ class Librarian extends en.Mob {
                 } else {
                     if (laserBeamArea5.relativeTo.affects[0].length > 0) {
                         var relativeTo6: Entity = laserBeamArea5.relativeTo;
-                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - laserBeamArea5.relativeTo.hei * 0.5 + laserBeamArea5.y;
+                        value4 = relativeTo6.getFootY() - laserBeamArea5.relativeTo.hei * 0.5 + laserBeamArea5.y;
                     } else {
                         var relativeTo7: Entity = laserBeamArea5.relativeTo;
-                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea5.y;
+                        value4 = relativeTo7.getCenterY() + laserBeamArea5.y;
                     }
                 }
-                this._level.fx.collectorLaserBeam(this, value3, value4 - laserBeamArea5.heiPx * 0.5, (this.cx + this.xr) * 24.0, this.getGround() * 24, 14477078, 16733440);
+                this._level.fx.collectorLaserBeam(this, value3, value4 - laserBeamArea5.heiPx * 0.5, this.getFootX(), this.getGround() * 24, 14477078, 16733440);
             }
             var anim: AnimManager = this.spr.get_anim();
             var anim3: AnimManager;

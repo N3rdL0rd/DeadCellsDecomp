@@ -181,8 +181,8 @@ class Bull extends en.Mob {
         atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
         atk.dynOnExecute = function(this_) {
         this.spr.get_anim().play("atkB", null, null).setSpeed(0.5);
-        this._level.fx.jumpFrom((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 16711680);
-        var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 0.5, atk.getCastSpeed(), false);
+        this._level.fx.jumpFrom(this.getFootX(), this.getFootY(), this.dir, 16711680);
+        var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", this.getFootX(), this.getFootY(), 1, 0.5, atk.getCastSpeed(), false);
         fx.a = 0.4;
         var fxT: h2d.Tile = fx.t;
         fxT.dx = -Std.int(0.5 * fxT.width);
@@ -247,7 +247,7 @@ class Bull extends en.Mob {
             this._level.fx.tailLine(this, 16711680, 0.7, 10.0, null);
         }
         if (this.currentTarget != null) {
-            this.currentTarget.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 10.0);
+            this.currentTarget.setPosPixel(this.getFootX(), this.getFootY() - 10.0);
             this.currentTarget.setAffectS(8, 0.1);
         }
     }

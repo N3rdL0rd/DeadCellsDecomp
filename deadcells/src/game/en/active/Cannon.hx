@@ -65,13 +65,13 @@ class Cannon extends en.active.Turret {
 
     public override function get_shootX(): Float {
         if (this.sdir > 0) {
-            return (this.cx + this.xr) * 24.0 + 12.0;
+            return this.getFootX() + 12.0;
         }
-        return (this.cx + this.xr) * 24.0 - 12.0;
+        return this.getFootX() - 12.0;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 22.0;
+        return this.getFootY() - 22.0;
     }
 
     public override function dispose(): Void {
@@ -131,7 +131,7 @@ class Cannon extends en.active.Turret {
             return;
         }
         super.shoot(e);
-        var dir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         this.sdir = dir;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.2 * this.cd.baseFps, false);
@@ -153,7 +153,7 @@ class Cannon extends en.active.Turret {
             itemData = (item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
-        var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX()));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX()));
         if (this.item == null) {
             itemData2 = null;
         } else {
@@ -172,7 +172,7 @@ class Cannon extends en.active.Turret {
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(11567312, 0.5, null);
         this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), this.sdir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
+        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_cannon_shot, super.get_headX(), super.get_headY(), null, null, null);
     }
 
@@ -214,7 +214,7 @@ class Cannon extends en.active.Turret {
         leftCannon4.scaleY = 1.0 + rand4;
         if (!this.cd.has("noSparks")) {
             if (this.affects[37].length <= 0) {
-                this._level.fx.cannonSpark((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.sdir);
+                this._level.fx.cannonSpark(this.getFootX(), this.getCenterY(), this.sdir);
             }
         }
     }

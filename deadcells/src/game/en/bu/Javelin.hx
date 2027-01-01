@@ -124,7 +124,7 @@ class Javelin extends en.Bullet {
     }
 
     public function getProgress(): Float {
-        var oa: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
+        var oa: Float = Math.atan2(this.getFootY() - this.origin.y, this.getFootX() - this.origin.x);
         var ta: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
         var oa2: Float = oa;
         while (oa2 < -3.141592653589793) {
@@ -149,14 +149,14 @@ class Javelin extends en.Bullet {
         }
         var a: Float = (value < 0.0 ? -value : value);
         var origin3: tool.FPoint = this.origin;
-        var xPx: Null<Float> = (this.cx + this.xr) * 24.0;
-        var yPx: Null<Float> = (this.cy + this.yr) * 24.0;
+        var xPx: Null<Float> = this.getFootX();
+        var yPx: Null<Float> = this.getFootY();
         var dist: Float;
         if (null != null) {
             var x2: Float = origin3.x;
             var y2: Float = origin3.y;
-            var targetX: Float = (null.cx + null.xr) * 24.0;
-            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var targetX: Float = null.getFootX();
+            var targetCenterY: Float = null.getCenterY();
             dist = Math.sqrt((targetX - x2) * (targetX - x2) + (targetCenterY - y2) * (targetCenterY - y2));
         } else {
             var x3: Float = origin3.x;
@@ -173,8 +173,8 @@ class Javelin extends en.Bullet {
         if (null != null) {
             var x4: Float = origin2.x;
             var y4: Float = origin2.y;
-            var targetX: Float = (null.cx + null.xr) * 24.0;
-            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var targetX: Float = null.getFootX();
+            var targetCenterY: Float = null.getCenterY();
             dist2 = Math.sqrt((targetX - x4) * (targetX - x4) + (targetCenterY - y4) * (targetCenterY - y4));
         } else {
             var x5: Float = origin2.x;
@@ -200,7 +200,7 @@ class Javelin extends en.Bullet {
             if (this.getProgress() >= 0.95) {
                 this.disableFakePhysics();
             } else {
-                var a: Float = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
+                var a: Float = Math.atan2(this.target.y - this.getFootY(), this.target.x - this.getFootX());
                 var r: Float = this.getProgress();
                 var sf: Float = 1.0;
                 if (this.target.y < this.origin.y - 48.0) {

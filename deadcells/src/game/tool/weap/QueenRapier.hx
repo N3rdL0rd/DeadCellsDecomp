@@ -42,13 +42,11 @@ class QueenRapier extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 16;
+        return this.owner.getFootX() + this.owner.dir * 16;
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5;
+        return this.owner.getCenterY();
     }
 
     public function getStrikeAngle(c: Int): Float {
@@ -112,7 +110,7 @@ class QueenRapier extends tool.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         tool.atk.AttackUtils.hit(atk, e);
         var angle: Float = this.getStrikeAngle(super.get_cycle());
-        var strike = this.queenStrike.bind(e, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, angle);
+        var strike = this.queenStrike.bind(e, e.getFootX(), e.getCenterY(), angle);
         this.owner.delayer.addS(null, strike, cast(this.itemInf.props.duration, Float));
     }
 
@@ -247,10 +245,8 @@ class QueenRapier extends tool.Weapon {
     }
 
     public function queenStrikeTrigger(): Void {
-        var owner5: en.Hero = this.owner;
-        var value: Float = (owner5.cx + owner5.xr) * 24.0 + cast(super.get_curSkillInf().props.offsetX, Float) * this.owner.dir * 24.0;
-        var owner6: en.Hero = this.owner;
-        var value2: Float = (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5 + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
+        var value: Float = this.owner.getFootX() + cast(super.get_curSkillInf().props.offsetX, Float) * this.owner.dir * 24.0;
+        var value2: Float = this.owner.getCenterY() + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
         var angle: Float = this.getStrikeAngle(super.get_cycle());
         var x1: Float = value + Math.cos(angle) * this.get_sliceLength();
         var y1: Float = value2 + Math.sin(angle) * this.get_sliceLength();
@@ -376,18 +372,18 @@ class QueenRapier extends tool.Weapon {
             if (distSq == 0.0) {
                 pt = { x: x1, y: y1 };
             } else {
-                var value22: Float = (((e.cx + e.xr) * 24.0 - x1) * (x2 - x1) + ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - y1) * (y2 - y1)) / distSq;
+                var value22: Float = ((e.getFootX() - x1) * (x2 - x1) + (e.getCenterY() - y1) * (y2 - y1)) / distSq;
                 var value23: Float = (value22 < 0.0 ? 0.0 : (value22 > 1.0 ? 1.0 : value22));
                 pt = { x: x1 + value23 * (x2 - x1), y: y1 + value23 * (y2 - y1) };
             }
-            var dx: Float = (e.cx + e.xr) * 24.0 - pt.x;
-            var dy: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - pt.y;
+            var dx: Float = e.getFootX() - pt.x;
+            var dy: Float = e.getCenterY() - pt.y;
             var dist: Float = Math.sqrt(dx * dx + dy * dy);
             if (e.radius + cast(this.itemInf.props.width, Float) * 24.0 >= dist) {
                 var n: Int = Std.int(x2 / 24.0);
                 var n2: Int = Std.int(y2 / 24.0);
-                var n3: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n4: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var n3: Int = Std.int(e.getFootX() / 24.0);
+                var n4: Int = Std.int(e.getCenterY() / 24.0);
                 var levelMap2: LevelMap = this.owner._level.map;
                 var levelMap: LevelMap;
                 var flag: Bool;

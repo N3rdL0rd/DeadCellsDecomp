@@ -137,7 +137,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         atk.dynOnChargeComplete = () -> {
         var hero: Entity = pr.Game.ME.hero;
         var heroDir: Int = pr.Game.ME.hero.dir;
-        var dir: Int = hero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1);
+        var dir: Int = hero == null ? this.dir : (this.getFootX() > hero.getFootX() ? -1 : 1);
         if (heroDir == dir) {
             atk.interrupt();
             var cd2: tool.Cooldown = this.cd;

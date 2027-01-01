@@ -59,11 +59,11 @@ class HeavyTurret extends en.active.Turret {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 27.0;
+        return this.getFootY() - 27.0;
     }
 
     public override function dispose(): Void {
@@ -148,7 +148,7 @@ class HeavyTurret extends en.active.Turret {
         var propsDps4: Float;
         var itemData: Data.Item;
         super.shoot(e);
-        var sdir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        var sdir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         if (sdir == -1) {
             this.set_leftBow(true);
             var bow02: HSprite = this.bow0;
@@ -181,7 +181,7 @@ class HeavyTurret extends en.active.Turret {
             itemData = (item5.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
-        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), { var speed: Null<Float> = 0.72; if (speed == null) speed = 1.0; speed; });
+        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), { var speed: Null<Float> = 0.72; if (speed == null) speed = 1.0; speed; });
         b.addAllAffixesFrom(this.item);
         var bSpr: HSprite = b.spr;
                 bSpr.set(null, "bumperArrow");
@@ -206,7 +206,7 @@ class HeavyTurret extends en.active.Turret {
         return;
     };
         this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
+        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_heavy, super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 

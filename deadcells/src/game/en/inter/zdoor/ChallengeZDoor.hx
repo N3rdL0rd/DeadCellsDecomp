@@ -92,9 +92,9 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var l: tool.EntityLight = super.createConfLight("ChallengeZDoorFailed");
         l.offY = -28.0;
         this.state = 2;
-        this._level.fx.challengeDoorBraseroChange((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 16711680);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.spell_ice_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
+        this._level.fx.challengeDoorBraseroChange(this.getFootX(), this.getFootY() - 84.0, 16711680);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_close, this.getFootX(), this.getCenterY(), 0.7, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.spell_ice_hit, this.getFootX(), this.getCenterY(), 0.8, null, null);
     }
 
     public function permaOpen(): Void {
@@ -103,8 +103,8 @@ class ChallengeZDoor extends en.inter.ZDoor {
         l.offY = -28.0;
         this.open();
         this.state = 1;
-        this._level.fx.challengeDoorBraseroChange((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 979350);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 979350, 120.0, 1.5, null, null);
+        this._level.fx.challengeDoorBraseroChange(this.getFootX(), this.getFootY() - 84.0, 979350);
+        FlashLight.create(this._level, this.getFootX(), this.getFootY() - 84.0, 979350, 120.0, 1.5, null, null);
         this.pText.set_textColor(en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR);
         this.frozenLabelValue = this.pText.text;
     }
@@ -271,7 +271,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
 
     public function open(): Void {
         this.isOpen = true;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron2, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron2, this.getFootX(), this.getCenterY(), null, null, null);
         this.hsDarkDoor.set_visible(true);
         this.tw.createMs(this.hsDoor.scaleX, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0).end(function() {
 
@@ -288,32 +288,32 @@ class ChallengeZDoor extends en.inter.ZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsIndicator: HSprite = this.hsIndicator;
-        hsIndicator.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - 1.0;
-        hsIndicator.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 85.0;
+        hsIndicator.x = (this.spr != null ? this.spr.x : this.getFootX()) - 1.0;
+        hsIndicator.y = (this.spr != null ? this.spr.y : this.getFootY()) - 85.0;
         var value: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.hsIndicator.alpha = 0.8 + value;
         this.hsIndicator.set_visible(false);
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsFront2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        hsFront2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
         var hsDoor: HSprite = this.hsDoor;
-        hsDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27 * (this.isArrival ? -1 : 1);
-        hsDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsDoor.x = (this.spr != null ? this.spr.x : this.getFootX()) + 27 * (this.isArrival ? -1 : 1);
+        hsDoor.y = (this.spr != null ? this.spr.y : this.getFootY());
         if (!this.cd.hasSetS("shineFx", 0.06, false)) {
             if (this.state == 0) {
-                this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
+                this._level.fx.challengeDoorBrasero(this.getFootX(), this.getFootY() - 84.0, 6650264);
             } else {
                 if (this.state == 1) {
-                    this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 1305706);
+                    this._level.fx.challengeDoorBrasero(this.getFootX(), this.getFootY() - 84.0, 1305706);
                 } else {
                     if (this.state == 2) {
-                        this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 4.0, 108.0, 0.9, 13708850, null);
-                        this._level.fx.lockChain((this.cx + this.xr) * 24.0 + 5.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 5.0, 120.0, -1.2, 13708850, 0.7);
-                        this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, 72.0, -0.4, 13708850, 0.5);
-                        this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, 72.0, 0.2, 13708850, 0.8);
-                        this._level.fx.challengeDoorBraseroOff((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 13447746);
+                        this._level.fx.lockChain(this.getFootX(), this.getCenterY() + 4.0, 108.0, 0.9, 13708850, null);
+                        this._level.fx.lockChain(this.getFootX() + 5.0, this.getCenterY() - 5.0, 120.0, -1.2, 13708850, 0.7);
+                        this._level.fx.lockChain(this.getFootX(), this.getCenterY() - 20.0, 72.0, -0.4, 13708850, 0.5);
+                        this._level.fx.lockChain(this.getFootX(), this.getCenterY() + 10.0, 72.0, 0.2, 13708850, 0.8);
+                        this._level.fx.challengeDoorBraseroOff(this.getFootX(), this.getFootY() - 84.0, 13447746);
                     }
                 }
             }

@@ -95,12 +95,12 @@ class PoisonSpit extends en.Bullet {
         var spr: HSprite = this.spr;
         spr.rotation = this.r;
         if (!this.cd.hasSetS("tailPoison", 0.03, false)) {
-            this._level.fx.tailPoison((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.fxColor);
+            this._level.fx.tailPoison(this.getFootX(), this.getCenterY(), this.fxColor);
         }
         this.rSec += (this.dx + this.bdx) * 0.57 * super.get_tmod();
         var sec2: HSprite = this.sec;
-        sec2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        sec2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        sec2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        sec2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var sec3: HSprite = this.sec;
         sec3.rotation = this.rSec + 3.0;
     }
@@ -110,6 +110,6 @@ class PoisonSpit extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, this.mainColor, this.dirtColor);
+        this._level.fx.dirtExplosion(this.getFootX(), this.getCenterY(), 10.0, this.mainColor, this.dirtColor);
     }
 }

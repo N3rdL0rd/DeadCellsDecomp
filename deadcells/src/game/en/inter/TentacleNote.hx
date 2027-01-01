@@ -46,7 +46,7 @@ class TentacleNote extends en.Interactive {
             gc.heroWalkUntil(by, (this.cx + 1) * 24, -1, (null : (Void -> Void)));
             end;
             200;
-            this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            this._level.viewport.goTo(this.getFootX(), this.getCenterY(), null);
             by.lookAt(this);
             by.spr.get_anim().play("crouchInteract", null, null).loop(null);
             by.say(Lang.t._("Dear prisonner, || Fisherman's Letter"), null, null, null);

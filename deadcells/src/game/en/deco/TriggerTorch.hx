@@ -33,7 +33,7 @@ class TriggerTorch extends en.Deco {
 
     public function activateTorch(): Void {
         this.activated = true;
-        this._level.lDisp.addDecoLight((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, "DookuArenaTorch");
+        this._level.lDisp.addDecoLight(this.getFootX(), this.getFootY(), "DookuArenaTorch");
         var torchStartFx: HSprite = Assets.fx.h_get("fxTorchBlueDouble_start", 0, 0.5, 0.5);
         torchStartFx.get_anim().play("fxTorchBlueDouble_start", 1, null);
         torchStartFx.get_anim().killAfterPlay();
@@ -45,7 +45,7 @@ class TriggerTorch extends en.Deco {
             var light: HSpriteBE = this.bd.addLightFX(this.bd.fxTorch);
             light.setCenterRatio(0.5, 0.5);
             var cellY: Float = this.cy + this.yr;
-            light.x = (this.cx + this.xr) * 24.0;
+            light.x = this.getFootX();
             light.y = cellY * 24.0;
             if (light._animManager == null) {
                 light._animManager = new AnimManager(light);
@@ -71,11 +71,11 @@ class TriggerTorch extends en.Deco {
                 }
             }
             light._animManager.unsync();
-            this.audioChannel = this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.torch_loop1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
+            this.audioChannel = this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.torch_loop1, this.getFootX(), this.getFootY(), 0.1);
         });
-        torchStartFx.x = (this.cx + this.xr) * 24.0;
-        torchStartFx.y = (this.cy + this.yr) * 24.0;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_candlesLighting, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        torchStartFx.x = this.getFootX();
+        torchStartFx.y = this.getFootY();
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_candlesLighting, this.getFootX(), this.getFootY(), null, null, null);
         this._level.scroller.addChildAt(torchStartFx, Const.DP_ROOM_BACK_FX);
         var fx: Fx = this._level.fx;
         var startX: Null<Float> = null;
@@ -108,8 +108,8 @@ class TriggerTorch extends en.Deco {
         };
         var startWid: Null<Float> = null;
         var startHei: Null<Float> = null;
-        e.x = (this.cx + this.xr) * 24.0;
-        e.y = (this.cy + this.yr) * 24.0 - 2.0;
+        e.x = this.getFootX();
+        e.y = this.getFootY() - 2.0;
         if (startWid != null) {
             e.wid = cast(startWid, Float);
         }
@@ -129,10 +129,10 @@ class TriggerTorch extends en.Deco {
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_FOREGROUND, null, null, null);
         if (this.haveBack) {
             var back: h2d.Tile = Assets.common.getTile("sculptureTorch", 0, 0.5, 0.5, null);
-            this.bd.addPixelTile(this.bd.groupBackWallProps, back, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null, null, null, null);
+            this.bd.addPixelTile(this.bd.groupBackWallProps, back, this.getFootX(), this.getFootY(), null, null, null, null, null, null);
         }
         var t: h2d.Tile = Assets.common.getTile("torch", 0, 0.5, 0.0, null);
-        this.bd.addPixelTile(this.bd.groupBackWallProps, t, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null, null, null, null);
+        this.bd.addPixelTile(this.bd.groupBackWallProps, t, this.getFootX(), this.getFootY(), null, null, null, null, null, null);
     }
 
     public override function fixedUpdate(): Void {

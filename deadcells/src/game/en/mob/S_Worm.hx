@@ -109,7 +109,7 @@ class S_Worm extends en.Mob {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 9.0;
         }
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, null, null);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 25, this.getCenterY(), this.dir, 0.35, null, null);
         return;
     };
         atk.dynOnTouchEntity = function(this_): Void {
@@ -148,7 +148,7 @@ class S_Worm extends en.Mob {
         var inf3: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var s2: OldSkill = super.createOldSkill(inf3.id, function(_arg: Float) {
         var dir: Int;
-        this._level.fx.dirtTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 5222535);
+        this._level.fx.dirtTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 5222535);
         if (this.teleportTo.cx > this.cx) {
             dir = 1;
         } else {
@@ -160,7 +160,7 @@ class S_Worm extends en.Mob {
         }
         this.dir = dir;
         this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp, this.getFootX(), this.getCenterY(), null, null, null);
     });
         s2.setTimers(inf3.charge, inf3.coolDown, null);
         s2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
@@ -171,7 +171,7 @@ class S_Worm extends en.Mob {
         var centerY: Float;
         var this2: en.mob.S_Worm = this;
         this2.dx *= 0.25;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, this.getFootX(), this.getCenterY(), null, null, null);
         for (e in this._level.getEntities(en.mob.S_Worm)) {
             var inRange: Bool;
             if (e != this) {
@@ -372,7 +372,7 @@ class S_Worm extends en.Mob {
                             var flag7: Bool;
                             if (rpOwner.aTarget.cx < item6) {
                                 var aTarget5: Entity = rpOwner.aTarget;
-                                var dir = (aTarget5 == null ? rpOwner.dir : ((rpOwner.cx + rpOwner.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
+                                var dir = (aTarget5 == null ? rpOwner.dir : (rpOwner.getFootX() > aTarget5.getFootX() ? -1 : 1));
                                 flag7 = dir == -1;
                             } else {
                                 flag7 = false;
@@ -381,7 +381,7 @@ class S_Worm extends en.Mob {
                             if (!flag7) {
                                 if (item6 < rpOwner.aTarget.cx) {
                                     var aTarget6: Entity = rpOwner.aTarget;
-                                var dir6 = (aTarget6 == null ? rpOwner.dir : ((rpOwner.cx + rpOwner.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
+                                var dir6 = (aTarget6 == null ? rpOwner.dir : (rpOwner.getFootX() > aTarget6.getFootX() ? -1 : 1));
                                     flag8 = dir6 == 1;
                                 } else {
                                     flag8 = false;
@@ -422,7 +422,7 @@ class S_Worm extends en.Mob {
                 if (flag9) {
                     var aTarget8: Entity = this.aTarget;
                     var dir2: Int = this.dir;
-                    var dir7: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                    var dir7: Int = (aTarget8 == null ? this.dir : (this.getFootX() > aTarget8.getFootX() ? -1 : 1));
                     flag10 = dir2 == dir7;
                 } else {
                     flag10 = false;
@@ -446,7 +446,7 @@ class S_Worm extends en.Mob {
                     if (flag12) {
                         var aTarget9: Entity = this.aTarget;
                         var dir3: Int = this.dir;
-                        var dir8: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
+                        var dir8: Int = (aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1));
                         flag13 = dir3 == dir8;
                     } else {
                         flag13 = false;
@@ -477,7 +477,7 @@ class S_Worm extends en.Mob {
                         if (flag15) {
                             var aTarget10: Entity = this.aTarget;
                             var dir4: Int = this.dir;
-                            var dir9: Int = (aTarget10 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget10.cx + aTarget10.xr) * 24.0 ? -1 : 1));
+                            var dir9: Int = (aTarget10 == null ? this.dir : (this.getFootX() > aTarget10.getFootX() ? -1 : 1));
                             flag16 = dir4 == dir9;
                         } else {
                             flag16 = false;
@@ -505,7 +505,7 @@ class S_Worm extends en.Mob {
                         } else {
                             var aTarget11: Entity = this.aTarget;
                             var dir5: Int = this.dir;
-                            var dir10: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
+                            var dir10: Int = (aTarget11 == null ? this.dir : (this.getFootX() > aTarget11.getFootX() ? -1 : 1));
                             var flag18: Bool;
                             if (dir5 == dir10) {
                                 var aTarget2: Entity = this.aTarget;

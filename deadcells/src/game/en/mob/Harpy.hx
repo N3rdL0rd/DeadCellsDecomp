@@ -107,7 +107,7 @@ class Harpy extends en.Mob {
                 var framesToSec: Float = atk.chargeF > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0;
                 if (framesToSec > Const.value0("AngDecisionDelay")) {
                     var aTarget: Entity = this.aTarget;
-                    var dir: Int = aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1);
+                    var dir: Int = aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1);
                     this.dir = dir;
                 }
             }
@@ -117,7 +117,7 @@ class Harpy extends en.Mob {
             this.charging = true;
             this.remainingDist = 24.0 * cast(inf.props.distance, Float);
             var aTarget: Entity = this.aTarget;
-            this.side = aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1);
+            this.side = aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1);
             this.move.stop();
             this.cancelVelocities();
             atk.playReleaseSfx(null, null);
@@ -138,7 +138,7 @@ class Harpy extends en.Mob {
             }
         };
         atk2.dynOnChargeComplete = () -> {
-            var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkMelee", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
+            var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkMelee", this.getFootX(), this.getFootY(), this.dir, cast 1, atk2.getCastSpeed(), null);
             this.spr.get_anim().play("atkMelee", null, null);
             atk2.playReleaseSfx(null, null);
         };
@@ -164,10 +164,10 @@ class Harpy extends en.Mob {
         }
         var angRange: Float = 1.2;
         var aTarget4: Entity = this.aTarget;
-        var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (aTarget4 == null ? this.dir : (aTarget4.getFootX() < this.getFootX() ? -1 : 1));
         if (dir == 1) {
             var aTarget2: Entity = this.aTarget;
-            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.getCenterY(), aTarget2.getFootX() - this.getFootX()));
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
                 ang2 += 6.283185307179586;
@@ -204,7 +204,7 @@ class Harpy extends en.Mob {
             this.chargeAng = value7;
         } else {
             var aTarget5: Entity = this.aTarget;
-            var ang: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang: Float = (aTarget5 == null ? 0.0 : Math.atan2(aTarget5.getCenterY() - this.getCenterY(), aTarget5.getFootX() - this.getFootX()));
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
                 ang2 += 6.283185307179586;
@@ -241,9 +241,9 @@ class Harpy extends en.Mob {
             this.chargeAng = 3.14 + value14;
         }
         var aTarget6: Entity = this.aTarget;
-        var dir2: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (aTarget6 == null ? this.dir : (aTarget6.getFootX() < this.getFootX() ? -1 : 1));
         this.dir = dir2;
-        this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.chargeAng, 240.0, 0.3, 12877850, null);
+        this._level.fx.linePreview(this.getFootX(), this.getCenterY(), this.chargeAng, 240.0, 0.3, 12877850, null);
     }
 
     public override function reduceThreat(source: Entity, loss: Float): Void {
@@ -255,7 +255,7 @@ class Harpy extends en.Mob {
         this.cd.setS("fleeing", (1.2 + Math.random() * 1.0000000000000002), false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
-        var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+        var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2(aTarget.getCenterY() - this.getCenterY(), aTarget.getFootX() - this.getFootX())) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         var s: Float = 0.25 + Math.random() * 0.15000000000000002;
         super.bump(Math.cos(a) * s, Math.sin(a) * s, null);
     }
@@ -310,7 +310,7 @@ class Harpy extends en.Mob {
                 }
             }
             this._level.fx.batWakeUp(this);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_Harpy_trigger, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_Harpy_trigger, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -340,7 +340,7 @@ class Harpy extends en.Mob {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         if (a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.Poison && a.dmgType != DamageType.Electricity && !this.cd.hasSetF("fxHit", 0.3 * this.cd.baseFps, false)) {
-            this._level.fx.harpyHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
+            this._level.fx.harpyHit(this.getFootX(), this.getCenterY(), this.dir);
         }
         for (e in this._team.asMobs) {
             if (e != this && e.type == this.type && e.aTarget != null && Std.random(100) < 25) {
@@ -384,15 +384,13 @@ class Harpy extends en.Mob {
             if (super.lookAtDelayed(this.aTarget)) {
                 if (this.cd.has("fleeing")) {
                     var aTarget5: Entity = this.aTarget;
-                    var a: Float = 3.14 + ((aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0))) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    var a: Float = 3.14 + ((aTarget5 == null ? 0.0 : Math.atan2(aTarget5.getCenterY() - this.getCenterY(), aTarget5.getFootX() - this.getFootX()))) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                     var d: Float = (4.0 + Math.random() * 2.0) * 24.0;
                     var moveSpeedMul: Float = super.getMoveSpeedMul();
                     super.get_mvFly().speed = 0.6 * moveSpeedMul;
                     var move: tool.AutoMove = this.move;
-                    var aTarget3: Entity = this.aTarget;
-                    var offsetX: Float = (aTarget3.cx + aTarget3.xr) * 24.0 + Math.cos(a) * d;
-                    var aTarget4: Entity = this.aTarget;
-                    move.gotoPixel(offsetX, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
+                    var offsetX: Float = this.aTarget.getFootX() + Math.cos(a) * d;
+                    move.gotoPixel(offsetX, this.aTarget.getCenterY() + Math.sin(a) * d);
                 } else {
                     if (!this.cd.has("sideSwitch")) {
                         var cd3: tool.Cooldown = this.cd;
@@ -401,14 +399,12 @@ class Harpy extends en.Mob {
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
-                    var aTarget6: Entity = this.aTarget;
-                    var aTarget7: Entity = this.aTarget;
-                    this.move.gotoPixel((aTarget6.cx + aTarget6.xr) * 24.0 + this.side * 25, (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - (20.0 + Math.random() * 10.0));
+                    this.move.gotoPixel(this.aTarget.getFootX() + this.side * 25, this.aTarget.getCenterY() - (20.0 + Math.random() * 10.0));
                 }
             }
         } else {
             if (this.attach == null) {
-                this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                this.attach = new tool.FPoint(this.getFootX(), this.getCenterY());
                 var cd4: tool.Cooldown = this.cd;
                 cd4.unset("wander");
             }
@@ -508,7 +504,7 @@ class Harpy extends en.Mob {
                     var bestY: Int = best.y * 24;
                     var attachY2: Float = this.attach.y;
                     wander.y = attachY + (bestY - attachY2);
-                    super.setDirDelayed(((this.cx + this.xr) * 24.0 < this.wander.x ? 1 : -1));
+                    super.setDirDelayed((this.getFootX() < this.wander.x ? 1 : -1));
                 }
             }
             var moveSpeedMul2: Float = super.getMoveSpeedMul();
@@ -554,17 +550,17 @@ class Harpy extends en.Mob {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 inRange = distSq <= (this.radius + e.radius) * (this.radius + e.radius);
             }
             if (inRange && !this.cd.hasSetF("chargeHit" + e.__uid, 0.35 * this.cd.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e);
-                var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, null);
+                var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkDash", this.getFootX(), this.getFootY(), this.dir, null, null, null);
                 p.userData = this;
                 p.onUpdate = this._level.fx._trackEntity;
                 if (a.hitResult == HitResult.Block) {
@@ -655,30 +651,30 @@ class Harpy extends en.Mob {
                 if (e == null) {
                     d = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     d = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 var r: Int = flyRadius * 2;
                 if (r * r >= d) {
-                    var a: Float = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var a: Float = Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX());
                     var base: Float = 0.04 * (r - Math.sqrt(d)) / 24.0;
                     this.dx -= Math.cos(a) * base * 0.5;
                     e.dx += Math.cos(a) * base * 0.5;
                 }
             }
         }
-        var oldX: Float = (this.cx + this.xr) * 24.0;
-        var oldY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var oldX: Float = this.getFootX();
+        var oldY: Float = this.getCenterY();
         super.fixedUpdate();
         if (this.charging && (super.isUnconscious() || super.moveBlocked())) {
             this.stopCharge();
         }
         if (this.charging) {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             this.remainingDist -= Math.sqrt((xPx - oldX) * (xPx - oldX) + (centerY - oldY) * (centerY - oldY));
             if (this.remainingDist <= 0.0) {
                 this.stopCharge();

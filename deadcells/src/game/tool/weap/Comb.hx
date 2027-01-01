@@ -80,7 +80,7 @@ class Comb extends tool.Weapon {
                     var propsBump2: Null<Float> = super.get_curSkillInf().props.bump2;
                     var owner4: en.Hero = this.owner;
                     var propsBump3: Float = cast(propsBump2, Float);
-                    var dir: Int = (e == null ? owner4.dir : ((owner4.cx + owner4.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e == null ? owner4.dir : (owner4.getFootX() > e.getFootX() ? -1 : 1));
                     var value5: Float = propsBump3 * dir;
                     var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
                     e.bump(value5, propsBump, null);

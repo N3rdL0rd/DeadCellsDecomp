@@ -68,14 +68,14 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         this.hsRune1 = hSprite2;
         this._level.scroller.addChildAt(this.hsRune1, Const.DP_ROOM_MAIN_FX);
         var hsRune12: HSprite = this.hsRune1;
-        hsRune12.x = (this.cx + this.xr) * 24.0 - 12.0;
-        hsRune12.y = (this.cy + this.yr) * 24.0 - 84.0;
+        hsRune12.x = this.getFootX() - 12.0;
+        hsRune12.y = this.getFootY() - 84.0;
         var hSprite3: HSprite = Assets.fx.h_get(runeName2, 0, 0.5, 0.5);
         this.hsRune2 = hSprite3;
         this._level.scroller.addChildAt(this.hsRune2, Const.DP_ROOM_MAIN_FX);
         var hsRune22: HSprite = this.hsRune2;
-        hsRune22.x = (this.cx + this.xr) * 24.0 + 12.0;
-        hsRune22.y = (this.cy + this.yr) * 24.0 - 84.0;
+        hsRune22.x = this.getFootX() + 12.0;
+        hsRune22.y = this.getFootY() - 84.0;
         this.updateRunesGlowColor();
     }
 
@@ -123,8 +123,8 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         var l: tool.EntityLight = super.createConfLight("ChallengeZDoorFailed");
         l.offY = -28.0;
         this.state = 2;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.spell_ice_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_close, this.getFootX(), this.getCenterY(), 0.7, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.spell_ice_hit, this.getFootX(), this.getCenterY(), 0.8, null, null);
         this.updateRunesGlowColor();
     }
 
@@ -134,7 +134,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         l.offY = -28.0;
         super.open();
         this.state = 1;
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 979350, 120.0, 1.5, null, null);
+        FlashLight.create(this._level, this.getFootX(), this.getFootY() - 84.0, 979350, 120.0, 1.5, null, null);
         this.updateRunesGlowColor();
     }
 
@@ -151,10 +151,10 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.state == 2 && !this.cd.hasSetF("chainFx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 4.0, 108.0, 0.9, 8394966, null);
-            this._level.fx.lockChain((this.cx + this.xr) * 24.0 + 5.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 5.0, 120.0, -1.2, 8394966, 0.7);
-            this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, 72.0, -0.4, 8394966, 0.5);
-            this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, 72.0, 0.2, 8394966, 0.8);
+            this._level.fx.lockChain(this.getFootX(), this.getCenterY() + 4.0, 108.0, 0.9, 8394966, null);
+            this._level.fx.lockChain(this.getFootX() + 5.0, this.getCenterY() - 5.0, 120.0, -1.2, 8394966, 0.7);
+            this._level.fx.lockChain(this.getFootX(), this.getCenterY() - 20.0, 72.0, -0.4, 8394966, 0.5);
+            this._level.fx.lockChain(this.getFootX(), this.getCenterY() + 10.0, 72.0, 0.2, 8394966, 0.8);
         }
     }
 

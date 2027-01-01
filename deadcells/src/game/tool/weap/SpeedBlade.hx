@@ -36,9 +36,7 @@ class SpeedBlade extends tool.Weapon {
             }
         }
         if (super.get_cycle() == 2 && super.checkGroundHit(3)) {
-            var owner3: en.Hero = this.owner;
-            var owner4: en.Hero = this.owner;
-            this.owner._level.fx.groundStones((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24 * 3, (owner4.cy + owner4.yr) * 24.0, null, null);
+            this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * 3, this.owner.getFootY(), null, null);
         }
         var anyHit: Bool = false;
         var owner5: en.Hero = this.owner;

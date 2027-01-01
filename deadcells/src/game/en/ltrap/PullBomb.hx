@@ -31,17 +31,17 @@ class PullBomb extends en.LevelTrap {
         this.skill = new OldSkill("shoot", this, null);
         this.skill.setTimers(Const.value0("PullBombTiming"), cast Const.value1("PullBombTiming"), null);
         this.skill.dynOnChargeStart = function() {
-        this._level.fx.pullTrapTrigger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 4308567);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_pull_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.fx.pullTrapTrigger(this.getFootX(), this.getCenterY(), this.radius, 4308567);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_pull_charge, this.getFootX(), this.getCenterY(), null, null, null);
     };
-        this.skill.dynOnCharging = function(r): Void { this._level.fx.pullTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, r, 4308567); };
+        this.skill.dynOnCharging = function(r): Void { this._level.fx.pullTrapCharge(this.getFootX(), this.getCenterY(), this.radius, r, 4308567); };
         this.skill.dynOnExecute = function(_arg: Float) {
         var truelleData: Data.Truelle;
         var values: Array<Float>;
         var a: tool.atk.AttackData;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_pull_explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_pull_explode, this.getFootX(), this.getCenterY(), null, null, null);
         this._level.fx.flashMask(16763904, 0.2, 0.5);
-        this._level.fx.pullTrapDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16757504);
+        this._level.fx.pullTrapDeflagration(this.getFootX(), this.getCenterY(), this.radius, 16757504);
         for (e in this._level.getEntities(Entity)) {
             if (this.tryToApplyForce(e, -0.85)) {
                 if (this.isOpponent(e)) {
@@ -97,7 +97,7 @@ class PullBomb extends en.LevelTrap {
         if (e.affects[11].length > 0) {
             dr *= 0.1;
         }
-        var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
+        var a: Float = Math.atan2(this.getCenterY() - e.getCenterY(), this.getFootX() - e.getFootX());
         var py: Float = Math.sin(a) * pow * dr;
         if (!e.cd.hasSetS("pullBombInitialGrab", 3.0, false)) {
             var f: Float = 0.2;
@@ -118,11 +118,11 @@ class PullBomb extends en.LevelTrap {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function dispose(): Void {
@@ -134,7 +134,7 @@ class PullBomb extends en.LevelTrap {
         var spr: HSprite = this.spr;
         spr.y -= this.hei * 0.5;
         if (this.warnLevel > 0.0 && !this.cd.hasSetF("warnFx", 0.03 * this.cd.baseFps, false)) {
-            this._level.fx.pullTrapRadius((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, this.warnLevel, 16711680);
+            this._level.fx.pullTrapRadius(this.getFootX(), this.getCenterY(), this.radius, this.warnLevel, 16711680);
         }
         var cd3: tool.Cooldown = this.cd;
         var frames: Float = 0.03 * this.cd.baseFps;
@@ -146,7 +146,7 @@ class PullBomb extends en.LevelTrap {
             flag = false;
         }
         if (!flag && this.skill.isReady()) {
-            this._level.fx.pullTrapReady((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4308567);
+            this._level.fx.pullTrapReady(this.getFootX(), this.getCenterY(), 4308567);
         }
     }
 
@@ -156,10 +156,10 @@ class PullBomb extends en.LevelTrap {
         if (e == null) {
             dist = 99999.0;
         } else {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
         }
         var value6: Float = 1.0 - dist / (r + e.radius);

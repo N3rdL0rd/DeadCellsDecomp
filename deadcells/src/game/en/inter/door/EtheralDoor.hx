@@ -48,7 +48,7 @@ class EtheralDoor extends en.inter.Door {
         super.initLife(scaleHeroLifeToTier, null);
         for (d in this._level.getEntities(en.inter.door.EtheralDoor)) {
             if (d != this && d.item == this.item) {
-                d.lastHitDir = -((this.cx + this.xr) * 24.0 < (d.cx + d.xr) * 24.0 ? -1 : 1);
+                d.lastHitDir = -(this.getFootX() < d.getFootX() ? -1 : 1);
                 d.onDie();
             }
         }
@@ -127,7 +127,7 @@ class EtheralDoor extends en.inter.Door {
         for (e in mobs) {
             var mpf: Platform = e.get_pf();
             if (e.life > 0 && !e.destroyed && e.move != null && e.move.hasTarget() && e.get_pf() != null && (e.get_pf() == pfRight || e.get_pf() == pfLeft) && !Std.is(e, en.mob.boss.Queen)) {
-                if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
+                if (e.dir == (this.getFootX() < e.getFootX() ? -1 : 1)) {
                     e.move.stop();
                 }
             }
@@ -135,7 +135,7 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function doorExplosionFx(): Void {
-        this._level.fx.etheralDoorExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8323801, 360.0, 0.9);
+        this._level.fx.etheralDoorExplosion(this.getFootX(), this.getCenterY(), this.lastHitDir, 8323801, 360.0, 0.9);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         Boot.ME.slowMo(0.2, 0.75, true, null);
     }
@@ -151,7 +151,7 @@ class EtheralDoor extends en.inter.Door {
                 if (e == null) {
                     dir = this.dir;
                 } else {
-                    dir = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    dir = (e.getFootX() < this.getFootX() ? -1 : 1);
                 }
                 this.lastHitDir = -dir;
                 this.onDie();
@@ -176,7 +176,7 @@ class EtheralDoor extends en.inter.Door {
                     if (e == null) {
                         dir2 = this.dir;
                     } else {
-                        dir2 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                        dir2 = (e.getFootX() < this.getFootX() ? -1 : 1);
                     }
                     this.lastHitDir = -dir2;
                     this.onDie();
@@ -281,7 +281,7 @@ class EtheralDoor extends en.inter.Door {
                     var cd3: tool.Cooldown = this.cd;
                     var cd4: tool.Cooldown = this.cd;
                     cd3.setF("shake", (0.06 + Math.random() * 0.06) * cd4.baseFps, false);
-                    this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
+                    this._level.fx.hitLines(this.getFootX(), this.getCenterY(), -this.lastHitDir, 9220541, null);
                     if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                         a.source.bump(this.lastHitDir * 0.03, 0.0, null);
                     }
@@ -326,7 +326,7 @@ class EtheralDoor extends en.inter.Door {
         }
         active.setPosCase(this.cx, this.cy, null, null);
         for (e in this._level.getEntities(en.Mob)) {
-            var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
             var flag: Bool;
             if (dir == this.lastHitDir) {
                 var distSq: Float;
@@ -371,7 +371,7 @@ class EtheralDoor extends en.inter.Door {
 
         this.tw.createMs(this.fxOpenFactor, 0>1.0, TType.TBurnIn, 150).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         super.applyPermanentlyOpen();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_etheral_door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_etheral_door_break, this.getFootX(), this.getCenterY(), null, null, null);
         this.updateDoorSkin();
         this.dir = this.lastHitDir;
 
@@ -562,7 +562,7 @@ class EtheralDoor extends en.inter.Door {
         for (e in entities) {
             if (e != this && !e.destroyed && e.hasEntityTouchChecks && e.cx == this.cx && (Std.is(e, en.Hero) || Std.is(e, en.Mob) || Std.is(e, en.Grenade) || Std.is(e, en.Active)) && e.cy > this.cy - chei && this.cy >= e.cy) {
                 if (Std.is(e, en.mob.Boss)) {
-                    var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                     this.lastHitDir = -dir;
                     this.onDie();
                     return;
@@ -583,7 +583,7 @@ class EtheralDoor extends en.inter.Door {
                         e.cx -= tDir;
                         e.xr = (tDir == 1 ? 0.9 : 0.1);
                     } else {
-                        var dir2: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var dir2: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                         this.lastHitDir = -dir2;
                         this.onDie();
                         return;

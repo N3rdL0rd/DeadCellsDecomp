@@ -179,9 +179,7 @@ class HookChain extends Process {
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
             var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
-            var owner3: Entity = this.owner;
-            var owner2: Entity = this.owner;
-            var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+            var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
             e.holdWhile(this.isExtending, false, 0.1, null);
         }
     }
@@ -429,9 +427,7 @@ class HookChain extends Process {
             if (this.audible) {
                 var lAudio: LevelAudio = this.owner._level.lAudio;
                 var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookpull;
-                var owner5: Entity = this.owner;
-                var owner2: Entity = this.owner;
-                var e: Event = lAudio.playEventAt(loadCache, (owner5.cx + owner5.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+                var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
                 e.holdWhile(this.isRetracting, false, 0.1, null);
             }
             this.onRetractStart();
@@ -479,16 +475,16 @@ class HookChain extends Process {
                 }
                 var value7 = this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio;
                 var shootY = this.owner.get_shootY();
-                var eX = (e.cx + e.xr) * 24.0;
-                var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var eX = e.getFootX();
+                var eCenterY = e.getCenterY();
                 var dist: Float = Math.sqrt((eX - value7) * (eX - value7) + (eCenterY - shootY) * (eCenterY - shootY));
                 var flag9: Bool;
                 if (!(this.hookRadius + e.radius >= dist)) {
-                    var value11 = (e.cx + e.xr) * 24.0 - (this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio);
-                    var dx = (e.cx + e.xr) * 24.0 - lastGrapX;
+                    var value11 = e.getFootX() - (this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio);
+                    var dx = e.getFootX() - lastGrapX;
                     flag9 = (value11 > 0.0 ? 1 : (value11 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0))
-                        && this.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei
-                        && this.owner.get_shootY() <= (e.cy + e.yr) * 24.0;
+                        && this.owner.get_shootY() >= e.getFootY() - e.hei
+                        && this.owner.get_shootY() <= e.getFootY();
                 } else {
                     flag9 = true;
                 }

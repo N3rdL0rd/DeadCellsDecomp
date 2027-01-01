@@ -129,14 +129,14 @@ class FlameThrower extends tool.Weapon {
                                     var cx2: Int = relativeTo3.cx;
                                     var xr2: Float = relativeTo3.xr;
                                     var relativeTo2: Entity = area.relativeTo;
-                                    value = ((relativeTo3.cx + relativeTo3.xr) * 24.0) + area.x * area.relativeTo.dir;
+                                    value = (relativeTo3.getFootX()) + area.x * area.relativeTo.dir;
                                 }
                                 var e1Cx: Int = e2.cx;
                                 var e1Xr: Float = e2.xr;
                                 var e1Radius: Float = e2.radius;
                                 var widPx2: Float = area.widPx;
                                 var flag4: Bool;
-                                if (value >= (((e2.cx + e2.xr) * 24.0) - e2.radius) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= ((e2.getFootX()) - e2.radius) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value2: Float;
                                     if (area.relativeTo == null) {
                                         value2 = area.x;
@@ -145,13 +145,13 @@ class FlameThrower extends tool.Weapon {
                                         var cx4: Int = relativeTo4.cx;
                                         var xr3: Float = relativeTo4.xr;
                                         var relativeTo5: Entity = area.relativeTo;
-                                        value2 = ((relativeTo4.cx + relativeTo4.xr) * 24.0) + area.x * area.relativeTo.dir;
+                                        value2 = (relativeTo4.getFootX()) + area.x * area.relativeTo.dir;
                                     }
                                     var e1Cx3: Int = e2.cx;
                                     var e1Xr2: Float = e2.xr;
                                     var e1Radius2: Float = e2.radius;
                                     var widPx3: Float = area.widPx;
-                                    flag4 = value2 < (((e2.cx + e2.xr) * 24.0) + e2.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag4 = value2 < ((e2.getFootX()) + e2.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag4 = false;
                                 }
@@ -167,13 +167,13 @@ class FlameThrower extends tool.Weapon {
                                             var cy2: Int = relativeTo7.cy;
                                             var yr2: Float = relativeTo7.yr;
                                             var relativeTo8: Entity = area.relativeTo;
-                                            value3 = ((relativeTo7.cy + relativeTo7.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
+                                            value3 = (relativeTo7.getFootY()) - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
                                             var relativeTo9: Entity = area.relativeTo;
                                             var cy4: Int = relativeTo9.cy;
                                             var yr3: Float = relativeTo9.yr;
                                             var hei2: Float = relativeTo9.hei;
-                                            value3 = ((relativeTo9.cy + relativeTo9.yr) * 24.0) - relativeTo9.hei * 0.5 + area.y;
+                                            value3 = (relativeTo9.getFootY()) - relativeTo9.hei * 0.5 + area.y;
                                         }
                                     }
                                     var e1Cy: Int = e2.cy;
@@ -181,7 +181,7 @@ class FlameThrower extends tool.Weapon {
                                     var e1Hei: Float = e2.hei;
                                     var e1Hei2: Float = e2.hei;
                                     var widPx4: Float = area.widPx;
-                                    flag5 = value3 >= ((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) - e2.hei * 0.5) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag5 = value3 >= (((e2.getFootY()) - e2.hei * 0.5) - e2.hei * 0.5) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag5 = false;
                                 }
@@ -196,12 +196,12 @@ class FlameThrower extends tool.Weapon {
                                             var cy6: Int = relativeTo11.cy;
                                             var yr4: Float = relativeTo11.yr;
                                             var relativeTo12: Entity = area.relativeTo;
-                                            value4 = ((relativeTo11.cy + relativeTo11.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
+                                            value4 = (relativeTo11.getFootY()) - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
                                             var relativeTo13: Entity = area.relativeTo;
                                             var cy8: Int = relativeTo13.cy;
                                             var yr5: Float = relativeTo13.yr;
-                                            var relativeToY: Float = (relativeTo13.cy + relativeTo13.yr) * 24.0;
+                                            var relativeToY: Float = relativeTo13.getFootY();
                                             var hei3: Float = relativeTo13.hei;
                                             value4 = relativeToY - relativeTo13.hei * 0.5 + area.y;
                                         }

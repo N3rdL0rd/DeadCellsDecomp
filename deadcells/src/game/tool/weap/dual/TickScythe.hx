@@ -107,18 +107,18 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 value = areaBis.x;
                             } else {
                                 var areaBisRelativeTo2: Entity = areaBis.relativeTo;
-                                value = ((areaBisRelativeTo2.cx + areaBisRelativeTo2.xr) * 24.0) + areaBis.x * areaBis.relativeTo.dir;
+                                value = (areaBisRelativeTo2.getFootX()) + areaBis.x * areaBis.relativeTo.dir;
                             }
                             var flag: Bool;
-                            if (value >= (((e.cx + e.xr) * 24.0) - e.radius) - areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= ((e.getFootX()) - e.radius) - areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (areaBis.relativeTo == null) {
                                     value2 = areaBis.x;
                                 } else {
                                     var areaBisRelativeTo3: Entity = areaBis.relativeTo;
-                                    value2 = ((areaBisRelativeTo3.cx + areaBisRelativeTo3.xr) * 24.0) + areaBis.x * areaBis.relativeTo.dir;
+                                    value2 = (areaBisRelativeTo3.getFootX()) + areaBis.x * areaBis.relativeTo.dir;
                                 }
-                                flag = value2 < (((e.cx + e.xr) * 24.0) + e.radius) + areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value2 < ((e.getFootX()) + e.radius) + areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -130,13 +130,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 } else {
                                     if (areaBis.relativeTo.affects[0].length > 0) {
                                         var areaBisRelativeTo6: Entity = areaBis.relativeTo;
-                                        value3 = ((areaBisRelativeTo6.cy + areaBisRelativeTo6.yr) * 24.0) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
+                                        value3 = (areaBisRelativeTo6.getFootY()) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
                                     } else {
                                         var areaBisRelativeTo8: Entity = areaBis.relativeTo;
-                                        value3 = ((areaBisRelativeTo8.cy + areaBisRelativeTo8.yr) * 24.0) - areaBisRelativeTo8.hei * 0.5 + areaBis.y;
+                                        value3 = (areaBisRelativeTo8.getFootY()) - areaBisRelativeTo8.hei * 0.5 + areaBis.y;
                                     }
                                 }
-                                flag2 = value3 >= ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) - e.hei * 0.5) - areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value3 >= (((e.getFootY()) - e.hei * 0.5) - e.hei * 0.5) - areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -147,13 +147,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 } else {
                                     if (areaBis.relativeTo.affects[0].length > 0) {
                                         var areaBisRelativeTo10: Entity = areaBis.relativeTo;
-                                        value5 = ((areaBisRelativeTo10.cy + areaBisRelativeTo10.yr) * 24.0) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
+                                        value5 = (areaBisRelativeTo10.getFootY()) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
                                     } else {
                                         var areaBisRelativeTo12: Entity = areaBis.relativeTo;
-                                        value5 = ((areaBisRelativeTo12.cy + areaBisRelativeTo12.yr) * 24.0) - areaBisRelativeTo12.hei * 0.5 + areaBis.y;
+                                        value5 = (areaBisRelativeTo12.getFootY()) - areaBisRelativeTo12.hei * 0.5 + areaBis.y;
                                     }
                                 }
-                                areaHits = value5 < ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) + e.hei * 0.5) + areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                areaHits = value5 < (((e.getFootY()) - e.hei * 0.5) + e.hei * 0.5) + areaBis.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 areaHits = false;
                             }
@@ -163,18 +163,18 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 value6 = areaBis.x;
                             } else {
                                 var areaBisRelativeTo13: Entity = areaBis.relativeTo;
-                                value6 = ((areaBisRelativeTo13.cx + areaBisRelativeTo13.xr) * 24.0) + areaBis.x * areaBis.relativeTo.dir;
+                                value6 = (areaBisRelativeTo13.getFootX()) + areaBis.x * areaBis.relativeTo.dir;
                             }
                             var flag3: Bool;
-                            if (value6 >= (((e.cx + e.xr) * 24.0) - e.radius) - areaBis.widPx * 0.5) {
+                            if (value6 >= ((e.getFootX()) - e.radius) - areaBis.widPx * 0.5) {
                                 var value7: Float;
                                 if (areaBis.relativeTo == null) {
                                     value7 = areaBis.x;
                                 } else {
                                     var areaBisRelativeTo15: Entity = areaBis.relativeTo;
-                                    value7 = ((areaBisRelativeTo15.cx + areaBisRelativeTo15.xr) * 24.0) + areaBis.x * areaBis.relativeTo.dir;
+                                    value7 = (areaBisRelativeTo15.getFootX()) + areaBis.x * areaBis.relativeTo.dir;
                                 }
-                                flag3 = value7 < (((e.cx + e.xr) * 24.0) + e.radius) + areaBis.widPx * 0.5;
+                                flag3 = value7 < ((e.getFootX()) + e.radius) + areaBis.widPx * 0.5;
                             } else {
                                 flag3 = false;
                             }
@@ -186,13 +186,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 } else {
                                     if (areaBis.relativeTo.affects[0].length > 0) {
                                         var areaBisRelativeTo18: Entity = areaBis.relativeTo;
-                                        value8 = ((areaBisRelativeTo18.cy + areaBisRelativeTo18.yr) * 24.0) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
+                                        value8 = (areaBisRelativeTo18.getFootY()) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
                                     } else {
                                         var areaBisRelativeTo20: Entity = areaBis.relativeTo;
-                                        value8 = ((areaBisRelativeTo20.cy + areaBisRelativeTo20.yr) * 24.0) - areaBisRelativeTo20.hei * 0.5 + areaBis.y;
+                                        value8 = (areaBisRelativeTo20.getFootY()) - areaBisRelativeTo20.hei * 0.5 + areaBis.y;
                                     }
                                 }
-                                flag4 = value8 >= ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) - e.hei * 0.5) - areaBis.heiPx * 0.5;
+                                flag4 = value8 >= (((e.getFootY()) - e.hei * 0.5) - e.hei * 0.5) - areaBis.heiPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -203,13 +203,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 } else {
                                     if (areaBis.relativeTo.affects[0].length > 0) {
                                         var areaBisRelativeTo22: Entity = areaBis.relativeTo;
-                                        value9 = ((areaBisRelativeTo22.cy + areaBisRelativeTo22.yr) * 24.0) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
+                                        value9 = (areaBisRelativeTo22.getFootY()) - areaBis.relativeTo.hei * 0.5 + areaBis.y;
                                     } else {
                                         var areaBisRelativeTo24: Entity = areaBis.relativeTo;
-                                        value9 = ((areaBisRelativeTo24.cy + areaBisRelativeTo24.yr) * 24.0) - areaBisRelativeTo24.hei * 0.5 + areaBis.y;
+                                        value9 = (areaBisRelativeTo24.getFootY()) - areaBisRelativeTo24.hei * 0.5 + areaBis.y;
                                     }
                                 }
-                                areaHits = value9 < ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) + e.hei * 0.5) + areaBis.heiPx * 0.5;
+                                areaHits = value9 < (((e.getFootY()) - e.hei * 0.5) + e.hei * 0.5) + areaBis.heiPx * 0.5;
                             } else {
                                 areaHits = false;
                             }
@@ -221,7 +221,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 value4 = areaBis.x;
                             } else {
                                 var areaBisRelativeTo25: Entity = areaBis.relativeTo;
-                                value4 = (areaBisRelativeTo25.cx + areaBisRelativeTo25.xr) * 24.0 + areaBis.x * areaBis.relativeTo.dir;
+                                value4 = areaBisRelativeTo25.getFootX() + areaBis.x * areaBis.relativeTo.dir;
                             }
                             var value10: Float;
                             if (areaBis.relativeTo == null) {
@@ -229,14 +229,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             } else {
                                 if (areaBis.relativeTo.affects[0].length > 0) {
                                     var areaBisRelativeTo28: Entity = areaBis.relativeTo;
-                                    value10 = (areaBisRelativeTo28.cy + areaBisRelativeTo28.yr) * 24.0 - areaBis.relativeTo.hei * 0.5 + areaBis.y;
+                                    value10 = areaBisRelativeTo28.getFootY() - areaBis.relativeTo.hei * 0.5 + areaBis.y;
                                 } else {
                                     var areaBisRelativeTo30: Entity = areaBis.relativeTo;
-                                    value10 = (areaBisRelativeTo30.cy + areaBisRelativeTo30.yr) * 24.0 - areaBisRelativeTo30.hei * 0.5 + areaBis.y;
+                                    value10 = areaBisRelativeTo30.getCenterY() + areaBis.y;
                                 }
                             }
-                            var eX: Float = (e.cx + e.xr) * 24.0;
-                            var eCenterY: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+                            var eX: Float = e.getFootX();
+                            var eCenterY: Float = (e.getFootY()) - e.hei * 0.5;
                             areaHits = (value4 - eX) * (value4 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= ((areaBis.widPx / 24.0 * 24.0 * 0.5) + e.radius) * ((areaBis.widPx / 24.0) * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
@@ -244,18 +244,18 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 value13 = areaBis.x;
                             } else {
                                 var areaBisRelativeTo31: Entity = areaBis.relativeTo;
-                                value13 = (areaBisRelativeTo31.cx + areaBisRelativeTo31.xr) * 24.0 + areaBis.x * areaBis.relativeTo.dir;
+                                value13 = areaBisRelativeTo31.getFootX() + areaBis.x * areaBis.relativeTo.dir;
                             }
                             var flag7: Bool;
-                            if (((e.cx + e.xr) * 24.0) >= (value13 - areaBis.widPx * 0.5) - e.radius * 0.75) {
+                            if ((e.getFootX()) >= (value13 - areaBis.widPx * 0.5) - e.radius * 0.75) {
                                 var value14: Float;
                                 if (areaBis.relativeTo == null) {
                                     value14 = areaBis.x;
                                 } else {
                                     var areaBisRelativeTo33: Entity = areaBis.relativeTo;
-                                    value14 = (areaBisRelativeTo33.cx + areaBisRelativeTo33.xr) * 24.0 + areaBis.x * areaBis.relativeTo.dir;
+                                    value14 = areaBisRelativeTo33.getFootX() + areaBis.x * areaBis.relativeTo.dir;
                                 }
-                                flag7 = (e.cx + e.xr) * 24.0 < (value14 + areaBis.widPx * 0.5) + e.radius * 0.75;
+                                flag7 = e.getFootX() < (value14 + areaBis.widPx * 0.5) + e.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -267,13 +267,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 } else {
                                     if (areaBis.relativeTo.affects[0].length > 0) {
                                         var areaBisRelativeTo36: Entity = areaBis.relativeTo;
-                                        value15 = (areaBisRelativeTo36.cy + areaBisRelativeTo36.yr) * 24.0 - areaBis.relativeTo.hei * 0.5 + areaBis.y;
+                                        value15 = areaBisRelativeTo36.getFootY() - areaBis.relativeTo.hei * 0.5 + areaBis.y;
                                     } else {
                                         var areaBisRelativeTo38: Entity = areaBis.relativeTo;
-                                        value15 = (areaBisRelativeTo38.cy + areaBisRelativeTo38.yr) * 24.0 - areaBisRelativeTo38.hei * 0.5 + areaBis.y;
+                                        value15 = areaBisRelativeTo38.getCenterY() + areaBis.y;
                                     }
                                 }
-                                var eCenterY: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+                                var eCenterY: Float = (e.getFootY()) - e.hei * 0.5;
                                 var value17: Float = value15 - areaBis.heiPx * 0.5;
                                 flag9 = eCenterY >= value17 - e.radius * 0.75;
                             } else {
@@ -384,15 +384,15 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
 
     public function deathWave(e: Entity, baseDamage: Float): Void {
         var owner2: en.Hero = this.owner;
-        this.owner._level.fx.dispShockWaveDir((e.cx + e.xr) * 24.0, ((e.cy + e.yr) * 24.0 - e.hei * 0.5), cast(this.itemInf.props.distance, Float), ((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))), null, null, null);
+        this.owner._level.fx.dispShockWaveDir(e.getFootX(), e.getCenterY(), cast(this.itemInf.props.distance, Float), ((e == null ? owner2.dir : (owner2.getFootX() > e.getFootX() ? -1 : 1))), null, null, null);
         var owner5: en.Hero = this.owner;
         var owner3: en.Hero = this.owner;
-        this.owner._level.fx.hitLines((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0 - e.hei * 0.5) + ((e == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * e.radius), ((e == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))), cast(super.get_curSkillInf().glowColor, Int), null);
+        this.owner._level.fx.hitLines(e.getFootX(), (e.getCenterY() + ((e == null ? owner5.dir : (owner5.getFootX() > e.getFootX() ? -1 : 1))) * e.radius), ((e == null ? owner3.dir : (owner3.getFootX() > e.getFootX() ? -1 : 1))), cast(super.get_curSkillInf().glowColor, Int), null);
         for (e2 in this.owner._level.getEntities(en.Mob)) {
             var flag: Bool;
             if (e != e2) {
                 var owner6: en.Hero = this.owner;
-                flag = ((e2 == null ? e.dir : ((e.cx + e.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1))) == ((e == null ? owner6.dir : ((owner6.cx + owner6.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)));
+                flag = ((e2 == null ? e.dir : (e.getFootX() > e2.getFootX() ? -1 : 1))) == ((e == null ? owner6.dir : (owner6.getFootX() > e.getFootX() ? -1 : 1)));
             } else {
                 flag = false;
             }
@@ -432,7 +432,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             if (flag4) {
                 var owner8: en.Hero = this.owner;
-                e2.bump(((e == null ? owner8.dir : ((owner8.cx + owner8.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * 0.4, 0.0, null);
+                e2.bump(((e == null ? owner8.dir : (owner8.getFootX() > e.getFootX() ? -1 : 1))) * 0.4, 0.0, null);
                 e2.setAffectS(8, cast(this.itemInf.props.duration, Float));
                 tool.atk.AttackUtils.createFromHeroAndHit(this.owner, baseDamage * cast(super.get_curSkillInf().props.pct, Float), null, e2);
             }
@@ -490,21 +490,15 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                         }
                     }
                     if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
-                        var owner6: en.Hero = this.owner;
-                        var owner7: en.Hero = this.owner;
-                        this.owner._level.fx.groundStones((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 24 * dist, (owner7.cy + owner7.yr) * 24.0, null, 1.0);
+                        this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * dist, this.owner.getFootY(), null, 1.0);
                     }
                 }
             case 1:
                 dist = 4;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
                 if (this.owner.isOnGround() && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
-                    var owner9: en.Hero = this.owner;
-                    var owner10: en.Hero = this.owner;
-                    this.owner._level.fx.groundStones((owner9.cx + owner9.xr) * 24.0 + this.owner.dir * 24 * dist, (owner10.cy + owner10.yr) * 24.0, null, 1.33);
-                    var owner11: en.Hero = this.owner;
-                    var owner2: en.Hero = this.owner;
-                    this.owner._level.fx.landDirt((owner11.cx + owner11.xr) * 24.0 + this.owner.dir * 24 * dist, (owner2.cy + owner2.yr) * 24.0);
+                    this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * dist, this.owner.getFootY(), null, 1.33);
+                    this.owner._level.fx.landDirt(this.owner.getFootX() + this.owner.dir * 24 * dist, this.owner.getFootY());
                 }
         }
         var anyHit: Bool = false;
@@ -608,9 +602,7 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
         var nextMax: Int = max + 1;
         for (x in min...nextMax) {
             if (this.owner.isOnGround() && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
-                var owner3: en.Hero = this.owner;
-                var owner4: en.Hero = this.owner;
-                this.owner._level.fx.groundStones((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24 * x, (owner4.cy + owner4.yr) * 24.0, null, 0.5);
+                this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * x, this.owner.getFootY(), null, 0.5);
             }
         }
         var anyHit: Bool = false;

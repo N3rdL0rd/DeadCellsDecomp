@@ -81,7 +81,7 @@ class BoilerRoom extends en.Mob {
         if (this.bodyAnimatedX) {
             return this.animPositionX;
         }
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_targetSprPosY(): Float {
@@ -89,19 +89,19 @@ class BoilerRoom extends en.Mob {
             return this.animPositionY;
         }
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling() && this.aTarget != null) {
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var propsBounceMagnitude: Null<Float> = this.infos.props.bounceMagnitude;
             var t2: Float = this.t;
             return centerY + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this.infos.props.bounceFrequence, Float) * 2.0);
         }
         var centerY: Float;
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling()) {
-            centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            centerY = this.getCenterY();
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
         } else {
-            return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            return this.getCenterY();
         }
         var propsBounceMagnitude2: Null<Float> = this._infos.props.bounceMagnitude;
         var t3: Float = this.t;
@@ -110,12 +110,12 @@ class BoilerRoom extends en.Mob {
 
     public override function get_globalUiX(): Float {
         var lastSprX2: Float = this.lastSprX;
-        return (((this.cx + this.xr) * 24.0 - lastSprX2) * (this._level.accu * 0.5) + lastSprX2) * this._level.scroller.scaleX + this._level.scroller.x;
+        return ((this.getFootX() - lastSprX2) * (this._level.accu * 0.5) + lastSprX2) * this._level.scroller.scaleX + this._level.scroller.x;
     }
 
     public override function get_globalUiY(): Float {
         var lastSprY2: Float = this.lastSprY;
-        return (((this.cy + this.yr) * 24.0 - this.hei * 0.5 - lastSprY2) * (this._level.accu * 0.5) + lastSprY2) * this._level.scroller.scaleY + this._level.scroller.y;
+        return ((this.getCenterY() - lastSprY2) * (this._level.accu * 0.5) + lastSprY2) * this._level.scroller.scaleY + this._level.scroller.y;
     }
 
     public override function init(): Void {
@@ -313,18 +313,18 @@ class BoilerRoom extends en.Mob {
                                 value = areaVertUp.x;
                             } else {
                                 var relativeTo2: Entity = areaVertUp.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value = relativeTo2.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= entity.getFootX() - entity.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value2 = areaVertUp.x;
                                 } else {
                                     var relativeTo3: Entity = areaVertUp.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag2 = value2 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < entity.getFootX() + entity.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -336,13 +336,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = areaVertUp.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value3 = relativeTo4.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo5: Entity = areaVertUp.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp.y;
+                                        value3 = relativeTo5.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag3 = value3 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= entity.getCenterY() - entity.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -353,13 +353,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = areaVertUp.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value4 = relativeTo6.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo7: Entity = areaVertUp.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp.y;
+                                        value4 = relativeTo7.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag = value4 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < entity.getCenterY() + entity.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -369,18 +369,18 @@ class BoilerRoom extends en.Mob {
                                 value5 = areaVertUp.x;
                             } else {
                                 var relativeTo8: Entity = areaVertUp.relativeTo;
-                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value5 = relativeTo8.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value5 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertUp.widPx * 0.5) {
+                            if (value5 >= entity.getFootX() - entity.radius - areaVertUp.widPx * 0.5) {
                                 var value7: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value7 = areaVertUp.x;
                                 } else {
                                     var relativeTo9: Entity = areaVertUp.relativeTo;
-                                    value7 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                    value7 = relativeTo9.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag4 = value7 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertUp.widPx * 0.5;
+                                flag4 = value7 < entity.getFootX() + entity.radius + areaVertUp.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -392,13 +392,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = areaVertUp.relativeTo;
-                                        value8 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value8 = relativeTo10.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo11: Entity = areaVertUp.relativeTo;
-                                        value8 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp.y;
+                                        value8 = relativeTo11.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag6 = value8 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertUp.heiPx * 0.5;
+                                flag6 = value8 >= entity.getCenterY() - entity.hei * 0.5 - areaVertUp.heiPx * 0.5;
                             } else {
                                 flag6 = false;
                             }
@@ -409,13 +409,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = areaVertUp.relativeTo;
-                                        value9 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value9 = relativeTo12.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo13: Entity = areaVertUp.relativeTo;
-                                        value9 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp.y;
+                                        value9 = relativeTo13.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag = value9 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertUp.heiPx * 0.5;
+                                flag = value9 < entity.getCenterY() + entity.hei * 0.5 + areaVertUp.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -427,7 +427,7 @@ class BoilerRoom extends en.Mob {
                                 value10 = areaVertUp.x;
                             } else {
                                 var relativeTo14: Entity = areaVertUp.relativeTo;
-                                value10 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value10 = relativeTo14.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var value11: Float;
                             if (areaVertUp.relativeTo == null) {
@@ -435,14 +435,14 @@ class BoilerRoom extends en.Mob {
                             } else {
                                 if (areaVertUp.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = areaVertUp.relativeTo;
-                                    value11 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                    value11 = relativeTo15.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                 } else {
                                     var relativeTo16: Entity = areaVertUp.relativeTo;
-                                    value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp.y;
+                                    value11 = relativeTo16.getCenterY() + areaVertUp.y;
                                 }
                             }
-                            var entityX: Float = (entity.cx + entity.xr) * 24.0;
-                            var entityCenterY: Float = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                            var entityX: Float = entity.getFootX();
+                            var entityCenterY: Float = entity.getCenterY();
                             flag = (value10 - entityX) * (value10 - entityX) + (value11 - entityCenterY) * (value11 - entityCenterY) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
                             var value14: Float;
@@ -450,18 +450,18 @@ class BoilerRoom extends en.Mob {
                                 value14 = areaVertUp.x;
                             } else {
                                 var relativeTo17: Entity = areaVertUp.relativeTo;
-                                value14 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value14 = relativeTo17.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag7: Bool;
-                            if ((entity.cx + entity.xr) * 24.0 >= value14 - areaVertUp.widPx * 0.5 - entity.radius * 0.75) {
+                            if (entity.getFootX() >= value14 - areaVertUp.widPx * 0.5 - entity.radius * 0.75) {
                                 var value15: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value15 = areaVertUp.x;
                                 } else {
                                     var relativeTo18: Entity = areaVertUp.relativeTo;
-                                    value15 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                    value15 = relativeTo18.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag7 = (entity.cx + entity.xr) * 24.0 < value15 + areaVertUp.widPx * 0.5 + entity.radius * 0.75;
+                                flag7 = entity.getFootX() < value15 + areaVertUp.widPx * 0.5 + entity.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -473,13 +473,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = areaVertUp.relativeTo;
-                                        value16 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value16 = relativeTo19.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo20: Entity = areaVertUp.relativeTo;
-                                        value16 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp.y;
+                                        value16 = relativeTo20.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag8 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 >= value16 - areaVertUp.heiPx * 0.5 - entity.radius * 0.75;
+                                flag8 = entity.getCenterY() >= value16 - areaVertUp.heiPx * 0.5 - entity.radius * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -490,13 +490,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = areaVertUp.relativeTo;
-                                        value17 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value17 = relativeTo21.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo22: Entity = areaVertUp.relativeTo;
-                                        value17 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp.y;
+                                        value17 = relativeTo22.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 < value17 + areaVertUp.heiPx * 0.5 + entity.radius * 0.75;
+                                flag = entity.getCenterY() < value17 + areaVertUp.heiPx * 0.5 + entity.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -507,9 +507,9 @@ class BoilerRoom extends en.Mob {
                     this.oneWayToDestroyCandidates.push((cast entity : en.inter.BreakableOneWay));
                 }
             }
-            this.bodyChargePositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0;
+            this.bodyChargePositionY = this.getCenterY() + 24.0;
             var cd: Float = inf.charge * cast(inf.props.delay, Float);
-            this.animPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            this.animPositionY = this.getCenterY();
             this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
@@ -549,7 +549,7 @@ class BoilerRoom extends en.Mob {
             this.hasCCTarget = false;
             atk.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
-            var _tween: Tween = this.tw.createMs(this.animPositionY, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
+            var _tween: Tween = this.tw.createMs(this.animPositionY, this.getCenterY(), TType.TElasticBoth, 300.0);
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
@@ -577,18 +577,18 @@ class BoilerRoom extends en.Mob {
                                 value6 = areaVertUp.x;
                             } else {
                                 var relativeTo2: Entity = areaVertUp.relativeTo;
-                                value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value6 = relativeTo2.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag5: Bool;
-                            if (value6 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value6 >= o.getFootX() - o.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value18: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value18 = areaVertUp.x;
                                 } else {
                                     var relativeTo3: Entity = areaVertUp.relativeTo;
-                                    value18 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                    value18 = relativeTo3.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag5 = value18 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag5 = value18 < o.getFootX() + o.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -600,13 +600,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = areaVertUp.relativeTo;
-                                        value19 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value19 = relativeTo4.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo5: Entity = areaVertUp.relativeTo;
-                                        value19 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp.y;
+                                        value19 = relativeTo5.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag10 = value19 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag10 = value19 >= o.getCenterY() - o.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag10 = false;
                             }
@@ -617,13 +617,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = areaVertUp.relativeTo;
-                                        value20 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value20 = relativeTo6.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo7: Entity = areaVertUp.relativeTo;
-                                        value20 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp.y;
+                                        value20 = relativeTo7.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag9 = value20 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag9 = value20 < o.getCenterY() + o.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -633,18 +633,18 @@ class BoilerRoom extends en.Mob {
                                 value21 = areaVertUp.x;
                             } else {
                                 var relativeTo8: Entity = areaVertUp.relativeTo;
-                                value21 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value21 = relativeTo8.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag11: Bool;
-                            if (value21 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp.widPx * 0.5) {
+                            if (value21 >= o.getFootX() - o.radius - areaVertUp.widPx * 0.5) {
                                 var value22: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value22 = areaVertUp.x;
                                 } else {
                                     var relativeTo9: Entity = areaVertUp.relativeTo;
-                                    value22 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                    value22 = relativeTo9.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag11 = value22 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp.widPx * 0.5;
+                                flag11 = value22 < o.getFootX() + o.radius + areaVertUp.widPx * 0.5;
                             } else {
                                 flag11 = false;
                             }
@@ -656,13 +656,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = areaVertUp.relativeTo;
-                                        value23 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value23 = relativeTo10.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo11: Entity = areaVertUp.relativeTo;
-                                        value23 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp.y;
+                                        value23 = relativeTo11.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag12 = value23 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp.heiPx * 0.5;
+                                flag12 = value23 >= o.getCenterY() - o.hei * 0.5 - areaVertUp.heiPx * 0.5;
                             } else {
                                 flag12 = false;
                             }
@@ -673,13 +673,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = areaVertUp.relativeTo;
-                                        value24 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value24 = relativeTo12.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo13: Entity = areaVertUp.relativeTo;
-                                        value24 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp.y;
+                                        value24 = relativeTo13.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag9 = value24 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp.heiPx * 0.5;
+                                flag9 = value24 < o.getCenterY() + o.hei * 0.5 + areaVertUp.heiPx * 0.5;
                             } else {
                                 flag9 = false;
                             }
@@ -691,7 +691,7 @@ class BoilerRoom extends en.Mob {
                                 value25 = areaVertUp.x;
                             } else {
                                 var relativeTo14: Entity = areaVertUp.relativeTo;
-                                value25 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value25 = relativeTo14.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var value26: Float;
                             if (areaVertUp.relativeTo == null) {
@@ -699,14 +699,14 @@ class BoilerRoom extends en.Mob {
                             } else {
                                 if (areaVertUp.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = areaVertUp.relativeTo;
-                                    value26 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                    value26 = relativeTo15.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                 } else {
                                     var relativeTo16: Entity = areaVertUp.relativeTo;
-                                    value26 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp.y;
+                                    value26 = relativeTo16.getCenterY() + areaVertUp.y;
                                 }
                             }
-                            var oX: Float = (o.cx + o.xr) * 24.0;
-                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            var oX: Float = o.getFootX();
+                            var oCenterY: Float = o.getCenterY();
                             flag9 = (value25 - oX) * (value25 - oX) + (value26 - oCenterY) * (value26 - oCenterY) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value29: Float;
@@ -714,18 +714,18 @@ class BoilerRoom extends en.Mob {
                                 value29 = areaVertUp.x;
                             } else {
                                 var relativeTo17: Entity = areaVertUp.relativeTo;
-                                value29 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                value29 = relativeTo17.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag13: Bool;
-                            if ((o.cx + o.xr) * 24.0 >= value29 - areaVertUp.widPx * 0.5 - o.radius * 0.75) {
+                            if (o.getFootX() >= value29 - areaVertUp.widPx * 0.5 - o.radius * 0.75) {
                                 var value30: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value30 = areaVertUp.x;
                                 } else {
                                     var relativeTo18: Entity = areaVertUp.relativeTo;
-                                    value30 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
+                                    value30 = relativeTo18.getFootX() + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag13 = (o.cx + o.xr) * 24.0 < value30 + areaVertUp.widPx * 0.5 + o.radius * 0.75;
+                                flag13 = o.getFootX() < value30 + areaVertUp.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag13 = false;
                             }
@@ -737,13 +737,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = areaVertUp.relativeTo;
-                                        value31 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value31 = relativeTo19.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo20: Entity = areaVertUp.relativeTo;
-                                        value31 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp.y;
+                                        value31 = relativeTo20.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag14 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value31 - areaVertUp.heiPx * 0.5 - o.radius * 0.75;
+                                flag14 = o.getCenterY() >= value31 - areaVertUp.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag14 = false;
                             }
@@ -754,13 +754,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = areaVertUp.relativeTo;
-                                        value32 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
+                                        value32 = relativeTo21.getFootY() - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo22: Entity = areaVertUp.relativeTo;
-                                        value32 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp.y;
+                                        value32 = relativeTo22.getCenterY() + areaVertUp.y;
                                     }
                                 }
-                                flag9 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value32 + areaVertUp.heiPx * 0.5 + o.radius * 0.75;
+                                flag9 = o.getCenterY() < value32 + areaVertUp.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -781,7 +781,7 @@ class BoilerRoom extends en.Mob {
             }
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, this.getFootX(), this.getCenterY(), null, null, null);
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
@@ -791,7 +791,7 @@ class BoilerRoom extends en.Mob {
         };
         atk.dynOnAttackAnim = function(): Void {
             if (inf.fxId != null) {
-                var p: HParticle = this._level.fx.playEnmAnimTop(inf.fxId, (this.cx + this.xr) * 24.0, this.animPositionY, this.dir, 1.0, atk.getCastSpeed(), null);
+                var p: HParticle = this._level.fx.playEnmAnimTop(inf.fxId, this.getFootX(), this.animPositionY, this.dir, 1.0, atk.getCastSpeed(), null);
                 this._level.fx.attachToEntity(p, this, null, null);
             }
         };
@@ -825,18 +825,18 @@ class BoilerRoom extends en.Mob {
                                 value = areaVertBot.x;
                             } else {
                                 var relativeTo2: Entity = areaVertBot.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
+                                value = relativeTo2.getFootX() + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= entity.getFootX() - entity.radius - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (areaVertBot.relativeTo == null) {
                                     value2 = areaVertBot.x;
                                 } else {
                                     var relativeTo3: Entity = areaVertBot.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
-                                flag2 = value2 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < entity.getFootX() + entity.radius + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -848,13 +848,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = areaVertBot.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
+                                        value3 = relativeTo4.getFootY() - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo5: Entity = areaVertBot.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertBot.y;
+                                        value3 = relativeTo5.getCenterY() + areaVertBot.y;
                                     }
                                 }
-                                flag3 = value3 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= entity.getCenterY() - entity.hei * 0.5 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -865,13 +865,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = areaVertBot.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
+                                        value4 = relativeTo6.getFootY() - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo7: Entity = areaVertBot.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertBot.y;
+                                        value4 = relativeTo7.getCenterY() + areaVertBot.y;
                                     }
                                 }
-                                flag = value4 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < entity.getCenterY() + entity.hei * 0.5 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -881,18 +881,18 @@ class BoilerRoom extends en.Mob {
                                 value5 = areaVertBot.x;
                             } else {
                                 var relativeTo8: Entity = areaVertBot.relativeTo;
-                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
+                                value5 = relativeTo8.getFootX() + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value5 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertBot.widPx * 0.5) {
+                            if (value5 >= entity.getFootX() - entity.radius - areaVertBot.widPx * 0.5) {
                                 var value7: Float;
                                 if (areaVertBot.relativeTo == null) {
                                     value7 = areaVertBot.x;
                                 } else {
                                     var relativeTo9: Entity = areaVertBot.relativeTo;
-                                    value7 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
+                                    value7 = relativeTo9.getFootX() + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
-                                flag4 = value7 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertBot.widPx * 0.5;
+                                flag4 = value7 < entity.getFootX() + entity.radius + areaVertBot.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -904,13 +904,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = areaVertBot.relativeTo;
-                                        value8 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
+                                        value8 = relativeTo10.getFootY() - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo11: Entity = areaVertBot.relativeTo;
-                                        value8 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertBot.y;
+                                        value8 = relativeTo11.getCenterY() + areaVertBot.y;
                                     }
                                 }
-                                flag6 = value8 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertBot.heiPx * 0.5;
+                                flag6 = value8 >= entity.getCenterY() - entity.hei * 0.5 - areaVertBot.heiPx * 0.5;
                             } else {
                                 flag6 = false;
                             }
@@ -921,13 +921,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = areaVertBot.relativeTo;
-                                        value9 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
+                                        value9 = relativeTo12.getFootY() - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo13: Entity = areaVertBot.relativeTo;
-                                        value9 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertBot.y;
+                                        value9 = relativeTo13.getCenterY() + areaVertBot.y;
                                     }
                                 }
-                                flag = value9 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertBot.heiPx * 0.5;
+                                flag = value9 < entity.getCenterY() + entity.hei * 0.5 + areaVertBot.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -939,7 +939,7 @@ class BoilerRoom extends en.Mob {
                                 value10 = areaVertBot.x;
                             } else {
                                 var relativeTo14: Entity = areaVertBot.relativeTo;
-                                value10 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
+                                value10 = relativeTo14.getFootX() + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
                             var value11: Float;
                             if (areaVertBot.relativeTo == null) {
@@ -947,14 +947,14 @@ class BoilerRoom extends en.Mob {
                             } else {
                                 if (areaVertBot.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = areaVertBot.relativeTo;
-                                    value11 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
+                                    value11 = relativeTo15.getFootY() - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                 } else {
                                     var relativeTo16: Entity = areaVertBot.relativeTo;
-                                    value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot.y;
+                                    value11 = relativeTo16.getCenterY() + areaVertBot.y;
                                 }
                             }
-                            var entityX: Float = (entity.cx + entity.xr) * 24.0;
-                            var entityCenterY: Float = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                            var entityX: Float = entity.getFootX();
+                            var entityCenterY: Float = entity.getCenterY();
                             flag = (value10 - entityX) * (value10 - entityX) + (value11 - entityCenterY) * (value11 - entityCenterY) <= (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
                             var value14: Float;
@@ -962,18 +962,18 @@ class BoilerRoom extends en.Mob {
                                 value14 = areaVertBot.x;
                             } else {
                                 var relativeTo17: Entity = areaVertBot.relativeTo;
-                                value14 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
+                                value14 = relativeTo17.getFootX() + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
                             var flag7: Bool;
-                            if ((entity.cx + entity.xr) * 24.0 >= value14 - areaVertBot.widPx * 0.5 - entity.radius * 0.75) {
+                            if (entity.getFootX() >= value14 - areaVertBot.widPx * 0.5 - entity.radius * 0.75) {
                                 var value15: Float;
                                 if (areaVertBot.relativeTo == null) {
                                     value15 = areaVertBot.x;
                                 } else {
                                     var relativeTo18: Entity = areaVertBot.relativeTo;
-                                    value15 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
+                                    value15 = relativeTo18.getFootX() + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
-                                flag7 = (entity.cx + entity.xr) * 24.0 < value15 + areaVertBot.widPx * 0.5 + entity.radius * 0.75;
+                                flag7 = entity.getFootX() < value15 + areaVertBot.widPx * 0.5 + entity.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -985,13 +985,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = areaVertBot.relativeTo;
-                                        value16 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
+                                        value16 = relativeTo19.getFootY() - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo20: Entity = areaVertBot.relativeTo;
-                                        value16 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertBot.y;
+                                        value16 = relativeTo20.getCenterY() + areaVertBot.y;
                                     }
                                 }
-                                flag8 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 >= value16 - areaVertBot.heiPx * 0.5 - entity.radius * 0.75;
+                                flag8 = entity.getCenterY() >= value16 - areaVertBot.heiPx * 0.5 - entity.radius * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -1002,13 +1002,13 @@ class BoilerRoom extends en.Mob {
                                 } else {
                                     if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = areaVertBot.relativeTo;
-                                        value17 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
+                                        value17 = relativeTo21.getFootY() - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo22: Entity = areaVertBot.relativeTo;
-                                        value17 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertBot.y;
+                                        value17 = relativeTo22.getCenterY() + areaVertBot.y;
                                     }
                                 }
-                                flag = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 < value17 + areaVertBot.heiPx * 0.5 + entity.radius * 0.75;
+                                flag = entity.getCenterY() < value17 + areaVertBot.heiPx * 0.5 + entity.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -1019,9 +1019,9 @@ class BoilerRoom extends en.Mob {
                     this.oneWayToDestroyCandidates.push((cast entity : en.inter.BreakableOneWay));
                 }
             }
-            this.bodyChargePositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 24.0;
+            this.bodyChargePositionY = this.getCenterY() - 24.0;
             var cd: Float = inf.charge * cast(inf.props.delay, Float);
-            this.animPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            this.animPositionY = this.getCenterY();
             this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
@@ -1062,7 +1062,7 @@ class BoilerRoom extends en.Mob {
             this.hasCCTarget = false;
             atk2.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
-            var _tween: Tween = this.tw.createMs(this.animPositionY, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
+            var _tween: Tween = this.tw.createMs(this.animPositionY, this.getCenterY(), TType.TElasticBoth, 300.0);
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
@@ -1073,7 +1073,7 @@ class BoilerRoom extends en.Mob {
             this.lockAiS(inf.lockAiAfter);
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, this.getFootX(), this.getCenterY(), null, null, null);
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
@@ -1085,7 +1085,7 @@ class BoilerRoom extends en.Mob {
         };
         atk2.dynOnAttackAnim = () -> {
             if (inf.fxId != null) {
-                var p: HParticle = this._level.fx.playEnmAnimTop(inf.fxId, (this.cx + this.xr) * 24.0, this.animPositionY, this.dir, 1.0, atk2.getCastSpeed(), null);
+                var p: HParticle = this._level.fx.playEnmAnimTop(inf.fxId, this.getFootX(), this.animPositionY, this.dir, 1.0, atk2.getCastSpeed(), null);
                 this._level.fx.attachToEntity(p, this, null, null);
             }
             return;
@@ -1116,12 +1116,12 @@ class BoilerRoom extends en.Mob {
                 }
             }
             var cd: Float = inf2.charge * cast(inf2.props.delay, Float);
-            this.bodyChargePositionX = (this.cx + this.xr) * 24.0 - this.dir * 48;
-            this.animPositionX = (this.cx + this.xr) * 24.0;
+            this.bodyChargePositionX = this.getFootX() - this.dir * 48;
+            this.animPositionX = this.getFootX();
             this.tw.createS(this.animPositionX, this.bodyChargePositionX, TType.TBurnOut, cd);
             this.bodyAnimatedX = true;
-            this.bodyChargePositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 24.0;
-            this.animPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            this.bodyChargePositionY = this.getCenterY() - 24.0;
+            this.animPositionY = this.getCenterY();
             this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
@@ -1150,10 +1150,10 @@ class BoilerRoom extends en.Mob {
                 this.animPositionX = this.get_targetSprPosX();
                 this.animPositionY = this.get_targetSprPosY();
                 var cd: Float = inf2.charge - inf2.charge * cast(inf2.props.stayDuration, Float);
-                this.bodyHitPositionX = (this.cx + this.xr) * 24.0 + this.dir * (inf2.radius * 0.75) * 24.0;
+                this.bodyHitPositionX = this.getFootX() + this.dir * (inf2.radius * 0.75) * 24.0;
                 var tweenie: Tween = this.tw.createS(this.animPositionX, this.bodyHitPositionX, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
-                this.bodyHitPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                this.bodyHitPositionY = this.getCenterY();
                 this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.animPositionX, this.animPositionY, this.bodyHitPositionX, this.bodyHitPositionY, 9109564);
@@ -1180,10 +1180,10 @@ class BoilerRoom extends en.Mob {
             if (hasColl) {
                 this._level.fx.wood(this.get_targetSprPosX(), this.get_targetSprPosY(), 100, null);
             }
-            var _tween: Tween = this.tw.createMs(this.animPositionX, (this.cx + this.xr) * 24.0, TType.TElasticBoth, 300.0);
+            var _tween: Tween = this.tw.createMs(this.animPositionX, this.getFootX(), TType.TElasticBoth, 300.0);
             var tweenieX: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedX = false; };
-            _tween = this.tw.createMs(this.animPositionY, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
+            _tween = this.tw.createMs(this.animPositionY, this.getCenterY(), TType.TElasticBoth, 300.0);
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
@@ -1199,7 +1199,7 @@ class BoilerRoom extends en.Mob {
         atk3.dynOnExecute = (inf) -> {
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, this.getFootX(), this.getCenterY(), null, null, null);
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
@@ -2428,7 +2428,7 @@ class BoilerRoom extends en.Mob {
         }
         if (!super.aiLocked() && this.moveTo != null) {
             if (this.affects[8].length <= 0 && !super.moveBlocked()) {
-                var a: Float = Math.atan2((this.moveTo.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.moveTo.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
+                var a: Float = Math.atan2((this.moveTo.cy + 0.5) * 24.0 - this.getCenterY(), (this.moveTo.cx + 0.5) * 24.0 - this.getFootX());
                 this.dx += Math.cos(a) / 4.0 * this.getMoveSpeedMul();
                 this.dy += Math.sin(a) / 4.0 * this.getMoveSpeedMul();
             }
@@ -2467,13 +2467,13 @@ class BoilerRoom extends en.Mob {
             } else {
                 runFactor = cast 1;
             }
-            var offset: tool.FPoint = new tool.FPoint((this.cx + this.xr) * 24.0 + 168.0 * (this.dx + this.bdx), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 168.0 * (this.dy + this.bdy));
+            var offset: tool.FPoint = new tool.FPoint(this.getFootX() + 168.0 * (this.dx + this.bdx), this.getCenterY() + 168.0 * (this.dy + this.bdy));
             for (i in 0...(this.tentacleCount)) {
                 tentacle = this.tentacles[i];
                 pt = tentacle.anchoredPoint;
-                if (!tentacle.cd.has("movingCD") && !tentacle.cd.has("fixedCD") || (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) > 28224.0) {
+                if (!tentacle.cd.has("movingCD") && !tentacle.cd.has("fixedCD") || (pt.x - this.getFootX()) * (pt.x - this.getFootX()) + (pt.y - this.getCenterY()) * (pt.y - this.getCenterY()) > 28224.0) {
                     tentacle.moveTo = super.chooseAnchoredPoint(5, null, offset);
-                    if (tentacle.moveTo.y < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+                    if (tentacle.moveTo.y < this.getCenterY()) {
                         tentacle.setMode(en.mob.PawMode.Ceiling);
                     } else {
                         tentacle.setMode(en.mob.PawMode.Ground);
@@ -2570,7 +2570,7 @@ class BoilerRoom extends en.Mob {
     public override function sightCheckCase(tx: Int, ty: Int, ignoreOneWay: Bool = false, ignoreSpotType: Null<Int>): Bool {
         var self = this;
         var cx: Int = this.cx;
-        var n: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+        var n: Int = Std.int(this.getCenterY() / 24.0);
         var tx2: Int = tx;
         var ty2: Int = ty;
         var levelMap: LevelMap = self.getLevelMap();

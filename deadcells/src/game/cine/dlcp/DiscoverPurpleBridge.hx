@@ -22,7 +22,7 @@ class DiscoverPurpleBridge extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(bridge, null);
             1000;
             pr.Game.ME.curLevel.viewport.slowDown(3.0);
-            pr.Game.ME.curLevel.viewport.goTo((bridge.cx + bridge.xr) * 24.0, (lever.cy + lever.yr) * 24.0, null);
+            pr.Game.ME.curLevel.viewport.goTo(bridge.getFootX(), lever.getFootY(), null);
             4000;
             pr.Game.ME.curLevel.viewport.track(this.hero, null);
             1000;

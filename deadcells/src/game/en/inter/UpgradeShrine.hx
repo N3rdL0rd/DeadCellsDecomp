@@ -479,17 +479,17 @@ class UpgradeShrine extends en.Interactive {
                 e.scaleX *= 0.96;
                 e.scaleY *= 0.94;
             }
-            e.x = (this.cx + this.xr) * 24.0;
-            e.y = (this.cy + this.yr) * 24.0 - 23.0;
+            e.x = this.getFootX();
+            e.y = this.getFootY() - 23.0;
         }
         if (this.item != null && !this.cd.hasSetS("fx", 0.06, false)) {
-            this._level.fx.upgradeShrine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 40.8, this.getColor());
+            this._level.fx.upgradeShrine(this.getFootX(), this.getFootY() - 40.8, this.getColor());
         }
     }
 
     public function breakIt(): Void {
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_scroll_breakglass, null, null, null);
-        this._level.fx.brokenGlass((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.brokenGlass(this.getFootX(), this.getCenterY());
         this.icon.set_visible(false);
         if (HUD.ME != null && HUD.ME.minimap != null) {
             HUD.ME.minimap.stopTracking(this);

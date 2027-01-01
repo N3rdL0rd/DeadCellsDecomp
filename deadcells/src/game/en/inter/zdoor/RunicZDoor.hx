@@ -214,18 +214,18 @@ class RunicZDoor extends en.inter.ZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsIndicator: HSprite = this.hsIndicator;
-        hsIndicator.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - 1.0;
-        hsIndicator.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 85.0;
+        hsIndicator.x = (this.spr != null ? this.spr.x : this.getFootX()) - 1.0;
+        hsIndicator.y = (this.spr != null ? this.spr.y : this.getFootY()) - 85.0;
         var value: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.hsIndicator.alpha = 0.8 + value;
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsFront2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        hsFront2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
         var hsDoor: HSprite = this.hsDoor;
-        hsDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27 * (this.isArrival ? -1 : 1);
-        hsDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsDoor.x = (this.spr != null ? this.spr.x : this.getFootX()) + 27 * (this.isArrival ? -1 : 1);
+        hsDoor.y = (this.spr != null ? this.spr.y : this.getFootY());
     }
 
     public override function getEntityCLIDS(): Array<Int> {

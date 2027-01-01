@@ -205,8 +205,7 @@ class BaseBow extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24 : 45);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24 : 45);
     }
 
     public function playShootAnim(): Void {

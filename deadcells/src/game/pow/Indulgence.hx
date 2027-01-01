@@ -425,11 +425,11 @@ class Indulgence extends Power {
         });
         dh.score(function(element1) {
             var trSelf = this.owner;
-            return trSelf.dir == (element1 == null ? trSelf.dir : ((trSelf.cx + trSelf.xr) * 24.0 > (element1.cx + element1.xr) * 24.0 ? -1 : 1)) ? 5.0 : 0.0;
+            return trSelf.dir == (element1 == null ? trSelf.dir : (trSelf.getFootX() > element1.getFootX() ? -1 : 1)) ? 5.0 : 0.0;
         });
         dh.score(function(element2) {
             var trSelf = this.owner;
-            return element2.dir == (trSelf == null ? element2.dir : ((element2.cx + element2.xr) * 24.0 > (trSelf.cx + trSelf.xr) * 24.0 ? -1 : 1)) ? 2.0 : 0.0;
+            return element2.dir == (trSelf == null ? element2.dir : (element2.getFootX() > trSelf.getFootX() ? -1 : 1)) ? 2.0 : 0.0;
         });
         dh.score(function(element3) return element3.isSideKick() ? -10.0 : 0.0);
         dh.score(function(element4) return element4.elite ? 10.0 : 0.0);

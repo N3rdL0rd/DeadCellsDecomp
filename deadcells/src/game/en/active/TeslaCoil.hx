@@ -31,7 +31,7 @@ class TeslaCoil extends en.active.Turret {
         super.initGfx();
         super.initSprite(Assets.gameElements, "turretCoil", 0.5, 0.5, Const.DP_ROOM_BACK, null, null, null);
         var la: level.LevelAudio = this._level.lAudio;
-        var e: Event = la.playEventAt(hxd.Res.sfx.active.active_teslaCoil_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        var e: Event = la.playEventAt(hxd.Res.sfx.active.active_teslaCoil_loop, this.getFootX(), this.getFootY(), 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
         super.setGlowColor(47871, null, null, null);
     }
@@ -274,7 +274,7 @@ class TeslaCoil extends en.active.Turret {
                         headX = super.get_headX();
                         headY = super.get_headY();
                         eCellX = e.cx + e.xr;
-                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        eCenterY = e.getCenterY();
                         if (this.item == null) {
                             itemData3 = null;
                         } else {
@@ -355,7 +355,7 @@ class TeslaCoil extends en.active.Turret {
                             itemData4 = (item7._itemData);
                         }
                         fx2.lightningBolt(headX, headY, eCellX * 24.0, eCenterY, 0.2, cast(propsColor, Int), cast(itemData4.props.color, Int), null, null, null);
-                        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_teslaCoil_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_teslaCoil_release, this.getFootX(), this.getFootY(), null, null, null);
                         if (this.item == null) {
                             itemData5 = null;
                         } else {
@@ -628,8 +628,8 @@ class TeslaCoil extends en.active.Turret {
                     spr2.setEmptyTexture();
                 }
                 var level2: pr.Level = this._level;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 if (this.item == null) {
                     itemData = null;
                 } else {
@@ -653,12 +653,12 @@ class TeslaCoil extends en.active.Turret {
                 var randomX: Float = (24.0 + Math.random() * (rangeCasePx - 24.0)) * (Std.random(2) * 2 - 1);
                 var rangeCasePx2: Int = this.rangeCase * 24;
                 var randomY: Float = 24.0 + Math.random() * (rangeCasePx2 - 24.0);
-                if (super.sightCheckCase(Std.int(((this.cx + this.xr) * 24.0 + randomX) / 24.0), Std.int(((this.cy + this.yr) * 24.0 - randomY) / 24.0), false, null)) {
+                if (super.sightCheckCase(Std.int((this.getFootX() + randomX) / 24.0), Std.int((this.getFootY() - randomY) / 24.0), false, null)) {
                     var fx2: Fx = this._level.fx;
                     var headX: Float = super.get_headX();
                     var headY: Float = super.get_headY();
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var yPx: Float = (this.cy + this.yr) * 24.0;
+                    var xPx: Float = this.getFootX();
+                    var yPx: Float = this.getFootY();
                     if (this.item == null) {
                         itemData3 = null;
                     } else {

@@ -70,10 +70,9 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.viewport.cancelSlowDown();
         pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 0);
         var curLevelViewport4: Viewport = pr.Game.ME.curLevel.viewport;
-        var hero3: en.Hero = this.hero;
         var hero2: en.Hero = this.hero;
-        curLevelViewport4.x = curLevelViewport4.tx = (hero3.cx + hero3.xr) * 24.0 + 75.0;
-        curLevelViewport4.y = curLevelViewport4.ty = ((hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5) - 50.0;
+        curLevelViewport4.x = curLevelViewport4.tx = this.hero.getFootX() + 75.0;
+        curLevelViewport4.y = curLevelViewport4.ty = hero2.getCenterY() - 50.0;
         curLevelViewport4.dx = curLevelViewport4.dy = 0.0;
         curLevelViewport4.updateRealPos();
         curLevelViewport4.oldRealX = curLevelViewport4.realX;
@@ -138,7 +137,7 @@ class MeetCollectorEnd extends GameCinematic {
             @:step {
                 var cureMachineFocusTop: en.FocusEntity = this.cureMachine.focusTop;
                 var cureMachineFocusTop2: en.FocusEntity = this.cureMachine.focusTop;
-                pr.Game.ME.curLevel.viewport.goTo((cureMachineFocusTop.cx + cureMachineFocusTop.xr) * 24.0, (cureMachineFocusTop2.cy + cureMachineFocusTop2.yr) * 24.0 - cureMachineFocusTop2.hei * 0.5, null);
+                pr.Game.ME.curLevel.viewport.goTo(cureMachineFocusTop.getFootX(), cureMachineFocusTop2.getCenterY(), null);
             };
             400;
             @:step {
@@ -150,8 +149,8 @@ class MeetCollectorEnd extends GameCinematic {
                 var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
                 var cureMachineFocusTop: en.FocusEntity = this.cureMachine.focusTop;
                 var cureMachineFocusTop2: en.FocusEntity = this.cureMachine.focusTop;
-                curLevelViewport.x = curLevelViewport.tx = (cureMachineFocusTop.cx + cureMachineFocusTop.xr) * 24.0;
-                curLevelViewport.y = curLevelViewport.ty = (cureMachineFocusTop2.cy + cureMachineFocusTop2.yr) * 24.0 - (cureMachineFocusTop2.hei * 0.5);
+                curLevelViewport.x = curLevelViewport.tx = cureMachineFocusTop.getFootX();
+                curLevelViewport.y = curLevelViewport.ty = cureMachineFocusTop2.getFootY() - (cureMachineFocusTop2.hei * 0.5);
                 curLevelViewport.dx = curLevelViewport.dy = 0.0;
                 curLevelViewport.updateRealPos();
                 curLevelViewport.oldRealX = curLevelViewport.realX;
@@ -161,8 +160,7 @@ class MeetCollectorEnd extends GameCinematic {
             @:step {
                 var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
                 var viewportX: Float = pr.Game.ME.curLevel.viewport.x;
-                var cureMachineFocusBot: en.FocusEntity = this.cureMachine.focusBot;
-                var cureMachineFocusBotCenterY: Float = (cureMachineFocusBot.cy + cureMachineFocusBot.yr) * 24.0 - cureMachineFocusBot.hei * 0.5;
+                var cureMachineFocusBotCenterY: Float = this.cureMachine.focusBot.getCenterY();
                 curLevelViewport.tw.createMs(curLevelViewport.realX, viewportX, 3000);
                 curLevelViewport.tw.createMs(curLevelViewport.realY, cureMachineFocusBotCenterY, 3000);
                 curLevelViewport.cd.setF("linearMovement", 3.0 * curLevelViewport.cd.baseFps, true, null);
@@ -177,7 +175,7 @@ class MeetCollectorEnd extends GameCinematic {
             @:step {
                 var arg0Hero: en.Hero = this.hero;
                 var arg0Hero2: en.Hero = this.hero;
-                pr.Game.ME.curLevel.viewport.goTo((arg0Hero.cx + arg0Hero.xr) * 24.0 + 100.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 50.0, null);
+                pr.Game.ME.curLevel.viewport.goTo(arg0Hero.getFootX() + 100.0, arg0Hero2.getCenterY() - 50.0, null);
             };
             this.collector.lookAt(this.hero);
             2500;
@@ -242,7 +240,7 @@ class MeetCollectorEnd extends GameCinematic {
                     if (lockHole == en.inter.CMState.EmptyBigTank) {
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, arg0CureMachine.getFootX(), arg0CureMachine.getCenterY(), null, null, null);
                     } else {
                         if (lockHole == en.inter.CMState.EmptyLittleTank) {
                             arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
@@ -275,7 +273,7 @@ class MeetCollectorEnd extends GameCinematic {
                     if (lockHole == en.inter.CMState.EmptyBigTank) {
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, arg0CureMachine.getFootX(), arg0CureMachine.getCenterY(), null, null, null);
                     } else {
                         if (lockHole == en.inter.CMState.EmptyLittleTank) {
                             arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
@@ -297,9 +295,7 @@ class MeetCollectorEnd extends GameCinematic {
                 }
             };
             @:step {
-                var cureMachineFocusHole: en.FocusEntity = this.cureMachine.focusHole;
-                var cureMachineFocusHole2: en.FocusEntity = this.cureMachine.focusHole;
-                pr.Game.ME.curLevel.viewport.goTo((cureMachineFocusHole.cx + cureMachineFocusHole.xr) * 24.0, (cureMachineFocusHole2.cy + cureMachineFocusHole2.yr) * 24.0 - cureMachineFocusHole2.hei * 0.5, null);
+                pr.Game.ME.curLevel.viewport.goTo(this.cureMachine.focusHole.getFootX(), this.cureMachine.focusHole.getCenterY(), null);
             };
             pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 1000);
             pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 4.0);
@@ -337,7 +333,7 @@ class MeetCollectorEnd extends GameCinematic {
             @:step {
                 var arg0Collector: en.inter.npc.Collector = this.collector;
                 var arg0Collector2: en.inter.npc.Collector = this.collector;
-                pr.Game.ME.curLevel.viewport.goTo((arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0 - arg0Collector2.hei * 0.5, null);
+                pr.Game.ME.curLevel.viewport.goTo(arg0Collector.getFootX(), arg0Collector2.getCenterY(), null);
             };
             @:step {
                 var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
@@ -350,7 +346,7 @@ class MeetCollectorEnd extends GameCinematic {
                     if (lockHole == en.inter.CMState.EmptyBigTank) {
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, arg0CureMachine.getFootX(), arg0CureMachine.getCenterY(), null, null, null);
                     } else {
                         if (lockHole == en.inter.CMState.EmptyLittleTank) {
                             arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
@@ -385,7 +381,7 @@ class MeetCollectorEnd extends GameCinematic {
                     if (lockHole == en.inter.CMState.EmptyBigTank) {
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, arg0CureMachine.getFootX(), arg0CureMachine.getCenterY(), null, null, null);
                     } else {
                         if (lockHole == en.inter.CMState.EmptyLittleTank) {
                             arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
@@ -431,7 +427,7 @@ class MeetCollectorEnd extends GameCinematic {
                     if (lockHole == en.inter.CMState.EmptyBigTank) {
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, arg0CureMachine.getFootX(), arg0CureMachine.getCenterY(), null, null, null);
                     } else {
                         if (lockHole == en.inter.CMState.EmptyLittleTank) {
                             arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
@@ -461,9 +457,7 @@ class MeetCollectorEnd extends GameCinematic {
             @:step {
                 var potionAudio = pr.Game.ME.curLevel.lAudio;
                 var potionSound = hxd.Res.sfx.cine.rtc_collector_potion_loop;
-                var potionA = this.collector;
-                var potionB = this.collector;
-                potionAudio.playEventAt(potionSound, (potionA.cx + potionA.xr) * 24.0, (potionB.cy + potionB.yr) * 24.0 - potionB.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
+                potionAudio.playEventAt(potionSound, this.collector.getFootX(), this.collector.getCenterY(), null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
             };
             this.collector.spr.get_anim().play("npcCollectorTake", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("anim"));
             end("anim");
@@ -478,7 +472,7 @@ class MeetCollectorEnd extends GameCinematic {
                     if (lockHole == en.inter.CMState.EmptyBigTank) {
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
                         arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, arg0CureMachine.getFootX(), arg0CureMachine.getCenterY(), null, null, null);
                     } else {
                         if (lockHole == en.inter.CMState.EmptyLittleTank) {
                             arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
@@ -505,7 +499,7 @@ class MeetCollectorEnd extends GameCinematic {
             @:step {
                 var arg0Hero: en.Hero = this.hero;
                 var arg0Hero2: en.Hero = this.hero;
-                pr.Game.ME.curLevel.viewport.goTo((arg0Hero.cx + arg0Hero.xr) * 24.0 + 75.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 50.0, null);
+                pr.Game.ME.curLevel.viewport.goTo(arg0Hero.getFootX() + 75.0, arg0Hero2.getCenterY() - 50.0, null);
             };
             500;
             this.collector.say(Lang.t._("Seulement... J’ai déjà écumé chaque recoin de l’île, plongé mes mains dans les entrailles des morts..."), null, null, null);
@@ -545,9 +539,9 @@ class MeetCollectorEnd extends GameCinematic {
             300 >> @:step {
                 var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
                 var loadCache: hxd.res.Sound = hxd.Res.sfx.cine.rtc_collector_fall;
-                var arg0Collector: en.inter.npc.Collector = (this).collector;
-                var arg0Collector2: en.inter.npc.Collector = (this).collector;
-                curLevelLAudio.playEventAt(loadCache, (arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0, null, null, null);
+                var arg0Collector: en.inter.npc.Collector = this.collector;
+                var arg0Collector2: en.inter.npc.Collector = this.collector;
+                curLevelLAudio.playEventAt(loadCache, arg0Collector.getFootX(), arg0Collector2.getFootY(), null, null, null);
             };
             1500;
             pr.Game.ME.curLevel.viewport.stopTracking();
@@ -604,16 +598,14 @@ class MeetCollectorEnd extends GameCinematic {
             var collector5: en.inter.npc.Collector;
             var collector6: en.inter.npc.Collector;
             if ((!anim.destroyed && anim.stack.length > 0) && (anim.stack[0].group == "npcCollectorIdlePotion")) {
-                var collector3: en.inter.npc.Collector = this.collector;
-                var collector2: en.inter.npc.Collector = this.collector;
-                p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (collector3.cx + collector3.xr) * 24.0 + this.collector.dir * 35, (collector2.cy + collector2.yr) * 24.0 - collector2.hei * 0.5 + 30.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
+                p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", this.collector.getFootX() + this.collector.dir * 35, this.collector.getCenterY() + 30.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
                 p.rotation = Math.random() * 6.28;
             } else {
                 anim2 = this.collector.spr.get_anim();
                 if ((!anim2.destroyed && anim2.stack.length > 0) && (anim2.stack[0].group == "npcCollectorIdlePotionUp")) {
                     collector = this.collector;
                     collector4 = this.collector;
-                    p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (collector.cx + collector.xr) * 24.0 + this.collector.dir * 45, (collector4.cy + collector4.yr) * 24.0 - collector4.hei * 0.5, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
+                    p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", collector.getFootX() + this.collector.dir * 45, collector4.getCenterY(), Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
                     p.rotation = Math.random() * 6.28;
                 } else {
                     anim3 = this.collector.spr.get_anim();
@@ -621,7 +613,7 @@ class MeetCollectorEnd extends GameCinematic {
                         if (anim3.stack[0].group == "npcCollectorFallIdle") {
                             collector5 = this.collector;
                             collector6 = this.collector;
-                            p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (collector5.cx + collector5.xr) * 24.0 + this.collector.dir * 52, (collector6.cy + collector6.yr) * 24.0 - collector6.hei * 0.5 + 50.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
+                            p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", collector5.getFootX() + this.collector.dir * 52, collector6.getCenterY() + 50.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
                             p.rotation = Math.random() * 6.28;
                         }
                     }

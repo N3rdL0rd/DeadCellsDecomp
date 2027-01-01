@@ -27,7 +27,7 @@ class ShovelSleep extends GameCinematic {
                     dir = hero.dir;
                 } else {
                     var heroCellX: Float = hero.cx + hero.xr;
-                    dir = ((campFire.cx + campFire.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+                    dir = (campFire.getFootX() < heroCellX * 24.0 ? -1 : 1);
                 }
                 hero.dir = dir;
                 this.cm.signal("continue");

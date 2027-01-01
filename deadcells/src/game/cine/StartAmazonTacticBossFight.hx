@@ -46,9 +46,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
             this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
             this.servanteSurvival.setPosCase(hero.getRoom().x + spot.cx, hero.getRoom().y + spot.cy, null, null);
             this.servanteSurvival.lookAt(hero);
-            var servanteSurvival5: en.mob.AmazonSurvival = this.servanteSurvival;
-            var servanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-            pr.Game.ME.curLevel.fx.smokeBomb((servanteSurvival5.cx + servanteSurvival5.xr) * 24.0, (servanteSurvival2.cy + servanteSurvival2.yr) * 24.0 - servanteSurvival2.hei * 0.5, 72.0, 16777215, null, null);
+            pr.Game.ME.curLevel.fx.smokeBomb(this.servanteSurvival.getFootX(), this.servanteSurvival.getCenterY(), 72.0, 16777215, null, null);
             this.servanteSurvival.interruptSkills();
             this.servanteSurvival.cleanDOT();
             this.servanteSurvival.cd.unset("noChaseTpAway");
@@ -61,7 +59,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.setAffectS(5, 99999.0);
         servante.teleJump.interrupt();
         servante.setPosCase(hero.getRoom().x + spotTac.cx, hero.getRoom().y + spotTac.cy, null, null);
-        pr.Game.ME.curLevel.fx.smokeBomb((servante.cx + servante.xr) * 24.0, (servante.cy + servante.yr) * 24.0 - servante.hei * 0.5, 72.0, 16777215, null, null);
+        pr.Game.ME.curLevel.fx.smokeBomb(servante.getFootX(), servante.getCenterY(), 72.0, 16777215, null, null);
         servante.interruptSkills();
         servante.cleanDOT();
         servante.cd.unset("noChaseTpAway");
@@ -165,17 +163,17 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 @:step {
                     var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
                     var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-                    pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, (arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, null, null, null);
+                    pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, arg0ServanteSurvival.getFootX(), arg0ServanteSurvival2.getCenterY(), null, null, null);
                 };
                 @:step {
                     var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
                     var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-                    pr.Game.ME.curLevel.fx.radiusExplosion((arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0 + 60.0 * this.servanteSurvival.dir, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0, 3.5, 16776960, 0.7);
+                    pr.Game.ME.curLevel.fx.radiusExplosion(arg0ServanteSurvival.getFootX() + 60.0 * this.servanteSurvival.dir, arg0ServanteSurvival2.getFootY(), 3.5, 16776960, 0.7);
                 };
                 @:step {
                     var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
                     var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-                    pr.Game.ME.curLevel.fx.dispLine((arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, (this.servanteSurvival.dir == 1 ? 0.85 : 2.29), 96.0);
+                    pr.Game.ME.curLevel.fx.dispLine(arg0ServanteSurvival.getFootX(), arg0ServanteSurvival2.getCenterY(), (this.servanteSurvival.dir == 1 ? 0.85 : 2.29), 96.0);
                 };
                 pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
             }

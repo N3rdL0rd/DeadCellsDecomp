@@ -69,15 +69,15 @@ class Samurai extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
-        var baseX: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
-        var endX: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
-        this._level.fx.tailLineFree(baseX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, endX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 56831, 1.0, 1.0, 0.5);
+        var baseX: Float = this.getFootX() + this.dir * 4 * 24;
+        var endX: Float = this.getFootX() + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
+        this._level.fx.tailLineFree(baseX, this.getCenterY(), endX, this.getCenterY(), 56831, 1.0, 1.0, 0.5);
         return;
         };
         atk.dynOnAnnounce = function(): Void {
-        var baseX: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
-        var endX: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
-        this._level.fx.tailLineFree(baseX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, endX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16768256, 1.0, 1.0, 0.5);
+        var baseX: Float = this.getFootX() + this.dir * 4 * 24;
+        var endX: Float = this.getFootX() + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
+        this._level.fx.tailLineFree(baseX, this.getCenterY(), endX, this.getCenterY(), 16768256, 1.0, 1.0, 0.5);
         };
         atk.dynOnAttackAnim = () -> {
         this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
@@ -142,7 +142,7 @@ class Samurai extends en.Mob {
         }
         var oldX: Int = this.cx;
         this.setPosCase(x, this.cy, null, null);
-        this._level.fx.tailLineFree((oldX + this.dir * 2 + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + this.dir * 2 * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14483456, 1.0, 2.0, 1.0);
+        this._level.fx.tailLineFree((oldX + this.dir * 2 + 0.5) * 24.0, this.getCenterY(), this.getFootX() + this.dir * 2 * 24, this.getCenterY(), 14483456, 1.0, 2.0, 1.0);
         if (res != HitResult.Block && res != HitResult.Partial) {
             var dx: Float = this.dir * 0.4;
             if (this.life > 0 && !this.destroyed) {
@@ -177,7 +177,7 @@ class Samurai extends en.Mob {
         var flag15: Bool;
         if (followUp != null) {
             var aTarget: Entity = this.aTarget;
-            flag15 = (aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) != this.dir;
+            flag15 = (aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1)) != this.dir;
         } else {
             flag15 = false;
         }
@@ -224,7 +224,7 @@ class Samurai extends en.Mob {
                     }
                     for (b in this._level.getEntities(en.Bullet)) {
                         var inRange: Bool;
-                        if (b.dir == ((b.cx + b.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1)) {
+                        if (b.dir == (b.getFootX() > this.getFootX() ? -1 : 1)) {
                             var dx: Float = b.cx + b.xr - (this.cx + this.xr);
                             inRange = (dx < 0.0 ? -dx : dx) <= this.stanceInf.radius;
                         } else {
@@ -243,7 +243,7 @@ class Samurai extends en.Mob {
                                     chargingSkill.interrupt();
                                 }
                                 this.bulletProtec = b;
-                                var dirToBullet: Int = (b == null ? this.dir : ((this.cx + this.xr) * 24.0 > (b.cx + b.xr) * 24.0 ? -1 : 1));
+                                var dirToBullet: Int = (b == null ? this.dir : (this.getFootX() > b.getFootX() ? -1 : 1));
                                 this.dir = dirToBullet;
                                 this.spr.get_anim().stopWithStateAnims();
                                 super.setAffectS(6, this.stanceInf.coolDown);
@@ -259,7 +259,7 @@ class Samurai extends en.Mob {
             if (this.affects[8].length <= 0) {
                 var bulletProtec: en.Bullet;
                 bulletProtec = this.bulletProtec;
-                var dirToBullet2: Int = (bulletProtec == null ? this.dir : ((this.cx + this.xr) * 24.0 > (bulletProtec.cx + bulletProtec.xr) * 24.0 ? -1 : 1));
+                var dirToBullet2: Int = (bulletProtec == null ? this.dir : (this.getFootX() > bulletProtec.getFootX() ? -1 : 1));
                 this.dir = dirToBullet2;
             }
         }
@@ -314,7 +314,7 @@ class Samurai extends en.Mob {
                         super.bump(dx, 0.0, true);
                     }
                 }
-                this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
+                this._level.fx.hitLines(this.getFootX(), this.getCenterY(), this.dir, 16777215, null);
             }
         }
     }
@@ -331,7 +331,7 @@ class Samurai extends en.Mob {
         var flag: Bool;
         if (k == "turnAround" && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            var dir: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (aTarget2 == null ? this.dir : (aTarget2.getFootX() < this.getFootX() ? -1 : 1));
             flag = dir == -this.dir;
         } else {
             flag = false;

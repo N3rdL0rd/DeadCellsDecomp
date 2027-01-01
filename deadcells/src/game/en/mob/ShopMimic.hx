@@ -362,7 +362,7 @@ class ShopMimic extends en.Mob {
         };
         this.melee.dynOnAttackAnim = function() {
             var currentGroup2: LibGroup;
-            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.meleeInf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.melee.getCastSpeed());
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.meleeInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.melee.getCastSpeed());
             var play: AnimManager = this.spr.get_anim().play(this.meleeInf.execAnim, null, null);
             var meleeInfLockAiAfter: Float = this.meleeInf.lockAiAfter;
             if (!play.destroyed && play.stack.length > 0) {
@@ -394,18 +394,18 @@ class ShopMimic extends en.Mob {
                                 value = arg0MeleeArea.x;
                             } else {
                                 var relativeTo2: Entity = arg0MeleeArea.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
+                                value = relativeTo2.getFootX() + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
                             }
                             var team2: Bool;
-                            if (value >= (o.cx + o.xr) * 24.0 - o.radius - arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= o.getFootX() - o.radius - arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (arg0MeleeArea.relativeTo == null) {
                                     value2 = arg0MeleeArea.x;
                                 } else {
                                     var relativeTo3: Entity = arg0MeleeArea.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
                                 }
-                                team2 = value2 < (o.cx + o.xr) * 24.0 + o.radius + arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                team2 = value2 < o.getFootX() + o.radius + arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 team2 = false;
                             }
@@ -417,13 +417,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MeleeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = arg0MeleeArea.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
+                                        value3 = relativeTo4.getFootY() - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
                                     } else {
                                         var relativeTo5: Entity = arg0MeleeArea.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + arg0MeleeArea.y;
+                                        value3 = relativeTo5.getCenterY() + arg0MeleeArea.y;
                                     }
                                 }
-                                flag = value3 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value3 >= o.getCenterY() - o.hei * 0.5 - arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -434,13 +434,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MeleeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = arg0MeleeArea.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
+                                        value4 = relativeTo6.getFootY() - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
                                     } else {
                                         var relativeTo7: Entity = arg0MeleeArea.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + arg0MeleeArea.y;
+                                        value4 = relativeTo7.getCenterY() + arg0MeleeArea.y;
                                     }
                                 }
-                                currentGroup2 = value4 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                currentGroup2 = value4 < o.getCenterY() + o.hei * 0.5 + arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 currentGroup2 = false;
                             }
@@ -450,18 +450,18 @@ class ShopMimic extends en.Mob {
                                 value5 = arg0MeleeArea.x;
                             } else {
                                 var relativeTo8: Entity = arg0MeleeArea.relativeTo;
-                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
+                                value5 = relativeTo8.getFootX() + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value5 >= (o.cx + o.xr) * 24.0 - o.radius - arg0MeleeArea.widPx * 0.5) {
+                            if (value5 >= o.getFootX() - o.radius - arg0MeleeArea.widPx * 0.5) {
                                 var value6: Float;
                                 if (arg0MeleeArea.relativeTo == null) {
                                     value6 = arg0MeleeArea.x;
                                 } else {
                                     var relativeTo9: Entity = arg0MeleeArea.relativeTo;
-                                    value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
+                                    value6 = relativeTo9.getFootX() + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
                                 }
-                                flag2 = value6 < (o.cx + o.xr) * 24.0 + o.radius + arg0MeleeArea.widPx * 0.5;
+                                flag2 = value6 < o.getFootX() + o.radius + arg0MeleeArea.widPx * 0.5;
                             } else {
                                 flag2 = false;
                             }
@@ -473,13 +473,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MeleeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = arg0MeleeArea.relativeTo;
-                                        value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
+                                        value7 = relativeTo10.getFootY() - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
                                     } else {
                                         var relativeTo11: Entity = arg0MeleeArea.relativeTo;
-                                        value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + arg0MeleeArea.y;
+                                        value7 = relativeTo11.getCenterY() + arg0MeleeArea.y;
                                     }
                                 }
-                                flag3 = value7 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0MeleeArea.heiPx * 0.5;
+                                flag3 = value7 >= o.getCenterY() - o.hei * 0.5 - arg0MeleeArea.heiPx * 0.5;
                             } else {
                                 flag3 = false;
                             }
@@ -490,13 +490,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MeleeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = arg0MeleeArea.relativeTo;
-                                        value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
+                                        value8 = relativeTo12.getFootY() - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
                                     } else {
                                         var relativeTo13: Entity = arg0MeleeArea.relativeTo;
-                                        value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + arg0MeleeArea.y;
+                                        value8 = relativeTo13.getCenterY() + arg0MeleeArea.y;
                                     }
                                 }
-                                currentGroup2 = value8 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0MeleeArea.heiPx * 0.5;
+                                currentGroup2 = value8 < o.getCenterY() + o.hei * 0.5 + arg0MeleeArea.heiPx * 0.5;
                             } else {
                                 currentGroup2 = false;
                             }
@@ -508,7 +508,7 @@ class ShopMimic extends en.Mob {
                                 value9 = arg0MeleeArea.x;
                             } else {
                                 var relativeTo14: Entity = arg0MeleeArea.relativeTo;
-                                value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
+                                value9 = relativeTo14.getFootX() + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
                             }
                             var value10: Float;
                             if (arg0MeleeArea.relativeTo == null) {
@@ -516,14 +516,14 @@ class ShopMimic extends en.Mob {
                             } else {
                                 if (arg0MeleeArea.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = arg0MeleeArea.relativeTo;
-                                    value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
+                                    value10 = relativeTo15.getFootY() - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
                                 } else {
                                     var relativeTo16: Entity = arg0MeleeArea.relativeTo;
-                                    value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0MeleeArea.y;
+                                    value10 = relativeTo16.getCenterY() + arg0MeleeArea.y;
                                 }
                             }
-                            var oX: Float = (o.cx + o.xr) * 24.0;
-                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            var oX: Float = o.getFootX();
+                            var oCenterY: Float = o.getCenterY();
                             currentGroup2 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
@@ -531,18 +531,18 @@ class ShopMimic extends en.Mob {
                                 value13 = arg0MeleeArea.x;
                             } else {
                                 var relativeTo17: Entity = arg0MeleeArea.relativeTo;
-                                value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
+                                value13 = relativeTo17.getFootX() + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if ((o.cx + o.xr) * 24.0 >= value13 - arg0MeleeArea.widPx * 0.5 - o.radius * 0.75) {
+                            if (o.getFootX() >= value13 - arg0MeleeArea.widPx * 0.5 - o.radius * 0.75) {
                                 var value14: Float;
                                 if (arg0MeleeArea.relativeTo == null) {
                                     value14 = arg0MeleeArea.x;
                                 } else {
                                     var relativeTo18: Entity = arg0MeleeArea.relativeTo;
-                                    value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
+                                    value14 = relativeTo18.getFootX() + arg0MeleeArea.x * arg0MeleeArea.relativeTo.dir;
                                 }
-                                flag4 = (o.cx + o.xr) * 24.0 < value14 + arg0MeleeArea.widPx * 0.5 + o.radius * 0.75;
+                                flag4 = o.getFootX() < value14 + arg0MeleeArea.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -554,13 +554,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MeleeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = arg0MeleeArea.relativeTo;
-                                        value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
+                                        value15 = relativeTo19.getFootY() - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
                                     } else {
                                         var relativeTo20: Entity = arg0MeleeArea.relativeTo;
-                                        value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + arg0MeleeArea.y;
+                                        value15 = relativeTo20.getCenterY() + arg0MeleeArea.y;
                                     }
                                 }
-                                flag5 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value15 - arg0MeleeArea.heiPx * 0.5 - o.radius * 0.75;
+                                flag5 = o.getCenterY() >= value15 - arg0MeleeArea.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -571,13 +571,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MeleeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = arg0MeleeArea.relativeTo;
-                                        value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
+                                        value16 = relativeTo21.getFootY() - arg0MeleeArea.relativeTo.hei * 0.5 + arg0MeleeArea.y;
                                     } else {
                                         var relativeTo22: Entity = arg0MeleeArea.relativeTo;
-                                        value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + arg0MeleeArea.y;
+                                        value16 = relativeTo22.getCenterY() + arg0MeleeArea.y;
                                     }
                                 }
-                                currentGroup2 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value16 + arg0MeleeArea.heiPx * 0.5 + o.radius * 0.75;
+                                currentGroup2 = o.getCenterY() < value16 + arg0MeleeArea.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 currentGroup2 = false;
                             }
@@ -615,7 +615,7 @@ class ShopMimic extends en.Mob {
             this.midRange.playChargeSfx(null, null);
         };
         this.midRange.dynOnAttackAnim = function() {
-            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.midRangeInf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.midRange.getCastSpeed());
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.midRangeInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.midRange.getCastSpeed());
             this.spr.get_anim().play(this.midRangeInf.execAnim, null, null);
             this.midRange.playReleaseSfx(null, null);
         };
@@ -642,18 +642,18 @@ class ShopMimic extends en.Mob {
                                 value = arg0MidRangeArea.x;
                             } else {
                                 var relativeTo2: Entity = arg0MidRangeArea.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
+                                value = relativeTo2.getFootX() + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
                             }
                             var team2: Bool;
-                            if (value >= (o.cx + o.xr) * 24.0 - o.radius - arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= o.getFootX() - o.radius - arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (arg0MidRangeArea.relativeTo == null) {
                                     value2 = arg0MidRangeArea.x;
                                 } else {
                                     var relativeTo3: Entity = arg0MidRangeArea.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
                                 }
-                                team2 = value2 < (o.cx + o.xr) * 24.0 + o.radius + arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                team2 = value2 < o.getFootX() + o.radius + arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 team2 = false;
                             }
@@ -665,13 +665,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MidRangeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = arg0MidRangeArea.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
+                                        value3 = relativeTo4.getFootY() - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
                                     } else {
                                         var relativeTo5: Entity = arg0MidRangeArea.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + arg0MidRangeArea.y;
+                                        value3 = relativeTo5.getCenterY() + arg0MidRangeArea.y;
                                     }
                                 }
-                                flag = value3 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value3 >= o.getCenterY() - o.hei * 0.5 - arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -682,13 +682,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MidRangeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = arg0MidRangeArea.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
+                                        value4 = relativeTo6.getFootY() - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
                                     } else {
                                         var relativeTo7: Entity = arg0MidRangeArea.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + arg0MidRangeArea.y;
+                                        value4 = relativeTo7.getCenterY() + arg0MidRangeArea.y;
                                     }
                                 }
-                                objectMap = value4 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                objectMap = value4 < o.getCenterY() + o.hei * 0.5 + arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 objectMap = false;
                             }
@@ -698,18 +698,18 @@ class ShopMimic extends en.Mob {
                                 value5 = arg0MidRangeArea.x;
                             } else {
                                 var relativeTo8: Entity = arg0MidRangeArea.relativeTo;
-                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
+                                value5 = relativeTo8.getFootX() + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value5 >= (o.cx + o.xr) * 24.0 - o.radius - arg0MidRangeArea.widPx * 0.5) {
+                            if (value5 >= o.getFootX() - o.radius - arg0MidRangeArea.widPx * 0.5) {
                                 var value6: Float;
                                 if (arg0MidRangeArea.relativeTo == null) {
                                     value6 = arg0MidRangeArea.x;
                                 } else {
                                     var relativeTo9: Entity = arg0MidRangeArea.relativeTo;
-                                    value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
+                                    value6 = relativeTo9.getFootX() + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
                                 }
-                                flag2 = value6 < (o.cx + o.xr) * 24.0 + o.radius + arg0MidRangeArea.widPx * 0.5;
+                                flag2 = value6 < o.getFootX() + o.radius + arg0MidRangeArea.widPx * 0.5;
                             } else {
                                 flag2 = false;
                             }
@@ -721,13 +721,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MidRangeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = arg0MidRangeArea.relativeTo;
-                                        value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
+                                        value7 = relativeTo10.getFootY() - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
                                     } else {
                                         var relativeTo11: Entity = arg0MidRangeArea.relativeTo;
-                                        value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + arg0MidRangeArea.y;
+                                        value7 = relativeTo11.getCenterY() + arg0MidRangeArea.y;
                                     }
                                 }
-                                flag3 = value7 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0MidRangeArea.heiPx * 0.5;
+                                flag3 = value7 >= o.getCenterY() - o.hei * 0.5 - arg0MidRangeArea.heiPx * 0.5;
                             } else {
                                 flag3 = false;
                             }
@@ -738,13 +738,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MidRangeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = arg0MidRangeArea.relativeTo;
-                                        value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
+                                        value8 = relativeTo12.getFootY() - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
                                     } else {
                                         var relativeTo13: Entity = arg0MidRangeArea.relativeTo;
-                                        value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + arg0MidRangeArea.y;
+                                        value8 = relativeTo13.getCenterY() + arg0MidRangeArea.y;
                                     }
                                 }
-                                objectMap = value8 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0MidRangeArea.heiPx * 0.5;
+                                objectMap = value8 < o.getCenterY() + o.hei * 0.5 + arg0MidRangeArea.heiPx * 0.5;
                             } else {
                                 objectMap = false;
                             }
@@ -756,7 +756,7 @@ class ShopMimic extends en.Mob {
                                 value9 = arg0MidRangeArea.x;
                             } else {
                                 var relativeTo14: Entity = arg0MidRangeArea.relativeTo;
-                                value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
+                                value9 = relativeTo14.getFootX() + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
                             }
                             var value10: Float;
                             if (arg0MidRangeArea.relativeTo == null) {
@@ -764,14 +764,14 @@ class ShopMimic extends en.Mob {
                             } else {
                                 if (arg0MidRangeArea.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = arg0MidRangeArea.relativeTo;
-                                    value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
+                                    value10 = relativeTo15.getFootY() - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
                                 } else {
                                     var relativeTo16: Entity = arg0MidRangeArea.relativeTo;
-                                    value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0MidRangeArea.y;
+                                    value10 = relativeTo16.getCenterY() + arg0MidRangeArea.y;
                                 }
                             }
-                            var oX: Float = (o.cx + o.xr) * 24.0;
-                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            var oX: Float = o.getFootX();
+                            var oCenterY: Float = o.getCenterY();
                             objectMap = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
@@ -779,18 +779,18 @@ class ShopMimic extends en.Mob {
                                 value13 = arg0MidRangeArea.x;
                             } else {
                                 var relativeTo17: Entity = arg0MidRangeArea.relativeTo;
-                                value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
+                                value13 = relativeTo17.getFootX() + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if ((o.cx + o.xr) * 24.0 >= value13 - arg0MidRangeArea.widPx * 0.5 - o.radius * 0.75) {
+                            if (o.getFootX() >= value13 - arg0MidRangeArea.widPx * 0.5 - o.radius * 0.75) {
                                 var value14: Float;
                                 if (arg0MidRangeArea.relativeTo == null) {
                                     value14 = arg0MidRangeArea.x;
                                 } else {
                                     var relativeTo18: Entity = arg0MidRangeArea.relativeTo;
-                                    value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
+                                    value14 = relativeTo18.getFootX() + arg0MidRangeArea.x * arg0MidRangeArea.relativeTo.dir;
                                 }
-                                flag4 = (o.cx + o.xr) * 24.0 < value14 + arg0MidRangeArea.widPx * 0.5 + o.radius * 0.75;
+                                flag4 = o.getFootX() < value14 + arg0MidRangeArea.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -802,13 +802,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MidRangeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = arg0MidRangeArea.relativeTo;
-                                        value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
+                                        value15 = relativeTo19.getFootY() - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
                                     } else {
                                         var relativeTo20: Entity = arg0MidRangeArea.relativeTo;
-                                        value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + arg0MidRangeArea.y;
+                                        value15 = relativeTo20.getCenterY() + arg0MidRangeArea.y;
                                     }
                                 }
-                                flag5 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value15 - arg0MidRangeArea.heiPx * 0.5 - o.radius * 0.75;
+                                flag5 = o.getCenterY() >= value15 - arg0MidRangeArea.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -819,13 +819,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0MidRangeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = arg0MidRangeArea.relativeTo;
-                                        value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
+                                        value16 = relativeTo21.getFootY() - arg0MidRangeArea.relativeTo.hei * 0.5 + arg0MidRangeArea.y;
                                     } else {
                                         var relativeTo22: Entity = arg0MidRangeArea.relativeTo;
-                                        value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + arg0MidRangeArea.y;
+                                        value16 = relativeTo22.getCenterY() + arg0MidRangeArea.y;
                                     }
                                 }
-                                objectMap = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value16 + arg0MidRangeArea.heiPx * 0.5 + o.radius * 0.75;
+                                objectMap = o.getCenterY() < value16 + arg0MidRangeArea.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 objectMap = false;
                             }
@@ -849,7 +849,7 @@ class ShopMimic extends en.Mob {
             this.ranged.playChargeSfx(null, null);
         };
         this.ranged.dynOnAttackAnim = function() {
-            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.rangedInf.fxId, (this.cx + this.xr) * 24.0 + 120 * this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.ranged.getCastSpeed());
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.rangedInf.fxId, this.getFootX() + 120 * this.dir, this.getFootY(), this.dir, 90, 1.0, this.ranged.getCastSpeed());
             this.spr.get_anim().play(this.rangedInf.execAnim, null, null);
             this.ranged.playReleaseSfx(null, null);
         };
@@ -874,18 +874,18 @@ class ShopMimic extends en.Mob {
                                 value = arg0RangedArea.x;
                             } else {
                                 var relativeTo2: Entity = arg0RangedArea.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
+                                value = relativeTo2.getFootX() + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
                             }
                             var team2: Bool;
-                            if (value >= (o.cx + o.xr) * 24.0 - o.radius - arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= o.getFootX() - o.radius - arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (arg0RangedArea.relativeTo == null) {
                                     value2 = arg0RangedArea.x;
                                 } else {
                                     var relativeTo3: Entity = arg0RangedArea.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
                                 }
-                                team2 = value2 < (o.cx + o.xr) * 24.0 + o.radius + arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                team2 = value2 < o.getFootX() + o.radius + arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 team2 = false;
                             }
@@ -897,13 +897,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0RangedArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = arg0RangedArea.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
+                                        value3 = relativeTo4.getFootY() - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
                                     } else {
                                         var relativeTo5: Entity = arg0RangedArea.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + arg0RangedArea.y;
+                                        value3 = relativeTo5.getCenterY() + arg0RangedArea.y;
                                     }
                                 }
-                                flag = value3 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value3 >= o.getCenterY() - o.hei * 0.5 - arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -914,13 +914,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0RangedArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = arg0RangedArea.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
+                                        value4 = relativeTo6.getFootY() - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
                                     } else {
                                         var relativeTo7: Entity = arg0RangedArea.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + arg0RangedArea.y;
+                                        value4 = relativeTo7.getCenterY() + arg0RangedArea.y;
                                     }
                                 }
-                                currentGroup2 = value4 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                currentGroup2 = value4 < o.getCenterY() + o.hei * 0.5 + arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 currentGroup2 = false;
                             }
@@ -930,18 +930,18 @@ class ShopMimic extends en.Mob {
                                 value5 = arg0RangedArea.x;
                             } else {
                                 var relativeTo8: Entity = arg0RangedArea.relativeTo;
-                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
+                                value5 = relativeTo8.getFootX() + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value5 >= (o.cx + o.xr) * 24.0 - o.radius - arg0RangedArea.widPx * 0.5) {
+                            if (value5 >= o.getFootX() - o.radius - arg0RangedArea.widPx * 0.5) {
                                 var value6: Float;
                                 if (arg0RangedArea.relativeTo == null) {
                                     value6 = arg0RangedArea.x;
                                 } else {
                                     var relativeTo9: Entity = arg0RangedArea.relativeTo;
-                                    value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
+                                    value6 = relativeTo9.getFootX() + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
                                 }
-                                flag2 = value6 < (o.cx + o.xr) * 24.0 + o.radius + arg0RangedArea.widPx * 0.5;
+                                flag2 = value6 < o.getFootX() + o.radius + arg0RangedArea.widPx * 0.5;
                             } else {
                                 flag2 = false;
                             }
@@ -953,13 +953,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0RangedArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = arg0RangedArea.relativeTo;
-                                        value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
+                                        value7 = relativeTo10.getFootY() - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
                                     } else {
                                         var relativeTo11: Entity = arg0RangedArea.relativeTo;
-                                        value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + arg0RangedArea.y;
+                                        value7 = relativeTo11.getCenterY() + arg0RangedArea.y;
                                     }
                                 }
-                                flag3 = value7 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0RangedArea.heiPx * 0.5;
+                                flag3 = value7 >= o.getCenterY() - o.hei * 0.5 - arg0RangedArea.heiPx * 0.5;
                             } else {
                                 flag3 = false;
                             }
@@ -970,13 +970,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0RangedArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = arg0RangedArea.relativeTo;
-                                        value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
+                                        value8 = relativeTo12.getFootY() - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
                                     } else {
                                         var relativeTo13: Entity = arg0RangedArea.relativeTo;
-                                        value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + arg0RangedArea.y;
+                                        value8 = relativeTo13.getCenterY() + arg0RangedArea.y;
                                     }
                                 }
-                                currentGroup2 = value8 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0RangedArea.heiPx * 0.5;
+                                currentGroup2 = value8 < o.getCenterY() + o.hei * 0.5 + arg0RangedArea.heiPx * 0.5;
                             } else {
                                 currentGroup2 = false;
                             }
@@ -988,7 +988,7 @@ class ShopMimic extends en.Mob {
                                 value9 = arg0RangedArea.x;
                             } else {
                                 var relativeTo14: Entity = arg0RangedArea.relativeTo;
-                                value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
+                                value9 = relativeTo14.getFootX() + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
                             }
                             var value10: Float;
                             if (arg0RangedArea.relativeTo == null) {
@@ -996,14 +996,14 @@ class ShopMimic extends en.Mob {
                             } else {
                                 if (arg0RangedArea.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = arg0RangedArea.relativeTo;
-                                    value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
+                                    value10 = relativeTo15.getFootY() - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
                                 } else {
                                     var relativeTo16: Entity = arg0RangedArea.relativeTo;
-                                    value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0RangedArea.y;
+                                    value10 = relativeTo16.getCenterY() + arg0RangedArea.y;
                                 }
                             }
-                            var oX: Float = (o.cx + o.xr) * 24.0;
-                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            var oX: Float = o.getFootX();
+                            var oCenterY: Float = o.getCenterY();
                             currentGroup2 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
@@ -1011,18 +1011,18 @@ class ShopMimic extends en.Mob {
                                 value13 = arg0RangedArea.x;
                             } else {
                                 var relativeTo17: Entity = arg0RangedArea.relativeTo;
-                                value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
+                                value13 = relativeTo17.getFootX() + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if ((o.cx + o.xr) * 24.0 >= value13 - arg0RangedArea.widPx * 0.5 - o.radius * 0.75) {
+                            if (o.getFootX() >= value13 - arg0RangedArea.widPx * 0.5 - o.radius * 0.75) {
                                 var value14: Float;
                                 if (arg0RangedArea.relativeTo == null) {
                                     value14 = arg0RangedArea.x;
                                 } else {
                                     var relativeTo18: Entity = arg0RangedArea.relativeTo;
-                                    value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
+                                    value14 = relativeTo18.getFootX() + arg0RangedArea.x * arg0RangedArea.relativeTo.dir;
                                 }
-                                flag4 = (o.cx + o.xr) * 24.0 < value14 + arg0RangedArea.widPx * 0.5 + o.radius * 0.75;
+                                flag4 = o.getFootX() < value14 + arg0RangedArea.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -1034,13 +1034,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0RangedArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = arg0RangedArea.relativeTo;
-                                        value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
+                                        value15 = relativeTo19.getFootY() - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
                                     } else {
                                         var relativeTo20: Entity = arg0RangedArea.relativeTo;
-                                        value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + arg0RangedArea.y;
+                                        value15 = relativeTo20.getCenterY() + arg0RangedArea.y;
                                     }
                                 }
-                                flag5 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value15 - arg0RangedArea.heiPx * 0.5 - o.radius * 0.75;
+                                flag5 = o.getCenterY() >= value15 - arg0RangedArea.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -1051,13 +1051,13 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0RangedArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = arg0RangedArea.relativeTo;
-                                        value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
+                                        value16 = relativeTo21.getFootY() - arg0RangedArea.relativeTo.hei * 0.5 + arg0RangedArea.y;
                                     } else {
                                         var relativeTo22: Entity = arg0RangedArea.relativeTo;
-                                        value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + arg0RangedArea.y;
+                                        value16 = relativeTo22.getCenterY() + arg0RangedArea.y;
                                     }
                                 }
-                                currentGroup2 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value16 + arg0RangedArea.heiPx * 0.5 + o.radius * 0.75;
+                                currentGroup2 = o.getCenterY() < value16 + arg0RangedArea.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 currentGroup2 = false;
                             }
@@ -1142,7 +1142,7 @@ class ShopMimic extends en.Mob {
             var dir3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.hookInf.power, this.brutalityTier);
             var arg0NemesisTarget: Entity = this.nemesisTarget;
-            var ang: Float = (arg0NemesisTarget == null ? 0.0 : Math.atan2((arg0NemesisTarget.cy + arg0NemesisTarget.yr) * 24.0 - arg0NemesisTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (arg0NemesisTarget.cx + arg0NemesisTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang: Float = (arg0NemesisTarget == null ? 0.0 : Math.atan2(arg0NemesisTarget.getCenterY() - this.getCenterY(), arg0NemesisTarget.getFootX() - this.getFootX()));
             if (!this.isFacing(this.nemesisTarget)) {
                 ang = (this.dir == 1 ? 0.0 : 3.14);
             } else {
@@ -1151,7 +1151,7 @@ class ShopMimic extends en.Mob {
                     if (arg0NemesisTarget2 == null) {
                         dir3 = this.dir;
                     } else {
-                        dir3 = ((arg0NemesisTarget2.cx + arg0NemesisTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                        dir3 = (arg0NemesisTarget2.getFootX() < this.getFootX() ? -1 : 1);
                     }
                     ang = (dir3 == 1 ? 0.0 : 3.14);
                 } else {
@@ -1238,7 +1238,7 @@ class ShopMimic extends en.Mob {
             };
             this.bAtkMelee.dynOnAttackAnim = function() {
                 var currentGroup2: LibGroup;
-                this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.bAtkMeleeInf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.bAtkMelee.getCastSpeed());
+                this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.bAtkMeleeInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.bAtkMelee.getCastSpeed());
                 var play: AnimManager = this.spr.get_anim().play(this.bAtkMeleeInf.execAnim, null, null);
                 var bAtkMeleeInfLockAiAfter: Float = this.bAtkMeleeInf.lockAiAfter;
                 if (!play.destroyed && play.stack.length > 0) {
@@ -1270,18 +1270,18 @@ class ShopMimic extends en.Mob {
                                     value = arg0BAtkMeleeArea.x;
                                 } else {
                                     var relativeTo2: Entity = arg0BAtkMeleeArea.relativeTo;
-                                    value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
+                                    value = relativeTo2.getFootX() + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
                                 }
                                 var team2: Bool;
-                                if (value >= (o.cx + o.xr) * 24.0 - o.radius - arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= o.getFootX() - o.radius - arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value2: Float;
                                     if (arg0BAtkMeleeArea.relativeTo == null) {
                                         value2 = arg0BAtkMeleeArea.x;
                                     } else {
                                         var relativeTo3: Entity = arg0BAtkMeleeArea.relativeTo;
-                                        value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
+                                        value2 = relativeTo3.getFootX() + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
                                     }
-                                    team2 = value2 < (o.cx + o.xr) * 24.0 + o.radius + arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    team2 = value2 < o.getFootX() + o.radius + arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     team2 = false;
                                 }
@@ -1293,13 +1293,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkMeleeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo4: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value3 = relativeTo4.getFootY() - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
                                         } else {
                                             var relativeTo5: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value3 = relativeTo5.getCenterY() + arg0BAtkMeleeArea.y;
                                         }
                                     }
-                                    flag = value3 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag = value3 >= o.getCenterY() - o.hei * 0.5 - arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -1310,13 +1310,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkMeleeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo6: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value4 = relativeTo6.getFootY() - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
                                         } else {
                                             var relativeTo7: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value4 = relativeTo7.getCenterY() + arg0BAtkMeleeArea.y;
                                         }
                                     }
-                                    dir4 = value4 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    dir4 = value4 < o.getCenterY() + o.hei * 0.5 + arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     dir4 = false;
                                 }
@@ -1326,18 +1326,18 @@ class ShopMimic extends en.Mob {
                                     value5 = arg0BAtkMeleeArea.x;
                                 } else {
                                     var relativeTo8: Entity = arg0BAtkMeleeArea.relativeTo;
-                                    value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
+                                    value5 = relativeTo8.getFootX() + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
                                 }
                                 var flag2: Bool;
-                                if (value5 >= (o.cx + o.xr) * 24.0 - o.radius - arg0BAtkMeleeArea.widPx * 0.5) {
+                                if (value5 >= o.getFootX() - o.radius - arg0BAtkMeleeArea.widPx * 0.5) {
                                     var value6: Float;
                                     if (arg0BAtkMeleeArea.relativeTo == null) {
                                         value6 = arg0BAtkMeleeArea.x;
                                     } else {
                                         var relativeTo9: Entity = arg0BAtkMeleeArea.relativeTo;
-                                        value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
+                                        value6 = relativeTo9.getFootX() + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
                                     }
-                                    flag2 = value6 < (o.cx + o.xr) * 24.0 + o.radius + arg0BAtkMeleeArea.widPx * 0.5;
+                                    flag2 = value6 < o.getFootX() + o.radius + arg0BAtkMeleeArea.widPx * 0.5;
                                 } else {
                                     flag2 = false;
                                 }
@@ -1349,13 +1349,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkMeleeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo10: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value7 = relativeTo10.getFootY() - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
                                         } else {
                                             var relativeTo11: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value7 = relativeTo11.getCenterY() + arg0BAtkMeleeArea.y;
                                         }
                                     }
-                                    flag3 = value7 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0BAtkMeleeArea.heiPx * 0.5;
+                                    flag3 = value7 >= o.getCenterY() - o.hei * 0.5 - arg0BAtkMeleeArea.heiPx * 0.5;
                                 } else {
                                     flag3 = false;
                                 }
@@ -1366,13 +1366,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkMeleeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo12: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value8 = relativeTo12.getFootY() - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
                                         } else {
                                             var relativeTo13: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value8 = relativeTo13.getCenterY() + arg0BAtkMeleeArea.y;
                                         }
                                     }
-                                    dir4 = value8 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0BAtkMeleeArea.heiPx * 0.5;
+                                    dir4 = value8 < o.getCenterY() + o.hei * 0.5 + arg0BAtkMeleeArea.heiPx * 0.5;
                                 } else {
                                     dir4 = false;
                                 }
@@ -1384,7 +1384,7 @@ class ShopMimic extends en.Mob {
                                     value9 = arg0BAtkMeleeArea.x;
                                 } else {
                                     var relativeTo14: Entity = arg0BAtkMeleeArea.relativeTo;
-                                    value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
+                                    value9 = relativeTo14.getFootX() + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
                                 }
                                 var value10: Float;
                                 if (arg0BAtkMeleeArea.relativeTo == null) {
@@ -1392,14 +1392,14 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0BAtkMeleeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo15: Entity = arg0BAtkMeleeArea.relativeTo;
-                                        value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                        value10 = relativeTo15.getFootY() - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
                                     } else {
                                         var relativeTo16: Entity = arg0BAtkMeleeArea.relativeTo;
-                                        value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                        value10 = relativeTo16.getCenterY() + arg0BAtkMeleeArea.y;
                                     }
                                 }
-                                var oX: Float = (o.cx + o.xr) * 24.0;
-                                var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                                var oX: Float = o.getFootX();
+                                var oCenterY: Float = o.getCenterY();
                                 dir4 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                             } else {
                                 var value13: Float;
@@ -1407,18 +1407,18 @@ class ShopMimic extends en.Mob {
                                     value13 = arg0BAtkMeleeArea.x;
                                 } else {
                                     var relativeTo17: Entity = arg0BAtkMeleeArea.relativeTo;
-                                    value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
+                                    value13 = relativeTo17.getFootX() + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
                                 }
                                 var flag4: Bool;
-                                if ((o.cx + o.xr) * 24.0 >= value13 - arg0BAtkMeleeArea.widPx * 0.5 - o.radius * 0.75) {
+                                if (o.getFootX() >= value13 - arg0BAtkMeleeArea.widPx * 0.5 - o.radius * 0.75) {
                                     var value14: Float;
                                     if (arg0BAtkMeleeArea.relativeTo == null) {
                                         value14 = arg0BAtkMeleeArea.x;
                                     } else {
                                         var relativeTo18: Entity = arg0BAtkMeleeArea.relativeTo;
-                                        value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
+                                        value14 = relativeTo18.getFootX() + arg0BAtkMeleeArea.x * arg0BAtkMeleeArea.relativeTo.dir;
                                     }
-                                    flag4 = (o.cx + o.xr) * 24.0 < value14 + arg0BAtkMeleeArea.widPx * 0.5 + o.radius * 0.75;
+                                    flag4 = o.getFootX() < value14 + arg0BAtkMeleeArea.widPx * 0.5 + o.radius * 0.75;
                                 } else {
                                     flag4 = false;
                                 }
@@ -1430,13 +1430,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkMeleeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo19: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value15 = relativeTo19.getFootY() - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
                                         } else {
                                             var relativeTo20: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value15 = relativeTo20.getCenterY() + arg0BAtkMeleeArea.y;
                                         }
                                     }
-                                    flag5 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value15 - arg0BAtkMeleeArea.heiPx * 0.5 - o.radius * 0.75;
+                                    flag5 = o.getCenterY() >= value15 - arg0BAtkMeleeArea.heiPx * 0.5 - o.radius * 0.75;
                                 } else {
                                     flag5 = false;
                                 }
@@ -1447,13 +1447,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkMeleeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo21: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value16 = relativeTo21.getFootY() - arg0BAtkMeleeArea.relativeTo.hei * 0.5 + arg0BAtkMeleeArea.y;
                                         } else {
                                             var relativeTo22: Entity = arg0BAtkMeleeArea.relativeTo;
-                                            value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + arg0BAtkMeleeArea.y;
+                                            value16 = relativeTo22.getCenterY() + arg0BAtkMeleeArea.y;
                                         }
                                     }
-                                    dir4 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value16 + arg0BAtkMeleeArea.heiPx * 0.5 + o.radius * 0.75;
+                                    dir4 = o.getCenterY() < value16 + arg0BAtkMeleeArea.heiPx * 0.5 + o.radius * 0.75;
                                 } else {
                                     dir4 = false;
                                 }
@@ -1511,13 +1511,13 @@ class ShopMimic extends en.Mob {
                     }
                     var n2: Int = (random == null ? Std.random : random)(currentGroup4.frames.length);
                     bSpr.set(src, sprGroup, n2);
-                    var newX: Float = (b.cx + b.xr) * 24.0 + Math.cos(trueAng) * cast(this.bAtkRangedInf.props.distance, Float);
-                    var newY: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5 + Math.sin(trueAng) * cast(this.bAtkRangedInf.props.distance, Float);
+                    var newX: Float = b.getFootX() + Math.cos(trueAng) * cast(this.bAtkRangedInf.props.distance, Float);
+                    var newY: Float = b.getCenterY() + Math.sin(trueAng) * cast(this.bAtkRangedInf.props.distance, Float);
                     b.setPosPixel(newX, newY);
                     b.maxDist = cast(this.bAtkRangedInf.props.range, Int) * 24.0;
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 1.0;
-                    this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+                    this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
                     this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
                     return;
                 };
@@ -1574,7 +1574,7 @@ class ShopMimic extends en.Mob {
                 if (arg0ATarget == null) {
                     dir = this.dir;
                 } else {
-                    dir = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    dir = (arg0ATarget.getFootX() < this.getFootX() ? -1 : 1);
                 }
                 this.dir = dir;
                 var arg0BAtkShield: OldSkill = this.bAtkShield;
@@ -1634,7 +1634,7 @@ class ShopMimic extends en.Mob {
             }
             this.bAtkPowerAffects = [88, 89, 90, 94];
             this.bAtkPower.dynOnChargeStart = function() {
-                this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, "fxShopmimicLoadPowerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir).setAnimDuration(this.bAtkPowerInf.charge / this.bAtkPower.getCastSpeed());
+                this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, "fxShopmimicLoadPowerAtk", this.getFootX(), this.getFootY(), this.dir).setAnimDuration(this.bAtkPowerInf.charge / this.bAtkPower.getCastSpeed());
                 var play: AnimManager = this.spr.get_anim().play(this.bAtkPowerInf.chargeAnim, null, null);
                 var bAtkPowerInfCharge: Float = this.bAtkPowerInf.charge;
                 if (!play.destroyed && play.stack.length > 0) {
@@ -1651,13 +1651,13 @@ class ShopMimic extends en.Mob {
                 this.bAtkPower.playChargeSfx(null, null);
             };
             this.bAtkPower.dynOnAttackAnim = function() {
-                this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.bAtkPowerInf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.bAtkPower.getCastSpeed());
+                this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.bAtkPowerInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.bAtkPower.getCastSpeed());
                 this.spr.get_anim().play(this.bAtkPowerInf.execAnim, null, null);
                 this.bAtkPower.playReleaseSfx(null, null);
             };
             this.bAtkPower.dynOnExecute = function(r: Float) {
                 var o: tool.Team.TeamIterator;
-                this.bAtkPowerArea.setAbsolutePos((this.cx + this.xr) * 24.0 - 6 * this.dir, (this.cy + this.yr) * 24.0 - 28.0);
+                this.bAtkPowerArea.setAbsolutePos(this.getFootX() - 6 * this.dir, this.getFootY() - 28.0);
                 if (this._team == null) {
                     o = null;
                 } else {
@@ -1676,18 +1676,18 @@ class ShopMimic extends en.Mob {
                                     value = arg0BAtkPowerArea.x;
                                 } else {
                                     var relativeTo2: Entity = arg0BAtkPowerArea.relativeTo;
-                                    value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
+                                    value = relativeTo2.getFootX() + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
                                 }
                                 var team2: Bool;
-                                if (value >= (o.cx + o.xr) * 24.0 - o.radius - arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= o.getFootX() - o.radius - arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value2: Float;
                                     if (arg0BAtkPowerArea.relativeTo == null) {
                                         value2 = arg0BAtkPowerArea.x;
                                     } else {
                                         var relativeTo3: Entity = arg0BAtkPowerArea.relativeTo;
-                                        value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
+                                        value2 = relativeTo3.getFootX() + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
                                     }
-                                    team2 = value2 < (o.cx + o.xr) * 24.0 + o.radius + arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    team2 = value2 < o.getFootX() + o.radius + arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     team2 = false;
                                 }
@@ -1699,13 +1699,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkPowerArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo4: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value3 = relativeTo4.getFootY() - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
                                         } else {
                                             var relativeTo5: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value3 = relativeTo5.getCenterY() + arg0BAtkPowerArea.y;
                                         }
                                     }
-                                    flag = value3 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag = value3 >= o.getCenterY() - o.hei * 0.5 - arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -1716,13 +1716,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkPowerArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo6: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value4 = relativeTo6.getFootY() - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
                                         } else {
                                             var relativeTo7: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value4 = relativeTo7.getCenterY() + arg0BAtkPowerArea.y;
                                         }
                                     }
-                                    flag6 = value4 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag6 = value4 < o.getCenterY() + o.hei * 0.5 + arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag6 = false;
                                 }
@@ -1732,18 +1732,18 @@ class ShopMimic extends en.Mob {
                                     value5 = arg0BAtkPowerArea.x;
                                 } else {
                                     var relativeTo8: Entity = arg0BAtkPowerArea.relativeTo;
-                                    value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
+                                    value5 = relativeTo8.getFootX() + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
                                 }
                                 var flag2: Bool;
-                                if (value5 >= (o.cx + o.xr) * 24.0 - o.radius - arg0BAtkPowerArea.widPx * 0.5) {
+                                if (value5 >= o.getFootX() - o.radius - arg0BAtkPowerArea.widPx * 0.5) {
                                     var value6: Float;
                                     if (arg0BAtkPowerArea.relativeTo == null) {
                                         value6 = arg0BAtkPowerArea.x;
                                     } else {
                                         var relativeTo9: Entity = arg0BAtkPowerArea.relativeTo;
-                                        value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
+                                        value6 = relativeTo9.getFootX() + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
                                     }
-                                    flag2 = value6 < (o.cx + o.xr) * 24.0 + o.radius + arg0BAtkPowerArea.widPx * 0.5;
+                                    flag2 = value6 < o.getFootX() + o.radius + arg0BAtkPowerArea.widPx * 0.5;
                                 } else {
                                     flag2 = false;
                                 }
@@ -1755,13 +1755,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkPowerArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo10: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value7 = relativeTo10.getFootY() - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
                                         } else {
                                             var relativeTo11: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value7 = relativeTo11.getCenterY() + arg0BAtkPowerArea.y;
                                         }
                                     }
-                                    flag3 = value7 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - arg0BAtkPowerArea.heiPx * 0.5;
+                                    flag3 = value7 >= o.getCenterY() - o.hei * 0.5 - arg0BAtkPowerArea.heiPx * 0.5;
                                 } else {
                                     flag3 = false;
                                 }
@@ -1772,13 +1772,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkPowerArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo12: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value8 = relativeTo12.getFootY() - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
                                         } else {
                                             var relativeTo13: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value8 = relativeTo13.getCenterY() + arg0BAtkPowerArea.y;
                                         }
                                     }
-                                    flag6 = value8 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + arg0BAtkPowerArea.heiPx * 0.5;
+                                    flag6 = value8 < o.getCenterY() + o.hei * 0.5 + arg0BAtkPowerArea.heiPx * 0.5;
                                 } else {
                                     flag6 = false;
                                 }
@@ -1790,7 +1790,7 @@ class ShopMimic extends en.Mob {
                                     value9 = arg0BAtkPowerArea.x;
                                 } else {
                                     var relativeTo14: Entity = arg0BAtkPowerArea.relativeTo;
-                                    value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
+                                    value9 = relativeTo14.getFootX() + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
                                 }
                                 var value10: Float;
                                 if (arg0BAtkPowerArea.relativeTo == null) {
@@ -1798,14 +1798,14 @@ class ShopMimic extends en.Mob {
                                 } else {
                                     if (arg0BAtkPowerArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo15: Entity = arg0BAtkPowerArea.relativeTo;
-                                        value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
+                                        value10 = relativeTo15.getFootY() - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
                                     } else {
                                         var relativeTo16: Entity = arg0BAtkPowerArea.relativeTo;
-                                        value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0BAtkPowerArea.y;
+                                        value10 = relativeTo16.getCenterY() + arg0BAtkPowerArea.y;
                                     }
                                 }
-                                var oX: Float = (o.cx + o.xr) * 24.0;
-                                var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                                var oX: Float = o.getFootX();
+                                var oCenterY: Float = o.getCenterY();
                                 flag6 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                             } else {
                                 var value13: Float;
@@ -1813,18 +1813,18 @@ class ShopMimic extends en.Mob {
                                     value13 = arg0BAtkPowerArea.x;
                                 } else {
                                     var relativeTo17: Entity = arg0BAtkPowerArea.relativeTo;
-                                    value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
+                                    value13 = relativeTo17.getFootX() + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
                                 }
                                 var flag4: Bool;
-                                if ((o.cx + o.xr) * 24.0 >= value13 - arg0BAtkPowerArea.widPx * 0.5 - o.radius * 0.75) {
+                                if (o.getFootX() >= value13 - arg0BAtkPowerArea.widPx * 0.5 - o.radius * 0.75) {
                                     var value14: Float;
                                     if (arg0BAtkPowerArea.relativeTo == null) {
                                         value14 = arg0BAtkPowerArea.x;
                                     } else {
                                         var relativeTo18: Entity = arg0BAtkPowerArea.relativeTo;
-                                        value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
+                                        value14 = relativeTo18.getFootX() + arg0BAtkPowerArea.x * arg0BAtkPowerArea.relativeTo.dir;
                                     }
-                                    flag4 = (o.cx + o.xr) * 24.0 < value14 + arg0BAtkPowerArea.widPx * 0.5 + o.radius * 0.75;
+                                    flag4 = o.getFootX() < value14 + arg0BAtkPowerArea.widPx * 0.5 + o.radius * 0.75;
                                 } else {
                                     flag4 = false;
                                 }
@@ -1836,13 +1836,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkPowerArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo19: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value15 = relativeTo19.getFootY() - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
                                         } else {
                                             var relativeTo20: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value15 = relativeTo20.getCenterY() + arg0BAtkPowerArea.y;
                                         }
                                     }
-                                    flag5 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value15 - arg0BAtkPowerArea.heiPx * 0.5 - o.radius * 0.75;
+                                    flag5 = o.getCenterY() >= value15 - arg0BAtkPowerArea.heiPx * 0.5 - o.radius * 0.75;
                                 } else {
                                     flag5 = false;
                                 }
@@ -1853,13 +1853,13 @@ class ShopMimic extends en.Mob {
                                     } else {
                                         if (arg0BAtkPowerArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo21: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value16 = relativeTo21.getFootY() - arg0BAtkPowerArea.relativeTo.hei * 0.5 + arg0BAtkPowerArea.y;
                                         } else {
                                             var relativeTo22: Entity = arg0BAtkPowerArea.relativeTo;
-                                            value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + arg0BAtkPowerArea.y;
+                                            value16 = relativeTo22.getCenterY() + arg0BAtkPowerArea.y;
                                         }
                                     }
-                                    flag6 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value16 + arg0BAtkPowerArea.heiPx * 0.5 + o.radius * 0.75;
+                                    flag6 = o.getCenterY() < value16 + arg0BAtkPowerArea.heiPx * 0.5 + o.radius * 0.75;
                                 } else {
                                     flag6 = false;
                                 }
@@ -1938,7 +1938,7 @@ class ShopMimic extends en.Mob {
                 this._level.fx.healing(this, 16777215);
                 this._level.fx.healing(this, 16777215);
                 this._level.fx.healing(this, 16777215);
-                this._level.fx.impact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 20, 16777215, 1.0);
+                this._level.fx.impact(this.getFootX(), this.getCenterY(), 20, 16777215, 1.0);
             };
             this.bAtkFood.dynOnInterrupt = function(r): Void { this.setAffectS(8, cast(this.bAtkFoodInf.props.stunTime, Float)); };
         }
@@ -2075,15 +2075,14 @@ class ShopMimic extends en.Mob {
         }
         this.midRange.ignoreInterrupt = false;
         this.itemToEat.disableAllPhysics(true);
-        var itemToEat: en.inter.ItemDrop = this.itemToEat;
         var _tween: Tween = this.tw.create_(function(): Dynamic {
         var arg0ItemToEat: en.inter.ItemDrop = this.itemToEat;
-        return (arg0ItemToEat.cx + arg0ItemToEat.xr) * 24.0;
+        return arg0ItemToEat.getFootX();
     }, function(_setV: Dynamic) {
         var arg0ItemToEat: en.inter.ItemDrop = this.itemToEat;
         var x: Float = cast(_setV, Float);
-        arg0ItemToEat.setPosPixel(x, (arg0ItemToEat.cy + arg0ItemToEat.yr) * 24.0);
-    }, (itemToEat.cx + itemToEat.xr) * 24.0, (this.cx + this.xr) * 24.0, TType.TElasticStart, t * 1000.0);
+        arg0ItemToEat.setPosPixel(x, arg0ItemToEat.getFootY());
+    }, this.itemToEat.getFootX(), this.getFootX(), TType.TElasticStart, t * 1000.0);
         _tween.end(this.destroyItem);
     }
 
@@ -2356,7 +2355,7 @@ class ShopMimic extends en.Mob {
             (this.afterParryDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null);
             a.source.setAffectS(8, cast(this.bAtkShieldInf.props.stunTime, Float));
             var aSource3: Entity = a.source;
-            a.source.bump(cast(this.bAtkShieldInf.props.bump, Float) * ((aSource3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource3.cx + aSource3.xr) * 24.0 ? -1 : 1))), -cast(this.bAtkShieldInf.props.bump, Float), null);
+            a.source.bump(cast(this.bAtkShieldInf.props.bump, Float) * ((aSource3 == null ? this.dir : (this.getFootX() > aSource3.getFootX() ? -1 : 1))), -cast(this.bAtkShieldInf.props.bump, Float), null);
         }
         var aSourceAlive2: Bool;
         if (super.isChargingSkill("bAtkFood") && (a.hasTag(shared) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
@@ -2371,11 +2370,11 @@ class ShopMimic extends en.Mob {
     }
 
     public override function shootXHook(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 20;
+        return this.getFootX() + this.dir * 20;
     }
 
     public override function shootYHook(): Float {
-        return (this.cy + this.yr) * 24.0 - 25.0;
+        return this.getFootY() - 25.0;
     }
 
     public override function onDie(): Void {

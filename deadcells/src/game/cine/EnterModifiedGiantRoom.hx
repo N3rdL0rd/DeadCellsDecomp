@@ -79,7 +79,7 @@ class EnterModifiedGiantRoom extends GameCinematic {
                 secondaryRightHand.arm.show();
                 this.boss.setLeftFloorState(false);
                 pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-                pr.Game.ME.curLevel.viewport.goTo(this.boss.leftHand.getFootX() + ((hero.cx + hero.xr) * 24.0 - this.boss.leftHand.getFootX()) * 0.5, hero.get_headY(), null);
+                pr.Game.ME.curLevel.viewport.goTo(this.boss.leftHand.getFootX() + (hero.getFootX() - this.boss.leftHand.getFootX()) * 0.5, hero.get_headY(), null);
                 hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
                 500;
                 hero.lookAt(this.boss.leftHand);
@@ -91,10 +91,10 @@ class EnterModifiedGiantRoom extends GameCinematic {
                 secondaryLeftHand.moveTo(secondaryLeftHand.get_idleX(), secondaryLeftHand.get_idleY(), 0.25, null);
                 250;
                 hero.lookAt(this.boss.rightHand);
-                pr.Game.ME.curLevel.viewport.goTo(this.boss.rightHand.getFootX() - (this.boss.rightHand.getFootX() - (hero.cx + hero.xr) * 24.0) * 0.5, hero.get_headY(), null);
+                pr.Game.ME.curLevel.viewport.goTo(this.boss.rightHand.getFootX() - (this.boss.rightHand.getFootX() - hero.getFootX()) * 0.5, hero.get_headY(), null);
                 750;
                 secondaryLeftHand.arm.show();
-                hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.4, true);
+                hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - hero.getFootX()) / 24.0 * 0.2, -0.4, true);
                 pr.Game.ME.curLevel.viewport.goTo(this.boss.getFootX(), hero.get_headY(), null);
                 this.boss.rightHand.cineStomp();
                 50;

@@ -31,7 +31,7 @@ class CollectorDoorSign extends en.Interactive {
         super.onActivate(by, longPress);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
-            gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - this.dir * 24, null, (null : (Void -> Void)));
+            gc.heroWalkUntil(by, this.getFootX() - this.dir * 24, null, (null : (Void -> Void)));
             end("walk");
             100;
             by.lookAt(this);
@@ -49,8 +49,8 @@ class CollectorDoorSign extends en.Interactive {
         super.init();
         var door = this._level.getEntities(en.inter.door.TriggeredDoor)[0];
         var direction = if (door == null) this.dir else {
-            var x = (this.cx + this.xr) * 24.0;
-            (door.cx + door.xr) * 24.0 < x ? -1 : 1;
+            var x = this.getFootX();
+            door.getFootX() < x ? -1 : 1;
         };
         this.dir = direction;
     }

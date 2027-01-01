@@ -264,9 +264,7 @@ class Pet extends Entity {
 
     public function onHeroTeleport(): Void {
         this.target = null;
-        var parent3: Entity = this.parent;
-        var parent2: Entity = this.parent;
-        super.setPosPixel((parent3.cx + parent3.xr) * 24.0, (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+        super.setPosPixel(this.parent.getFootX(), this.parent.getCenterY());
     }
 
     public function initTarget(): Void {

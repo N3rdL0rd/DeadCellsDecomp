@@ -75,12 +75,12 @@ class AlucardNpc extends en.inter.Npc {
                 super.setDepth(Const.DP_ROOM_MAIN_BACK);
                 this.spr.get_anim().play("alucardSleep", null, null).loop(null);
                 this.hei = 84.0;
-                super.setPosPixel((this.cx + this.xr) * 24.0 - 4.0, (this.cy + this.yr) * 24.0);
+                super.setPosPixel(this.getFootX() - 4.0, this.getFootY());
                 if (this.coffin == null) {
                     var alucardCoffin: en.AlucardCoffin = new en.AlucardCoffin(this._level, this.cx, this.cy + 1);
                     alucardCoffin.init();
                     this.coffin = alucardCoffin;
-                    this.coffin.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 24.0);
+                    this.coffin.setPosPixel(this.getFootX(), this.getFootY() + 24.0);
                 }
             } else {
                 if (this.progress == 1 && this._level.map.id == "DeathArena") {
@@ -312,7 +312,7 @@ class AlucardNpc extends en.inter.Npc {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
         this.headFlip = dir != this.dir;
     }
 
@@ -324,10 +324,10 @@ class AlucardNpc extends en.inter.Npc {
             if (gameHero == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
-                var gameHeroCenterY: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
+                var gameHeroX: Float = gameHero.getFootX();
+                var gameHeroCenterY: Float = gameHero.getCenterY();
                 dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
             flag = dist < 240.0;
@@ -341,10 +341,10 @@ class AlucardNpc extends en.inter.Npc {
         if (!this._level.game.user.itemMeta.hasRevealedItem("TPSword") && !this._level.game.hero.hasBlueprint("TPSword")) {
             (new en.loot.Blueprint(this._level, this.cx, this.cy, "TPSword")).init();
         }
-        var basePosX: Float = (this.cx + this.xr) * 24.0;
-        var basePosY: Float = (this.cy + this.yr) * 24.0;
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return (this.cx + this.xr) * 24.0; }, function(_setV: Dynamic): Void { var v: Float = cast _setV; this.setPosPixel(v, (this.cy + this.yr) * 24.0); }, basePosX, (this.cx + this.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
-        _tween = this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var v: Float = cast _setV; this.setPosPixel((this.cx + this.xr) * 24.0, v); }, basePosY, (this.cy + this.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
+        var basePosX: Float = this.getFootX();
+        var basePosY: Float = this.getFootY();
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.getFootX(); }, function(_setV: Dynamic): Void { var v: Float = cast _setV; this.setPosPixel(v, this.getFootY()); }, basePosX, this.getFootX() + 700.0, TType.TBurnIn, 6500.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.getFootY(); }, function(_setV: Dynamic): Void { var v: Float = cast _setV; this.setPosPixel(this.getFootX(), v); }, basePosY, this.getFootY() - 500.0, TType.TBurnIn, 6500.0);
     });
             onEnd.play("alucardBatFly", 99999, true);
             if (!onEnd.destroyed && onEnd.stack.length > 0) {

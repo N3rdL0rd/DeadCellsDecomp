@@ -37,8 +37,8 @@ class Imp extends en.Mob {
         this.spr.get_anim().registerStateAnim("Run", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("Idle", 0, null, () -> true);
         this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
-        this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
-        this._level.fx.playAnimOld("coupDeFoutre", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 96.0, 1, 1.5, null, null);
+        this._level.fx.dust(this.getCenterY(), this.getCenterY(), 48.0, 60, 16777215);
+        this._level.fx.playAnimOld("coupDeFoutre", this.getFootX(), this.getCenterY() - 96.0, 1, 1.5, null, null);
     }
 
     public function isFalling(): Bool {
@@ -234,13 +234,9 @@ class Imp extends en.Mob {
             this._level.game.user.itemMeta.unlockItem("RiskOfRain");
             this._level.game.log.blueprint("RiskOfRain", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.4);
-            var gameHero4: en.Hero = this._level.game.hero;
-            var gameHero: en.Hero = this._level.game.hero;
-            this._level.fx.dust((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5, (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5, 48.0, 60, 16777215);
+            this._level.fx.dust(this._level.game.hero.getCenterY(), this._level.game.hero.getCenterY(), 48.0, 60, 16777215);
             this._level.fx.flashMask(16777215, 0.3, 1);
-            var gameHero2: en.Hero = this._level.game.hero;
-            var gameHero3: en.Hero = this._level.game.hero;
-            this._level.fx.playAnimOld("coupDeFoutre", (gameHero2.cx + gameHero2.xr) * 24.0, (gameHero3.cy + gameHero3.yr) * 24.0 - gameHero3.hei * 0.5 - 96.0, 1, 1.5, null, null);
+            this._level.fx.playAnimOld("coupDeFoutre", this._level.game.hero.getFootX(), this._level.game.hero.getCenterY() - 96.0, 1, 1.5, null, null);
         }
     }
 
@@ -262,9 +258,9 @@ class Imp extends en.Mob {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "death") {
-            this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 0);
-            this._level.fx.smokeBombGrenade((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, 0);
-            this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            this._level.fx.dust(this.getCenterY(), this.getCenterY(), 48.0, 60, 0);
+            this._level.fx.smokeBombGrenade(this.getFootX(), this.getCenterY(), 24.0, 0);
+            this._level.fx.refusal(this.getFootX(), this.getCenterY(), null);
             super.destroy();
         }
     }

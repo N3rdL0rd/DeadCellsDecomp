@@ -288,7 +288,7 @@ class Scarecrow extends en.Mob {
             var p: Float = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             var spr: HSprite = this.spr;
             var carrier: Entity = (a.carrier != null ? a.carrier : a.source);
-            spr.rotation += -((carrier.cx + carrier.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
+            spr.rotation += -(carrier.getFootX() > this.getFootX() ? -1 : 1) * (0.1 + 0.8 * p);
         }
         if (a.sourceWeapon != null || a.sourceItem != null) {
             var item: tool.InventItem = (a.sourceWeapon != null ? a.sourceWeapon.item : a.sourceItem);
@@ -315,7 +315,7 @@ class Scarecrow extends en.Mob {
         this.da *= Math.pow(0.9, super.get_tmod());
         if (this.gameplayLabel != null) {
             var gameplayLabel: Text = this.gameplayLabel;
-            var toGlobalY2: Float = this._level.toGlobalY((this.cy + this.yr) * 24.0);
+            var toGlobalY2: Float = this._level.toGlobalY(this.getFootY());
             gameplayLabel.y = toGlobalY2;
         }
     }

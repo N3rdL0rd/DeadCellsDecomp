@@ -401,7 +401,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             this.chargingSkill.playChargeSfx(null, null);
             this._level.fx.wakeUp(this);
             var startX2: Array<Float> = startX;
-            startX2[0] = (this.cx + this.xr) * 24.0;
+            startX2[0] = this.getFootX();
             return;
         };
         this.chargingSkill.dynOnChargeComplete = function() {
@@ -411,12 +411,12 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 if (arg0ChargingTarget == null) {
                     dir2 = this.dir;
                 } else {
-                    var px=(this.cx+this.xr)*24.0;            dir2 = ((arg0ChargingTarget.cx + arg0ChargingTarget.xr) * 24.0 < px ? -1 : 1);
+                    var px=(this.cx+this.xr)*24.0;            dir2 = (arg0ChargingTarget.getFootX() < px ? -1 : 1);
                 }
                 this.dir = dir2;
                 this.move.goto(this.chargingTarget.cx + this.dir, this.chargingTarget.cy);
                 this.cd.setS("charging", 99999.0, false);
-                this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+                this._level.fx.landDirt(this.getFootX(), this.getFootY());
                 this.spr.get_anim().stopWithStateAnims();
                 this.chargingSkill.playReleaseSfx(null, null);
                 this.chargingSkill.startCooldown(null);
@@ -550,7 +550,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                 }
             }
-            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_die, this.getFootX(), this.getCenterY(), null, null, null);
             var flag: Bool;
             if (this._level != null) {
                 var rpGen: Null<Int> = null;
@@ -684,24 +684,24 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public function mushExplose(range: Float): Void {
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 11141120, range * 24.0 * 1.3, 2.5, 1.5, null);
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, range * 24.0, 11141120, 12277077);
-        this._level.fx.bloodHitFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1);
-        this._level.fx.bloodHitFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -1);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 11141120, range * 24.0 * 1.3, 2.5, 1.5, null);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), range * 24.0, 11141120, 12277077);
+        this._level.fx.bloodHitFree(this.getFootX(), this.getCenterY(), 1);
+        this._level.fx.bloodHitFree(this.getFootX(), this.getCenterY(), -1);
         var n: Int = 12;
         var dist: Int = 12;
         for (x in 0...n) {
             var ang: Float = Math.PI * 2.0 / n * x;
             var level2: pr.Level = this._level;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var xPx: Float = this.getFootX();
             var cosVal: Float = Math.cos(ang);
             var x2: Float = xPx + cosVal * dist;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var sinVal: Float = Math.sin(ang);
             Splatter.directionalThin(level2, x2, centerY + sinVal * dist, ang, 100.0 + Math.random() * 50.0);
             var ang2: Float = ang + (0.1 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
             ang = ang2;
-            Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + Math.cos(ang) * dist * (1.5 + Math.random() * 0.5), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(ang) * dist * (1.5 + Math.random() * 0.5), ang, 100.0 + Math.random() * 50.0);
+            Splatter.directionalThin(this._level, this.getFootX() + Math.cos(ang) * dist * (1.5 + Math.random() * 0.5), this.getCenterY() + Math.sin(ang) * dist * (1.5 + Math.random() * 0.5), ang, 100.0 + Math.random() * 50.0);
         }
         Splatter.explosion(this);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
@@ -774,7 +774,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             } else {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, this.item, this.chargingSkillInf.power);
                 tool.atk.AttackUtils.hit(a, e);
-                this._level.fx.playEnmAnim("fxPetHardyCharge/fxPetHardyCharge", (this.cx + this.xr) * 24.0 + this.dir * 24 * 0.5, (this.cy + this.yr) * 24.0, this.dir, 0.75, null, null);
+                this._level.fx.playEnmAnim("fxPetHardyCharge/fxPetHardyCharge", this.getFootX() + this.dir * 24 * 0.5, this.getFootY(), this.dir, 0.75, null, null);
                 if (a.isSuccess()) {
                     var factor: Float = e.getDiminishingFactor(58, 1, 3, null);
                     var nnFactor: Float = Math.max(0.25, factor);
@@ -887,10 +887,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public function stopCharging(): Void {
         if (this.cd.has("charging")) {
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 0 * 5, (this.cy + this.yr) * 24.0, this.dir);
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 5, (this.cy + this.yr) * 24.0, this.dir);
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 2 * 5, (this.cy + this.yr) * 24.0, this.dir);
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 3 * 5, (this.cy + this.yr) * 24.0, this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 0 * 5, this.getFootY(), this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 5, this.getFootY(), this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 2 * 5, this.getFootY(), this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 3 * 5, this.getFootY(), this.dir);
         }
         if (this.cd.has("charging")) {
             super.lockAiS(this.chargingSkillInf.lockAiAfter);
@@ -924,7 +924,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var anim: AnimManager = this.spr.get_anim();
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         if (group == "charge" && !this.cd.hasSetS("chargeFx", 0.1, false)) {
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX(), this.getFootY(), -this.dir);
         }
         super.postUpdate();
     }

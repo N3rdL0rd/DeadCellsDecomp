@@ -135,7 +135,7 @@ class AxeThrower extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 30;
+        return this.getFootX() + this.dir * 30;
     }
 
     public function onCatch(e: en.bu.MobThrowingAxe): Void {
@@ -156,8 +156,8 @@ class AxeThrower extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         var fx2: Fx = this._level.fx;
-        var x: Float = (this.cx + this.xr) * 24.0 - this.dir * 30;
-        var y: Float = (this.cy + this.yr) * 24.0 - 93.0;
+        var x: Float = this.getFootX() - this.dir * 30;
+        var y: Float = this.getFootY() - 93.0;
         var charge: Float = inf.charge;
         if (this._infos == null) {
             var mobData = Data.mob.byId.get(this.type);
@@ -178,15 +178,13 @@ class AxeThrower extends en.Mob {
         var mobThrowingAxe: en.bu.MobThrowingAxe = new en.bu.MobThrowingAxe(this, atkData, this.dir, cast(inf.props.distance, Float));
         mobThrowingAxe.init();
         this.mainAxe = mobThrowingAxe;
-        var mainAxe2: en.bu.MobThrowingAxe = this.mainAxe;
-        var mainAxe3: en.bu.MobThrowingAxe = this.mainAxe;
-        this._level.fx.playAnimOld("shot", (mainAxe2.cx + mainAxe2.xr) * 24.0, (mainAxe3.cy + mainAxe3.yr) * 24.0 - mainAxe3.hei * 0.5, this.dir, null, null, null);
+        this._level.fx.playAnimOld("shot", this.mainAxe.getFootX(), this.mainAxe.getCenterY(), this.dir, null, null, null);
         if (this.diffLayer >= 1) {
             atkData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
             atkData.addTag(14);
             (new en.bu.MobThrowingAxe(this, atkData, -this.dir, cast(inf.props.distance, Float))).init();
         }
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
         this.lockAiS(2.8);
     };
     }

@@ -125,8 +125,8 @@ class VineLadder extends en.Interactive {
             this.activate();
             return;
         }
-        this._level.fx.vineLadderReact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 3047732);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.intro_slime_move2, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.fx.vineLadderReact(this.getFootX(), this.getCenterY(), 3047732);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.intro_slime_move2, this.getFootX(), this.getFootY(), null, null, null);
     }
 
     public function activate(): Void {
@@ -136,12 +136,12 @@ class VineLadder extends en.Interactive {
         var ladderHei: Int = this.ladderHei;
         for (d in 0...ladderHei) {
             if (this.goingUp) {
-                this._level.fx.vegetalExplosion((this.cx + this.xr) * 24.0, (this.cy - (d + 0.5)) * 24.0, 3710533);
+                this._level.fx.vegetalExplosion(this.getFootX(), (this.cy - (d + 0.5)) * 24.0, 3710533);
             } else {
-                this._level.fx.vegetalExplosion((this.cx + this.xr) * 24.0, (this.cy + 1 + (d + 0.5)) * 24.0, 3710533);
+                this._level.fx.vegetalExplosion(this.getFootX(), (this.cy + 1 + (d + 0.5)) * 24.0, 3710533);
             }
         }
-        this._level.fx.groundExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 3710533, null);
+        this._level.fx.groundExplosion(this.getFootX(), this.getFootY(), 3710533, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.rune_grow, null, null, null);
     }
 
@@ -263,7 +263,7 @@ class VineLadder extends en.Interactive {
                 (cast addShader3 : GlowKey);
                 e.setCenterRatio(0.5, 0.5);
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
-                e.x = (this.cx + this.xr) * 24.0;
+                e.x = this.getFootX();
                 e.y = (y + 0.5) * 24.0;
                 this.parts.push(e);
                 y--;
@@ -305,7 +305,7 @@ class VineLadder extends en.Interactive {
                 (cast addShader5 : GlowKey);
                 e.setCenterRatio(0.5, 0.5);
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
-                e.x = (this.cx + this.xr) * 24.0;
+                e.x = this.getFootX();
                 e.y = (y + 0.5) * 24.0;
                 this.parts.push(e);
                 y++;

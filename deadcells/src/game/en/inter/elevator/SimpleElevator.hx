@@ -22,9 +22,9 @@ class SimpleElevator extends en.inter.Elevator {
         super.onActivate(by, lp);
         var yBottom: Int = (this.cy == this.yTop ? this.yBottom : this.yTop);
         this.ty = (yBottom + 1) * 24;
-        this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
-        if ((this.cy + this.yr) * 24.0 != this.ty) {
-            this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this.moveDir = (this.getFootY() < this.ty ? 1 : -1);
+        if (this.getFootY() != this.ty) {
+            this._level.lAudio.playEventAt(this.sfxElevatorStart, this.getFootX(), this.getFootY(), null, null, null);
             var playEventOn: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
             playEventOn.fadeInTime = 1.5;
             playEventOn.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
@@ -34,9 +34,9 @@ class SimpleElevator extends en.inter.Elevator {
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
         super.onDistantTrigger(trigger, by);
         this.ty = (trigger.cy + 1) * 24;
-        this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
-        if ((this.cy + this.yr) * 24.0 != this.ty) {
-            this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this.moveDir = (this.getFootY() < this.ty ? 1 : -1);
+        if (this.getFootY() != this.ty) {
+            this._level.lAudio.playEventAt(this.sfxElevatorStart, this.getFootX(), this.getFootY(), null, null, null);
             var playEventOn: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
             playEventOn.fadeInTime = 1.5;
             playEventOn.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));

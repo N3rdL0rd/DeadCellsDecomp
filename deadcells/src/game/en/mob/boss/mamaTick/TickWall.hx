@@ -17,28 +17,28 @@ class TickWall extends en.inter.ForceField {
     public override function initGfx(): Void {
         super.initGfx();
         this.arms = ([] : Array<en.mob.boss.mamaTick.TickArm>);
-        var x: Float = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        var y: Float = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
+        var x: Float = this.getFootX() + (Math.random() - 0.5) * 24.0;
+        var y: Float = this.getFootY() + (Math.random() - 0.5) * 24.0;
         var arm: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(null, x, y);
         this._level.scroller.addChildAt(arm.anim, Const.DP_ROOM_MAIN);
         this.arms.push(arm);
-        x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
+        x = this.getFootX() + (Math.random() - 0.5) * 24.0;
+        y = this.getFootY() + (Math.random() - 0.5) * 24.0;
         var arm2: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(null, x, y);
         this._level.scroller.addChildAt(arm2.anim, Const.DP_ROOM_MAIN);
         this.arms.push(arm2);
-        x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
+        x = this.getFootX() + (Math.random() - 0.5) * 24.0;
+        y = this.getFootY() + (Math.random() - 0.5) * 24.0;
         var arm3: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(null, x, y);
         this._level.scroller.addChildAt(arm3.anim, Const.DP_ROOM_MAIN);
         this.arms.push(arm3);
-        x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
+        x = this.getFootX() + (Math.random() - 0.5) * 24.0;
+        y = this.getFootY() + (Math.random() - 0.5) * 24.0;
         arm = new en.mob.boss.mamaTick.TickArm(null, x, y);
         this._level.scroller.addChildAt(arm.anim, Const.DP_ROOM_MAIN);
         this.arms.push(arm);
-        x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
+        x = this.getFootX() + (Math.random() - 0.5) * 24.0;
+        y = this.getFootY() + (Math.random() - 0.5) * 24.0;
         arm2 = new en.mob.boss.mamaTick.TickArm(null, x, y);
         this._level.scroller.addChildAt(arm2.anim, Const.DP_ROOM_MAIN);
         this.arms.push(arm2);
@@ -60,7 +60,7 @@ class TickWall extends en.inter.ForceField {
             }
         }
         if (playing && !this.cd.hasSetF("waterFx", 0.2 * this.cd.baseFps, false)) {
-            this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0 + (Math.random() * 0.8 - 0.4) * 24.0, (this.cy + this.yr) * 24.0 - 12.0, false);
+            this._level.fx.waterHeavyHit(this.getFootX() + (Math.random() * 0.8 - 0.4) * 24.0, this.getFootY() - 12.0, false);
         }
     }
 

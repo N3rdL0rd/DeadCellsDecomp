@@ -56,18 +56,18 @@ class TumulusTimedShooter extends en.LevelTrap {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * 10.0;
+        return this.getFootX() - Math.cos(this.ang) * 10.0;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * 10.0;
+        return this.getCenterY() - Math.sin(this.ang) * 10.0;
     }
 
     public override function init(): Void {
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
         this.shoot.setTimers(Const.value0("TimedShooterCharge"), 0.0, null);
-        this.shoot.dynOnChargeStart = () -> this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this.shoot.dynOnChargeStart = () -> this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot_charge, this.getFootX(), this.getCenterY(), null, null, null);
         this.shoot.dynOnCharging = function(r: Float) {
         var fx2: Fx = this._level.fx;
         var sinVal: Float = Math.sin(this.ang);
@@ -78,7 +78,7 @@ class TumulusTimedShooter extends en.LevelTrap {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value2, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.ang, 0.5)).init();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot, this.getFootX(), this.getCenterY(), null, null, null);
     };
     }
 
@@ -93,14 +93,14 @@ class TumulusTimedShooter extends en.LevelTrap {
         if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
             viewport3 = this._level.viewport;
             n = 100;
-            var dx: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
+            var dx: Float = this.getFootX() - viewport3.x;
             absDx = (dx < 0.0 ? -dx : dx);
         } else {
             return false;
         }
         var flag: Bool;
         if ((viewport3.wid >> 1) + n >= absDx) {
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
+            var dy: Float = this.getCenterY() - viewport3.y;
             flag = (dy < 0.0 ? -dy : dy) <= ((viewport3.hei >> 1) + n : Float);
         } else {
             flag = false;
@@ -129,9 +129,9 @@ class TumulusTimedShooter extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.x = (this.cx + this.xr) * 24.0;
+        spr2.x = this.getFootX();
         var spr3: HSprite = this.spr;
-        spr3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        spr3.y = this.getCenterY();
         var spr4: HSprite = this.spr;
         spr4.rotation = this.ang;
     }

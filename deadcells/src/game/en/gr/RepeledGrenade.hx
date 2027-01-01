@@ -25,7 +25,7 @@ class RepeledGrenade extends en.Grenade {
         this.frict = 0.99;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("gTimer", 0.5 * this.cd.baseFps, false);
-        super.setPosPixel((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
+        super.setPosPixel(g.getFootX(), g.getCenterY());
         this._level.fx.repeledGrenade(this);
     }
 
@@ -71,12 +71,12 @@ class RepeledGrenade extends en.Grenade {
             this.onBeforeHit(e, atk);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
-                e.bump(0.3 * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * ratio, ratio * -0.3);
+                e.bump(0.3 * (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * ratio, ratio * -0.3);
             }
             this.onAfterHit(e, atk);
         }
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, range * 24.0 * 1.3, 2.5, 1.5, null);
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, range * 24.0, 300543, 4871097);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 7625956, range * 24.0 * 1.3, 2.5, 1.5, null);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), range * 24.0, 300543, 4871097);
         this._level.viewport.shakeS(0.4, 0.4, 1.0);
     }
 

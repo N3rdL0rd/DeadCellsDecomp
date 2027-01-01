@@ -67,9 +67,8 @@ class CrowManager extends Entity {
             xCrow = viewport3.realX + viewport3.wid * 0.5 + en.CrowManager.xSpawnPadding;
             dxCrow *= -1.0;
         }
-        var hero: en.Hero = this.hero;
         var crowManagerYSpawnPadding: Int = en.CrowManager.ySpawnPadding;
-        var yCrow: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + Math.random() * crowManagerYSpawnPadding * (Std.random(2) * 2 - 1);
+        var yCrow: Float = this.hero.getCenterY() + Math.random() * crowManagerYSpawnPadding * (Std.random(2) * 2 - 1);
         var cyCrow: Int = Std.int(yCrow / 24.0);
         if (!this.collideRoomPlatforms(cyCrow) && !this.collideHeroPos(cyCrow)) {
             var cd2: tool.Cooldown = this.cd;
@@ -103,8 +102,7 @@ class CrowManager extends Entity {
     }
 
     public function collideHeroPos(cy: Int): Bool {
-        var gameHero: en.Hero = this._level.game.hero;
-        var cyHero: Float = (gameHero.cy + gameHero.yr) * 24.0 / 24.0;
+        var cyHero: Float = this._level.game.hero.getFootY() / 24.0;
         return cyHero - 1.0 == cy;
     }
 

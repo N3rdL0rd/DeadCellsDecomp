@@ -42,7 +42,7 @@ class Teleport extends en.Interactive {
         var t: h2d.Tile = Assets.common.getTile("teleportAltar");
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(t.height);
-        this._level.lDisp.groupGameplayProps.add(Std.int((this.cx + this.xr) * 24.0), Std.int((this.cy + this.yr) * 24.0), t);
+        this._level.lDisp.groupGameplayProps.add(Std.int(this.getFootX()), Std.int(this.getFootY()), t);
         this._level.lDisp.groupGameplayProps.invalidate();
         super.initSprite(Assets.gameElements, "empty", null, null, null, null, null, null);
         this.tLight = super.createConfLight("TeleportClosed");
@@ -79,8 +79,8 @@ class Teleport extends en.Interactive {
         var ldispSbAddProps: HSpriteBatch = ldisp.sbAddProps;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(ldispSbAddProps, "teleportPentagram", 0, 0.5, 0.5);
         this.pentagram = hSpriteBE;
-        this.pentagram.x = (this.cx + this.xr) * 24.0;
-        this.pentagram.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        this.pentagram.x = this.getFootX();
+        this.pentagram.y = this.getCenterY();
         this.pentagram.visible = !animated;
         this.runes = ([] : Array<HSpriteBE>);
         if (!this.broken) {
@@ -90,8 +90,8 @@ class Teleport extends en.Interactive {
                 var assetsFx2: SpriteLib = Assets.fx;
                 var ldispSbAddProps2: HSpriteBatch = ldisp.sbAddProps;
                 var r: HSpriteBE = assetsFx2.hbe_get(ldispSbAddProps2, t, 0, 0.5, 0.5);
-                r.x = (this.cx + this.xr) * 24.0 + p[i << 1];
-                r.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + p[(i << 1) + 1];
+                r.x = this.getFootX() + p[i << 1];
+                r.y = this.getCenterY() + p[(i << 1) + 1];
                 this.runes.push(r);
             }
         }
@@ -251,7 +251,7 @@ class Teleport extends en.Interactive {
         this.initOpenedGfx(true);
         this.minimapTracking();
         this._level.fx.teleporterOpen(this, 16749312);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.portal_full, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.portal_full, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function postUpdate(): Void {

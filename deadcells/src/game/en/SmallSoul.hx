@@ -91,14 +91,14 @@ class SmallSoul extends Entity {
             return;
         }
         if (!this.cd.has("naturalEase")) {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var xPx: Float = this.getFootX();
             var x: Float = xPx + (cast(this.targetX, Float) - xPx) * 0.3;
-            var yPx: Float = (this.cy + this.yr) * 24.0;
+            var yPx: Float = this.getFootY();
             var y: Float = yPx + (cast(this.targetY, Float) - yPx) * 0.3;
             this.setPosEased(x, y);
         } else {
             this.frict = Math.max(0.0, 1.0 - 0.1 * this.followFactor);
-            var speedVector: h2d.col.Point = new h2d.col.Point(cast(this.targetX, Float) - (this.cx + this.xr) * 24.0, cast(this.targetY, Float) - (this.cy + this.yr) * 24.0);
+            var speedVector: h2d.col.Point = new h2d.col.Point(cast(this.targetX, Float) - this.getFootX(), cast(this.targetY, Float) - this.getFootY());
             speedVector.x *= 0.01;
             speedVector.y *= 0.01;
             var value3: Float = speedVector.x * 0.05;
@@ -148,8 +148,8 @@ class SmallSoul extends Entity {
             var deg: ((Float) -> Float) = MLib.toDeg;
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this._level.fx;
-            var headX: Float = (this.cx + this.xr) * 24.0 + this.dx * 0.5;
-            var headY: Float = (this.cy + this.yr) * 24.0 + this.dy * 0.5;
+            var headX: Float = this.getFootX() + this.dx * 0.5;
+            var headY: Float = this.getFootY() + this.dy * 0.5;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxShieldBubble: tool.FxTileCache.FxTile = assetsFxTile._fxShieldBubble[Std.random(assetsFxTile._fxShieldBubble.length)];
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -244,7 +244,7 @@ class SmallSoul extends Entity {
                 i++;
                 var ang: Float = rnd(0.0, 6.28);
                 var dist: Int = 2;
-                p = fx.allocBg(assetFlame, (((entity.spr != null ? entity.spr.x : (entity.cx + entity.xr) * 24.0)) + cos(ang) * dist), ((entity.spr != null ? entity.spr.y : (entity.cy + entity.yr) * 24.0)) + sin(ang) * dist, (null : { var __alloc: Int; }));
+                p = fx.allocBg(assetFlame, (((entity.spr != null ? entity.spr.x : entity.getFootX())) + cos(ang) * dist), ((entity.spr != null ? entity.spr.y : entity.getFootY())) + sin(ang) * dist, (null : { var __alloc: Int; }));
                 p.colorAnimS(colorCore, colorFlame, rnd(0.3, 0.5));
                 p.setFadeS(rnd(0.5, 0.9), 0.2, 0.8);
                 p.dx = 0.0;

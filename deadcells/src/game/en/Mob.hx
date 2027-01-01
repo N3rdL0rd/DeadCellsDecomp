@@ -1220,7 +1220,7 @@ class Mob extends Entity {
     }
 
     public function onDetectRevealer(h: en.Hero): Void {
-        var dir: Int = (h == null ? this.dir : ((this.cx + this.xr) * 24.0 > (h.cx + h.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (h == null ? this.dir : (this.getFootX() > h.getFootX() ? -1 : 1));
         this.dir = dir;
         this.delayedRevealS(Math.random());
     }
@@ -1243,7 +1243,7 @@ class Mob extends Entity {
         super.enableRepelling();
         if (this.revealer != null) {
             var revealer: Entity = this.revealer;
-            var dir: Int = (revealer == null ? this.dir : ((revealer.cx + revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (revealer == null ? this.dir : (revealer.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
             this.addThreat(this.revealer, 100.0);
         }
@@ -1356,7 +1356,7 @@ class Mob extends Entity {
     }
 
     public function lookAtDelayed(e: Entity): Bool {
-        var dir: Int = e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+        var dir: Int = e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1);
         return this.setDirDelayed(dir);
     }
 
@@ -1560,9 +1560,9 @@ class Mob extends Entity {
             } else {
                 d = 0.0;
             }
-            this._level.lAudio.playEventAt(sfxCharge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(sfxCharge, this.getFootX(), this.getCenterY(), null, null, null);
             this._level.fx.teleportArrival((this.btTarget.cx + 0.5) * 24.0, (this.btTarget.cy + 0.5) * 24.0, d, 15286550);
-            this._level.fx.aggressiveTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.btTarget.cx + 0.5) * 24.0, (this.btTarget.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
+            this._level.fx.aggressiveTeleport(this.getFootX(), this.getCenterY(), (this.btTarget.cx + 0.5) * 24.0, (this.btTarget.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
             this.interruptRunningEliteSkills();
             return;
         };
@@ -1582,7 +1582,7 @@ class Mob extends Entity {
             }
             this.dir = dir;
             this.setPosCase(this.btTarget.cx, this.btTarget.cy, null, null);
-            this._level.lAudio.playEventAt(sfxRelease, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(sfxRelease, this.getFootX(), this.getCenterY(), null, null, null);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             cd2.setF("land", this.getAiLockS() * 0.8 * cd3.baseFps, false);
@@ -1628,9 +1628,9 @@ class Mob extends Entity {
                 } else {
                     d = 0.0;
                 }
-                this._level.lAudio.playEventAt(sfxCharge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(sfxCharge, this.getFootX(), this.getCenterY(), null, null, null);
                 this._level.fx.teleportArrival((this.btTarget.cx + 0.5) * 24.0, (this.btTarget.cy + 0.5) * 24.0, d, 8394473);
-                this._level.fx.aggressiveTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.btTarget.cx + 0.5) * 24.0, (this.btTarget.cy + 0.5) * 24.0, 8394473, d * 0.7, d * 0.3);
+                this._level.fx.aggressiveTeleport(this.getFootX(), this.getCenterY(), (this.btTarget.cx + 0.5) * 24.0, (this.btTarget.cy + 0.5) * 24.0, 8394473, d * 0.7, d * 0.3);
                 this.interruptRunningEliteSkills();
                 return;
             };
@@ -1651,7 +1651,7 @@ class Mob extends Entity {
                 }
                 this.dir = dir;
                 this.setPosCase(this.btTarget.cx, this.btTarget.cy, null, null);
-                this._level.lAudio.playEventAt(sfxRelease, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(sfxRelease, this.getFootX(), this.getCenterY(), null, null, null);
                 var cd2: tool.Cooldown = this.cd;
                 var cd3: tool.Cooldown = this.cd;
                 cd2.setF("land", this.getAiLockS() * 0.8 * cd3.baseFps, false);
@@ -1679,7 +1679,7 @@ class Mob extends Entity {
             this.eTeleport.setTimers(0.5, 0.4, null);
         }
         this.eTeleport.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
-        this.eTeleport.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
+        this.eTeleport.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, this.getFootX(), this.getCenterY(), null, null, null); };
         this.revive = this.createOldSkill("immortalRevive", this.onTemporaryDeathRevive);
         this.revive.ignoreUnconsciousness = true;
         this.revive.setTimers(1.2, 0.0, null);
@@ -1703,7 +1703,7 @@ class Mob extends Entity {
                 atk.dynOnChargeStart = () -> {
                     var ang2: Float = Math.random() * 6.28;
                     ang = ang2;
-                    this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, ang, inf.radius * 24.0, inf.charge, 16711680, null);
+                    this._level.fx.linePreview(this.getFootX(), this.getCenterY(), ang, inf.radius * 24.0, inf.charge, 16711680, null);
                     return;
                 };
                 atk.dynOnExecute = function(rtLiftedArg: Float): Void {
@@ -1722,10 +1722,10 @@ class Mob extends Entity {
                     if (!this.cd.has("rotorRunning")) {
                         return;
                     }
-                    var x: Float = (this.cx + this.xr) * 24.0 + Math.cos(ang) * cast(inf.props.triggerDistance, Float) * 24.0;
-                    var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(ang) * cast(inf.props.triggerDistance, Float) * 24.0;
-                    var tx: Float = (this.cx + this.xr) * 24.0 + Math.cos(ang) * inf.radius * 24.0;
-                    var ty: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(ang) * inf.radius * 24.0;
+                    var x: Float = this.getFootX() + Math.cos(ang) * cast(inf.props.triggerDistance, Float) * 24.0;
+                    var y: Float = this.getCenterY() + Math.sin(ang) * cast(inf.props.triggerDistance, Float) * 24.0;
+                    var tx: Float = this.getFootX() + Math.cos(ang) * inf.radius * 24.0;
+                    var ty: Float = this.getCenterY() + Math.sin(ang) * inf.radius * 24.0;
                     this._level.fx.lightningWall(x, y, tx, ty, 0.0, 0.0, 16777088, 14689311, true, null);
                     this._level.fx.lightningBall(x, y, 0.75, 16744448, 14689311);
                     this._level.fx.lightningBall(tx, ty, 1.0, 16744448, 14689311);
@@ -1740,8 +1740,8 @@ class Mob extends Entity {
                         if (e2.life > 0 && !e2.destroyed) {
                             var this3: en.Mob = this;
                             if (!e2.canBeHitBy(this3) || e2.cd.has("rotorHit")) { continue; } {
-                                eX = (e2.cx + e2.xr) * 24.0;
-                                var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                eX = e2.getFootX();
+                                var eCenterY: Float = e2.getCenterY();
                                 var distSq2: Float = (x - tx) * (x - tx) + (y - ty) * (y - ty);
                                 if (distSq2 == 0.0) {
                                     distSq = (eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y);
@@ -1794,7 +1794,7 @@ class Mob extends Entity {
                 atk.addSurroundingCircle(inf.radius * 1.75);
                 atk.canUse = () -> !this.cd.has("aoeShockRunning");
                 atk.dynOnCharging = function(rtLiftedArg: Float): Void {
-                    this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf.radius * 24.0, rtLiftedArg, 16711680);
+                    this._level.fx.chargeCircle(this.getFootX(), this.getCenterY(), inf.radius * 24.0, rtLiftedArg, 16711680);
                 };
                 atk.dynOnExecute = function(rtLiftedArg: Float): Void {
                     var cd2: tool.Cooldown = this.cd;
@@ -1831,10 +1831,10 @@ class Mob extends Entity {
                                 if (e2 == null) {
                                     dist = 99999.0;
                                 } else {
-                                    xPx = (this.cx + this.xr) * 24.0;
-                                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                                    this10 = (e2.cx + e2.xr) * 24.0;
-                                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                    xPx = this.getFootX();
+                                    var centerY: Float = this.getCenterY();
+                                    this10 = e2.getFootX();
+                                    var eCenterY: Float = e2.getCenterY();
                                     dist = Math.sqrt((xPx - this10) * (xPx - this10) + (centerY - eCenterY) * (centerY - eCenterY));
                                 }
                                 if (inf.radius * 24.0 + e2.radius >= dist) {
@@ -1845,7 +1845,7 @@ class Mob extends Entity {
                                     a.addTags([6, 0]);
                                     tool.atk.AttackUtils.hit(a, e2);
                                     if (a.isSuccess()) {
-                                        ang = Math.atan2((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e2.cx + e2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                                        ang = Math.atan2(e2.getCenterY() - this.getCenterY(), e2.getFootX() - this.getFootX());
                                         cellToRoom2 = Math.cos(ang) * cast(inf.props.bump, Float);
                                         var dy: Float = Math.sin(ang) * cast(inf.props.bump, Float);
                                         e2.bump(cellToRoom2, dy, null);
@@ -1891,7 +1891,7 @@ class Mob extends Entity {
                     var arg0Cy: Int = this.cy;
                     return !(levelMap.hasColl(arg0Cx, arg0Cy));
                 };
-                atk.dynOnChargeStart = function(): Void { this._level.fx.linePreviewBasic((this.cx + this.xr) * 24.0 - cast(inf.props.distance, Float) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), 0.0, cast(inf.props.distance, Float) * 2.0 * 24.0, inf.charge, 11800078); };
+                atk.dynOnChargeStart = function(): Void { this._level.fx.linePreviewBasic(this.getFootX() - cast(inf.props.distance, Float) * 24.0, this.getFootY() - cast(inf.props.height, Float), 0.0, cast(inf.props.distance, Float) * 2.0 * 24.0, inf.charge, 11800078); };
                 atk.dynOnExecute = function(rtLiftedArg: Float): Void {
                     var cd2: tool.Cooldown = this.cd;
                     cd2.setF("groundShockRunning", cast(inf.props.duration, Float) * this.cd.baseFps, false);
@@ -1978,9 +1978,9 @@ class Mob extends Entity {
                         tcx++;
                     }
                     if (!this.cd.hasSetF("groundShockFx", (0.09) * this.cd.baseFps, false)) {
-                        this._level.fx.lightningBolt((fcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), (tcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), 0.0, 16768548, 12141065, null, null, null);
+                        this._level.fx.lightningBolt((fcx + 0.5) * 24.0, this.getFootY() - cast(inf.props.height, Float), (tcx + 0.5) * 24.0, this.getFootY() - cast(inf.props.height, Float), 0.0, 16768548, 12141065, null, null, null);
                     }
-                    var y: Float = (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float);
+                    var y: Float = this.getFootY() - cast(inf.props.height, Float);
                     if (this._team == null) {
                         e = null;
                     } else {
@@ -1990,7 +1990,7 @@ class Mob extends Entity {
                     while (e.hasNext()) {
                         var e2=e.next();if(e2.life<=0||e2.destroyed||!e2.canBeHitBy(this)||e2.cd.has("eliteGroundShockHit"))continue;
                         var tr0_var361_2: Bool;
-                        if ((e2.cx + e2.xr) * 24.0 >= (fcx + 0.5) * 24.0 && (e2.cx + e2.xr) * 24.0 <= (tcx + 0.5) * 24.0 && (e2.cy + e2.yr) * 24.0 - e2.hei + 5.0 <= y && (e2.cy + e2.yr) * 24.0 >= y) {
+                        if (e2.getFootX() >= (fcx + 0.5) * 24.0 && e2.getFootX() <= (tcx + 0.5) * 24.0 && e2.getFootY() - e2.hei + 5.0 <= y && e2.getFootY() >= y) {
                             tr0_var361_2 = this.sightCheck(e2);
                         } else {
                             tr0_var361_2 = false;
@@ -2477,8 +2477,8 @@ class Mob extends Entity {
                         this.cd.setF("eHorizRunning", (inf.charge + cast(inf.props.duration, Float))*this.cd.baseFps, false);
                         this.cd.setF("eHorizCharging", (inf.charge) * this.cd.baseFps, false);
                         this.cd.setF("eHorizLock", (inf.charge + cast(inf.props.duration, Float) + inf.coolDown)*this.cd.baseFps, false);
-                        x = (this.cx + this.xr) * 24.0 - cast(inf.props.range, Int) * 0.5 * 24.0;
-                        y = (this.cy + this.yr) * 24.0 + cast(inf.props.y, Float) * 24.0;
+                        x = this.getFootX() - cast(inf.props.range, Int) * 0.5 * 24.0;
+                        y = this.getFootY() + cast(inf.props.y, Float) * 24.0;
                         this._level.fx.linePreviewBasic(x, y, 0.0, (cast(inf.props.range, Int) : Int) * 24, inf.charge, 16711680);
                     }
                     if (this.cd.has("eHorizRunning") && !this.cd.has("eHorizCharging")) {
@@ -2494,8 +2494,8 @@ class Mob extends Entity {
                             e2 = e.next();
                             var flag42: Bool;
                             if(e2.life>0&&!e2.destroyed&&e2.canBeHitBy(this)&&!e2.cd.has("eHorizHit")){
-                                var eX: Float = (e2.cx + e2.xr) * 24.0;
-                                var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                var eX: Float = e2.getFootX();
+                                var eCenterY: Float = e2.getCenterY();
                                 var value37: Float = x + (cast(inf.props.range, Int) : Int) * 24;
                                 var distSq: Float = (x - value37) * (x - value37) + (y - y) * (y - y);
                                 var distSq2: Float;
@@ -3381,9 +3381,8 @@ class Mob extends Entity {
             }
             if (heal > 0) {
                 new pow.Heal(this._level.game.hero, heal, cast 1, 0.2);
-                var gameHero5: en.Hero = this._level.game.hero;
                 var gameHero: en.Hero = this._level.game.hero;
-                this._level.fx.lightningBoltWhip((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (gameHero5.cx + gameHero5.xr) * 24.0, (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5, 3.0 + Math.random() * 2.0, 3442629, 5286255, false);
+                this._level.fx.lightningBoltWhip(this.getFootX(), this.getCenterY(), this._level.game.hero.getFootX(), gameHero.getCenterY(), 3.0 + Math.random() * 2.0, 3442629, 5286255, false);
             }
         }
         this.reduceHeroInfection();
@@ -3503,7 +3502,7 @@ class Mob extends Entity {
             g.cd.setF("gTimer", cast(inf.props.duration,Float)*g.cd.baseFps, false);
             var membersCopy:Array<Entity>=cast this._team.members.copy();
             var t=this._level.game.hero.tacticTier;         g.onTrigger = function(): Void {
-                this._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, cast(inf.props.range, Float) * 24.0, cast(g.color, Int), 0.3);
+                this._level.fx.minorDeflagration(g.getFootX(), g.getCenterY(), cast(inf.props.range, Float) * 24.0, cast(g.color, Int), 0.3);
                 var n4: Int = 0;
                 while(n4<membersCopy.length){var e:Entity=membersCopy[n4];n4++;var eCanBeHitBy=e.canBeHitBy(g);
                     var value6: Bool;
@@ -3832,7 +3831,7 @@ class Mob extends Entity {
             }
             if (super.hasReceivedAffix("DeathRoot")) {
                 var inf2 = Data.affix.byId.get("DeathRoot");
-                this._level.fx.rootNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf2.props.radius, Float) * 24.0, 5290069);
+                this._level.fx.rootNova(this.getFootX(), this.getCenterY(), cast(inf2.props.radius, Float) * 24.0, 5290069);
                 for (e in this._level.teamMob.members) {
                     var value13:Bool;                if (e.life > 0 && !e.destroyed && Std.is(e, en.Mob)) {
                         var value30:Float; if(e==null) value30=99999.0; else{ var sq:Float; if(e==null) sq=99999.0; else{ var factor:Float=0.020833333333333332; var dx:Float=this.cx+this.xr-(e.cx+e.xr); var dy:Float=this.cy+this.yr-factor*this.hei-(e.cy+e.yr-factor*e.hei); sq=dx*dx+dy*dy; } value30=Math.sqrt(sq); }
@@ -3862,10 +3861,10 @@ class Mob extends Entity {
             }
         }
         var viewport2: Viewport = this._level.viewport;
-        var dx: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
+        var dx: Float = this.getFootX() - viewport2.x;
         var flag24: Bool;
         if((dx<0.0?-dx:dx)<=((viewport2.wid>>1)+20:Float)){
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
+            var dy: Float = this.getCenterY() - viewport2.y;
             flag24 = (dy < 0.0 ? -dy : dy) <= ((viewport2.hei >> 1) + 20 : Float);
         } else {
             flag24 = false;
@@ -3873,7 +3872,7 @@ class Mob extends Entity {
         var flag25: Bool;
         if (!flag24) {
             var viewport3: Viewport = this._level.viewport;
-            flag25 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 >= viewport3.realY + viewport3.hei * 0.5;
+            flag25 = this.getCenterY() >= viewport3.realY + viewport3.hei * 0.5;
         } else {
             flag25 = false;
         }
@@ -3884,7 +3883,7 @@ class Mob extends Entity {
         if (super.hasReceivedAffix("DeathWorm") && Math.random() < cast(Data.affix.byId.get("DeathWorm").props.prct, Float)) {
             var mInf = Data.mob.byId.get("S_HeroWorm");
             var aInf = Data.affix.byId.get("DeathWorm");
-            this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
+            this._level.fx.dirtExplosion(this.getFootX(), this.getCenterY(), 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
             var propsPower: Dynamic = aInf.props.power; var propsPower3:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(propsPower==null) propsPower3=0.0; else switch(Type.typeof(propsPower)){ case TInt,TFloat:propsPower3=cast(propsPower,Float); case TBool:propsPower3=cast(propsPower,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = propsPower; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)propsPower3=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; propsPower3=result; } }else if(fixed)propsPower3=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; propsPower3=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; propsPower3=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: propsPower3=cast(Std.parseInt("0x"+(propsPower==null?null:Std.string(propsPower)).substr(1,999)),Int); default:propsPower3=0.0; } default:propsPower3=0.0; } }
             var n: Int = Std.int((propsPower3 > 0.0 ? propsPower3 + 0.5 : (propsPower3 < 0.0 ? propsPower3 - 0.5 : 0.0)));
             for(i in 0...n){var tier:Float=(this.brutalityTier+this.survivalTier+this.tacticTier)/3.0;var createSideKick=en.Mob.createSideKick(this._level.game.hero,mInf.id.toString(),this.cx,this.cy,Std.int(tier));
@@ -3902,7 +3901,7 @@ class Mob extends Entity {
         }
         if (gameHeroAlive8) {
             var inf = Data.affix.byId.get("BleedPropagation");
-            this._level.fx.bloodNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0);
+            this._level.fx.bloodNova(this.getFootX(), this.getCenterY(), cast(inf.props.radius, Float) * 24.0);
             Splatter.explosion(this);
             this._level.lAudio.playEventOn(hxd.Res.sfx.env.hit_blood_stack, this, null, null, null);
             FlashLight.create(this._level,(this.cx+this.xr)*24.0,(this.cy+this.yr)*24.0-this.hei*0.5,11141120,60.0,2.5,1.5,null);
@@ -3979,7 +3978,7 @@ class Mob extends Entity {
                 }
             }
             var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, item, false);
-            e.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+            e.setPosPixel(this.getFootX(), this.getFootY());
             e.dx = this.dir * 0.3;
             e.dy = -0.4;
             HUD.ME.initItems(this._level.game.hero);
@@ -3992,7 +3991,7 @@ class Mob extends Entity {
             g.dx = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var speed=0.3+Math.random()*0.2;g.dy=-speed;
             var fx=this._level.fx;         g.onTrigger = function(): Void {
-                fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, this.modDeathGrenadeRadius * 24.0, 16711680, 8401798);
+                fx.deflagration(g.getFootX(), g.getCenterY(), this.modDeathGrenadeRadius * 24.0, 16711680, 8401798);
                 var e: tool.Team.TeamIterator;
                 if (this._team == null) {
                     e = null;
@@ -4217,24 +4216,24 @@ class Mob extends Entity {
                     if (hasAssassin) {
                         return;
                     }
-                    FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12255232, 120.0, cast 5, cast 3, null);
+                    FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 12255232, 120.0, cast 5, cast 3, null);
                     Boot.ME.slowMo(1.0, 0.3, null, null);
                     super.popText(Lang.t._("BOSS EXECUTÉ !"), 12255232);
                     if (Main.ME != null && Main.ME.options.noBlood == false) {
-                        this._level.fx.playAnimOld((Std.random(2) == 0 ? "fx_bloodA/bloodA" : "fxBloodB/bloodB"), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1, 0.75 + Math.random() * 0.25, null, false);
-                        this._level.fx.playAnimOld((Std.random(2) == 0 ? "fx_bloodA/bloodA" : "fxBloodB/bloodB"), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -1, 1.75, 0.5, false);
+                        this._level.fx.playAnimOld((Std.random(2) == 0 ? "fx_bloodA/bloodA" : "fxBloodB/bloodB"), this.getFootX(), this.getCenterY(), 1, 0.75 + Math.random() * 0.25, null, false);
+                        this._level.fx.playAnimOld((Std.random(2) == 0 ? "fx_bloodA/bloodA" : "fxBloodB/bloodB"), this.getFootX(), this.getCenterY(), -1, 1.75, 0.5, false);
                     }
                 } else {
-                    FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 11141120, 60.0, 2.5, 1.5, null);
+                    FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 11141120, 60.0, 2.5, 1.5, null);
                     super.popText(Lang.t._("EXECUTED!"), 12255232);
                 }
                 this.life = 0;
                 a.inflictedDmg = 99999;
-                this._level.fx.bloodHitFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1);
-                this._level.fx.bloodHitFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -1);
+                this._level.fx.bloodHitFree(this.getFootX(), this.getCenterY(), 1);
+                this._level.fx.bloodHitFree(this.getFootX(), this.getCenterY(), -1);
                 if (!this.disableSplatter) {
-                    Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + (5.0 + Math.random() * 5.0), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (5.0 + Math.random() * 5.0), -(0.3 + Math.random() * 0.8999999999999999), 100.0 + Math.random() * 50.0);
-                    Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + (5.0 + Math.random() * 5.0), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (5.0 + Math.random() * 5.0), -(1.7 + Math.random() * 1.3), 100.0 + Math.random() * 50.0);
+                    Splatter.directionalThin(this._level, this.getFootX() + (5.0 + Math.random() * 5.0), this.getCenterY() + (5.0 + Math.random() * 5.0), -(0.3 + Math.random() * 0.8999999999999999), 100.0 + Math.random() * 50.0);
+                    Splatter.directionalThin(this._level, this.getFootX() + (5.0 + Math.random() * 5.0), this.getCenterY() + (5.0 + Math.random() * 5.0), -(1.7 + Math.random() * 1.3), 100.0 + Math.random() * 50.0);
                     Splatter.explosion(this);
                 }
             }
@@ -4494,13 +4493,13 @@ class Mob extends Entity {
         if (a.hitResult == HitResult.Critical && this._level.game.hero != null) {
             ang = (a.dirSourceToTarget() == -1 ? 0.0 : 3.14) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
             if (!this.disableSplatter) {
-                Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(ang) * 10.0, ang, 60.0 + Math.random() * 40.0);
+                Splatter.directionalThin(this._level, this.getFootX() + Math.random() * 5.0 * (Std.random(2) * 2 - 1), this.getCenterY() + Math.sin(ang) * 10.0, ang, 60.0 + Math.random() * 40.0);
             }
             var g: Data.Skin = this._level.game.hero.getSkinInfo();
             if (g.consoleCmdId == "sklaus") {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.xmas_crit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.xmas_crit, this.getFootX(), this.getCenterY(), 0.5, null, null);
             } else {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.hit_crit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.hit_crit, this.getFootX(), this.getCenterY(), 0.5, null, null);
             }
         }
         if (!this.disableSplatter) {
@@ -4585,7 +4584,7 @@ class Mob extends Entity {
                         } else {
                             carrier2 = a.source;
                         }
-                        ang = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((carrier2.cy + carrier2.yr) * 24.0 - carrier2.hei * 0.5), (this.cx + this.xr) * 24.0 - (carrier2.cx + carrier2.xr) * 24.0);
+                        ang = Math.atan2(this.getCenterY() - carrier2.getCenterY(), this.getFootX() - carrier2.getFootX());
                         f = this.getDiminishingFactor(65, 3, 7, null);
                         this.bdx += Math.cos(ang) * (0.03 + Math.random() * 0.010000000000000002) * f;
                     }
@@ -4653,7 +4652,7 @@ class Mob extends Entity {
 
     public function playDamageSounds(a: tool.atk.AttackData): Void {
         if (this.life <= 0) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_zmb_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_zmb_die, this.getFootX(), this.getCenterY(), null, null, null);
         } else {
             var dotCd: Float = 0.25;
             var enumIndex: Int = Type.enumIndex(a.dmgType);
@@ -4681,7 +4680,7 @@ class Mob extends Entity {
                     snd = hxd.Res.sfx.enm.enm_zmb_dmg;
             }
             if (snd != null) {
-                this._level.lAudio.playEventAt(snd, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+                this._level.lAudio.playEventAt(snd, this.getFootX(), this.getCenterY(), 0.75, null, null);
             }
         }
     }
@@ -4828,16 +4827,12 @@ class Mob extends Entity {
             if (count % 10 == 0) {
                 var lAudio2: LevelAudio = this._level.lAudio;
                 var loadCache2: hxd.res.Sound = hxd.Res.sfx.gpfeedback.perk_combo_hit10;
-                var gameHero2: en.Hero = this._level.game.hero;
-                var gameHero: en.Hero = this._level.game.hero;
-                lAudio2.playEventAt(loadCache2, (gameHero2.cx + gameHero2.xr) * 24.0, (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5, null, null, null);
+                lAudio2.playEventAt(loadCache2, this._level.game.hero.getFootX(), this._level.game.hero.getCenterY(), null, null, null);
             } else {
                 var lAudio3: LevelAudio = this._level.lAudio;
                 var loadCache3: hxd.res.Sound = hxd.Res.sfx.gpfeedback.perk_combo_hit;
-                var gameHero3: en.Hero = this._level.game.hero;
-                var gameHero4: en.Hero = this._level.game.hero;
                 var value5: Float = (count - 1) * 0.5;
-                lAudio3.playEventAt(loadCache3, (gameHero3.cx + gameHero3.xr) * 24.0, (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5, 1.0, 1.0 + (value5 < 0.0 ? 0.0 : (value5 > 12.0 ? 12.0 : value5)), null);
+                lAudio3.playEventAt(loadCache3, this._level.game.hero.getFootX(), this._level.game.hero.getCenterY(), 1.0, 1.0 + (value5 < 0.0 ? 0.0 : (value5 > 12.0 ? 12.0 : value5)), null);
             }
         }
         if ((this.life <= 0 || this.destroyed) && !this.isTrashMob() && this.cd.has("doorStuned") && a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.BaseballBat) && !this._level.game.user.itemMeta.hasRevealedItem("HotlineMiamiChicken") && !this._level.game.hero.hasBlueprint("HotlineMiamiChicken")) {
@@ -4845,49 +4840,47 @@ class Mob extends Entity {
             this._level.game.log.blueprint("HotlineMiamiChicken", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.6);
             Boot.ME.slowMo(1.5, 0.4, true, null);
-            var gameHero5: en.Hero = this._level.game.hero;
-            var gameHero6: en.Hero = this._level.game.hero;
-            this._level.fx.dust((gameHero5.cx + gameHero5.xr) * 24.0, (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5, 48.0, 60, 10027008);
+            this._level.fx.dust(this._level.game.hero.getFootX(), this._level.game.hero.getCenterY(), 48.0, 60, 10027008);
             this._level.fx.flashMask(10027008, 0.3, 1.5);
             var level2: pr.Level = this._level;
             var xPx: Float = (this.cx + this.xr)*24.0;
             var value9: Float = Math.random() * 10.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var value11: Float = -10.0 + Math.random() * 20.0;
             var value12: Float = Math.PI * 2.0;
             Splatter.directionalLarge(level2, xPx + value9, centerY + value11, Math.random() * value12, 150.0 + Math.random() * 100.0);
             var level4: pr.Level = this._level;
             var xPx2: Float = (this.cx + this.xr)*24.0;
             var value14: Float = Math.random() * 10.0;
-            var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY2: Float = this.getCenterY();
             var value16: Float = -10.0 + Math.random() * 20.0;
             var value17: Float = Math.PI * 2.0;
             Splatter.directionalLarge(level4, xPx2 + value14, centerY2 + value16, Math.random() * value17, 150.0 + Math.random() * 100.0);
             var level5: pr.Level = this._level;
             var xPx3: Float = (this.cx + this.xr)*24.0;
             var value19: Float = Math.random() * 10.0;
-            var centerY3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY3: Float = this.getCenterY();
             var value21: Float = -10.0 + Math.random() * 20.0;
             var value22: Float = Math.PI * 2.0;
             Splatter.directionalLarge(level5, xPx3 + value19, centerY3 + value21, Math.random() * value22, 150.0 + Math.random() * 100.0);
             var level3: pr.Level = this._level;
             var xPx4: Float = (this.cx + this.xr)*24.0;
             var value24: Float = Math.random() * 10.0;
-            var centerY4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY4: Float = this.getCenterY();
             var value26: Float = -10.0 + Math.random() * 20.0;
             var value27: Float = Math.PI * 2.0;
             Splatter.directionalLarge(level3, xPx4 + value24, centerY4 + value26, Math.random() * value27, 150.0 + Math.random() * 100.0);
             var level6: pr.Level = this._level;
             var xPx5: Float = (this.cx + this.xr)*24.0;
             var value29: Float = Math.random() * 10.0;
-            var centerY5: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY5: Float = this.getCenterY();
             var value31: Float = -10.0 + Math.random() * 20.0;
             var value32: Float = Math.PI * 2.0;
             Splatter.directionalLarge(level6, xPx5 + value29, centerY5 + value31, Math.random() * value32, 150.0 + Math.random() * 100.0);
             var level7: pr.Level = this._level;
             var xPx6: Float = (this.cx + this.xr)*24.0;
             var value34: Float = Math.random() * 10.0;
-            var centerY6: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY6: Float = this.getCenterY();
             var value36: Float = -10.0 + Math.random() * 20.0;
             var value37: Float = Math.PI * 2.0;
             Splatter.directionalLarge(level7, xPx6 + value34, centerY6 + value36, Math.random() * value37, 150.0 + Math.random() * 100.0);
@@ -4926,7 +4919,7 @@ class Mob extends Entity {
         }
         var atk: tool.atk.AttackData;
         if (this.cd.has("handHooked") && Math.abs(this.bdx) > 0.1 && !e.cd.hasSetS("handHooked", 0.5, false)) {
-            if (this.bdx * (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) > 0.0 && Std.is(e, en.Mob)) {
+            if (this.bdx * (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1)) > 0.0 && Std.is(e, en.Mob)) {
                 atk = tool.atk.AttackUtils.createFromHero(null, super.getHighestAffectValue(104), null);
                 atk.addTag(2);
                 atk.critMul = 1.0;
@@ -4937,8 +4930,8 @@ class Mob extends Entity {
             }
         }
         if (this.affects[105].length > 0 && Math.abs(this.bdx) > 0.1) {
-            if (this.bdx * (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) > 0.0 && Std.is(e, en.Mob)) {
-                var bumpDir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            if (this.bdx * (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1)) > 0.0 && Std.is(e, en.Mob)) {
+                var bumpDir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                 atk = tool.atk.AttackUtils.createFromHero(null, super.getHighestAffectValue(105), null);
                 atk.addTag(2);
                 atk.critMul = 1.0;
@@ -5058,7 +5051,7 @@ class Mob extends Entity {
         }
         if (x == 133 && isActive && super.hasReceivedAffix("ThawArea")) {
             var r: Null<Float> = Data.affix.byId.get("ThawArea").props.radius;
-            this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(r, Float) * 24.0, null);
+            this._level.fx.frostNova(this.getFootX(), this.getCenterY(), cast(r, Float) * 24.0, null);
             for (e in this._team.members) {
                 var flag2: Bool;
                 if (e != this && Std.is(e, en.Mob) && e.canBeHitBy(this) && e.life > 0 && !e.destroyed) {
@@ -5158,9 +5151,9 @@ class Mob extends Entity {
             this._level.addTickAreaAffectS(x, y, 92, cast Const.value0("ThawExplosion"), 0.0);
         }
     });
-        this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Const.color("IceColor"));
+        this._level.fx.smallIceExplosion(this.getFootX(), this.getCenterY(), Const.color("IceColor"));
         this.setAffectS(23, (cast Const.value0("ThawExplosion")) * this.getDiminishingFactor(76, 1, 3, null));
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, range * 24.0 * 1.3, cast 1, 1.5, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 7625956, range * 24.0 * 1.3, cast 1, 1.5, null);
         this._level.viewport.shakeS(0.2, 0.2, 0.2);
         Boot.ME.slowMo(0.05, 0.3, null, null);
     }
@@ -5179,15 +5172,15 @@ class Mob extends Entity {
         atk.dmgType = DamageType.BleedExplosion;
         tool.atk.AttackUtils.hit(atk, this);
         super.removeAllAffects(89);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 11141120, 60.0, 2.5, 1.5, null);
-        this._level.fx.bloodHitFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1);
-        this._level.fx.bloodHitFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -1);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 11141120, 60.0, 2.5, 1.5, null);
+        this._level.fx.bloodHitFree(this.getFootX(), this.getCenterY(), 1);
+        this._level.fx.bloodHitFree(this.getFootX(), this.getCenterY(), -1);
         if (!this.disableSplatter) {
-            Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + (5.0 + Math.random() * 5.0), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (5.0 + Math.random() * 5.0), -(0.3 + Math.random() * 0.8999999999999999), 100.0 + Math.random() * 50.0);
-            Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + (5.0 + Math.random() * 5.0), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (5.0 + Math.random() * 5.0), -(1.7 + Math.random() * 1.3), 100.0 + Math.random() * 50.0);
+            Splatter.directionalThin(this._level, this.getFootX() + (5.0 + Math.random() * 5.0), this.getCenterY() + (5.0 + Math.random() * 5.0), -(0.3 + Math.random() * 0.8999999999999999), 100.0 + Math.random() * 50.0);
+            Splatter.directionalThin(this._level, this.getFootX() + (5.0 + Math.random() * 5.0), this.getCenterY() + (5.0 + Math.random() * 5.0), -(1.7 + Math.random() * 1.3), 100.0 + Math.random() * 50.0);
             Splatter.explosion(this);
         }
-        this._level.fx.bloodNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius * 1.2);
+        this._level.fx.bloodNova(this.getFootX(), this.getCenterY(), this.radius * 1.2);
         this._level.lAudio.playEventOn(hxd.Res.sfx.enm.hit_blood_stack, this, null, null, null);
     }
 
@@ -5214,7 +5207,7 @@ class Mob extends Entity {
         var pow: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
         var eCd: tool.Cooldown = e.cd;
         eCd.setF("contactHit", 0.3 * e.cd.baseFps, false);
-        var rand: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow;
+        var rand: Float = (0.3 + Math.random() * 0.04999999999999999) * (e.getFootX() < this.getFootX() ? -1 : 1) * pow;
         e.bump(rand, 0.0, null);
     }
 
@@ -5326,11 +5319,11 @@ class Mob extends Entity {
             var colorStart: Null<Int> = glowOuterColor;
             var colorEnd: Null<Int> = glowInnerColor;
             var offset: Int = (necromant.dir > 0 ? 48 : -48);
-            var fromX: Float = (necromant.cx + necromant.xr) * 24.0 + offset;
-            var fromY: Float = (necromant.cy + necromant.yr) * 24.0 - necromant.hei * 0.5;
+            var fromX: Float = necromant.getFootX() + offset;
+            var fromY: Float = necromant.getCenterY();
             var soul: en.Mob = this;
-            var targetX: Float = (soul.cx + soul.xr) * 24.0;
-            var targetY: Float = (soul.cy + soul.yr) * 24.0 - soul.hei * 0.5;
+            var targetX: Float = soul.getFootX();
+            var targetY: Float = soul.getCenterY();
             var ConstGRID: Int = 24;
             var a: Float = atan2(targetY - fromY, targetX - fromX);
             fromX += cos(a) * 25.0;
@@ -5371,7 +5364,7 @@ class Mob extends Entity {
         }
         var rising: Bool = this.cd.has("risingFx") && !this.cd.hasSetS("riseFx", 0.06, false);
         if (rising) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd.getRatio("risingFx"), null);
+            this._level.fx.riseFromGround(this.getFootX(), this.getFootY(), this.cd.getRatio("risingFx"), null);
         }
         if (this.lifeBar != null && this.lifeBar.visible) {
             if (this.affects[48].length > 0 && !this.invisibilitySuspended() || this.cd != null && this.cd.has("tempDeath")) {
@@ -5506,7 +5499,7 @@ class Mob extends Entity {
             super.removeAllAffects(17);
             if (floors >= 0.5) {
                 this.setAffectS(8, (1.5 + Math.random() * 0.5));
-                this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
+                this._level.fx.landHeavy(this.getFootX(), this.getFootY(), null, null);
                 floors += 1.0;
             }
         }
@@ -5529,7 +5522,7 @@ class Mob extends Entity {
         var a: tool.atk.AttackData;
         if (floors >= 2.0) {
             super.removeAllAffects(65);
-            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
+            this._level.fx.landHeavy(this.getFootX(), this.getFootY(), null, null);
             var dmg: Float = this.fallMobHighDamage * totalMult;
             if (floors >= 3.0) {
                 dmg *= 2.0;
@@ -5561,7 +5554,7 @@ class Mob extends Entity {
             }
         }
         if (this.affects[46].length > 0 && this.life <= 0) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_MedusaHead_Body_Destroyed, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_MedusaHead_Body_Destroyed, this.getFootX(), this.getCenterY(), null, null, null);
         }
         super.removeAllAffects(46);
     }
@@ -6103,7 +6096,7 @@ class Mob extends Entity {
     }
 
     public function onEliteTeleport(r: Float): Void {
-        this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.etTarget.cx + 0.5) * 24.0, (this.etTarget.cy + 0.5) * 24.0, 9711313);
+        this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.etTarget.cx + 0.5) * 24.0, (this.etTarget.cy + 0.5) * 24.0, 9711313);
         var dir: Int;
         if (this.etTarget.cx > this.cx) {
             dir = 1;
@@ -6120,7 +6113,7 @@ class Mob extends Entity {
         }
         @:bypassAccessor this.dir = dir2;
         this.setPosCase(this.etTarget.cx, this.etTarget.cy, null, null);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp, this.getFootX(), this.getCenterY(), null, null, null);
         this.interruptRunningEliteSkills();
     }
 
@@ -6325,7 +6318,7 @@ class Mob extends Entity {
         }
         this.onEliteWakeUp();
         super.removeAllAffects(33);
-        this._level.fx.eliteWakeUp((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null);
+        this._level.fx.eliteWakeUp(this.getFootX(), this.getCenterY(), null, null);
         this._level.viewport.shakeS(0.8, 0.8, 1.0);
         this._level.fx.flashMask(7379394, 0.2, 0.8);
         this.setNemesisTarget(by);
@@ -6344,7 +6337,7 @@ class Mob extends Entity {
         Boot.ME.slowMo(0.4, 0.2, null, null);
         var value: Float = ((this : en.Mob).sprScaleX + (this : en.Mob).sprScaleY) * 0.5;
         (this : en.Mob).sprScaleX = (this : en.Mob).sprScaleY = value + 0.25;
-        this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.eliteAnger(this.getFootX(), this.getCenterY());
         this.setAffectS(34, 99999.0);
         this.setAffectS(8, 1.0);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_elite_phase, null, null, null);
@@ -6373,20 +6366,20 @@ class Mob extends Entity {
                 if (door == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var doorX: Float = (door.cx + door.xr) * 24.0;
-                    var doorCenterY: Float = (door.cy + door.yr) * 24.0 - door.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var doorX: Float = door.getFootX();
+                    var doorCenterY: Float = door.getCenterY();
                     dist = Math.sqrt((xPx - doorX) * (xPx - doorX) + (centerY - doorCenterY) * (centerY - doorCenterY));
                 }
                 var dist2: Float;
                 if (nearestDoor == null) {
                     dist2 = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var nearestDoorX: Float = (nearestDoor.cx + nearestDoor.xr) * 24.0;
-                    var nearestDoorCenterY: Float = (nearestDoor.cy + nearestDoor.yr) * 24.0 - nearestDoor.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var nearestDoorX: Float = nearestDoor.getFootX();
+                    var nearestDoorCenterY: Float = nearestDoor.getCenterY();
                     dist2 = Math.sqrt((xPx - nearestDoorX) * (xPx - nearestDoorX) + (centerY - nearestDoorCenterY) * (centerY - nearestDoorCenterY));
                 }
                 flag = dist < dist2;
@@ -6822,9 +6815,9 @@ class Mob extends Entity {
     public function chooseAnchoredPoint(pawRadius: Int, ang: Null<Float>, offset: tool.FPoint): tool.FPoint {
         var self = this;
         var cellX: Int = (offset != null ? Std.int(offset.x / 24.0) : this.cx);
-        var cellY: Int = (offset != null ? Std.int(offset.y / 24.0) : Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0));
-        var pixelX: Float = (offset != null ? offset.x : (this.cx + this.xr) * 24.0);
-        var pixelY: Float = (offset != null ? offset.y : (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        var cellY: Int = (offset != null ? Std.int(offset.y / 24.0) : Std.int(this.getCenterY() / 24.0));
+        var pixelX: Float = (offset != null ? offset.x : this.getFootX());
+        var pixelY: Float = (offset != null ? offset.y : this.getCenterY());
         var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
         for (item in Bresenham.getDisc(cellX, cellY, pawRadius)) {
             var noColl: Bool = self.sightCheckCase(item.x, item.y, (null : Null<Int>))
@@ -6884,7 +6877,7 @@ class Mob extends Entity {
         });
         var pt: h2d.col.IPoint = dh.getBest();
         if (pt == null) {
-            return new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            return new tool.FPoint(this.getFootX(), this.getCenterY());
         }
         return this.snap(pt);
     }
@@ -6964,7 +6957,7 @@ class Mob extends Entity {
         });
         var pt: h2d.col.IPoint = dh.getBest();
         if (pt == null) {
-            return new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            return new tool.FPoint(this.getFootX(), this.getCenterY());
         }
         return this.snap(pt);
     }

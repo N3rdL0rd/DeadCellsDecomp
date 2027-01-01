@@ -46,7 +46,7 @@ class GiantDeath extends GameCinematic {
                 this.boss.leftHand.cleanDOT();
                 this.boss.rightHand.cleanDOT();
                 this.boss.eye.cleanDOT();
-                hero.bump((heroTarget - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.6, true);
+                hero.bump((heroTarget - hero.getFootX()) / 24.0 * 0.2, -0.6, true);
                 this.trackHeroLanding();
                 end("heroLanded");
                 500;
@@ -157,7 +157,7 @@ class GiantDeath extends GameCinematic {
                 this.boss.leftHand.cleanDOT();
                 this.boss.rightHand.cleanDOT();
                 this.boss.eye.cleanDOT();
-                hero.bump((heroTarget - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.6, true);
+                hero.bump((heroTarget - hero.getFootX()) / 24.0 * 0.2, -0.6, true);
                 this.trackHeroLanding();
                 end("heroLanded");
                 500;

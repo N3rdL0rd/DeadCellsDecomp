@@ -11,13 +11,11 @@ class LightningWhip extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cx + owner.xr) * 24.0;
+        return this.owner.getFootX();
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5 + (super.isLastCycle() ? -6 : 0);
+        return this.owner.getCenterY() + (super.isLastCycle() ? -6 : 0);
     }
 
     public function getNextTarget(prevTargets: Array<Entity>, rangeCase: Float): Entity {
@@ -92,7 +90,7 @@ class LightningWhip extends tool.Weapon {
         }
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
-        owner3.dir = (e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        owner3.dir = (e == null ? owner2.dir : (owner2.getFootX() > e.getFootX() ? -1 : 1));
         var owner4: en.Hero = this.owner;
         var dist: Float;
         if (e == null) {
@@ -110,7 +108,7 @@ class LightningWhip extends tool.Weapon {
         }
         if (dist - e.radius > cast(range, Float)) {
             var owner5: en.Hero = this.owner;
-            var a: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner5.cx + owner5.xr) * 24.0));
+            var a: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - owner5.getCenterY(), e.getFootX() - owner5.getFootX()));
             var r: Float = cast(range, Float) - 1.5;
             var tx: Float = this.get_shootX() + Math.cos(a) * r * 24.0;
             var ty: Float = this.get_shootY() + Math.sin(a) * r * 24.0;
@@ -123,13 +121,13 @@ class LightningWhip extends tool.Weapon {
             return false;
         }
         if (super.isLastCycle()) {
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY() + (3.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
+            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
+            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY() + (3.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), e.getFootX(), e.getCenterY() + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
         } else {
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
+            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
         }
-        this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5);
-        this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+        this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY());
+        this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.dmgType = DamageType.Electricity;
         a.addTag(7);
@@ -147,9 +145,9 @@ class LightningWhip extends tool.Weapon {
                     break;
                 }
                 var fx4: Fx = this.owner._level.fx;
-                fx4.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (next.cx + next.xr) * 24.0, ((next.cy + next.yr) * 24.0) - next.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
+                fx4.lightningBoltWhip(e.getFootX(), ((e.getFootY()) - e.hei * 0.5), next.getFootX(), (next.getFootY()) - next.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
                 var eCellX: Float = e.cx + e.xr;
-                this.checkForQuadTreeElementsOnWay(eCellX * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (next.cx + next.xr) * 24.0, (next.cy + next.yr) * 24.0 - next.hei * 0.5);
+                this.checkForQuadTreeElementsOnWay(eCellX * 24.0, ((e.getFootY()) - e.hei * 0.5), next.getFootX(), next.getCenterY());
                 e = next;
                 a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var power: Dynamic;

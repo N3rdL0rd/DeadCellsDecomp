@@ -126,7 +126,7 @@ class FlaskGoggles extends en.Interactive {
                 value = camBounds2.x;
             } else {
                 var relativeTo2: Entity = camBounds2.relativeTo;
-                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + camBounds2.x * camBounds2.relativeTo.dir;
+                value = relativeTo2.getFootX() + camBounds2.x * camBounds2.relativeTo.dir;
             }
             var leftLimit: Float = value - camBounds2.widPx * 0.5 + this._level.viewport.wid / 2.0 - (cast(this.paddings.get(Direction.Left), Int) : Int) * 24;
             var camBounds3: tool.Area = this.camBounds;
@@ -135,7 +135,7 @@ class FlaskGoggles extends en.Interactive {
                 value2 = camBounds3.x;
             } else {
                 var relativeTo3: Entity = camBounds3.relativeTo;
-                value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + camBounds3.x * camBounds3.relativeTo.dir;
+                value2 = relativeTo3.getFootX() + camBounds3.x * camBounds3.relativeTo.dir;
             }
             var rightLimit: Float = value2 + camBounds3.widPx * 0.5 - this._level.viewport.wid / 2.0 + (cast(this.paddings.get(Direction.Right), Int) : Int) * 24;
             if (leftLimit < rightLimit) {
@@ -152,10 +152,10 @@ class FlaskGoggles extends en.Interactive {
             } else {
                 if (camBounds4.relativeTo.affects[0].length > 0) {
                     var relativeTo4: Entity = camBounds4.relativeTo;
-                    value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - camBounds4.relativeTo.hei * 0.5 + camBounds4.y;
+                    value3 = relativeTo4.getFootY() - camBounds4.relativeTo.hei * 0.5 + camBounds4.y;
                 } else {
                     var relativeTo5: Entity = camBounds4.relativeTo;
-                    value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + camBounds4.y;
+                    value3 = relativeTo5.getCenterY() + camBounds4.y;
                 }
             }
             var topLimit: Float = value3 - camBounds4.heiPx * 0.5 + this._level.viewport.hei / 2.0 - (cast(this.paddings.get(Direction.Up), Int) : Int) * 24;
@@ -166,10 +166,10 @@ class FlaskGoggles extends en.Interactive {
             } else {
                 if (camBounds5.relativeTo.affects[0].length > 0) {
                     var relativeTo6: Entity = camBounds5.relativeTo;
-                    value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
+                    value4 = relativeTo6.getFootY() - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
                 } else {
                     var relativeTo7: Entity = camBounds5.relativeTo;
-                    value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
+                    value4 = relativeTo7.getCenterY() + camBounds5.y;
                 }
             }
             var botLimit: Float = value4 + camBounds5.heiPx * 0.5 - this._level.viewport.hei / 2.0 + (cast(this.paddings.get(Direction.Down), Int) : Int) * 24;
@@ -205,7 +205,7 @@ class FlaskGoggles extends en.Interactive {
             Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_buy, null);
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
-                gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void)));
+                gc.heroWalkUntil(this._level.game.hero, this.getFootX(), null, (null : (Void -> Void)));
                 end("walk");
                 100;
                 this._level.game.hero.spr.get_anim().play("idleThink", null, null);
@@ -217,7 +217,7 @@ class FlaskGoggles extends en.Interactive {
             gc.onDisposeCb = this.enterGoggles;
         } else {
             super.popError(Lang.t._("Pas assez d'or !"), null);
-            this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 2);
+            this._level.fx.refusal(this.getFootX(), this.getCenterY(), cast 2);
         }
     }
 
@@ -234,7 +234,7 @@ class FlaskGoggles extends en.Interactive {
             value = camBounds2.x;
         } else {
             var relativeTo2: Entity = camBounds2.relativeTo;
-            value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + camBounds2.x * camBounds2.relativeTo.dir;
+            value = relativeTo2.getFootX() + camBounds2.x * camBounds2.relativeTo.dir;
         }
         var camBounds3: tool.Area = this.camBounds;
         var value2: Float;
@@ -243,10 +243,10 @@ class FlaskGoggles extends en.Interactive {
         } else {
             if (camBounds3.relativeTo.affects[0].length > 0) {
                 var relativeTo3: Entity = camBounds3.relativeTo;
-                value2 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - camBounds3.relativeTo.hei * 0.5 + camBounds3.y;
+                value2 = relativeTo3.getFootY() - camBounds3.relativeTo.hei * 0.5 + camBounds3.y;
             } else {
                 var relativeTo4: Entity = camBounds3.relativeTo;
-                value2 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + camBounds3.y;
+                value2 = relativeTo4.getCenterY() + camBounds3.y;
             }
         }
         this._level.viewport.goTo(value, value2 + 36.0, null);
@@ -256,7 +256,7 @@ class FlaskGoggles extends en.Interactive {
             value3 = camBounds4.x;
         } else {
             var relativeTo5: Entity = camBounds4.relativeTo;
-            value3 = (relativeTo5.cx + relativeTo5.xr) * 24.0 + camBounds4.x * camBounds4.relativeTo.dir;
+            value3 = relativeTo5.getFootX() + camBounds4.x * camBounds4.relativeTo.dir;
         }
         var camBounds5: tool.Area = this.camBounds;
         var value4: Float;
@@ -265,10 +265,10 @@ class FlaskGoggles extends en.Interactive {
         } else {
             if (camBounds5.relativeTo.affects[0].length > 0) {
                 var relativeTo6: Entity = camBounds5.relativeTo;
-                value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
+                value4 = relativeTo6.getFootY() - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
             } else {
                 var relativeTo7: Entity = camBounds5.relativeTo;
-                value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
+                value4 = relativeTo7.getCenterY() + camBounds5.y;
             }
         }
         this._level.viewport.showFocus(value3, value4 + 36.0, 0.5);

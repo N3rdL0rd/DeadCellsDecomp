@@ -173,18 +173,18 @@ class S_Cat extends en.pet.PetMob {
                                 value = area.x;
                             } else {
                                 var areaRelativeTo: Entity = area.relativeTo;
-                                value = (areaRelativeTo.cx + areaRelativeTo.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value = areaRelativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= e.getFootX() - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (area.relativeTo == null) {
                                     value2 = area.x;
                                 } else {
                                     var areaRelativeTo2: Entity = area.relativeTo;
-                                    value2 = (areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                    value2 = areaRelativeTo2.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < e.getFootX() + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -196,13 +196,13 @@ class S_Cat extends en.pet.PetMob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var areaRelativeTo3: Entity = area.relativeTo;
-                                        value3 = (areaRelativeTo3.cy + areaRelativeTo3.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value3 = areaRelativeTo3.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var areaRelativeTo4: Entity = area.relativeTo;
-                                        value3 = (areaRelativeTo4.cy + areaRelativeTo4.yr) * 24.0 - areaRelativeTo4.hei * 0.5 + area.y;
+                                        value3 = areaRelativeTo4.getCenterY() + area.y;
                                     }
                                 }
-                                flag3 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= e.getCenterY() - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -213,34 +213,34 @@ class S_Cat extends en.pet.PetMob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var areaRelativeTo5: Entity = area.relativeTo;
-                                        value4 = (areaRelativeTo5.cy + areaRelativeTo5.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value4 = areaRelativeTo5.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var areaRelativeTo6: Entity = area.relativeTo;
-                                        value4 = (areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0 - areaRelativeTo6.hei * 0.5 + area.y;
+                                        value4 = areaRelativeTo6.getCenterY() + area.y;
                                     }
                                 }
                             } else {
                                 return false;
                             }
-                            return value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            return value4 < e.getCenterY() + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         }
                         var value6: Float;
                         if (area.relativeTo == null) {
                             value6 = area.x;
                         } else {
                             var areaRelativeTo7: Entity = area.relativeTo;
-                            value6 = (areaRelativeTo7.cx + areaRelativeTo7.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value6 = areaRelativeTo7.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value6 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
+                        if (value6 >= e.getFootX() - e.radius - area.widPx * 0.5) {
                             var value7: Float;
                             if (area.relativeTo == null) {
                                 value7 = area.x;
                             } else {
                                 var areaRelativeTo8: Entity = area.relativeTo;
-                                value7 = (areaRelativeTo8.cx + areaRelativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value7 = areaRelativeTo8.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag4 = value7 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
+                            flag4 = value7 < e.getFootX() + e.radius + area.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -252,13 +252,13 @@ class S_Cat extends en.pet.PetMob {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo9: Entity = area.relativeTo;
-                                    value8 = (areaRelativeTo9.cy + areaRelativeTo9.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value8 = areaRelativeTo9.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo10: Entity = area.relativeTo;
-                                    value8 = (areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0 - areaRelativeTo10.hei * 0.5 + area.y;
+                                    value8 = areaRelativeTo10.getCenterY() + area.y;
                                 }
                             }
-                            flag5 = value8 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
+                            flag5 = value8 >= e.getCenterY() - e.hei * 0.5 - area.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -269,16 +269,16 @@ class S_Cat extends en.pet.PetMob {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo11: Entity = area.relativeTo;
-                                    value9 = (areaRelativeTo11.cy + areaRelativeTo11.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value9 = areaRelativeTo11.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo12: Entity = area.relativeTo;
-                                    value9 = (areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0 - areaRelativeTo12.hei * 0.5 + area.y;
+                                    value9 = areaRelativeTo12.getCenterY() + area.y;
                                 }
                             }
                         } else {
                             return false;
                         }
-                        return value9 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
+                        return value9 < e.getCenterY() + e.hei * 0.5 + area.heiPx * 0.5;
                     }
                     if (area.isCircle) {
                         var value5: Float;
@@ -286,7 +286,7 @@ class S_Cat extends en.pet.PetMob {
                             value5 = area.x;
                         } else {
                             var areaRelativeTo13: Entity = area.relativeTo;
-                            value5 = (areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value5 = areaRelativeTo13.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
                         if (area.relativeTo == null) {
@@ -294,14 +294,14 @@ class S_Cat extends en.pet.PetMob {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo14: Entity = area.relativeTo;
-                                value10 = (areaRelativeTo14.cy + areaRelativeTo14.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value10 = areaRelativeTo14.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo15: Entity = area.relativeTo;
-                                value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
+                                value10 = areaRelativeTo15.getCenterY() + area.y;
                             }
                         }
-                        var eX: Float = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var eX: Float = e.getFootX();
+                        var eCenterY: Float = e.getCenterY();
                         return (value5 - eX) * (value5 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     }
                     var value13: Float;
@@ -309,18 +309,18 @@ class S_Cat extends en.pet.PetMob {
                         value13 = area.x;
                     } else {
                         var areaRelativeTo16: Entity = area.relativeTo;
-                        value13 = (areaRelativeTo16.cx + areaRelativeTo16.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value13 = areaRelativeTo16.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var flag6: Bool;
-                    if ((e.cx + e.xr) * 24.0 >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
+                    if (e.getFootX() >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
                         var value14: Float;
                         if (area.relativeTo == null) {
                             value14 = area.x;
                         } else {
                             var areaRelativeTo17: Entity = area.relativeTo;
-                            value14 = (areaRelativeTo17.cx + areaRelativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value14 = areaRelativeTo17.getFootX() + area.x * area.relativeTo.dir;
                         }
-                        flag6 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
+                        flag6 = e.getFootX() < value14 + area.widPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag6 = false;
                     }
@@ -332,13 +332,13 @@ class S_Cat extends en.pet.PetMob {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo18: Entity = area.relativeTo;
-                                value15 = (areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value15 = areaRelativeTo18.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo19: Entity = area.relativeTo;
-                                value15 = (areaRelativeTo19.cy + areaRelativeTo19.yr) * 24.0 - areaRelativeTo19.hei * 0.5 + area.y;
+                                value15 = areaRelativeTo19.getCenterY() + area.y;
                             }
                         }
-                        flag7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
+                        flag7 = e.getCenterY() >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
                     } else {
                         flag7 = false;
                     }
@@ -349,16 +349,16 @@ class S_Cat extends en.pet.PetMob {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo20: Entity = area.relativeTo;
-                                value16 = (areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value16 = areaRelativeTo20.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo21: Entity = area.relativeTo;
-                                value16 = (areaRelativeTo21.cy + areaRelativeTo21.yr) * 24.0 - areaRelativeTo21.hei * 0.5 + area.y;
+                                value16 = areaRelativeTo21.getCenterY() + area.y;
                             }
                         }
                     } else {
                         return false;
                     }
-                    return (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + area.heiPx * 0.5 + e.radius * 0.75;
+                    return e.getCenterY() < value16 + area.heiPx * 0.5 + e.radius * 0.75;
                 }
                 return false;
             }
@@ -501,12 +501,11 @@ class S_Cat extends en.pet.PetMob {
         this.cd.setF("chargingClawFury", this.furySkillInf.charge * this.cd.baseFps, false);
         this.spr.get_anim().play("AtkSpecialLaunch", null, null);
         this.setAffectS(4, totalDuration, true);
-        catInitPosX[0] = (this.cx + this.xr) * 24.0;
-        catInitPosY[0] = (this.cy + this.yr) * 24.0;
-        var parent4: Entity = this.parent;
-        catTargetPosX[0] = (parent4.cx + parent4.xr) * 24.0 + this.dir * cast(this.furySkillInf.props.distance, Float) * 24.0;
+        catInitPosX[0] = this.getFootX();
+        catInitPosY[0] = this.getFootY();
+        catTargetPosX[0] = this.parent.getFootX() + this.dir * cast(this.furySkillInf.props.distance, Float) * 24.0;
         var parent2: Entity = this.parent;
-        catTargetPosY[0] = (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5;
+        catTargetPosY[0] = parent2.getCenterY();
         (cast this.parent : en.Hero).onInvisibilityBreakingAction();
         (cast this.parent : en.Hero).spr.get_anim().playCustomSequence("AtkBatVolley", 4, 20, null).setSpeed(cast(this.furySkillInf.props.speed, Float));
         return;
@@ -557,7 +556,7 @@ class S_Cat extends en.pet.PetMob {
             this.attached = true;
             en.mob.S_Cat.heroHasCatAttached = true;
             this.trackParent();
-            this._level.fx.teleportArrival((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 11270835);
+            this._level.fx.teleportArrival(this.getFootX(), this.getCenterY(), 0.5, 11270835);
             return;
         }
     }
@@ -1515,7 +1514,7 @@ class S_Cat extends en.pet.PetMob {
             return;
         }
         var parent2: Entity = this.parent;
-        var dirToParent: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dirToParent: Int = (parent2 == null ? this.dir : (parent2.getFootX() < this.getFootX() ? -1 : 1));
         var parent3: Entity = this.parent;
         var dx: Float = parent3.cx + parent3.xr - (this.cx + this.xr);
         if (this.maxDistFromParent < (dx < 0.0 ? -dx : dx) && this.dir != dirToParent) {
@@ -1637,7 +1636,7 @@ class S_Cat extends en.pet.PetMob {
             if (this.maxDistFromParent + 0.5 < distToParent) {
                 parent3 = this.parent;
                 dir = this.dir;
-                dir3 = (parent3 == null ? this.dir : ((parent3.cx + parent3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                dir3 = (parent3 == null ? this.dir : (parent3.getFootX() < this.getFootX() ? -1 : 1));
                 flag = dir == dir3;
             } else {
                 flag = false;
@@ -1732,7 +1731,7 @@ class S_Cat extends en.pet.PetMob {
                 attackData.critMul = attackDataCritMul * cast(item3._itemData.props.limit, Float);
                 tool.atk.AttackUtils.hit(attackData, target);
                 if (attackData.isSuccess()) {
-                    dir = (target == null ? this.dir : ((this.cx + this.xr) * 24.0 > (target.cx + target.xr) * 24.0 ? -1 : 1));
+                    dir = (target == null ? this.dir : (this.getFootX() > target.getFootX() ? -1 : 1));
                     target.bump(dir * cast(this.furySkillInf.props.bump, Float), -0.1, null);
                 }
             }
@@ -1740,16 +1739,16 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function postUpdate(): Void {
-        var prevX: Float = (this.cx + this.xr) * 24.0;
-        var prevY: Float = (this.cy + this.yr) * 24.0;
+        var prevX: Float = this.getFootX();
+        var prevY: Float = this.getFootY();
         super.postUpdate();
         if ((cast this.parent : en.Hero) != null && (cast this.parent : en.Hero).spr != null) {
             var alpha: Float = (this.cd.has("clawFury") ? 0.0 : (cast this.parent : en.Hero).spr.alpha);
             super.set_sprAlpha(alpha);
         }
         if (this.cd.has("teleJumping")) {
-            var diffY: Float = (this.cy + this.yr) * 24.0 - prevY;
-            var diffX: Float = (this.cx + this.xr) * 24.0 - prevX;
+            var diffY: Float = this.getFootY() - prevY;
+            var diffX: Float = this.getFootX() - prevX;
             var angle: Float = Math.atan2(diffY, diffX);
             var catAnimAngle: Float = (this.dir == 1 ? -0.9 : -2.3);
             if (Math.abs(angle + 1.57) > 0.1) {

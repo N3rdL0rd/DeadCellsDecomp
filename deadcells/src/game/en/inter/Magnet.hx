@@ -28,7 +28,7 @@ class Magnet extends en.Interactive {
         this.infos = Data.item.byId.get("MagnetGrenade");
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("alive", cast(this.infos.props.duration, Float) * this.cd.baseFps, false);
-        var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_gravityloop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_gravityloop, this.getFootX(), this.getCenterY(), null, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
     }
 
@@ -48,13 +48,13 @@ class Magnet extends en.Interactive {
             flag = false;
         }
         if (!flag) {
-            this._level.fx.electricBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.8, 5429502, 5329407);
+            this._level.fx.electricBall(this.getFootX(), this.getCenterY(), 10.8, 5429502, 5329407);
             if (this.isOnGround()) {
-                this._level.fx.electricGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 6245072);
+                this._level.fx.electricGround(this.getFootX(), this.getFootY(), 6245072);
             }
         }
         if (!this.cd.hasSetS("magnetFx", 0.06, false)) {
-            this._level.fx.magnetArea((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 5329407);
+            this._level.fx.magnetArea(this.getFootX(), this.getCenterY(), this.radius, 5329407);
         }
     }
 
@@ -69,10 +69,10 @@ class Magnet extends en.Interactive {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var x1: Float = (this.cx + this.xr) * 24.0;
-                    var y1: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var x2: Float = (e.cx + e.xr) * 24.0;
-                    var y2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var x1: Float = this.getFootX();
+                    var y1: Float = this.getCenterY();
+                    var x2: Float = e.getFootX();
+                    var y2: Float = e.getCenterY();
                     dist = Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
                 }
                 flag = dist <= this.radius;
@@ -81,7 +81,7 @@ class Magnet extends en.Interactive {
             }
             if (flag) {
                 var p: Float = pow * (0.7 / e.frict);
-                var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
+                var a: Float = Math.atan2(this.getCenterY() - e.getCenterY(), this.getFootX() - e.getFootX());
                 var is2: Bool = e.isOnGround();
                 if (is2) {
                     var dx: Float = Math.cos(a) * p;
@@ -139,11 +139,11 @@ class Magnet extends en.Interactive {
                 e.setAffectS(91, cast(this.infos.props.duration2, Float), dotDmg, null);
             }
         }
-        this._level.fx.elecNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(range, Float));
+        this._level.fx.elecNova(this.getFootX(), this.getCenterY(), 24.0 * cast(range, Float));
         this._level.fx.flashMask(5429502, 0.2, 0.1);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 3158271, 24.0 * cast(range, Float), 0.8, cast 2, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 3158271, 24.0 * cast(range, Float), 0.8, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.explode, this.getFootX(), this.getCenterY(), null, null, null);
         this.onExplode();
     }
 

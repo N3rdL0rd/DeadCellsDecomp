@@ -27,8 +27,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5 + (this.owner.affects[0].length > 0 ? -1 : -9);
+        return this.owner.getCenterY() + (this.owner.affects[0].length > 0 ? -1 : -9);
     }
 
     public override function onBowChargeStart(): Void {
@@ -104,9 +103,9 @@ class SonicCrossbow extends tool.weap.BaseBow {
             bulletsOut.push(b);
         }
         if (this.shootIdx == 0) {
-            this.owner._level.fx.sonicShoot((b.cx + b.xr) * 24.0 + Math.cos(ang) * 15.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + Math.sin(ang) * 15.0, ang, cast(super.get_curSkillInf().glowColor, Int));
+            this.owner._level.fx.sonicShoot(b.getFootX() + Math.cos(ang) * 15.0, b.getCenterY() + Math.sin(ang) * 15.0, ang, cast(super.get_curSkillInf().glowColor, Int));
         } else {
-            this.owner._level.fx.shoot((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, ang, cast(super.get_curSkillInf().glowColor, Int));
+            this.owner._level.fx.shoot(b.getFootX(), b.getCenterY(), ang, cast(super.get_curSkillInf().glowColor, Int));
         }
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
         this.shootIdx++;

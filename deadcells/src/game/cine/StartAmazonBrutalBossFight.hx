@@ -47,9 +47,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servanteSurvival.didIntroduce = true;
             this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
             this.servanteSurvival.setPosCase(hero.getRoom().x + spotSurvivalStart.cx, hero.getRoom().y + spotSurvivalStart.cy, null, null);
-            var servanteSurvival7: en.mob.AmazonSurvival = this.servanteSurvival;
-            var servanteSurvival4: en.mob.AmazonSurvival = this.servanteSurvival;
-            pr.Game.ME.curLevel.fx.smokeBomb((servanteSurvival7.cx + servanteSurvival7.xr) * 24.0, (servanteSurvival4.cy + servanteSurvival4.yr) * 24.0 - servanteSurvival4.hei * 0.5, 72.0, 16777215, null, null);
+            pr.Game.ME.curLevel.fx.smokeBomb(this.servanteSurvival.getFootX(), this.servanteSurvival.getCenterY(), 72.0, 16777215, null, null);
             this.servanteSurvival.cd.unset("noChaseTpAway");
             this.servanteSurvival.cd.unset("tpAwayFromHero");
             this.servanteSurvival.cd.unset("tpAway");
@@ -75,9 +73,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servanteTactic.didIntroduce = true;
             this.servanteTactic.cd.setF("deactivated", 99999.0 * this.servanteTactic.cd.baseFps, false);
             this.servanteTactic.setPosCase(hero.getRoom().x + spot.cx - 3, hero.getRoom().y + spot.cy, null, null);
-            var servanteTactic5: en.mob.AmazonTactic = this.servanteTactic;
-            var servanteTactic2: en.mob.AmazonTactic = this.servanteTactic;
-            pr.Game.ME.curLevel.fx.smokeBomb((servanteTactic5.cx + servanteTactic5.xr) * 24.0, (servanteTactic2.cy + servanteTactic2.yr) * 24.0 - servanteTactic2.hei * 0.5, 72.0, 16777215, null, null);
+            pr.Game.ME.curLevel.fx.smokeBomb(this.servanteTactic.getFootX(), this.servanteTactic.getCenterY(), 72.0, 16777215, null, null);
             this.servanteTactic.cd.unset("noChaseTpAway");
             this.servanteTactic.cd.unset("tpAwayFromHero");
             this.servanteTactic.cd.unset("tpAway");
@@ -102,9 +98,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servante.setAffectS(5, 99999.0);
             this.servante.hasGravity = false;
             this.servante.setPosCase(hero.getRoom().x + spotBrutalStart.cx, hero.getRoom().y + spotBrutalStart.cy, null, null);
-            var servante6: en.mob.AmazonBase = this.servante;
-            var servante2: en.mob.AmazonBase = this.servante;
-            pr.Game.ME.curLevel.fx.smokeBomb((servante6.cx + servante6.xr) * 24.0, (servante2.cy + servante2.yr) * 24.0 - servante2.hei * 0.5, 72.0, 16777215, null, null);
+            pr.Game.ME.curLevel.fx.smokeBomb(this.servante.getFootX(), this.servante.getCenterY(), 72.0, 16777215, null, null);
             this.servante.cd.unset("noChaseTpAway");
             this.servante.cd.unset("tpAwayFromHero");
             this.servante.cd.unset("tpAway");
@@ -197,23 +191,23 @@ class StartAmazonBrutalBossFight extends GameCinematic {
                 @:step {
                     var servanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
                     var servanteSurvival3: en.mob.AmazonSurvival = this.servanteSurvival;
-                    pr.Game.ME.curLevel.fx.aggressiveTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, ((servanteSurvival3.cy + servanteSurvival3.yr) * 24.0 - servanteSurvival3.hei * 0.5 : Float), (hero.getRoom().x + spot.cx : Float), hero.getRoom().y + spot.cy, 15286550, 0.0, 0.3);
+                    pr.Game.ME.curLevel.fx.aggressiveTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, (servanteSurvival3.getCenterY() : Float), (hero.getRoom().x + spot.cx : Float), hero.getRoom().y + spot.cy, 15286550, 0.0, 0.3);
                 };
                 this.servanteSurvival.setPosCase(hero.getRoom().x + spot.cx, hero.getRoom().y + spot.cy, null, null);
                 @:step {
                     var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
                     var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-                    pr.Game.ME.curLevel.fx.dust_effect((arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5 - 15.0, 1.0, 12299659);
+                    pr.Game.ME.curLevel.fx.dust_effect(arg0ServanteSurvival.getFootX(), arg0ServanteSurvival2.getCenterY() - 15.0, 1.0, 12299659);
                 };
                 @:step {
                     var servanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
                     var servanteSurvival3: en.mob.AmazonSurvival = this.servanteSurvival;
-                    pr.Game.ME.curLevel.fx.entityTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, ((servanteSurvival3.cy + servanteSurvival3.yr) * 24.0 - servanteSurvival3.hei * 0.5 : Float), (hero.getRoom().x + spot.cx * 24 : Float), (hero.getRoom().y + spot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
+                    pr.Game.ME.curLevel.fx.entityTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, (servanteSurvival3.getCenterY() : Float), (hero.getRoom().x + spot.cx * 24 : Float), (hero.getRoom().y + spot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
                 };
                 @:step {
                     var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
                     var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-                    pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, (arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, null, null, null);
+                    pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, arg0ServanteSurvival.getFootX(), arg0ServanteSurvival2.getCenterY(), null, null, null);
                 };
                 this.servanteSurvival.spr.get_anim().play("idle", null, null).loop(null);
                 pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);

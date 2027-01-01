@@ -136,7 +136,7 @@ class TriggeredSpikes extends en.ltrap.Spikes {
     public function toggle(instant: Bool, ignoreOnOut: Bool = false): Bool {
         if (this.inGround) {
             this.goOut(instant, ignoreOnOut);
-            this._level.fx.triggerSpikes((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.ang + Math.PI / 2.0);
+            this._level.fx.triggerSpikes(this.getFootX(), this.getCenterY(), this.ang + Math.PI / 2.0);
         } else {
             this.goIn(instant);
         }

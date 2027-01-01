@@ -114,12 +114,12 @@ class EliteShrine extends en.Interactive {
         Audio.ME.overrideMusic(tool.MusicManager.get("dc_eliteloops", null), null, popJingle.duration);
             }
         }
-        this._level.fx.eliteShrineSpawn((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 13132599, 1.6);
+        this._level.fx.eliteShrineSpawn(this.getFootX(), this.getFootY(), 13132599, 1.6);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("spawn", 1.6 * this.cd.baseFps, false);
         super.removeAllLights(false);
         this._level.viewport.shakeS(0.3, 0.3, 1.6);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 360.0, cast 4, cast 3, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 16711680, 360.0, cast 4, cast 3, null);
 
         var _tween: Tween = this.tw.createMs(this.sprAdd.alpha, 0.0, TType.TZigZag, 1600.0);
         var t: Tween = _tween;

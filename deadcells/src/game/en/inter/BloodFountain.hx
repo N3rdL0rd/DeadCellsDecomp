@@ -54,7 +54,7 @@ class BloodFountain extends en.Interactive {
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = 0.1;
             }
-            this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, this.getFootX(), this.getCenterY(), null);
         }
         this.bloodFlow.set_visible(this.visible && this.bloodFlowActive);
     }

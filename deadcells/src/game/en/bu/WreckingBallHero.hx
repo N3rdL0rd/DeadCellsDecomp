@@ -100,7 +100,7 @@ class WreckingBallHero extends en.Bullet {
         this._level.viewport.shakeS(0.3, 0.7, 0.3);
         var la: level.LevelAudio = this._level.lAudio;
         la.playEventOn(hxd.Res.sfx.weapon.weapon_metal_hit_floor, this, 1.0, 1.0, null);
-        this._level.fx.groundStones((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, 0.9);
+        this._level.fx.groundStones(this.getFootX(), this.getFootY(), null, 0.9);
     }
 
     public override function createFakeBulletSprite(): HSprite {

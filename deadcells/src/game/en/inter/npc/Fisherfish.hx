@@ -143,11 +143,11 @@ class Fisherfish extends en.inter.Npc {
                         dir = hero.dir;
                     } else {
                         var heroCellX: Float = hero.cx + hero.xr;
-                        dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+                        dir = (this.getFootX() < heroCellX * 24.0 ? -1 : 1);
                     }
                     hero.dir = -dir;
                 };
-                gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null);
+                gc.heroWalkUntil(hero, hero.getFootX() + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null);
                 end("walk");
                 this.say(Lang.t._("Oh, one last thing!"), null, null, null);
                 this._level.fx.attackAnnounce(hero);
@@ -158,7 +158,7 @@ class Fisherfish extends en.inter.Npc {
                         dir = hero.dir;
                     } else {
                         var heroCellX: Float = hero.cx + hero.xr;
-                        dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+                        dir = (this.getFootX() < heroCellX * 24.0 ? -1 : 1);
                     }
                     hero.dir = dir;
                 };
@@ -188,8 +188,8 @@ class Fisherfish extends en.inter.Npc {
         var h = this._level.game.hero;
         if (!this.cd.has("talking")) {
             var facing = if (h == null) this.dir else {
-                var x = (this.cx + this.xr) * 24.0;
-                (h.cx + h.xr) * 24.0 < x ? -1 : 1;
+                var x = this.getFootX();
+                h.getFootX() < x ? -1 : 1;
             };
             this.setHeadFlip(facing != this.dir && { var dx:Float = h.cx - this.cx; (dx < 0 ? -dx : dx) >= 2.0; });
         }

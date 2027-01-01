@@ -152,9 +152,7 @@ class LeechBuff extends PassivePower {
                 }
             }
             this.owner._level.fx.flashMask(this.color);
-            var owner6: Entity = this.owner;
-            var owner3: Entity = this.owner;
-            FlashLight.create(this.owner._level, (owner6.cx + owner6.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.color, 192.0, cast 2, cast 2, null);
+            FlashLight.create(this.owner._level, this.owner.getFootX(), this.owner.getCenterY(), this.color, 192.0, cast 2, cast 2, null);
             this.owner._level.fx.heroHeadPopFinal((cast this.owner : en.Hero), this.color, null, null);
         }
     }
@@ -171,9 +169,7 @@ class LeechBuff extends PassivePower {
             var cd5: tool.Cooldown = this.cd;
             var frames2: Float = this.cd.getF("checkEternalHunger");
             cd4.setF("checkEternalHunger", (frames2 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps, false);
-            var owner2: Entity = this.owner;
-            var owner3: Entity = this.owner;
-            FlashLight.create(this.owner._level, (owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.color, 192.0, 0.5, 0.3, null);
+            FlashLight.create(this.owner._level, this.owner.getFootX(), this.owner.getCenterY(), this.color, 192.0, 0.5, 0.3, null);
             this.owner._level.fx.heroHeadPopFinal((cast this.owner : en.Hero), this.color, false, null);
         }
     }

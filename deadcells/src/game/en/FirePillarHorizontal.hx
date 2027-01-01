@@ -24,7 +24,7 @@ class FirePillarHorizontal extends en.FirePillar {
         this.leftLoadFx.x = curLevelViewport.realX - curLevelViewport.wid * 0.5 + 192.0;
     };
         var viewport3: Viewport = this._level.viewport;
-        this._level.fx.attackAnnounceOutOfScreen(null, viewport3.realX - viewport3.wid * 0.5 - 120.0, (this.cy + this.yr) * 24.0, this._level.viewport);
+        this._level.fx.attackAnnounceOutOfScreen(null, viewport3.realX - viewport3.wid * 0.5 - 120.0, this.getFootY(), this._level.viewport);
         var viewport5: Viewport = this._level.viewport;
         this.rightLoadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, "verticalflame2Load", viewport5.realX + viewport5.wid * 0.5, this.cy * 24, 1);
         this.rightLoadFx.rotation = -Math.PI / 2.0;
@@ -33,7 +33,7 @@ class FirePillarHorizontal extends en.FirePillar {
         this.rightLoadFx.x = curLevelViewport.realX + curLevelViewport.wid * 0.5 - 192.0;
     };
         var viewport4: Viewport = this._level.viewport;
-        this._level.fx.attackAnnounceOutOfScreen(null, viewport4.realX + viewport4.wid * 0.5 + 120.0, (this.cy + this.yr) * 24.0, this._level.viewport);
+        this._level.fx.attackAnnounceOutOfScreen(null, viewport4.realX + viewport4.wid * 0.5 + 120.0, this.getFootY(), this._level.viewport);
     }
 
     public override function playPillarFx(id: String): Void {

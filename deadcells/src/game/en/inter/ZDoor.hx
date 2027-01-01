@@ -274,7 +274,7 @@ class ZDoor extends en.Interactive {
         super.postUpdate();
         if (this.arrow != null) {
             var arrow2: HSprite = this.arrow;
-            arrow2.x = (this.cx + this.xr) * 24.0;
+            arrow2.x = this.getFootX();
             var arrow3: HSprite = this.arrow;
             var cellY: Float = this.cy + this.yr;
             var value2: Float = Math.sin(pr.Game.ME.ftime * 0.1) * 12.0;
@@ -335,9 +335,9 @@ class ZDoor extends en.Interactive {
         }
         if (this.clueIcon != null) {
             var clueIcon2: HSprite = this.clueIcon;
-            clueIcon2.x = (this.cx + this.xr) * 24.0 + 44 * this.dir;
+            clueIcon2.x = this.getFootX() + 44 * this.dir;
             var clueIcon3: HSprite = this.clueIcon;
-            clueIcon3.y = (this.cy + this.yr) * 24.0 - 56.0;
+            clueIcon3.y = this.getFootY() - 56.0;
         }
     }
 

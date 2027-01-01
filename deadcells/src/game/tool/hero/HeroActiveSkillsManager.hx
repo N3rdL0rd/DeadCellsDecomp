@@ -829,9 +829,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             return false;
         }
         if (i.hasTag("MoveHero") && this.hero.moveBlocked()) {
-            var hero3: en.Hero = this.hero;
-            var hero2: en.Hero = this.hero;
-            this.hero._level.fx.refusal((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, null);
+            this.hero._level.fx.refusal(this.hero.getFootX(), this.hero.getCenterY(), null);
             return false;
         }
         if (i.hasTag("NoUse")) {

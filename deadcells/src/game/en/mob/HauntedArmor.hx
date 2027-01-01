@@ -55,7 +55,7 @@ class HauntedArmor extends en.Mob {
         if (flag) {
             var aTarget3: Entity = this.aTarget;
             dir = this.dir;
-            dir3 = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            dir3 = (aTarget3 == null ? this.dir : (aTarget3.getFootX() < this.getFootX() ? -1 : 1));
         } else {
             return false;
         }
@@ -182,8 +182,8 @@ class HauntedArmor extends en.Mob {
         var hSprite: HSprite = Assets.gameElements.h_get("hauntedArmorStatue", 0, 0.5, 1.0);
         this.fakeStatue = hSprite;
         var fakeStatue: HSprite = this.fakeStatue;
-        fakeStatue.x = (this.cx + this.xr) * 24.0;
-        fakeStatue.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        fakeStatue.x = this.getFootX();
+        fakeStatue.y = this.getCenterY();
         this._level.scroller.addChildAt(this.fakeStatue, Const.DP_ROOM_WALLS);
         this._level.lDisp.applyLayerConf(this.fakeStatue, "MainBackWalls");
         super.disableOutline();
@@ -339,7 +339,7 @@ class HauntedArmor extends en.Mob {
                 if (aTarget4 == null) {
                     dir = this.dir;
                 } else {
-                    dir = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    dir = (aTarget4.getFootX() < this.getFootX() ? -1 : 1);
                 }
                 this.dir = dir;
                 this.throwAtk.prepare(null);
@@ -374,7 +374,7 @@ class HauntedArmor extends en.Mob {
         var fadeTime: Float = 0.1;
         this.tw.createS(this.spr.color.w, 1.0, TType.TLinear, fadeTime);
         this.tw.createS(this.fakeStatue.color.w, 0.0, TType.TLinear, fadeTime * 2.0);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_HauntedArmor_Awake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_HauntedArmor_Awake, this.getFootX(), this.getFootY(), null, null, null);
         this.delayer.addS(null, () -> this.endAwake(), fadeTime);
     }
 
@@ -468,7 +468,7 @@ class HauntedArmorAxe extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function shouldSave(): Bool {

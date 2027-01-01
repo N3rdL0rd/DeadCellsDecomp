@@ -118,9 +118,9 @@ class Stuff extends en.Bullet {
             eSpr.rawTile.dy = iPoint.y;
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, eSpr.rawTile.clone(), 11141323, 0.7, 0.3, true, true, 0.7);
             var parent: Entity = this.parent;
-            o.dx = cast(e == null ? parent.dir : ((parent.cx + parent.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), Int);
+            o.dx = cast(e == null ? parent.dir : (parent.getFootX() > e.getFootX() ? -1 : 1), Int);
             o.x = ox + (oDir == 1 ? travDist : -travDist);
-            o.y = (e.cy + e.yr) * 24.0;
+            o.y = e.getFootY();
             o.onKill = function() {
                 o.rotation = 0.0;
                 o.dx = 0.0;

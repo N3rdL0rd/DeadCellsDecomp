@@ -47,7 +47,7 @@ class SlicePart extends Entity {
     }
 
     public override function get_targetSprPosX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_targetSprPosY(): Float {

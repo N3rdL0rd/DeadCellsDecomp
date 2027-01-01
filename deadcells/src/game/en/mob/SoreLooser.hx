@@ -76,8 +76,8 @@ class SoreLooser extends en.Mob {
             return true;
         }
         if (a.source != null && (Std.is(a.source, en.Hero) || Std.is(a.source, en.Pet) || Std.is(a.source, en.pet.PetMob) || Std.is(a.source, en.Active) || Std.is(a.source, en.Homunculus))) {
-            this._level.fx.playEnmAnim("fxSoreLooserDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, false);
-            this._level.lAudio.playEventAt(Audio.a.get("sore_looser_curse", SoundType.Enm), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.fx.playEnmAnim("fxSoreLooserDeath", this.getFootX(), this.getFootY(), this.dir, null, null, false);
+            this._level.lAudio.playEventAt(Audio.a.get("sore_looser_curse", SoundType.Enm), this.getFootX(), this.getCenterY(), null, null, null);
             this._level.game.hero.curse(3, null, true);
         }
         return false;
@@ -212,7 +212,7 @@ class SoreLooser extends en.Mob {
             }
             if (this.dx == 0.0 && !this.move.hasTarget()) {
                 var aTarget4: Entity = this.aTarget;
-                var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (aTarget4 == null ? this.dir : (aTarget4.getFootX() < this.getFootX() ? -1 : 1));
                 this.dir = dir;
             }
         } else {

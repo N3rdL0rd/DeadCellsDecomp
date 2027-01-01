@@ -158,7 +158,7 @@ class TrainingWeaponSpawner extends en.Interactive {
 
     public function onSpawnItem(): Void {
         this.flush();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, this.getFootX(), this.getFootY(), null, null, null);
         this._level.fx.activateATSwitch(this, this.color);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), this.color);
         this.disable();

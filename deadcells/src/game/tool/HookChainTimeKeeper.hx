@@ -235,9 +235,7 @@ class HookChainTimeKeeper extends Process {
         }
         var lAudio: LevelAudio = this.owner._level.lAudio;
         var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
-        var owner3: en.Mob = this.owner;
-        var owner2: en.Mob = this.owner;
-        var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+        var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
         e.holdWhile(this.isExtending, false, 0.1, null);
         this.cd.unset("retract");
     }
@@ -259,9 +257,7 @@ class HookChainTimeKeeper extends Process {
     public function retract(): Void {
         var lAudio: LevelAudio = this.owner._level.lAudio;
         var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookpull;
-        var owner3: en.Mob = this.owner;
-        var owner2: en.Mob = this.owner;
-        var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+        var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
         e.holdWhile(this.isRetracting, false, 0.1, null);
         this.onRetractStart();
     }
@@ -375,8 +371,8 @@ class HookChainTimeKeeper extends Process {
                     }
                     var wx2: Float = this.wx;
                     var wy2: Float = this.wy;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     var dist: Float = Math.sqrt((eX - wx2) * (eX - wx2) + (eCenterY - wy2) * (eCenterY - wy2));
                     if (this.hookRadius + e.radius >= dist) {
                         tool.atk.AttackUtils.hit(this.atkData, e);
@@ -416,10 +412,8 @@ class HookChainTimeKeeper extends Process {
                 if (this.hooked != null) {
                     this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_hit, this.wx, this.wy, null, null, null);
                     this.owner._level.fx.hookedMult(this, true);
-                    var hooked3: Entity = this.hooked;
-                    this.wx = (hooked3.cx + hooked3.xr) * 24.0;
-                    var hooked4: Entity = this.hooked;
-                    this.wy = (hooked4.cy + hooked4.yr) * 24.0 - hooked4.hei * 0.5;
+                    this.wx = this.hooked.getFootX();
+                    this.wy = this.hooked.getCenterY();
                     var cd4: Pkg_libs_Cooldown = this.cd;
                     cd4.setF("maintaining", 0.4 * this.cd.baseFps, true, null);
                 } else {

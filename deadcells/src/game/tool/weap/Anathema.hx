@@ -10,15 +10,12 @@ class Anathema extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - cast(this.itemInf.props.height, Float);
+        return this.owner.getFootY() - cast(this.itemInf.props.height, Float);
     }
 
     public override function updateAmmoHud(): Void {
         super.updateAmmoHud();
-        var owner2: en.Hero = this.owner;
-        var owner3: en.Hero = this.owner;
-        this.owner._level.fx.chargeStarFree((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 0.3, 9742526);
+        this.owner._level.fx.chargeStarFree(this.owner.getFootX(), this.owner.getCenterY(), 0.3, 9742526);
     }
 
     public override function onExecute(): Bool {
@@ -33,11 +30,9 @@ class Anathema extends tool.Weapon {
     public override function postUpdate(): Void {
         if (this.lastFx != null) {
             var lastFx2: HSprite = this.lastFx;
-            var owner2: en.Hero = this.owner;
-            lastFx2.x = (owner2.cx + owner2.xr) * 24.0;
+            lastFx2.x = this.owner.getFootX();
             var lastFx3: HSprite = this.lastFx;
-            var owner3: en.Hero = this.owner;
-            lastFx3.y = (owner3.cy + owner3.yr) * 24.0;
+            lastFx3.y = this.owner.getFootY();
         }
     }
 
@@ -49,9 +44,7 @@ class Anathema extends tool.Weapon {
             var fx2: Fx = this.owner._level.fx;
             var topNormalSbParent: h2d.Object = this.owner._level.fx.topNormalSb.parent;
             var castSpeed: Float = super.get_curSkill().getCastSpeed();
-            var owner3: en.Hero = this.owner;
-            var owner2: en.Hero = this.owner;
-            this.lastFx = fx2.playWeaponAnimFromObject(topNormalSbParent, cinf, castSpeed, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, null, null, null);
+            this.lastFx = fx2.playWeaponAnimFromObject(topNormalSbParent, cinf, castSpeed, this.owner.getFootX(), this.owner.getFootY(), null, null, null);
         }
     }
 

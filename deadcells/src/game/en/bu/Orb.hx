@@ -74,14 +74,14 @@ class Orb extends en.Bullet {
             var blue: Float = (startColor & 255 : UInt);
             var mixedBlue: Float = blue + (((endColor & 255 : UInt)) - blue) * value;
             var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
-            this._level.fx.orb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx * 24.0, this.radius, color);
+            this._level.fx.orb(this.getFootX(), this.getCenterY(), this.dx * 24.0, this.radius, color);
         }
     }
 
     public function explode(): Void {
         var r: Int = 3;
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24 * r, this.startColor, this.startColor);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.startColor, 24 * r * 2, cast 2, null, null);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), 24 * r, this.startColor, this.startColor);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), this.startColor, 24 * r * 2, cast 2, null, null);
         this._level.fx.flashMask(this.startColor, 0.1);
         super.destroy();
         var parent: Entity = this.parent;
@@ -114,7 +114,7 @@ class Orb extends en.Bullet {
                 e2.bump(this.dir * (a.isSuccess() ? 0.3 : 0.1), 0.0, null);
             }
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_flash, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_flash, this.getFootX(), this.getCenterY(), null, null, null);
 }
 
     public override function fixedUpdate(): Void {
@@ -174,10 +174,10 @@ class Orb extends en.Bullet {
                     if (e2 == null) {
                         distSq = 99999.0;
                     } else {
-                        var xPx: Float = (this.cx + this.xr) * 24.0;
-                        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var eX: Float = (e2.cx + e2.xr) * 24.0;
-                        var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        var xPx: Float = this.getFootX();
+                        var centerY: Float = this.getCenterY();
+                        var eX: Float = e2.getFootX();
+                        var eCenterY: Float = e2.getCenterY();
                         distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                     }
                     flag2 = distSq <= (this.radius + e2.radius) * (this.radius + e2.radius);

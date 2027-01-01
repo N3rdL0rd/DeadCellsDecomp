@@ -29,7 +29,7 @@ class HomunculusAnal extends GameCinematic {
         this.skin = skin;
         this.hom = hom;
         this.body = b;
-        this.pipePos = new tool.FPoint((hom.cx + hom.xr) * 24.0, (hom.cy + hom.yr) * 24.0 - hom.hei * 0.5);
+        this.pipePos = new tool.FPoint(hom.getFootX(), hom.getCenterY());
         var deathItemKind: String = pr.Game.ME.user.pickDeathItem();
         var bossCellEntity: en.loot.BossCell = null;
         if (deathItemKind != null) {
@@ -76,8 +76,7 @@ class HomunculusAnal extends GameCinematic {
                 2000;
             }
             @:step {
-                var body: en.UsableBody = this.body;
-                this.walkUntil(hom, (body.cx + body.xr) * 24.0 + this.body.dir * 25, -this.body.dir, 0.21, false, () -> this.cm.signal("move"));
+                this.walkUntil(hom, this.body.getFootX() + this.body.dir * 25, -this.body.dir, 0.21, false, () -> this.cm.signal("move"));
             };
             end("move");
             hom.cancelVelocities();
@@ -105,7 +104,7 @@ class HomunculusAnal extends GameCinematic {
                 this.body.sprScaleX = 1.0 + value4;
                 var value5: Float = 0.06 * Math.cos(this.ftime * (0.5 - this_ * 0.3));
                 this.body.sprScaleY = 1.0 + value5;
-                FlashLight.create(hom._level, (hom.cx + hom.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (hom.cy + hom.yr) * 24.0 - hom.hei * 0.5 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), hom.color, 72.0 * (1.0 - this_), 0.05, null, null);
+                FlashLight.create(hom._level, hom.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), hom.getCenterY() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), hom.color, 72.0 * (1.0 - this_), 0.05, null, null);
                 var cd2: Cooldown = this.cd;
                 var value6: Float = 0.05 * this.cd.baseFps;
                 var flag: Bool;
@@ -372,8 +371,7 @@ class HomunculusAnal extends GameCinematic {
             this.hero.pushScarf(2.0);
             @:step {
                 var arg0Hero: en.Hero = this.hero;
-                var arg0Hero2: en.Hero = this.hero;
-                FlashLight.create(this.hero._level, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, this.furyColor, 240.0, cast 2, 0.5, null);
+                FlashLight.create(this.hero._level, arg0Hero.getFootX(), this.hero.getCenterY(), this.furyColor, 240.0, cast 2, 0.5, null);
             };
             pr.Game.ME.curLevel.fx.heroHeadPopFinal(this.hero, this.furyColor, null, null);
             pr.Game.ME.curLevel.viewport.shakeS(0.3, 1.0, 1.0);
@@ -407,8 +405,8 @@ class HomunculusAnal extends GameCinematic {
                 bossCellEntity.hasGravity = true;
                 950;
                 pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.5, 0.4);
-                pr.Game.ME.curLevel.fx.homunculusLand((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0, 4473924);
-                pr.Game.ME.curLevel.fx.landDirt((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0);
+                pr.Game.ME.curLevel.fx.homunculusLand(bossCellEntity.getFootX(), bossCellEntity.getFootY(), 4473924);
+                pr.Game.ME.curLevel.fx.landDirt(bossCellEntity.getFootX(), bossCellEntity.getFootY());
                 50;
                 @:step {
                     var arg0Hero: en.Hero = this.hero;
@@ -496,7 +494,7 @@ class HomunculusAnal extends GameCinematic {
         if (value5 == null) {
             value5 = 1.0;
         }
-        FlashLight.create(hero._level, (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, col, 240.0, value5, null, null);
+        FlashLight.create(hero._level, hero.getFootX(), hero.getCenterY(), col, 240.0, value5, null, null);
         this.body.destroy();
         this.hom.destroy();
         this.body.destroy();
@@ -507,21 +505,15 @@ class HomunculusAnal extends GameCinematic {
         pr.Game.ME.curLevel.fx.heroHeadCharge(this.hero, r, this.furyColor);
         pr.Game.ME.curLevel.fx.flashMask(this.baseColor, 0.05, 0.03);
         var level2: pr.Level = this.hero._level;
-        var hero7: en.Hero = this.hero;
-        var x: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
-        var hero2: en.Hero = this.hero;
-        var hero3: en.Hero = this.hero;
-        FlashLight.create(level2, x, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
+        var x: Float = this.hero.getFootX() + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
+        FlashLight.create(level2, x, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var hero8: en.Hero = this.hero;
-        var hero4: en.Hero = this.hero;
-        var fx: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
+        var fx: Float = this.hero.getFootX() + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
         var hero5: en.Hero = this.hero;
         var heroCellY: Float = hero5.cy + hero5.yr;
         var headX: Float = this.hero.get_headX();
-        var hero9: en.Hero = this.hero;
-        var hero6: en.Hero = this.hero;
-        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
+        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor);
     }
 
     public override function onDispose(): Void {

@@ -54,8 +54,8 @@ class TreasureChest extends en.Interactive {
         super.set_targetable(true);
         super.set_team(this._level.teamMob);
         this.activationPriority = 3.0;
-        this.originX = (this.cx + this.xr) * 24.0;
-        this.originY = (this.cy + this.yr) * 24.0;
+        this.originX = this.getFootX();
+        this.originY = this.getFootY();
         this.isTrapped = false;
         this.isFocused = false;
         var levelMap: LevelMap = this.getLevelMap();
@@ -102,11 +102,11 @@ class TreasureChest extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack: HSprite = this.rockBack;
-        rockBack.x = (this.cx + this.xr) * 24.0;
-        rockBack.y = (this.cy + this.yr) * 24.0;
+        rockBack.x = this.getFootX();
+        rockBack.y = this.getFootY();
         var rockFront: HSprite = this.rockFront;
-        rockFront.x = (this.cx + this.xr) * 24.0;
-        rockFront.y = (this.cy + this.yr) * 24.0;
+        rockFront.x = this.getFootX();
+        rockFront.y = this.getFootY();
         var hSprite3: HSprite = Assets.common.h_get("chestBasicRune", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
@@ -158,11 +158,11 @@ class TreasureChest extends en.Interactive {
     }
 
     public override function get_headX(): Float {
-        return (this.cx + this.xr) * 24.0 - 8.0;
+        return this.getFootX() - 8.0;
     }
 
     public override function get_headY(): Float {
-        return (this.cy + this.yr) * 24.0 - 37.0;
+        return this.getFootY() - 37.0;
     }
 
     public override function dispose(): Void {
@@ -304,7 +304,7 @@ class TreasureChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
-            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
+            FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
         this.popIdx = 0;
         if (this.blueprint != null) {
@@ -324,7 +324,7 @@ class TreasureChest extends en.Interactive {
         userUserStats.normalChestOpened++;
         var spr: HSprite = this.spr;
         spr.set(null, "chestBasicOpen");
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, this.getFootX(), this.getFootY(), null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -333,7 +333,7 @@ class TreasureChest extends en.Interactive {
         case "dropBlueprint":
             var e: en.loot.Blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy - 1, this.blueprint);
             e.init();
-            e.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+            e.setPosPixel(this.getFootX() - 10.0, this.getFootY() - 30.0);
             e.dy = -0.15;
             e.hitDistort = 1.0;
             e.onDropAsLoot();
@@ -388,11 +388,11 @@ class TreasureChest extends en.Interactive {
                         var maxVel: Int = 50;
                         var negMaxVel: Float = -maxVel;
                         var spwnPos: Float = negMaxVel + Math.random() * (maxVel - negMaxVel);
-                        e2.setPosPixel((this.cx + this.xr) * 24.0 + spwnPos, (this.cy + this.yr) * 24.0 - 30.0);
+                        e2.setPosPixel(this.getFootX() + spwnPos, this.getFootY() - 30.0);
                         e2.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
                         e2.dy = -(0.3 + Math.random() * 0.3);
                     } else {
-                        e2.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+                        e2.setPosPixel(this.getFootX() - 10.0, this.getFootY() - 30.0);
                         e2.dy = -0.15;
                         e2.floatForS((this.popIdx == 0 ? 1.0 : 0.1), (this.popIdx == 0 ? cast 0 : (((this.popIdx : Int) % 2 == 0 ? 1 : -1) * (0.35 + this.popIdx * (0.02 + Math.random() * 0.030000000000000002)))), -(0.07 + Math.random() * 0.04999999999999999));
                     }
@@ -470,8 +470,8 @@ class TreasureChest extends en.Interactive {
         var value4: Float = 1.0 - d / 9.0;
         var int: Float = (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4));
         var rune: HSprite = this.rune;
-        rune.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune.y = (this.cy + this.yr) * 24.0 - 52.0;
+        rune.x = this.getFootX() - this.dir * 8;
+        rune.y = this.getFootY() - 52.0;
         var runeGlow: HSprite = this.runeGlow;
         runeGlow.x = this.rune.x;
         runeGlow.y = this.rune.y;
@@ -481,16 +481,16 @@ class TreasureChest extends en.Interactive {
         this.rune.alpha = 0.6 + 0.4 * int;
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
-            this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
+            this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
             if (!cd.hasSetF("shine", (0.1 + Math.random() * 0.1) * cd2.baseFps, false)) {
-                this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
+                this._level.fx.bigChestShine(this.getFootX(), this.getFootY(), 80.4, 62.400000000000006);
             }
         }
         if (this.cd.has("openShining") && !this.cd.hasSetS("openShineFx", 0.06, false)) {
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, (this.isTrapped ? 16767232 : 391826));
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, (this.isTrapped ? 13970248 : 8936388));
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 35.0, 64.80000000000001, (this.isTrapped ? 16767232 : 391826));
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 34.0, 72.0, (this.isTrapped ? 13970248 : 8936388));
         }
         if (!this.isOpen) {
             var godRays: libs.heaps.slib.HSpriteBE = this.godRays;

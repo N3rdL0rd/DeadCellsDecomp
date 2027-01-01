@@ -53,7 +53,7 @@ class ArmoryButton extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var rtPaired105Obj = this._level.lAudio;
-        rtPaired105Obj.playEventAt(hxd.Res.sfx.inter.temple_switch, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        rtPaired105Obj.playEventAt(hxd.Res.sfx.inter.temple_switch, this.getFootX(), this.getFootY(), null, null, null);
         this.isActivated = true;
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
@@ -72,13 +72,13 @@ class ArmoryButton extends en.Interactive {
                 } else {
                     var itemDelayer: Delayer = item.delayer;
                     var fn: (Void -> Void) = function() {
-        var from: Float = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
+        var from: Float = item.getCenterY();
         var to: Float = from - 192.0;
         var t: Float = 0.0;
 
         var _tween: Tween = item.tw.createMs(t, 1.0, TType.TEaseOut, 700.0);
         var tw: Tween = _tween;
-        _tween.onUpdate = () -> item.setPosPixel((item.cx + item.xr) * 24.0, from + (to - from) * t);
+        _tween.onUpdate = () -> item.setPosPixel(item.getFootX(), from + (to - from) * t);
         _tween.onEnd = () -> item.destroy();
     };
                     itemDelayer.addS(null, fn, 0.1 * (item.cy - (19 + item.getRoom().y)));

@@ -99,7 +99,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 }
             }
         }
-        source._level.fx.deflagration((source.cx + source.xr) * 24.0, (source.cy + source.yr) * 24.0 - source.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 16719904, 5687704);
+        source._level.fx.deflagration(source.getFootX(), source.getCenterY(), cast(inf.props.distance, Float) * 24.0, 16719904, 5687704);
     }
 
     @:s public var offAng: Float;
@@ -120,34 +120,32 @@ class BatKamikazeTemplate extends en.mob.Bat {
         var aTargetX: Float;
         var dir: Int;
         if (this.aTarget != null) {
-            var aTarget3: Entity = this.aTarget;
             var aTarget2: Entity = this.aTarget;
-            aTargetX = (aTarget3.cx + aTarget3.xr) * 24.0;
+            aTargetX = this.aTarget.getFootX();
             if (aTarget2 == null) {
                 dir = this.dir;
             } else {
-                dir = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                dir = (aTarget2.getFootX() < this.getFootX() ? -1 : 1);
             }
         } else {
-            return (this.cx + this.xr) * 24.0;
+            return this.getFootX();
         }
         return aTargetX - dir * 45;
     }
 
     public function get_ty(): Float {
         if (this.aTarget != null) {
-            var aTarget: Entity = this.aTarget;
-            return (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - 15.0;
+            return this.aTarget.getCenterY() - 15.0;
         }
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function canWakeUp(): Bool {
@@ -215,10 +213,10 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     if (e == null) {
                         dist = 99999.0;
                     } else {
-                        var xPx: Float = (this.cx + this.xr) * 24.0;
-                        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var eX: Float = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var xPx: Float = this.getFootX();
+                        var centerY: Float = this.getCenterY();
+                        var eX: Float = e.getFootX();
+                        var eCenterY: Float = e.getCenterY();
                         dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                     }
                     flag = dist <= 6.0;
@@ -226,7 +224,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     flag = false;
                 }
                 if (flag) {
-                    var a: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                    var a: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX()));
                     var levelMap: LevelMap = this.getLevelMap();
                     var leftCx: Int = this.cx - 1;
                     var cy2: Int = this.cy;

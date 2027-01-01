@@ -263,7 +263,7 @@ class AttackData {
             if (lastHitTarget2 == null) {
                 return carrier2.dir;
             }
-            return ((lastHitTarget2.cx + lastHitTarget2.xr) * 24.0 < (carrier2.cx + carrier2.xr) * 24.0 ? -1 : 1);
+            return (lastHitTarget2.getFootX() < carrier2.getFootX() ? -1 : 1);
         }
         if (this.source != null) {
             var source: Entity = this.source;
@@ -271,7 +271,7 @@ class AttackData {
             if (lastHitTarget3 == null) {
                 return source.dir;
             }
-            return ((lastHitTarget3.cx + lastHitTarget3.xr) * 24.0 < (source.cx + source.xr) * 24.0 ? -1 : 1);
+            return (lastHitTarget3.getFootX() < source.getFootX() ? -1 : 1);
         }
         return -this.lastHitTarget.dir;
     }
@@ -280,11 +280,10 @@ class AttackData {
         var carrier: Entity = (this.carrier != null ? this.carrier : this.source);
         if (carrier != null) {
             var carrier2: Entity = (this.carrier != null ? this.carrier : this.source);
-            return (carrier2.cx + carrier2.xr) * 24.0;
+            return carrier2.getFootX();
         }
         if (this.source != null) {
-            var source: Entity = this.source;
-            return (source.cx + source.xr) * 24.0;
+            return this.source.getFootX();
         }
         return null;
     }
@@ -293,11 +292,10 @@ class AttackData {
         var carrier: Entity = (this.carrier != null ? this.carrier : this.source);
         if (carrier != null) {
             var carrier2: Entity = (this.carrier != null ? this.carrier : this.source);
-            return (carrier2.cy + carrier2.yr) * 24.0 - carrier2.hei * 0.5;
+            return carrier2.getCenterY();
         }
         if (this.source != null) {
-            var source: Entity = this.source;
-            return (source.cy + source.yr) * 24.0 - source.hei * 0.5;
+            return this.source.getCenterY();
         }
         return null;
     }
@@ -306,56 +304,40 @@ class AttackData {
         var fx: Null<Float> = this.getFromX();
         var fy: Null<Float> = this.getFromY();
         if (fx == null) {
-            var lastHitTarget2: Entity = this.lastHitTarget;
-            return (lastHitTarget2.cx + lastHitTarget2.xr) * 24.0;
+            return this.lastHitTarget.getFootX();
         }
-        var lastHitTarget5: Entity = this.lastHitTarget;
-        var lastHitTarget3: Entity = this.lastHitTarget;
-        var a: Float = Math.atan2(cast(fy, Float) - ((lastHitTarget5.cy + lastHitTarget5.yr) * 24.0 - lastHitTarget5.hei * 0.5), cast(fx, Float) - (lastHitTarget3.cx + lastHitTarget3.xr) * 24.0);
-        var lastHitTarget4: Entity = this.lastHitTarget;
-        return (lastHitTarget4.cx + lastHitTarget4.xr) * 24.0 + Math.cos(a) * this.lastHitTarget.radius * 0.8;
+        var a: Float = Math.atan2(cast(fy, Float) - this.lastHitTarget.getCenterY(), cast(fx, Float) - this.lastHitTarget.getFootX());
+        return this.lastHitTarget.getFootX() + Math.cos(a) * this.lastHitTarget.radius * 0.8;
     }
 
     public function getHitY(): Float {
         var fx: Null<Float> = this.getFromX();
         var fy: Null<Float> = this.getFromY();
         if (fx == null) {
-            var lastHitTarget2: Entity = this.lastHitTarget;
-            return (lastHitTarget2.cy + lastHitTarget2.yr) * 24.0 - lastHitTarget2.hei * 0.5;
+            return this.lastHitTarget.getCenterY();
         }
-        var lastHitTarget5: Entity = this.lastHitTarget;
-        var lastHitTarget3: Entity = this.lastHitTarget;
-        var a: Float = Math.atan2(cast(fy, Float) - ((lastHitTarget5.cy + lastHitTarget5.yr) * 24.0 - lastHitTarget5.hei * 0.5), cast(fx, Float) - (lastHitTarget3.cx + lastHitTarget3.xr) * 24.0);
-        var lastHitTarget4: Entity = this.lastHitTarget;
-        return (lastHitTarget4.cy + lastHitTarget4.yr) * 24.0 - lastHitTarget4.hei * 0.5 + Math.sin(a) * this.lastHitTarget.radius * 0.8;
+        var a: Float = Math.atan2(cast(fy, Float) - this.lastHitTarget.getCenterY(), cast(fx, Float) - this.lastHitTarget.getFootX());
+        return this.lastHitTarget.getCenterY() + Math.sin(a) * this.lastHitTarget.radius * 0.8;
     }
 
     public function getHitOppositeX(): Float {
         var fx: Null<Float> = this.getFromX();
         var fy: Null<Float> = this.getFromY();
         if (fx == null) {
-            var lastHitTarget2: Entity = this.lastHitTarget;
-            return (lastHitTarget2.cx + lastHitTarget2.xr) * 24.0;
+            return this.lastHitTarget.getFootX();
         }
-        var lastHitTarget5: Entity = this.lastHitTarget;
-        var lastHitTarget3: Entity = this.lastHitTarget;
-        var a: Float = Math.atan2((lastHitTarget5.cy + lastHitTarget5.yr) * 24.0 - lastHitTarget5.hei * 0.5 - cast(fy, Float), (lastHitTarget3.cx + lastHitTarget3.xr) * 24.0 - cast(fx, Float));
-        var lastHitTarget4: Entity = this.lastHitTarget;
-        return (lastHitTarget4.cx + lastHitTarget4.xr) * 24.0 + Math.cos(a) * this.lastHitTarget.radius * 0.8;
+        var a: Float = Math.atan2(this.lastHitTarget.getCenterY() - cast(fy, Float), this.lastHitTarget.getFootX() - cast(fx, Float));
+        return this.lastHitTarget.getFootX() + Math.cos(a) * this.lastHitTarget.radius * 0.8;
     }
 
     public function getHitOppositeY(): Float {
         var fx: Null<Float> = this.getFromX();
         var fy: Null<Float> = this.getFromY();
         if (fx == null) {
-            var lastHitTarget2: Entity = this.lastHitTarget;
-            return (lastHitTarget2.cx + lastHitTarget2.xr) * 24.0;
+            return this.lastHitTarget.getFootX();
         }
-        var lastHitTarget5: Entity = this.lastHitTarget;
-        var lastHitTarget3: Entity = this.lastHitTarget;
-        var a: Float = Math.atan2((lastHitTarget5.cy + lastHitTarget5.yr) * 24.0 - lastHitTarget5.hei * 0.5 - cast(fy, Float), (lastHitTarget3.cx + lastHitTarget3.xr) * 24.0 - cast(fx, Float));
-        var lastHitTarget4: Entity = this.lastHitTarget;
-        return (lastHitTarget4.cy + lastHitTarget4.yr) * 24.0 - lastHitTarget4.hei * 0.5 + Math.sin(a) * this.lastHitTarget.radius * 0.8;
+        var a: Float = Math.atan2(this.lastHitTarget.getCenterY() - cast(fy, Float), this.lastHitTarget.getFootX() - cast(fx, Float));
+        return this.lastHitTarget.getCenterY() + Math.sin(a) * this.lastHitTarget.radius * 0.8;
     }
 
     public function toString(): String {

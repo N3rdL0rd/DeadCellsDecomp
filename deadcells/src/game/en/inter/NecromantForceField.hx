@@ -138,10 +138,8 @@ class NecromantForceField extends en.Interactive {
             var deg: ((Float) -> Float) = MLib.toDeg;
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this._level.fx;
-            var hitbox2: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var hitboxX: Float = (hitbox2.cx + hitbox2.xr) * 24.0;
-            var hitbox3: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var hitboxCenterY: Float = (hitbox3.cy + hitbox3.yr) * 24.0 - hitbox3.hei * 0.5;
+            var hitboxX: Float = this.hitbox.getFootX();
+            var hitboxCenterY: Float = this.hitbox.getCenterY();
             var dirSourceToTarget: Int = a.dirSourceToTarget();
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var colorMain: Int = 54783;
@@ -197,9 +195,7 @@ class NecromantForceField extends en.Interactive {
             }
             var lAudio: LevelAudio = this._level.lAudio;
             var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_necromant_break_barrier;
-            var hitbox4: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var hitbox5: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            lAudio.playEventAt(loadCache, (hitbox4.cx + hitbox4.xr) * 24.0, (hitbox5.cy + hitbox5.yr) * 24.0 - hitbox5.hei * 0.5, null, null, null);
+            lAudio.playEventAt(loadCache, this.hitbox.getFootX(), this.hitbox.getCenterY(), null, null, null);
             this.open();
             this.destroy();
         }
@@ -228,7 +224,7 @@ class NecromantForceField extends en.Interactive {
         }
     }
 
-    public function open(): Void { if (!this.closed) return; this.closed = false; this.applyCollisions(); this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy)); var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var fx2: Fx = this._level.fx; var colorMain0: Int = 54783; var colorUnused: Int = 6306536; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var ftime: Float = pr.Game.ME.ftime; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = fx2; var colorMain: Int = colorMain0; var _assetsTile: tool.FxTileCache = assetsFxTile; var ConstGRID: Int = 24; var barrier: en.inter.NecromantForceField = this; var hei: Int = barrier.cHei * ConstGRID; var w: Float = 0.3 * ConstGRID; var x: Float = (barrier.cx + barrier.xr) * 24.0; var y: Float = (barrier.cy + barrier.yr) * 24.0; var topY: Float = y - hei; for (i in 0...floor(hei / ConstGRID)) { for (teta in 0...6) { var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]); var p: HParticle = fx.allocMid(tile, x, y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : { var __alloc: Int; })); p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.5, 0.8)); p.colorAnimS(colorMain, 1118481, rnd(0.2, 0.3)); p.rotation = 1.57; p.dx = (teta % 2 == 0 ? -1 : 1) * 7; p.frictX = p.frictY = rnd(0.5, 0.8); p.scaleMul = rnd(0.94, 0.96); p.scaleX = p.scaleY = rnd(0.3, 0.5); p.ds = rnd(0.01, 0.02); p.dsFrict = 0.8; p.set_lifeS(rnd(0.4, 1.0)); } } }
+    public function open(): Void { if (!this.closed) return; this.closed = false; this.applyCollisions(); this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy)); var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var fx2: Fx = this._level.fx; var colorMain0: Int = 54783; var colorUnused: Int = 6306536; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var ftime: Float = pr.Game.ME.ftime; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = fx2; var colorMain: Int = colorMain0; var _assetsTile: tool.FxTileCache = assetsFxTile; var ConstGRID: Int = 24; var barrier: en.inter.NecromantForceField = this; var hei: Int = barrier.cHei * ConstGRID; var w: Float = 0.3 * ConstGRID; var x: Float = barrier.getFootX(); var y: Float = barrier.getFootY(); var topY: Float = y - hei; for (i in 0...floor(hei / ConstGRID)) { for (teta in 0...6) { var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]); var p: HParticle = fx.allocMid(tile, x, y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : { var __alloc: Int; })); p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.5, 0.8)); p.colorAnimS(colorMain, 1118481, rnd(0.2, 0.3)); p.rotation = 1.57; p.dx = (teta % 2 == 0 ? -1 : 1) * 7; p.frictX = p.frictY = rnd(0.5, 0.8); p.scaleMul = rnd(0.94, 0.96); p.scaleX = p.scaleY = rnd(0.3, 0.5); p.ds = rnd(0.01, 0.02); p.dsFrict = 0.8; p.set_lifeS(rnd(0.4, 1.0)); } } }
 
     public function close(feedbacks: Null<Bool> = true): Void {
         if (this.closed) {
@@ -285,8 +281,8 @@ class NecromantForceField extends en.Interactive {
             var barrier: en.inter.NecromantForceField = this;
             var hei: Int = barrier.cHei * ConstGRID;
             var w: Float = 0.3 * ConstGRID;
-            var x: Float = (barrier.cx + barrier.xr) * 24.0;
-            var y: Float = (barrier.cy + barrier.yr) * 24.0;
+            var x: Float = barrier.getFootX();
+            var y: Float = barrier.getFootY();
             var topY: Float = y - hei;
             for (i in 0...floor(hei / ConstGRID)) {
                 var teta: Int = 0;
@@ -324,19 +320,19 @@ class NecromantForceField extends en.Interactive {
         var flag: Bool;
         if (this.get_hero() != null) {
             var hero: en.Hero = this.get_hero();
-            flag = (hero.cy + hero.yr) * 24.0 <= (this.cy + this.yr) * 24.0;
+            flag = hero.getFootY() <= this.getFootY();
         } else {
             flag = false;
         }
         var flag2: Bool;
         if (flag) {
             var hero2: en.Hero = this.get_hero();
-            flag2 = (hero2.cy + hero2.yr) * 24.0 >= super.get_headY() + this.hitbox.hei;
+            flag2 = hero2.getFootY() >= super.get_headY() + this.hitbox.hei;
         } else {
             flag2 = false;
         }
         if (flag2) {
-            this.hitbox.setPosPixel((this.cx + this.xr) * 24.0, ({ var hero3: en.Hero = this.get_hero(); (hero3.cy + hero3.yr) * 24.0; }));
+            this.hitbox.setPosPixel(this.getFootX(), ({ var hero3: en.Hero = this.get_hero(); hero3.getFootY(); }));
         }
         var flag3: Bool;
         if (this.parent != null) {
@@ -406,8 +402,8 @@ class NecromantForceField extends en.Interactive {
             var ConstGRID: Int = 24;
             var hei: Int = colorMain2.cHei * ConstGRID;
             var w: Float = 0.3 * ConstGRID;
-            var x: Float = (colorMain2.cx + colorMain2.xr) * 24.0;
-            var y: Float = (colorMain2.cy + colorMain2.yr) * 24.0;
+            var x: Float = colorMain2.getFootX();
+            var y: Float = colorMain2.getFootY();
             var topY: Float = y - hei;
             var time: Float = ftime * 0.06;
             var n: Int = ceil(hei / (6 * ConstGRID));

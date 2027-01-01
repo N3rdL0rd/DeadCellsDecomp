@@ -74,10 +74,10 @@ class Pendulum extends en.Deco {
 
     public function initChain(offset: Int = 0): Void {
         this.offsetY = offset;
-        this.ceilX = (this.cx + this.xr) * 24.0;
+        this.ceilX = this.getFootX();
         var forcedCeilY: Float = (this.forcedCeilY == null ? this._level.map.getCeilY(this.cx, this.cy, null, null) * 24 : cast(this.forcedCeilY, Float));
         this.ceilY = forcedCeilY;
-        this.distToCeil = Std.int((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.ceilY);
+        this.distToCeil = Std.int(this.getCenterY() - this.ceilY);
         this.onScreenPadding = this.distToCeil;
         this.x = this.ceilX;
         this.y = this.ceilY + this.distToCeil;
@@ -134,7 +134,7 @@ class Pendulum extends en.Deco {
         }
         if (distSq < 2.25 && !this.cd.hasSetS("tingle", 0.75, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero2 == null ? this.dir : (gameHero2.getFootX() < this.getFootX() ? -1 : 1));
             this.initTingle(dir, true);
         }
         if (!this.isTingling) {
@@ -148,7 +148,7 @@ class Pendulum extends en.Deco {
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (distSq < 2.25 && !this.cd.hasSetS("tingle", 0.75, false)) {
-                    var dir2: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir2: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                     this.initTingle(dir2, true);
                     break;
                 }

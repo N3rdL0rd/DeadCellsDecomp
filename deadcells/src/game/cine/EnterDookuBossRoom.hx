@@ -244,10 +244,10 @@ class EDBR_Adele extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -325,10 +325,10 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -421,10 +421,10 @@ class EDBR_Any extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -484,10 +484,10 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
                 2500;
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -549,10 +549,10 @@ class EDBR_Dooku extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -628,10 +628,10 @@ class EDBR_HauntedArmor extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -711,10 +711,10 @@ class EDBR_Hector extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -775,10 +775,10 @@ class EDBR_Maria extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -860,10 +860,10 @@ class EDBR_Richter extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -925,10 +925,10 @@ class EDBR_Simon extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -989,10 +989,10 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;
@@ -1056,10 +1056,10 @@ class EDBR_Trevor extends EnterDookuBRCineBase {
                 }
                 h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
                 h.lookAt(boss);
-                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", boss.getFootX(), boss.getFootY(), boss.dir, false, 1.0, cast 1);
                 700;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                FlashLight.create(h._level, boss.getFootX(), boss.getCenterY(), 16777215, 432.0, cast 4, 0.4, null);
                 boss.visible = true;
                 boss.spr.set_visible(true);
                 1500;

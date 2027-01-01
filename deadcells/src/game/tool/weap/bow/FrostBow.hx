@@ -42,8 +42,8 @@ class FrostBow extends tool.weap.BaseBow {
         b.createBulletLight(c, 2);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
     var pickLimit: Null<Int> = null;
-                this.owner._level.fx.bulletHit((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);
-                this.owner._level.fx.smallIceExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.getTailColor());
+                this.owner._level.fx.bulletHit(b.getFootX(), b.getCenterY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);
+                this.owner._level.fx.smallIceExplosion(b.getFootX(), b.getCenterY(), b.getTailColor());
                 if (a.isSuccess()) {
                     var f: Float = e.getDiminishingFactor(27, 5, 30, null);
                     e.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * f);
@@ -109,8 +109,8 @@ class FrostBow extends tool.weap.BaseBow {
                 }
         };
         b.onBlock = function(e: Bool): Void {
-            this.owner._level.fx.bulletHit((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);
-            this.owner._level.fx.smallIceExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.getTailColor());
+            this.owner._level.fx.bulletHit(b.getFootX(), b.getCenterY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);
+            this.owner._level.fx.smallIceExplosion(b.getFootX(), b.getCenterY(), b.getTailColor());
         };
         b.doExtraTail = this.doTail.bind(b);
         if (bulletsOut != null) {

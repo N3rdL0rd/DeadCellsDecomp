@@ -22,7 +22,7 @@ class Skull extends en.Mob {
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Skull", dmgTier, lifeTier);
-        this.floatLineY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        this.floatLineY = this.getCenterY();
         this.radius = 16.799999999999997;
         this.hei = 0.0;
         super.disableAllPhysics(true);
@@ -110,7 +110,7 @@ class Skull extends en.Mob {
             var c1: Int = (this.cd.has("recentHit") ? 782331 : 16757504);
             var c2: Int = (this.cd.has("recentHit") ? 1597137 : 14956121);
             if (this.groundY >= 0.0) {
-                this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.groundY, this.dx * 24.0, 0.0, c1, c2, null, null);
+                this._level.fx.lightningWall(this.getFootX(), this.getCenterY(), this.getFootX(), this.groundY, this.dx * 24.0, 0.0, c1, c2, null, null);
                 var fx2: Fx = this._level.fx;
                 var cellX: Float = this.cx + this.xr;
                 var groundY2: Float = this.groundY;
@@ -120,7 +120,7 @@ class Skull extends en.Mob {
                 fx2.lightningWallBase(cellX * 24.0, groundY2, c1, c2, levelMap.hasColl(cx2, cellY));
             }
             if (this.ceilY >= 0.0) {
-                this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.ceilY, this.dx * 24.0, 0.0, c1, c2, null, null);
+                this._level.fx.lightningWall(this.getFootX(), this.getCenterY(), this.getFootX(), this.ceilY, this.dx * 24.0, 0.0, c1, c2, null, null);
                 var fx3: Fx = this._level.fx;
                 var cellX: Float = this.cx + this.xr;
                 var ceilY2: Float = this.ceilY;
@@ -131,7 +131,7 @@ class Skull extends en.Mob {
             }
         }
         if (this.cd.has("charging")) {
-            this._level.fx.chargeCircleToDot((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 36.0, 1.0 - this.cd.getRatio("charging"), 15620369, null);
+            this._level.fx.chargeCircleToDot(this.getFootX(), this.getCenterY(), 36.0, 1.0 - this.cd.getRatio("charging"), 15620369, null);
         }
     }
 
@@ -156,17 +156,17 @@ class Skull extends en.Mob {
         if (!super.aiLocked() && !super.moveBlocked()) {
             this.dx += this.dir * (({ this.infos; }).props.maxSpeed - (({ this.infos; }).props.maxSpeed - ({ this.infos; }).props.minSpeed) * this.cd.getRatio("slow")) * super.getMoveSpeedMul();
             var s: Float = 0.04 * super.getMoveSpeedMul();
-            if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 > this.floatLineY + 5.0) {
+            if (this.getCenterY() > this.floatLineY + 5.0) {
                 this.dy -= s;
             } else {
-                if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 < this.floatLineY - 5.0) {
+                if (this.getCenterY() < this.floatLineY - 5.0) {
                     this.dy += s;
                 }
             }
         }
         var levelMap: LevelMap = this.getLevelMap();
         if (levelMap.hasColl(this.cx, this.cy)) {
-            this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16757504, 15812366);
+            this._level.fx.deflagration(this.getFootX(), this.getCenterY(), 48.0, 16757504, 15812366);
             super.destroy();
         }
         this.groundY = this.ceilY = -1.0;
@@ -176,14 +176,14 @@ class Skull extends en.Mob {
                 var levelMap3: LevelMap = this.getLevelMap();
                 this.ceilY = levelMap3.getCeilY(this.cx, this.cy, null, null) * 24;
             } else {
-                this.ceilY = (this.cy + this.yr) * 24.0 - cast(this.wallSkill.props.distance, Float) * 24.0;
+                this.ceilY = this.getFootY() - cast(this.wallSkill.props.distance, Float) * 24.0;
             }
             var levelMap4: LevelMap = this.getLevelMap();
             if (!(levelMap4.hasColl(this.cx, this.cy)) && super.distToGroundCase() <= cast(this.wallSkill.props.distance, Float)) {
                 var levelMap5: LevelMap = this.getLevelMap();
                 this.groundY = (levelMap5.getGroundY(this.cx, this.cy) + 1) * 24;
             } else {
-                this.groundY = (this.cy + this.yr) * 24.0 + cast(this.wallSkill.props.distance, Float) * 24.0;
+                this.groundY = this.getFootY() + cast(this.wallSkill.props.distance, Float) * 24.0;
             }
         }
         var noColl: Bool = !this.cd.has("charging") && !(this.getLevelMap().hasColl(this.cx, this.cy));
@@ -203,16 +203,16 @@ class Skull extends en.Mob {
                 if (e2.affects[3].length > 0) {
                     continue;
                 }
-                if (this.ceilY >= 0.0 && (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= this.ceilY && (this.cy + this.yr) * 24.0 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) {
+                if (this.ceilY >= 0.0 && e2.getCenterY() >= this.ceilY && this.getFootY() >= e2.getCenterY()) {
                     this.wallHit(e2);
                 }
-                if (this.groundY >= 0.0 && (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= this.get_headY() && this.groundY >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) {
+                if (this.groundY >= 0.0 && e2.getCenterY() >= this.get_headY() && this.groundY >= e2.getCenterY()) {
                     this.wallHit(e2);
                 }
             }
         }
         if (!this.cd.has("alive")) {
-            this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16757504, 15812366);
+            this._level.fx.deflagration(this.getFootX(), this.getCenterY(), 48.0, 16757504, 15812366);
             super.destroy();
         }
     }

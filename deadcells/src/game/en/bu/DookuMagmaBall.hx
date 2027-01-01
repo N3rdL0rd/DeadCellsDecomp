@@ -40,7 +40,7 @@ class DookuMagmaBall extends en.Bullet {
 
     public override function vanish(): Void {
         this.destroy();
-        this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+        this._level.fx.magicBallVanish(this.getFootX(), this.getCenterY(), this.color);
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
@@ -51,7 +51,7 @@ class DookuMagmaBall extends en.Bullet {
         if (this.atk.isSuccess()) {
             this.createBulletLight(8388608, 8);
             var la: level.LevelAudio = this._level.lAudio;
-            la.playEventAt(hxd.Res.sfx.enm.purpleDLC_dookuBeast_phaseAttack_hit, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
+            la.playEventAt(hxd.Res.sfx.enm.purpleDLC_dookuBeast_phaseAttack_hit, e.getFootX(), e.getCenterY(), null, null, null);
         }
     }
 
@@ -70,23 +70,23 @@ class DookuMagmaBall extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
+        this._level.fx.dotsExplosion(this.getFootX(), this.getCenterY(), 24.0, this.color);
     }
 
     public override dynamic function onCountered(): Void {
         var gameHero: en.Hero = this._level.game.hero;
         var gameHero2: en.Hero = this._level.game.hero;
-        var dir: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (gameHero2 == null ? this.dir : (gameHero2.getFootX() < this.getFootX() ? -1 : 1));
         var value: Float = Math.abs(this.dx / 5.0);
         gameHero.bump(dir * (value < 0.0 ? 0.0 : (value > 2.0 ? 2.0 : value)), 0.0, null);
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         var value: Float = Math.abs(this.dx / 5.0);
         e.bump(dir * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)), 0.0, null);
-        this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4.800000000000001 * this.baseSpd, null, null);
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * this.baseSpd, this.color);
-        this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+        this._level.fx.dispShockWave(this.getFootX(), this.getCenterY(), 4.800000000000001 * this.baseSpd, null, null);
+        this._level.fx.dotsExplosion(this.getFootX(), this.getCenterY(), 24.0 * this.baseSpd, this.color);
+        this._level.fx.magicBallVanish(this.getFootX(), this.getCenterY(), this.color);
     }
 }

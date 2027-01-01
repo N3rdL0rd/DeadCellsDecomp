@@ -103,7 +103,7 @@ class CryptDemon extends en.inter.Npc {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
                 self._level.viewport.track(self, null);
-                gc.heroWalkUntil(self.h, (self.cx + self.xr) * 24.0 + self.dir * 24 * 3.5, -self.dir, (null : Null<Float>), null);
+                gc.heroWalkUntil(self.h, self.getFootX() + self.dir * 24 * 3.5, -self.dir, (null : Null<Float>), null);
                 end;
                 100;
                 self.h.lookAt(self);
@@ -152,7 +152,7 @@ class CryptDemon extends en.inter.Npc {
                 1000;
                 @:step {
                     var h2: en.Hero = self.h;
-                    gc.heroWalkUntil(self.h, (h2.cx + h2.xr) * 24.0 + self.h.dir * 24, self.h.dir, (null : Null<Float>), null);
+                    gc.heroWalkUntil(self.h, h2.getFootX() + self.h.dir * 24, self.h.dir, (null : Null<Float>), null);
                 };
                 end;
                 self.h.spr.get_anim().play("show", null, null).stopOnLastFrame();
@@ -199,13 +199,13 @@ class CryptDemon extends en.inter.Npc {
         var spr: HSprite = this.spr;
         spr.scaleX *= -1.0;
         var flame2: HSprite = this.flame;
-        flame2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        flame2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 2.0;
+        flame2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        flame2.y = (this.spr != null ? this.spr.y : this.getFootY()) - 2.0;
         var flame3: HSprite = this.flame;
         flame3.scaleX = this.spr.scaleX;
         var rimLight2: HSprite = this.rimLight;
-        rimLight2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        rimLight2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        rimLight2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        rimLight2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var rimLight3: HSprite = this.rimLight;
         rimLight3.scaleX = this.spr.scaleX;
         this.rimLight.blendMode = h2d.BlendMode.Add;
@@ -250,7 +250,7 @@ class CryptDemon extends en.inter.Npc {
         }
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             var tooFar: Bool;
             if (dir != this.dir) {
                 var dx: Float = this._level.game.hero.cx - this.cx;

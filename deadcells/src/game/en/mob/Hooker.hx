@@ -104,11 +104,11 @@ class Hooker extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 24;
+        return this.getFootX() + this.dir * 24;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 42.0;
+        return this.getFootY() - 42.0;
     }
 
     public override function initSkills(): Void {
@@ -117,7 +117,7 @@ class Hooker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
-        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 38, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 24.0, inf.charge, 14557492);
+        this._level.fx.chargeStarFree(this.getFootX() - this.dir * 38, this.getCenterY() - 24.0, inf.charge, 14557492);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
@@ -126,7 +126,7 @@ class Hooker extends en.Mob {
             this.spr.get_anim().play("atk", null, null);
         };
         atk.dynOnExecute = (power: Float) -> {
-        this._level.fx.playEnmAnim("fxHookerExport/fxHookAtk", (this.cx + this.xr) * 24.0 + this.dir * 18, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 22.0, this.dir, 0.75, atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("fxHookerExport/fxHookAtk", this.getFootX() + this.dir * 18, this.getCenterY() + 22.0, this.dir, 0.75, atk.getCastSpeed(), null);
         atk.playReleaseSfx(null, null);
     };
         atk.dynOnTouchEntity = (e) -> {
@@ -171,7 +171,7 @@ class Hooker extends en.Mob {
         atk2.canUseOn = (e) -> Std.is(e, en.Hero);
         atk2.dynOnChargeStart = () -> {
         this.spr.get_anim().play("hookLoad", null, null).loop(null);
-        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 38, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 10.0, inf2.charge, 7811024);
+        this._level.fx.chargeStarFree(this.getFootX() - this.dir * 38, this.getCenterY() - 10.0, inf2.charge, 7811024);
         atk2.playChargeSfx(null, null);
         return;
     };
@@ -216,20 +216,20 @@ class Hooker extends en.Mob {
             if (Std.is(e1, en.PerfectDodgeCollision) && this.chain.isExtending() && e1.canBeHitBy(this)) {
                 if (e1.affects[3].length <= 0) {
                     arg0Chain2 = this.chain;
-                    xmin = Math.min((this.cx + this.xr) * 24.0, arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
+                    xmin = Math.min(this.getFootX(), arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
                     arg0Chain = this.chain;
-                    xmax = Math.max((this.cx + this.xr) * 24.0, arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio);
-                    ymin = Math.min((this.cy + this.yr) * 24.0 - this.hei * 0.5, this.chain.owner.get_shootY());
-                    ymax = Math.min((this.cy + this.yr) * 24.0 - this.hei * 0.5, this.chain.owner.get_shootY());
-                    ratio = ((e1.cx + e1.xr) * 24.0 - xmin) / (xmax - xmin);
+                    xmax = Math.max(this.getFootX(), arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio);
+                    ymin = Math.min(this.getCenterY(), this.chain.owner.get_shootY());
+                    ymax = Math.min(this.getCenterY(), this.chain.owner.get_shootY());
+                    ratio = (e1.getFootX() - xmin) / (xmax - xmin);
                     yneeded = (ymax - ymin) * ratio;
                     arg0Chain3 = this.chain;
                     value = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
                     shootY = this.chain.owner.get_shootY();
-                    eX = (e1.cx + e1.xr) * 24.0;
-                    eCenterY = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    eX = e1.getFootX();
+                    eCenterY = e1.getCenterY();
                     dist = Math.sqrt((eX - value) * (eX - value) + (eCenterY - shootY) * (eCenterY - shootY));
-                    if (!(e1.radius + this.chain.hookRadius >= dist) && (!((e1.cx + e1.xr) * 24.0 >= xmin) || !(xmax >= (e1.cx + e1.xr) * 24.0) || !((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= yneeded - e1.radius) || !(yneeded + e1.radius >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5))) {
+                    if (!(e1.radius + this.chain.hookRadius >= dist) && (!(e1.getFootX() >= xmin) || !(xmax >= e1.getFootX()) || !(e1.getCenterY() >= yneeded - e1.radius) || !(yneeded + e1.radius >= e1.getCenterY()))) {
                         continue;
                     }
                     atk = tool.atk.AttackUtils.createFromMobAndHit(this, 1, null, e1);
@@ -285,7 +285,7 @@ class Hooker extends en.Mob {
                         this.spr.get_anim().playOverlap("kick", null);
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e);
-                        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                         e.bump(dir * cast(inf.props.bump, Float), -0.1, null);
                         e.setAffectS(8, cast(inf.props.duration, Float));
                     }

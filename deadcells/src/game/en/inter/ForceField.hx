@@ -84,7 +84,7 @@ class ForceField extends en.Interactive {
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         var cHei: Int = this.cHei;
         for (d in 0...cHei) {
-            this._level.fx.columnWallOpening((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (0.5 + d) * 24.0, 5988300);
+            this._level.fx.columnWallOpening(this.getFootX(), this.getFootY() - (0.5 + d) * 24.0, 5988300);
         }
         if (this._level.game.isScoring()) {
             var roomAt: Room;
@@ -110,14 +110,14 @@ class ForceField extends en.Interactive {
         if (cast(feedbacks, Bool)) {
             var la: level.LevelAudio = this._level.lAudio;
             la.playEventOn(hxd.Res.sfx.enm.enm_behemoth_barrierspop, this, null, null, null);
-            this._level.fx.columnWallClosing((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5988300);
+            this._level.fx.columnWallClosing(this.getFootX(), this.getFootY(), this.cHei * 24, 5988300);
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.closed && !this.cd.hasSetS("colFx", 0.06, false)) {
-            this._level.fx.columnWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5098971, 4542635);
+            this._level.fx.columnWall(this.getFootX(), this.getFootY(), this.cHei * 24, 5098971, 4542635);
         }
         var inRange: Bool;
         if (this._level.game.isScoring() && !this._level.game.scoring.endOpened && !this._level.game.hasCinematic()) {

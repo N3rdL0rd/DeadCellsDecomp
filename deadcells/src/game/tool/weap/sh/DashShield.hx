@@ -838,7 +838,7 @@ class DashShield extends tool.weap.BaseShield {
                 var owner3 = this.owner;
                 var owner2: en.Hero;
                 var owner2 = this.owner;
-                this.owner._level.fx.radiusFlask((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 16411901);
+                this.owner._level.fx.radiusFlask(owner3.getFootX(), owner2.getCenterY(), 16411901);
             }
         }
     }

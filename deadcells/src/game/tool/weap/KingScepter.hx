@@ -146,10 +146,10 @@ class KingScepter extends tool.Weapon {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var ownerX: Float = (owner2.cx + owner2.xr) * 24.0;
-                    var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var ownerX: Float = owner2.getFootX();
+                    var ownerCenterY: Float = owner2.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     distSq = (ownerX - eX) * (ownerX - eX) + (ownerCenterY - eCenterY) * (ownerCenterY - eCenterY);
                 }
                 flag = distSq <= (owner2.radius + e.radius) * (owner2.radius + e.radius);

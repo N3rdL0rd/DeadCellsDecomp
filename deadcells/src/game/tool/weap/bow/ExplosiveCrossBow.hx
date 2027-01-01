@@ -12,8 +12,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 37.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 37.599999999999994);
     }
 
     public override function get_shootX(): Float {
@@ -30,7 +29,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             return;
         }
         super.playHitSfx(null, null);
-        this.owner._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0 * cast(this.get_curSkillInf().props.range, Float), 16701503, 9717936);
+        this.owner._level.fx.deflagration(b.getFootX(), b.getCenterY(), 24.0 * cast(this.get_curSkillInf().props.range, Float), 16701503, 9717936);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         var a: tool.atk.AttackData;
         if (te != null) {
@@ -39,7 +38,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             a.addTag(2);
             tool.atk.AttackUtils.hit(a, te);
             if (Std.is(te, en.Mob)) {
-                te.bump((((te == null ? b.dir : ((te.cx + te.xr) * 24.0 < (b.cx + b.xr) * 24.0 ? -1 : 1))) * (0.4 + (Math.random() * 0.19999999999999996)) * cast(this.get_curSkillInf().props.bump, Float)), -(0.1 + Math.random() * 0.1) * (cast(this.get_curSkillInf().props.bump, Float)), null);
+                te.bump((((te == null ? b.dir : (te.getFootX() < b.getFootX() ? -1 : 1))) * (0.4 + (Math.random() * 0.19999999999999996)) * cast(this.get_curSkillInf().props.bump, Float)), -(0.1 + Math.random() * 0.1) * (cast(this.get_curSkillInf().props.bump, Float)), null);
             }
             if (a.isSuccess()) {
                 te.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * te.getDiminishingFactor(26, 1, 2, null));
@@ -90,7 +89,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                 a.overrideBaseDamage(curSkillInf2.props.power2);
                 tool.atk.AttackUtils.hit(a, e);
                 if (Std.is(e, en.Mob)) {
-                    e.bump((e == null ? b.dir : ((b.cx + b.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.get_curSkillInf().props.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.get_curSkillInf().props.bump, Float), null);
+                    e.bump((e == null ? b.dir : (b.getFootX() > e.getFootX() ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.get_curSkillInf().props.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.get_curSkillInf().props.bump, Float), null);
                 }
                 if (a.isSuccess()) {
                                         e.setAffectS(8, cast(this.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(26, 1, 3, null));
@@ -216,7 +215,7 @@ class ExplosiveCrossBowOffHand extends tool.Weapon {
                 a.addTag(14);
                 tool.atk.AttackUtils.hit(a, e2);
                 if (Std.is(e2, en.Mob)) {
-                    var rand: Float = (px < (e2.cx + e2.xr) * 24.0 ? 1 : -1) * (0.4 + Math.random() * 0.19999999999999996) * cast(super.get_curSkillInf().props.bump, Float);
+                    var rand: Float = (px < e2.getFootX() ? 1 : -1) * (0.4 + Math.random() * 0.19999999999999996) * cast(super.get_curSkillInf().props.bump, Float);
                     var rand2: Float = -(0.1 + Math.random() * 0.1) * cast(super.get_curSkillInf().props.bump, Float);
                     e2.bump(rand, rand2, null);
                 }

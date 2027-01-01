@@ -57,7 +57,7 @@ class HookWhip extends tool.Weapon {
         if (e == null) {
             dir = owner2.dir;
         } else {
-            dir = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
+            dir = (e.getFootX() < owner2.getFootX() ? -1 : 1);
         }
         var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
         var bumpX: Float = dir * propsBump;

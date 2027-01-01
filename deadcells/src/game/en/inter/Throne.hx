@@ -99,13 +99,13 @@ class Throne extends en.Interactive {
     public function loseShield(): Void {
         Boot.ME.slowMo(1.0, 0.4, true, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.king_shield_off, null, null, null);
-        this._level.fx.throneShieldExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.throneShieldExplosion(this.getFootX(), this.getCenterY());
         this._level.fx.flashMask(16427525, 0.4, 1.5);
         this._level.viewport.shakeS(0.5, 0.5, 4.0);
         super.setGlitch(false);
         super.removeAllAffects(28);
         for (e in this._level.getEntities(en.Hero)) {
-            e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * 0.9, -0.1, null);
+            e.bump((e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * 0.9, -0.1, null);
             e.setAffectS(8, 1.0);
             e.spr.get_anim().stopWithStateAnims();
         }
@@ -239,21 +239,21 @@ class Throne extends en.Interactive {
             if (this.spr != null) {
                 x2 = this.spr.x;
             } else {
-                x2 = (this.cx + this.xr) * 24.0;
+                x2 = this.getFootX();
             }
             @:bypassAccessor glow.x = x2;
             glow.posChanged = true;
             if (this.spr != null) {
                 y = this.spr.y;
             } else {
-                y = (this.cy + this.yr) * 24.0;
+                y = this.getFootY();
             }
             @:bypassAccessor glow.y = y;
             if (this.kingIsDead() && !this.cd.hasSetF("smoke", ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 1.0 : 0.1) * rate.baseFps; }), false)) {
-                                this._level.fx.throneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.getLevelMap().infos.props.wind, Float), 790036);
+                                this._level.fx.throneSmoke(this.getFootX(), this.getCenterY(), cast(this.getLevelMap().infos.props.wind, Float), 790036);
             }
             if (this.affects[28].length > 0 && !this.cd.hasSetS("shieldFx", 0.03, false)) {
-                this._level.fx.throneShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 15.0, 50.0, 70.0, 9263335);
+                this._level.fx.throneShield(this.getFootX(), this.getCenterY() - 15.0, 50.0, 70.0, 9263335);
             }
             if (this.fireSpots == null && this.kingIsDead()) {
                 var xs: Array<Int> = ([] : Array<Int>);

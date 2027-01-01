@@ -15,8 +15,7 @@ class CrossBow extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onBowChargeStart(): Void {
@@ -75,7 +74,7 @@ class CrossBow extends tool.weap.BaseBow {
         }
         if (dist3 >= 3.0) {
             var arg0Owner2: en.Hero = this.owner;
-            dir = (arg0Owner2 == null ? e.dir : ((arg0Owner2.cx + arg0Owner2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+            dir = (arg0Owner2 == null ? e.dir : (arg0Owner2.getFootX() < e.getFootX() ? -1 : 1));
             var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
             var value12: Float = dir * propsBump;
             var arg0Owner5: en.Hero = this.owner;
@@ -103,15 +102,15 @@ class CrossBow extends tool.weap.BaseBow {
         var fx2: Fx = this.owner._level.fx;
         var shootX: Float = this.get_shootX();
         var arg0Owner6: en.Hero = this.owner;
-        dir2 = (e == null ? arg0Owner6.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner6.cx + arg0Owner6.xr) * 24.0 ? -1 : 1));
+        dir2 = (e == null ? arg0Owner6.dir : (e.getFootX() < arg0Owner6.getFootX() ? -1 : 1));
         var arg0Owner3: en.Hero = this.owner;
         if (e == null) {
             dist = 99999.0;
         } else {
-            var arg0OwnerX: Float = (arg0Owner3.cx + arg0Owner3.xr) * 24.0;
-            var arg0OwnerCenterY: Float = (arg0Owner3.cy + arg0Owner3.yr) * 24.0 - arg0Owner3.hei * 0.5;
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var arg0OwnerX: Float = arg0Owner3.getFootX();
+            var arg0OwnerCenterY: Float = arg0Owner3.getCenterY();
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             dist = Math.sqrt((arg0OwnerX - eX) * (arg0OwnerX - eX) + (arg0OwnerCenterY - eCenterY) * (arg0OwnerCenterY - eCenterY));
         }
         var shootY: Float = this.get_shootY();
@@ -119,10 +118,10 @@ class CrossBow extends tool.weap.BaseBow {
         if (e == null) {
             dist2 = 99999.0;
         } else {
-            var arg0OwnerX: Float = (arg0Owner4.cx + arg0Owner4.xr) * 24.0;
-            var arg0OwnerCenterY: Float = (arg0Owner4.cy + arg0Owner4.yr) * 24.0 - arg0Owner4.hei * 0.5;
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var arg0OwnerX: Float = arg0Owner4.getFootX();
+            var arg0OwnerCenterY: Float = arg0Owner4.getCenterY();
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             dist2 = Math.sqrt((arg0OwnerX - eX) * (arg0OwnerX - eX) + (arg0OwnerCenterY - eCenterY) * (arg0OwnerCenterY - eCenterY));
         }
         fx2.lockChain(shootX + dir2 * dist * 0.5, shootY, dist2, (this.owner.dir == 1 ? 0.0 : 3.14), 3247327, null);

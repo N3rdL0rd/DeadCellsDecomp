@@ -328,9 +328,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                         negDmg = atk.finalDmg;
                     }
                     if (atk.source != null && canhitFeedback) {
-                        var parent2: en.Hero = this.parent;
-                        var parent3: en.Hero = this.parent;
-                        this.parent._level.fx.smokeBomb((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5, 48.0, cast(inf.props.color, Int), 1, ratio / 2.0);
+                        this.parent._level.fx.smokeBomb(this.parent.getFootX(), this.parent.getCenterY(), 48.0, cast(inf.props.color, Int), 1, ratio / 2.0);
                         this.parent._level.viewport.shakeS(ratio / 2.0, ratio / 2.0, 0.3);
                         this.parent._level.fx.flashMask(cast(inf.props.color, Int), 0.17, ratio / 10.0);
                     }

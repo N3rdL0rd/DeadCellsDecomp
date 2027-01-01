@@ -12,7 +12,7 @@ class TreasureOpening extends GameCinematic {
             100;
             pr.Game.ME.curLevel.viewport.track(chest, null);
             100;
-            this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 38.0, 1, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, chest.getFootX() - 38.0, 1, (null : (Void -> Void)));
             end("walk");
             hero.spr.get_anim().play("kickChest", null, null);
             600;

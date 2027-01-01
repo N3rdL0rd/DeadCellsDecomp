@@ -138,7 +138,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
             if (roomAt == roomAt2) {
                 shopBooth.kill();
-                this.parent._level.fx.shockwave((shopBooth.cx + shopBooth.xr) * 24.0, (shopBooth.cy + shopBooth.yr) * 24.0 - shopBooth.hei * 0.5, 24.0);
+                this.parent._level.fx.shockwave(shopBooth.getFootX(), shopBooth.getCenterY(), 24.0);
             }
         }
         for (shopReroll in this.parent._level.getEntities(en.inter.ShopReroll)) {
@@ -159,7 +159,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
             if (roomAt3 == roomAt4) {
                 shopReroll.kill();
-                this.parent._level.fx.shockwave((shopReroll.cx + shopReroll.xr) * 24.0, (shopReroll.cy + shopReroll.yr) * 24.0 - shopReroll.hei * 0.5, 24.0);
+                this.parent._level.fx.shockwave(shopReroll.getFootX(), shopReroll.getCenterY(), 24.0);
             }
         }
         for (shopCategory in this.parent._level.getEntities(en.inter.ShopCategory)) {
@@ -180,7 +180,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
             if (roomAt5 == roomAt6) {
                 shopCategory.kill();
-                this.parent._level.fx.shockwave((shopCategory.cx + shopCategory.xr) * 24.0, (shopCategory.cy + shopCategory.yr) * 24.0 - shopCategory.hei * 0.5, 24.0);
+                this.parent._level.fx.shockwave(shopCategory.getFootX(), shopCategory.getCenterY(), 24.0);
             }
         }
         for (shopCategory in this.parent._level.getEntities(en.inter.OldShopCategory)) {
@@ -201,7 +201,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
             if (roomAt7 == roomAt8) {
                 shopCategory.kill();
-                this.parent._level.fx.shockwave((shopCategory.cx + shopCategory.xr) * 24.0, (shopCategory.cy + shopCategory.yr) * 24.0 - shopCategory.hei * 0.5, 24.0);
+                this.parent._level.fx.shockwave(shopCategory.getFootX(), shopCategory.getCenterY(), 24.0);
             }
         }
         this.curMerchant.kill();
@@ -224,7 +224,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
         if (curMerchant == null) {
             return parent.dir;
         }
-        var dookuX = (parent.cx + parent.xr) * 24.0;
-        return (curMerchant.cx + curMerchant.xr) * 24.0 < dookuX ? -1 : 1;
+        var dookuX = parent.getFootX();
+        return curMerchant.getFootX() < dookuX ? -1 : 1;
     }
 }

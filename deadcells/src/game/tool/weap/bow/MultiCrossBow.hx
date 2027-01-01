@@ -16,8 +16,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function playShootAnim(): Void {
@@ -93,8 +92,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onBowChargeStart(): Void {
@@ -127,7 +125,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 e.setAffectS(15, cast(rootDuration, Float));
                 var trueRootDuration: Float = e.getHighestAffectDurationS(15);
                 if (!e.cd.hasSetF("repeaterRootFx", e.cd.baseFps, false)) {
-                    this.owner._level.fx.groundRoot((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 5211568, trueRootDuration);
+                    this.owner._level.fx.groundRoot(e.getFootX(), e.getCenterY(), 5211568, trueRootDuration);
                 }
                 var dpsValue: Float = Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
                 e.setAffectS(102, trueRootDuration, dpsValue, null);

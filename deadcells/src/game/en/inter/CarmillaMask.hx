@@ -66,7 +66,7 @@ class CarmillaMask extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             this._level.viewport.track(this, null);
-            gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 24.0, this.dir, (null : Null<Float>), null);
+            gc.heroWalkUntil(h, this.getFootX() - 24.0, this.dir, (null : Null<Float>), null);
             end;
             h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true);
             850;
@@ -74,15 +74,15 @@ class CarmillaMask extends en.Interactive {
             blood.setCenterRatio(0.5, 1.0);
             blood.get_anim().stack[0].onEnd = () -> this.startBloodLoop(loreAtlas);
             @:step {
-                var x: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var y: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                var x: Float = (this.spr != null ? this.spr.x : this.getFootX());
+                var y: Float = (this.spr != null ? this.spr.y : this.getFootY());
                 blood.x = x;
                 blood.y = y;
             };
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.purpleDLC_bloodFountain_active, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.purpleDLC_bloodFountain_active, this.getFootX(), this.getCenterY(), null, null, null);
             300;
-            this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.purpleDLC_bloodFountain_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.purpleDLC_bloodFountain_loop, this.getFootX(), this.getCenterY(), null);
             @:step {
                 var play: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
                 var plays: Null<Int> = 2;
@@ -163,8 +163,8 @@ class CarmillaMask extends en.Interactive {
             }
             blood.setCenterRatio(0.5, 1.0);
             blood.setFrame(blood.group.frames.length - 1);
-            blood.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-            blood.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+            blood.x = this.spr != null ? this.spr.x : this.getFootX();
+            blood.y = this.spr != null ? this.spr.y : this.getFootY();
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
             this.startBloodLoop(loreAtlas);
         }
@@ -191,8 +191,8 @@ class CarmillaMask extends en.Interactive {
         }
         blood.setCenterRatio(0.5, 1.0);
         blood.get_anim().stack[0].speed = 0.1;
-        blood.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-        blood.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+        blood.x = this.spr != null ? this.spr.x : this.getFootX();
+        blood.y = this.spr != null ? this.spr.y : this.getFootY();
         this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
     }
 

@@ -6,11 +6,11 @@ import libs.heaps.slib.AnimManager;
 class HealFountain extends GameCinematic {
     public function new(hero: en.Hero, fountain: en.inter.Fountain) {
         super();
-        var tapX: Float = (fountain.cx + fountain.xr) * 24.0 + 89.0;
-        var tapY: Float = (fountain.cy + fountain.yr) * 24.0 - 20.0;
+        var tapX: Float = fountain.getFootX() + 89.0;
+        var tapY: Float = fountain.getFootY() - 20.0;
         var healSkill: tool.mainSkills.Heal = (cast hero.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal);
         this.cm.create({
-            this.heroWalkUntil(hero, (fountain.cx + fountain.xr) * 24.0 + 89.0 - 21.6, 1, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, fountain.getFootX() + 89.0 - 21.6, 1, (null : (Void -> Void)));
             end("walk");
             fountain._level.lAudio.playEvent(hxd.Res.sfx.inter.use_fountain, 1.0, 1.0, null);
             hero.spr.get_anim().play("refillStart", null, null).setSpeed(1.75);
@@ -27,7 +27,7 @@ class HealFountain extends GameCinematic {
             pr.Game.ME.curLevel.fx.healFountainSplash(tapX, tapY, 16166819);
             }, 0.8, 0.05);
             250;
-            FlashLight.create(pr.Game.ME.curLevel, (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, Data.lightConf.byId.get("FountainFull").color, 192.0, cast 1, cast 2, null);
+            FlashLight.create(pr.Game.ME.curLevel, fountain.getFootX(), fountain.getCenterY(), Data.lightConf.byId.get("FountainFull").color, 192.0, cast 1, cast 2, null);
             400;
             pr.Game.ME.curLevel.fx.flashMask(16768256, 0.08, 0.05);
             pr.Game.ME.curLevel.fx.healFountainEnd(tapX, tapY, 16, 16777215);

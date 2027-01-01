@@ -76,11 +76,11 @@ class TwitchChest extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack: HSprite = this.rockBack;
-        rockBack.x = (this.cx + this.xr) * 24.0;
-        rockBack.y = (this.cy + this.yr) * 24.0;
+        rockBack.x = this.getFootX();
+        rockBack.y = this.getFootY();
         var rockFront: HSprite = this.rockFront;
-        rockFront.x = (this.cx + this.xr) * 24.0;
-        rockFront.y = (this.cy + this.yr) * 24.0;
+        rockFront.x = this.getFootX();
+        rockFront.y = this.getFootY();
         var hSprite3: HSprite = Assets.common.h_get("chestTwRune", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
@@ -133,7 +133,7 @@ class TwitchChest extends en.Interactive {
                 this._level.fx.lootSpawn(e2, 2.0, 3, 16749894);
             }
         }
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16749894, 6911452);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), 48.0, 16749894, 6911452);
         var gameLog: LogManager = this._level.game.log;
         var text: String = Lang.t._("La communauté est parvenue à ouvrir le coffre !");
         switch (this.items[0].kind) {
@@ -169,7 +169,7 @@ class TwitchChest extends en.Interactive {
         this.spr.set(null, "chestTwOpen");
     }
 
-    public override function onDamage(a: tool.atk.AttackData): Void { super.onDamage(a); this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_broadsword, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null); var gameHero: en.Hero = this._level.game.hero; this._level.fx.stoneHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -(gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), 13339258); }
+    public override function onDamage(a: tool.atk.AttackData): Void { super.onDamage(a); this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_broadsword, this.getFootX(), this.getCenterY(), 0.7, null, null); var gameHero: en.Hero = this._level.game.hero; this._level.fx.stoneHit(this.getFootX(), this.getCenterY(), -(gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1)), 13339258); }
 
     public override function onDie(): Void {
         this.open();
@@ -360,7 +360,7 @@ class TwitchChest extends en.Interactive {
                 }
             }
             new tool.vote.OpenChest(this);
-            this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, 1896662);
+            this._level.fx.dotsExplosion(this.getFootX(), this.getCenterY(), 72.0, 1896662);
             var e: en.Mob = en.Mob.create("Zombie", this._level, this.cx + 5, this.cy, this._level.map.mobDmgTier);
             e.setElite(false);
             e.setNemesisTarget(by);
@@ -398,8 +398,8 @@ class TwitchChest extends en.Interactive {
         var value6: Float = 1.0 - d / 9.0;
         var int: Float = (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6));
         var rune: HSprite = this.rune;
-        rune.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune.y = (this.cy + this.yr) * 24.0 - 52.0;
+        rune.x = this.getFootX() - this.dir * 8;
+        rune.y = this.getFootY() - 52.0;
         var runeGlow: HSprite = this.runeGlow;
         runeGlow.x = this.rune.x;
         runeGlow.y = this.rune.y;
@@ -409,15 +409,15 @@ class TwitchChest extends en.Interactive {
         this.rune.alpha = 0.6 + 0.4 * int;
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
-            this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
+            this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd1: tool.Cooldown = this.cd;
             if (!cd1.hasSetS("shine", (0.1 + Math.random() * 0.1), false)) {
-                this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
+                this._level.fx.bigChestShine(this.getFootX(), this.getFootY(), 80.4, 62.400000000000006);
             }
         }
         if (this.cd.has("openShining") && !this.cd.hasSetS("openShineFx", 0.06, false)) {
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 391826);
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 8936388);
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 35.0, 64.80000000000001, 391826);
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 34.0, 72.0, 8936388);
         }
         if (!this.isOpen) {
             var g: libs.heaps.slib.HSpriteBE = this.godRays;

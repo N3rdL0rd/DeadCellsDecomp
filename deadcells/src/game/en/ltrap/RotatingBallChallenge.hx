@@ -28,7 +28,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
 
     public override function init(): Void {
         super.init();
-        var s: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.env.bank_trap_ball_loop, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null, null, null);
+        var s: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.env.bank_trap_ball_loop, this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, null, null, null);
         var fadeOutTime: Null<Float> = null;
         s.holdWhile(() -> true, true, fadeOutTime, null);
     }

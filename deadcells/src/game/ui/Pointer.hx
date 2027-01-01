@@ -211,18 +211,12 @@ class Pointer extends Process {
         }
         if (!flag2) {
             if (Std.is(this.e, en.Loot)) {
-                var e5: Entity = this.e;
-                var e2: Entity = this.e;
-                pr.Game.ME.curLevel.fx.pointerArea((e5.cx + e5.xr) * 24.0 + this.areaOffsetX, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + this.areaOffsetY, 48.0, 7434167);
+                pr.Game.ME.curLevel.fx.pointerArea(this.e.getFootX() + this.areaOffsetX, this.e.getCenterY() + this.areaOffsetY, 48.0, 7434167);
             } else {
                 if (Std.is(this.e, en.Mob)) {
-                    var e6: Entity = this.e;
-                    var e7: Entity = this.e;
-                    pr.Game.ME.curLevel.fx.pointerArea((e6.cx + e6.xr) * 24.0 + this.areaOffsetX, (e7.cy + e7.yr) * 24.0 - e7.hei * 0.5 + this.areaOffsetY, 60.0, 12134183);
+                    pr.Game.ME.curLevel.fx.pointerArea(this.e.getFootX() + this.areaOffsetX, this.e.getCenterY() + this.areaOffsetY, 60.0, 12134183);
                 } else {
-                    var e8: Entity = this.e;
-                    var e9: Entity = this.e;
-                    pr.Game.ME.curLevel.fx.pointerArea((e8.cx + e8.xr) * 24.0 + this.areaOffsetX, (e9.cy + e9.yr) * 24.0 - e9.hei * 0.5 + this.areaOffsetY, 72.0, 1486334);
+                    pr.Game.ME.curLevel.fx.pointerArea(this.e.getFootX() + this.areaOffsetX, this.e.getCenterY() + this.areaOffsetY, 72.0, 1486334);
                 }
             }
         }

@@ -100,18 +100,18 @@ class Sickle extends en.Bullet {
                                 value = sickleHitBox.x;
                             } else {
                                 var relativeTo2: Entity = sickleHitBox.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                value = relativeTo2.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value >= (e2.cx + e2.xr) * 24.0 - e2.radius - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= e2.getFootX() - e2.radius - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (sickleHitBox.relativeTo == null) {
                                     value2 = sickleHitBox.x;
                                 } else {
                                     var relativeTo3: Entity = sickleHitBox.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                                 }
-                                flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < e2.getFootX() + e2.radius + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -123,13 +123,13 @@ class Sickle extends en.Bullet {
                                 } else {
                                     if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = sickleHitBox.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                        value3 = relativeTo4.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                     } else {
                                         var relativeTo5: Entity = sickleHitBox.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + sickleHitBox.y;
+                                        value3 = relativeTo5.getCenterY() + sickleHitBox.y;
                                     }
                                 }
-                                flag3 = value3 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= e2.getCenterY() - e2.hei * 0.5 - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -140,13 +140,13 @@ class Sickle extends en.Bullet {
                                 } else {
                                     if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = sickleHitBox.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                        value4 = relativeTo6.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                     } else {
                                         var relativeTo7: Entity = sickleHitBox.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + sickleHitBox.y;
+                                        value4 = relativeTo7.getCenterY() + sickleHitBox.y;
                                     }
                                 }
-                                flag = value4 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < e2.getCenterY() + e2.hei * 0.5 + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -156,18 +156,18 @@ class Sickle extends en.Bullet {
                                 value6 = sickleHitBox.x;
                             } else {
                                 var relativeTo8: Entity = sickleHitBox.relativeTo;
-                                value6 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                value6 = relativeTo8.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value6 >= (e2.cx + e2.xr) * 24.0 - e2.radius - sickleHitBox.widPx * 0.5) {
+                            if (value6 >= e2.getFootX() - e2.radius - sickleHitBox.widPx * 0.5) {
                                 var value7: Float;
                                 if (sickleHitBox.relativeTo == null) {
                                     value7 = sickleHitBox.x;
                                 } else {
                                     var relativeTo9: Entity = sickleHitBox.relativeTo;
-                                    value7 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                    value7 = relativeTo9.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                                 }
-                                flag4 = value7 < (e2.cx + e2.xr) * 24.0 + e2.radius + sickleHitBox.widPx * 0.5;
+                                flag4 = value7 < e2.getFootX() + e2.radius + sickleHitBox.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -179,13 +179,13 @@ class Sickle extends en.Bullet {
                                 } else {
                                     if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = sickleHitBox.relativeTo;
-                                        value8 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                        value8 = relativeTo10.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                     } else {
                                         var relativeTo11: Entity = sickleHitBox.relativeTo;
-                                        value8 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + sickleHitBox.y;
+                                        value8 = relativeTo11.getCenterY() + sickleHitBox.y;
                                     }
                                 }
-                                flag5 = value8 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - sickleHitBox.heiPx * 0.5;
+                                flag5 = value8 >= e2.getCenterY() - e2.hei * 0.5 - sickleHitBox.heiPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -196,13 +196,13 @@ class Sickle extends en.Bullet {
                                 } else {
                                     if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = sickleHitBox.relativeTo;
-                                        value9 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                        value9 = relativeTo12.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                     } else {
                                         var relativeTo13: Entity = sickleHitBox.relativeTo;
-                                        value9 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + sickleHitBox.y;
+                                        value9 = relativeTo13.getCenterY() + sickleHitBox.y;
                                     }
                                 }
-                                flag = value9 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + sickleHitBox.heiPx * 0.5;
+                                flag = value9 < e2.getCenterY() + e2.hei * 0.5 + sickleHitBox.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -214,7 +214,7 @@ class Sickle extends en.Bullet {
                                 value5 = sickleHitBox.x;
                             } else {
                                 var relativeTo14: Entity = sickleHitBox.relativeTo;
-                                value5 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                value5 = relativeTo14.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                             }
                             var value10: Float;
                             if (sickleHitBox.relativeTo == null) {
@@ -222,14 +222,14 @@ class Sickle extends en.Bullet {
                             } else {
                                 if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = sickleHitBox.relativeTo;
-                                    value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                    value10 = relativeTo15.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                 } else {
                                     var relativeTo16: Entity = sickleHitBox.relativeTo;
-                                    value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sickleHitBox.y;
+                                    value10 = relativeTo16.getCenterY() + sickleHitBox.y;
                                 }
                             }
-                            var eX: Float = (e2.cx + e2.xr) * 24.0;
-                            var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            var eX: Float = e2.getFootX();
+                            var eCenterY: Float = e2.getCenterY();
                             flag = (value5 - eX) * (value5 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value13: Float;
@@ -237,18 +237,18 @@ class Sickle extends en.Bullet {
                                 value13 = sickleHitBox.x;
                             } else {
                                 var relativeTo17: Entity = sickleHitBox.relativeTo;
-                                value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                value13 = relativeTo17.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                             }
                             var flag6: Bool;
-                            if ((e2.cx + e2.xr) * 24.0 >= value13 - sickleHitBox.widPx * 0.5 - e2.radius * 0.75) {
+                            if (e2.getFootX() >= value13 - sickleHitBox.widPx * 0.5 - e2.radius * 0.75) {
                                 var value14: Float;
                                 if (sickleHitBox.relativeTo == null) {
                                     value14 = sickleHitBox.x;
                                 } else {
                                     var relativeTo18: Entity = sickleHitBox.relativeTo;
-                                    value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                    value14 = relativeTo18.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                                 }
-                                flag6 = (e2.cx + e2.xr) * 24.0 < value14 + sickleHitBox.widPx * 0.5 + e2.radius * 0.75;
+                                flag6 = e2.getFootX() < value14 + sickleHitBox.widPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -260,13 +260,13 @@ class Sickle extends en.Bullet {
                                 } else {
                                     if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = sickleHitBox.relativeTo;
-                                        value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                        value15 = relativeTo19.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                     } else {
                                         var relativeTo20: Entity = sickleHitBox.relativeTo;
-                                        value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + sickleHitBox.y;
+                                        value15 = relativeTo20.getCenterY() + sickleHitBox.y;
                                     }
                                 }
-                                flag7 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value15 - sickleHitBox.heiPx * 0.5 - e2.radius * 0.75;
+                                flag7 = e2.getCenterY() >= value15 - sickleHitBox.heiPx * 0.5 - e2.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -277,13 +277,13 @@ class Sickle extends en.Bullet {
                                 } else {
                                     if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = sickleHitBox.relativeTo;
-                                        value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                        value16 = relativeTo21.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                     } else {
                                         var relativeTo22: Entity = sickleHitBox.relativeTo;
-                                        value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + sickleHitBox.y;
+                                        value16 = relativeTo22.getCenterY() + sickleHitBox.y;
                                     }
                                 }
-                                flag = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value16 + sickleHitBox.heiPx * 0.5 + e2.radius * 0.75;
+                                flag = e2.getCenterY() < value16 + sickleHitBox.heiPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -302,9 +302,7 @@ class Sickle extends en.Bullet {
     }
 
     public function accelerateTowardsParent(): Void {
-        var from2: en.mob.boss.GardenerBoss = this.from;
-        var from3: en.mob.boss.GardenerBoss = this.from;
-        var targetAngle: Float = Math.atan2((from2.cy + from2.yr) * 24.0 - from2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (from3.cx + from3.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+        var targetAngle: Float = Math.atan2(this.from.getCenterY() - this.getCenterY(), this.from.getFootX() - this.getFootX());
         var speedVector: h2d.col.Point = new h2d.col.Point(Math.cos(targetAngle), Math.sin(targetAngle));
         var from4: en.mob.boss.GardenerBoss = this.from;
         var dist2: Float;
@@ -397,18 +395,18 @@ class Sickle extends en.Bullet {
                             value = sickleHitBox.x;
                         } else {
                             var relativeTo2: Entity = sickleHitBox.relativeTo;
-                            value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                            value = relativeTo2.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value >= (from.cx + from.xr) * 24.0 - from.radius - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= from.getFootX() - from.radius - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (sickleHitBox.relativeTo == null) {
                                 value2 = sickleHitBox.x;
                             } else {
                                 var relativeTo3: Entity = sickleHitBox.relativeTo;
-                                value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                value2 = relativeTo3.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                             }
-                            flag2 = value2 < (from.cx + from.xr) * 24.0 + from.radius + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value2 < from.getFootX() + from.radius + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -420,13 +418,13 @@ class Sickle extends en.Bullet {
                             } else {
                                 if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                     var relativeTo4: Entity = sickleHitBox.relativeTo;
-                                    value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                    value3 = relativeTo4.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                 } else {
                                     var relativeTo5: Entity = sickleHitBox.relativeTo;
-                                    value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + sickleHitBox.y;
+                                    value3 = relativeTo5.getCenterY() + sickleHitBox.y;
                                 }
                             }
-                            flag3 = value3 >= (from.cy + from.yr) * 24.0 - from.hei * 0.5 - from.hei * 0.5 - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value3 >= from.getCenterY() - from.hei * 0.5 - sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -437,13 +435,13 @@ class Sickle extends en.Bullet {
                             } else {
                                 if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                     var relativeTo6: Entity = sickleHitBox.relativeTo;
-                                    value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                    value4 = relativeTo6.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                 } else {
                                     var relativeTo7: Entity = sickleHitBox.relativeTo;
-                                    value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + sickleHitBox.y;
+                                    value4 = relativeTo7.getCenterY() + sickleHitBox.y;
                                 }
                             }
-                            flag = value4 < (from.cy + from.yr) * 24.0 - from.hei * 0.5 + from.hei * 0.5 + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value4 < from.getCenterY() + from.hei * 0.5 + sickleHitBox.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -453,18 +451,18 @@ class Sickle extends en.Bullet {
                             value5 = sickleHitBox.x;
                         } else {
                             var relativeTo8: Entity = sickleHitBox.relativeTo;
-                            value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                            value5 = relativeTo8.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value5 >= (from.cx + from.xr) * 24.0 - from.radius - sickleHitBox.widPx * 0.5) {
+                        if (value5 >= from.getFootX() - from.radius - sickleHitBox.widPx * 0.5) {
                             var value6: Float;
                             if (sickleHitBox.relativeTo == null) {
                                 value6 = sickleHitBox.x;
                             } else {
                                 var relativeTo9: Entity = sickleHitBox.relativeTo;
-                                value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                value6 = relativeTo9.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                             }
-                            flag4 = value6 < (from.cx + from.xr) * 24.0 + from.radius + sickleHitBox.widPx * 0.5;
+                            flag4 = value6 < from.getFootX() + from.radius + sickleHitBox.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -476,13 +474,13 @@ class Sickle extends en.Bullet {
                             } else {
                                 if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                     var relativeTo10: Entity = sickleHitBox.relativeTo;
-                                    value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                    value7 = relativeTo10.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                 } else {
                                     var relativeTo11: Entity = sickleHitBox.relativeTo;
-                                    value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + sickleHitBox.y;
+                                    value7 = relativeTo11.getCenterY() + sickleHitBox.y;
                                 }
                             }
-                            flag5 = value7 >= (from.cy + from.yr) * 24.0 - from.hei * 0.5 - from.hei * 0.5 - sickleHitBox.heiPx * 0.5;
+                            flag5 = value7 >= from.getCenterY() - from.hei * 0.5 - sickleHitBox.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -493,13 +491,13 @@ class Sickle extends en.Bullet {
                             } else {
                                 if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                     var relativeTo12: Entity = sickleHitBox.relativeTo;
-                                    value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                    value8 = relativeTo12.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                 } else {
                                     var relativeTo13: Entity = sickleHitBox.relativeTo;
-                                    value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + sickleHitBox.y;
+                                    value8 = relativeTo13.getCenterY() + sickleHitBox.y;
                                 }
                             }
-                            flag = value8 < (from.cy + from.yr) * 24.0 - from.hei * 0.5 + from.hei * 0.5 + sickleHitBox.heiPx * 0.5;
+                            flag = value8 < from.getCenterY() + from.hei * 0.5 + sickleHitBox.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -511,7 +509,7 @@ class Sickle extends en.Bullet {
                             value9 = sickleHitBox.x;
                         } else {
                             var relativeTo14: Entity = sickleHitBox.relativeTo;
-                            value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                            value9 = relativeTo14.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                         }
                         var value10: Float;
                         if (sickleHitBox.relativeTo == null) {
@@ -519,14 +517,14 @@ class Sickle extends en.Bullet {
                         } else {
                             if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                 var relativeTo15: Entity = sickleHitBox.relativeTo;
-                                value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                value10 = relativeTo15.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                             } else {
                                 var relativeTo16: Entity = sickleHitBox.relativeTo;
-                                value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sickleHitBox.y;
+                                value10 = relativeTo16.getCenterY() + sickleHitBox.y;
                             }
                         }
-                        var fromX: Float = (from.cx + from.xr) * 24.0;
-                        var fromCenterY: Float = (from.cy + from.yr) * 24.0 - from.hei * 0.5;
+                        var fromX: Float = from.getFootX();
+                        var fromCenterY: Float = from.getCenterY();
                         flag = (value9 - fromX) * (value9 - fromX) + (value10 - fromCenterY) * (value10 - fromCenterY) <= (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + from.radius) * (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + from.radius);
                     } else {
                         var value13: Float;
@@ -534,18 +532,18 @@ class Sickle extends en.Bullet {
                             value13 = sickleHitBox.x;
                         } else {
                             var relativeTo17: Entity = sickleHitBox.relativeTo;
-                            value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                            value13 = relativeTo17.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((from.cx + from.xr) * 24.0 >= value13 - sickleHitBox.widPx * 0.5 - from.radius * 0.75) {
+                        if (from.getFootX() >= value13 - sickleHitBox.widPx * 0.5 - from.radius * 0.75) {
                             var value14: Float;
                             if (sickleHitBox.relativeTo == null) {
                                 value14 = sickleHitBox.x;
                             } else {
                                 var relativeTo18: Entity = sickleHitBox.relativeTo;
-                                value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + sickleHitBox.x * sickleHitBox.relativeTo.dir;
+                                value14 = relativeTo18.getFootX() + sickleHitBox.x * sickleHitBox.relativeTo.dir;
                             }
-                            flag6 = (from.cx + from.xr) * 24.0 < value14 + sickleHitBox.widPx * 0.5 + from.radius * 0.75;
+                            flag6 = from.getFootX() < value14 + sickleHitBox.widPx * 0.5 + from.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -557,13 +555,13 @@ class Sickle extends en.Bullet {
                             } else {
                                 if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                     var relativeTo19: Entity = sickleHitBox.relativeTo;
-                                    value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                    value15 = relativeTo19.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                 } else {
                                     var relativeTo20: Entity = sickleHitBox.relativeTo;
-                                    value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + sickleHitBox.y;
+                                    value15 = relativeTo20.getCenterY() + sickleHitBox.y;
                                 }
                             }
-                            flag7 = (from.cy + from.yr) * 24.0 - from.hei * 0.5 >= value15 - sickleHitBox.heiPx * 0.5 - from.radius * 0.75;
+                            flag7 = from.getCenterY() >= value15 - sickleHitBox.heiPx * 0.5 - from.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -574,13 +572,13 @@ class Sickle extends en.Bullet {
                             } else {
                                 if (sickleHitBox.relativeTo.affects[0].length > 0) {
                                     var relativeTo21: Entity = sickleHitBox.relativeTo;
-                                    value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
+                                    value16 = relativeTo21.getFootY() - sickleHitBox.relativeTo.hei * 0.5 + sickleHitBox.y;
                                 } else {
                                     var relativeTo22: Entity = sickleHitBox.relativeTo;
-                                    value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + sickleHitBox.y;
+                                    value16 = relativeTo22.getCenterY() + sickleHitBox.y;
                                 }
                             }
-                            flag = (from.cy + from.yr) * 24.0 - from.hei * 0.5 < value16 + sickleHitBox.heiPx * 0.5 + from.radius * 0.75;
+                            flag = from.getCenterY() < value16 + sickleHitBox.heiPx * 0.5 + from.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -653,7 +651,7 @@ class Sickle extends en.Bullet {
         if (this.spr != null) {
             value = this.spr.y;
         } else {
-            value = (this.cy + this.yr) * 24.0;
+            value = this.getFootY();
         }
         @:bypassAccessor spr.y = value - this.radius;
         this.doTail();
@@ -694,14 +692,14 @@ class Sickle extends en.Bullet {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
-                var forceX: Float = cast(this.inf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist;
-                var forceY: Float = cast(this.inf.props.bump, Float) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / dist;
+                var forceX: Float = cast(this.inf.props.bump, Float) * (e.getFootX() - this.getFootX()) / dist;
+                var forceY: Float = cast(this.inf.props.bump, Float) * (e.getCenterY() - this.getCenterY()) / dist;
                 e.bump(forceX / 8.0, forceY / 8.0, null);
             }
         } else {

@@ -30,7 +30,7 @@ class NunchuckPanIntro extends GameCinematic {
                     dir = smallShroom3.dir;
                 } else {
                     var smallShroomCellX: Float = smallShroom3.cx + smallShroom3.xr;
-                    dir = ((hero.cx + hero.xr) * 24.0 < smallShroomCellX * 24.0 ? -1 : 1);
+                    dir = (hero.getFootX() < smallShroomCellX * 24.0 ? -1 : 1);
                 }
                 smallShroom2.dir = dir;
             };
@@ -39,8 +39,7 @@ class NunchuckPanIntro extends GameCinematic {
             this.bigShroom.forceReveal();
             1000;
             @:step {
-                var arg0BigShroom: en.mob.Pitcher.NunchuckPitcher = this.bigShroom;
-                this.walkUntil(this.smallShroom, (arg0BigShroom.cx + arg0BigShroom.xr) * 24.0 - this.bigShroom.dir * 1.5 * 24.0, this.bigShroom.dir, 0.5, false, 2.0, null);
+                this.walkUntil(this.smallShroom, this.bigShroom.getFootX() - this.bigShroom.dir * 1.5 * 24.0, this.bigShroom.dir, 0.5, false, 2.0, null);
             };
             end("walk");
             300;

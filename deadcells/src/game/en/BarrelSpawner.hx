@@ -65,9 +65,9 @@ class BarrelSpawner extends Entity {
                 if (this._level.viewport != null) {
                     var viewport: Viewport;
                     viewport = this._level.viewport;
-                    var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+                    var dx: Float = this.getFootX() - viewport.x;
                     if (((viewport.wid >> 1) + -25 : Float) >= (dx < 0.0 ? -dx : dx)) {
-                        var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+                        var dy: Float = this.getCenterY() - viewport.y;
                         flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + -25 : Float);
                     } else {
                         flag = false;
@@ -76,7 +76,7 @@ class BarrelSpawner extends Entity {
                     flag = true;
                 }
                 if (flag) {
-                    this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0 + this.launchDir * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+                    this._level.fx.attackAnnounceFree(this.getFootX() + this.launchDir * 24, this.getCenterY(), null);
                 } else {
                     var flag2: Bool;
                     if (pr.Game.ME != null && pr.Game.ME.hero != null) {

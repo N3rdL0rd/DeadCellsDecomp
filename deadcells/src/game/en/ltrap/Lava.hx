@@ -251,8 +251,8 @@ class Lava extends en.LevelTrap {
         spr5.rawTile.dy = iPoint2.y;
         spr4.scaleY = n2 / spr5.rawTile.height;
         var surface2: HSprite = this.surface;
-        surface2.x = ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0));
-        surface2.y = ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
+        surface2.x = ((this.spr != null ? this.spr.x : this.getFootX()));
+        surface2.y = ((this.spr != null ? this.spr.y : this.getFootY()));
         var surface3: HSprite = this.surface;
         var cwidPx2: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
@@ -293,7 +293,7 @@ class Lava extends en.LevelTrap {
         surface4.rawTile.dy = iPoint3.y;
         surface3.scaleX = cwidPx2 / surface4.rawTile.width;
         if (!this.cd.hasSetS("lavaFx", 0.1, false)) {
-            this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast((((this.getLevelMap()) != null ? ((this.getLevelMap()).biome != null ? ((this.getLevelMap()).biome.lavaBg == null ? 16567075 : (this.getLevelMap()).biome.lavaSurface) : 16567075) : 16567075)), Int), cast((((this.getLevelMap()) != null ? ((this.getLevelMap()).biome != null ? ((this.getLevelMap()).biome.lavaBg == null ? 9115141 : (this.getLevelMap()).biome.lavaBg) : 9115141) : 9115141)), Int));
+            this._level.fx.lava(((this.spr != null ? this.spr.x : this.getFootX())), ((this.spr != null ? this.spr.y : this.getFootY())), (this.cwid * 24), (this.chei * 24), cast((((this.getLevelMap()) != null ? ((this.getLevelMap()).biome != null ? ((this.getLevelMap()).biome.lavaBg == null ? 16567075 : (this.getLevelMap()).biome.lavaSurface) : 16567075) : 16567075)), Int), cast((((this.getLevelMap()) != null ? ((this.getLevelMap()).biome != null ? ((this.getLevelMap()).biome.lavaBg == null ? 9115141 : (this.getLevelMap()).biome.lavaBg) : 9115141) : 9115141)), Int));
         }
     }
 
@@ -302,8 +302,8 @@ class Lava extends en.LevelTrap {
             if (this._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this._level.viewport;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var onScreenPadding: Int;
                 onScreenPadding = this.onScreenPadding;
                 if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < xPx) && !(xPx + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
@@ -433,7 +433,7 @@ class Lava extends en.LevelTrap {
                     e.cancelVelocities();
                     r = (!Std.is(e, en.Mob) && !Std.is(e, en.Hero) ? 0.1 : 1.0);
                     this._level.fx.disintegrate(e, 54015, r);
-                    this._level.fx.lavaHeavyHit((e.cx + e.xr) * 24.0, (this.cy + this.yr) * 24.0);
+                    this._level.fx.lavaHeavyHit(e.getFootX(), this.getFootY());
                     if (!Std.is(e, en.Hero) && !Std.is(e, pow.PolloPower) || e.life <= 0 || e.destroyed) {
                         if (!Std.is(e, en.loot.Blueprint) && !Std.is(e, en.inter.ItemDrop)) {
                             if (Std.is(e, en.gr.Pokebomb)) {
@@ -459,7 +459,7 @@ class Lava extends en.LevelTrap {
                         } else {
                             e2 = (cast e : pow.PolloPower).pHero;
                         }
-                        from = new tool.FPoint((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5);
+                        from = new tool.FPoint(e2.getFootX(), e2.getCenterY());
                         to = this.getRespawnPoint(e2);
                         if (to != null) {
                             e1LastStablePt = e2.lastStablePt;
@@ -467,10 +467,10 @@ class Lava extends en.LevelTrap {
                             e1LastStablePt.cy = to.y;
                         }
                         e2.respawnOnLastStable(false, 2.0);
-                        this._level.fx.entityTeleport(from.x, from.y, (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 16711680);
-                        this._level.fx.heroRespawnArrival((e2.cx + e2.xr) * 24.0 + e2.dir * 5, (e2.cy + e2.yr) * 24.0, 13796397);
+                        this._level.fx.entityTeleport(from.x, from.y, e2.getFootX(), e2.getCenterY(), 16711680);
+                        this._level.fx.heroRespawnArrival(e2.getFootX() + e2.dir * 5, e2.getFootY(), 13796397);
                     }
-                    this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_fire, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 0.33, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_fire, e.getFootX(), e.getCenterY(), 0.33, null, null);
                 }
             }
         }
@@ -481,9 +481,7 @@ class Lava extends en.LevelTrap {
             this._level.game.user.itemMeta.unlockItem("Terraria");
             this._level.game.log.blueprint("Terraria", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.4);
-            var gameHero2: en.Hero = this._level.game.hero;
-            var gameHero: en.Hero = this._level.game.hero;
-            this._level.fx.dust((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5, (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5, 48.0, 60, 16777215);
+            this._level.fx.dust(this._level.game.hero.getCenterY(), this._level.game.hero.getCenterY(), 48.0, 60, 16777215);
             this._level.fx.flashMask(16777215, 0.3, 1);
         }
     }

@@ -125,7 +125,7 @@ class SuspendedWeight extends Entity {
                 var value17: Float = Const.rollRange([30.0]);
                 a = tool.atk.AttackUtils.createFromMobAndHit(this, value17, null, e);
                 (cast e : en.inter.BreakableTile).applyAttackResult(a);
-                this._level.fx.simpleSmoke((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1447446);
+                this._level.fx.simpleSmoke(e.getFootX(), e.getCenterY(), 1447446);
             }
             if (this.alreadyHitEntities == null) {
                 this.alreadyHitEntities = ([] : Array<Int>);
@@ -152,8 +152,8 @@ class SuspendedWeight extends Entity {
                     this._level.lAudio.playEvent(hxd.Res.sfx.env.lighthouse_weight_landing, 0.8, null, null);
                 }
             }
-            this._level.fx.etheralDoorExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 6702080, 2.0, null);
-            this._level.fx.etheralDoorExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -1, 6702080, 2.0, null);
+            this._level.fx.etheralDoorExplosion(this.getFootX(), this.getFootY(), 1, 6702080, 2.0, null);
+            this._level.fx.etheralDoorExplosion(this.getFootX(), this.getFootY(), -1, 6702080, 2.0, null);
         } else {
             this.dy = 0.0;
         }

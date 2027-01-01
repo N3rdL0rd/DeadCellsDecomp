@@ -51,7 +51,7 @@ class Gem extends en.Loot {
         super.onDropAsLoot();
         var lAudio: LevelAudio = this._level.lAudio;
         var dropGold: hxd.res.Sound = (Std.random(2) == 0 ? hxd.Res.sfx.inter.drop_gold_1 : hxd.Res.sfx.inter.drop_gold_2);
-        lAudio.playEventAt(dropGold, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        lAudio.playEventAt(dropGold, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function postUpdate(): Void {
@@ -59,7 +59,7 @@ class Gem extends en.Loot {
         if (!this.cd.has("moneyShine") && !this._level.game.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
             cd2.setS("moneyShine", (0.7 + Math.random() * 0.5), false);
-            this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            this._level.fx.moneyShine(this.getFootX(), this.getCenterY());
         }
     }
 
@@ -83,7 +83,7 @@ class Gem extends en.Loot {
 
     public override function pickUpFeedBack(isHero: Bool = true): Void {
         super.pickUpFeedBack();
-        this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.pickUpMoney(this.getFootX(), this.getCenterY());
         if (isHero && !this._level.cd.has("pickMonySound")) {
             var cd2: Cooldown = this._level.cd;
             cd2.setF("pickMonySound", 0.05 * this._level.cd.baseFps, true, null);

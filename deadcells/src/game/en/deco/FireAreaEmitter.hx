@@ -28,7 +28,7 @@ class FireAreaEmitter extends en.Deco {
         var width: Int = this.width;
         for (x in 0...width) {
             var posX: Int = (this.cx + x) * 24;
-            this.doFireTick(posX, (this.cy + this.yr) * 24.0, x);
+            this.doFireTick(posX, this.getFootY(), x);
         }
     }
 

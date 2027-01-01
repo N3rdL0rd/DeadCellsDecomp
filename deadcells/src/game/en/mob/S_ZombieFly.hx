@@ -35,7 +35,7 @@ class S_ZombieFly extends en.Mob {
         this.wander = new tool.FPoint(0.0, 0.0);
         this.side = 0;
         this.scale = 0.75 + Math.random() * 0.25;
-        this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this.attach = new tool.FPoint(this.getFootX(), this.getCenterY());
     }
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_ZombieFly {
@@ -98,7 +98,7 @@ class S_ZombieFly extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, null, null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 25, this.getCenterY(), this.dir, 0.35, null, null);
             var anim: AnimManager = this.spr.get_anim();
             anim.play("atk", null, null).loop(null);
             if (!anim.destroyed && anim.stack.length > 0) {
@@ -126,7 +126,7 @@ class S_ZombieFly extends en.Mob {
         cd2.setF("fleeing", (1.2 + Math.random() * 1.0000000000000002) * cd3.baseFps, false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
-        var ang: Float = if (aTarget == null) 0.0 else Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+        var ang: Float = if (aTarget == null) 0.0 else Math.atan2(aTarget.getCenterY() - this.getCenterY(), aTarget.getFootX() - this.getFootX());
         var a: Float = 3.14 + ang + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         var s: Float = 0.35 + Math.random() * 0.15000000000000002;
         super.bump(Math.cos(a) * s, Math.sin(a) * s, null);
@@ -177,24 +177,20 @@ class S_ZombieFly extends en.Mob {
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
-                    var aTarget4: Entity = this.aTarget;
-                    var aTarget2: Entity = this.aTarget;
-                    this.move.gotoPixel((aTarget4.cx + aTarget4.xr) * 24.0 + this.side * 25, (aTarget2.cy + aTarget2.yr) * 24.0 - (20.0 + Math.random() * 10.0));
+                    this.move.gotoPixel(this.aTarget.getFootX() + this.side * 25, this.aTarget.getFootY() - (20.0 + Math.random() * 10.0));
                 }
                 if (this.cd.has("fleeing")) {
                     var aTarget5: Entity = this.aTarget;
-                    var a: Float = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    var a: Float = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2(aTarget5.getCenterY() - this.getCenterY(), aTarget5.getFootX() - this.getFootX())) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                     var d: Float = (4.0 + Math.random() * 3.0) * 24.0;
                     super.get_mvFly().speed = 0.7 * super.getMoveSpeedMul();
                     var move2: tool.AutoMove = this.move;
-                    var aTarget6: Entity = this.aTarget;
-                    var offsetX: Float = (aTarget6.cx + aTarget6.xr) * 24.0 + Math.cos(a) * d;
-                    var aTarget3: Entity = this.aTarget;
-                    move2.gotoPixel(offsetX, (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 + Math.sin(a) * d);
+                    var offsetX: Float = this.aTarget.getFootX() + Math.cos(a) * d;
+                    move2.gotoPixel(offsetX, this.aTarget.getCenterY() + Math.sin(a) * d);
                 }
             } else {
                 if (this.attach == null) {
-                    this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                    this.attach = new tool.FPoint(this.getFootX(), this.getCenterY());
                     var cd3: tool.Cooldown = this.cd;
                     cd3.unset("wander");
                 }
@@ -211,7 +207,7 @@ class S_ZombieFly extends en.Mob {
                     y = this.attach.y + Math.sin(a) * d;
                     wander.x = x;
                     wander.y = y;
-                    super.setDirDelayed(this.wander.x > (this.cx + this.xr) * 24.0 ? 1 : -1);
+                    super.setDirDelayed(this.wander.x > this.getFootX() ? 1 : -1);
                 }
                 super.get_mvFly().speed = 0.3 * super.getMoveSpeedMul();
                 this.move.gotoPixel(this.wander.x, this.wander.y);
@@ -220,10 +216,8 @@ class S_ZombieFly extends en.Mob {
             }
         } else {
             var move3: tool.AutoMove = this.move;
-            var parent2: Entity = this.parent;
-            var offsetX: Float = (parent2.cx + parent2.xr) * 24.0 + this.distance * Math.cos(this.angle);
-            var parent3: Entity = this.parent;
-            move3.gotoPixel(offsetX, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 + this.distance * Math.sin(this.angle));
+            var offsetX: Float = this.parent.getFootX() + this.distance * Math.cos(this.angle);
+            move3.gotoPixel(offsetX, this.parent.getCenterY() + this.distance * Math.sin(this.angle));
             this.dir = this.parent.dir;
             if (!this.cd.has("warmUp")) {
                 this.angle -= 3.14 * this.angSpeedFctr;
@@ -254,15 +248,15 @@ class S_ZombieFly extends en.Mob {
                 if (e == null) {
                     d = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     d = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 var r: Int = flyRadius * 2;
                 if (r * r >= d) {
-                    var a: Float = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var a: Float = Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX());
                     var base: Float = 0.04 * (r - Math.sqrt(d)) / 24.0;
                     this.dx -= Math.cos(a) * base * 0.5;
                     e.dx += Math.cos(a) * base * 0.5;
@@ -286,10 +280,8 @@ class S_ZombieFly extends en.Mob {
         if (!parentAlive || this.cd.has("warmUp")) {
             return;
         }
-        var parent6: Entity = this.parent;
         var linked6: en.mob.S_ZombieFly = this.linked;
-        var parent2: Entity = this.parent;
-        var dirCompare: Int = (((parent6.cx + parent6.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked6.cy + linked6.yr) * 24.0 - linked6.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((linked6.cx + linked6.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
+        var dirCompare: Int = ((this.parent.getFootX() - this.getFootX()) * (linked6.getCenterY() - this.getCenterY()) - (this.parent.getCenterY() - this.getCenterY()) * (linked6.getFootX() - this.getFootX()) >= 0.0 ? 1 : -1);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -299,14 +291,12 @@ class S_ZombieFly extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var linked2: en.mob.S_ZombieFly = this.linked;
-            var linkedX: Float = (linked2.cx + linked2.xr) * 24.0;
-            var linked3: en.mob.S_ZombieFly = this.linked;
-            var linkedCenterY: Float = (linked3.cy + linked3.yr) * 24.0 - linked3.hei * 0.5;
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
+            var linkedX: Float = this.linked.getFootX();
+            var linkedCenterY: Float = this.linked.getCenterY();
             var distSq: Float = (xPx - linkedX) * (xPx - linkedX) + (centerY - linkedCenterY) * (centerY - linkedCenterY);
             var distSq2: Float;
             if (distSq == 0.0) {
@@ -320,16 +310,14 @@ class S_ZombieFly extends en.Mob {
             d = Math.sqrt(distSq2);
             if (d < this.arcSkill.radius * 24.0) {
                 var linked4: en.mob.S_ZombieFly = this.linked;
-                var dir: Int = (((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked4.cy + linked4.yr) * 24.0 - linked4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((linked4.cx + linked4.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
+                var dir: Int = ((e.getFootX() - this.getFootX()) * (linked4.getCenterY() - this.getCenterY()) - (e.getCenterY() - this.getCenterY()) * (linked4.getFootX() - this.getFootX()) >= 0.0 ? 1 : -1);
                 var dir2: Int = (dir == dirCompare ? 1 : -1);
                 dir = dir2;
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && tool.atk.AttackUtils.createFromMobAndHit(this, this.arcSkill.power, null, e).isSuccess()) {
                     var cd2: tool.Cooldown = this.cd;
                     cd2.unset("lightning");
                     e.cancelVelocities();
-                    var parent3: Entity = this.parent;
-                    var parent4: Entity = this.parent;
-                    var ang: Float = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5), (e.cx + e.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0);
+                    var ang: Float = Math.atan2(e.getCenterY() - this.parent.getCenterY(), e.getFootX() - this.parent.getFootX());
                     var value19: Float = Math.cos(ang) * dir * cast(this.arcSkill.props.bump, Float);
                     var value20: Float = Math.sin(ang) * dir * cast(this.arcSkill.props.bump, Float);
                     e.bump(value19, value20, null);
@@ -395,9 +383,7 @@ class S_ZombieFly extends en.Mob {
             parentAlive = false;
         }
         if (parentAlive && !this.cd.has("warmUp")) {
-            var linked4: en.mob.S_ZombieFly = this.linked;
-            var linked2: en.mob.S_ZombieFly = this.linked;
-            this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (linked4.cx + linked4.xr) * 24.0, (linked2.cy + linked2.yr) * 24.0 - linked2.hei * 0.5, 0.0, 0.0, 7569860, 4478114, null, null);
+            this._level.fx.lightningWall(this.getFootX(), this.getCenterY(), this.linked.getFootX(), this.linked.getCenterY(), 0.0, 0.0, 7569860, 4478114, null, null);
         }
     }
 
@@ -425,7 +411,7 @@ class S_ZombieFly extends en.Mob {
                 }
             }
             this._level.fx.batWakeUp(this);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_bat_trigger, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_bat_trigger, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 

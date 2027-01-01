@@ -186,7 +186,7 @@ class Portal extends en.Interactive {
     }
 
     public function close(): Void {
-        this._level.fx.portalClosed((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14849133);
+        this._level.fx.portalClosed(this.getFootX(), this.getCenterY(), 14849133);
         this._level.fx.flashMask(14849133, 0.25, 1);
         this._level.viewport.shakeS(0.7, 0.7, 1.5);
         var la: Audio = Audio.ME;
@@ -200,13 +200,13 @@ class Portal extends en.Interactive {
         if (this.visible) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 5.0;
             if (!this.cd.hasSetS("portalFx", 0.03, false)) {
-                this._level.fx.portalPart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY, (this.isExit ? 16301458 : 8450041));
+                this._level.fx.portalPart(this.getFootX(), this.getCenterY() + this.floatingY, (this.isExit ? 16301458 : 8450041));
             }
         }
         var cosVal: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0);
         this.add.alpha = 0.75 + cosVal * 0.25;
-        this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 10.0;
-        this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 10.0;
+        this.varDX = (this.getFootX() - this._level.viewport.x) / 10.0;
+        this.varDY = (this.getCenterY() - this._level.viewport.y) / 10.0;
         var bg2: HSprite = this.bg;
         bg2.x = -this.varDX;
         bg2.y = -this.varDY - this.floatingY;
@@ -226,8 +226,8 @@ class Portal extends en.Interactive {
         var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
         alphaMapUvScale__.set(this.alphaMapSU, this.alphaMapSV);
         var root: h2d.Mask = this.root;
-        root.x = (this.cx + this.xr) * 24.0 - (this.root.width >> 1);
-        root.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY - (this.root.height >> 1);
+        root.x = this.getFootX() - (this.root.width >> 1);
+        root.y = this.getCenterY() + this.floatingY - (this.root.height >> 1);
         var ring2: HSprite = this.ring;
         var scaleX: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.03;
         ring2.scaleX = scaleX;

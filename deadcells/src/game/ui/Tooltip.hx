@@ -153,7 +153,7 @@ class Tooltip extends Window {
             return 0.0;
         }
         var trackedEnt: Entity = this.trackedEnt;
-        var ty: Float = (trackedEnt.cy + trackedEnt.yr) * 24.0 * trackedEnt._level.scroller.scaleY + trackedEnt._level.scroller.y;
+        var ty: Float = trackedEnt.getFootY() * trackedEnt._level.scroller.scaleY + trackedEnt._level.scroller.y;
         var enumIndex: Int = Type.enumIndex(this.pos);
         switch (enumIndex) {
             case 2:

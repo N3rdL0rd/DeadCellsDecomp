@@ -176,7 +176,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
 
     public override function updateLightning(): Void {
         if (this.cd.has("active") && !this.cd.hasSetF("wallFx", 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
-            this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, super.getEndX(), super.getEndY(), 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, true);
+            this._level.fx.lightningWall(this.getFootX(), this.getCenterY(), super.getEndX(), super.getEndY(), 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, true);
             var levelMap: LevelMap = this.getLevelMap();
             if (levelMap.hasColl(Std.int(super.getEndX() / 24.0), Std.int(super.getEndY() / 24.0))) {
                 this._level.fx.lightningWallEnd(super.getEndX(), super.getEndY(), super.getWallAng(), 7169732);

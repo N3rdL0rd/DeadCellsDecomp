@@ -183,12 +183,12 @@ class Mirror extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var mirrorOff: HSprite = this.mirrorOff;
-        mirrorOff.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        mirrorOff.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        mirrorOff.x = (this.spr != null ? this.spr.x : this.getFootX());
+        mirrorOff.y = (this.spr != null ? this.spr.y : this.getFootY());
         if (this.mobSprite != null) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 60.0) * 3.0;
-            this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 20.0;
-            this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 20.0;
+            this.varDX = (this.getFootX() - this._level.viewport.x) / 20.0;
+            this.varDY = (this.getCenterY() - this._level.viewport.y) / 20.0;
             var mobSprite: HSprite = this.mobSprite;
             mobSprite.x = -this.varDX;
             mobSprite.y = -this.varDY - this.floatingY;
@@ -208,8 +208,8 @@ class Mirror extends en.Interactive {
             var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
             alphaMapUvScale__.set(this.alphaMapSU, this.alphaMapSV);
             var root: h2d.Object = this.root;
-            root.x = (this.cx + this.xr) * 24.0;
-            root.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            root.x = this.getFootX();
+            root.y = this.getCenterY();
         }
     }
 

@@ -65,7 +65,7 @@ class Architect extends en.inter.Npc {
             if (gameHero == null) {
                 dir = this.dir;
             } else {
-                dir = ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+                dir = (this.getFootX() > gameHero.getFootX() ? -1 : 1);
             }
             var tooFar: Bool;
             if (dir != this.dir) {

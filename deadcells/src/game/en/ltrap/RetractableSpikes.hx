@@ -37,22 +37,18 @@ class RetractableSpikes extends en.ltrap.Spikes {
             return Std.int(pr.Game.ME.hero.get_headX() * 0.041666666666666664) == this.cx && Std.int(pr.Game.ME.hero.get_headY() * 0.041666666666666664) == this.cy && pr.Game.ME.hero.yr <= 0.4;
         }
         if (this.ang == Math.PI * 0.5) {
-            var hero3:en.Hero = pr.Game.ME.hero;
             var flag:Bool;
-            if (Std.int((hero3.cx + hero3.xr) * 24.0 * 0.041666666666666664) == this.cx) {
-                var hero4:en.Hero = pr.Game.ME.hero;
-                flag = Std.int(((hero4.cy + hero4.yr) * 24.0 - hero4.hei * 0.5) * 0.041666666666666664) == this.cy;
+            if (Std.int(pr.Game.ME.hero.getFootX() * 0.041666666666666664) == this.cx) {
+                flag = Std.int(pr.Game.ME.hero.getCenterY() * 0.041666666666666664) == this.cy;
             } else {
                 flag = false;
             }
             return flag && pr.Game.ME.hero.xr >= 0.4;
         }
         if (this.ang == -Math.PI * 0.5) {
-            var hero5:en.Hero = pr.Game.ME.hero;
             var flag2:Bool;
-            if (Std.int((hero5.cx + hero5.xr) * 24.0 * 0.041666666666666664) == this.cx) {
-                var hero6:en.Hero = pr.Game.ME.hero;
-                flag2 = Std.int(((hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5) * 0.041666666666666664) == this.cy;
+            if (Std.int(pr.Game.ME.hero.getFootX() * 0.041666666666666664) == this.cx) {
+                flag2 = Std.int(pr.Game.ME.hero.getCenterY() * 0.041666666666666664) == this.cy;
             } else {
                 flag2 = false;
             }

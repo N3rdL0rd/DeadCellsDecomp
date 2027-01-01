@@ -31,7 +31,7 @@ class MerchantPan extends en.Interactive {
         var i: tool.InventItem = tool.InventItem.fromItem(en.inter.MerchantPan.k, null).clone(false, null);
         this._level.game.user.itemMeta.unlockItem(en.inter.MerchantPan.k);
         en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, i, false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, this.getFootX(), this.getFootY(), null, null, null);
     }, 1000);
     }
 
@@ -39,7 +39,7 @@ class MerchantPan extends en.Interactive {
         super.postUpdate();
         if (!this._level.game.hero.hasBlueprint(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasUnlockedItem(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasRevealedItem(en.inter.MerchantPan.k)) {
             if (!this.cd.hasSetS("shine", 0.1, false)) {
-                this._level.fx.blueprintShine((this.cx + this.xr) * 24.0 - Math.round(3.5999999999999996), (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16740352);
+                this._level.fx.blueprintShine(this.getFootX() - Math.round(3.5999999999999996), this.getCenterY(), 16740352);
             }
         } else {
             super.initSprite(Assets.gameElements, "fireNoPan", null, null, null, null, null, null);

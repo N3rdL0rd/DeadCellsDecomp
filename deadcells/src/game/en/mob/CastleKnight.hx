@@ -210,7 +210,7 @@ class CastleKnight extends en.Mob {
             this._level.fx.chargeCkSpin(this, inf.charge);
             return;
         };
-            atk.dynOnCharging = function(r): Void { this._level.fx.chargePunchGolem(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 200.0, r, 16777215); };
+            atk.dynOnCharging = function(r): Void { this._level.fx.chargePunchGolem(this.__uid, this.getFootX(), this.getCenterY(), 200.0, r, 16777215); };
             atk.dynOnExecute = function(r: Float): Void {
                 this.spr.get_anim().stopWithStateAnims();
                 this.cd.setF("spinning", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
@@ -233,7 +233,7 @@ class CastleKnight extends en.Mob {
             atk.dynOnAttackAnim = () -> {
             this.spr.get_anim().play("atk", null, null);
             atk.playReleaseSfx(null, null);
-            this._level.fx.playEnmAnim("basherFxAtk/basherFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("basherFxAtk/basherFxAtk", this.getFootX(), this.getFootY(), this.dir, 1.0, atk.getCastSpeed(), null);
             return;
         };
             atk.dynOnTouchEntity = function(inf): Void {

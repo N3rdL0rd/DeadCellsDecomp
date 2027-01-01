@@ -32,7 +32,7 @@ class GodRay extends en.Deco {
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
-        this.godRays.x = (this.cx + this.xr) * 24.0;
+        this.godRays.x = this.getFootX();
         var levelMap: LevelMap = this.getLevelMap();
         var value: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = value * 24.0;
@@ -52,9 +52,9 @@ class GodRay extends en.Deco {
         var enumIndex: Int = Type.enumIndex(this.dust);
         switch (enumIndex) {
             case 0:
-                this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, this.dustColor);
+                this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, this.dustColor);
             case 1:
-                this._level.fx.collectorDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dustColor);
+                this._level.fx.collectorDust(this.getFootX(), this.getFootY(), this.dustColor);
         }
     }
 

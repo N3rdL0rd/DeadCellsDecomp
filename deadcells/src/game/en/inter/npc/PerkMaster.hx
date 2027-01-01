@@ -202,7 +202,7 @@ class PerkMaster extends en.inter.Npc {
             }
             if (roomAt == roomAt2 && !e.broken) {
                 if (wantOpen && e._closed) {
-                    var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                     e.open(dir, null, null);
                     break;
                 }
@@ -232,20 +232,20 @@ class PerkMaster extends en.inter.Npc {
                 if (!this.inBag) {
                     this.dy = -0.4;
                     this.inBag = true;
-                    this._level.fx.guillainBag((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+                    this._level.fx.guillainBag(this.getFootX(), this.getFootY());
                 }
             } else {
                 this.setDoor(false);
                 if (this.inBag) {
                     this.dy = -0.4;
                     this.inBag = false;
-                    this._level.fx.guillainBag((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+                    this._level.fx.guillainBag(this.getFootX(), this.getFootY());
                 }
             }
         }
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             this.headFlip = dir != this.dir;
         }
     }

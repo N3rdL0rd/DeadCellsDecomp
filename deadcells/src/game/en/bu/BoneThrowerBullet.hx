@@ -30,7 +30,7 @@ class BoneThrowerBullet extends en.Bullet {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.cd.hasSetF("fxSmoke", 0.03 * this.cd.baseFps, false)) {
-            this._level.fx.boneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 5987163);
+            this._level.fx.boneSmoke(this.getFootX(), this.getCenterY(), 5987163);
         }
     }
 

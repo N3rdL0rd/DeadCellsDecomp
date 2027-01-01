@@ -76,7 +76,7 @@ class GiantDeath4 extends GameCinematic {
             this.boss.leftHand.cleanDOT();
             this.boss.rightHand.cleanDOT();
             this.boss.eye.cleanDOT();
-            hero.bump((heroTarget - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.6, true);
+            hero.bump((heroTarget - hero.getFootX()) / 24.0 * 0.2, -0.6, true);
             this.trackHeroLanding();
             end("heroLanded");
             500;
@@ -205,9 +205,7 @@ class GiantDeath4 extends GameCinematic {
             this.heroLanded = true;
         }
         if (this.bossCell != null && !this.bossCellReleased) {
-            var bossRightHand: en.mob.boss.giant.Hand = this.boss.rightHand;
-            var bossRightHand2: en.mob.boss.giant.Hand = this.boss.rightHand;
-            this.bossCell.setPosPixel((bossRightHand.cx + bossRightHand.xr) * 24.0 - 60.0, (bossRightHand2.cy + bossRightHand2.yr) * 24.0 - bossRightHand2.hei * 0.5 - 4.0);
+            this.bossCell.setPosPixel(this.boss.rightHand.getFootX() - 60.0, this.boss.rightHand.getCenterY() - 4.0);
         }
     }
 

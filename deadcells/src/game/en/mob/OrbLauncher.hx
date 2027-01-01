@@ -84,7 +84,7 @@ class OrbLauncher extends en.Mob {
         this.move.stop();
         this.smokeBombAttk.playChargeSfx(null, null);
     };
-        this.smokeBombAttk.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595); };
+        this.smokeBombAttk.dynOnCharging = function(r): Void { this._level.fx.chargeCircle(this.getFootX(), this.getCenterY(), 72.0, r, 1370595); };
         this.smokeBombAttk.dynOnAttackAnim = () -> {};
         this.smokeBombAttk.dynOnExecute = function(r: Float) {
         if (this.get_pf() != null && this.aTarget != null) {
@@ -126,7 +126,7 @@ class OrbLauncher extends en.Mob {
                 }
             }
             var nextX: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-            this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(nextX, Int) * 24, this.get_pf().walkY * 24, 8627132);
+            this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), cast(nextX, Int) * 24, this.get_pf().walkY * 24, 8627132);
             this.setPosCase(cast(nextX, Int), this.get_pf().walkY, null, null);
             this.smokeBombAttk.playReleaseSfx(null, null);
             this.spr.get_anim().stopWithStateAnims();
@@ -201,7 +201,7 @@ class OrbLauncher extends en.Mob {
                 }
                 if (dist < (cast 5)) {
                     var aTarget3: Entity = this.aTarget;
-                    flag2 = this.dir == (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                    flag2 = this.dir == (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                 } else {
                     flag2 = false;
                 }
@@ -235,7 +235,7 @@ class OrbLauncher extends en.Mob {
                         this.smokeBombAttk.prepare(null);
                     } else {
                         var aTarget7: Entity = this.aTarget;
-                        this.move.goto(this.cx - 3 * (aTarget7 == null ? this.dir : ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy);
+                        this.move.goto(this.cx - 3 * (aTarget7 == null ? this.dir : (aTarget7.getFootX() < this.getFootX() ? -1 : 1)), this.cy);
                     }
                 } else {
                     var aTarget8: Entity = this.aTarget;
@@ -258,7 +258,7 @@ class OrbLauncher extends en.Mob {
                         this.move.goto(this.aTarget.cx, this.aTarget.cy);
                     } else {
                         var aTarget9: Entity = this.aTarget;
-                        if (this.dir != (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1))) {
+                        if (this.dir != (aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1))) {
                             super.lookAtDelayed(this.aTarget);
                         }
                     }

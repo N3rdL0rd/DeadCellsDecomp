@@ -48,8 +48,8 @@ class Fogger extends en.Mob {
         super.postUpdate();
         var range:Float = cast(this.infos.props.range, Float) * 24.0;
         var viewport:Viewport = this._level.viewport;
-        var x:Float = (this.cx + this.xr) * 24.0;
-        var y:Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var x:Float = this.getFootX();
+        var y:Float = this.getCenterY();
         var pad:Int = Std.int(range * 2.0);
         var dx:Float = x - viewport.x;
         var inView: Bool;
@@ -64,8 +64,8 @@ class Fogger extends en.Mob {
             var allowSmoke:Bool = true;
             if (allowSmoke && !this.cd.hasSetS("smoke", smokeEmitInterval, false)) {
                 var fx2:Fx = this._level.fx;
-                var smokeX:Float = (this.cx + this.xr) * 24.0;
-                var smokeY:Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var smokeX:Float = this.getFootX();
+                var smokeY:Float = this.getCenterY();
                 fx2.foggerSmoke(smokeX, smokeY, cast(this.infos.props.range, Float) * 24.0, (this._level.map.id == "PrisonDepths" ? 4091509 : 5074065));
             }
         }
@@ -89,7 +89,7 @@ class Fogger extends en.Mob {
         if (!super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
                 if (!this.cd.hasSetS("emitShield", 0.1, false)) {
-                    this._level.fx.emitShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 5074065);
+                    this._level.fx.emitShield(this.getFootX(), this.getCenterY(), 5074065);
                 }
                 if (!this.cd.hasSetS("tick", 0.2, false)) {
                     var propsRange: Null<Float> = this.infos.props.range;

@@ -155,9 +155,9 @@ class CliffCraneCage extends en.deco.Pendulum {
 
     public override function initChain(offset: Int = 0): Void {
         this.offsetY = offset;
-        this.ceilX = (this.cx + this.xr) * 24.0;
-        this.ceilY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.heightPixel;
-        this.distToCeil = Std.int((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.ceilY);
+        this.ceilX = this.getFootX();
+        this.ceilY = this.getCenterY() - this.heightPixel;
+        this.distToCeil = Std.int(this.getCenterY() - this.ceilY);
         this.onScreenPadding = this.distToCeil;
         this.x = this.ceilX;
         this.y = this.ceilY + this.distToCeil;
@@ -199,7 +199,7 @@ class CliffCraneCage extends en.deco.Pendulum {
             en.deco.CliffCraneCage.tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
         }
         if (fromHero && !this.cd.has("tingleSound")) {
-            this._level.lAudio.playEventAt(en.deco.CliffCraneCage.tingleSounds[Std.random(en.deco.CliffCraneCage.tingleSounds.length)], this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(en.deco.CliffCraneCage.tingleSounds[Std.random(en.deco.CliffCraneCage.tingleSounds.length)], this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
             this.cd.setF("tingleSound", 0.2 * this.cd.baseFps, false);
         }
     }

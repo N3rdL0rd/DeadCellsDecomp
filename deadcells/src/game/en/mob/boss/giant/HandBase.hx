@@ -240,8 +240,8 @@ class HandBase extends en.Mob {
             this.collisionMode = CollisionMode.Normal;
             return;
         }
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = this.getFootX();
+        var yPx: Float = this.getFootY();
         var moveTargetX2: Float = this.moveTargetX;
         if (Math.sqrt((xPx - moveTargetX2) * (xPx - moveTargetX2) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < this.moveTargetTolerance) {
             this.moveTargetReached = true;
@@ -257,8 +257,8 @@ class HandBase extends en.Mob {
                 this.moveTargetSkill = null;
             }
         } else {
-            tool.SmoothDamp.update((this.cx + this.xr) * 24.0 / 24.0, this.moveTargetX / 24.0, this.vx, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
-            tool.SmoothDamp.update((this.cy + this.yr) * 24.0 / 24.0, this.moveTargetY / 24.0, this.vy, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
+            tool.SmoothDamp.update(this.getFootX() / 24.0, this.moveTargetX / 24.0, this.vx, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
+            tool.SmoothDamp.update(this.getFootY() / 24.0, this.moveTargetY / 24.0, this.vy, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
             this.dx = this.vx.value / 30.0;
             this.dy = this.vy.value / 30.0;
             return;
@@ -363,8 +363,8 @@ class HandBase extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             var flag: Bool;
             if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
@@ -388,7 +388,7 @@ class HandBase extends en.Mob {
             var inf: Data.Mob_skill = super.getOldSkillInfos("stomp");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.dynOnChargeStart = () -> {
-            this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
+            this.moveTo(this.getFootX(), (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
             atk.playChargeSfx(null, null);
             return;
         };
@@ -404,7 +404,7 @@ class HandBase extends en.Mob {
             var inf = super.getOldSkillInfos("doubleStomp");
             var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk2.dynOnChargeStart = () -> {
-            this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.25, null);
+            this.moveTo(this.getFootX(), (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.25, null);
             if (this.right) {
                 atk2.playChargeSfx(null, null);
             }
@@ -472,8 +472,8 @@ class HandBase extends en.Mob {
                                 b.init();
                                 b.dx = dir * (cast(speed, Float) / 30.0);
                                 b.dy = 0.0;
-                                b.initOrigin((this.cx + this.xr) * 24.0, (this.cy - this.shootGrid.hei + sy + 1.3) * 24.0);
-                                this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, dir, null, null, null);
+                                b.initOrigin(this.getFootX(), (this.cy - this.shootGrid.hei + sy + 1.3) * 24.0);
+                                this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), dir, null, null, null);
                                 b.maxDist = 384.0;
                                 b.tail = en.BulletTail.Line(16737860, 1.0, null);
                                 var sprite = b.spr;
@@ -515,7 +515,7 @@ class HandBase extends en.Mob {
             var inf: Data.Mob_skill = super.getOldSkillInfos("stompHell");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.dynOnChargeStart = () -> {
-            this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
+            this.moveTo(this.getFootX(), (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
             atk.playChargeSfx(null, null);
             return;
         };
@@ -553,7 +553,7 @@ class HandBase extends en.Mob {
             var shootAng: Float = Math.PI * 2.0 * i / nbullets + offset;
             var b: en.bu.MagicBall = new en.bu.MagicBall(this, a, shootAng, speed / 30.0, 16737860);
             b.init();
-            b.initOrigin((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            b.initOrigin(this.getFootX(), this.getCenterY());
             var fx2: Fx = this._level.fx;
             var bCx: Int = b.cx;
             var bCx2: Float = b.cx;
@@ -591,7 +591,7 @@ class HandBase extends en.Mob {
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
         if (Std.is(e, en.inter.door.EtheralDoor)) {
-            (cast e : en.inter.door.EtheralDoor).lastHitDir = -((e == null) ? this.dir : (((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0) ? -1 : 1));
+            (cast e : en.inter.door.EtheralDoor).lastHitDir = -((e == null) ? this.dir : ((this.getFootX() > e.getFootX()) ? -1 : 1));
             (cast e : en.inter.door.EtheralDoor).onDie();
         }
     }
@@ -602,13 +602,13 @@ class HandBase extends en.Mob {
         super.fixedUpdate();
         if (this.cd.has("cineStomp")) {
             this.dy += 2.0;
-            if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
+            if (this.getFootY() >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
                 this._level.viewport.shakeS(0.0, 3.0, 2.0);
                 this._level.viewport.bumpAng(1.57, 6.0);
                 super.cancelVelocities();
                 var cd2: tool.Cooldown = this.cd;
                 cd2.unset("cineStomp");
-                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_giant_stomp_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_giant_stomp_hit, this.getFootX(), this.getCenterY(), null, null, null);
             }
         }
         if (this._level.game.hasCinematic() || !this.giant.isReady()) {
@@ -647,7 +647,7 @@ class HandBase extends en.Mob {
         this.interruptSkills();
         super.cleanDOT();
         super.setAffectS(5, 99999.0);
-        this._level.fx.khBombExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 14700575);
+        this._level.fx.khBombExplosion(this.getFootX(), this.getCenterY(), 96.0, 14700575);
         this.bump(0.0, -0.2, true);
         this.justGotKilled = true;
         this.stopMove();
@@ -690,10 +690,10 @@ class HandBase extends en.Mob {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
                 flag = dist <= this.radius + e.radius;
@@ -745,10 +745,10 @@ class HandBase extends en.Mob {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
                 flag = dist <= this.radius + e.radius;
@@ -883,7 +883,7 @@ class HandBase extends en.Mob {
                 var value4: Float = 1.0 - chargingOldSkill2.chargeF / (chargingOldSkill2.chargeMaxF * chargingOldSkill2.chargeMul);
                 r = value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4);
             }
-            this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r, 16737860);
+            this.giant.fxChargeBulletGrid(this.__uid, this.getFootX(), this.getCenterY(), 128.0, r, 16737860);
         }
         if (super.isChargingSkill("shootGrid") || this.cd.has("shooting")) {
             if (!this.cd.hasSetS("shootGridShake", 0.03, false)) {
@@ -892,7 +892,7 @@ class HandBase extends en.Mob {
                 spr8.x = x4;
             }
             if (!this.cd.hasSetS("portalFx", 0.06, false)) {
-                this.giant.fxBulletPortal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 64.0, (this.right ? -1 : 1), 16737860);
+                this.giant.fxBulletPortal(this.getFootX(), this.getCenterY(), 64.0, (this.right ? -1 : 1), 16737860);
             }
         }
     }
@@ -998,8 +998,7 @@ class HandBase extends en.Mob {
     public function updateStomp(): Void {
         this.hasGravity = false;
         if (this.cd.has("track")) {
-            var gameHero: en.Hero = this._level.game.hero;
-            var trackX: Float = (gameHero.cx + gameHero.xr) * 24.0;
+            var trackX: Float = this._level.game.hero.getFootX();
             var min: Int = (this.giant.combatZoneCXMin + 2) * 24;
             var max: Int = (this.giant.combatZoneCXMax - 2) * 24;
             if (max < trackX) {
@@ -1008,10 +1007,10 @@ class HandBase extends en.Mob {
             if (trackX < min) {
                 trackX = min;
             }
-            var a: Float = Math.atan2((this.giant.combatZoneCYMax - 1 - 5) * 24 - (this.cy + this.yr) * 24.0, trackX - (this.cx + this.xr) * 24.0);
+            var a: Float = Math.atan2((this.giant.combatZoneCYMax - 1 - 5) * 24 - this.getFootY(), trackX - this.getFootX());
             var s: Float = 0.04 * cast(super.getOldSkillInfos("stomp").props.move, Float) * super.getMoveSpeedMul();
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var yPx: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = this.getFootX();
+            var yPx: Float = this.getFootY();
             var value3: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
             if ((xPx - trackX) * (xPx - trackX) + (yPx - value3) * (yPx - value3) >= 576.0) {
                 this.dx += s * Math.cos(a);
@@ -1023,7 +1022,7 @@ class HandBase extends en.Mob {
         if (this.cd.has("stomping")) {
             var inf = super.getOldSkillInfos("stomp");
             this.dy += cast(inf.props.speed, Float);
-            if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
+            if (this.getFootY() >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
                 var keepLeft = true;
                 var keepRight = true;
                 for (d in 0...this.giant.combatZoneCWid) {
@@ -1070,7 +1069,7 @@ class HandBase extends en.Mob {
         if (this.cd.has("swiping")) {
             var inf: Data.Mob_skill = super.getOldSkillInfos("swipe");
             var dir: Int = (this.right ? -1 : 1);
-            if (dir > 0 && (this.cx + this.xr) * 24.0 >= (this.giant.combatZoneCXMax - 2) * 24 || dir < 0 && (this.giant.combatZoneCXMin + 2) * 24 >= (this.cx + this.xr) * 24.0) {
+            if (dir > 0 && this.getFootX() >= (this.giant.combatZoneCXMax - 2) * 24 || dir < 0 && (this.giant.combatZoneCXMin + 2) * 24 >= this.getFootX()) {
                 var cd2: tool.Cooldown = this.cd;
                 cd2.unset("swiping");
                 super.lockAiS(inf.lockAiAfter);

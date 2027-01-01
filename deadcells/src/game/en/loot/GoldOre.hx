@@ -60,7 +60,7 @@ class GoldOre extends en.Loot {
         if (!this.cd.has("moneyShine")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
-            this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            this._level.fx.moneyShine(this.getFootX(), this.getCenterY());
         }
     }
 
@@ -68,7 +68,7 @@ class GoldOre extends en.Loot {
         super.onDropAsLoot();
         var lAudio: LevelAudio = this._level.lAudio;
         var dropGold: hxd.res.Sound = (Std.random(2) == 0 ? hxd.Res.sfx.inter.drop_gold_1 : hxd.Res.sfx.inter.drop_gold_2);
-        lAudio.playEventAt(dropGold, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        lAudio.playEventAt(dropGold, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function pickUp(h: en.Hero): Void {
@@ -91,7 +91,7 @@ class GoldOre extends en.Loot {
 
     public override function pickUpFeedBack(isHero: Bool = true): Void {
         super.pickUpFeedBack();
-        this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.pickUpMoney(this.getFootX(), this.getCenterY());
         if (isHero && !this._level.cd.has("pickMonySound")) {
             var cd2: Cooldown = this._level.cd;
             var value: Float = 0.05 * this._level.cd.baseFps;

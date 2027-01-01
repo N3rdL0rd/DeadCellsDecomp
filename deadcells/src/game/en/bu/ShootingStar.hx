@@ -31,10 +31,9 @@ class ShootingStar extends en.bu.Homing {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (super.canHome()) {
-            var target: Entity = this.target;
-            this.maxY = (target.cy + target.yr) * 24.0 - target.hei * 0.5;
+            this.maxY = this.target.getCenterY();
         } else {
-            if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 >= this.maxY) {
+            if (this.getCenterY() >= this.maxY) {
                 this.ignoreWalls = false;
             }
         }

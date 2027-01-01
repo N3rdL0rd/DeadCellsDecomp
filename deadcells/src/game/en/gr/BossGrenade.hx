@@ -46,8 +46,8 @@ class BossGrenade extends en.Grenade {
     public override function postUpdate(): Void {
         super.postUpdate();
         var glow: HSprite = this.glow;
-        glow.x = (this.cx + this.xr) * 24.0;
-        glow.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        glow.x = this.getFootX();
+        glow.y = this.getCenterY();
         var alpha: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.glow.alpha = alpha;
         if (super.isAboutToExplode() && !this.cd.hasSetS("fx", 0.06, false)) {

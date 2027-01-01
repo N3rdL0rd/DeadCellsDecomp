@@ -1014,7 +1014,7 @@ class ItemDrop extends en.Interactive {
             if (this.spr != null) {
                 x = this.spr.x;
             } else {
-                x = (this.cx + this.xr) * 24.0;
+                x = this.getFootX();
             }
             @:bypassAccessor lockIcon3.x = x;
             lockIcon3.posChanged = true;
@@ -1022,7 +1022,7 @@ class ItemDrop extends en.Interactive {
             if (this.spr != null) {
                 value2 = this.spr.y;
             } else {
-                value2 = (this.cy + this.yr) * 24.0;
+                value2 = this.getFootY();
             }
             @:bypassAccessor lockIcon3.y = value2 - this.hei * 0.5;
         }
@@ -1051,7 +1051,7 @@ class ItemDrop extends en.Interactive {
             this.dy = -(0.1 + Math.random() * 0.04999999999999999);
             this.dr *= 0.2;
             if (floors > 0.2) {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_blade, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.25, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_blade, this.getFootX(), this.getFootY(), 0.25, null, null);
             }
             var icon: Icon = this.icon;
             var rotation: Float = icon.rotation;
@@ -1136,7 +1136,7 @@ class ItemDrop extends en.Interactive {
     public function recycle(by: en.Hero): Void {
         if (!this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle") {
             this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
-            this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            this._level.fx.itemSold(this.getFootX(), this.getCenterY());
             var _createMoney: ((Int) -> Void) = (v) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
         e.allocateTo(by);
@@ -1239,7 +1239,7 @@ class ItemDrop extends en.Interactive {
         iconTile.dx = -Std.int(0.5 * iconTile.width);
         iconTile.dy = -Std.int(iconTile.height);
         if (this.isOnScreen) {
-            this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 12533951, null, null);
+            this._level.fx.smokeBomb(this.getFootX(), this.getCenterY(), 48.0, 12533951, null, null);
         }
     }
 
@@ -1435,7 +1435,7 @@ class ItemDrop extends en.Interactive {
         }
         if (flag4) {
             var rtPaired6120Obj = this._level.lAudio;
-            rtPaired6120Obj.playEventAt(hxd.Res.sfx.inter.drop_scroll, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            rtPaired6120Obj.playEventAt(hxd.Res.sfx.inter.drop_scroll, this.getFootX(), this.getCenterY(), null, null, null);
         } else {
             var itemKind6: tool.InventItemKind = this.item.kind;
             switch (itemKind6) {
@@ -1469,7 +1469,7 @@ class ItemDrop extends en.Interactive {
             var kindId3: String = "TridentMapQuarter";
             if (kindId2 == "TridentMapQuarter") {
                 var rtPaired7546Obj = this._level.lAudio;
-                rtPaired7546Obj.playEventAt(hxd.Res.sfx.inter.drop_blueprint, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                rtPaired7546Obj.playEventAt(hxd.Res.sfx.inter.drop_blueprint, this.getFootX(), this.getCenterY(), null, null, null);
             } else {
                 item = this.item;
                 if (item._itemData == null) {
@@ -1515,12 +1515,12 @@ class ItemDrop extends en.Interactive {
                     } else {
                         if (this.item.isHealing()) {
                             var rtPaired9815Obj = this._level.lAudio;
-                            rtPaired9815Obj.playEventAt(hxd.Res.sfx.inter.drop_food, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                            rtPaired9815Obj.playEventAt(hxd.Res.sfx.inter.drop_food, this.getFootX(), this.getCenterY(), null, null, null);
                         } else {
                             if (this.item.hasAffix("Legendary")) {
                                 this._level.fx.flashMask(16754176, 0.3, 0.7);
                                 var rtPaired10634Obj = this._level.lAudio;
-                                rtPaired10634Obj.playEventAt(hxd.Res.sfx.inter.drop_legend, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                                rtPaired10634Obj.playEventAt(hxd.Res.sfx.inter.drop_legend, this.getFootX(), this.getCenterY(), null, null, null);
                             }
                         }
                     }
@@ -1637,10 +1637,10 @@ class ItemDrop extends en.Interactive {
             if (gameHero2 == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var gameHeroX: Float = (gameHero2.cx + gameHero2.xr) * 24.0;
-                var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
+                var gameHeroX: Float = gameHero2.getFootX();
+                var gameHeroCenterY: Float = gameHero2.getCenterY();
                 dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
             flag10 = dist <= (24.0 : Float) * Const.value0("GemAutoPickDist");

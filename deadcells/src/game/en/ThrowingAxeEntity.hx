@@ -283,7 +283,7 @@ class ThrowingAxeEntity extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function shouldSave(): Bool {

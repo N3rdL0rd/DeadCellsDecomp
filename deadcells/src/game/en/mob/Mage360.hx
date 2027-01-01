@@ -199,11 +199,11 @@ class Mage360 extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 72.0;
+        return this.getFootY() - 72.0;
     }
 
     public override function onDie(): Void {
@@ -258,7 +258,7 @@ class Mage360 extends en.Mob {
     };
         atk.dynOnCharging = (r) -> {
         var aTarget2: Entity = this.aTarget;
-        if ((aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) != this.dir) {
+        if ((aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1)) != this.dir) {
             atk.interrupt();
         } else {
             this._level.fx.chargeMage360(this, r, 7819992, 13186677);
@@ -269,9 +269,9 @@ class Mage360 extends en.Mob {
         var dist: Float;
         var distSq: Float;
         var aTarget2: Entity = this.aTarget;
-        var ang2: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+        var ang2: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
         var aTarget3: Entity = this.aTarget;
-        var value4: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
+        var value4: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1)) == 1 ? 0.0 : 3.14);
         var ang3: Float = ang2;
         while (ang3 < -3.141592653589793) {
             ang3 += 6.283185307179586;
@@ -319,7 +319,7 @@ class Mage360 extends en.Mob {
             atk.playReleaseSfx(null, null);
             var b: en.bu.MagicBall = new en.bu.MagicBall(this, tool.atk.AttackUtils.createFromMob(this, inf.power, null), cast(shootAng, Float), cast(inf.props.speed, Float), 7819992);
             b.init();
-            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
             b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             b.tail = en.BulletTail.Line(7819992, 1.0, null);
             var spr: HSprite = b.spr;
@@ -352,9 +352,9 @@ class Mage360 extends en.Mob {
         };
         atk.canUseOn = (r) -> {
         var aTarget2: Entity = this.aTarget;
-        var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+        var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
         var aTarget3: Entity = this.aTarget;
-        var value12: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
+        var value12: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1)) == 1 ? 0.0 : 3.14);
         var ang2: Float = ang;
         while (ang2 < -3.141592653589793) {
             ang2 += 6.283185307179586;
@@ -545,7 +545,7 @@ class Mage360 extends en.Mob {
                     var pf2: Platform = super.get_pf();
                     var cx3: Int = this.cx;
                     var aTarget4: Entity = this.aTarget;
-                    var dir: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1));
                     var n: Int = (-dir == -1 ? cx3 - pf2.left : pf2.left + pf2.wid - 1 - cx3);
                     flag2 = n > 2;
                 } else {
@@ -554,7 +554,7 @@ class Mage360 extends en.Mob {
                 if (flag2) {
                     var aTarget5: Entity = this.aTarget;
                     var dodge2: OldSkill = this.dodge;
-                    dodge2.prepare(-(aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)));
+                    dodge2.prepare(-(aTarget5 == null ? this.dir : (this.getFootX() > aTarget5.getFootX() ? -1 : 1)));
                 }
                 this.move.stop();
                 var inf: Data.Mob_skill = super.getOldSkillInfos("dodge");
@@ -577,7 +577,7 @@ class Mage360 extends en.Mob {
                 var flag3: Bool;
                 if ((cast Const.value0("ShootRange")) - cast(inf.props.distance, Float) >= dist) {
                     var aTarget2: Entity = this.aTarget;
-                    var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+                    var dir2: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
@@ -600,13 +600,13 @@ class Mage360 extends en.Mob {
                 if (flag3) {
                     var aTarget7: Entity = this.aTarget;
                     var dodge3: OldSkill = this.dodge;
-                    dodge3.prepare(-(aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)));
+                    dodge3.prepare(-(aTarget7 == null ? this.dir : (this.getFootX() > aTarget7.getFootX() ? -1 : 1)));
                 } else {
                     super.lookAtDelayed(this.aTarget);
                 }
             } else {
                 var aTarget8: Entity = this.aTarget;
-                var dir3: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (aTarget8 == null ? this.dir : (this.getFootX() > aTarget8.getFootX() ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
@@ -630,7 +630,7 @@ class Mage360 extends en.Mob {
                     move = this.move;
                     var pf5: Platform = super.get_pf();
                     var aTarget9: Entity = this.aTarget;
-                    move.goto(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
+                    move.goto(((aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                 }
             }
         }

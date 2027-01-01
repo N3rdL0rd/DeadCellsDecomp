@@ -121,8 +121,8 @@ class Splatter {
             a = 6.28 * i / n;
             d = 7.0 + Math.random() * 5.0;
             var level2: pr.Level = e._level;
-            var offsetX: Float = (e.cx + e.xr) * 24.0 + Math.cos(a) * d;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var offsetX: Float = e.getFootX() + Math.cos(a) * d;
+            var eCenterY: Float = e.getCenterY();
             var sinVal: Float = Math.sin(a);
             var value5: Float = e.hei * 0.5;
             var e: Splatter = Splatter.create(level2, "bloodSplatter", offsetX, eCenterY + sinVal * (d + Math.random() * value5), null);
@@ -143,7 +143,7 @@ class Splatter {
         for (i in 0...n) {
             a = 6.28 * i / n;
             d = 20.0 + Math.random() * 30.0;
-            var e2: Splatter = Splatter.create(e._level, "bloodDots", (e.cx + e.xr) * 24.0 + Math.cos(a) * d, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * d, null);
+            var e2: Splatter = Splatter.create(e._level, "bloodDots", e.getFootX() + Math.cos(a) * d, e.getCenterY() + Math.sin(a) * d, null);
             if (e2 != null) {
                 e2.spr.rotation = a + (Math.random() * 0.3 * (Std.random(2) * 2 - 1) : Float);
                 var e2Spr: HSpriteBE = e2.spr;
@@ -163,8 +163,8 @@ class Splatter {
         if (Main.ME == null || Main.ME.options.noBlood != false) {
             return;
         }
-        var x: Float = (e.cx + e.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
-        var y: Float = (e.cy + e.yr) * 24.0 - e.hei * (0.4 + Math.random() * 0.44999999999999996);
+        var x: Float = e.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
+        var y: Float = e.getFootY() - e.hei * (0.4 + Math.random() * 0.44999999999999996);
         if (e.lastAtkData != null) {
             x -= e.lastAtkData.dirSourceToTarget() * 25;
         }
@@ -197,8 +197,8 @@ class Splatter {
         if (Main.ME == null || Main.ME.options.noBlood != false) {
             return;
         }
-        var x: Float = (e.cx + e.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
-        var y: Float = (e.cy + e.yr) * 24.0 - e.hei * (0.4 + Math.random() * 0.44999999999999996);
+        var x: Float = e.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
+        var y: Float = e.getFootY() - e.hei * (0.4 + Math.random() * 0.44999999999999996);
         if (e.lastAtkData != null) {
             x -= e.lastAtkData.dirSourceToTarget() * 25;
         }

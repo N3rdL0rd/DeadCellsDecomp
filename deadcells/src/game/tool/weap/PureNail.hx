@@ -143,18 +143,18 @@ class PureNail extends tool.Weapon {
                             value = area.x;
                         } else {
                             var areaRelativeTo2: Entity = area.relativeTo;
-                            value = ((areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0) + area.x * area.relativeTo.dir;
+                            value = (areaRelativeTo2.getFootX()) + area.x * area.relativeTo.dir;
                         }
                         var flag3: Bool;
-                        if (value >= (((e.cx + e.xr) * 24.0) - e.radius) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= ((e.getFootX()) - e.radius) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
                                 var areaRelativeTo3: Entity = area.relativeTo;
-                                value2 = ((areaRelativeTo3.cx + areaRelativeTo3.xr) * 24.0) + area.x * area.relativeTo.dir;
+                                value2 = (areaRelativeTo3.getFootX()) + area.x * area.relativeTo.dir;
                             }
-                            flag3 = value2 < (((e.cx + e.xr) * 24.0) + e.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value2 < ((e.getFootX()) + e.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -166,13 +166,13 @@ class PureNail extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo6: Entity = area.relativeTo;
-                                    value3 = ((areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
+                                    value3 = (areaRelativeTo6.getFootY()) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo8: Entity = area.relativeTo;
-                                    value3 = ((areaRelativeTo8.cy + areaRelativeTo8.yr) * 24.0) - areaRelativeTo8.hei * 0.5 + area.y;
+                                    value3 = (areaRelativeTo8.getFootY()) - areaRelativeTo8.hei * 0.5 + area.y;
                                 }
                             }
-                            flag4 = value3 >= ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) - e.hei * 0.5) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag4 = value3 >= (((e.getFootY()) - e.hei * 0.5) - e.hei * 0.5) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag4 = false;
                         }
@@ -183,13 +183,13 @@ class PureNail extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo10: Entity = area.relativeTo;
-                                    value4 = ((areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
+                                    value4 = (areaRelativeTo10.getFootY()) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo12: Entity = area.relativeTo;
-                                    value4 = ((areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0) - areaRelativeTo12.hei * 0.5 + area.y;
+                                    value4 = (areaRelativeTo12.getFootY()) - areaRelativeTo12.hei * 0.5 + area.y;
                                 }
                             }
-                            flag2 = value4 < ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) + e.hei * 0.5) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value4 < (((e.getFootY()) - e.hei * 0.5) + e.hei * 0.5) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -199,18 +199,18 @@ class PureNail extends tool.Weapon {
                             value5 = area.x;
                         } else {
                             var areaRelativeTo13: Entity = area.relativeTo;
-                            value5 = ((areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0) + area.x * area.relativeTo.dir;
+                            value5 = (areaRelativeTo13.getFootX()) + area.x * area.relativeTo.dir;
                         }
                         var flag5: Bool;
-                        if (value5 >= (((e.cx + e.xr) * 24.0) - e.radius) - area.widPx * 0.5) {
+                        if (value5 >= ((e.getFootX()) - e.radius) - area.widPx * 0.5) {
                             var value6: Float;
                             if (area.relativeTo == null) {
                                 value6 = area.x;
                             } else {
                                 var areaRelativeTo15: Entity = area.relativeTo;
-                                value6 = ((areaRelativeTo15.cx + areaRelativeTo15.xr) * 24.0) + area.x * area.relativeTo.dir;
+                                value6 = (areaRelativeTo15.getFootX()) + area.x * area.relativeTo.dir;
                             }
-                            flag5 = value6 < (((e.cx + e.xr) * 24.0) + e.radius) + area.widPx * 0.5;
+                            flag5 = value6 < ((e.getFootX()) + e.radius) + area.widPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -222,13 +222,13 @@ class PureNail extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo18: Entity = area.relativeTo;
-                                    value7 = ((areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
+                                    value7 = (areaRelativeTo18.getFootY()) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo20: Entity = area.relativeTo;
-                                    value7 = ((areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0) - areaRelativeTo20.hei * 0.5 + area.y;
+                                    value7 = (areaRelativeTo20.getFootY()) - areaRelativeTo20.hei * 0.5 + area.y;
                                 }
                             }
-                            flag6 = value7 >= ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) - e.hei * 0.5) - area.heiPx * 0.5;
+                            flag6 = value7 >= (((e.getFootY()) - e.hei * 0.5) - e.hei * 0.5) - area.heiPx * 0.5;
                         } else {
                             flag6 = false;
                         }
@@ -239,13 +239,13 @@ class PureNail extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo22: Entity = area.relativeTo;
-                                    value8 = ((areaRelativeTo22.cy + areaRelativeTo22.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
+                                    value8 = (areaRelativeTo22.getFootY()) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo24: Entity = area.relativeTo;
-                                    value8 = ((areaRelativeTo24.cy + areaRelativeTo24.yr) * 24.0) - areaRelativeTo24.hei * 0.5 + area.y;
+                                    value8 = (areaRelativeTo24.getFootY()) - areaRelativeTo24.hei * 0.5 + area.y;
                                 }
                             }
-                            flag2 = value8 < ((((e.cy + e.yr) * 24.0) - e.hei * 0.5) + e.hei * 0.5) + area.heiPx * 0.5;
+                            flag2 = value8 < (((e.getFootY()) - e.hei * 0.5) + e.hei * 0.5) + area.heiPx * 0.5;
                         } else {
                             flag2 = false;
                         }
@@ -257,7 +257,7 @@ class PureNail extends tool.Weapon {
                             value9 = area.x;
                         } else {
                             var areaRelativeTo25: Entity = area.relativeTo;
-                            value9 = (areaRelativeTo25.cx + areaRelativeTo25.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value9 = areaRelativeTo25.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
                         if (area.relativeTo == null) {
@@ -265,14 +265,14 @@ class PureNail extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo28: Entity = area.relativeTo;
-                                value10 = (areaRelativeTo28.cy + areaRelativeTo28.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value10 = areaRelativeTo28.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo30: Entity = area.relativeTo;
-                                value10 = (areaRelativeTo30.cy + areaRelativeTo30.yr) * 24.0 - areaRelativeTo30.hei * 0.5 + area.y;
+                                value10 = areaRelativeTo30.getCenterY() + area.y;
                             }
                         }
-                        var eX: Float = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+                        var eX: Float = e.getFootX();
+                        var eCenterY: Float = (e.getFootY()) - e.hei * 0.5;
                         flag2 = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= ((area.widPx / 24.0 * 24.0 * 0.5) + e.radius) * ((area.widPx / 24.0) * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
@@ -280,18 +280,18 @@ class PureNail extends tool.Weapon {
                             value13 = area.x;
                         } else {
                             var areaRelativeTo31: Entity = area.relativeTo;
-                            value13 = (areaRelativeTo31.cx + areaRelativeTo31.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value13 = areaRelativeTo31.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag7: Bool;
-                        if (((e.cx + e.xr) * 24.0) >= (value13 - area.widPx * 0.5) - e.radius * 0.75) {
+                        if ((e.getFootX()) >= (value13 - area.widPx * 0.5) - e.radius * 0.75) {
                             var value14: Float;
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
                                 var areaRelativeTo33: Entity = area.relativeTo;
-                                value14 = (areaRelativeTo33.cx + areaRelativeTo33.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value14 = areaRelativeTo33.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag7 = (e.cx + e.xr) * 24.0 < (value14 + area.widPx * 0.5) + e.radius * 0.75;
+                            flag7 = e.getFootX() < (value14 + area.widPx * 0.5) + e.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -303,13 +303,13 @@ class PureNail extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var areaRelativeTo36: Entity = area.relativeTo;
-                                    value15 = (areaRelativeTo36.cy + areaRelativeTo36.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value15 = areaRelativeTo36.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var areaRelativeTo38: Entity = area.relativeTo;
-                                    value15 = (areaRelativeTo38.cy + areaRelativeTo38.yr) * 24.0 - areaRelativeTo38.hei * 0.5 + area.y;
+                                    value15 = areaRelativeTo38.getCenterY() + area.y;
                                 }
                             }
-                            var eY: Float = (e.cy + e.yr) * 24.0;
+                            var eY: Float = e.getFootY();
                             var value17: Float = eY - e.hei * 0.5;
                             var value18: Float = value15 - area.heiPx * 0.5;
                             flag9 = value17 >= value18 - e.radius * 0.75;
@@ -627,9 +627,7 @@ class PureNail extends tool.Weapon {
             this.owner._level.game.user.itemMeta.unlockItem("HollowKnight");
             this.owner._level.game.log.blueprint("HollowKnight", "Enigma", true, false);
             this.owner._level.viewport.shakeS(0.4, 0.4, 0.4);
-            var owner3: en.Hero = this.owner;
-            var owner2: en.Hero = this.owner;
-            this.owner._level.fx.dust((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 16777215);
+            this.owner._level.fx.dust(this.owner.getCenterY(), this.owner.getCenterY(), 48.0, 60, 16777215);
             this.owner._level.fx.flashMask(16777215, 0.3, 1);
         }
     }
@@ -746,18 +744,18 @@ class PureNail extends tool.Weapon {
                         value = area.x;
                     } else {
                         var areaRelativeTo: Entity = area.relativeTo;
-                        value = (areaRelativeTo.cx + areaRelativeTo.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value = areaRelativeTo.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var flag3: Bool;
-                    if (value >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                    if (value >= e.getFootX() - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                         var value2: Float;
                         if (area.relativeTo == null) {
                             value2 = area.x;
                         } else {
                             var areaRelativeTo2: Entity = area.relativeTo;
-                            value2 = (areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value2 = areaRelativeTo2.getFootX() + area.x * area.relativeTo.dir;
                         }
-                        flag3 = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag3 = value2 < e.getFootX() + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag3 = false;
                     }
@@ -769,13 +767,13 @@ class PureNail extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo3: Entity = area.relativeTo;
-                                value3 = (areaRelativeTo3.cy + areaRelativeTo3.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value3 = areaRelativeTo3.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo4: Entity = area.relativeTo;
-                                value3 = (areaRelativeTo4.cy + areaRelativeTo4.yr) * 24.0 - areaRelativeTo4.hei * 0.5 + area.y;
+                                value3 = areaRelativeTo4.getCenterY() + area.y;
                             }
                         }
-                        flag4 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag4 = value3 >= e.getCenterY() - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag4 = false;
                     }
@@ -786,13 +784,13 @@ class PureNail extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo5: Entity = area.relativeTo;
-                                value4 = (areaRelativeTo5.cy + areaRelativeTo5.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value4 = areaRelativeTo5.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo6: Entity = area.relativeTo;
-                                value4 = (areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0 - areaRelativeTo6.hei * 0.5 + area.y;
+                                value4 = areaRelativeTo6.getCenterY() + area.y;
                             }
                         }
-                        flag2 = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag2 = value4 < e.getCenterY() + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag2 = false;
                     }
@@ -802,18 +800,18 @@ class PureNail extends tool.Weapon {
                         value5 = area.x;
                     } else {
                         var areaRelativeTo7: Entity = area.relativeTo;
-                        value5 = (areaRelativeTo7.cx + areaRelativeTo7.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value5 = areaRelativeTo7.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var flag5: Bool;
-                    if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
+                    if (value5 >= e.getFootX() - e.radius - area.widPx * 0.5) {
                         var value6: Float;
                         if (area.relativeTo == null) {
                             value6 = area.x;
                         } else {
                             var areaRelativeTo8: Entity = area.relativeTo;
-                            value6 = (areaRelativeTo8.cx + areaRelativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value6 = areaRelativeTo8.getFootX() + area.x * area.relativeTo.dir;
                         }
-                        flag5 = value6 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
+                        flag5 = value6 < e.getFootX() + e.radius + area.widPx * 0.5;
                     } else {
                         flag5 = false;
                     }
@@ -825,13 +823,13 @@ class PureNail extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo9: Entity = area.relativeTo;
-                                value7 = (areaRelativeTo9.cy + areaRelativeTo9.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value7 = areaRelativeTo9.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo10: Entity = area.relativeTo;
-                                value7 = (areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0 - areaRelativeTo10.hei * 0.5 + area.y;
+                                value7 = areaRelativeTo10.getCenterY() + area.y;
                             }
                         }
-                        flag6 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
+                        flag6 = value7 >= e.getCenterY() - e.hei * 0.5 - area.heiPx * 0.5;
                     } else {
                         flag6 = false;
                     }
@@ -842,13 +840,13 @@ class PureNail extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo11: Entity = area.relativeTo;
-                                value8 = (areaRelativeTo11.cy + areaRelativeTo11.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value8 = areaRelativeTo11.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo12: Entity = area.relativeTo;
-                                value8 = (areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0 - areaRelativeTo12.hei * 0.5 + area.y;
+                                value8 = areaRelativeTo12.getCenterY() + area.y;
                             }
                         }
-                        flag2 = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
+                        flag2 = value8 < e.getCenterY() + e.hei * 0.5 + area.heiPx * 0.5;
                     } else {
                         flag2 = false;
                     }
@@ -860,7 +858,7 @@ class PureNail extends tool.Weapon {
                         value9 = area.x;
                     } else {
                         var areaRelativeTo13: Entity = area.relativeTo;
-                        value9 = (areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value9 = areaRelativeTo13.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var value10: Float;
                     if (area.relativeTo == null) {
@@ -868,14 +866,14 @@ class PureNail extends tool.Weapon {
                     } else {
                         if (area.relativeTo.affects[0].length > 0) {
                             var areaRelativeTo14: Entity = area.relativeTo;
-                            value10 = (areaRelativeTo14.cy + areaRelativeTo14.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                            value10 = areaRelativeTo14.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                         } else {
                             var areaRelativeTo15: Entity = area.relativeTo;
-                            value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
+                            value10 = areaRelativeTo15.getCenterY() + area.y;
                         }
                     }
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     flag2 = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
@@ -883,18 +881,18 @@ class PureNail extends tool.Weapon {
                         value13 = area.x;
                     } else {
                         var areaRelativeTo16: Entity = area.relativeTo;
-                        value13 = (areaRelativeTo16.cx + areaRelativeTo16.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value13 = areaRelativeTo16.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var flag8: Bool;
-                    if ((e.cx + e.xr) * 24.0 >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
+                    if (e.getFootX() >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
                         var value14: Float;
                         if (area.relativeTo == null) {
                             value14 = area.x;
                         } else {
                             var areaRelativeTo17: Entity = area.relativeTo;
-                            value14 = (areaRelativeTo17.cx + areaRelativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value14 = areaRelativeTo17.getFootX() + area.x * area.relativeTo.dir;
                         }
-                        flag8 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
+                        flag8 = e.getFootX() < value14 + area.widPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag8 = false;
                     }
@@ -906,13 +904,13 @@ class PureNail extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo18: Entity = area.relativeTo;
-                                value15 = (areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value15 = areaRelativeTo18.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo19: Entity = area.relativeTo;
-                                value15 = (areaRelativeTo19.cy + areaRelativeTo19.yr) * 24.0 - areaRelativeTo19.hei * 0.5 + area.y;
+                                value15 = areaRelativeTo19.getCenterY() + area.y;
                             }
                         }
-                        flag9 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
+                        flag9 = e.getCenterY() >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
                     } else {
                         flag9 = false;
                     }
@@ -923,13 +921,13 @@ class PureNail extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo20: Entity = area.relativeTo;
-                                value16 = (areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value16 = areaRelativeTo20.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo21: Entity = area.relativeTo;
-                                value16 = (areaRelativeTo21.cy + areaRelativeTo21.yr) * 24.0 - areaRelativeTo21.hei * 0.5 + area.y;
+                                value16 = areaRelativeTo21.getCenterY() + area.y;
                             }
                         }
-                        flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + area.heiPx * 0.5 + e.radius * 0.75;
+                        flag2 = e.getCenterY() < value16 + area.heiPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag2 = false;
                     }
@@ -957,10 +955,10 @@ class PureNail extends tool.Weapon {
             }
             return true;
         }
-        var ownerCx: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
-        var ownerCenterCy: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        var ownerCx: Int = Std.int(owner3.getFootX() / 24.0);
+        var ownerCenterCy: Int = Std.int(owner3.getCenterY() / 24.0);
+        var eCx: Int = Std.int(e.getFootX() / 24.0);
+        var eCenterCy: Int = Std.int(e.getCenterY() / 24.0);
         if (n != null) {
             var n7: Int = ownerCx;
             var n2: Int = ownerCenterCy;

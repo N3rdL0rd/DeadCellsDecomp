@@ -96,7 +96,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         this.visible = false;
         this.frontLight.globalAlpha = 0.0;
         this.backLight.globalAlpha = 0.0;
-        this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
+        this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), null);
     }
 
     public function onMobKilled(): Void {
@@ -104,9 +104,9 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         this.visible = true;
         this.frontLight.globalAlpha = 1.0;
         this.backLight.globalAlpha = 1.0;
-        this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
+        this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), null);
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEventAt(hxd.Res.sfx.env.item_break2, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        la.playEventAt(hxd.Res.sfx.env.item_break2, this.getFootX(), this.getFootY(), null, null, null);
     }
 
     public function updateStatueVisual(): Void {

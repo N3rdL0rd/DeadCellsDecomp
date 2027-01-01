@@ -15,7 +15,7 @@ class MeetSmallBS extends GameCinematic {
         super.closeAllSays();
         this.cm.create({
             pr.Game.ME.curLevel.viewport.track(sbs, null);
-            this.heroWalkUntil(hero, (sbs.cx + sbs.xr) * 24.0 - sbs.dir * 24 * 2.4, -sbs.dir, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, sbs.getFootX() - sbs.dir * 24 * 2.4, -sbs.dir, (null : (Void -> Void)));
             end;
             hero.lookAt(sbs);
             100;

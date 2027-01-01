@@ -76,14 +76,14 @@ class Spawner extends en.Mob {
         this._level.viewport.shakeS(1.0, 1.0, 2.0);
         this._level.fx.flashMask(4817699, 0.3, 0.2);
         var fx2: Fx = this._level.fx;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var flesh: Null<Int> = this.infos.flesh1;
         fx2.solidExplosion(xPx, centerY, cast(flesh, Int), cast(this.infos.flesh2, Int));
-        this._level.fx.slimeGroundSpread((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16088594, 10634812, 40.0);
+        this._level.fx.slimeGroundSpread(this.getFootX(), this.getFootY(), 16088594, 10634812, 40.0);
         Splatter.explosion(this);
         var lAudio = this._level.lAudio;
-        lAudio.playEventAt(hxd.Res.sfx.enm.enm_spawner_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.enm.enm_spawner_die, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function onPlatformParse(): Void {
@@ -133,7 +133,7 @@ class Spawner extends en.Mob {
         if (this.spr != null) {
             value = this.spr.x;
         } else {
-            value = (this.cx + this.xr) * 24.0;
+            value = this.getFootX();
         }
         @:bypassAccessor meat2.x = value - this.dir * 35;
         meat2.posChanged = true;
@@ -141,7 +141,7 @@ class Spawner extends en.Mob {
         if (this.spr != null) {
             y = this.spr.y;
         } else {
-            y = (this.cy + this.yr) * 24.0;
+            y = this.getFootY();
         }
         @:bypassAccessor meat2.y = y;
         var meat3: HSprite = this.meat;
@@ -192,14 +192,14 @@ class Spawner extends en.Mob {
         if (this.spr != null) {
             value2 = this.spr.x;
         } else {
-            value2 = (this.cx + this.xr) * 24.0;
+            value2 = this.getFootX();
         }
         var x2: Float = value2 + Math.cos(a) * 37.0;
         var value3: Float;
         if (this.spr != null) {
             value3 = this.spr.y;
         } else {
-            value3 = (this.cy + this.yr) * 24.0;
+            value3 = this.getFootY();
         }
         var y3: Float = value3 + Math.sin(a) * 37.0;
         bar2.posChanged = true;
@@ -219,14 +219,14 @@ class Spawner extends en.Mob {
         if (this.spr != null) {
             value5 = this.spr.x;
         } else {
-            value5 = (this.cx + this.xr) * 24.0;
+            value5 = this.getFootX();
         }
         var x3: Float = value5 + Math.cos(a) * 37.0;
         var value6: Float;
         if (this.spr != null) {
             value6 = this.spr.y;
         } else {
-            value6 = (this.cy + this.yr) * 24.0;
+            value6 = this.getFootY();
         }
         var y4: Float = value6 + Math.sin(a) * 37.0;
         barBottom2.posChanged = true;
@@ -282,14 +282,14 @@ class Spawner extends en.Mob {
         if (this.spr != null) {
             value7 = this.spr.x;
         } else {
-            value7 = (this.cx + this.xr) * 24.0;
+            value7 = this.getFootX();
         }
         var x4: Float = value7 + Math.cos(a) * d;
         var value8: Float;
         if (this.spr != null) {
             value8 = this.spr.y;
         } else {
-            value8 = (this.cy + this.yr) * 24.0;
+            value8 = this.getFootY();
         }
         var y5: Float = value8 + Math.sin(a) * d;
         barTop2.posChanged = true;
@@ -428,8 +428,8 @@ class Spawner extends en.Mob {
                             cdB.setF("pop", (0.4 + Math.random() * 0.4) * cdBFps.baseFps, false);
                             var tx: Float = (pt.cx + 0.5) * 24.0;
                             var ty: Int = (pt.cy + 1) * 24;
-                            this._level.fx.liquidLine((this.cx + this.xr) * 24.0 + 33 * (tx < (this.cx + this.xr) * 24.0 ? -1 : 1), (this.cy + this.yr) * 24.0 - 51.0, tx, ty, 16088594, 10634812);
-                            this.dr += (tx < (this.cx + this.xr) * 24.0 ? 1 : -1) * (0.015 + (Math.random() * 0.005000000000000001 : Float));
+                            this._level.fx.liquidLine(this.getFootX() + 33 * (tx < this.getFootX() ? -1 : 1), this.getFootY() - 51.0, tx, ty, 16088594, 10634812);
+                            this.dr += (tx < this.getFootX() ? 1 : -1) * (0.015 + (Math.random() * 0.005000000000000001 : Float));
                             this._level.game.delayer.addS(null, function(): Void {
                                 var e: en.mob.Spawnling = new en.mob.Spawnling(this._level, pt.cx, pt.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                                 e.init();

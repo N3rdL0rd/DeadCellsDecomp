@@ -187,15 +187,13 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function initSfx(): Void {
-        var soundX: Float = (this.cx + this.xr) * 24.0 + (this.endBallX - (this.cx + this.xr) * 24.0) * 0.5;
-        var soundY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (this.endBallY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * 0.5;
+        var soundX: Float = this.getFootX() + (this.endBallX - this.getFootX()) * 0.5;
+        var soundY: Float = this.getCenterY() + (this.endBallY - this.getCenterY()) * 0.5;
         var la: level.LevelAudio = this._level.lAudio;
         this.soundEvent = la.playEventAt(hxd.Res.sfx.env.trap_electric_loop, soundX, soundY, 0.25, null, null);
         this.soundEvent.holdWhile(() -> this.canBeActive(), true, 0.25, function(chan: hxd.snd.Channel): Void {
-            var hero1: en.Hero = this._level.game.hero;
-            var heroX: Float = (hero1.cx + hero1.xr) * 24.0;
-            var hero2: en.Hero = this._level.game.hero;
-            var heroY: Float = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
+            var heroX: Float = this._level.game.hero.getFootX();
+            var heroY: Float = this._level.game.hero.getCenterY();
             var dist: Float = Math.sqrt((soundX - heroX) * (soundX - heroX) + (soundY - heroY) * (soundY - heroY));
             var k: Float = dist / (24 * (10 + this.len));
             chan.set_volume(1.0 - (k < 0.0 ? 0.0 : (k > 1.0 ? 1.0 : k)));
@@ -230,7 +228,7 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function getEndY(): Float {
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var centerY: Float = this.getCenterY();
         var rot: Int = this.rot;
         var n: Int = switch (rot) {
             case 0: -(this.len - 1) * 24;
@@ -319,8 +317,8 @@ class LightningWall extends en.LevelTrap {
 
     public function tpFeedback(e: en.Hero, from: tool.FPoint): Void {
         this._level.lAudio.playEvent(hxd.Res.sfx.env.trap_electric_tp, null, null, null);
-        this._level.fx.entityTeleport(from.x, from.y, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16711680);
-        this._level.fx.heroRespawnArrival((e.cx + e.xr) * 24.0 + e.dir * 5, (e.cy + e.yr) * 24.0, 13796397);
+        this._level.fx.entityTeleport(from.x, from.y, e.getFootX(), e.getCenterY(), 16711680);
+        this._level.fx.heroRespawnArrival(e.getFootX() + e.dir * 5, e.getFootY(), 13796397);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -341,7 +339,7 @@ class LightningWall extends en.LevelTrap {
     public function updateLightning(): Void {
         if (this.cd.has("active") && !this.cd.hasSetS("wallFx", 0.03, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
-            fx2.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.endBallX, this.endBallY, 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, null);
+            fx2.lightningWall(this.getFootX(), this.getCenterY(), this.endBallX, this.endBallY, 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, null);
             var levelMap: LevelMap = this.getLevelMap();
             if (levelMap.hasColl(Std.int(this.endBallX / 24.0), Std.int(this.endBallY / 24.0))) {
                 this._level.fx.lightningWallEnd(this.endBallX, this.endBallY, this.getWallAng(), 7169732);
@@ -355,7 +353,7 @@ class LightningWall extends en.LevelTrap {
             flag = false;
         }
         if (flag && !this.cd.hasSetS("chargeFx", 0.03, false)) {
-            this._level.fx.lightningWallPreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), (this.len - 0.5) * 24.0, 16711680);
+            this._level.fx.lightningWallPreview(this.getFootX(), this.getCenterY(), this.getWallAng(), (this.len - 0.5) * 24.0, 16711680);
         }
     }
 
@@ -398,17 +396,17 @@ class LightningWall extends en.LevelTrap {
                         var rot2: Int = this.rot;
                         switch (rot2) {
                             case 0:
-                                var dx: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                                flag3 = (dx < 0.0 ? -dx : dx) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 > this.endBallY && (e.cy + e.yr) * 24.0 - e.hei * 0.5 <= (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                                var dx: Float = e.getFootX() - this.getFootX();
+                                flag3 = (dx < 0.0 ? -dx : dx) <= this.radius + e.radius && e.getCenterY() > this.endBallY && e.getCenterY() <= this.getCenterY();
                             case 1:
-                                var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                                flag3 = (eCenterY < 0.0 ? -eCenterY : eCenterY) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 15.0 && (e.cx + e.xr) * 24.0 < this.endBallX + 15.0;
+                                var eCenterY: Float = e.getCenterY() - this.getCenterY();
+                                flag3 = (eCenterY < 0.0 ? -eCenterY : eCenterY) <= this.radius + e.radius && e.getFootX() >= this.getFootX() - 15.0 && e.getFootX() < this.endBallX + 15.0;
                             case 2:
-                                var dx2: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                                flag3 = (dx2 < 0.0 ? -dx2 : dx2) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 < this.endBallY;
+                                var dx2: Float = e.getFootX() - this.getFootX();
+                                flag3 = (dx2 < 0.0 ? -dx2 : dx2) <= this.radius + e.radius && e.getCenterY() >= this.getCenterY() && e.getCenterY() < this.endBallY;
                             default:
-                                var eCenterY2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                                flag3 = (eCenterY2 < 0.0 ? -eCenterY2 : eCenterY2) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 > this.endBallX - 15.0 && (e.cx + e.xr) * 24.0 <= (this.cx + this.xr) * 24.0 + 15.0;
+                                var eCenterY2: Float = e.getCenterY() - this.getCenterY();
+                                flag3 = (eCenterY2 < 0.0 ? -eCenterY2 : eCenterY2) <= this.radius + e.radius && e.getFootX() > this.endBallX - 15.0 && e.getFootX() <= this.getFootX() + 15.0;
                         }
                     } else {
                         flag3 = false;
@@ -436,9 +434,9 @@ class LightningWall extends en.LevelTrap {
                         var from: tool.FPoint;
                         switch (rot3) {
                             case 0, 2:
-                                e.bump(Const.value0("LightningWallBump") * ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1), 0.0, null);
+                                e.bump(Const.value0("LightningWallBump") * (e.getFootX() > this.getFootX() ? 1 : -1), 0.0, null);
                             default:
-                                e.bump(0.0, Const.value0("LightningWallBump") * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 > (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1), null);
+                                e.bump(0.0, Const.value0("LightningWallBump") * (e.getCenterY() > this.getCenterY() ? 1 : -1), null);
                         }
                         cd = e.cd;
                         cd.setF("lWallHit", Const.value1("LightningWallDmg") * e.cd.baseFps, false);
@@ -448,9 +446,9 @@ class LightningWall extends en.LevelTrap {
                         rot = this.rot;
                         switch (rot) {
                             case 0, 2:
-                                this._level.fx.lightningWallHit((this.cx + this.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
+                                this._level.fx.lightningWallHit(this.getFootX(), e.getCenterY(), this.getWallAng(), r, this.lightningSecColor);
                             default:
-                                this._level.fx.lightningWallHit((e.cx + e.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
+                                this._level.fx.lightningWallHit(e.getFootX(), this.getCenterY(), this.getWallAng(), r, this.lightningSecColor);
                         }
                         this._level.fx.disintegrate(e, this.lightningMainColor, r);
                         if (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower)) {
@@ -459,7 +457,7 @@ class LightningWall extends en.LevelTrap {
                             } else {
                                 hero = (cast e : en.Hero);
                             }
-                            from = new tool.FPoint((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5);
+                            from = new tool.FPoint(hero.getFootX(), hero.getCenterY());
                             this.hitHero(hero, from);
                         } else {
                             e.kill();
@@ -476,7 +474,7 @@ class LightningWall extends en.LevelTrap {
         var w: Float = 0.0;
         var h: Float = 0.0;
         if (this.isVertical) {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var xPx: Float = this.getFootX();
             var spr2: HSprite = this.spr;
             var iPoint: h2d.col.IPoint;
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
@@ -518,7 +516,7 @@ class LightningWall extends en.LevelTrap {
             spr2.rawTile.dx = iPoint.x;
             spr2.rawTile.dy = iPoint.y;
             x = xPx - spr2.rawTile.width / 2.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var endBallY2: Float = this.endBallY;
             var value3: Float = (centerY < endBallY2 ? centerY : endBallY2);
             y = value3;
@@ -563,14 +561,14 @@ class LightningWall extends en.LevelTrap {
             spr3.rawTile.dx = iPoint2.x;
             spr3.rawTile.dy = iPoint2.y;
             w = spr3.rawTile.width;
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.endBallY;
+            var dy: Float = this.getCenterY() - this.endBallY;
             h = (dy < 0.0 ? -dy : dy);
         } else {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var xPx: Float = this.getFootX();
             var endBallX2: Float = this.endBallX;
             var value6: Float = (xPx < endBallX2 ? xPx : endBallX2);
             x = value6;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var spr4: HSprite = this.spr;
             var iPoint3: h2d.col.IPoint;
             if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
@@ -612,7 +610,7 @@ class LightningWall extends en.LevelTrap {
             spr4.rawTile.dx = iPoint3.x;
             spr4.rawTile.dy = iPoint3.y;
             y = centerY - spr4.rawTile.height / 2.0;
-            var dx: Float = (this.cx + this.xr) * 24.0 - this.endBallX;
+            var dx: Float = this.getFootX() - this.endBallX;
             w = (dx < 0.0 ? -dx : dx);
             var spr5: HSprite = this.spr;
             var iPoint4: h2d.col.IPoint;

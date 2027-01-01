@@ -60,7 +60,7 @@ class StartCollectorFight extends GameCinematic {
                     this.boss.spr.get_anim().play("teleport", null, null).loop(null);
                     200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
                     300 >> hero.spr.get_anim().play("travolta", null, null);
-                    600 >> (this).boss.cd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
+                    600 >> this.boss.cd.setF("flyTeleport", 99999.0 * this.boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
                     this.cd.unset("collectorElectric");
@@ -128,7 +128,7 @@ class StartCollectorFight extends GameCinematic {
                     @:step {
                         var arg0Boss: en.mob.boss.Collector = this.boss;
                         var arg0Boss2: en.mob.boss.Collector = this.boss;
-                        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
+                        pr.Game.ME.curLevel.viewport.goTo(arg0Boss.getFootX() - 144.0, arg0Boss2.getCenterY(), null);
                     };
                     1000;
                     this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
@@ -157,7 +157,7 @@ class StartCollectorFight extends GameCinematic {
                     this.boss.spr.get_anim().play("teleport", null, null).loop(null);
                     200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
                     300 >> hero.spr.get_anim().play("travolta", null, null);
-                    600 >> (this).boss.cd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
+                    600 >> this.boss.cd.setF("flyTeleport", 99999.0 * this.boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
                     this.cd.unset("collectorElectric");
@@ -225,7 +225,7 @@ class StartCollectorFight extends GameCinematic {
                     @:step {
                         var arg0Boss: en.mob.boss.Collector = this.boss;
                         var arg0Boss2: en.mob.boss.Collector = this.boss;
-                        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
+                        pr.Game.ME.curLevel.viewport.goTo(arg0Boss.getFootX() - 144.0, arg0Boss2.getCenterY(), null);
                     };
                     1000;
                     this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);

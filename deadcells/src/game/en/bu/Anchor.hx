@@ -74,7 +74,7 @@ class Anchor extends en.Bullet {
         }
         if (any) {
             var la: level.LevelAudio = this._level.lAudio;
-            la.playEventAt(hxd.Res.sfx.enm.enm_anchorguy_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            la.playEventAt(hxd.Res.sfx.enm.enm_anchorguy_break, this.getFootX(), this.getCenterY(), null, null, null);
             return;
         }
         super.onTouchGround();
@@ -147,7 +147,7 @@ class Anchor extends en.Bullet {
     }
 
     public function getProgress(): Float {
-        var oa: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
+        var oa: Float = Math.atan2(this.getFootY() - this.origin.y, this.getFootX() - this.origin.x);
         var ta: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
         var oa2: Float = oa;
         while (oa2 < -3.141592653589793) {
@@ -172,14 +172,14 @@ class Anchor extends en.Bullet {
         }
         var a: Float = (value < 0.0 ? -value : value);
         var origin3: tool.FPoint = this.origin;
-        var xPx: Null<Float> = (this.cx + this.xr) * 24.0;
-        var yPx: Null<Float> = (this.cy + this.yr) * 24.0;
+        var xPx: Null<Float> = this.getFootX();
+        var yPx: Null<Float> = this.getFootY();
         var dist: Float;
         if (null != null) {
             var x2: Float = origin3.x;
             var y2: Float = origin3.y;
-            var targetX: Float = (null.cx + null.xr) * 24.0;
-            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var targetX: Float = null.getFootX();
+            var targetCenterY: Float = null.getCenterY();
             dist = Math.sqrt((targetX - x2) * (targetX - x2) + (targetCenterY - y2) * (targetCenterY - y2));
         } else {
             var x3: Float = origin3.x;
@@ -196,8 +196,8 @@ class Anchor extends en.Bullet {
         if (null != null) {
             var x4: Float = origin2.x;
             var y4: Float = origin2.y;
-            var targetX: Float = (null.cx + null.xr) * 24.0;
-            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var targetX: Float = null.getFootX();
+            var targetCenterY: Float = null.getCenterY();
             dist2 = Math.sqrt((targetX - x4) * (targetX - x4) + (targetCenterY - y4) * (targetCenterY - y4));
         } else {
             var x5: Float = origin2.x;
@@ -270,7 +270,7 @@ class Anchor extends en.Bullet {
             if (flag3) {
                 this.disableFakePhysics();
             } else {
-                var a: Float = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
+                var a: Float = Math.atan2(this.target.y - this.getFootY(), this.target.x - this.getFootX());
                 var r: Float = this.getProgress();
                 var sf: Float = 1.0;
                 if (this.target.y < this.origin.y - 48.0) {
@@ -294,7 +294,7 @@ class Anchor extends en.Bullet {
             tool.atk.AttackUtils.hit(this.atk, e);
         }
         this.onBulletHit(e, this.atk);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, super.getTailColor(), 96.0, this.hitLightIntensity, null, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), super.getTailColor(), 96.0, this.hitLightIntensity, null, null);
         if (this.atk != null && this.atk.hitResult == HitResult.Block) {
             this.block(true);
         } else {
@@ -331,7 +331,7 @@ class Anchor extends en.Bullet {
         this.dx = 0.0;
         this.dy = 0.0;
         this.curvePow = 1.0;
-        super.initOrigin((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        super.initOrigin(this.getFootX(), this.getFootY());
         this.initThrowUsingFakePhysics(targetX, targetY, this.baseSpd);
         this.hasBeenBlocked = true;
         this.hasBeenCountered = true;

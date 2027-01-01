@@ -515,7 +515,7 @@ class GroundSaw extends en.Active {
         if (!this.hasSound) {
             if (this.affects[37].length <= 0) {
                 var audioRecv = this._level.lAudio;
-                (audioRecv.playEventAt(hxd.Res.sfx.active.active_saw_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.4, null, null)).holdWhile(function(): Bool {
+                (audioRecv.playEventAt(hxd.Res.sfx.active.active_saw_loop, this.getFootX(), this.getFootY(), 0.4, null, null)).holdWhile(function(): Bool {
                     if (this.life > 0 && !this.destroyed) {
                         return this.affects[37].length <= 0;
                     }

@@ -16,13 +16,13 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
             hero.spr.get_anim().play("knocking", null, null).loop(null);
             600 >> pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.8, null, null);
             600 >> pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.25);
-            600 >> pr.Game.ME.curLevel.fx.knockDoor((hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cy + hero.yr) * 24.0 - 60.0, -hero.dir);
+            600 >> pr.Game.ME.curLevel.fx.knockDoor(hero.getFootX() + hero.dir * 20, hero.getFootY() - 60.0, -hero.dir);
             850 >> pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.6, null, null);
             850 >> pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.25);
-            850 >> pr.Game.ME.curLevel.fx.knockDoor((hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cy + hero.yr) * 24.0 - 60.0, -hero.dir);
+            850 >> pr.Game.ME.curLevel.fx.knockDoor(hero.getFootX() + hero.dir * 20, hero.getFootY() - 60.0, -hero.dir);
             1200 >> pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.7, null, null);
             1200 >> pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.6, 0.5);
-            1200 >> pr.Game.ME.curLevel.fx.knockDoor((hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cy + hero.yr) * 24.0 - 60.0, -hero.dir);
+            1200 >> pr.Game.ME.curLevel.fx.knockDoor(hero.getFootX() + hero.dir * 20, hero.getFootY() - 60.0, -hero.dir);
             1300;
             hero.spr.get_anim().stopWithStateAnims();
             500;
@@ -32,7 +32,7 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
                 onWonder();
             }
             1000;
-            this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 54.0, 1, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, door.getFootX() - 54.0, 1, (null : (Void -> Void)));
             end;
             hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
             1000;

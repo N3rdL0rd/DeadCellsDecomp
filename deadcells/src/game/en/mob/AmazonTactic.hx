@@ -96,22 +96,22 @@ class AmazonTactic extends en.mob.AmazonBase {
 
     public override function get_shootX(): Float {
         if (!this.airShoot) {
-            return (this.cx + this.xr) * 24.0 + this.dir * 18;
+            return this.getFootX() + this.dir * 18;
         }
         if (this.airShootIsDownAnim) {
-            return (this.cx + this.xr) * 24.0 - this.dir * 5;
+            return this.getFootX() - this.dir * 5;
         }
-        return (this.cx + this.xr) * 24.0 + this.dir * 28;
+        return this.getFootX() + this.dir * 28;
     }
 
     public override function get_shootY(): Float {
         if (!this.airShoot) {
-            return (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 8.0;
+            return this.getCenterY() - 8.0;
         }
         if (this.airShootIsDownAnim) {
-            return (this.cy + this.yr) * 24.0 - 12.0;
+            return this.getFootY() - 12.0;
         }
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 38.0;
+        return this.getCenterY() - 38.0;
     }
 
     public function get_shootStartX(): Int {
@@ -630,7 +630,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 cd2.unset("tpInsideRoom");
             }
             var aTarget: Entity = this.aTarget;
-            var dir5 = aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1);
+            var dir5 = aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1);
             this.dir = dir5;
             if (this.cd.has("behindDoor")) {
                 this.spr.get_anim().play("weak", null, null).loop(null);
@@ -737,10 +737,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             var sbFx2: HSpriteBatch;
             var dir2: Int;
             if (atk <= 0.66) {
-                var curTargetEntity2: Entity = this.curTargetEntity;
-                var targetX: Float = (curTargetEntity2.cx + curTargetEntity2.xr) * 24.0;
-                var curTargetEntity3: Entity = this.curTargetEntity;
-                var targetY: Float = (curTargetEntity3.cy + curTargetEntity3.yr) * 24.0 - curTargetEntity3.hei * 0.5;
+                var targetX: Float = this.curTargetEntity.getFootX();
+                var targetY: Float = this.curTargetEntity.getCenterY();
                 var this7: en.mob.AmazonTactic = this;
                 var curTargetedShootX3: Float = this7.curTargetedShootX;
                 var dx: Float = targetX - this.curTargetedShootX;
@@ -776,7 +774,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var value5: Int = Std.int(Math.sin(this.angle) * this.amazonTargetLittleDist * otherTargetsDistRatio);
                 this.amazonTargetFxLittle.y = curTargetedShootY4 - value5;
                 this.amazonTargetFxLittle.rotation = this.angle;
-                var dx3: Float = this.curTargetedShootX - (this.cx + this.xr) * 24.0;
+                var dx3: Float = this.curTargetedShootX - this.getFootX();
                 var tempDiff: Int = (dx3 > 0.0 ? 1 : (dx3 < 0.0 ? -1 : 0));
                 if (tempDiff != 0) {
                     this.dir = tempDiff;
@@ -807,7 +805,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             atk1.playReleaseSfx(null, null);
             this.startHolding = false;
             if (inf4.fxId != null) {
-                var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf4.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, true, 90, 1.0, atk1.getCastSpeed());
+                var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf4.fxId, this.getFootX(), this.getFootY(), this.dir, false, true, 90, 1.0, atk1.getCastSpeed());
                 this._level.fx.attachToEntity(p, this, null, null);
             }
             var ang: Float = this.curTargetedShootAngle;
@@ -820,8 +818,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             var arBarrel: Array<en.inter.ExplosiveBarrel> = cast (cast this._level.getEntities(en.inter.ExplosiveBarrel));
             for (barrel in arBarrel) {
                 if (barrel != null && barrel.isOnScreen) {
-                    var barrelX: Float = (barrel.cx + barrel.xr) * 24.0;
-                    var barrelCenterY: Float = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
+                    var barrelX: Float = barrel.getFootX();
+                    var barrelCenterY: Float = barrel.getCenterY();
                     var value15: Float = shootStartX + Math.cos(ang);
                     var value16: Float = shootStartY + Math.sin(ang);
                     value6 = (barrelX - shootStartX) * (value15 - shootStartX) + (barrelCenterY - shootStartY) * (value16 - shootStartY);
@@ -840,8 +838,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (pulley != null) {
                     var pulleyPlate: en.inter.PulleyAttachPoint = pulley.triggerPlate;
                     if(!pulleyPlate.active)continue; if(pulleyPlate!=null&&pulleyPlate.isOnScreen){
-                        var pulleyPlateX: Float = (pulleyPlate.cx + pulleyPlate.xr) * 24.0;
-                        var pulleyPlateCenterY: Float = (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5;
+                        var pulleyPlateX: Float = pulleyPlate.getFootX();
+                        var pulleyPlateCenterY: Float = pulleyPlate.getCenterY();
                         levelMap4 = shootStartX + Math.cos(ang);
                         var value19: Float = shootStartY + Math.sin(ang);
                         var value20: Float = (pulleyPlateX - shootStartX) * (levelMap4 - shootStartX) + (pulleyPlateCenterY - shootStartY) * (value19 - shootStartY);
@@ -850,11 +848,11 @@ class AmazonTactic extends en.mob.AmazonBase {
                         if (pulleyTouchesLine) {
                             tool.atk.AttackUtils.hit(a, pulleyPlate);
                             pulley.overrideSuspendedWeightSource(this);
-                            var dx: Float = (pulleyPlate.cx + pulleyPlate.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                            var dx: Float = pulleyPlate.getFootX() - this.getFootX();
                             var hitDir: Int = (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
-                            this._level.fx.pulleyExplosion((pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, 14063996, 16776960);
-                            this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 50, hitDir);
-                            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, (pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, null, null, null);
+                            this._level.fx.pulleyExplosion(pulleyPlate.getFootX(), pulleyPlate.getCenterY(), 14063996, 16776960);
+                            this._level.fx.wood(this.getFootX(), this.getCenterY(), 50, hitDir);
+                            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, pulleyPlate.getFootX(), pulleyPlate.getCenterY(), null, null, null);
                         }}
                 }
             }
@@ -865,8 +863,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             var farTarget: tool.FPoint = new tool.FPoint(x, shootStartY2 - dy);
             var ptUnderLine: Array<{x:Int,y:Int}> = cast Bresenham.getFatLine(Math.floor(this.get_shootStartX() / 24.0), Math.floor(this.get_shootStartY() / 24.0), Math.floor(farTarget.x / 24.0), Math.floor(farTarget.y / 24.0), null);
             a.removeTag(19);
-            var heroX: Float = (hero.cx + hero.xr) * 24.0;
-            var heroCenterY: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
+            var heroX: Float = hero.getFootX();
+            var heroCenterY: Float = hero.getCenterY();
             var value25: Float = shootStartX + Math.cos(ang);
             var value26: Float = shootStartY + Math.sin(ang);
             var value27: Float = (heroX - shootStartX) * (value25 - shootStartX) + (heroCenterY - shootStartY) * (value26 - shootStartY);
@@ -915,7 +913,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.spr.get_anim().play(inf2.chargeAnim, null, null);
             this.spr.get_anim().setSpeed(cast(inf2.chargeAnimSpd, Float));
             this.lookAt(this.aTarget);
-            this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 100.0, null);
+            this._level.fx.attackAnnounceFree(this.getFootX(), this.getFootY() + 100.0, null);
             var levelMap: LevelMap = this.getLevelMap();
             var targetGroundCy: Int = levelMap.getGroundY(this.cx, this.cy) + 1;
             for (i in 0...(Std.int(cast(inf2.props.distance, Float)) : Int) * 2 + 1) {
@@ -968,10 +966,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this.airShootIsDownAnim = true;
             } else {
                 this10 = this._level.game.hero;
-                x2 = (this10.cx + this10.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                x2 = this10.getFootX() - this.getFootX();
                 sideDist = (x2 < 0.0 ? -x2 : x2);
                 hero2 = this._level.game.hero;
-                downDist = (hero2.cy + hero2.yr) * 24.0 - (this.cy + this.yr) * 24.0;
+                downDist = hero2.getFootY() - this.getFootY();
                 this.airShootIsDownAnim = downDist > sideDist;
             }
             var chargeAnimId: String = '${inf3.chargeAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
@@ -989,9 +987,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.lookAt(this.aTarget);
             this.shootStarsFx = this._level.fx.chargeStar(this, inf3.charge, 11836390, null);
             var gameHero: en.Hero = this._level.game.hero;
-            this.airShootTargetX = (gameHero.cx + gameHero.xr) * 24.0;
-            var gameHero2: en.Hero = this._level.game.hero;
-            this.airShootTargetY = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            this.airShootTargetX = gameHero.getFootX();
+            this.airShootTargetY = this._level.game.hero.getCenterY();
             this.targetedShootRowCounter = 0;
             return;
         };
@@ -1060,7 +1057,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                         }
                         var b: en.Bullet = en.Bullet.shoot(this, a, this.angle + 3.141592653589793, 0.5);
                         var diffHeight: Float = 5.0;
-                        b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
+                        b.setPosPixel(b.getFootX(), b.getCenterY() + diffHeight);
                         b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
                         b.tail = en.BulletTail.Line(16772710, 1.0, null);
                         var bSpr: HSprite = b.spr;
@@ -1174,13 +1171,13 @@ class AmazonTactic extends en.mob.AmazonBase {
 
     public function checkDiveAttackHit(): Void {
         var inf: Data.Mob_skill = super.getOldSkillInfos("topDownShoot");
-        var atkX: Float = (this.cx + this.xr) * 24.0 + cast(inf.props.x, Float) * 24.0 * this.dir;
-        var atkY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + cast(inf.props.y, Float) * 24.0;
+        var atkX: Float = this.getFootX() + cast(inf.props.x, Float) * 24.0 * this.dir;
+        var atkY: Float = this.getCenterY() + cast(inf.props.y, Float) * 24.0;
         var targetHero: en.Hero = this._level.game.hero;
         if (targetHero.canBeHitBy(this) && !targetHero.cd.has("hitDiveServant") && targetHero._team != this._team) {
             if (targetHero.affects[3].length <= 0) {
-                var targetHeroX: Float = (targetHero.cx + targetHero.xr) * 24.0;
-                var targetHeroCenterY: Float = (targetHero.cy + targetHero.yr) * 24.0 - targetHero.hei * 0.5;
+                var targetHeroX: Float = targetHero.getFootX();
+                var targetHeroCenterY: Float = targetHero.getCenterY();
                 var dist: Float = Math.sqrt((targetHeroX - atkX) * (targetHeroX - atkX) + (targetHeroCenterY - atkY) * (targetHeroCenterY - atkY));
                 if (cast(inf.props.width, Float) * 24.0 + targetHero.radius >= dist) {
                     var infPower: Dynamic = inf.power;
@@ -1247,8 +1244,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.hasGravity = true;
             this.gravity = Const.value0("Gravity");
             this.baseWeight = 1.0;
-            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, super.getOldSkillInfos("topDownShoot").fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, 1.0);
-            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, super.getOldSkillInfos("topDownShoot").fxId, this.getFootX(), this.getFootY(), this.dir, 1.0, 1.0);
+            this._level.fx.landHeavy(this.getFootX(), this.getFootY(), null, null);
         }
     }
 
@@ -1263,8 +1260,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             var cd: tool.Cooldown = e.cd;
             var cd2: tool.Cooldown = e.cd;
             if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0
@@ -1326,7 +1323,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this.amazonAirShootArrowFx.kill();
                 this.amazonAirShootArrowFx.resetAnimCursor();
                 holdFxId = (this.airShootIsDownAnim ? "fxServanteBAtkBHold_down" : "fxServanteBAtkBHold_side");
-                this.amazonAirShootArrowFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, holdFxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, true, 90, 1.0, 1.0);
+                this.amazonAirShootArrowFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, holdFxId, this.getFootX(), this.getFootY(), this.dir, false, true, 90, 1.0, 1.0);
                 this._level.fx.attachToEntity(this.amazonAirShootArrowFx, this, null, null);
             }
         } else {
@@ -1339,7 +1336,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             if (group2 != "atkAHold") {
                 this.spr.get_anim().play("atkAHold", null, null).loop(null);
             }
-            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteBAtkAHold", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, 1.0);
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteBAtkAHold", this.getFootX(), this.getFootY(), this.dir, 1.0, 1.0);
         }
         if (this.airShoot) {
             return;
@@ -1400,8 +1397,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         if (!this.cd.has("teleport") && !this.cd.has("outOfBossRoomWait") && !this.cd.has("behindDoor") && !this._level.game.hasCinematic() && !this.playingDeathAnim && !this.playingPotionAnim) {
             if (this.needResetFromPos) {
-                this.teleJump.jumpData.jumpFrom.x = (this.cx + this.xr) * 24.0;
-                this.teleJump.jumpData.jumpFrom.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                this.teleJump.jumpData.jumpFrom.x = this.getFootX();
+                this.teleJump.jumpData.jumpFrom.y = this.getCenterY();
                 this.needResetFromPos = false;
             }
             this.teleJump.updateJump();
@@ -1418,7 +1415,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         if (!this.get_avoidLookTowardHero()) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
         }
         this.updateShootFxLocations();
@@ -1555,10 +1552,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                     if (isInIdealRange(checkHeroDistToSpot)) {
                         var ang: Float = Math.atan2(this.cy - 1 - (checkSpot.cy - 1), this.cx - checkSpot.cx);
                         checkLine = { centerX: this.cx, centerY: this.cy - 1, angle: ang };
-                        var gameHero6: en.Hero = this._level.game.hero;
-                        var gameHeroX: Float = (gameHero6.cx + gameHero6.xr) * 24.0;
-                        var gameHero7: en.Hero = this._level.game.hero;
-                        var gameHeroCenterY: Float = (gameHero7.cy + gameHero7.yr) * 24.0 - gameHero7.hei * 0.5;
+                        var gameHeroX: Float = this._level.game.hero.getFootX();
+                        var gameHeroCenterY: Float = this._level.game.hero.getCenterY();
                         var checkLineCenterX: Float = checkLine.centerX;
                         var checkLineCenterY: Float = checkLine.centerY;
                         var checkLineAngle: Float = checkLine.angle;
@@ -1616,10 +1611,10 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (gameHero == null) {
             distSelfToHero = 99999.0;
         } else {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
-            var gameHeroCenterY: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
+            var gameHeroX: Float = gameHero.getFootX();
+            var gameHeroCenterY: Float = gameHero.getCenterY();
             distSelfToHero = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
         }
         var skillRange: Null<Int> = super.getOldSkillInfos("shoot").props.range;
@@ -1700,10 +1695,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (pulleyPressurePlate == null) {
                     distSelfToPulley = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var pulleyPressurePlateX: Float = (pulleyPressurePlate.cx + pulleyPressurePlate.xr) * 24.0;
-                    var pulleyPressurePlateCenterY: Float = (pulleyPressurePlate.cy + pulleyPressurePlate.yr) * 24.0 - pulleyPressurePlate.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var pulleyPressurePlateX: Float = pulleyPressurePlate.getFootX();
+                    var pulleyPressurePlateCenterY: Float = pulleyPressurePlate.getCenterY();
                     distSelfToPulley = Math.sqrt((xPx - pulleyPressurePlateX) * (xPx - pulleyPressurePlateX) + (centerY - pulleyPressurePlateCenterY) * (centerY - pulleyPressurePlateCenterY));
                 }
             if (!isAtAttackRange(distSelfToPulley, true)) continue;
@@ -1721,18 +1716,17 @@ class AmazonTactic extends en.mob.AmazonBase {
                         if (pulleyPressurePlate == null) {
                             distHeroToPulley = 99999.0;
                         } else {
-                            var gameHeroX: Float = (gameHero2.cx + gameHero2.xr) * 24.0;
-                            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
-                            var pulleyPressurePlateX: Float = (pulleyPressurePlate.cx + pulleyPressurePlate.xr) * 24.0;
-                            var pulleyPressurePlateCenterY: Float = (pulleyPressurePlate.cy + pulleyPressurePlate.yr) * 24.0 - pulleyPressurePlate.hei * 0.5;
+                            var gameHeroX: Float = gameHero2.getFootX();
+                            var gameHeroCenterY: Float = gameHero2.getCenterY();
+                            var pulleyPressurePlateX: Float = pulleyPressurePlate.getFootX();
+                            var pulleyPressurePlateCenterY: Float = pulleyPressurePlate.getCenterY();
                             distHeroToPulley = Math.sqrt((gameHeroX - pulleyPressurePlateX) * (gameHeroX - pulleyPressurePlateX) + (gameHeroCenterY - pulleyPressurePlateCenterY) * (gameHeroCenterY - pulleyPressurePlateCenterY));
                         }
                         if (distHeroToPulley < maxHeroDistanceFromHighPulley && (distHeroToPulley < selectedHighPulleyMinDist || selectedHighPulley == null)) {
                             selectedHighPulley = pulley;
                         }
             case 0:
-                        var gameHero3: en.Hero = this._level.game.hero;
-                        var value13: Float = (gameHero3.cx + gameHero3.xr) * 24.0 - pulley.get_ballCenterX();
+                        var value13: Float = this._level.game.hero.getFootX() - pulley.get_ballCenterX();
                         var lateralDistHeroToPulley: Float = (value13 < 0.0 ? -value13 : value13);
                         if (lateralDistHeroToPulley < maxHeroDistanceFromClosePulley && (lateralDistHeroToPulley < selectedClosePulleyMinDist || selectedClosePulley == null)) {
                             selectedClosePulley = pulley;
@@ -1811,10 +1805,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (barrel == null) {
                     distSelfToBarrel = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var barrelX: Float = (barrel.cx + barrel.xr) * 24.0;
-                    var barrelCenterY: Float = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var barrelX: Float = barrel.getFootX();
+                    var barrelCenterY: Float = barrel.getCenterY();
                     distSelfToBarrel = Math.sqrt((xPx - barrelX) * (xPx - barrelX) + (centerY - barrelCenterY) * (centerY - barrelCenterY));
                 }
             if (!isAtAttackRange(distSelfToBarrel, true)) continue;
@@ -1830,10 +1824,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                     if (barrel == null) {
                         distHeroToBarrel = 99999.0;
                     } else {
-                        var gameHeroX: Float = (gameHero4.cx + gameHero4.xr) * 24.0;
-                        var gameHeroCenterY: Float = (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5;
-                        var barrelX: Float = (barrel.cx + barrel.xr) * 24.0;
-                        var barrelCenterY: Float = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
+                        var gameHeroX: Float = gameHero4.getFootX();
+                        var gameHeroCenterY: Float = gameHero4.getCenterY();
+                        var barrelX: Float = barrel.getFootX();
+                        var barrelCenterY: Float = barrel.getCenterY();
                         distHeroToBarrel = Math.sqrt((gameHeroX - barrelX) * (gameHeroX - barrelX) + (gameHeroCenterY - barrelCenterY) * (gameHeroCenterY - barrelCenterY));
                     }
                     var heroMaxDistToBarrel: Int = (zone == 0 ? maxHeroDistanceFromCloseBarrel : maxHeroDistanceFromHighBarrel);
@@ -2252,12 +2246,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var cy2: Float = this.cy;
                 gc.cm.chain({
                     if (Math.sqrt((amazonSurvivalCx - cx2) * (amazonSurvivalCx - cx2) + (amazonSurvivalCy - cy2) * (amazonSurvivalCy - cy2)) > 16.0) {
-                        this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+                        this._level.viewport.goTo(this.getFootX(), this.getCenterY(), null);
                     } else {
                         @:step {
-                            var managerAmazonSurvival: en.mob.AmazonSurvival = this.manager.amazonSurvival;
-                            var managerAmazonSurvival2: en.mob.AmazonSurvival = this.manager.amazonSurvival;
-                            this._level.viewport.goTo(((managerAmazonSurvival.cx + managerAmazonSurvival.xr) * 24.0 + (this.cx + this.xr) * 24.0) / 2.0, ((managerAmazonSurvival2.cy + managerAmazonSurvival2.yr) * 24.0 - managerAmazonSurvival2.hei * 0.5 + ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / 2.0, null);
+                            this._level.viewport.goTo((this.manager.amazonSurvival.getFootX() + this.getFootX()) / 2.0, (this.manager.amazonSurvival.getCenterY() + this.getCenterY()) / 2.0, null);
                         };
                     }
                 });
@@ -2315,13 +2307,13 @@ class AmazonTactic extends en.mob.AmazonBase {
                     this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                     end("deathAnim");
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
                 } else {
                     this.checkForBossRushEnrage();
                     this.spr.get_anim().play("death", null, null).stopOnLastFrame();
                     1300;
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
                 }
                 350;
                 this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null);

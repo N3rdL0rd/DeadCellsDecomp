@@ -33,8 +33,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         var hero2: en.Hero = this.hero;
         var roomAt2: Room = hero2.getRoom();
         this.roomCenterX = (roomAtX + (roomAt2.x + roomAt2.wid)) * 0.5 * 24.0;
-        var hero4: en.Hero = this.hero;
-        this.exitDir = ((hero4.cx + hero4.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
+        this.exitDir = (this.hero.getFootX() >= this.roomCenterX ? -1 : 1);
         this.collectorCorpse = pr.Game.ME.curLevel.getEntities(en.CollectorCorpse)[0];
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
         super.showGameTime();
@@ -67,8 +66,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
                 var left: Int;
                 var pf: Platform;
                 var arg0Hero: en.Hero = this.hero;
-                var arg0Hero2: en.Hero = this.hero;
-                var arg0HeroX: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
+                var arg0HeroX: Float = this.hero.getFootX();
                 var arg0Hero3: en.Hero = this.hero;
                 var dirToExit: Int = this.exitDir;
                 if (arg0Hero3.get_pf() == null) {
@@ -142,9 +140,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.collectorCorpse.bumpAwayFrom(this.hero, null, null);
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
         var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_zmb_die;
-        var arg0CollectorCorpse2: en.CollectorCorpse = this.collectorCorpse;
-        var arg0CollectorCorpse: en.CollectorCorpse = this.collectorCorpse;
-        curLevelLAudio.playEventAt(loadCache, (arg0CollectorCorpse2.cx + arg0CollectorCorpse2.xr) * 24.0, (arg0CollectorCorpse.cy + arg0CollectorCorpse.yr) * 24.0 - arg0CollectorCorpse.hei * 0.5, null, null, null);
+        curLevelLAudio.playEventAt(loadCache, this.collectorCorpse.getFootX(), this.collectorCorpse.getCenterY(), null, null, null);
     }, 0.66);
         }
     }

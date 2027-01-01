@@ -70,11 +70,11 @@ class StandardTurret extends en.active.Turret {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 10;
+        return this.getFootX() + this.dir * 10;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 14.0;
+        return this.getFootY() - 14.0;
     }
 
     public override function dispose(): Void {
@@ -132,7 +132,7 @@ class StandardTurret extends en.active.Turret {
         var itemData6: Data.Item;
         var frames: Float;
         super.shoot(e);
-        var sdir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        var sdir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         this.dir = sdir;
         var bow2: HSprite = this.bow;
         bow2.scaleX = 0.5 * -this.dir;
@@ -181,7 +181,7 @@ class StandardTurret extends en.active.Turret {
             }).props.count, Int);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, dmg);
         atk.breachBonus = -1.0;
-        dir = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        dir = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         var value6: Float = Math.random() * 0.05;
         var b: en.Bullet = en.Bullet.shoot(this, atk, (dir == 1 ? 0.0 : 3.14) + value6 * (Std.random(2) * 2 - 1));
         var bSpr: HSprite = b.spr;
@@ -201,7 +201,7 @@ class StandardTurret extends en.active.Turret {
         }
     };
         this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
+        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_shot, super.get_headX(), super.get_headY(), 0.5, null, null);
         var cd3: tool.Cooldown = this.cd;
         cd3.setF("recentShoot", this.cd.baseFps, false);
@@ -246,7 +246,7 @@ class StandardTurret extends en.active.Turret {
             saw.y = shootY + 0.5 * cosVal;
             if (!this.cd.has("depleted") && this.ammo - 1 >= i) {
                 var saw2: HSprite = this.saws[i];
-                saw2.x = (this.cx + this.xr) * 24.0 + this.dir * (-1.0 - 8 * i / (this.saws.length - 1));
+                saw2.x = this.getFootX() + this.dir * (-1.0 - 8 * i / (this.saws.length - 1));
                 var saw3: HSprite = this.saws[i];
                 var scaleY: Float;
                 scaleY = saw3.scaleY + (1.0 - this.saws[i].scaleY) * 0.3;
@@ -262,7 +262,7 @@ class StandardTurret extends en.active.Turret {
             }
         }
         var bow2: HSprite = this.bow;
-        var x2: Float = (this.cx + this.xr) * 24.0 + this.dir * 2;
+        var x2: Float = this.getFootX() + this.dir * 2;
         var y: Float = this.get_shootY() + d;
         bow2.x = x2;
         bow2.y = y;

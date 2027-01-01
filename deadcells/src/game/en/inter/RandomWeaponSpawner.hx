@@ -175,7 +175,7 @@ class RandomWeaponSpawner extends Entity {
                 var t: Float = 0.0;
                 var tw: Tween = spawnedItem.tw.createMs(t, 1.0, TType.TEaseOut, 700.0);
                 tw.onUpdate = function(): Void {
-                    spawnedItem.setPosPixel((spawnedItem.cx + spawnedItem.xr) * 24.0, (from : Float) + ((to : Float) - (from : Float)) * t);
+                    spawnedItem.setPosPixel(spawnedItem.getFootX(), (from : Float) + ((to : Float) - (from : Float)) * t);
                 };
             }, 0.1 * (spawnedItem.cy - (19 + spawnedItem.getRoom().y)));
         }

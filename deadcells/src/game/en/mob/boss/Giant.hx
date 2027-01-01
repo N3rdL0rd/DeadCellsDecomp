@@ -189,8 +189,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.moveTargetReached) {
             return;
         }
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = this.getFootX();
+        var yPx: Float = this.getFootY();
         var moveTargetX2: Float = this.moveTargetX;
         if (Math.sqrt((xPx - moveTargetX2) * (xPx - moveTargetX2) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < 2.0) {
             this.moveTargetReached = true;
@@ -199,8 +199,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.moveTargetReachedSignal = null;
             }
         } else {
-            tool.SmoothDamp.update((this.cx + this.xr) * 24.0 / 24.0, this.moveTargetX / 24.0, this.vx, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
-            tool.SmoothDamp.update((this.cy + this.yr) * 24.0 / 24.0, this.moveTargetY / 24.0, this.vy, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
+            tool.SmoothDamp.update(this.getFootX() / 24.0, this.moveTargetX / 24.0, this.vx, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
+            tool.SmoothDamp.update(this.getFootY() / 24.0, this.moveTargetY / 24.0, this.vy, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
             this.dx = this.vx.value / 30.0;
             this.dy = this.vy.value / 30.0;
             return;
@@ -528,8 +528,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             var distSq: Float = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
             var distSq2: Float;
             if (distSq == 0.0) {
@@ -544,8 +544,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var d: Float = Math.sqrt(distSq2);
             if (d < 6.0) {
                 e.cancelVelocities();
-                var gameHero: en.Hero = this._level.game.hero;
-                var dist: Float = this.combatZoneCXMid * 24 - (gameHero.cx + gameHero.xr) * 24.0;
+                var dist: Float = this.combatZoneCXMid * 24 - this._level.game.hero.getFootX();
                 dir = (dist > 0.0 ? 1 : -1);
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
                 e.bump(dir * strength / 30.0 * 2.0, 0.0, null);
@@ -577,7 +576,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.jawsOffsetY = openHei;
                     var hasSetF: Bool = this.cd.hasSetS("screemWave", 0.1, false);
                     if (!hasSetF && this.screamFx) {
-                        this._level.fx.giantScream((this.cx + this.xr) * 24.0 + this.curHeadOffsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.curHeadOffsetY + 72.0);
+                        this._level.fx.giantScream(this.getFootX() + this.curHeadOffsetX, this.getCenterY() + this.curHeadOffsetY + 72.0);
                     }
                 } else {
                     this.jawsOffsetY = (1.0 - (rate - 0.75) / 0.25) * openHei;
@@ -699,8 +698,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             destroyedLevel = 2;
         }
         if (!this._level.game.hasCinematic()) {
-            var gameHero: en.Hero = this._level.game.hero;
-            var heroSide: Bool = (gameHero.cx + gameHero.xr) * 24.0 > (this.cx + this.xr) * 24.0;
+            var heroSide: Bool = this._level.game.hero.getFootX() > this.getFootX();
             if (heroSide == this.lastHeroSide) {
                 this.stableHeroTime += super.get_tmod() / 60.0;
             } else {
@@ -711,7 +709,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (this.cd.has("eyePoppedOut") && this.lastGroundedHand != null) {
                 this.jaws.set_visible(true);
-                if (({ var hand: en.mob.boss.giant.Hand = this.lastGroundedHand; (hand.cx + hand.xr) * 24.0; }) < this.weakenedX) {
+                if (({ var hand: en.mob.boss.giant.Hand = this.lastGroundedHand; hand.getFootX(); }) < this.weakenedX) {
                                         this.spr.set(null, "leftHeadSide", destroyedLevel);
                                         this.jaws.set(null, "leftMouthSide", destroyedLevel);
                 } else {
@@ -849,9 +847,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.weakenedTime = 0.0;
         }
         this.interruptAllSkills();
-        var lastGroundedHand3: en.mob.boss.giant.Hand = this.lastGroundedHand;
-        var lastGroundedHand2: en.mob.boss.giant.Hand = this.lastGroundedHand;
-        this.weakenedX = (lastGroundedHand3.cx + lastGroundedHand3.xr) * 24.0 + 96 * ((lastGroundedHand2.cx + lastGroundedHand2.xr) * 24.0 - (this.cx + this.xr) * 24.0 > 0.0 ? -1 : 1);
+        this.weakenedX = this.lastGroundedHand.getFootX() + 96 * (this.lastGroundedHand.getFootX() - this.getFootX() > 0.0 ? -1 : 1);
         this.moveTo(this.weakenedX, this.get_idleY() + 24, 0.1, "weakPosition");
     }
 
@@ -894,8 +890,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function onMoveTargetReached(signal: String): Void {
         if (signal == "weakPosition" && !this.eye.poppedOut) {
-            var lastGroundedHand: en.mob.boss.giant.Hand = this.lastGroundedHand;
-            this.eye.popOut((this.cx + this.xr) * 24.0 < (lastGroundedHand.cx + lastGroundedHand.xr) * 24.0);
+            this.eye.popOut(this.getFootX() < this.lastGroundedHand.getFootX());
         }
     }
 

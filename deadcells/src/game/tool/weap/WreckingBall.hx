@@ -90,16 +90,12 @@ class WreckingBall extends tool.Weapon {
             s.dynOnChargeStart = (function():Int {
         var owner2: en.Hero = this.owner;
         var owner3: en.Hero = this.owner;
-                startCoords[0] = new tool.FPoint((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 3, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5);
+                startCoords[0] = new tool.FPoint(owner2.getFootX() + this.owner.dir * 3, owner3.getCenterY());
                 if (this.onWorldAmmo != null && !this.onWorldAmmo.destroyed) {
-                var onWorldAmmo3: en.bu.WreckingBallHeroAmmo = this.onWorldAmmo;
-                var onWorldAmmo2: en.bu.WreckingBallHeroAmmo = this.onWorldAmmo;
-                startCoords[0] = new tool.FPoint((onWorldAmmo3.cx + onWorldAmmo3.xr) * 24.0, (onWorldAmmo2.cy + onWorldAmmo2.yr) * 24.0 - onWorldAmmo2.hei * 0.5);
+                startCoords[0] = new tool.FPoint(this.onWorldAmmo.getFootX(), this.onWorldAmmo.getCenterY());
                 this.onWorldAmmo.destroy();
                 } else if (this.chainedEntity != null && !this.chainedEntity.destroyed) {
-                    var chainedEntity = this.chainedEntity;
-                    var chainedEntity2 = this.chainedEntity;
-                startCoords[0] = new tool.FPoint((chainedEntity.cx + chainedEntity.xr) * 24.0, (chainedEntity2.cy + chainedEntity2.yr) * 24.0 - chainedEntity2.hei * 0.5);
+                startCoords[0] = new tool.FPoint(this.chainedEntity.getFootX(), this.chainedEntity.getCenterY());
                     startDx = this.chainedEntity.dx;
                     startDy = this.chainedEntity.dy;
                     this.chainedEntity.destroy();
@@ -125,7 +121,7 @@ class WreckingBall extends tool.Weapon {
         if (bullet4 == null) {
             dir = owner4.dir;
         } else {
-            var ownerX: Float = (owner4.cx + owner4.xr) * 24.0;
+            var ownerX: Float = owner4.getFootX();
             dir = ((bullet[0].cx + bullet[0].xr) * 24.0 < ownerX ? -1 : 1);
         }
         var dir3: Int = (dir >= 0 ? 1 : -1);
@@ -143,7 +139,7 @@ class WreckingBall extends tool.Weapon {
                     if (bullet2 == null) {
                         dir2 = owner3.dir;
                     } else {
-                        var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
+                        var ownerX: Float = owner3.getFootX();
                         dir2 = ((bullet[0].cx + bullet[0].xr) * 24.0 < ownerX ? -1 : 1);
                     }
                     owner2.dir = dir2;
@@ -154,10 +150,10 @@ class WreckingBall extends tool.Weapon {
                 var ratio = (r - 0.5) * 2.0; ratio *= ratio;
                         var x2: Float = startCoords[0].x;
                         var owner4: en.Hero = this.owner;
-                        var newX: Float = x2 + ((owner4.cx + owner4.xr) * 24.0 - x2) * ratio;
+                        var newX: Float = x2 + (owner4.getFootX() - x2) * ratio;
                         var y2: Float = startCoords[0].y;
                         var owner5: en.Hero = this.owner;
-                        var newY: Float = y2 + ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 - y2) * ratio;
+                        var newY: Float = y2 + (owner5.getCenterY() - y2) * ratio;
                         bullet[0].setPosFluid(newX, newY);
                     }
                 };
@@ -218,7 +214,7 @@ class WreckingBall extends tool.Weapon {
             if (chainedEntity.spr != null) {
                 return chainedEntity.spr.x;
             }
-            return (chainedEntity.cx + chainedEntity.xr) * 24.0;
+            return chainedEntity.getFootX();
         }
         return cast(this.get_ballX(), Float);
     }
@@ -229,7 +225,7 @@ class WreckingBall extends tool.Weapon {
             if (chainedEntity.spr != null) {
                 return chainedEntity.spr.y;
             }
-            return (chainedEntity.cy + chainedEntity.yr) * 24.0;
+            return chainedEntity.getFootY();
         }
         return cast(this.get_ballY(), Float);
     }
@@ -261,10 +257,8 @@ class WreckingBall extends tool.Weapon {
             bu.init();
             bu.onBulletHit = this.countSwingKills;
             var angle: Float = (this.owner.dir == 1 ? 0.0 : 3.14) - this.owner.dir * (cast(super.get_curSkillInf().props.angle, Float) * 0.017453292519943295);
-            var owner4: en.Hero = this.owner;
-            var x: Float = (owner4.cx + owner4.xr) * 24.0 + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
-            var owner5: en.Hero = this.owner;
-            var y: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
+            var x: Float = this.owner.getFootX() + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
+            var y: Float = this.owner.getCenterY() + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
             bu.tail = en.BulletTail.Line(16755200, 1.0, 2.0);
             bu.shootFromWeapon(this, true);
             bu.shootAtAngle(x, y, angle, cast(super.get_curSkillInf().props.speed, Float));
@@ -351,7 +345,7 @@ class WreckingBall extends tool.Weapon {
                         var owner: en.Hero;
                         owner = this.owner;
                         var propsBump2: Float = cast(propsBump, Float);
-                        var dir: Int = (e == null ? owner.dir : ((e.cx + e.xr) * 24.0 < (owner.cx + owner.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (e == null ? owner.dir : (e.getFootX() < owner.getFootX() ? -1 : 1));
                         e.bump(propsBump2 * dir * 0.5, 0.0, null);
                     }
                     e.setAffectS(8, cast(this.itemInf.props.duration, Float));
@@ -384,13 +378,11 @@ class WreckingBall extends tool.Weapon {
         this.owner._level.viewport.shakeS(0.3, cast(cinf.props.offsetY, Float) * 0.7, 0.3);
         var value: Float = this.owner.cx + this.owner.dir * cast(cinf.props.offsetX, Float);
         var targetCX: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-        var owner2: en.Hero = this.owner;
-        var targetPX: Float = (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * cast(cinf.props.offsetX, Float) * 24.0;
+        var targetPX: Float = this.owner.getFootX() + this.owner.dir * cast(cinf.props.offsetX, Float) * 24.0;
         if (this.owner.isOnGround()) {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
-                var owner4: en.Hero = this.owner;
-                this.owner._level.fx.groundStones(targetPX, (owner4.cy + owner4.yr) * 24.0, null, 0.9);
+                this.owner._level.fx.groundStones(targetPX, this.owner.getFootY(), null, 0.9);
             }
             this.owner.cancelVelocities();
         }

@@ -36,7 +36,7 @@ class CollectorPanelNpc extends en.inter.Npc {
             }
             if (roomAt == roomAt2 && !e.broken) {
                 if (wantOpen && e._closed) {
-                    var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                     e.open(dir, null, null);
                     break;
                 }

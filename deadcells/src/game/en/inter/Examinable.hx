@@ -70,8 +70,8 @@ class Examinable extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var icon2: HSprite = this.icon;
-        icon2.x = (this.cx + this.xr) * 24.0;
-        icon2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        icon2.x = this.getFootX();
+        icon2.y = this.getCenterY();
         this.icon.set_visible(this.visible && !this._level.game.hasCinematic());
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero.focused != null && this == gameHero.focused && !this.cd.has("autoUse") && !this.cd.has("noTip")) {

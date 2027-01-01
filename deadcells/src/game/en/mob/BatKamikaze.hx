@@ -151,7 +151,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 tool.atk.AttackUtils.createFromMobAndHit(source, inf.power, null, entity);
             }
         }
-        source._level.fx.deflagration((source.cx + source.xr) * 24.0, (source.cy + source.yr) * 24.0 - source.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 16719904, 5687704);
+        source._level.fx.deflagration(source.getFootX(), source.getCenterY(), cast(inf.props.distance, Float) * 24.0, 16719904, 5687704);
     }
 
     public override function initGfx(): Void {
@@ -175,8 +175,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         atk.canUse = function(): Bool {
         var tx: Float = this.get_tx();
         var ty: Float = this.get_ty();
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         return Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 36.0;
     };
         atk.dynOnChargeStart = () -> {
@@ -223,11 +223,11 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function behaviourAi(): Void {

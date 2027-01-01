@@ -34,8 +34,7 @@ class ThrowingSpearWeapon extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onOutOfAmmoTry(): Void {
@@ -61,7 +60,7 @@ class ThrowingSpearWeapon extends tool.Weapon {
         var txr = targetAmmo.xr;
         var tcy = targetAmmo.cy;
         var owner3: en.Hero = this.owner;
-        var dirToAmmo = (targetAmmo == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (targetAmmo.cx + targetAmmo.xr) * 24.0 ? -1 : 1));
+        var dirToAmmo = (targetAmmo == null ? owner3.dir : (owner3.getFootX() > targetAmmo.getFootX() ? -1 : 1));
         var levelMap: LevelMap = this.owner._level.map;
         if ((levelMap.hasColl(tcx, tcy))) {
             var levelMap: LevelMap = this.owner._level.map;
@@ -87,11 +86,9 @@ class ThrowingSpearWeapon extends tool.Weapon {
         {
             var owner4: en.Hero = this.owner;
             var owner2: en.Hero = this.owner;
-            owner4.dir = targetAmmo == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (targetAmmo.cx + targetAmmo.xr) * 24.0 ? -1 : 1);
+            owner4.dir = targetAmmo == null ? owner2.dir : (owner2.getFootX() > targetAmmo.getFootX() ? -1 : 1);
         }
-        var owner5: en.Hero = this.owner;
-        var owner6: en.Hero = this.owner;
-        this.owner._level.fx.entityTeleport((owner5.cx + owner5.xr) * 24.0, (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5, (tcx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5, cast(this.itemInf.props.color, Int), false, true, true);
+        this.owner._level.fx.entityTeleport(this.owner.getFootX(), this.owner.getCenterY(), (tcx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5, cast(this.itemInf.props.color, Int), false, true, true);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_throwingspear_tp, null, null, null);
         var viewport: Viewport = this.owner._level.viewport;
         var cd2: Pkg_libs_Cooldown = viewport.cd;

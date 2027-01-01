@@ -252,8 +252,8 @@ class HeavyBow extends tool.weap.BaseBow {
             if (attachedEntity2 == null) {
                 return;
             }
-            var targetX: Float = (b.cx + b.xr) * 24.0;
-            var targetY: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5 + attachedEntity.hei * 0.5;
+            var targetX: Float = b.getFootX();
+            var targetY: Float = b.getCenterY() + attachedEntity.hei * 0.5;
             var cx: Int = Std.int(targetX / 24.0);
             var cy: Int = Std.int(targetY / 24.0);
             var levelMap: LevelMap = this.owner._level.map;
@@ -306,7 +306,7 @@ class HeavyBow extends tool.weap.BaseBow {
         this.owner._level.viewport.bumpDir(bullet.dir, 1.2);
         this.owner._level.viewport.shakeS(0.2, 0.4, 0.3);
         this.owner._level.lAudio.playEventOn(this.touchGroundSfx, target, 1.0, 1.0, null);
-        this.owner._level.fx.groundStones((target.cx + target.xr) * 24.0, (target.cy + target.yr) * 24.0 - target.hei * 0.5, null, 0.9);
+        this.owner._level.fx.groundStones(target.getFootX(), target.getCenterY(), null, 0.9);
     }
 
     public override function get_shootX(): Float {

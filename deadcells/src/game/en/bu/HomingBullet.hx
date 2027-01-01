@@ -28,7 +28,7 @@ class HomingBullet extends en.Bullet {
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
         var target: Entity = this.target;
-        var targetAng: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        var targetAng: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.getCenterY(), target.getFootX() - this.getFootX()));
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
         var negPi: Float = -Math.PI;
         var pi: Float = Math.PI;

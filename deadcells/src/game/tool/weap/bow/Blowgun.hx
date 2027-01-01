@@ -79,7 +79,7 @@ class Blowgun extends tool.Weapon {
             }
             var arg0Owner: en.Hero = this.owner;
             var dir: Int = arg0Owner.dir;
-            var dir3: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (e == null ? arg0Owner.dir : (e.getFootX() < arg0Owner.getFootX() ? -1 : 1));
             return dir != dir3;
         });
         th.filterByDistance(rcase * 2.0, null, null);
@@ -99,7 +99,7 @@ class Blowgun extends tool.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            ang = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
+            ang = (t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.get_shootY(), t.getFootX() - owner3.get_shootX()));
         }
         var owner4: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);

@@ -254,16 +254,16 @@ class ATStatue extends Entity {
     public function release(): Void {
         this.isReleased = true;
         this._level.cm.create({
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_enmpop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
-            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_enmpop, this.getFootX(), this.getFootY(), null, null, null);
+            this._level.fx.lightningBolt(this.getFootX(), this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, this.getFootX(), this.getFootY() - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             100;
-            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            this._level.fx.lightningBolt(this.getFootX(), this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, this.getFootX(), this.getFootY() - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             100;
-            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            this._level.fx.lightningBolt(this.getFootX(), this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, this.getFootX(), this.getFootY() - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             100;
             200;
             this._level.viewport.shakeS(0.0, 0.5, 0.3);
-            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
+            this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), null);
             this.tw.createMs(this.sprAlpha, 0.0, 200.0);
             @:step {
                 this.isReleased = true;

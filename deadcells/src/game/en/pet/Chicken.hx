@@ -20,19 +20,19 @@ class Chicken extends en.Pet {
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
-        this.tx = (this.cx + this.xr) * 24.0;
-        this.ty = (this.cy + this.yr) * 24.0;
+        this.tx = this.getFootX();
+        this.ty = this.getFootY();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
         this.stopFlight();
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function initGfx(): Void {
@@ -145,7 +145,7 @@ class Chicken extends en.Pet {
         var shootAng: Float = 0.0;
         this.shoot.dynOnChargeStart = () -> {
         var target: Entity = this.target;
-        var ang: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - this.get_shootY(), (target.cx + target.xr) * 24.0 - this.get_shootX()));
+        var ang: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.get_shootY(), target.getFootX() - this.get_shootX()));
         shootAng = ang;
         return;
     };
@@ -889,9 +889,9 @@ class Chicken extends en.Pet {
         super.depop();
         var parent = this.parent;
         this._level.fx.frostExplosion(
-            (this.cx + this.xr) * 24.0,
-            (this.cy + this.yr) * 24.0 - this.hei * 0.5,
-            -(parent == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent.cx + parent.xr) * 24.0 ? -1 : 1)),
+            this.getFootX(),
+            this.getCenterY(),
+            -(parent == null ? this.dir : (this.getFootX() > parent.getFootX() ? -1 : 1)),
             24.0, this.color);
     }
 
@@ -913,17 +913,13 @@ class Chicken extends en.Pet {
         this.startFlight();
         super.disableAllPhysics();
         if (this.target == null) {
-            var parent3: Entity = this.parent;
-            this.tx = (parent3.cx + parent3.xr) * 24.0 + this.parent.dir * 24 * 5;
-            var parent4: Entity = this.parent;
-            this.ty = (parent4.cy + parent4.yr) * 24.0;
+            this.tx = this.parent.getFootX() + this.parent.dir * 24 * 5;
+            this.ty = this.parent.getFootY();
         } else {
-            var target2: Entity = this.target;
-            this.tx = (target2.cx + target2.xr) * 24.0;
-            var target3: Entity = this.target;
-            this.ty = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
+            this.tx = this.target.getFootX();
+            this.ty = this.target.getCenterY();
         }
-        var a: Float = 3.14 + Math.atan2(this.ty - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), this.tx - (this.cx + this.xr) * 24.0);
+        var a: Float = 3.14 + Math.atan2(this.ty - this.getCenterY(), this.tx - this.getFootX());
         super.bump(Math.cos(a) * 0.4, Math.sin(a) * 0.4 - 0.3, null);
         var fx2: Fx = this._level.fx;
         var tx2: Float = this.tx;
@@ -945,7 +941,7 @@ class Chicken extends en.Pet {
 
     public override function onHeroTeleport(): Void {
         super.onHeroTeleport();
-        this.goto((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this.goto(this.getFootX(), this.getCenterY());
     }
 
     public override function initTarget(): Void {
@@ -1075,8 +1071,8 @@ class Chicken extends en.Pet {
         if (this.cd.has("charging")) {
             var tx2: Float = this.tx;
             var ty: Float = this.ty;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             if (Math.sqrt((xPx - tx2) * (xPx - tx2) + (centerY - ty) * (centerY - ty)) <= 30.0) {
                 if (this._baseInfCache == null) {
                     var item3: tool.InventItem = this.item;
@@ -1119,7 +1115,7 @@ class Chicken extends en.Pet {
                     itemData = this._baseInfCache;
                 }
                 var r: Null<Float> = itemData.props.range;
-                this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(r, Float), 16777088, 16016139);
+                this._level.fx.deflagration(this.getFootX(), this.getCenterY(), 24.0 * cast(r, Float), 16777088, 16016139);
                 this._level.fx.flashMask(2451930, 0.2, 0.4);
                 var parent2: Entity = this.parent;
                 var e: tool.Team.TeamIterator;
@@ -1222,7 +1218,7 @@ class Chicken extends en.Pet {
                 this._level.viewport.shakeS(0.4, 0.4, 1.0);
                 super.destroy();
             }
-            a1 = Math.atan2(this.ty - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), this.tx - (this.cx + this.xr) * 24.0);
+            a1 = Math.atan2(this.ty - this.getCenterY(), this.tx - this.getFootX());
             var dx2: Float = (this : Chicken).dx;
             var cosVal: Float = Math.cos(a1);
             if (this._baseInfCache == null) {
@@ -1389,12 +1385,9 @@ class Chicken extends en.Pet {
         if (!super.aiLocked()) {
             if (this.cd.has("flying")) {
                 if (this.target != null) {
-                    var parent6: Entity = this.parent;
-                    var target4: Entity = this.target;
-                    var value18: Float = (parent6.cx + parent6.xr) * 24.0 + (target4.cx + target4.xr) * 24.0;
+                    var value18: Float = this.parent.getFootX() + this.target.getFootX();
                     var ty: Float = 0.4 + Math.random() * 0.19999999999999996;
-                    var target5: Entity = this.target;
-                    this.goto(value18 * ty, (target5.cy + target5.yr) * 24.0 - (2.5 + Math.random() * 0.5) * 24.0);
+                    this.goto(value18 * ty, this.target.getFootY() - (2.5 + Math.random() * 0.5) * 24.0);
                 } else {
                     var bpf: Platform = this.getBeneathPf();
                     var parent7: Entity = this.parent;
@@ -1432,25 +1425,23 @@ class Chicken extends en.Pet {
                         if (!flag40) {
                             this.dx *= 0.3;
                             this.dy *= 0.3;
-                            if ((this.cy + this.yr) * 24.0 < this.ty) {
+                            if (this.getFootY() < this.ty) {
                                 super.bump(0.0, -(0.06 + Math.random() * 0.06), null);
                             } else {
                                 super.bump(0.0, 0.06 + Math.random() * 0.06, null);
                             }
-                            var parent8: Entity = this.parent;
-                            var x: Float = (parent8.cx + parent8.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
-                            var parent9: Entity = this.parent;
-                            this.goto(x, (parent9.cy + parent9.yr) * 24.0 - 48.0);
+                            var x: Float = this.parent.getFootX() + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
+                            this.goto(x, this.parent.getFootY() - 48.0);
                         }
                     }
                 }
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var ty: Float = (this.cy + this.yr) * 24.0;
+                var xPx: Float = this.getFootX();
+                var ty: Float = this.getFootY();
                 var tx: Float = this.tx;
                 var ty2: Float = this.ty;
                 var d: Float = Math.sqrt((xPx - tx) * (xPx - tx) + (ty - ty2) * (ty - ty2));
                 if (d > 5.0) {
-                    a1 = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
+                    a1 = Math.atan2(this.ty - this.getFootY(), this.tx - this.getFootX());
                     var dx3: Float = (this : Chicken).dx;
                     var cosVal: Float = Math.cos(a1);
                     if (this.cd != null && this.cd.has("buffed")) {
@@ -1820,8 +1811,7 @@ class Chicken extends en.Pet {
                 }
             } else {
                 if (this.target == null) {
-                    var parent10: Entity = this.parent;
-                    this.tx = (parent10.cx + parent10.xr) * 24.0;
+                    this.tx = this.parent.getFootX();
                 } else {
                     if (this.target.get_pf() == this.getBeneathPf()) {
                         var target6: Entity = this.target;
@@ -1843,8 +1833,7 @@ class Chicken extends en.Pet {
                         if (value25 <= 5.0) {
                             this.startFlight();
                         } else {
-                            var target7: Entity = this.target;
-                            this.tx = (target7.cx + target7.xr) * 24.0;
+                            this.tx = this.target.getFootX();
                         }
                     } else {
                         this.startFlight();
@@ -1854,7 +1843,7 @@ class Chicken extends en.Pet {
                     this.startFlight();
                 }
                 if (this.isOnGround()) {
-                    var value28: Float = this.tx - (this.cx + this.xr) * 24.0;
+                    var value28: Float = this.tx - this.getFootX();
                     if ((value28 < 0.0 ? -value28 : value28) > 66.0) {
                         if (this.cd != null && this.cd.has("buffed")) {
                             if (this._buffedInfCache != null) {
@@ -2034,7 +2023,7 @@ class Chicken extends en.Pet {
                                 buffedInfCache3 = this._baseInfCache;
                             }
                         }
-                        super.bump(cast(buffedInfCache3.props.bump, Float) * (0.9 + Math.random() * 0.20000000000000007) * ((this.cx + this.xr) * 24.0 < this.tx ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
+                        super.bump(cast(buffedInfCache3.props.bump, Float) * (0.9 + Math.random() * 0.20000000000000007) * (this.getFootX() < this.tx ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
                     } else {
                         this.dx *= 0.6;
                     }
@@ -2046,10 +2035,10 @@ class Chicken extends en.Pet {
                 if (target8 == null) {
                     dir = this.dir;
                 } else {
-                    dir = ((target8.cx + target8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    dir = (target8.getFootX() < this.getFootX() ? -1 : 1);
                 }
             } else {
-                dir = ((this.cx + this.xr) * 24.0 + 5.0 < this.tx ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
+                dir = (this.getFootX() + 5.0 < this.tx ? 1 : (this.tx < this.getFootX() - 5.0 ? -1 : 0));
             }
             this.delayedDir(dir);
             var tr1_var361_2: Bool;

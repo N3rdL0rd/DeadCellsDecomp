@@ -49,10 +49,10 @@ class ComboMultDrop extends en.Loot {
         this._level.fx.pickUpUpgrade(h, this.col, null);
         h.setHeadMode(tool.HeadMode.Electric(this.col, this.col), 0.5, null);
         this._level.fx.flashMask(this.col, 0.2);
-        FlashLight.create(this._level, (h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, this.col, 192.0, cast 2, cast 2, null);
+        FlashLight.create(this._level, h.getFootX(), h.getCenterY(), this.col, 192.0, cast 2, cast 2, null);
         this._level.fx.heroHeadPopFinal(h, this.col, null, null);
         this._level.viewport.shakeS(0.2, 0.8, 1.0);
-        this._level.fx.dispShockWave((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 10.0, null, null);
+        this._level.fx.dispShockWave(h.getFootX(), h.getCenterY(), 10.0, null, null);
         new ScoreTip(h, null, null, true);
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_pickbonus, null);
     }
@@ -68,11 +68,11 @@ class ComboMultDrop extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         var icon: Icon = this.icon;
-        icon.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-        icon.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+        icon.x = this.spr != null ? this.spr.x : this.getFootX();
+        icon.y = this.spr != null ? this.spr.y : this.getFootY();
         if (this.isOnGround() && !this.cd.hasSetS("shine", 0.1, false) && this.visible) {
             var fx: Fx = this._level.fx;
-            fx.blueprintShine(this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 10.0, this.col);
+            fx.blueprintShine(this.spr != null ? this.spr.x : this.getFootX(), (this.spr != null ? this.spr.y : this.getFootY()) - 10.0, this.col);
         }
     }
 

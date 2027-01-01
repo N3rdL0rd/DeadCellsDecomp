@@ -151,14 +151,14 @@ class TriggeredDoor extends en.inter.Door {
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
         super.onDistantTrigger(trigger, by);
         if (this._closed) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron1, this.getFootX(), this.getFootY(), null, null, null);
             var dx: Float = by.cx + by.xr - (this.cx + this.xr);
             var byCenterY: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
             if (Math.sqrt(dx * dx + byCenterY * byCenterY) >= 6.0 && !this.cd.hasSetS("notif", 99999.0, false)) {
                 var e: Pointer = new Pointer(this, Lang.t._("Porte ouverte"), 12.0, 7308211);
                 e.killOnReach = true;
             }
-            super.openFast(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), null);
+            super.openFast((this.getFootX() < by.getFootX() ? -1 : 1), null);
             if (Std.is(trigger, en.inter.PressurePlate) && !(cast trigger : en.inter.PressurePlate).multiUse) {
                 super.applyPermanentlyOpen();
             }

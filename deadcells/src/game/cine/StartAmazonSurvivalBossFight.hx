@@ -43,9 +43,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.cd.setF("deactivated", 99999.0 * this.servante.cd.baseFps, false);
         this.servante.interruptSkills();
         this.servante.setPosCase((hero.getRoom().x + spot.cx), hero.getRoom().y + spot.cy, null, null);
-        var servante9: en.mob.AmazonSurvival = this.servante;
-        var servante4: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.fx.smokeBomb((servante9.cx + servante9.xr) * 24.0, (servante4.cy + servante4.yr) * 24.0 - servante4.hei * 0.5, 72.0, 16777215, null, null);
+        pr.Game.ME.curLevel.fx.smokeBomb(this.servante.getFootX(), this.servante.getCenterY(), 72.0, 16777215, null, null);
         this.servante.cd.unset("tpAway");
         this.servante.cd.unset("tpAwayFromHero");
         this.servante.cd.unset("noChaseTpAway");
@@ -123,17 +121,15 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                 @:step {
                     var arg0Servante: en.mob.AmazonSurvival = this.servante;
                     var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-                    pr.Game.ME.curLevel.fx.dust_effect((arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5 - 15.0, 1.0, 12299659);
+                    pr.Game.ME.curLevel.fx.dust_effect(arg0Servante.getFootX(), arg0Servante2.getCenterY() - 15.0, 1.0, 12299659);
                 };
                 @:step {
-                    var servante2: en.mob.AmazonSurvival = this.servante;
-                    var servante3: en.mob.AmazonSurvival = this.servante;
-                    pr.Game.ME.curLevel.fx.entityTeleport(((servante2.cx + servante2.xr) * 24.0 : Float), ((servante3.cy + servante3.yr) * 24.0 - servante3.hei * 0.5 : Float), (hero.getRoom().x + tpSpot.cx * 24), (hero.getRoom().y + tpSpot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
+                    pr.Game.ME.curLevel.fx.entityTeleport((this.servante.getFootX() : Float), (this.servante.getCenterY() : Float), (hero.getRoom().x + tpSpot.cx * 24), (hero.getRoom().y + tpSpot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
                 };
                 @:step {
                     var arg0Servante: en.mob.AmazonSurvival = this.servante;
                     var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-                    pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
+                    pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, arg0Servante.getFootX(), arg0Servante2.getCenterY(), null, null, null);
                 };
                 750;
             });
@@ -157,17 +153,17 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             @:step {
                 var arg0Servante: en.mob.AmazonSurvival = this.servante;
                 var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-                pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
+                pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, arg0Servante.getFootX(), arg0Servante2.getCenterY(), null, null, null);
             };
             @:step {
                 var arg0Servante: en.mob.AmazonSurvival = this.servante;
                 var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-                pr.Game.ME.curLevel.fx.radiusExplosion((arg0Servante.cx + arg0Servante.xr) * 24.0 + 60.0 * this.servante.dir, (arg0Servante2.cy + arg0Servante2.yr) * 24.0, 3.5, 16776960, 0.7);
+                pr.Game.ME.curLevel.fx.radiusExplosion(arg0Servante.getFootX() + 60.0 * this.servante.dir, arg0Servante2.getFootY(), 3.5, 16776960, 0.7);
             };
             @:step {
                 var arg0Servante: en.mob.AmazonSurvival = this.servante;
                 var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-                pr.Game.ME.curLevel.fx.dispLine((arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, (this.servante.dir == 1 ? 0.85 : 2.29), 96.0);
+                pr.Game.ME.curLevel.fx.dispLine(arg0Servante.getFootX(), arg0Servante2.getCenterY(), (this.servante.dir == 1 ? 0.85 : 2.29), 96.0);
             };
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
             450;

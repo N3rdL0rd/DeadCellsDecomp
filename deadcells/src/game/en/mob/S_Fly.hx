@@ -30,7 +30,7 @@ class S_Fly extends en.Mob {
         this.wander = new tool.FPoint(0.0, 0.0);
         this.side = 0;
         this.scale = 0.75 + Math.random() * 0.25;
-        this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this.attach = new tool.FPoint(this.getFootX(), this.getCenterY());
     }
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_Fly {
@@ -74,7 +74,7 @@ class S_Fly extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 25, this.getCenterY(), this.dir, 0.35);
         var anim: AnimManager = this.spr.get_anim();
         anim.play("atk", null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -100,7 +100,7 @@ class S_Fly extends en.Mob {
         cd2.setS("fleeing", (1.2 + Math.random() * 1.0000000000000002), false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
-        var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+        var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2(aTarget.getCenterY() - this.getCenterY(), aTarget.getFootX() - this.getFootX())) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         var s: Float = 0.35 + Math.random() * 0.15000000000000002;
         super.bump(Math.cos(a) * s, Math.sin(a) * s, null);
 }
@@ -173,7 +173,7 @@ class S_Fly extends en.Mob {
                 }
             }
             this._level.fx.batWakeUp(this);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_bat_trigger, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_bat_trigger, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -223,26 +223,22 @@ class S_Fly extends en.Mob {
                     this.side = Std.random(2) * 2 - 1;
                 }
                 super.get_mvFly().speed = super.getMoveSpeedMul();
-                var aTarget4: Entity = this.aTarget;
-                var aTarget2: Entity = this.aTarget;
-                this.move.gotoPixel((aTarget4.cx + aTarget4.xr) * 24.0 + this.side * 25, (aTarget2.cy + aTarget2.yr) * 24.0 - (20.0 + Math.random() * 10.0));
+                this.move.gotoPixel(this.aTarget.getFootX() + this.side * 25, this.aTarget.getFootY() - (20.0 + Math.random() * 10.0));
             }
             if (this.cd.has("fleeing")) {
                 var aTarget5: Entity = this.aTarget;
-                var a: Float = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                var a: Float = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2(aTarget5.getCenterY() - this.getCenterY(), aTarget5.getFootX() - this.getFootX())) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                 var d: Float = (4.0 + Math.random() * 3.0) * 24.0;
                 var moveSpeedMul: Float = super.getMoveSpeedMul();
                 super.get_mvFly().speed = 0.7 * moveSpeedMul;
                 var move: tool.AutoMove;
                 move = this.move;
-                var aTarget6: Entity = this.aTarget;
-                var offsetX: Float = (aTarget6.cx + aTarget6.xr) * 24.0 + Math.cos(a) * d;
-                var aTarget3: Entity = this.aTarget;
-                move.gotoPixel(offsetX, (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 + Math.sin(a) * d);
+                var offsetX: Float = this.aTarget.getFootX() + Math.cos(a) * d;
+                move.gotoPixel(offsetX, this.aTarget.getCenterY() + Math.sin(a) * d);
             }
         } else {
             if (this.attach == null) {
-                this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                this.attach = new tool.FPoint(this.getFootX(), this.getCenterY());
                 this.cd.unset("wander");
             }
             if (!this.cd.has("wander")) {
@@ -259,7 +255,7 @@ class S_Fly extends en.Mob {
                 y = this.attach.y + Math.sin(a) * d;
                 wander.x = x;
                 wander.y = y;
-                super.setDirDelayed(((this.cx + this.xr) * 24.0 < this.wander.x ? 1 : -1));
+                super.setDirDelayed((this.getFootX() < this.wander.x ? 1 : -1));
             }
             var moveSpeedMul2: Float = super.getMoveSpeedMul();
             super.get_mvFly().speed = 0.3 * moveSpeedMul2;
@@ -292,15 +288,15 @@ class S_Fly extends en.Mob {
                 if (e == null) {
                     d = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     d = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 var r: Int = flyRadius * 2;
                 if (r * r >= d) {
-                    var a: Float = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var a: Float = Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX());
                     var base: Float = 0.04 * (r - Math.sqrt(d)) / 24.0;
                     this.dx -= Math.cos(a) * base * 0.5;
                     e.dx += Math.cos(a) * base * 0.5;

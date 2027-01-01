@@ -97,7 +97,7 @@ class BossRushNPC extends en.inter.Npc {
         }
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush != null && pr.Game.ME.bossRush.isOver()) {
             this.spr.get_anim().play("mentorVictory", null, null).setSpeed(0.35);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.mentor_sword_anim, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.mentor_sword_anim, this.getFootX(), this.getFootY(), null, null, null);
             this.talkBossRushFinish();
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = 99999.0 * this.cd.baseFps;
@@ -242,7 +242,7 @@ class BossRushNPC extends en.inter.Npc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             var tooFar: Bool;
             if (dir != this.dir) {
                 var dx: Float = this._level.game.hero.cx - this.cx;

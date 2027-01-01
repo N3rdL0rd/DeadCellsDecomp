@@ -83,32 +83,32 @@ class CellShrine extends en.Interactive {
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.2;
         e.colorize(969457);
-        e.x = (this.cx + this.xr) * 24.0;
-        e.y = (this.cy + this.yr) * 24.0 - 23.0;
+        e.x = this.getFootX();
+        e.y = this.getFootY() - 23.0;
         this.glows.push(e);
         var e1: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1, __dcNs, __dcNp);
         this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
         e1.blendMode = h2d.BlendMode.Add;
         e1.alpha = 0.2;
         e1.colorize(969457);
-        e1.x = (this.cx + this.xr) * 24.0;
-        e1.y = (this.cy + this.yr) * 24.0 - 23.0;
+        e1.x = this.getFootX();
+        e1.y = this.getFootY() - 23.0;
         this.glows.push(e1);
         var e11: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1, __dcNs, __dcNp);
         this._level.scroller.addChildAt(e11, Const.DP_ROOM_MAIN);
         e11.blendMode = h2d.BlendMode.Add;
         e11.alpha = 0.2;
         e11.colorize(969457);
-        e11.x = (this.cx + this.xr) * 24.0;
-        e11.y = (this.cy + this.yr) * 24.0 - 23.0;
+        e11.x = this.getFootX();
+        e11.y = this.getFootY() - 23.0;
         this.glows.push(e11);
         e = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1, __dcNs, __dcNp);
         this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.2;
         e.colorize(969457);
-        e.x = (this.cx + this.xr) * 24.0;
-        e.y = (this.cy + this.yr) * 24.0 - 23.0;
+        e.x = this.getFootX();
+        e.y = this.getFootY() - 23.0;
         this.glows.push(e);
         super.setPermanentLightTip(Lang.t.untranslated(this.cells), Text.COLORS.get("CE"), Direction.Up);
     }
@@ -200,7 +200,7 @@ class CellShrine extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        this._level.fx.brokenGlass((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.brokenGlass(this.getFootX(), this.getCenterY());
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_scroll_breakglass, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("spout", 0.4 * this.cd.baseFps, false);
@@ -238,10 +238,10 @@ class CellShrine extends en.Interactive {
             var off: Float;
             off = this.cellIcons[i].off;
             var r: Float = off * 2.0 + pr.Game.ME.ftime * (0.06 + 0.06 * off);
-            var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
             var cosVal: Float = Math.cos(r);
             e.x = value + cosVal * 5.0;
-            e.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 33.599999999999994 - 16.799999999999997 * i / this.cellIcons.length;
+            e.y = (this.spr != null ? this.spr.y : this.getFootY()) - 33.599999999999994 - 16.799999999999997 * i / this.cellIcons.length;
             var scaleX: Float = (0.3 + 0.3 * off) * (0.8 + 0.2 * Math.sin(r));
             e.scaleX = scaleX;
             e.scaleY = scaleX;

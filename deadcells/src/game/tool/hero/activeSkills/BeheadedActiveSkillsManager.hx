@@ -140,9 +140,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     var colEarly: Int = 65792 * Math.round(255.0 * ratio);
                     var colLate: Int = Math.round(255.0 * (1.0 - ratio));
                     var col: Int = colEarly | colLate;
-                    var hero3: en.Hero = this.hero;
-                    var hero2: en.Hero = this.hero;
-                    this.hero._level.fx.timeKeeperDash((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, 72.0, dashDir, 1.0, col);
+                    this.hero._level.fx.timeKeeperDash(this.hero.getFootX(), this.hero.getCenterY(), 72.0, dashDir, 1.0, col);
                 }
             }
         }
@@ -396,7 +394,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     }
                 }
                 if (g.explodeSound != null) {
-                    g._level.lAudio.playEventAt(g.explodeSound, (g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, null, null, null);
+                    g._level.lAudio.playEventAt(g.explodeSound, g.getFootX(), g.getCenterY(), null, null, null);
                 }
                 g.destroy();
             }
@@ -458,7 +456,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             if (text2 == null) {
                 e = en.Active.create(this.hero, g, i);
                 this.activeSkills[id].registerEntity(e, true);
-                this.hero._level.fx.activeDeployed((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, 11510906);
+                this.hero._level.fx.activeDeployed(e.getFootX(), e.getFootY(), 11510906);
             } else {
                 var e2: en.inter.DarknessRemover;
                 var door: en.inter.door.EtheralDoor;
@@ -479,14 +477,14 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         e2 = new en.inter.DarknessRemover(this.hero._level, g.cx, g.cy, inf.props.range, perma);
                         e2.init();
                         e2.turnOn();
-                        this.hero._level.fx.activeDeployed((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0, 16777088);
+                        this.hero._level.fx.activeDeployed(e2.getFootX(), e2.getFootY(), 16777088);
                     case "Decoy":
                         (new en.mob.Decoy(this.hero, g, i)).init();
                     case "PortableDoor":
                         door = new en.inter.door.EtheralDoor(this.hero._level, g.cx, g.cy, 0.5, i);
                         door.init();
                         this.hero._level.needReparsePlatforms(new tool.CPoint(door.cx, door.cy));
-                        this.hero._level.fx.activeDeployed((door.cx + door.xr) * 24.0, (door.cy + door.yr) * 24.0, 12407783);
+                        this.hero._level.fx.activeDeployed(door.getFootX(), door.getFootY(), 12407783);
                     case "RootTrap":
                         var idx = 0;
                         var propCount = infos.props.count;
@@ -498,14 +496,14 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                                 continue;
                             }
                             e = en.Active.create(this.hero, g, i);
-                            e.setPosPixel(tx * 24.0, (e.cy + e.yr) * 24.0 - 1.0);
+                            e.setPosPixel(tx * 24.0, e.getFootY() - 1.0);
                             this.activeSkills[id].registerEntity(e);
-                            this.hero._level.fx.activeDeployed((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, 11510906);
+                            this.hero._level.fx.activeDeployed(e.getFootX(), e.getFootY(), 11510906);
                         }
                     default:
                         e = en.Active.create(this.hero, g, i);
                         this.activeSkills[id].registerEntity(e, true);
-                        this.hero._level.fx.activeDeployed((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, 11510906);
+                        this.hero._level.fx.activeDeployed(e.getFootX(), e.getFootY(), 11510906);
                 }
             }
             g.destroy();
@@ -843,42 +841,32 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var kindId3: String = "CollectorSpin";
         if (kindId == "CollectorSpin" && this.hero._level != null && this.hero._level.getRunningPowers(pow.CollectorSpin, this.hero, i, cast this.__atkRunningPowers).length > 0) {
             if (this.hero.cells <= pow.CollectorSpin.getCellsNeeded()) {
-                var hero3: en.Hero = this.hero;
-                var hero2: en.Hero = this.hero;
-                this.hero._level.fx.refusal((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, null);
+                this.hero._level.fx.refusal(this.hero.getFootX(), this.hero.getCenterY(), null);
                 return false;
             }
         }
         kindId3 = i.getKindId();
         var kindId4: String = "ExtraHeal";
         if (kindId3 == "ExtraHeal" && this.hero._level != null && this.hero._level.getRunningPowers(pow.ExtraHeal, this.hero, i, cast this.__atkRunningPowers).length > 0) {
-            var hero4: en.Hero = this.hero;
-            var hero5: en.Hero = this.hero;
-            this.hero._level.fx.refusal((hero4.cx + hero4.xr) * 24.0, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, null);
+            this.hero._level.fx.refusal(this.hero.getFootX(), this.hero.getCenterY(), null);
             return false;
         }
         kindId4 = i.getKindId();
         var kindId5: String = "LeechBuff";
         if (kindId4 == "LeechBuff" && this.hero.life == 1) {
-            var hero6: en.Hero = this.hero;
-            var hero7: en.Hero = this.hero;
-            this.hero._level.fx.refusal((hero6.cx + hero6.xr) * 24.0, (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5, null);
+            this.hero._level.fx.refusal(this.hero.getFootX(), this.hero.getCenterY(), null);
             return false;
         }
         kindId5 = i.getKindId();
         var kindId6: String = "GardenerSickles";
         if (kindId5 == "GardenerSickles" && this.hero._level != null && this.hero._level.getRunningPowers(pow.GardenerSicklesPower, this.hero, i, cast this.__atkRunningPowers).length > 0) {
-            var hero8: en.Hero = this.hero;
-            var hero9: en.Hero = this.hero;
-            this.hero._level.fx.refusal((hero8.cx + hero8.xr) * 24.0, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, null);
+            this.hero._level.fx.refusal(this.hero.getFootX(), this.hero.getCenterY(), null);
             return false;
         }
         kindId6 = i.getKindId();
         var text2: String = "DamageAura";
         if (kindId6 == "DamageAura" && this.hero._level != null && this.hero._level.getRunningPowers(pow.DamageAura, this.hero, i, cast this.__atkRunningPowers).length > 0) {
-            var hero10: en.Hero = this.hero;
-            var hero11: en.Hero = this.hero;
-            this.hero._level.fx.refusal((hero10.cx + hero10.xr) * 24.0, (hero11.cy + hero11.yr) * 24.0 - hero11.hei * 0.5, null);
+            this.hero._level.fx.refusal(this.hero.getFootX(), this.hero.getCenterY(), null);
             return false;
         }
         if (i.getKindId() == "BouncingStone" && this.hero._level != null && this.hero._level.getRunningPowers(pow.BouncingStone, this.hero, i, cast this.__atkRunningPowers).length > 0) {

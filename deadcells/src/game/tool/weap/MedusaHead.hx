@@ -21,22 +21,19 @@ class MedusaHead extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner2: en.Hero = this.owner;
-        var curX: Float = (owner2.cx + owner2.xr) * 24.0 + cast(this.itemInf.props.offsetX, Float) * this.owner.dir;
+        var curX: Float = this.owner.getFootX() + cast(this.itemInf.props.offsetX, Float) * this.owner.dir;
         var owner4: en.Hero = this.owner;
         var levelMap: LevelMap = owner4.getLevelMap();
         var cx: Int = Std.int(curX * 0.041666666666666664);
         var cy: Int = Std.int(this.get_shootY() * 0.041666666666666664);
         if (levelMap.hasColl(cx, cy)) {
-            var owner3: en.Hero = this.owner;
-            curX = (owner3.cx + owner3.xr) * 24.0;
+            curX = this.owner.getFootX();
         }
         return curX;
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 + cast(this.itemInf.props.offsetY, Float);
+        return this.owner.getFootY() + cast(this.itemInf.props.offsetY, Float);
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
@@ -53,7 +50,7 @@ class MedusaHead extends tool.Weapon {
         }
         e.bump(b2.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
         e.setAffectS(46, cast(this.get_curSkillInf().props.duration, Float));
-        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_MedusaHead_Petrification, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_MedusaHead_Petrification, e.getFootX(), e.getCenterY(), null, null, null);
         return;
     };
         var aoeSkillInf: Data.Weapon_strikeChain = this.wInfos.strikeChain[1];

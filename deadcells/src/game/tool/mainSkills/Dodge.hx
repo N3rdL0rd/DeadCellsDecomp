@@ -203,7 +203,7 @@ class Dodge extends tool.HeroMainSkill {
         if (hero2.destroyed) {
             return;
         }
-        this.hero._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, cast(inf.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
+        this.hero._level.fx.minorDeflagration(g.getFootX(), g.getCenterY(), cast(inf.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
         var hero4: en.Hero = this.hero;
         var e: tool.Team.TeamIterator;
         if (hero4._team == null) {
@@ -243,7 +243,7 @@ class Dodge extends tool.HeroMainSkill {
                 tr0_var361_2 = false;
             }
             if (tr0_var361_2) {
-                e.bump((e == null ? g.dir : ((g.cx + g.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * 0.2, -0.1, null);
+                e.bump((e == null ? g.dir : (g.getFootX() > e.getFootX() ? -1 : 1)) * 0.2, -0.1, null);
                 var hero3: en.Hero = this.hero;
                 var brutalityTier2: Int = hero3.brutalityTier;
                 var survivalTier2: Int = hero3.survivalTier;
@@ -390,12 +390,8 @@ class Dodge extends tool.HeroMainSkill {
             var inf = Data.item.byId.get("P_DodgeSlow");
             if (playFX) {
                 this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge_tactical_retreat, null, null, null);
-                var lightX: en.Hero = this.hero;
-                var lightY: en.Hero = this.hero;
-                FlashLight.create(this.hero._level, (lightX.cx + lightX.xr) * 24.0, (lightY.cy + lightY.yr) * 24.0 - lightY.hei * 0.5, 7625956, cast(inf.props.range, Float) * 24.0 * 1.3, 0.5, null, null);
-                var novaX: en.Hero = this.hero;
-                var novaY: en.Hero = this.hero;
-                this.hero._level.fx.frostNova((novaX.cx + novaX.xr) * 24.0, (novaY.cy + novaY.yr) * 24.0 - novaY.hei * 0.5, cast(inf.props.range, Float) * 24.0, 0.1);
+                FlashLight.create(this.hero._level, this.hero.getFootX(), this.hero.getCenterY(), 7625956, cast(inf.props.range, Float) * 24.0 * 1.3, 0.5, null, null);
+                this.hero._level.fx.frostNova(this.hero.getFootX(), this.hero.getCenterY(), cast(inf.props.range, Float) * 24.0, 0.1);
             }
             var hero6: en.Hero = this.hero;
             var e: tool.Team.TeamIterator;

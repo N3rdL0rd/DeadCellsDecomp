@@ -21,19 +21,19 @@ class BonePillar extends en.Mob {
     }
 
     public function get_frontShootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 30;
+        return this.getFootX() + this.dir * 30;
     }
 
     public function get_frontShootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 54.0;
+        return this.getFootY() - 54.0;
     }
 
     public function get_backShootX(): Float {
-        return (this.cx + this.xr) * 24.0 - this.dir * 30;
+        return this.getFootX() - this.dir * 30;
     }
 
     public function get_backShootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 28.0;
+        return this.getFootY() - 28.0;
     }
 
     public override function initGfx(): Void {
@@ -55,7 +55,7 @@ class BonePillar extends en.Mob {
         atk.addFrontRect(cast Const.value0("DetectRange"), 10.0, null, null, true);
         atk.dynOnChargeStart = () -> {
         var aTarget: Entity = this.aTarget;
-        this.atkDir = (aTarget == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0) ? -1 : 1));
+        this.atkDir = (aTarget == null ? this.dir : ((this.getFootX() > aTarget.getFootX()) ? -1 : 1));
         var animStr: String;
         if (this.atkDir == this.dir) {
             animStr = inf.chargeAnim;

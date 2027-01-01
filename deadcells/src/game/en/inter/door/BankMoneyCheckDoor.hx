@@ -84,8 +84,8 @@ class BankMoneyCheckDoor extends en.inter.Door {
             var unchanged: Bool = previousTotal == this.totalRepaidAmount;
             if (unchanged) {
                 super.popError(Lang.t._("U28_MONEY_CHECKDOOR_REFUSAL"), null);
-                this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
-                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.fx.refusal(this.getFootX(), this.getCenterY(), null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, this.getFootX(), this.getCenterY(), null, null, null);
                 this._level.lAudio.playEvent(this.cantRepayedSound, null, null, null);
             } else {
                 var fx2: Fx = this._level.fx;
@@ -101,7 +101,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
             this._level.fx.flashMask(15979416, 0.2, 0.3);
         }
         this.locked = false;
-        super.open(((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1), 400, 0.8);
+        super.open((by.getFootX() > this.getFootX() ? -1 : 1), 400, 0.8);
         this.onResolve();
         this._level.game.hud.setDebtCountVisibility(false);
         super.disableBar();

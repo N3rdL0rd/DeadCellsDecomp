@@ -50,9 +50,7 @@ class HolyRain extends Entity {
         this.tickRate = cast(itemInf.props.tick, Float) * cast(Data.affix.byId.get("ItemCrash").props.multiplier, Float);
         super.createLight(1129841, 2.0, cast(itemInf.props.height, Float) * 1.5, 0.75);
         if (this._level.map.infos.props.biomeType == Data.Level_props_biomeType.Outdoor) {
-            var parent2: Entity = this.parent;
-            var parent3: Entity = this.parent;
-            this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 - 192.0);
+            this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos(this.parent.getFootX(), this.parent.getCenterY() - 192.0);
 
             this._level.tw.createMs(this._level.scroller.lightningAmount, 1>0.0, TType.TEaseIn, 1000.0);
         }
@@ -174,7 +172,7 @@ class HolyWater extends en.gr.GrenadeSkill {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
+        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
@@ -235,7 +233,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                 }
             }
             if (this.explodeSound != null) {
-                this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
             }
             super.destroy();
         }
@@ -463,7 +461,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             }
         }
         this._level.viewport.shakeS(0.2, 0.2, 0.5);
-        var holyWaterY: Float = (this.cy + this.yr) * 24.0;
+        var holyWaterY: Float = this.getFootY();
         var levelMap: LevelMap = this._level.map;
         var cx2: Int = this.cx;
         var groundY: Int = levelMap.getGroundY(cx2, this.cy);
@@ -471,7 +469,7 @@ class HolyWater extends en.gr.GrenadeSkill {
         if (pf != null && Math.abs(pf.collY - this.cy) <= 6.0) {
             holyWaterY = pf.collY * 24 - 2;
         }
-        (new en.gr.HolyWater.HolyFire(this.parent, this.item, this._level, (this.cx + this.xr) * 24.0, holyWaterY)).init();
+        (new en.gr.HolyWater.HolyFire(this.parent, this.item, this._level, this.getFootX(), holyWaterY)).init();
         var cx3: Int = this.cx;
         var cy2: Int = this.cy;
         var item6: tool.InventItem = this.item;
@@ -639,7 +637,7 @@ class HolyFire extends Entity {
         super.set_team(parent._team);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_HolyWater_Loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null).holdWhile(() -> this.destroyed == false, true, (null : Null<(hxd.snd.Channel) -> Void>));
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_HolyWater_Loop, this.getFootX(), this.getCenterY(), null, null, null).holdWhile(() -> this.destroyed == false, true, (null : Null<(hxd.snd.Channel) -> Void>));
         super.disableAllPhysics();
     }
 
@@ -720,7 +718,7 @@ class HolyFire extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.hasSetF("fxHolyFire", this.tickRate * this.cd.baseFps, false)) {
-            this._level.fx.holyFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.hei);
+            this._level.fx.holyFire(this.getFootX(), this.getFootY(), this.hei);
         }
     }
 

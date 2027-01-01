@@ -273,9 +273,7 @@ class OldSkill extends Process {
             if (holdCond != null) {
                 e = pr.Game.ME.curLevel.lAudio.playEventOn(sfx, this.owner, volume, pitch, null);
             } else {
-                var owner4: Entity = this.owner;
-                var owner3: Entity = this.owner;
-                e = pr.Game.ME.curLevel.lAudio.playEventAt(sfx, (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, volume, pitch, null);
+                e = pr.Game.ME.curLevel.lAudio.playEventAt(sfx, this.owner.getFootX(), this.owner.getCenterY(), volume, pitch, null);
             }
         }
         if (holdCond != null) {

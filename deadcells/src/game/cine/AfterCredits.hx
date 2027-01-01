@@ -29,9 +29,9 @@ class AfterCredits extends GameCinematic {
         pr.Game.ME.curLevel.playMusic();
         this.cm.create({
             HUD.ME.hide(null);
-            pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 200.0, true);
+            pr.Game.ME.curLevel.viewport.goTo(throne.getFootX(), throne.getCenterY() - 200.0, true);
             pr.Game.ME.curLevel.viewport.slowDown(99999.0);
-            pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5, null);
+            pr.Game.ME.curLevel.viewport.goTo(throne.getFootX(), throne.getCenterY(), null);
             3000;
             pile.shakeForS(0.3);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, 0.2, null, null);

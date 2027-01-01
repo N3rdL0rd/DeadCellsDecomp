@@ -58,7 +58,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         e.setDurationS(30.0 * (0.85 + Math.random() * 0.15000000000000002));
         e.bump(hero.dir * 0.5, 0.0, null);
         this._level.fx.wormGrenadeParry(e);
-        this._level.fx.dirtExplosion((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
+        this._level.fx.dirtExplosion(e.getFootX(), e.getCenterY(), 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         created.push(e);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd2: tool.Cooldown = e.cd;
@@ -70,7 +70,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         e.setDurationS(30.0 * (0.85 + Math.random() * 0.15000000000000002));
         e.bump(hero.dir * 0.5, -0.2, null);
         this._level.fx.wormGrenadeParry(e);
-        this._level.fx.dirtExplosion((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
+        this._level.fx.dirtExplosion(e.getFootX(), e.getCenterY(), 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         created.push(e);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd3: tool.Cooldown = e.cd;
@@ -82,7 +82,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         e.setDurationS(30.0 * (0.85 + Math.random() * 0.15000000000000002));
         e.bump(hero.dir * 0.5, -0.4, null);
         this._level.fx.wormGrenadeParry(e);
-        this._level.fx.dirtExplosion((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
+        this._level.fx.dirtExplosion(e.getFootX(), e.getCenterY(), 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         created.push(e);
         super.destroy();
         return created;

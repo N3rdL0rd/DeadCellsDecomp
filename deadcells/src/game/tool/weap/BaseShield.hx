@@ -36,14 +36,14 @@ class BaseShield extends tool.Weapon {
         var source: Entity = sourceAtk.source;
         var ang: Float;
         if (source != null) {
-            ang = Math.atan2((source.cy + source.yr) * 24.0 - source.hei * 0.5 - ((cBullet.cy + cBullet.yr) * 24.0 - cBullet.hei * 0.5), (source.cx + source.xr) * 24.0 - (cBullet.cx + cBullet.xr) * 24.0);
+            ang = Math.atan2(source.getCenterY() - cBullet.getCenterY(), source.getFootX() - cBullet.getFootX());
         } else {
             ang = Math.atan2(cBullet.dy + cBullet.bdy, cBullet.dx + cBullet.bdx) + 3.14;
         }
         if (cBullet.isHeavy) {
             var dir: Int;
             if (source != null) {
-                dir = ((cBullet.cx + cBullet.xr) * 24.0 > (source.cx + source.xr) * 24.0 ? 1 : -1);
+                dir = (cBullet.getFootX() > source.getFootX() ? 1 : -1);
             } else {
                 dir = (cBullet.dx > 0.0 ? 1 : -1);
             }
@@ -251,7 +251,7 @@ class BaseShield extends tool.Weapon {
         this.requireRelease = true;
         this.owner.unlockControls();
         var owner: Entity = this.owner;
-        this.owner.recoil(((owner == null ? source.dir : ((source.cx + source.xr) * 24.0 > (owner.cx + owner.xr) * 24.0 ? -1 : 1))) * 7);
+        this.owner.recoil(((owner == null ? source.dir : (source.getFootX() > owner.getFootX() ? -1 : 1))) * 7);
         this.onShieldBlock(null, true);
     }
 
@@ -1188,9 +1188,7 @@ class BaseShield extends tool.Weapon {
         this.applyStunAndBumpFromParry(a);
         this.owner.spr.get_anim().playCustomSequence(this.parryAnimId, 0, 4, null);
         this.owner.recoil(a.dirSourceToTarget() * 7);
-        var owner4: en.Hero = this.owner;
-        var owner3: en.Hero = this.owner;
-        this.owner._level.fx.hitLines((owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, 16777215, null);
+        this.owner._level.fx.hitLines(this.owner.getFootX(), this.owner.getCenterY(), this.owner.dir, 16777215, null);
         super.playHitSfx(null, null);
         this.onShieldBlock(a, false);
         if (a.carrier != null) {
@@ -1218,9 +1216,7 @@ class BaseShield extends tool.Weapon {
         this.owner.popText(Lang.t._("Parade !"), 65535);
         this.owner._level.fx.flashMask(9353156, 0.2, 0.1);
         this.owner._level.fx.frontShieldHit(this.owner, 6921449);
-        var owner3: en.Hero = this.owner;
-        var owner2: en.Hero = this.owner;
-        this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
+        this.owner._level.fx.hitLines(this.owner.getFootX(), this.owner.getCenterY(), this.owner.dir, 16777215, null);
         super.playHitSfx(null, null);
     }
 

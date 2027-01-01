@@ -208,7 +208,7 @@ class Archer extends en.Mob {
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 48.0;
+        return this.getFootY() - 48.0;
     }
 
     public override function getSkillSpeedMul(): Float {
@@ -236,8 +236,8 @@ class Archer extends en.Mob {
         for (i in 0...(this.elite ? 2 : 1)) {
             var b: en.Bullet = en.Bullet.shoot(this, a, ang, 0.5);
             var diffHeight: Float = i * 22 - (this.elite ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
-            b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
-            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            b.setPosPixel(b.getFootX(), b.getCenterY() + diffHeight);
+            this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
             b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
             b.tail = en.BulletTail.Line(16711680, 1.0, null);
             b.sprScaleX = b.sprScaleY = 1.0;
@@ -251,7 +251,7 @@ class Archer extends en.Mob {
     var inf3 = super.getOldSkillInfos("swap");
     this.swap = new OldSkill(inf3.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swap.data, Int), 7628951);
-        this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
+        this._level.fx.smokeBomb(this.getFootX(), this.getCenterY(), 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swap.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swap.data, Int) * 0.4, 0.0, null);
         this.swap.playReleaseSfx(null, null);
@@ -347,7 +347,7 @@ class Archer extends en.Mob {
             if ((cast Const.value0("ShootRange")) * 0.75 >= dist) {
                 if (super.lookAtDelayed(this.aTarget)) {
                     var aTarget4: Entity = this.aTarget;
-                    var dir: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1));
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
@@ -367,12 +367,12 @@ class Archer extends en.Mob {
                         var aTarget2: Entity = this.aTarget;
                         var dodge: OldSkill;
                         dodge = this.dodge;
-                        dodge.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)));
+                        dodge.prepare(-(aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)));
                     } else {
                         var inRange: Bool;
                         if (this.swap.isReady() && super.get_pf() != null && super.get_pf().wid >= 6) {
                             var aTarget5: Entity = this.aTarget;
-                            var dir2: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
+                            var dir2: Int = (aTarget5 == null ? this.dir : (this.getFootX() > aTarget5.getFootX() ? -1 : 1));
                             var absDiff: Float;
                             if (super.get_pf() == null) {
                                 absDiff = 0.0;
@@ -418,7 +418,7 @@ class Archer extends en.Mob {
                             var aTarget7: Entity = this.aTarget;
                             var swap: OldSkill;
                             swap = this.swap;
-                            swap.prepare(((aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)) : Int));
+                            swap.prepare(((aTarget7 == null ? this.dir : (this.getFootX() > aTarget7.getFootX() ? -1 : 1)) : Int));
                         } else {
                             this.move.stop();
                         }
@@ -443,7 +443,7 @@ class Archer extends en.Mob {
                 }
                 if ((cast Const.value0("ShootRange")) < dist) {
                     var aTarget9: Entity = this.aTarget;
-                    var dir3: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
+                    var dir3: Int = (aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1));
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
@@ -467,7 +467,7 @@ class Archer extends en.Mob {
                         move = this.move;
                         var pf5: Platform = super.get_pf();
                         var aTarget10: Entity = this.aTarget;
-                        move.goto(((aTarget10 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget10.cx + aTarget10.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
+                        move.goto(((aTarget10 == null ? this.dir : (this.getFootX() > aTarget10.getFootX() ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                     }
                 }
             }

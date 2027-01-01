@@ -252,13 +252,11 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.weaponsManager.startBackpackEffects(this.duration);
         this.hero.ignoreGround = null;
         var hero9: en.Hero = this.hero;
-        FlashLight.create(hero9._level, (hero9.cx + hero9.xr) * 24.0, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, 24831, 96.0, 1.0, null, null);
+        FlashLight.create(hero9._level, hero9.getFootX(), hero9.getCenterY(), 24831, 96.0, 1.0, null, null);
         this.hero.stopClimbing();
         this.dodgeCancelCpt = 0.0;
         if (this.hero.isOnGround()) {
-            var hero11: en.Hero = this.hero;
-            var hero4: en.Hero = this.hero;
-            this.hero._level.fx.dodgeStart((hero11.cx + hero11.xr) * 24.0, (hero4.cy + hero4.yr) * 24.0, -this.hero.dir, 33023);
+            this.hero._level.fx.dodgeStart(this.hero.getFootX(), this.hero.getFootY(), -this.hero.dir, 33023);
             var hero12: en.Hero = this.hero;
             var value2: Null<Float> = 0.1;
             if (value2 == null) {
@@ -393,10 +391,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                         if (e2 == null) {
                             distSq = 99999.0;
                         } else {
-                            var heroX: Float = (hero3.cx + hero3.xr) * 24.0;
-                            var heroCenterY: Float = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
-                            var eX: Float = (e2.cx + e2.xr) * 24.0;
-                            var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            var heroX: Float = hero3.getFootX();
+                            var heroCenterY: Float = hero3.getCenterY();
+                            var eX: Float = e2.getFootX();
+                            var eCenterY: Float = e2.getCenterY();
                             distSq = (heroX - eX) * (heroX - eX) + (heroCenterY - eCenterY) * (heroCenterY - eCenterY);
                         }
                         flag = distSq <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);

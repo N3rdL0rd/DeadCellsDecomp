@@ -44,8 +44,8 @@ class SecretLever extends en.Interactive {
         this.outlineDummy = hSprite2;
         this.outlineDummy.alpha = 0.0;
         var outlineDummy: HSprite = this.outlineDummy;
-        outlineDummy.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        outlineDummy.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 12.0;
+        outlineDummy.x = (this.spr != null ? this.spr.x : this.getFootX());
+        outlineDummy.y = (this.spr != null ? this.spr.y : this.getFootY()) + 12.0;
         this._level.scroller.addChildAt(this.outlineDummy, Const.DP_FOREGROUND);
         this.outlineColor = Main.ME.options.outlineSecretsColor;
         if (Main.ME.options.outlineSecrets) {
@@ -162,9 +162,9 @@ class SecretLever extends en.Interactive {
         rune2.scaleX = runeScale;
         rune2.scaleY = runeScale;
         var rune3: HSprite = this.rune;
-        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
         var x: Float = value + Math.sin(0.8 + pr.Game.ME.ftime * 1.2) * this.runeShake;
-        var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value2: Float = (this.spr != null ? this.spr.y : this.getFootY());
         var value3: Float = value2 + Math.cos(pr.Game.ME.ftime * 1.5) * 2.0 * this.runeShake;
         rune3.x = x;
         rune3.y = value3 + 12.0;
@@ -228,7 +228,7 @@ class SecretLever extends en.Interactive {
             }
         }
         if (!this.isUsed && !this.cd.hasSetS("fx", 0.06, false)) {
-            this._level.fx.secretGlow((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 33023, this.int);
+            this._level.fx.secretGlow(this.getFootX(), this.getFootY(), 33023, this.int);
         }
         if (!this.isUsed && this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
             var gameHero2: en.Hero = this._level.game.hero;

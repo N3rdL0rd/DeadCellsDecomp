@@ -37,7 +37,7 @@ class Skinner extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             this._level.lAudio.playEvent(hxd.Res.sfx.npc.skinner_exit, null, null, null);
-            gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0 - 72.0, null, (null : (Void -> Void)));
+            gc.heroWalkUntil(this._level.game.hero, this.getFootX() - 72.0, null, (null : (Void -> Void)));
             end("walk");
             gc.destroyed = true;
         });
@@ -50,17 +50,17 @@ class Skinner extends en.Interactive {
         HUD.ME.hide(null);
         by.lockControlsS(1.0);
         this._level.viewport.tweenZoom(1.25, 200.0);
-        this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0);
+        this._level.viewport.showFocus(this.getFootX(), this.getCenterY() - 144.0);
         var viewport2: Viewport = this._level.viewport;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
+        var xPx: Float = this.getFootX();
+        var y: Float = this.getCenterY() - 144.0;
         viewport2.tw.createMs(viewport2.realX, xPx, 500.0);
         viewport2.tw.createMs(viewport2.realY, y, 500.0);
         viewport2.cd.setS("linearMovement", 0.5, true, null);
         viewport2.goTo(xPx, y, true);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
-            gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void)));
+            gc.heroWalkUntil(this._level.game.hero, this.getFootX(), null, (null : (Void -> Void)));
             end("walk");
             this._level.lAudio.playEvent(hxd.Res.sfx.npc.skinner_enter, null, null, null);
             gc.destroyed = true;
@@ -72,7 +72,7 @@ class Skinner extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this._level.fx.skinnerDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
+        this._level.fx.skinnerDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -174,7 +174,7 @@ class ThrowableMushroom extends en.Mob {
         if (arg0ATarget == null) {
             dir = this.dir;
         } else {
-            dir = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            dir = (arg0ATarget.getFootX() < this.getFootX() ? -1 : 1);
         }
         this.chargingDir = dir;
         this.dir = this.chargingDir;
@@ -192,7 +192,7 @@ class ThrowableMushroom extends en.Mob {
         this.chargingSkill.dynOnChargeComplete = function() {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd.setF("charging", 99999.0 * this.cd.baseFps, false);
-        this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        this._level.fx.landDirt(this.getFootX(), this.getFootY());
         this.spr.get_anim().stopWithStateAnims();
         this.chargingSkill.playReleaseSfx(1.0, () -> this.cd.has("charging"), true, 0.1, null);
         this.chargingSkill.startCooldown(null);
@@ -281,11 +281,11 @@ class ThrowableMushroom extends en.Mob {
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
         if (this.cd.has("charging") && e._targetable && super.isOpponent(e)) {
-            var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
             if (dir == this.dir) {
                 this.chargingSkill.playHitSfx(null, null);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, this.chargingSkillInf.power, null, e);
-                this._level.fx.playEnmAnim("fxPetHardyCharge/fxPetHardyCharge", (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, null, null);
+                this._level.fx.playEnmAnim("fxPetHardyCharge/fxPetHardyCharge", this.getFootX() + this.dir * 24 * 1.0, this.getFootY(), this.dir, 1.0, null, null);
                 if (a.isSuccess()) {
                     e.bump(cast(this.chargingSkillInf.props.x, Float) * this.dir, cast(this.chargingSkillInf.props.y, Float), null);
                 }
@@ -316,7 +316,7 @@ class ThrowableMushroom extends en.Mob {
             if (!this.cd.hasSetS("blockedFx", 0.2, false)) {
                 var aSource: Entity = a.source;
                 var fx2: Fx = this._level.fx;
-                fx2.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), 16777215, null);
+                fx2.hitLines(this.getFootX(), this.getCenterY(), (aSource == null ? this.dir : (aSource.getFootX() < this.getFootX() ? -1 : 1)), 16777215, null);
             }
             if (this.fromBoss) {
                 this.chargingSkill.interrupt();
@@ -385,8 +385,7 @@ class ThrowableMushroom extends en.Mob {
         var flag: Bool;
         flag = this.aTarget.sightCheck(this, true);
         if (flag) {
-            var aTarget3: Entity = this.aTarget;
-            n49 = ((this.cx + this.xr) * 24.0 < (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1);
+            n49 = (this.getFootX() < this.aTarget.getFootX() ? -1 : 1);
         } else {
             return false;
         }
@@ -434,8 +433,7 @@ class ThrowableMushroom extends en.Mob {
         }
         var targetSeeMe: Bool;
         if (flag) {
-            var aTarget3: Entity = this.aTarget;
-            if (((aTarget3.cx + aTarget3.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1) != this.aTarget.dir) {
+            if ((this.aTarget.getFootX() > this.getFootX() ? -1 : 1) != this.aTarget.dir) {
                 if (!this.cd.has("charging")) {
                     var aTarget4: Entity = this.aTarget;
                     var dist: Float;
@@ -469,7 +467,7 @@ class ThrowableMushroom extends en.Mob {
                 var aTarget5: Entity = this.aTarget;
                 var dir: Int;
                 dir = this.dir;
-                var dir3: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (aTarget5 == null ? this.dir : (this.getFootX() > aTarget5.getFootX() ? -1 : 1));
                 flag15 = dir == dir3;
             } else {
                 flag15 = false;
@@ -554,10 +552,10 @@ class ThrowableMushroom extends en.Mob {
             return;
         }
         if (this.cd.has("charging")) {
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 0 * 5, (this.cy + this.yr) * 24.0, this.dir);
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 5, (this.cy + this.yr) * 24.0, this.dir);
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 2 * 5, (this.cy + this.yr) * 24.0, this.dir);
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 3 * 5, (this.cy + this.yr) * 24.0, this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 0 * 5, this.getFootY(), this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 5, this.getFootY(), this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 2 * 5, this.getFootY(), this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX() + this.dir * 3 * 5, this.getFootY(), this.dir);
         }
         if (this.cd.has("charging")) {
             super.lockAiS(this.chargingSkillInf.lockAiAfter);
@@ -600,7 +598,7 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public function laurelCalled(l: en.mob.Pitcher): Void {
-        var dir: Int = (l == null ? this.dir : ((l.cx + l.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (l == null ? this.dir : (l.getFootX() < this.getFootX() ? -1 : 1));
         this.dir = dir;
         this._level.fx.wakeUp(this);
         this.hidingSkill.interrupt();
@@ -653,7 +651,7 @@ class ThrowableMushroom extends en.Mob {
         }
         super.removeAllAffects(5);
         if (target != null) {
-            var dir: Int = (target == null ? this.dir : ((target.cx + target.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (target == null ? this.dir : (target.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
         }
         if (succesful) {
@@ -666,7 +664,7 @@ class ThrowableMushroom extends en.Mob {
     public function landExplosion(): Void {
         var inf: Data.Mob_skill = super.getOldSkillInfos("landExplosion");
         var r: Float = inf.radius;
-        this._level.fx.minorDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r * 24.0, 16711680, null);
+        this._level.fx.minorDeflagration(this.getFootX(), this.getCenterY(), r * 24.0, 16711680, null);
         this._level.viewport.shakeS(0.15, 0.25, 0.25);
         this.landExplosionSkill.playChargeSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -805,7 +803,7 @@ class ThrowableMushroom extends en.Mob {
         var anim: AnimManager = this.spr.get_anim();
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         if (group == "charge" && !this.cd.hasSetF("chargeFx", 0.1 * this.cd.baseFps, false)) {
-            this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -this.dir);
+            this._level.fx.driftDirtAndSmoke(this.getFootX(), this.getFootY(), -this.dir);
         }
         super.postUpdate();
     }

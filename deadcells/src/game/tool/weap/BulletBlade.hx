@@ -17,8 +17,7 @@ class BulletBlade extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        var ownerX: Float = (owner.cx + owner.xr) * 24.0;
+        var ownerX: Float = this.owner.getFootX();
         var ownerDir: Float = this.owner.dir;
         var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         var bump: Null<Float> = (props.bump == null ? cast 0 : super.get_curSkillInf().props.bump);

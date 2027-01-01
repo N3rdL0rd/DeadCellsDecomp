@@ -43,19 +43,18 @@ class PiggyBank extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         super.colorBlink(16767334, 0.2 + this.goldGaveByHero / (this.maxGold * 2), 0.25);
-        var gameHero: en.Hero = this._level.game.hero;
-        var heroPos: Float = (gameHero.cx + gameHero.xr) * 24.0;
-        super.recoil(((this.cx + this.xr) * 24.0 < heroPos ? -1 : 1) * this.goldGaveByHero);
+        var heroPos: Float = this._level.game.hero.getFootX();
+        super.recoil((this.getFootX() < heroPos ? -1 : 1) * this.goldGaveByHero);
         by.substractMoney(1, true);
         this.goldGaveByHero++;
         if (this.goldGaveByHero == this.maxGold) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bank_piggybank_coin_full, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bank_piggybank_coin_full, this.getFootX(), this.getCenterY(), null, null, null);
             if (this.kid == null) {
                 this.kid = this._level.getEntities(en.inter.npc.PiggyBankKid)[0];
             }
             this._level.fx.wormGrenadeParry(this.kid);
         } else {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bank_piggybank_coin, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bank_piggybank_coin, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -92,7 +91,7 @@ class PiggyBank extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
+        this._level.fx.jarExplosion(this.getFootX(), this.getFootY() - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         this.dropLoot(4 + this.goldGaveByHero, 4 + this.goldGaveByHero);
         if (this.kid == null) {
             this.kid = this._level.getEntities(en.inter.npc.PiggyBankKid)[0];
@@ -106,7 +105,7 @@ class PiggyBank extends en.Interactive {
             case 2: hxd.Res.sfx.env.item_break3;
             default: hxd.Res.sfx.env.item_break4;
         }
-        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
     }
 
     public function drop(amount: Int, speed: Float): Void {

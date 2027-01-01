@@ -75,10 +75,10 @@ class Fountain extends en.Interactive {
         this.liquidFX = hSprite;
         this._level.scroller.addChildAt(this.liquidFX, Const.DP_ROOM_BACK);
         var liquidFX2: HSprite = this.liquidFX;
-        var x: Float = Std.int((this.cx + this.xr) * 24.0 - 38.0);
+        var x: Float = Std.int(this.getFootX() - 38.0);
         liquidFX2.x = x;
         var liquidFX3: HSprite = this.liquidFX;
-        var y: Float = Std.int((this.cy + this.yr) * 24.0);
+        var y: Float = Std.int(this.getFootY());
         liquidFX3.y = y;
         this.liquidFX.blendMode = h2d.BlendMode.Add;
         this.liquidFX.get_anim().genSpeed = 0.25;

@@ -51,7 +51,7 @@ class Worm extends en.Mob {
     };
         atk.dynOnAttackAnim = () -> {
         atk.playReleaseSfx(null, null);
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 25, this.getCenterY(), this.dir, 0.35, atk.getCastSpeed(), null);
         var anim: libs.heaps.slib.AnimManager = this.spr.get_anim();
         anim.play("atk", null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -140,7 +140,7 @@ class Worm extends en.Mob {
         var value8: Float;
         var distSq2: Float;
         var r: Float = inf.radius;
-        g._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, null);
+        g._level.fx.minorDeflagration(g.getFootX(), g.getCenterY(), r * 24.0, 16711680, null);
         g._level.viewport.shakeS(0.15, 0.25, 0.25);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         a.addTag(9);

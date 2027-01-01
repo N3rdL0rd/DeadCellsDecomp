@@ -71,7 +71,7 @@ class PurpleElevatorButton extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_callElevator, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_callElevator, this.getFootX(), this.getFootY(), null, null, null);
         this.set_isActivated(true);
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
@@ -100,9 +100,9 @@ class PurpleElevatorButton extends en.Interactive {
             }
             var elevatorTarget: en.inter.elevator.PurpleElevator = this.elevatorTarget;
             elevatorTarget.ty = (this.cy + 1) * 24;
-            elevatorTarget.moveDir = ((elevatorTarget.cy + elevatorTarget.yr) * 24.0 < elevatorTarget.ty ? 1 : -1);
-            if ((elevatorTarget.cy + elevatorTarget.yr) * 24.0 != elevatorTarget.ty) {
-                elevatorTarget._level.lAudio.playEventAt(elevatorTarget.sfxElevatorStart, (elevatorTarget.cx + elevatorTarget.xr) * 24.0, (elevatorTarget.cy + elevatorTarget.yr) * 24.0, null, null, null);
+            elevatorTarget.moveDir = (elevatorTarget.getFootY() < elevatorTarget.ty ? 1 : -1);
+            if (elevatorTarget.getFootY() != elevatorTarget.ty) {
+                elevatorTarget._level.lAudio.playEventAt(elevatorTarget.sfxElevatorStart, elevatorTarget.getFootX(), elevatorTarget.getFootY(), null, null, null);
                 var playEventOn: Event;
                 playEventOn = elevatorTarget._level.lAudio.playEventOn(elevatorTarget.sfxElevatorLoop, elevatorTarget, null, null, null);
                 playEventOn.fadeInTime = 1.5;

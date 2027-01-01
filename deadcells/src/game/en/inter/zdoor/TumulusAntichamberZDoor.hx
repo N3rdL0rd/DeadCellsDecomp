@@ -64,7 +64,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         this.lockFactor = 1.0;
         this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TLinear, delayMs != null ? (cast(delayMs, Int) : Float) : null);
         if (cast(delayMs, Int) > 0) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.tumulus_statue_door_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.tumulus_statue_door_open, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -241,7 +241,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         var tween = this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TLinear, delayMs);
         tween.onEnd = function(): Void { this.state = 1; };
         if (cast(delayMs, Float) > 0.0) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.tumulus_statue_door_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.tumulus_statue_door_open, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -256,14 +256,14 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsFront2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        hsFront2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
         if (this.hsDoor != null) {
             var hsDoor: HSprite = this.hsDoor;
-            hsDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 131.0;
-            hsDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 1.0;
+            hsDoor.x = (this.spr != null ? this.spr.x : this.getFootX()) + 131.0;
+            hsDoor.y = (this.spr != null ? this.spr.y : this.getFootY()) - 1.0;
             var animLength: Int = this.hsDoor.group.anim.length;
             var frame2: Int = Math.round(animLength * (1.0 - this.fxLockFactor));
             var prevAnimLength: Int = animLength - 1;

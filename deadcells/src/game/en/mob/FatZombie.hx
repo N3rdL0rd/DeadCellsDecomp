@@ -157,10 +157,10 @@ class FatZombie extends en.Mob {
             return;
         };
         this.roll.dynOnChargeComplete = () -> {
-            this._level.fx.playEnmAnim("fxFatZombieAtkB/fxFatZombieAtkB", (this.cx + this.xr) * 24.0 + this.dir * 1.0 * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, this.roll.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxFatZombieAtkB/fxFatZombieAtkB", this.getFootX() + this.dir * 1.0 * 24.0, this.getFootY(), this.dir, 1.0, this.roll.getCastSpeed(), null);
             var offX: Float = -inf.radius + 1.0;
             while (inf.radius >= offX) {
-                this._level.fx.landDirt(((this.cx + this.xr) * 24.0) + (this.dir * offX) * 24.0, (this.cy + this.yr) * 24.0, true);
+                this._level.fx.landDirt((this.getFootX()) + (this.dir * offX) * 24.0, this.getFootY(), true);
                 offX += 1.0;
             }
             this._level.viewport.shakeS(0.0, 1.5, 0.6);
@@ -171,10 +171,10 @@ class FatZombie extends en.Mob {
             var left: Int;
             var hit: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             if (hit.isSuccess()) {
-                e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), -0.2, null);
+                e.bump((e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * cast(inf.props.bump, Float), -0.2, null);
             } else {
                 if (hit.hitResult == HitResult.Block) {
-                    var value2: Float = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float) * 0.5;
+                    var value2: Float = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * cast(inf.props.bump, Float) * 0.5;
                     if (e.life > 0 && !e.destroyed) {
                         var fastSpot: Int = (value2 > 0.0 ? 1 : -1);
                         var value3: Float = 0.5 + (e.dx + e.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
@@ -220,14 +220,11 @@ class FatZombie extends en.Mob {
             var destCX: Int;
             var destCY: Int;
             var levelMap2: LevelMap;
-            var aTarget2: Entity = this.aTarget;
-            destX = (aTarget2.cx + aTarget2.xr) * 24.0;
-            var aTarget3: Entity = this.aTarget;
-            destY = (aTarget3.cy + aTarget3.yr) * 24.0;
-            var aTarget4: Entity = this.aTarget;
-            peakY = (aTarget4.cy + aTarget4.yr) * 24.0 - (cast(inf3.props.height, Float) + 0.5) * 24.0;
-            this.jumpX = (this.cx + this.xr) * 24.0;
-            this.jumpY = (this.cy + this.yr) * 24.0;
+            destX = this.aTarget.getFootX();
+            destY = this.aTarget.getFootY();
+            peakY = this.aTarget.getFootY() - (cast(inf3.props.height, Float) + 0.5) * 24.0;
+            this.jumpX = this.getFootX();
+            this.jumpY = this.getFootY();
             var value6: Float = destX / 24.0;
             if (value6 >= 0.0) {
                 destCX = Std.int(value6);
@@ -324,10 +321,10 @@ class FatZombie extends en.Mob {
                     this.setPosCase(this.cx, landCY, null, null);
                     this.jumping = false;
                     this._level.fx.verticalDash(this, -1, 2654423, 20);
-                    this._level.fx.playEnmAnim("fxFatZombieAtkA/fxFatZombieAtkA", (this.cx + this.xr) * 24.0 + this.dir * 1.0 * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, null);
+                    this._level.fx.playEnmAnim("fxFatZombieAtkA/fxFatZombieAtkA", this.getFootX() + this.dir * 1.0 * 24.0, this.getFootY(), this.dir, null, null, null);
                     var offX: Float = -inf3.radius + 1.0;
                     while (inf3.radius >= offX) {
-                        this._level.fx.landDirt((((this.cx + this.xr) * 24.0) + this.dir * offX * 24.0), (this.cy + this.yr) * 24.0, true);
+                        this._level.fx.landDirt(((this.getFootX()) + this.dir * offX * 24.0), this.getFootY(), true);
                         offX += 1.0;
                     }
                     this._level.viewport.shakeS(0.0, 2.5, 0.8);
@@ -345,10 +342,10 @@ class FatZombie extends en.Mob {
                         if (e == null) {
                             dist = 99999.0;
                         } else {
-                            var rtX = ((this.cx + this.xr) * 24.0);
-                            var rtY = (((this.cy + this.yr) * 24.0) - this.hei * 0.5);
-                            var rtEX = ((e.cx + e.xr) * 24.0);
-                            var rtEY = ((e.cy + e.yr) * 24.0) - (e.hei * 0.5);
+                            var rtX = (this.getFootX());
+                            var rtY = ((this.getFootY()) - this.hei * 0.5);
+                            var rtEX = (e.getFootX());
+                            var rtEY = (e.getFootY()) - (e.hei * 0.5);
                             dist = Math.sqrt((rtX - rtEX) * (rtX - rtEX) + (rtY - rtEY) * (rtY - rtEY));
                         }
                         var flag: Bool;
@@ -364,7 +361,7 @@ class FatZombie extends en.Mob {
                             a.addTag(7);
                             tool.atk.AttackUtils.hit(a, e);
                             if (a.isSuccess()) {
-                                e.bump(cast(inf3.props.bump, Float) * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)), -0.2, null);
+                                e.bump(cast(inf3.props.bump, Float) * (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)), -0.2, null);
                             }
                         }
                     }
@@ -426,7 +423,7 @@ class FatZombie extends en.Mob {
             this._level.game.log.blueprint("Guacamelee", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.4);
             Boot.ME.slowMo(1.0, 0.4, true, null);
-            this._level.fx.dust((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 48.0, 60, 16767770);
+            this._level.fx.dust(h.getFootX(), h.getCenterY(), 48.0, 60, 16767770);
             this._level.fx.flashMask(16767770, 0.2, 1);
         }
     }

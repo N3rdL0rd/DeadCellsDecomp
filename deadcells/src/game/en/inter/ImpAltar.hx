@@ -35,8 +35,8 @@ class ImpAltar extends en.Interactive {
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
         var lightSpr: HSprite = loreAtlas.h_get("RoR_impAltar_light", __dcNs, this.spr);
         lightSpr.setCenterRatio(0.5, 1.0);
-        lightSpr.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        lightSpr.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        lightSpr.x = (this.spr != null ? this.spr.x : this.getFootX());
+        lightSpr.y = (this.spr != null ? this.spr.y : this.getFootY());
         this._level.scroller.addChildAt(lightSpr, Const.DP_ROOM_MAIN);
     }
 

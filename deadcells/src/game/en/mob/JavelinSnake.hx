@@ -49,11 +49,11 @@ class JavelinSnake extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * -24;
+        return this.getFootX() + this.dir * -24;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 80.0;
+        return this.getFootY() - 80.0;
     }
 
     public override function initGfx(): Void {
@@ -203,7 +203,7 @@ class JavelinSnake extends en.Mob {
                 if (flag) {
                     var aTarget4: Entity = this.aTarget;
                     var dir: Int = this.dir;
-                    var dir3: Int = aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
+                    var dir3: Int = aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1);
                     flag2 = dir == dir3;
                 } else {
                     flag2 = false;
@@ -257,7 +257,7 @@ class JavelinSnake extends en.Mob {
                             return;
                         }
                         var aTarget6: Entity = this.aTarget;
-                        var dir4: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
+                        var dir4: Int = (aTarget6 == null ? this.dir : (this.getFootX() > aTarget6.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -278,7 +278,7 @@ class JavelinSnake extends en.Mob {
                             var move2: tool.AutoMove = this.move;
                             var pf3: Platform = super.get_pf();
                             var aTarget2: Entity = this.aTarget;
-                            move2.goto(((aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) == -1 ? pf3.left : pf3.left + pf3.wid - 1), super.get_pf().walkY);
+                            move2.goto(((aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) == -1 ? pf3.left : pf3.left + pf3.wid - 1), super.get_pf().walkY);
                         } else {
                             this.isRunning = false;
                             var tr0_var361_2: Bool;
@@ -290,7 +290,7 @@ class JavelinSnake extends en.Mob {
                             }
                             if (tr0_var361_2) {
                                 var aTarget8: Entity = this.aTarget;
-                                var dir5: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                                var dir5: Int = (aTarget8 == null ? this.dir : (this.getFootX() > aTarget8.getFootX() ? -1 : 1));
                                 if (dir5 != this.dir) {
                                     this.dir = -this.dir;
                                 }
@@ -302,7 +302,7 @@ class JavelinSnake extends en.Mob {
                         var walkY3: Int = this.aTarget.get_pf().walkY;
                         if (walkY3 < super.get_pf().walkY) {
                             var aTarget9: Entity = this.aTarget;
-                            var dir7: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
+                            var dir7: Int = (aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1));
                             var absDiff: Float;
                             if (super.get_pf() == null) {
                                 absDiff = 0.0;
@@ -329,7 +329,7 @@ class JavelinSnake extends en.Mob {
                                 if (tr1_var361_2) {
                                     this.isRunning = false;
                                     var aTarget11: Entity = this.aTarget;
-                                    var dir8: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
+                                    var dir8: Int = (aTarget11 == null ? this.dir : (this.getFootX() > aTarget11.getFootX() ? -1 : 1));
                                     if (dir8 != this.dir) {
                                         this.dir = -this.dir;
                                     }
@@ -339,7 +339,7 @@ class JavelinSnake extends en.Mob {
                                 var move3: tool.AutoMove = this.move;
                                 var pf6: Platform = super.get_pf();
                                 var aTarget12: Entity = this.aTarget;
-                                move3.goto((-(aTarget12 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget12.cx + aTarget12.xr) * 24.0 ? -1 : 1)) == -1 ? pf6.left : pf6.left + pf6.wid - 1), super.get_pf().walkY);
+                                move3.goto((-(aTarget12 == null ? this.dir : (this.getFootX() > aTarget12.getFootX() ? -1 : 1)) == -1 ? pf6.left : pf6.left + pf6.wid - 1), super.get_pf().walkY);
                             } else {
                                 this.isRunning = false;
                                 super.clearNemesisTarget();
@@ -380,9 +380,7 @@ class JavelinSnake extends en.Mob {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        var arg0StuckInGroundJavelin: en.bu.JavelinAmmo = this.stuckInGroundJavelin;
-        var arg0StuckInGroundJavelin2: en.bu.JavelinAmmo = this.stuckInGroundJavelin;
-        this._level.fx.chargeExplosion((arg0StuckInGroundJavelin.cx + arg0StuckInGroundJavelin.xr) * 24.0, (arg0StuckInGroundJavelin2.cy + arg0StuckInGroundJavelin2.yr) * 24.0 - arg0StuckInGroundJavelin2.hei * 0.5, r, 9317337);
+        this._level.fx.chargeExplosion(this.stuckInGroundJavelin.getFootX(), this.stuckInGroundJavelin.getCenterY(), r, 9317337);
         this._level.fx.chargeJavelinSnakeTP(this.stuckInGroundJavelin, r, 9317337);
     };
         atk.dynOnChargeComplete = () -> {
@@ -391,14 +389,14 @@ class JavelinSnake extends en.Mob {
         var stuckInGroundJavelinCy: Int = this.stuckInGroundJavelin.cy;
         this.stuckInGroundJavelin.destroy();
         this.stuckInGroundJavelin = null;
-        this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, stuckInGroundJavelinCx * 24, (stuckInGroundJavelinCy + 1) * 24 - this.hei * 0.5, 9317337, false, true, true);
+        this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), stuckInGroundJavelinCx * 24, (stuckInGroundJavelinCy + 1) * 24 - this.hei * 0.5, 9317337, false, true, true);
         this.setPosCase(stuckInGroundJavelinCx, stuckInGroundJavelinCy, null, null);
         var aTarget: Entity = this.aTarget;
         if (aTarget == null) {
             dir = this.dir;
         } else {
             var cellX: Float = this.cx + this.xr;
-            dir = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
+            dir = (aTarget.getFootX() < cellX * 24.0 ? -1 : 1);
         }
         this.dir = dir;
         this.javelinAndTeleportPhase = false;
@@ -407,15 +405,15 @@ class JavelinSnake extends en.Mob {
         return;
     };
         atk.dynOnTouchEntity = (e2) -> {
-        var x: Float = (this.cx + this.xr) * 24.0;
-        var y: Float = (this.cy + this.yr) * 24.0;
+        var x: Float = this.getFootX();
+        var y: Float = this.getFootY();
         var attackWid: Int = 96;
         var attackHeight: Int = 72;
         if (ui.Console.ME.flags.exists("area")) {
             this._level.fx.debugShockWaveHit(x, y, attackWid, attackHeight, 16711680);
         }
-        var dx: Float = (e2.cx + e2.xr) * 24.0 - x;
-        var atkSucceed: Bool = (attackWid : Float) >= (dx < 0.0 ? -dx : dx) && y >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0 && attackHeight >= y - ((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0) && !e2.cd.has("snakeTeleportAttack");
+        var dx: Float = e2.getFootX() - x;
+        var atkSucceed: Bool = (attackWid : Float) >= (dx < 0.0 ? -dx : dx) && y >= e2.getCenterY() - 24.0 && attackHeight >= y - (e2.getCenterY() - 24.0) && !e2.cd.has("snakeTeleportAttack");
         if (atkSucceed) {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, e.power, null, e2);
             if (atk.isSuccess() && e2.life > 0 && !e2.destroyed) {
@@ -514,7 +512,7 @@ class JavelinSnake extends en.Mob {
         return;
     };
         atk4.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("FxSerpentAtkA/FxSerpentAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk4.getCastSpeed(), false);
+            this._level.fx.playEnmAnim("FxSerpentAtkA/FxSerpentAtkA", this.getFootX(), this.getFootY(), this.dir, cast 1, atk4.getCastSpeed(), false);
         };
         atk4.dynOnExecute = (e) -> {
         var absDiff: Float;
@@ -602,7 +600,7 @@ class JavelinSnake extends en.Mob {
         return;
     };
         atk2.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("FxSerpentAtkB/FxSerpentAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), false);
+            this._level.fx.playEnmAnim("FxSerpentAtkB/FxSerpentAtkB", this.getFootX(), this.getFootY(), this.dir, cast 1, atk2.getCastSpeed(), false);
         };
         atk2.dynOnTouchEntity = (e) -> {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, e);
@@ -641,7 +639,7 @@ class JavelinSnake extends en.Mob {
     };
         atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null); };
         atk3.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("FxSerpentAtkC/FxSerpentAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), false);
+            this._level.fx.playEnmAnim("FxSerpentAtkC/FxSerpentAtkC", this.getFootX(), this.getFootY(), this.dir, cast 1, atk3.getCastSpeed(), false);
         };
         atk3.dynOnTouchEntity = (e) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);

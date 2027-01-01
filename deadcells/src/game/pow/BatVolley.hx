@@ -176,7 +176,7 @@ class BatVolley extends Power {
             var item10: tool.InventItem = this.item;
             itemData7 = (item10.getItemData());
         }
-        b.setPosPixel(bCellX * 24.0 + Std.random(Std.int(24.0 * cast(itemData7.props.offsetX, Float))), (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
+        b.setPosPixel(bCellX * 24.0 + Std.random(Std.int(24.0 * cast(itemData7.props.offsetX, Float))), b.getCenterY() + diffHeight);
         b.pierceCount += 99999;
         b.ignoreWalls = false;
         b.maxDist = 2399976.0;

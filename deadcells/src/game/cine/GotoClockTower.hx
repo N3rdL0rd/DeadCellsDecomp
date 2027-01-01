@@ -22,7 +22,7 @@ class GotoClockTower extends GameCinematic {
                 portal_.init();
                 portal[0] = portal_;
             };
-            portal[0].setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 + 10.0);
+            portal[0].setPosPixel(hero.getFootX(), hero.getFootY() + 10.0);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_portal_open, null, null, null);
             pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
             portal[0].lightVisible = true;

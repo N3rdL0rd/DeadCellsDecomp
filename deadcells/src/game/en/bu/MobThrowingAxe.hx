@@ -90,7 +90,7 @@ class MobThrowingAxe extends en.Bullet {
         }
         this.comeBack();
         this.dx = 0.0;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_blade, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, 0.5, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_blade, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), 0.5, null, null);
         while (true) {
             var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
@@ -126,8 +126,8 @@ class MobThrowingAxe extends en.Bullet {
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
             var retina: HSprite = this.retinas[i];
-            retina.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            retina.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            retina.x = (this.spr != null ? this.spr.x : this.getFootX());
+            retina.y = (this.spr != null ? this.spr.y : this.getFootY());
             var retina2: HSprite = this.retinas[i];
             retina2.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
         }
@@ -179,6 +179,6 @@ class MobThrowingAxe extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, 6507316, 6451334);
+        this._level.fx.dirtExplosion(this.getFootX(), this.getCenterY(), 24.0, 6507316, 6451334);
     }
 }

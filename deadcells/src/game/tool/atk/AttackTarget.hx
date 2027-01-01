@@ -565,7 +565,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         var flag: Bool;
         if (source != null) {
             var parent: Entity = this.parent;
-            var dir: Int = (source == null ? parent.dir : ((source.cx + source.xr) * 24.0 < (parent.cx + parent.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (source == null ? parent.dir : (source.getFootX() < parent.getFootX() ? -1 : 1));
             flag = dir == this.parent.dir;
         } else {
             flag = false;

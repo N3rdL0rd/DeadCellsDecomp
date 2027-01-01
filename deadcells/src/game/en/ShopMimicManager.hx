@@ -98,7 +98,7 @@ class ShopMimicManager extends Entity {
                 roomAt6 = levelMap6.getRoomAt(this.cx, this.cy);
             }
             if (roomAt5 == roomAt6) {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_shopmimic_transform, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_shopmimic_transform, e.getFootX(), e.getCenterY(), null, null, null);
                 var e2Cd: tool.Cooldown;
                 e2Cd = e.cd;
                 e2Cd.setF("merchantMimicTransformation", 99999.0 * e.cd.baseFps, false);

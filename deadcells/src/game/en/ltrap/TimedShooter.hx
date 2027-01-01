@@ -56,11 +56,11 @@ class TimedShooter extends en.LevelTrap {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * 10.0;
+        return this.getFootX() - Math.cos(this.ang) * 10.0;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * 10.0;
+        return this.getCenterY() - Math.sin(this.ang) * 10.0;
     }
 
     public override function init(): Void {
@@ -68,14 +68,14 @@ class TimedShooter extends en.LevelTrap {
         this.shoot = new OldSkill("shoot", this, null);
         this.shoot.setTimers(Const.value0("TimedShooterCharge"), 0.0, null);
         this.shoot.dynOnChargeStart = function() {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_multishot_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_multishot_charge, this.getFootX(), this.getCenterY(), null, null, null);
         };
-        this.shoot.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, r, 16464900); };
+        this.shoot.dynOnCharging = function(r): Void { this._level.fx.chargeCircle(this.getFootX(), this.getCenterY(), 10.0, r, 16464900); };
         this.shoot.dynOnExecute = function(_arg: Float) {
             var b: en.bu.MagicMissile;
             var d: Float;
             var value: Float;
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_multishot, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_multishot, this.getFootX(), this.getCenterY(), 0.75, null, null);
             this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), this.ang, 4789228);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, (Const.value0("TimedShooterDmg") : Float), null);
             atk.addTag(19);
@@ -104,14 +104,14 @@ class TimedShooter extends en.LevelTrap {
         if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
             viewport3 = this._level.viewport;
             n = 100;
-            var dx: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
+            var dx: Float = this.getFootX() - viewport3.x;
             absDx = (dx < 0.0 ? -dx : dx);
         } else {
             return false;
         }
         var flag: Bool;
         if ((viewport3.wid >> 1) + n >= absDx) {
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
+            var dy: Float = this.getCenterY() - viewport3.y;
             flag = (dy < 0.0 ? -dy : dy) <= ((viewport3.hei >> 1) + n : Float);
         } else {
             flag = false;
@@ -140,9 +140,9 @@ class TimedShooter extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.x = (this.cx + this.xr) * 24.0;
+        spr2.x = this.getFootX();
         var spr3: HSprite = this.spr;
-        spr3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        spr3.y = this.getCenterY();
         var spr4: HSprite = this.spr;
         spr4.rotation = this.ang;
     }

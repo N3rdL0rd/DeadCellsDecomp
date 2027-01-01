@@ -32,7 +32,7 @@ class ExitToAdele extends GameCinematic {
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
         var nextMusic: String = Data.level.byId.get(to).props.musicLoop;
         this.setGradient();
-        var chain: DeathChain = new DeathChain(pr.Game.ME.curLevel, (exit.cx + exit.xr) * 24.0 - 192.0, (exit.cy + 80) * 24, null, hero, this);
+        var chain: DeathChain = new DeathChain(pr.Game.ME.curLevel, exit.getFootX() - 192.0, (exit.cy + 80) * 24, null, hero, this);
         chain.init();
         chain.active = false;
         var diveAttackData: Data.Hero_skills = this.getDiveAttackData();
@@ -44,7 +44,7 @@ class ExitToAdele extends GameCinematic {
             if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
                 Audio.ME.stopMusic(1.0);
             }
-            this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 192.0, exit.dir, cast 99999, () -> this.cm.signal(null));
+            this.heroWalkUntil(hero, exit.getFootX() - 192.0, exit.dir, cast 99999, () -> this.cm.signal(null));
             end;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Loop, null, null, null).holdWhile(() -> sfxShakeLoop, true, 0.1, null);
             pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
@@ -57,7 +57,7 @@ class ExitToAdele extends GameCinematic {
             1000;
             @:step {
                 var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-                pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
+                pr.Game.ME.curLevel.fx.deathTransitionExplosion(hero.getFootX(), curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
             };
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Grab, null, null, null);
             end("heroCaught");

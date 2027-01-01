@@ -11,9 +11,7 @@ class BloodShield extends tool.weap.BaseShield {
     public override function onShieldBlock(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
         super.onShieldBlock(sourceAtk, fullParry);
         if (fullParry) {
-            var owner2: en.Hero = this.owner;
-            var owner3: en.Hero = this.owner;
-            this.owner._level.fx.bloodNova((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, cast(super.get_curSkillInf().props.range, Float) * 24.0);
+            this.owner._level.fx.bloodNova(this.owner.getFootX(), this.owner.getCenterY(), cast(super.get_curSkillInf().props.range, Float) * 24.0);
         }
         var item: tool.InventItem = this.item;
         var inf: Data.Item = item.getItemData();

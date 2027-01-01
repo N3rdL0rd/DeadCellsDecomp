@@ -24,8 +24,8 @@ class Owl extends en.Pet {
         var itemData: Data.Item;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
-        this.tx = (this.cx + this.xr) * 24.0;
-        this.ty = (this.cy + this.yr) * 24.0;
+        this.tx = this.getFootX();
+        this.ty = this.getFootY();
         if (this._baseInfCache == null) {
             var item: tool.InventItem = this.item;
             itemData = (item.getItemData());
@@ -40,11 +40,11 @@ class Owl extends en.Pet {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function initGfx(): Void {
@@ -159,7 +159,7 @@ class Owl extends en.Pet {
         var shootAng: Float = 0.0;
         this.shoot.dynOnChargeStart = () -> {
         var target: Entity = this.target;
-        var ang: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - this.get_shootY(), (target.cx + target.xr) * 24.0 - this.get_shootX()));
+        var ang: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.get_shootY(), target.getFootX() - this.get_shootX()));
         shootAng = ang;
         return;
     };
@@ -891,19 +891,19 @@ class Owl extends en.Pet {
             baseInfCache9 = this._baseInfCache;
         }
         cd3.setF("atkLock", cast(baseInfCache9.props.lock, Float) * cd2.baseFps, false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_shot, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_shot, this.getFootX(), this.getCenterY(), cast 1, null, null);
         return;
     };
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_pop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_pop, this.getFootX(), this.getCenterY(), cast 1, null, null);
     }
 
     public override function depop(): Void {
         super.depop();
         var parent = this.parent;
         this._level.fx.frostExplosion(
-            (this.cx + this.xr) * 24.0,
-            (this.cy + this.yr) * 24.0 - this.hei * 0.5,
-            -(parent == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent.cx + parent.xr) * 24.0 ? -1 : 1)),
+            this.getFootX(),
+            this.getCenterY(),
+            -(parent == null ? this.dir : (this.getFootX() > parent.getFootX() ? -1 : 1)),
             24.0, this.color);
     }
 
@@ -940,7 +940,7 @@ class Owl extends en.Pet {
         var item18: tool.InventItem;
         var itemData10: Data.Item;
         super.onBuff(buffItem);
-        this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16754176);
+        this._level.fx.smallIceExplosion(this.getFootX(), this.getCenterY(), 16754176);
         this._level.fx.flashMask(16754176, 0.15, 0.1);
         var shoot: OldSkill = this.shoot;
         if (this._buffedInfCache != null) {
@@ -1063,7 +1063,7 @@ class Owl extends en.Pet {
         }
         var propsFrict: Null<Float> = buffedInfCache3.props.frict;
         this.frict = cast(propsFrict, Float);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_use, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_use, this.getFootX(), this.getCenterY(), cast 1, null, null);
     }
 
     public override function onDebuff(buffItem: tool.InventItem): Void {
@@ -1100,7 +1100,7 @@ class Owl extends en.Pet {
             itemData2 = this._baseInfCache;
         }
         shoot.setTimers(cast(propsEffectCharge, Float), cast(itemData2.props.effectCD, Float), null);
-        this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+        this._level.fx.smallIceExplosion(this.getFootX(), this.getCenterY(), this.color);
         if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache = this._buffedInfCache;
@@ -1258,8 +1258,8 @@ class Owl extends en.Pet {
         }
         var anim: AnimManager = this.spr.get_anim();
         {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var yPx: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = this.getFootX();
+            var yPx: Float = this.getFootY();
             var tx: Float = this.tx;
             var ty: Float = this.ty;
             var speed: Float = (Math.sqrt((xPx - tx) * (xPx - tx) + (yPx - ty) * (yPx - ty)) >= 40.0 ? 0.8 : 0.25);
@@ -1304,8 +1304,8 @@ class Owl extends en.Pet {
 
     public override function onHeroTeleport(): Void {
         super.onHeroTeleport();
-        this.tx = (this.cx + this.xr) * 24.0;
-        this.ty = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        this.tx = this.getFootX();
+        this.ty = this.getCenterY();
     }
 
     public override function initTarget(): Void {
@@ -1702,8 +1702,8 @@ class Owl extends en.Pet {
     public override function onBeginLongPress(): Void {
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var parent3: en.Hero = (cast this.parent : en.Hero);
-        this.tx = (parent2.cx + parent2.xr) * 24.0 + (cast this.parent : en.Hero).dir * 24;
-        this.ty = (parent3.cy + parent3.yr) * 24.0;
+        this.tx = parent2.getFootX() + (cast this.parent : en.Hero).dir * 24;
+        this.ty = parent3.getFootY();
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -267,7 +267,7 @@ class SubTeleporter extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.entranceTeleporter((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 38.400000000000006, 3830168);
+            this._level.fx.entranceTeleporter(this.getFootX(), this.getFootY() - 38.400000000000006, 3830168);
         }
     }
 

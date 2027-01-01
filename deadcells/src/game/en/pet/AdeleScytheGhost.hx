@@ -298,7 +298,7 @@ class AdeleScytheGhost extends en.Mob {
         this.aTarget = this.chargeTarget;
         this.charge.playChargeSfx(null, null);
         this._level.fx.wakeUp(this);
-        this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        this._level.fx.landDirt(this.getFootX(), this.getFootY());
         this.cd.setF("charging", 99999.0 * this.cd.baseFps, false);
         this.cd.setF("noContactExplosion", cast(this.chargeInf.props.triggerDelay2, Float) * this.cd.baseFps, false);
         this.chargeTarget.cd.setF("chargedByAdeleScytheGhost", cast(this.chargeInf.props.delay, Float) * this.chargeTarget.cd.baseFps, false);
@@ -308,7 +308,7 @@ class AdeleScytheGhost extends en.Mob {
         if (arg0ChargeTarget == null) {
             dir = this.dir;
         } else {
-            dir = ((arg0ChargeTarget.cx + arg0ChargeTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            dir = (arg0ChargeTarget.getFootX() < this.getFootX() ? -1 : 1);
         }
         this.dir = dir;
         if (!this.hasChargedOnce) {
@@ -320,12 +320,12 @@ class AdeleScytheGhost extends en.Mob {
         this.charge.dynOnCharging = function(r: Float) {
         var angToTarget: Float;
         var arg0ChargeTarget: en.Mob = this.chargeTarget;
-        this.dir = (arg0ChargeTarget == null ? this.dir : ((arg0ChargeTarget.cx + arg0ChargeTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        this.dir = (arg0ChargeTarget == null ? this.dir : (arg0ChargeTarget.getFootX() < this.getFootX() ? -1 : 1));
         var arg0ChargeTarget2: en.Mob = this.chargeTarget;
         if (arg0ChargeTarget2 == null) {
             angToTarget = 0.0;
         } else {
-            angToTarget = Math.atan2((arg0ChargeTarget2.cy + arg0ChargeTarget2.yr) * 24.0 - arg0ChargeTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (arg0ChargeTarget2.cx + arg0ChargeTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+            angToTarget = Math.atan2(arg0ChargeTarget2.getCenterY() - this.getCenterY(), arg0ChargeTarget2.getFootX() - this.getFootX());
         }
         var accel: Float = cast(this.chargeInf.props.speed, Float) * r;
         this.dx += Math.cos(angToTarget) * accel;
@@ -452,9 +452,9 @@ class AdeleScytheGhost extends en.Mob {
         var dist: Float;
         var distSq: Float;
         var explosionInfPower2: Float;
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.explosionInf.radius * 24.0, 16777215, 16777215);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), this.explosionInf.radius * 24.0, 16777215, 16777215);
         this._level.viewport.shakeS(1.2, 1.2, 0.2);
-        this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 2.0, null, null);
+        this._level.fx.dispShockWave(this.getFootX(), this.getCenterY(), 2.0, null, null);
         var range: Float = this.explosionInf.radius;
         var fullDamageDist: Null<Int> = this.explosionInf.props.range;
         var minMul: Float = 0.6;
@@ -556,7 +556,7 @@ class AdeleScytheGhost extends en.Mob {
             atk.addTag(2);
             tool.atk.AttackUtils.hit(atk, target);
             if (atk.isSuccess()) {
-                target.bump(cast(this.explosionInf.props.bump, Float) * (target == null ? this.dir : ((this.cx + this.xr) * 24.0 > (target.cx + target.xr) * 24.0 ? -1 : 1)) * ratio, ratio * -cast(this.explosionInf.props.bump, Float), null);
+                target.bump(cast(this.explosionInf.props.bump, Float) * (target == null ? this.dir : (this.getFootX() > target.getFootX() ? -1 : 1)) * ratio, ratio * -cast(this.explosionInf.props.bump, Float), null);
                 if (Std.is(target, en.Mob) && !Std.is(target, en.mob.Boss) && target.life <= 0 && this.item.hasAffix("CascadingGhosts")) {
                     tool.weap.AdeleScythe.createGhost((cast target : en.Mob), this.item);
                 }

@@ -22,7 +22,7 @@ class Saw extends en.Bullet {
         this.maxDist = 2399976.0;
         this.ignoreWalls = true;
         this.switchToMagicOnPierce = false;
-        super.initOrigin((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
+        super.initOrigin(from.getFootX(), from.getCenterY());
     }
 
     public override function initGfx(): Void {

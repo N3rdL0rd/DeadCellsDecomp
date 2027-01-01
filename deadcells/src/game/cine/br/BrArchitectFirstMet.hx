@@ -6,7 +6,7 @@ class BrArchitectFirstMet extends GameCinematic {
         super();
         pr.Game.ME.hud.hide(null);
         this.onSkip = () -> {
-        hero.setPosPixel((npc.cx + npc.xr) * 24.0 + npc.dir * 2 * 24, (hero.cy + hero.yr) * 24.0 - 1.0);
+        hero.setPosPixel(npc.getFootX() + npc.dir * 2 * 24, hero.getFootY() - 1.0);
         hero.lookAt(npc);
         hero.spr.get_anim().stopWithStateAnims();
         npc.closeSay();
@@ -17,7 +17,7 @@ class BrArchitectFirstMet extends GameCinematic {
         this.cm.create({
             pr.Game.ME.curLevel.viewport.track(npc, null);
             hero.lookAt(npc);
-            this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 + npc.dir * 2 * 24, npc.dir, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, npc.getFootX() + npc.dir * 2 * 24, npc.dir, (null : (Void -> Void)));
             end;
             hero.lookAt(npc);
             npc.setHeadFlip(false);

@@ -132,23 +132,21 @@ class Wings extends Power {
             var snd: hxd.res.Sound = hxd.Res.sfx.weapon.weapon_electricwhip_release1;
             var sounds: Array<hxd.res.Sound> = [snd, hxd.Res.sfx.weapon.weapon_electricwhip_release2];
             pr.Game.ME.curLevel.lAudio.playEventOn(sounds[Std.random(2)], this.owner, 0.75, null, null);
-            var targetCenterY: Float = ((target.cy + target.yr) * 24.0) - target.hei * 0.5;
-            var eCenterY: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+            var targetCenterY: Float = (target.getFootY()) - target.hei * 0.5;
+            var eCenterY: Float = (e.getFootY()) - e.hei * 0.5;
             var midY: Float = ((targetCenterY < eCenterY ? targetCenterY : eCenterY)) - 48.0;
             var e1Cx8: Float = e.cx;
             var value8: Float = (e1Cx8 + e.xr) * 24.0;
             var targetCx: Float = target.cx;
             var midX: Float = (value8 + (targetCx + target.xr) * 24.0) / 2.0;
             var fx2: Fx = this.owner._level.fx;
-            fx2.lightningBoltWhip((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - (e.hei * 0.5), midX, midY, (Math.random()) * 5.0, 8158428, 16770905, true);
+            fx2.lightningBoltWhip(e.getFootX(), e.getFootY() - (e.hei * 0.5), midX, midY, (Math.random()) * 5.0, 8158428, 16770905, true);
             var fx3: Fx = this.owner._level.fx;
-            fx3.lightningBoltWhip(midX, midY, (target.cx + target.xr) * 24.0, ((target.cy + target.yr) * 24.0) - target.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
+            fx3.lightningBoltWhip(midX, midY, target.getFootX(), (target.getFootY()) - target.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
         }
         var fx4: Fx = this.owner._level.fx;
-        var owner8: Entity = this.owner;
-        var fx: Float = (owner8.cx + owner8.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
-        var owner3: Entity = this.owner;
-        fx4.lightningBoltWhip(fx, (owner3.cy + owner3.yr) * 24.0 + 24.0, (target.cx + target.xr) * 24.0, (target.cy + target.yr) * 24.0 - target.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
+        var fx: Float = this.owner.getFootX() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+        fx4.lightningBoltWhip(fx, this.owner.getFootY() + 24.0, target.getFootX(), target.getCenterY(), Math.random() * 5.0, 8158428, 16770905, true);
     }
 
     public function onOwnerDiveAttackLand(): Void {
@@ -472,11 +470,11 @@ class Wings extends Power {
             var curLevelLAudio: LevelAudio = me.curLevel.lAudio;
             curLevelLAudio.playEventOn(sounds[(Std.random(2))], this.owner, 1.0, null, null);
             var fx2: Fx = this.owner._level.fx;
-            fx2.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5) - 120.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, (Math.random()) * 5.0, 8158428, 16770905, true);
+            fx2.lightningBoltWhip(e.getFootX(), ((e.getFootY()) - e.hei * 0.5) - 120.0, e.getFootX(), e.getFootY(), (Math.random()) * 5.0, 8158428, 16770905, true);
             var fx3: Fx = this.owner._level.fx;
-            fx3.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5) - 120.0, (e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (Math.random()) * 5.0, 16777215, 16777215, true);
+            fx3.lightningBoltWhip(e.getFootX(), ((e.getFootY()) - e.hei * 0.5) - 120.0, e.getFootX(), ((e.getFootY()) - e.hei * 0.5), (Math.random()) * 5.0, 16777215, 16777215, true);
             var fx4: Fx = this.owner._level.fx;
-            fx4.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5) - 120.0, (e.cx + e.xr) * 24.0, ((e.cy + e.yr) * 24.0) - e.hei * 0.5 - 110.0, Math.random() * 5.0, 11184895, 11184729, true);
+            fx4.lightningBoltWhip(e.getFootX(), ((e.getFootY()) - e.hei * 0.5) - 120.0, e.getFootX(), (e.getFootY()) - e.hei * 0.5 - 110.0, Math.random() * 5.0, 11184895, 11184729, true);
         }
     }
 
@@ -496,11 +494,8 @@ class Wings extends Power {
         this.owner.removeAllAffects(13);
         (cast this.owner : en.Hero).startCooldownForItem(this.item, null);
         this.owner.ignoreGround = null;
-        var owner3: Entity = this.owner;
-        this.owner.fallStartY = (owner3.cy + owner3.yr) * 24.0;
-        var owner4: Entity = this.owner;
-        var owner2: Entity = this.owner;
-        this.owner._level.fx.dotsExplosion((owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 96.0, 16711680);
+        this.owner.fallStartY = this.owner.getFootY();
+        this.owner._level.fx.dotsExplosion(this.owner.getFootX(), this.owner.getCenterY(), 96.0, 16711680);
         var lAudio = this.owner._level.lAudio;
         lAudio.playEvent(hxd.Res.sfx.active.active_feather_end, null, null, null);
     }
@@ -609,8 +604,7 @@ class Wings extends Power {
             flag11 = true;
         }
         if (!flag11) {
-            var arg0Owner3: Entity = this.owner;
-            var result: Bool = (e.cy + e.yr) * 24.0 <= (arg0Owner3.cy + arg0Owner3.yr) * 24.0;
+            var result: Bool = e.getFootY() <= this.owner.getFootY();
             return result;
         }
         return true;
@@ -664,10 +658,8 @@ class Wings extends Power {
             if (e != null && !e.cd.has("wingHit")) {
                 th.scoreOne(e, -1.0);
                 var fx2: Fx = this.owner._level.fx;
-                var owner5: Entity = this.owner;
-                var fx: Float = (owner5.cx + owner5.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
-                var owner3: Entity = this.owner;
-                fx2.lightningBoltWhip(fx, (owner3.cy + owner3.yr) * 24.0 + 24.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
+                var fx: Float = this.owner.getFootX() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+                fx2.lightningBoltWhip(fx, this.owner.getFootY() + 24.0, e.getFootX(), e.getCenterY(), Math.random() * 5.0, 8158428, 16770905, true);
                 var owner4: Entity = this.owner;
                 var item4: tool.InventItem = this.item;
                 var itemData3: Data.Item;
@@ -858,10 +850,8 @@ class Wings extends Power {
                     var groundY: Int = this.owner._level.map.getGroundY(x, ownerCy);
                     if (groundY - ownerCy <= 6) {
                         var fx3: Fx = this.owner._level.fx;
-                        var owner6: Entity = this.owner;
-                        var fx: Float = (owner6.cx + owner6.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
-                        var owner7: Entity = this.owner;
-                        fx3.lightningBoltWhip(fx, (owner7.cy + owner7.yr) * 24.0 + 24.0, (x + Math.random()) * 24.0, (this.owner._level.map.getGroundY(x, this.owner.cy) + 1) * 24, Math.random() * 5.0, 8158428, 16770905, false);
+                        var fx: Float = this.owner.getFootX() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+                        fx3.lightningBoltWhip(fx, this.owner.getFootY() + 24.0, (x + Math.random()) * 24.0, (this.owner._level.map.getGroundY(x, this.owner.cy) + 1) * 24, Math.random() * 5.0, 8158428, 16770905, false);
                         break;
                     }
                     tries--;
@@ -1151,8 +1141,7 @@ class Wings extends Power {
                 owner = this.owner;
                 owner.dy += this.owner.gravity * (this.owner.affects[11].length > 0 ? 2.4 : 1.5);
             } else {
-                var owner4: Entity = this.owner;
-                var value11: Float = this.targetCy * 24 - (owner4.cy + owner4.yr) * 24.0;
+                var value11: Float = this.targetCy * 24 - this.owner.getFootY();
                 var itemData: Data.Item;
                 if (this.item == null) {
                     itemData = null;
@@ -1281,10 +1270,7 @@ class Wings extends Power {
             }
             if (!flag4 && this.owner.distToGroundCase() <= 4.0) {
                 var groundY: Int = (this.owner._level.map.getGroundY(this.owner.cx, this.owner.cy) + 1) * 24;
-                var owner4: Entity = this.owner;
-                var owner2: Entity = this.owner;
-                var owner3: Entity = this.owner;
-                this.owner._level.fx.lightningBoltWhip((owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, (owner3.cx + owner3.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1), groundY, Math.random() * 5.0, 8158428, 16770905, true);
+                this.owner._level.fx.lightningBoltWhip(this.owner.getFootX(), this.owner.getCenterY(), this.owner.getFootX() + Math.random() * 30.0 * (Std.random(2) * 2 - 1), groundY, Math.random() * 5.0, 8158428, 16770905, true);
             }
         }
     }

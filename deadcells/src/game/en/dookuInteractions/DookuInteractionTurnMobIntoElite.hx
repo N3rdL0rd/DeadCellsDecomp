@@ -54,9 +54,7 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
             super.disable();
             return;
         }
-        var mob3: en.Mob = this.mob;
-        var mob2: en.Mob = this.mob;
-        this.parent._level.fx.malaiseEliteSpawn((mob3.cx + mob3.xr) * 24.0, (mob2.cy + mob2.yr) * 24.0, 8917265, Data.dookuInteraction.byId.get(this.type).startup.time, this.mob);
+        this.parent._level.fx.malaiseEliteSpawn(this.mob.getFootX(), this.mob.getFootY(), 8917265, Data.dookuInteraction.byId.get(this.type).startup.time, this.mob);
     }
 
     public override function dynOnExecute(): Void {
@@ -76,10 +74,10 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
             if (parentHero == null) {
                 dist = 99999.0;
             } else {
-                var elementX: Float = (element1.cx + element1.xr) * 24.0;
-                var elementCenterY: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5;
-                var parentHeroX: Float = (parentHero.cx + parentHero.xr) * 24.0;
-                var parentHeroCenterY: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
+                var elementX: Float = element1.getFootX();
+                var elementCenterY: Float = element1.getCenterY();
+                var parentHeroX: Float = parentHero.getFootX();
+                var parentHeroCenterY: Float = parentHero.getCenterY();
                 dist = Math.sqrt((elementX - parentHeroX) * (elementX - parentHeroX) + (elementCenterY - parentHeroCenterY) * (elementCenterY - parentHeroCenterY));
             }
             return dist > 3.0 ? -1000.0 : 0.0;
@@ -90,10 +88,10 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
             if (parentHero2 == null) {
                 dist = 99999.0;
             } else {
-                var elementX: Float = (element2.cx + element2.xr) * 24.0;
-                var elementCenterY: Float = (element2.cy + element2.yr) * 24.0 - element2.hei * 0.5;
-                var parentHeroX: Float = (parentHero2.cx + parentHero2.xr) * 24.0;
-                var parentHeroCenterY: Float = (parentHero2.cy + parentHero2.yr) * 24.0 - parentHero2.hei * 0.5;
+                var elementX: Float = element2.getFootX();
+                var elementCenterY: Float = element2.getCenterY();
+                var parentHeroX: Float = parentHero2.getFootX();
+                var parentHeroCenterY: Float = parentHero2.getCenterY();
                 dist = Math.sqrt((elementX - parentHeroX) * (elementX - parentHeroX) + (elementCenterY - parentHeroCenterY) * (elementCenterY - parentHeroCenterY));
             }
             return -dist;
@@ -117,7 +115,7 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
         if (mob == null) {
             return parent.dir;
         }
-        var dookuX = (parent.cx + parent.xr) * 24.0;
-        return (mob.cx + mob.xr) * 24.0 < dookuX ? -1 : 1;
+        var dookuX = parent.getFootX();
+        return mob.getFootX() < dookuX ? -1 : 1;
     }
 }

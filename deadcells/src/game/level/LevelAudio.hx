@@ -203,9 +203,9 @@ class LevelAudio extends Process {
                     var s: hxd.snd.effect.Spatialization = this.createEventSpace();
                     if (e.target != null) {
                         var eTarget2: Entity = e.target;
-                        s.position.x = (eTarget2.cx + eTarget2.xr) * 24.0 / 24.0;
+                        s.position.x = eTarget2.getFootX() / 24.0;
                         var eTarget: Entity = e.target;
-                        s.position.y = ((eTarget.cy + eTarget.yr) * 24.0 - eTarget.hei * 0.5) / 24.0;
+                        s.position.y = eTarget.getCenterY() / 24.0;
                     } else {
                         s.position.x = e.pos.x / 24.0;
                         s.position.y = e.pos.y / 24.0;
@@ -278,7 +278,7 @@ class LevelAudio extends Process {
                 } else {
                     flag = false;
                 }
-                if(flag || (e.holdCond != null && !e.holdCond())) {                if (e.fadeOutTime <= 0.0) {                    e.channel.stop();                } else {                    e.channel.fadeTo(0.0, e.fadeOutTime, e.channel.stop);                }} else {                e.channel.priority = Std.int(this.ftime);                e.nextOnHold = this.onHoldEvents;                this.onHoldEvents = e;                if (e.target != null) {                    var s: hxd.snd.effect.Spatialization = (cast e.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);                    var e1Target3: Entity = e.target;                    s.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;                    var e1Target: Entity = e.target;                    s.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;                }                if (e.update != null) {                    e.update(e.channel);                }
+                if(flag || (e.holdCond != null && !e.holdCond())) {                if (e.fadeOutTime <= 0.0) {                    e.channel.stop();                } else {                    e.channel.fadeTo(0.0, e.fadeOutTime, e.channel.stop);                }} else {                e.channel.priority = Std.int(this.ftime);                e.nextOnHold = this.onHoldEvents;                this.onHoldEvents = e;                if (e.target != null) {                    var s: hxd.snd.effect.Spatialization = (cast e.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);                    var e1Target3: Entity = e.target;                    s.position.x = e1Target3.getFootX() / 24.0;                    var e1Target: Entity = e.target;                    s.position.y = e1Target.getCenterY() / 24.0;                }                if (e.update != null) {                    e.update(e.channel);                }
                 }
                 e = next;
             }

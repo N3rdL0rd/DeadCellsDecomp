@@ -30,7 +30,7 @@ class CandleLighthouse extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this._level.fx.candleFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 10.0);
+        this._level.fx.candleFire(this.getFootX(), this.getCenterY() - 10.0);
         if (this.hasBeenActivated) {
             var flag: Bool;
             if (this._level != null && this.getLevelMap() != null) {

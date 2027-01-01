@@ -42,7 +42,7 @@ class Billboard extends en.inter.Exit {
             gadd.scaleX = this.dir;
             var px: Int = (this.dir > 0 ? this._level.map.viewportRect.xMax * 24 : this._level.map.viewportRect.xMin * 24);
             gadd.x = px;
-            gadd.y = (this.cy + this.yr) * 24.0;
+            gadd.y = this.getFootY();
             var destColor3: Int = cast(this.destColor, Int);
             gadd.colorize(destColor3);
             gadd.a = 1.0;

@@ -14,7 +14,7 @@ class CounteredBullet extends en.Bullet {
 
     public function new(from: Entity, bullet: en.Bullet, atk: tool.atk.AttackData, ang: Float, spd: Float, c: Int) {
         super(from, atk, ang, spd, null);
-        super.initOrigin((bullet.cx + bullet.xr) * 24.0, (bullet.cy + bullet.yr) * 24.0 - bullet.hei * 0.5);
+        super.initOrigin(bullet.getFootX(), bullet.getCenterY());
         this.color = c;
         this.radius = 6.0;
         this.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
@@ -38,7 +38,7 @@ class CounteredBullet extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
-            this._level.fx.counteredBullet((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), this.color);
+            this._level.fx.counteredBullet(this.getFootX(), this.getCenterY(), Math.atan2(this.dy + this.bdy, this.dx + this.bdx), this.color);
         }
     }
 
@@ -47,6 +47,6 @@ class CounteredBullet extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
+        this._level.fx.dotsExplosion(this.getFootX(), this.getCenterY(), 24.0, this.color);
     }
 }

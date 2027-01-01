@@ -71,8 +71,7 @@ class SeismicStomp extends Power {
             itemData2 = (item4.getItemData());
         }
         var bY: Float = -cast(itemData2.props.speed2, Float) / (isDown && inAir ? 2.0 : 1.0);
-        var owner2: Entity = this.owner;
-        this.startY = (owner2.cy + owner2.yr) * 24.0;
+        this.startY = this.owner.getFootY();
         this.offsetCx = offsetCx;
         this.fxRc = cast(fxRc, Int);
         this.fxC = cast(fxC, Int);
@@ -84,9 +83,7 @@ class SeismicStomp extends Power {
             o.bump(bX, bY, true);
             this.owner._level.lAudio.playEvent(hxd.Res.sfx.hero.jump2, 0.75, null, null);
             if (inAir) {
-                var owner4: Entity = this.owner;
-                var owner3: Entity = this.owner;
-                var p: HParticle = this.owner._level.fx.playAnimOld("fxAirDash", (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 1, 0.5, cast 1, true);
+                var p: HParticle = this.owner._level.fx.playAnimOld("fxAirDash", this.owner.getFootX(), this.owner.getFootY(), 1, 0.5, cast 1, true);
                 p.colorize(16776960);
                 p.a = 0.4;
                 var pT: h2d.Tile = p.t;
@@ -188,8 +185,7 @@ class SeismicStomp extends Power {
         if (!this.cd.has("PreparingSeismicStomp") && !this.cd.has("SeismicDiveAttack") && !this.cd.has("StompInProgress")) {
             var prevDx: Float = this.owner.dx;
             var prevBdx: Float = this.owner.bdx;
-            var owner5: Entity = this.owner;
-            var dy: Float = this.startY - (owner5.cy + owner5.yr) * 24.0;
+            var dy: Float = this.startY - this.owner.getFootY();
             var dist: Float = (dy < 0.0 ? -dy : dy);
             var itemData: Data.Item;
             if (this.item == null) {
@@ -444,7 +440,7 @@ class SeismicStomp extends Power {
         while (e.hasNext()) {
             var e2: Entity = e.next();
             if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner) && e2.cy >= scy - 1 && scy >= e2.cy) {
-                var value2: Float = (e2.cx + e2.xr) * 24.0 - scx * 24.0;
+                var value2: Float = e2.getFootX() - scx * 24.0;
                 var flag: Bool;
                 if ((value2 < 0.0 ? -value2 : value2) <= 48.0) {
                     var e1Cd: tool.Cooldown = e2.cd;
@@ -469,7 +465,7 @@ class SeismicStomp extends Power {
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
                         var owner3: Entity = this.owner;
-                        var dir2: Int = (e2 == null ? owner3.dir : ((e2.cx + e2.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
+                        var dir2: Int = (e2 == null ? owner3.dir : (e2.getFootX() < owner3.getFootX() ? -1 : 1));
                         e2.bump(dir2 * cast(inf.props.bump, Float), 0.3, null);
                     }
                 }

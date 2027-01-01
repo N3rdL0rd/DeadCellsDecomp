@@ -108,7 +108,7 @@ class MariaCat extends en.Mob {
         var key: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("MariaCatKey", null), true);
         key.dx = 0.15;
         key.dy = -0.3;
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, key.getFootX(), key.getCenterY(), null, null, null);
         this.sayAside(Lang.t._("DLCP_MARIA_CAT_MEOW"));
         this.cd.setS("keyDropped", 99999.0, false);
     }
@@ -257,7 +257,7 @@ class MariaCat extends en.Mob {
             cd3.setF("noWtf", 99999.0 * this.cd.baseFps, false);
             this.spr.get_anim().play("jumpLand", null, null);
             var gameHero2: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero2 == null ? this.dir : (this.getFootX() > gameHero2.getFootX() ? -1 : 1));
             var dx: Float = -dir * 0.4;
             if (this.life > 0 && !this.destroyed) {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
@@ -367,7 +367,7 @@ class MariaCat extends en.Mob {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
         this.dir = dir;
         if (this.delayedVolte != null) {
             super.onDelayedVolteCancel();
@@ -376,13 +376,13 @@ class MariaCat extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var prevX: Float = (this.cx + this.xr) * 24.0;
-        var prevY: Float = (this.cy + this.yr) * 24.0;
+        var prevX: Float = this.getFootX();
+        var prevY: Float = this.getFootY();
         super.postUpdate();
         this.teleJump.updateJump();
         if (this.cd.has("teleJumping")) {
-            var diffY: Float = (this.cy + this.yr) * 24.0 - prevY;
-            var diffX: Float = (this.cx + this.xr) * 24.0 - prevX;
+            var diffY: Float = this.getFootY() - prevY;
+            var diffX: Float = this.getFootX() - prevX;
             var angle: Float = Math.atan2(diffY, diffX);
             var catAnimAngle: Float = (this.dir == 1 ? -0.9 : -2.3);
             if (Math.abs(angle + 1.57) > 0.1) {

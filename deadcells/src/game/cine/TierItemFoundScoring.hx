@@ -117,22 +117,22 @@ class TierItemFoundScoring extends GameCinematic {
                 100;
                 pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
                 pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
-                this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
-                this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
+                this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 25, TType.TEaseIn, 60.0);
+                this.tw.createMs(this.icon.y, hero.getFootY() - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
                 this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 150.0);
                 125;
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
-                pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
+                pr.Game.ME.curLevel.fx.majorItemCharge(hero.getFootX(), hero.getFootY(), c, 0.7);
             } else {
                 e.destroy();
                 this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
                 end("walk");
                 hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
-                this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25>(hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
-                this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5>(hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
+                this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 25>hero.getFootX() + hero.dir * 20, TType.TEaseOut, 250.0);
+                this.tw.createMs(this.icon.y, hero.getFootY() + 9.0 - ih * 0.5>hero.getFootY() - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
                 this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 250.0);
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
-                400 >> pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
+                400 >> pr.Game.ME.curLevel.fx.majorItemCharge(hero.getFootX(), hero.getFootY(), c, 0.7);
                 400 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_shield_charge, 0.5, null, null);
                 100;
             }
@@ -187,8 +187,8 @@ class TierItemFoundScoring extends GameCinematic {
                     }
                 }
             };
-            this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 100.0);
-            this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 100.0);
+            this.tw.createMs(this.icon.x, hero.getFootX(), TType.TEaseIn, 100.0);
+            this.tw.createMs(this.icon.y, hero.getFootY() - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 100.0);
             this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 100.0);
             hero.spr.get_anim().play("carryItem", null, null).setSpeed(4.0).stopOnLastFrame();
             150;

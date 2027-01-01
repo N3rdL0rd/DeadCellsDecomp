@@ -31,8 +31,8 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         atk.canUse = function(): Bool {
         var tx: Float = this.get_tx();
         var ty: Float = this.get_ty();
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         return Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 36.0;
     };
         atk.dynOnChargeStart = () -> {

@@ -250,7 +250,7 @@ class Loot extends Entity {
     }
 
     public function vanish(): Void {
-        this._level.fx.itemTimeOut((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.tailColor == null ? 16711680 : cast(this.tailColor, Int));
+        this._level.fx.itemTimeOut(this.getFootX(), this.getCenterY(), this.tailColor == null ? 16711680 : cast(this.tailColor, Int));
         super.destroy();
     }
 
@@ -275,7 +275,7 @@ class Loot extends Entity {
     public function startMagnet(e: Entity): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("waterFxLock", 99999.0 * this.cd.baseFps, false);
-        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         var value: Float = Math.random() * 0.15000000000000002;
         this.dx = -dir * (0.25 + value);
         this.dy = -0.25 + Math.random() * 0.35;
@@ -293,7 +293,7 @@ class Loot extends Entity {
     public function updateMagnet(pow: Float): Void {
         this.frict = 0.92 - 0.3 * pow;
         var magnetedTo: Entity = this.magnetedTo;
-        var a: Float = (magnetedTo == null ? 0.0 : Math.atan2((magnetedTo.cy + magnetedTo.yr) * 24.0 - magnetedTo.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (magnetedTo.cx + magnetedTo.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        var a: Float = (magnetedTo == null ? 0.0 : Math.atan2(magnetedTo.getCenterY() - this.getCenterY(), magnetedTo.getFootX() - this.getFootX()));
         var s: Float = 0.06 + 0.25 * pow;
         this.dx += Math.cos(a) * s;
         this.dy += Math.sin(a) * s;

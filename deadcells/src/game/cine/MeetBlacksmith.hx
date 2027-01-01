@@ -12,7 +12,7 @@ class MeetBlacksmith extends GameCinematic {
         this.disableShowHUD = true;
         this.cm.create({
             pr.Game.ME.curLevel.viewport.track(bs, null);
-            this.heroWalkUntil(pr.Game.ME.hero, (bs.cx + bs.xr) * 24.0 + bs.dir * 24 * 2.4, -bs.dir, (null : Void -> Void));
+            this.heroWalkUntil(pr.Game.ME.hero, bs.getFootX() + bs.dir * 24 * 2.4, -bs.dir, (null : Void -> Void));
             end;
             pr.Game.ME.hero.lookAt(bs);
             100;

@@ -25,7 +25,7 @@ class PulleyAttachPoint extends en.inter.PressurePlate {
 
     public override function onDie(): Void {
         super.onDie();
-        this._level.fx.playAnimOld("pulleyDestroy", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 80.0, 1, null, null, null);
+        this._level.fx.playAnimOld("pulleyDestroy", this.getFootX(), this.getFootY() - 80.0, 1, null, null, null);
     }
 
     public override function dispose(): Void {
@@ -53,7 +53,7 @@ class PulleyAttachPoint extends en.inter.PressurePlate {
         super.onDamage(a);
         this.trigger(a.source);
         this.execute(a.source);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.lighthouse_rope_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.lighthouse_rope_break, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function execute(by: Entity): Void {

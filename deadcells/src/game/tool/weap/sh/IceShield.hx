@@ -39,7 +39,7 @@ class IceShield extends tool.weap.BaseShield {
         this.requireRelease = true;
         this.owner.unlockControls();
         var owner: Entity = this.owner;
-        this.owner.recoil((owner == null ? source.dir : ((source.cx + source.xr) * 24.0 > (owner.cx + owner.xr) * 24.0 ? -1 : 1)) * 7);
+        this.owner.recoil((owner == null ? source.dir : (source.getFootX() > owner.getFootX() ? -1 : 1)) * 7);
         this.onShieldBlock(null, true);
     }
 
@@ -133,21 +133,15 @@ class IceShield extends tool.weap.BaseShield {
                     if (e == null) {
                         dir = owner3.dir;
                     } else {
-                        dir = ((owner3.cx + owner3.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+                        dir = (owner3.getFootX() > e.getFootX() ? -1 : 1);
                     }
                     e.bump(0.5 * dir * ratio, ratio * -0.5);
                 }
             }
         }
-        var owner7: en.Hero = this.owner;
-        var owner8: en.Hero = this.owner;
-        FlashLight.create(this.owner._level, (owner7.cx + owner7.xr) * 24.0, (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5, 7625956, cast(range, Float) * 24.0 * 1.3, 2.5, 1.5, null);
-        var owner9: en.Hero = this.owner;
-        var owner4: en.Hero = this.owner;
-        this.owner._level.fx.frostNova((owner9.cx + owner9.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, cast(range, Float) * 24.0);
-        var owner10: en.Hero = this.owner;
-        var owner5: en.Hero = this.owner;
-        this.owner._level.fx.deflagration((owner10.cx + owner10.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, cast(range, Float) * 24.0, 300543, 4871097);
+        FlashLight.create(this.owner._level, this.owner.getFootX(), this.owner.getCenterY(), 7625956, cast(range, Float) * 24.0 * 1.3, 2.5, 1.5, null);
+        this.owner._level.fx.frostNova(this.owner.getFootX(), this.owner.getCenterY(), cast(range, Float) * 24.0);
+        this.owner._level.fx.deflagration(this.owner.getFootX(), this.owner.getCenterY(), cast(range, Float) * 24.0, 300543, 4871097);
         this.owner._level.viewport.shakeS(0.5, 0.5, 1.0);
     }
 }

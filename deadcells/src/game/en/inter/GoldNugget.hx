@@ -82,12 +82,12 @@ class GoldNugget extends en.Interactive {
         this.hitDistort = 1.0;
         super.bump(a.dirSourceToTarget() * 0.05, 0.0, null);
         if (a.source != null) {
-            this._level.fx.stoneHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, a.dirSourceToTarget(), 4940167);
+            this._level.fx.stoneHit(this.getFootX(), this.getCenterY(), a.dirSourceToTarget(), 4940167);
         }
         if (this.life <= 0) {
-            this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], this.getFootX(), this.getCenterY(), null, null, null);
         } else {
-            this._level.lAudio.playEventAt(this.dmgSounds[Std.random(this.dmgSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.dmgSounds[Std.random(this.dmgSounds.length)], this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -99,7 +99,7 @@ class GoldNugget extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 19.200000000000003, 4940167, null, null);
+        this._level.fx.stoneExplosion(this.getFootX(), this.getCenterY(), 19.200000000000003, 4940167, null, null);
         var n: Int = 18 + Std.random(8);
         var value: Float = this.value / n;
         var stackVal: Int;
@@ -162,7 +162,7 @@ class GoldNugget extends en.Interactive {
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
         super.onActivate(by, longPress);
         super.kill();
-        this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function postUpdate(): Void {
@@ -252,12 +252,12 @@ class GoldNugget extends en.Interactive {
                 }
                 oy = n7 * n8;
             }
-            var value: Float = (this.cx + this.xr) * 24.0 + ox;
+            var value: Float = this.getFootX() + ox;
             var me: pr.Game = pr.Game.ME;
             var ftime2: Float = me.ftime;
             var sinVal: Float = Math.sin(off + me.ftime * 0.032);
             s.x = value + sinVal;
-            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
+            var value3: Float = this.getCenterY() + oy;
             var me2: pr.Game = pr.Game.ME;
             var ftime3: Float = me2.ftime;
             var cosVal: Float = Math.cos(off + me2.ftime * 0.061);

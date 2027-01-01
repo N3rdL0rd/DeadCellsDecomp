@@ -151,7 +151,7 @@ class Necromant extends en.Mob {
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * inf.radius * 24.0, this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
         };
         atk.dynOnTouchEntity = function(e: Entity): Void {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
@@ -180,11 +180,11 @@ class Necromant extends en.Mob {
         this.spr.get_anim().play(this.reviveSkillInf.execAnim, null, null).setSpeed(cast(this.reviveSkillInf.execAnimSpd, Float));
     };
         this.reviveSkill.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, this.reviveSkill.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, this.reviveSkill.getCastSpeed(), null);
         var reviveTarget3: Entity = reviveTarget;
         var reviveTarget4: { function activateByNecromant(a0: en.mob.Necromant): Entity; } = cast(reviveTarget3, en.interfaces.INecromancable);
         var revivedEntity: Entity = reviveTarget4.activateByNecromant(this);
-        this._level.lAudio.playEventAt(this.reviveSkill.sfxRelease, (reviveTarget.cx + reviveTarget.xr) * 24.0, (reviveTarget.cy + reviveTarget.yr) * 24.0 - reviveTarget.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(this.reviveSkill.sfxRelease, reviveTarget.getFootX(), reviveTarget.getCenterY(), null, null, null);
         if (revivedEntity != null) {
             this.revivedEntities.push(revivedEntity);
         }
@@ -204,7 +204,7 @@ class Necromant extends en.Mob {
                 var pf = this.get_pf();
                 var targetBarrierCx = this.getTargetBarrierCx();
                 var target = this.aTarget;
-                var rel = target == null ? this.dir : (((this.cx + this.xr) * 24.0 > (target.cx + target.xr) * 24.0) ? -1 : 1);
+                var rel = target == null ? this.dir : ((this.getFootX() > target.getFootX()) ? -1 : 1);
                 var dist = -rel == -1 ? targetBarrierCx - pf.left : pf.left + pf.wid - 1 - targetBarrierCx;
                 return dist >= 4;
             }
@@ -265,7 +265,7 @@ class Necromant extends en.Mob {
         var pf: Platform = super.get_pf();
         var cx2: Int = this.cx;
         var aTarget4: Entity = this.aTarget;
-        var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (aTarget4 == null ? this.dir : (aTarget4.getFootX() < this.getFootX() ? -1 : 1));
         var n: Int = (dir == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
         var dist: Int = (propsX2 < n ? propsX2 : n);
         var aTarget2: Entity = this.aTarget;
@@ -294,7 +294,7 @@ class Necromant extends en.Mob {
         dist = dist2;
         var aTarget3: Entity = this.aTarget;
         var cx3: Int = this.cx;
-        var dir2: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (aTarget3 == null ? this.dir : (aTarget3.getFootX() < this.getFootX() ? -1 : 1));
         return cx3 + dir2 * dist;
     }
 
@@ -448,7 +448,7 @@ class Necromant extends en.Mob {
                 var cx3: Int = this.cx;
                 var pf: Platform = super.get_pf();
                 var aTarget2: Entity = this.aTarget;
-                flag2 = cx3 != (-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1);
+                flag2 = cx3 != (-(aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1);
             } else {
                 flag2 = false;
             }
@@ -457,7 +457,7 @@ class Necromant extends en.Mob {
                 move = this.move;
                 var pf2: Platform = super.get_pf();
                 var aTarget3: Entity = this.aTarget;
-                move.goto((-(aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == -1 ? pf2.left : pf2.left + pf2.wid - 1), this.cy);
+                move.goto((-(aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1)) == -1 ? pf2.left : pf2.left + pf2.wid - 1), this.cy);
                 this.isFleeing = true;
             } else {
                 super.lookAt(this.aTarget);

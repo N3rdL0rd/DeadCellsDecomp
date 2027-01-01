@@ -27,7 +27,7 @@ class Magnet extends en.gr.GrenadeSkill {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
+        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
@@ -62,11 +62,11 @@ class Magnet extends en.gr.GrenadeSkill {
         var value2: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
         var magnet2: en.inter.Magnet = new en.inter.Magnet(level2, arg0Cx, arg0Cy, 24.0 * cast(arg0Item._itemData.props.distance, Float), Std.int(value2), this.item);
         magnet2.init();
-        this._level.fx.deflagration((magnet2.cx + magnet2.xr) * 24.0, (magnet2.cy + magnet2.yr) * 24.0 - magnet2.hei * 0.5, 48.0, 3265165, 10036447);
+        this._level.fx.deflagration(magnet2.getFootX(), magnet2.getCenterY(), 48.0, 3265165, 10036447);
         this._level.viewport.shakeS(0.2, 0.2, 1.0);
     };
         }
-        this._level.fx.deflagration((magnet.cx + magnet.xr) * 24.0, (magnet.cy + magnet.yr) * 24.0 - magnet.hei * 0.5, 48.0, 3265165, 10036447);
+        this._level.fx.deflagration(magnet.getFootX(), magnet.getCenterY(), 48.0, 3265165, 10036447);
         this._level.viewport.shakeS(0.2, 0.2, 1.0);
     }
 }

@@ -43,11 +43,11 @@ class Harpoon extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, this.getFootX(), this.getFootY(), null, null, null);
         this.isActivated = true;
         var bu: en.inter.Harpoon.HarpoonBullet = new en.inter.Harpoon.HarpoonBullet(this, this.target, this.door);
         bu.init();
-        this.door.open(((this.cx + this.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1), null, null);
+        this.door.open((this.getFootX() < this.getFootX() ? -1 : 1), null, null);
         this._level.viewport.track(this, null);
     }
 
@@ -60,8 +60,8 @@ class HarpoonBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [29989, 1428, 38538];
 
     public function new(from: Entity, target: Entity, door: en.inter.door.TriggeredDoor) {
-        var dx: Float = (target.cx + target.xr) * 24.0 - (from.cx + from.xr) * 24.0;
-        var dy: Float = (target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((from.cy + from.yr) * 24.0 - from.hei * 0.5);
+        var dx: Float = target.getFootX() - from.getFootX();
+        var dy: Float = target.getCenterY() - from.getCenterY();
         var da: Float = Math.atan2(dy, dx);
         super(from, tool.atk.AttackUtils.createFromHero(pr.Game.ME.hero, 1, null), da, null, null);
         this.ignoreWalls = true;

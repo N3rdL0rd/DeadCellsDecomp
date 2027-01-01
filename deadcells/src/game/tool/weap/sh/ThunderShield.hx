@@ -128,10 +128,8 @@ class ThunderShield extends tool.weap.BaseShield {
                 while (i < n) {
                     i++;
                     var fx2 = this.owner._level.fx;
-                    var owner7 = this.owner;
-                    var fx = (owner7.cx + owner7.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
-                    var owner3: en.Hero = this.owner;
-                    fx2.shieldLightningBolt(fx, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), (e.cx + e.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 0.0, (discharge ? 15613457 : 7569860), (discharge ? 16760576 : 4478114), true);
+                    var fx = this.owner.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
+                    fx2.shieldLightningBolt(fx, this.owner.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1), e.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), e.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 0.0, (discharge ? 15613457 : 7569860), (discharge ? 16760576 : 4478114), true);
                 }
             }
         }
@@ -171,12 +169,9 @@ class ThunderShield extends tool.weap.BaseShield {
                 var fx2: Fx = this.owner._level.fx;
                 var owner6: en.Hero = this.owner;
                 var ownerCellX: Float = owner6.cx + owner6.xr;
-                var owner2: en.Hero = this.owner;
-                var fy: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + Math.random() * 24.0 * (Std.random(2) * 2 - 1);
-                var owner3: en.Hero = this.owner;
-                var tx: Float = (owner3.cx + owner3.xr) * 24.0 + x + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                var owner4: en.Hero = this.owner;
-                fx2.shieldLightningBolt(ownerCellX * 24.0, fy, tx, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5 + y + Math.random() * 5.0 * (Std.random(2) * 2 - 1), 0.0, 7569860, 4478114, false);
+                var fy: Float = this.owner.getCenterY() + Math.random() * 24.0 * (Std.random(2) * 2 - 1);
+                var tx: Float = this.owner.getFootX() + x + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                fx2.shieldLightningBolt(ownerCellX * 24.0, fy, tx, this.owner.getCenterY() + y + Math.random() * 5.0 * (Std.random(2) * 2 - 1), 0.0, 7569860, 4478114, false);
             }
         }
     }
@@ -717,22 +712,19 @@ class ThunderShield extends tool.weap.BaseShield {
             var level2: pr.Level = this.owner._level;
             var owner10: en.Hero = this.owner;
             var ownerCellX: Float = owner10.cx + owner10.xr;
-            var owner11: en.Hero = this.owner;
-            var ownerCenterY: Float = (owner11.cy + owner11.yr) * 24.0 - owner11.hei * 0.5;
+            var ownerCenterY: Float = this.owner.getCenterY();
             var owner2: en.Hero = this.owner;
             var ownerCellX2: Float = owner2.cx + owner2.xr;
             var ownerDir: Int = this.owner.dir;
             var rand: Float = 10.0 + Math.random() * 10.0;
-            var owner12: en.Hero = this.owner;
-            level2.addTickLineAreaAffectS(ownerCellX * 24.0, ownerCenterY, ownerCellX2 * 24.0 + ownerDir * (24.0 * dist - rand), (owner12.cy + owner12.yr) * 24.0 - owner12.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 93, cast(inf.props.aoeDuration, Float), cast(inf.props.dotDps, Float));
+            level2.addTickLineAreaAffectS(ownerCellX * 24.0, ownerCenterY, ownerCellX2 * 24.0 + ownerDir * (24.0 * dist - rand), this.owner.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 93, cast(inf.props.aoeDuration, Float), cast(inf.props.dotDps, Float));
             if (lastHit == null) {
                 var fx2: Fx = this.owner._level.fx;
                 var owner13: en.Hero = this.owner;
                 var ownerCellX: Float = owner13.cx + owner13.xr;
                 var ownerDir2: Int = this.owner.dir;
                 var rand: Float = 13.0 + Math.random() * 2.0;
-                var owner14: en.Hero = this.owner;
-                var ownerCenterY: Float = (owner14.cy + owner14.yr) * 24.0 - owner14.hei * 0.5;
+                var ownerCenterY: Float = this.owner.getCenterY();
                 var ftime: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
                 var value84: Float = ownerCenterY + Math.cos(ftime * cast(inf.props.speed, Float)) * 6.0;
                 var fy: Float = value84 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
@@ -740,8 +732,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 var ownerCellX2: Float = owner3.cx + owner3.xr;
                 var ownerDir3: Int = this.owner.dir;
                 var rand2: Float = 10.0 + Math.random() * 25.0;
-                var owner15: en.Hero = this.owner;
-                var ty: Float = (owner15.cy + owner15.yr) * 24.0 - owner15.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+                var ty: Float = this.owner.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
                 var flag31: Bool;
                 if (this.owner != null) {
                     var owner16: en.Hero = this.owner;
@@ -764,13 +755,12 @@ class ThunderShield extends tool.weap.BaseShield {
                 var ownerCellX: Float = owner18.cx + owner18.xr;
                 var ownerDir4: Int = this.owner.dir;
                 var rand: Float = 13.0 + Math.random() * 2.0;
-                var owner19: en.Hero = this.owner;
-                var ownerCenterY: Float = (owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5;
+                var ownerCenterY: Float = this.owner.getCenterY();
                 var ftime2: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
                 var value92: Float = ownerCenterY + Math.cos(ftime2 * cast(inf.props.speed, Float)) * 6.0;
                 var fy: Float = value92 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                var tx: Float = (lastHit.cx + lastHit.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
-                var ty: Float = (lastHit.cy + lastHit.yr) * 24.0 - lastHit.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+                var tx: Float = lastHit.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
+                var ty: Float = lastHit.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
                 var flag33: Bool;
                 if (this.owner != null) {
                     var owner20: en.Hero = this.owner;
@@ -793,8 +783,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var ownerCellX3: Float = owner22.cx + owner22.xr;
             var ownerDir5: Int = this.owner.dir;
             var rand2: Float = 13.0 + Math.random() * 2.0;
-            var owner23: en.Hero = this.owner;
-            var ownerCenterY2: Float = (owner23.cy + owner23.yr) * 24.0 - owner23.hei * 0.5;
+            var ownerCenterY2: Float = this.owner.getCenterY();
             var ftime3: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
             var value99: Float = ownerCenterY2 + Math.cos(2.5 + ftime3 * cast(inf.props.speed, Float)) * 6.0;
             var fy: Float = value99 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
@@ -802,8 +791,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var ownerCellX4: Float = owner24.cx + owner24.xr;
             var ownerDir6: Int = this.owner.dir;
             var rand3: Float = 10.0 + Math.random() * 25.0;
-            var owner25: en.Hero = this.owner;
-            var ty: Float = (owner25.cy + owner25.yr) * 24.0 - owner25.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+            var ty: Float = this.owner.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
             var flag35: Bool;
             if (this.owner != null) {
                 var owner26: en.Hero = this.owner;

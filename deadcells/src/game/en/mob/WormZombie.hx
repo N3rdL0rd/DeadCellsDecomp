@@ -75,16 +75,16 @@ class WormZombie extends en.Mob {
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
         }
-        this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        this._level.fx.risingMob(this.getFootX(), this.getFootY(), this.revealDurationS, 14305573, 1501552);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, this.getFootX(), this.getCenterY(), null, null, "enm_rise");
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 24;
+        return this.getFootX() + this.dir * 24;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 22.0;
+        return this.getCenterY() - 22.0;
     }
 
     public override function inDetectArea(e: Entity): Bool {
@@ -128,7 +128,7 @@ class WormZombie extends en.Mob {
         return;
     };
             atk.dynOnChargeComplete = function(): Void {
-                this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+                this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
             };
             atk.dynOnTouchEntity = function(e): Void {
                 tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
@@ -172,8 +172,7 @@ class WormZombie extends en.Mob {
         return;
     };
             atk.dynOnCharging = function(_arg: Float) {
-        var owner = this.aTarget;
-        this.dir = (this.cx + this.xr) * 24.0 > (owner.cx + owner.xr) * 24.0 ? -1 : 1;
+        this.dir = this.getFootX() > this.aTarget.getFootX() ? -1 : 1;
     };
             atk.dynOnExecute = (inf) -> {
         var g: en.gr.EnemyGrenadeWorm = new en.gr.EnemyGrenadeWorm(this, null);
@@ -197,7 +196,7 @@ class WormZombie extends en.Mob {
             worm.setNemesisTarget(this.aTarget);
         }
         var mInf: Data.Mob = worm.infos;
-        this._level.fx.dirtExplosion((worm.cx + worm.xr) * 24.0, (worm.cy + worm.yr) * 24.0 - worm.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
+        this._level.fx.dirtExplosion(worm.getFootX(), worm.getCenterY(), 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         var hero2: en.Hero = pr.Game.ME.hero;
         var flag: Bool;
         if (hero2 == null) {
@@ -206,10 +205,10 @@ class WormZombie extends en.Mob {
             if (hero2 == null) {
                 distSq = 99999.0;
             } else {
-                gX = (g.cx + g.xr) * 24.0;
-                gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                heroX = (hero2.cx + hero2.xr) * 24.0;
-                heroCenterY = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
+                gX = g.getFootX();
+                gCenterY = g.getCenterY();
+                heroX = hero2.getFootX();
+                heroCenterY = hero2.getCenterY();
                 distSq = (gX - heroX) * (gX - heroX) + (gCenterY - heroCenterY) * (gCenterY - heroCenterY);
             }
             flag = distSq <= (g.radius + hero2.radius) * (g.radius + hero2.radius);
@@ -219,7 +218,7 @@ class WormZombie extends en.Mob {
             if (hero3 == null) {
                 dir = g.dir;
             } else {
-                dir = ((hero3.cx + hero3.xr) * 24.0 < (g.cx + g.xr : Float) * 24.0 ? -1 : 1);
+                dir = (hero3.getFootX() < (g.cx + g.xr : Float) * 24.0 ? -1 : 1);
             }
             pr.Game.ME.hero.bump(dir * cast(inf2.props.bump, Float), -0.1, null);
             worm.bump(-dir * cast(inf2.props.bump, Float), -0.1, null);

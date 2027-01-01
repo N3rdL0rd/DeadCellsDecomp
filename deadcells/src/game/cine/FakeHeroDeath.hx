@@ -151,13 +151,13 @@ class FakeHeroDeath extends GameCinematic {
                 @:step {
                     var arg0Corpse: en.HeroDeadCorpse = this.corpse;
                     var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-                    pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
+                    pr.Game.ME.curLevel.fx.dispShockWave(arg0Corpse.getFootX(), arg0Corpse2.getCenterY(), 10.0, null, null);
                 };
                 pr.Game.ME.curLevel.fx.flashMask(12976128);
                 @:step {
                     var arg0Corpse: en.HeroDeadCorpse = this.corpse;
                     var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-                    pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
+                    pr.Game.ME.curLevel.fx.bleeding(arg0Corpse.getFootX(), arg0Corpse2.getCenterY(), this.corpse.dir);
                 };
                 this.corpse.startLethalFall();
                 1000;
@@ -192,7 +192,7 @@ class FakeHeroDeath extends GameCinematic {
             @:step {
                 var arg0Corpse: en.HeroDeadCorpse = this.corpse;
                 var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-                this.hero.setPosPixel((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0);
+                this.hero.setPosPixel(arg0Corpse.getFootX(), arg0Corpse2.getFootY());
             };
             @:step {
                 var arg0Hero: en.Hero = this.hero;
@@ -219,11 +219,11 @@ class FakeHeroDeath extends GameCinematic {
             end("beheadedRisen");
             this.queen.say(Lang.t._("I'm not done with you. || After Queen recovered beheaded's corpse and is about to revive him."), null, null, null);
             this.hideBars(function(): Void {
-            var arg0TopBar: h2d.Bitmap = (this).topBar;
+            var arg0TopBar: h2d.Bitmap = this.topBar;
             if (arg0TopBar != null && arg0TopBar.parent != null) {
                 arg0TopBar.parent.removeChild(arg0TopBar);
             }
-            var arg0BottomBar: h2d.Bitmap = (this).bottomBar;
+            var arg0BottomBar: h2d.Bitmap = this.bottomBar;
             if (arg0BottomBar != null && arg0BottomBar.parent != null) {
                 arg0BottomBar.parent.removeChild(arg0BottomBar);
             }
@@ -246,7 +246,7 @@ class FakeHeroDeath extends GameCinematic {
             @:step {
                 var arg0Hero: en.Hero = this.hero;
                 var arg0Hero2: en.Hero = this.hero;
-                FlashLight.create(this.hero._level, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, this.furyColor, 240.0, cast 2, 0.5, null);
+                FlashLight.create(this.hero._level, arg0Hero.getFootX(), arg0Hero2.getCenterY(), this.furyColor, 240.0, cast 2, 0.5, null);
             };
             pr.Game.ME.curLevel.fx.heroHeadPopFinal(this.hero, this.furyColor, null, null);
             pr.Game.ME.curLevel.viewport.shakeS(0.3, 1.0, 1.0);
@@ -349,21 +349,15 @@ class FakeHeroDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.heroHeadCharge(this.hero, r, this.furyColor);
         pr.Game.ME.curLevel.fx.flashMask(this.baseColor, 0.05, 0.03);
         var level2: pr.Level = this.hero._level;
-        var hero7: en.Hero = this.hero;
-        var x: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
-        var hero2: en.Hero = this.hero;
-        var hero3: en.Hero = this.hero;
-        FlashLight.create(level2, x, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
+        var x: Float = this.hero.getFootX() + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
+        FlashLight.create(level2, x, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var hero8: en.Hero = this.hero;
-        var hero4: en.Hero = this.hero;
-        var fx: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
+        var fx: Float = this.hero.getFootX() + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
         var hero5: en.Hero = this.hero;
         var heroCellY: Float = hero5.cy + hero5.yr;
         var headX: Float = this.hero.get_headX();
-        var hero9: en.Hero = this.hero;
-        var hero6: en.Hero = this.hero;
-        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
+        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor);
     }
 
     @:inject
@@ -382,7 +376,7 @@ class FakeHeroDeath extends GameCinematic {
         var n: Int = 2;
         for (i in 0...n) {
             var lifeS: Float = 0.15;
-            var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), (tracked.cx + tracked.xr) * 24.0 + rnd(0.0, 5.0, true) * sizeScale, (tracked.cy + tracked.yr) * 24.0 - tracked.hei * 0.5 + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -405,12 +399,9 @@ class FakeHeroDeath extends GameCinematic {
     public function recalHeroToQueen(): Void {
         var ratioX: Float = 0.0;
         var ratioY: Float = 0.0;
-        var hero2: en.Hero = this.hero;
-        var startX: Float = (hero2.cx + hero2.xr) * 24.0;
-        var hero3: en.Hero = this.hero;
-        var startY: Float = (hero3.cy + hero3.yr) * 24.0;
-        var queen: en.mob.boss.Queen = this.queen;
-        var targetHeight: Float = (queen.cy + queen.yr) * 24.0 - 96.0;
+        var startX: Float = this.hero.getFootX();
+        var startY: Float = this.hero.getFootY();
+        var targetHeight: Float = this.queen.getFootY() - 96.0;
         var targetX: Float = this.queen.get_handX() + this.hero.dir * cast(this.inf.props.x, Float) * 24.0;
         var targetY: Float = this.queen.get_handY() + cast(this.inf.props.y, Float) * 24.0;
         var firstEnded = false;
@@ -468,12 +459,10 @@ class FakeHeroDeath extends GameCinematic {
         super.repeat(function(r: Float) { this.hom.dx = this.hom.dir * 0.02; }, 1.5, 0.1);
         this.tw.createMs(this.hom.bodyScale, 0.1>0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var x: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
+        var x: Float = this.corpse.getFootX() - this.corpse.dir * 22;
         var arg0Corpse3: en.HeroDeadCorpse = this.corpse;
         var arg0CorpseCellY: Float = arg0Corpse3.cy + arg0Corpse3.yr;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        this.fxHomunculusExit(x, arg0CorpseCellY * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
+        this.fxHomunculusExit(x, arg0CorpseCellY * 24.0 - 6.0, this.corpse.getFootY(), this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
     }, 0.9, 0.1);
     }
 

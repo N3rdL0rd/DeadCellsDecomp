@@ -28,9 +28,8 @@ class Scissor extends tool.Weapon {
         this.owner._level.viewport.bumpDir(this.owner.dir, 1.5);
         this.owner._level.viewport.shakeS(0.5, 0.5, 0.2);
         if (super.get_cycle() == 0) {
-            var owner3: en.Hero = this.owner;
             var owner2: en.Hero = this.owner;
-            this.owner._level.fx.stoneExplosion((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 4 * 24, (owner2.cy + owner2.yr) * 24.0, 7.199999999999999, 4940167, false, 15);
+            this.owner._level.fx.stoneExplosion(this.owner.getFootX() + this.owner.dir * 4 * 24, owner2.getFootY(), 7.199999999999999, 4940167, false, 15);
         }
         var owner4: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
@@ -117,7 +116,7 @@ class Scissor extends tool.Weapon {
                             var n: Null<Int> = 16777215;
                                                         var o: tool.OnionSkin = tool.OnionSkin.fromEntity(owner2, clone, n, cast 1, cast(this.itemInf.props.duration, Float) * 1.3, false, true, 0.6);
                             this.owner.lockControlsS(cast(this.itemInf.props.duration, Float) * 1.2);
-                            this.owner._level.fx.scissorKillAnnounce((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 1);
+                            this.owner._level.fx.scissorKillAnnounce(e2.getFootX(), e2.getCenterY(), 1);
                             this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.scissors_Combo, null, null, null);
                             this.delayer.addS(null, function() {
                             var mobData: Data.Mob;
@@ -343,7 +342,7 @@ class Scissor extends tool.Weapon {
             for (sp in slicedPart) {
                 var owner: en.Hero;
                 owner = this.owner;
-                sp.dx = 4 * ((e == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * (0.045 + Math.random() * 0.020000000000000004);
+                sp.dx = 4 * ((e == null ? owner.dir : (owner.getFootX() > e.getFootX() ? -1 : 1))) * (0.045 + Math.random() * 0.020000000000000004);
                 sp.dy = -0.4;
             }
             var slicedPart2: en.SlicePart = slicedPart[0];

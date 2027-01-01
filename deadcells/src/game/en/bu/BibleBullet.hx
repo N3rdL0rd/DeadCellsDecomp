@@ -60,7 +60,7 @@ class BibleBullet extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("destroy", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         var parent: Entity = this.parent;
-        this.curAng = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent.cy + parent.yr) * 24.0 - parent.hei * 0.5), (this.cx + this.xr) * 24.0 - (parent.cx + parent.xr) * 24.0);
+        this.curAng = Math.atan2(this.getCenterY() - parent.getCenterY(), this.getFootX() - parent.getFootX());
     }
 
     public override function initGfx(): Void {
@@ -150,7 +150,7 @@ class BibleBullet extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.hasSetF("flyingPageFx", cast(this.itemInf.props.duration3, Float) * this.cd.baseFps, false)) {
-            this._level.fx.bibleFlyingPage(this.pageSb, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx, this.dy);
+            this._level.fx.bibleFlyingPage(this.pageSb, this.getFootX(), this.getCenterY(), this.dx, this.dy);
         }
     }
 
@@ -158,10 +158,8 @@ class BibleBullet extends en.Bullet {
         this.dx = this.dy = 0.0;
         var targetDist: Float = this.distance;
         this.curAng += this.dir * this.rotSpeed;
-        var parent2: Entity = this.parent;
-        var newPosX: Float = (parent2.cx + parent2.xr) * 24.0 + targetDist * Math.cos(this.curAng);
-        var parent3: Entity = this.parent;
-        var newPosY: Float = (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 + targetDist * Math.sin(this.curAng);
+        var newPosX: Float = this.parent.getFootX() + targetDist * Math.cos(this.curAng);
+        var newPosY: Float = this.parent.getCenterY() + targetDist * Math.sin(this.curAng);
         this.setPosPixel(newPosX, newPosY);
     }
 

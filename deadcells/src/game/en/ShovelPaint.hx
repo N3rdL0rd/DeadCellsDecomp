@@ -46,7 +46,7 @@ class ShovelPaint extends Entity {
             this._level.game.user.itemMeta.unlockItem("ShovelKnight");
             this._level.game.log.blueprint("ShovelKnight", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.4);
-            this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 7317724);
+            this._level.fx.dust(this.getCenterY(), this.getCenterY(), 48.0, 60, 7317724);
             this._level.fx.flashMask(7317724, 0.3, 1);
         }
         var lAudio: LevelAudio = this._level.lAudio;
@@ -57,7 +57,7 @@ class ShovelPaint extends Entity {
             case 2: hxd.Res.sfx.env.item_break3;
             default: hxd.Res.sfx.env.item_break4;
         }
-        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
     }
 
     public override function initGfx(): Void {

@@ -68,8 +68,8 @@ class ShovelCampFire extends en.Interactive {
         this.fire = hSprite;
         this._level.scroller.addChildAt(this.fire, Const.DP_ROOM_MAIN_FX);
         var fire: HSprite = this.fire;
-        fire.x = (this.cx + this.xr) * 24.0;
-        fire.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        fire.x = this.getFootX();
+        fire.y = this.getCenterY();
         this.fire.setCenterRatio(0.6, 0.5);
         this.fire.get_anim().play("fxLHFireSmall", null, null).loop(null);
         var anim: AnimManager = this.fire.get_anim();
@@ -78,7 +78,7 @@ class ShovelCampFire extends en.Interactive {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
         (cast this.fire.addShader(new GradientHiLo(16753152, 16769570, null)) : GradientHiLo);
-        this.fireSfx = this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.loreroom_shovelknight_campfire, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+        this.fireSfx = this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.loreroom_shovelknight_campfire, this.getFootX(), this.getCenterY(), null);
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
@@ -179,7 +179,7 @@ class ShovelCampFire extends en.Interactive {
 
     public override function onDie(): Void {
         var fx2: Fx = this._level.fx;
-        fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
+        fx2.jarExplosion(this.getFootX(), this.getFootY() - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         var lAudio: LevelAudio = this._level.lAudio;
         var random: Int = Std.random(4);
         var itemBreak: hxd.res.Sound = switch (random) {
@@ -188,7 +188,7 @@ class ShovelCampFire extends en.Interactive {
             case 2: hxd.Res.sfx.env.item_break3;
             default: hxd.Res.sfx.env.item_break4;
         }
-        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
         super.onDie();
     }
 

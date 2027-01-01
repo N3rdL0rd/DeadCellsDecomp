@@ -92,7 +92,7 @@ class Flower extends en.Interactive {
         e.dx = (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
         e.dy = -0.6;
         var fx2: Fx = this._level.fx;
-        fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
+        fx2.jarExplosion(this.getFootX(), this.getFootY() - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         var lAudio: LevelAudio = this._level.lAudio;
         var random: Int = Std.random(4);
         var itemBreak: hxd.res.Sound = switch (random) {
@@ -101,7 +101,7 @@ class Flower extends en.Interactive {
             case 2: hxd.Res.sfx.env.item_break3;
             default: hxd.Res.sfx.env.item_break4;
         }
-        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
         super.onDie();
     }
 

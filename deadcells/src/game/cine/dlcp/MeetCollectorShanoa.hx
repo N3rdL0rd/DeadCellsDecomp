@@ -17,7 +17,7 @@ class MeetCollectorShanoa extends GameCinematic {
         this.onSkip = this.onComplete;
         this.disableShowHUD = true;
         this.cm.create({
-            this.heroWalkUntil(hero, (shanoa.cx + shanoa.xr) * 24.0 - 72.0, 1, () -> this.cm.signal("walk"));
+            this.heroWalkUntil(hero, shanoa.getFootX() - 72.0, 1, () -> this.cm.signal("walk"));
             end("walk");
             500;
             this.onResize();

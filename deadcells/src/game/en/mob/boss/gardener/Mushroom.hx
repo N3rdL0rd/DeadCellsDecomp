@@ -50,7 +50,7 @@ class Mushroom extends en.Interactive {
     }
 
     public function createMushroom(): Void {
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, this.getFootX(), this.getCenterY(), null, null, null);
         this.spr.get_anim().resumeCurrentAnim();
         this.spr.get_anim().unsuspend();
         var cd2: tool.Cooldown = this.cd;
@@ -225,13 +225,13 @@ class Mushroom extends en.Interactive {
             heroCd.setF("airControlBlocker", this._level.game.hero.cd.baseFps, false);
             if (this.unKillable != false && this.sideOfTheRoom == 0 || this.gardenerBoss == null) {
             }
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_bounce, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_bounce, this.getFootX(), this.getCenterY(), null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("notReadyBounce", 0.5 * this.cd.baseFps, false);
             this.willExplode();
-            this._level.fx.mushSpores((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0, -6.0, 7682459, null);
-            this._level.fx.mushSpores((this.cx + this.xr) * 24.0 + 10.0, (this.cy + this.yr) * 24.0, 6.0, 7682459, null);
-            this._level.fx.mushSpores((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -1.0 + Math.random() * 2.0, 7682459, null);
+            this._level.fx.mushSpores(this.getFootX() - 10.0, this.getFootY(), -6.0, 7682459, null);
+            this._level.fx.mushSpores(this.getFootX() + 10.0, this.getFootY(), 6.0, 7682459, null);
+            this._level.fx.mushSpores(this.getFootX(), this.getFootY(), -1.0 + Math.random() * 2.0, 7682459, null);
             return;
         }
     }
@@ -243,7 +243,7 @@ class Mushroom extends en.Interactive {
         if (this.thrown) {
             return;
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, this.getFootX(), this.getCenterY(), null, null, null);
         if (this.spr != null && this.spr.get_anim() != null) {
             this.spr.get_anim().play("throw", null, null).loop(null);
         }
@@ -288,18 +288,18 @@ class Mushroom extends en.Interactive {
         }
         super.onTouch(e);
         if (this.excited == false && this.sideOfTheRoom != 0) {
-            if (((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1) > 0 && e.dx > 0.0) {
+            if ((this.getFootX() < e.getFootX() ? -1 : 1) > 0 && e.dx > 0.0) {
                 if (Std.is(e, en.mob.ThrowableMushroom)) {
                     (cast e : en.mob.ThrowableMushroom).bumpIntoTheAir();
                 } else {
-                    e.bump(((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1) * -0.075, 0.0, null);
+                    e.bump((this.getFootX() < e.getFootX() ? -1 : 1) * -0.075, 0.0, null);
                 }
             } else {
-                if (((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1) < 0 && e.dx < 0.0) {
+                if ((this.getFootX() < e.getFootX() ? -1 : 1) < 0 && e.dx < 0.0) {
                     if (Std.is(e, en.mob.ThrowableMushroom)) {
                         (cast e : en.mob.ThrowableMushroom).bumpIntoTheAir();
                     } else {
-                        e.bump(((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1) * -0.075, 0.0, null);
+                        e.bump((this.getFootX() < e.getFootX() ? -1 : 1) * -0.075, 0.0, null);
                     }
                 }
             }
@@ -338,7 +338,7 @@ class Mushroom extends en.Interactive {
             }
         }
         var touchedWall: Bool = false;
-        this._level.fx.mushroomPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680);
+        this._level.fx.mushroomPop(this.getFootX(), this.getCenterY(), 16711680);
         en.BodyPart.fromEntity(this, [5669022], 1.0, null, null, null, null, null, null);
         en.BodyPart.fromEntity(this, [16724787], 1.0, null, null, null, null, null, null);
         for (e in this._level.entities) {
@@ -391,14 +391,14 @@ class Mushroom extends en.Interactive {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
-                var forceX: Float = cast(this.inf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist;
-                var forceY: Float = cast(this.inf.props.bump, Float) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / dist;
+                var forceX: Float = cast(this.inf.props.bump, Float) * (e.getFootX() - this.getFootX()) / dist;
+                var forceY: Float = cast(this.inf.props.bump, Float) * (e.getCenterY() - this.getCenterY()) / dist;
                 e.bump(forceX * 2.0, forceY * 2.0, null);
                 if (Std.is(e, en.Hero) && e.collisionMode == CollisionMode.Ladder) {
                     (cast e : en.Hero).stopClimbing();
@@ -407,10 +407,10 @@ class Mushroom extends en.Interactive {
         }
         var viewport: Viewport = this._level.viewport;
         var margin: Int = 100;
-        var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var dx: Float = this.getFootX() - viewport.x;
         var flag: Bool;
         if ((dx < 0.0 ? -dx : dx) <= ((viewport.wid >> 1) + margin : Float)) {
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            var dy: Float = this.getCenterY() - viewport.y;
             flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + margin : Float);
         } else {
             flag = false;
@@ -420,10 +420,10 @@ class Mushroom extends en.Interactive {
             this._level.viewport.shakeS(shakeForce, shakeForce, 1.0);
             this._level.fx.flashMask(7625956, 0.3, 0.05);
             Boot.ME.slowMo(0.05, 0.0, true, null);
-            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, 600.0, 2.5, 1.5, null);
-            this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097);
+            FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 7625956, 600.0, 2.5, 1.5, null);
+            this._level.fx.deflagration(this.getFootX(), this.getCenterY(), this.range * 24.0, 300543, 4871097);
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_explode, this.getFootX(), this.getCenterY(), null, null, null);
         var flag2: Bool;
         if (this.coll != null) {
             var coll3: en.mob.boss.GardenerBoss = this.coll;
@@ -547,7 +547,7 @@ class Mushroom extends en.Interactive {
         if (this.coll != null) {
             this.killCounter--;
             if (this.killCounter == 10) {
-                this._level.fx.radiusAlertMushroomExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.2, 16711680);
+                this._level.fx.radiusAlertMushroomExplosion(this.getFootX(), this.getCenterY(), 0.2, 16711680);
             }
             if (this.killCounter <= 30 && this.killCounter >= 20 && (this.killCounter : Int) % 10 == 0) {
                 this.flashRed();
@@ -575,7 +575,7 @@ class Mushroom extends en.Interactive {
         if (this.spr != null) {
             value = this.spr.y;
         } else {
-            value = (this.cy + this.yr) * 24.0;
+            value = this.getFootY();
         }
         @:bypassAccessor spr2.y = value - this.radius;
         var spr3: HSprite = this.spr;

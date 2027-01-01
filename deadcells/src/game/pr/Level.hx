@@ -629,8 +629,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     var value: Float = (pf.left + posX) * 24;
                     var walkY: Float;
                     walkY = pf.walkY * 24;
-                    var interX: Float = (inter.cx + inter.xr) * 24.0;
-                    var interCenterY: Float = (inter.cy + inter.yr) * 24.0 - inter.hei * 0.5;
+                    var interX: Float = inter.getFootX();
+                    var interCenterY: Float = inter.getCenterY();
                     if (Math.sqrt((value - interX) * (value - interX) + (walkY - interCenterY) * (walkY - interCenterY)) < inter.hei * 1.5) {
                         interFound = true;
                         break;
@@ -1863,7 +1863,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         if (!failed) {
             var npc: en.inter.npc.BossRushNPC = this.getEntities(en.inter.npc.BossRushNPC)[0];
             if (npc != null) {
-                this.game.hero.setPosPixel((npc.cx + npc.xr) * 24.0 - 96.0, (npc.cy + npc.yr) * 24.0 - npc.hei * 0.5);
+                this.game.hero.setPosPixel(npc.getFootX() - 96.0, npc.getCenterY());
                 this.viewport.jumpToTarget();
                 this.game.hero.lookAt(npc);
             }
@@ -3799,11 +3799,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var distY2: Float = 0.0;
                 var combinedSquareDistance2: Float = 3.0;
                 var combinedRadius2: Float = 1.0;
-                if (entityA.useRectHitbox && (entityB.cx + entityB.xr) * 24.0 >= (entityA.cx + entityA.xr) * 24.0 - entityA.radius && (entityA.cx + entityA.xr) * 24.0 + entityA.radius >= (entityB.cx + entityB.xr) * 24.0 && (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 >= (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 - entityA.hei * 0.5 && (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 < (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 + entityA.hei * 0.5 || entityB.useRectHitbox && (entityA.cx + entityA.xr) * 24.0 >= (entityB.cx + entityB.xr) * 24.0 - entityB.radius && (entityB.cx + entityB.xr) * 24.0 + entityB.radius >= (entityA.cx + entityA.xr) * 24.0 && (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 >= (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 - entityB.hei * 0.5 && (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 < (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 + entityB.hei * 0.5) {
+                if (entityA.useRectHitbox && entityB.getFootX() >= entityA.getFootX() - entityA.radius && entityA.getFootX() + entityA.radius >= entityB.getFootX() && entityB.getCenterY() >= entityA.getCenterY() - entityA.hei * 0.5 && entityB.getCenterY() < entityA.getCenterY() + entityA.hei * 0.5 || entityB.useRectHitbox && entityA.getFootX() >= entityB.getFootX() - entityB.radius && entityB.getFootX() + entityB.radius >= entityA.getFootX() && entityA.getCenterY() >= entityB.getCenterY() - entityB.hei * 0.5 && entityA.getCenterY() < entityB.getCenterY() + entityB.hei * 0.5) {
                     combinedSquareDistance2 = 0.0;
                 } else {
-                    distX2 = (entityB.cx + entityB.xr) * 24.0 - (entityA.cx + entityA.xr) * 24.0;
-                    distY2 = (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 - ((entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5);
+                    distX2 = entityB.getFootX() - entityA.getFootX();
+                    distY2 = entityB.getCenterY() - entityA.getCenterY();
                     combinedSquareDistance2 = distX2 * distX2 + distY2 * distY2;
                     combinedRadius2 = entityA.radius + entityB.radius;
                 }
@@ -3946,7 +3946,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var c: en.inter.npc.Collector = new en.inter.npc.Collector(this, r);
                         c.init();
                         c.dir = 1;
-                        c.setPosPixel((cm.cx + cm.xr) * 24.0 - 192.0 - 4.0, (cm.cy + cm.yr) * 24.0);
+                        c.setPosPixel(cm.getFootX() - 192.0 - 4.0, cm.getFootY());
                     }
                 case "dancingGhosts":
                     (new en.inter.DancingGhosts(this, cx, cy)).init();
@@ -4037,7 +4037,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 case "skinner":
                     s = new Skinner(this, cx, cy);
                     s.init();
-                    s.setPosPixel((s.cx + s.xr) * 24.0 + 7.0, (s.cy + s.yr) * 24.0);
+                    s.setPosPixel(s.getFootX() + 7.0, s.getFootY());
                 case "skulBonePile":
                     e2 = new en.deco.SkulBonePile(this, cx, cy);
                     e2.init();

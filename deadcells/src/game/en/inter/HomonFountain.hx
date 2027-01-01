@@ -24,7 +24,7 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function get_interactX(): Float {
-        return (this.cx + this.xr) * 24.0 - 55.0;
+        return this.getFootX() - 55.0;
     }
 
     public override function initGfx(): Void {
@@ -101,7 +101,7 @@ class HomonFountain extends en.Interactive {
         if (this.spr != null) {
             x = this.spr.x;
         } else {
-            x = (this.cx + this.xr) * 24.0;
+            x = this.getFootX();
         }
         @:bypassAccessor glow.x = x;
         glow.posChanged = true;
@@ -109,7 +109,7 @@ class HomonFountain extends en.Interactive {
         if (this.spr != null) {
             y = this.spr.y;
         } else {
-            y = (this.cy + this.yr) * 24.0;
+            y = this.getFootY();
         }
         @:bypassAccessor glow.y = y;
         var value: Float = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.12);
@@ -121,7 +121,7 @@ class HomonFountain extends en.Interactive {
         if (this.spr != null) {
             x2 = this.spr.x;
         } else {
-            x2 = (this.cx + this.xr) * 24.0;
+            x2 = this.getFootX();
         }
         @:bypassAccessor flowers.x = x2;
         flowers.posChanged = true;
@@ -129,19 +129,19 @@ class HomonFountain extends en.Interactive {
         if (this.spr != null) {
             value3 = this.spr.y;
         } else {
-            value3 = (this.cy + this.yr) * 24.0;
+            value3 = this.getFootY();
         }
         @:bypassAccessor flowers.y = value3 + 18.0;
         if (!this.cd.hasSetS("dripLeft", 0.06, false)) {
-            this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 - 55.199999999999996, (this.cy + this.yr) * 24.0 - 60.0, 1 + Std.random(3), 7979208);
+            this._level.fx.throneFountainDrips(this.getFootX() - 55.199999999999996, this.getFootY() - 60.0, 1 + Std.random(3), 7979208);
         }
         var rtClock = this.cd;
         var rtRate = this.cd;
         if (!rtClock.hasSetF("dripRight", (0.7 + Math.random() * 1.8) * rtRate.baseFps, false)) {
-            this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 + 54.0, (this.cy + this.yr) * 24.0 - 60.0, 1, 7979208);
+            this._level.fx.throneFountainDrips(this.getFootX() + 54.0, this.getFootY() - 60.0, 1, 7979208);
         }
         if (!this.cd.hasSetS("glow", 0.03, false)) {
-            this._level.fx.throneFountainGlow((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 24.0, 5957607);
+            this._level.fx.throneFountainGlow(this.getFootX(), this.getFootY() - 24.0, 5957607);
         }
     }
 
@@ -154,10 +154,10 @@ class HomonFountain extends en.Interactive {
             if (gameHero == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
-                var gameHeroCenterY: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
+                var gameHeroX: Float = gameHero.getFootX();
+                var gameHeroCenterY: Float = gameHero.getCenterY();
                 dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
             flag = dist > 120.0;

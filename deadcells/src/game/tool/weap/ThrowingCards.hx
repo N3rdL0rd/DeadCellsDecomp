@@ -11,11 +11,9 @@ class ThrowingCards extends tool.Weapon {
 
     public override function get_shootX(): Float {
         if (super.get_cycle() == 1) {
-            var owner2: en.Hero = this.owner;
-            return (owner2.cx + owner2.xr) * 24.0;
+            return this.owner.getFootX();
         }
-        var owner3: en.Hero = this.owner;
-        return (owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 15;
+        return this.owner.getFootX() + this.owner.dir * 15;
     }
 
     public override function get_shootY(): Float {
@@ -85,12 +83,12 @@ class ThrowingCards extends tool.Weapon {
                     var owner2: en.Hero = this.owner;
                     var cy3: Float = owner3.cy;
                     var value4: Float = (cy3 + owner3.yr) * 24.0;
-                    var y: Float = value4 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
+                    var y: Float = value4 - owner3.hei * 0.5 - ammo.getCenterY();
                     var cx3: Float = owner2.cx;
-                    var ang: Float = Math.atan2(y, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
+                    var ang: Float = Math.atan2(y, (cx3 + owner2.xr) * 24.0 - ammo.getFootX());
                     b = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, true);
                     b.init();
-                    b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(ang), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(ang));
+                    b.initOrigin(ammo.getFootX() + 12.0 * Math.cos(ang), ammo.getCenterY() + 12.0 * Math.sin(ang));
                     b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
                     b.enableHeroFalling(null);
                     var curSkillInf3: Data.Weapon_strikeChain = super.get_curSkillInf();

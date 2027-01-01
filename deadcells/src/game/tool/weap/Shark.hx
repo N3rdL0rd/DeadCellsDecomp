@@ -9,13 +9,11 @@ class Shark extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 10;
+        return this.owner.getFootX() + this.owner.dir * 10;
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5;
+        return this.owner.getCenterY();
     }
 
     public override function onExecute(): Bool {
@@ -25,9 +23,7 @@ class Shark extends tool.Weapon {
             this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
             this.owner.breakBreakableGround(this.owner.cx + Std.int(this.owner.dir * 3), this.owner.cy);
             if (super.checkGroundHit(3)) {
-                var owner2: en.Hero = this.owner;
-                var owner3: en.Hero = this.owner;
-                this.owner._level.fx.groundStones((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 24 * 3, (owner3.cy + owner3.yr) * 24.0, null, null);
+                this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * 3, this.owner.getFootY(), null, null);
             }
         } else {
             if (super.get_cycle() >= 2) {
@@ -98,10 +94,10 @@ class Shark extends tool.Weapon {
             return (this.owner.dir == 1 ? 0.0 : -3.14) - 0.4 * this.owner.dir;
         }
         var owner4: en.Hero = this.owner;
-        var dir: Int = (e == null ? owner4.dir : ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? owner4.dir : (e.getFootX() < owner4.getFootX() ? -1 : 1));
         var base: Float = (dir == 1 ? 0.0 : 3.14);
         var owner3: en.Hero = this.owner;
-        var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - owner3.getCenterY(), e.getFootX() - owner3.getFootX()));
         var ang2: Float = ang;
         while (ang2 < -3.141592653589793) {
             ang2 += 6.283185307179586;

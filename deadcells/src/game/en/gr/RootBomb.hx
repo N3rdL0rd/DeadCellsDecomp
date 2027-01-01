@@ -28,7 +28,7 @@ class RootBomb extends en.gr.GrenadeSkill {
     public override function postUpdate(): Void {
         super.postUpdate();
         var fx2: Fx = this._level.fx;
-        fx2.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
+        fx2.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             var cd2: tool.Cooldown = this.cd;
@@ -407,8 +407,8 @@ class RootBomb extends en.gr.GrenadeSkill {
             }
         }
         var fx3: Fx = this._level.fx;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var item11: tool.InventItem = this.item;
         if (item11._itemData == null) {
             var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -446,8 +446,8 @@ class RootBomb extends en.gr.GrenadeSkill {
         fx3.rootNova(xPx, centerY, cast(item11._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0, c);
         this._level.fx.flashMask(c, 0.2, 0.1);
         var level2: pr.Level = this._level;
-        var xPx2: Float = (this.cx + this.xr) * 24.0;
-        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = this.getFootX();
+        var centerY2: Float = this.getCenterY();
         var item12: tool.InventItem = this.item;
         if (item12._itemData == null) {
             var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

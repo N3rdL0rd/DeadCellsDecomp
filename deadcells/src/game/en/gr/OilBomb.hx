@@ -28,7 +28,7 @@ class OilBomb extends en.gr.GrenadeSkill {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
+        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
@@ -432,8 +432,8 @@ class OilBomb extends en.gr.GrenadeSkill {
         level2.addAreaAffectS(x, y, cast(propsAoeDuration, Float), 94, cast(arg0Item2._itemData.props.aoeDuration, Float), 0.0, null);
     });
         var fx2: Fx = this._level.fx;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var item9: tool.InventItem = this.item;
         if (item9._itemData == null) {
             var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -471,8 +471,8 @@ class OilBomb extends en.gr.GrenadeSkill {
         fx2.oilNova(xPx, centerY, 24.0 * (cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float)));
         this._level.fx.flashMask(5661097, 0.2, 0.1);
         var level3: pr.Level = this._level;
-        var xPx2: Float = (this.cx + this.xr) * 24.0;
-        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = this.getFootX();
+        var centerY2: Float = this.getCenterY();
         var item10: tool.InventItem = this.item;
         if (item10._itemData == null) {
             var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

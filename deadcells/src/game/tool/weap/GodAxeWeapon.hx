@@ -9,8 +9,7 @@ class GodAxeWeapon extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onOutOfAmmoTry(): Void {
@@ -29,9 +28,7 @@ class GodAxeWeapon extends tool.Weapon {
                 var lAudio: LevelAudio;
                 lAudio = this.owner._level.lAudio;
                 var loadCache: hxd.res.Sound = hxd.Res.sfx.inter.pick_spear;
-                var owner4: en.Hero = this.owner;
-                var owner3: en.Hero = this.owner;
-                lAudio.playEventAt(loadCache, (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, null, null, null);
+                lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
                 if (!recalled) {
                     var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
                     if (propsDuration > 0.0) {
@@ -39,7 +36,7 @@ class GodAxeWeapon extends tool.Weapon {
                         this.owner.lockControlsS(cast(super.get_curSkillInf().props.duration, Float));
                         this.owner.spr.get_anim().play("atkPunchA", null, null).reverse();
                     }
-                    this.owner._level.fx.axeRecalled((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.owner.get_shootX(), this.owner.get_shootY(), 4678079);
+                    this.owner._level.fx.axeRecalled(e.getFootX(), e.getCenterY(), this.owner.get_shootX(), this.owner.get_shootY(), 4678079);
                     super.get_curSkill().startCooldown(this.itemInf.props.castTime);
                 }
                 recalled = true;
@@ -54,7 +51,7 @@ class GodAxeWeapon extends tool.Weapon {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.overrideBaseDamage(this.itemInf.props.power);
         var owner: en.Hero = this.owner;
-        var dir: Int = (owner == null ? snapped.dir : ((owner.cx + owner.xr) * 24.0 < (snapped.cx + snapped.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (owner == null ? snapped.dir : (owner.getFootX() < snapped.getFootX() ? -1 : 1));
         snapped.bump(dir * cast(this.itemInf.props.bump, Float), 0.0, null);
         var sec: Float = cast(this.itemInf.props.lock, Float) * snapped.getDiminishingFactor(40, 2, 8, null);
         snapped.setAffectS(8, sec);

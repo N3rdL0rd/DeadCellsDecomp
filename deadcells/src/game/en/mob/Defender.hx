@@ -309,8 +309,8 @@ class Defender extends en.Mob {
                         } else {
                             var cx: Int = Std.int(((this : Defender).cx + (this : Defender).xr) * 24.0 / 24.0);
                             var centerCy: Int = Std.int((((this : Defender).cy + (this : Defender).yr) * 24.0 - (this : Defender).hei * 0.5) / 24.0);
-                            var aTargetCx: Int = Std.int((aTarget4.cx + aTarget4.xr) * 24.0 / 24.0);
-                            var aTargetCenterCy: Int = Std.int(((aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5) / 24.0);
+                            var aTargetCx: Int = Std.int(aTarget4.getFootX() / 24.0);
+                            var aTargetCenterCy: Int = Std.int(aTarget4.getCenterY() / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = cx;
                                 var tr0_var29: Int = centerCy;
@@ -658,13 +658,13 @@ class Defender extends en.Mob {
                         var all14: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i8];
                         var item17: Int = cast(all14.item, Int);
                         var aTarget7: Entity = (this : Defender).aTarget;
-                        var dir = (aTarget7 == null ? (this : Defender).dir : (((this : Defender).cx + (this : Defender).xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1));
+                        var dir = (aTarget7 == null ? (this : Defender).dir : (((this : Defender).cx + (this : Defender).xr) * 24.0 > aTarget7.getFootX() ? -1 : 1));
                         var flag5: Bool;
                         if (dir == 1 && item17 < (this : Defender).protege.cx) {
                             flag5 = true;
                         } else {
                             var aTarget8: Entity = (this : Defender).aTarget;
-                            var dir2 = (aTarget8 == null ? (this : Defender).dir : (((this : Defender).cx + (this : Defender).xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                            var dir2 = (aTarget8 == null ? (this : Defender).dir : (((this : Defender).cx + (this : Defender).xr) * 24.0 > aTarget8.getFootX() ? -1 : 1));
                             flag5 = dir2 == -1 && (this : Defender).protege.cx < item17;
                         }
                         var all15: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i8];
@@ -701,10 +701,10 @@ class Defender extends en.Mob {
                     flag2 = super.sightCheckCase(protege2.cx - 1, protege2.cy, (null : Null<Int>)) || super.sightCheckCase(protege2.cx + 1, protege2.cy, (null : Null<Int>));
                 } else {
                     var cx: Int;
-                    cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var protegeCx: Int = Std.int((protege2.cx + protege2.xr) * 24.0 / 24.0);
-                    var protegeCenterCy: Int = Std.int(((protege2.cy + protege2.yr) * 24.0 - protege2.hei * 0.5) / 24.0);
+                    cx = Std.int(this.getFootX() / 24.0);
+                    var centerCy: Int = Std.int(this.getCenterY() / 24.0);
+                    var protegeCx: Int = Std.int(protege2.getFootX() / 24.0);
+                    var protegeCenterCy: Int = Std.int(protege2.getCenterY() / 24.0);
                     if (pickLimit != null) {
                         var n5: Int = cx;
                         var n6: Int = centerCy;
@@ -1730,9 +1730,7 @@ class Defender extends en.Mob {
             }
             if (flag45) {
                 this.protege.setAffectS(28, cast(this.shieldInfos.props.duration, Float));
-                var protege5: en.Mob = this.protege;
-                var protege6: en.Mob = this.protege;
-                this._level.fx.shielderLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (protege5.cx + protege5.xr) * 24.0, (protege6.cy + protege6.yr) * 24.0 - protege6.hei * 0.5, Math.random() * 10.0 * (Std.random(2) * 2 - 1), 3635440);
+                this._level.fx.shielderLink(this.getFootX(), this.getCenterY(), this.protege.getFootX(), this.protege.getCenterY(), Math.random() * 10.0 * (Std.random(2) * 2 - 1), 3635440);
                 super.setAffectS(120, cast(this.shieldInfos.props.duration, Float), this.shieldInfos.props.power2, null);
                 this.shieldingSomeone = true;
             }

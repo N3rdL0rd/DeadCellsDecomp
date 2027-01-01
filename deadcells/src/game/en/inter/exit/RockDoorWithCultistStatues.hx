@@ -15,8 +15,8 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
         leftStatue.init();
         var rightStatue: CultistStatue = new CultistStatue(this._level, this.cx + 2, this.cy);
         rightStatue.init();
-        leftStatue.setPosPixel((this.cx + this.xr) * 24.0 - 67.19999999999999, (this.cy + this.yr) * 24.0);
-        rightStatue.setPosPixel((this.cx + this.xr) * 24.0 + 67.19999999999999, (this.cy + this.yr) * 24.0);
+        leftStatue.setPosPixel(this.getFootX() - 67.19999999999999, this.getFootY());
+        rightStatue.setPosPixel(this.getFootX() + 67.19999999999999, this.getFootY());
         rightStatue.dir = -1;
         this.cultistStatues = ([] : Array<CultistStatue>);
         this.cultistStatues.push(leftStatue);

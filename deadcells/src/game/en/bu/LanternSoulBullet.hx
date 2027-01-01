@@ -34,12 +34,12 @@ class LanternSoulBullet extends en.Bullet {
     }
 
     public override function vanish(): Void {
-        this._level.fx.fireBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.colorTail, 6560768);
+        this._level.fx.fireBallVanish(this.getFootX(), this.getCenterY(), this.colorTail, 6560768);
         this.destroy();
     }
 
     public override function playBlockSound(): Void {
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
     }
 
     public override function fixedUpdate(): Void {
@@ -49,7 +49,7 @@ class LanternSoulBullet extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.soul.set_easeSpritePos(false);
-        this.soul.setPosPixel((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
+        this.soul.setPosPixel((this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()));
         this.soul.set_easeSpritePos(true);
     }
 

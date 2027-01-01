@@ -314,7 +314,7 @@ var flag3: Bool;
             this.spr.set(null, "torchBulletOff");
             this.sec.set(null, "torchBulletOff");
             this.tail = en.BulletTail.None;
-            this._level.fx.torchDepleted((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            this._level.fx.torchDepleted(this.getFootX(), this.getCenterY());
         }
     }
 
@@ -347,8 +347,8 @@ var flag3: Bool;
         var spr3: HSprite = this.spr;
         spr3.scaleX = this.dir;
         var sec2: HSprite = this.sec;
-        sec2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        sec2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        sec2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        sec2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var sec3: HSprite = this.sec;
         sec3.rotation = this.r - this.dir * 1.3;
         var sec4: HSprite = this.sec;

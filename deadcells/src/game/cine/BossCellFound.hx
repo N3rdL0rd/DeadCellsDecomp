@@ -19,64 +19,64 @@ class BossCellFound extends GameCinematic {
             c.hasGravity = false;
             this.tw.create_(function(): Dynamic { return (c.sprScaleX + c.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { c.sprScaleX = c.sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
             @:step {
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
+                var _tween: Tween = this.tw.create_(function(): Dynamic { return c.getFootX(); }, function(x: Dynamic): Void {
                     var v: Float = cast(x, Float);
                     c.cx = Std.int(v / 24);
                     c.xr = (v - c.cx * 24) / 24;
-                }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
+                }, null, hero.getFootX() + hero.dir * 35, null, 1200.0);
                 var f = this.cm.signal;
                 _tween.end(function(): Void { f(cast null); });
             };
             @:step {
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cy + c.yr) * 24.0; }, function(x: Dynamic): Void {
+                var _tween: Tween = this.tw.create_(function(): Dynamic { return c.getFootY(); }, function(x: Dynamic): Void {
                     var v: Float = cast(x, Float);
                     c.cy = Std.int(v / 24);
                     c.yr = (v - c.cy * 24) / 24;
-                }, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
+                }, null, hero.getCenterY(), null, 800.0);
             };
             c.c.hasShineFx = false;
             c.cd.setS("shake", 99999.0, false);
             end;
             300;
             @:step {
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
+                var _tween: Tween = this.tw.create_(function(): Dynamic { return c.getFootX(); }, function(x: Dynamic): Void {
                     var v: Float = cast(x, Float);
                     c.cx = Std.int(v / 24);
                     c.xr = (v - c.cx * 24) / 24;
-                }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
+                }, null, hero.getFootX() + hero.dir * 20, TType.TEaseOut, 200.0);
                 var f = this.cm.signal;
                 _tween.end(function(): Void { f(cast null); });
             };
             end;
             hero.spr.get_anim().unsuspend();
             c.cd.unset("shake");
-            pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 13708850, 0.9);
+            pr.Game.ME.curLevel.fx.majorItemCharge(hero.getFootX(), hero.getFootY(), 13708850, 0.9);
             hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
             @:step {
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
+                var _tween: Tween = this.tw.create_(function(): Dynamic { return c.getFootX(); }, function(x: Dynamic): Void {
                     var v: Float = cast(x, Float);
                     c.cx = Std.int(v / 24);
                     c.xr = (v - c.cx * 24) / 24;
-                }, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
+                }, hero.getFootX() + hero.dir * 20, hero.getFootX(), null, 300.0);
             };
             @:step {
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cy + c.yr) * 24.0; }, function(x: Dynamic): Void {
+                var _tween: Tween = this.tw.create_(function(): Dynamic { return c.getFootY(); }, function(x: Dynamic): Void {
                     var v: Float = cast(x, Float);
                     c.cy = Std.int(v / 24);
                     c.yr = (v - c.cy * 24) / 24;
                 }, null, hero.get_headY() - 20.0, null, 450.0);
             };
             600;
-            pr.Game.ME.curLevel.fx.majorItemShine((c.cx + c.xr) * 24.0, (c.cy + c.yr) * 24.0 - c.hei * 0.5, 16397829);
+            pr.Game.ME.curLevel.fx.majorItemShine(c.getFootX(), c.getCenterY(), 16397829);
             1000;
             hero.spr.get_anim().play("secretPortal", null, null);
             c.cd.setS("shake", 99999.0, false);
             750;
             hero.spr.get_anim().suspend();
-            pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+            pr.Game.ME.curLevel.fx.handClap(hero.getFootX() + hero.dir * 6, hero.getFootY() - 50.0);
             100;
             pr.Game.ME.curLevel.fx.flashMask(16024595, 0.35, 0.8);
-            pr.Game.ME.curLevel.fx.majorItemPick((c.cx + c.xr) * 24.0, (c.cy + c.yr) * 24.0 - c.hei * 0.5, 15876629);
+            pr.Game.ME.curLevel.fx.majorItemPick(c.getFootX(), c.getCenterY(), 15876629);
             c.visible = false;
             200;
             hero.setHeadMode(tool.HeadMode.Electric(16087306, 10814725), 1.2, null);

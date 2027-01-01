@@ -86,10 +86,10 @@ class Bat extends en.Mob {
                 flag3 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var cx: Int;
-                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                cx = Std.int(this.getFootX() / 24.0);
+                var centerCy: Int = Std.int(this.getCenterY() / 24.0);
+                var eCx: Int = Std.int(e.getFootX() / 24.0);
+                var eCenterCy: Int = Std.int(e.getCenterY() / 24.0);
                 if (n != null) {
                     var n6: Int = cx;
                     var n7: Int = centerCy;
@@ -435,7 +435,7 @@ class Bat extends en.Mob {
     }
 
     public function playTriggerSound(): Void {
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_bat_trigger, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_bat_trigger, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function onStep(): Void {
@@ -460,10 +460,10 @@ class Bat extends en.Mob {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e2.getFootX();
+                    var eCenterY: Float = e2.getCenterY();
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 flag = distSq <= (this.radius + e2.radius) * (this.radius + e2.radius);
@@ -485,8 +485,8 @@ class Bat extends en.Mob {
         super.postUpdate();
         if (this.spr != null) {
             var spr2: HSprite = this.spr;
-            spr2.x = (this.cx + this.xr) * 24.0;
-            spr2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            spr2.x = this.getFootX();
+            spr2.y = this.getCenterY();
         }
         if (!this.awake) {
             var spr3: HSprite = this.spr;

@@ -82,7 +82,7 @@ class Rampager extends en.Mob {
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "run" && (f == 3 || f == 9)) {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rampager_step, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.getOldSkillInfos("rampage").props.height, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rampager_step, this.getFootX(), this.getFootY(), this.getOldSkillInfos("rampage").props.height, null, null);
             }
         }
     };
@@ -108,7 +108,7 @@ class Rampager extends en.Mob {
             dir = this.dir;
         } else {
             var cellX: Float = this.cx + this.xr;
-            dir = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
+            dir = (aTarget.getFootX() < cellX * 24.0 ? -1 : 1);
         }
         this.dir = dir;
         this.spr.get_anim().stopWithStateAnims();
@@ -346,7 +346,7 @@ class Rampager extends en.Mob {
                     var viewport: Viewport;
                     viewport = this._level.viewport;
                     var cellX: Float = this.cx + this.xr;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var centerY: Float = this.getCenterY();
                     var propsNear: Int = Std.int(cast(this.infos.props.near, Float));
                     var value3: Float = cellX * 24.0 - viewport.x;
                     if (((viewport.wid >> 1) + propsNear : Float) >= (value3 < 0.0 ? -value3 : value3)) {
@@ -443,7 +443,7 @@ class Rampager extends en.Mob {
             if (this.affects[8].length <= 0) {
                 if (this.affects[23].length <= 0 && this.aTarget != null) {
                     var aTarget2: Entity = this.aTarget;
-                    var dir: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (aTarget2 == null ? this.dir : (aTarget2.getFootX() < this.getFootX() ? -1 : 1));
                     flag = dir == this.dir;
                 } else {
                     flag = false;

@@ -276,7 +276,7 @@ class LegendaryAltar extends en.Interactive {
         if (lp) {
             if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
                 this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
-                this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                this._level.fx.itemSold(this.getFootX(), this.getCenterY());
                 var _createMoney: ((Int) -> Void) = (v) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
         e.allocateTo(by);
@@ -365,7 +365,7 @@ class LegendaryAltar extends en.Interactive {
         super.postUpdate();
         if (this.icon != null) {
             var icon2: Icon = this.icon;
-            icon2.x = (this.cx + this.xr) * 24.0;
+            icon2.x = this.getFootX();
             var icon3: Icon = this.icon;
             var y: Float = super.get_headY() - 8.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 20.0);
             icon3.y = y;
@@ -417,7 +417,7 @@ class LegendaryAltar extends en.Interactive {
                 }
                 if (flag2) {
                     this.locked = true;
-                    this._level.fx.legendaryAltarLink(super.get_headX(), super.get_headY() - 8.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 0.2, 15695888, 2107752);
+                    this._level.fx.legendaryAltarLink(super.get_headX(), super.get_headY() - 8.0, e.getFootX(), e.getCenterY(), Math.random() * 0.2, 15695888, 2107752);
                     e.setAffectS(120, 0.4, Const.value0("LegendaryAltarDmgReduction"), null);
                 }
             }

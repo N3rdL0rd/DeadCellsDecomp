@@ -121,7 +121,7 @@ class Demon extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("fxDemonAtkB/fxDemonAtkB", (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) + this.dir * 20), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("fxDemonAtkB/fxDemonAtkB", (((this.spr != null ? this.spr.x : this.getFootX())) + this.dir * 20), ((this.spr != null ? this.spr.y : this.getFootY())), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk.getCastSpeed(), null);
         return;
     };
         atk.dynOnTouchEntity = (this_) -> {
@@ -144,7 +144,7 @@ class Demon extends en.Mob {
         return;
     };
         atk4.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("fxDemonAtkC/fxDemonAtkC", (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) + this.dir * 20), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk4.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("fxDemonAtkC/fxDemonAtkC", (((this.spr != null ? this.spr.x : this.getFootX())) + this.dir * 20), ((this.spr != null ? this.spr.y : this.getFootY())), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk4.getCastSpeed(), null);
         return;
     };
         atk4.dynOnExecute = function(this_): Void { this.bump(this.dir * cast(inf1.props.bump, Float), 0.0, null); };
@@ -173,7 +173,7 @@ class Demon extends en.Mob {
         return;
     };
         atk2.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("fxDemonAtkB/fxDemonAtkB", (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) + this.dir * 20), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk2.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("fxDemonAtkB/fxDemonAtkB", (((this.spr != null ? this.spr.x : this.getFootX())) + this.dir * 20), ((this.spr != null ? this.spr.y : this.getFootY())), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk2.getCastSpeed(), null);
         return;
     };
         atk2.dynOnExecute = function(this_): Void { this.bump(this.dir * cast(inf2.props.bump, Float), 0.0, null); };
@@ -241,7 +241,7 @@ class Demon extends en.Mob {
         }
         atk3.playReleaseSfx(null, null);
         var aTarget: Entity = this.aTarget;
-        ang2 = (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        ang2 = (aTarget == null ? 0.0 : Math.atan2(aTarget.getCenterY() - this.getCenterY(), aTarget.getFootX() - this.getFootX()));
         var angB3: Float = (this.dir == 1 ? 0.0 : 3.14);
         var propsAng: Float = cast(inf3.props.ang, Float);
         var angB2: Float = angB3;
@@ -271,30 +271,30 @@ class Demon extends en.Mob {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         var b: en.bu.FireBall = new en.bu.FireBall(this, atk, ang, cast(inf3.props.speed, Float));
         b.init();
-        b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5);
-        this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+        b.setPosPixel(b.getFootX(), b.getCenterY());
+        this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(16711680, 1.0, null);
         b.sprScaleX = b.sprScaleY = 0.5;
-        b.onBlock = (this_) -> this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 26.400000000000002, 16777088, 16739328);
+        b.onBlock = (this_) -> this._level.fx.deflagration(b.getFootX(), b.getCenterY(), 26.400000000000002, 16777088, 16739328);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
             if (a.isSuccess()) {
-                this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 26.400000000000002, 16777088, 16739328);
+                this._level.fx.deflagration(b.getFootX(), b.getCenterY(), 26.400000000000002, 16777088, 16739328);
             }
         };
         this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         atk = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         var b2: en.bu.FireBall = new en.bu.FireBall(this, atk, ang, cast(inf3.props.speed, Float) - 0.1);
         b2.init();
-        b2.setPosPixel((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5 + 22.0);
-        this._level.fx.playAnimOld("shot", (b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, this.dir, null, null, null);
+        b2.setPosPixel(b2.getFootX(), b2.getCenterY() + 22.0);
+        this._level.fx.playAnimOld("shot", b2.getFootX(), b2.getCenterY(), this.dir, null, null, null);
         b2.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b2.tail = en.BulletTail.Line(16711680, 1.0, null);
         b2.sprScaleX = b2.sprScaleY = 0.5;
-        b2.onBlock = (this_) -> this._level.fx.deflagration((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, 26.400000000000002, 16777088, 16739328);
+        b2.onBlock = (this_) -> this._level.fx.deflagration(b2.getFootX(), b2.getCenterY(), 26.400000000000002, 16777088, 16739328);
         b2.onBulletHit = (b, e) -> {
         if (e.isSuccess()) {
-            this._level.fx.deflagration((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, 26.400000000000002, 16777088, 16739328);
+            this._level.fx.deflagration(b2.getFootX(), b2.getCenterY(), 26.400000000000002, 16777088, 16739328);
         }
         return;
         };
@@ -347,7 +347,7 @@ class Demon extends en.Mob {
             this.bump(0.0, -cast(inf4.props.bump, Float), null);
         } else {
             var aTarget: Entity = this.aTarget;
-            this.bump(cast(s.data, Int) * (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * 0.15, -cast(inf4.props.bump, Float), null);
+            this.bump(cast(s.data, Int) * (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1)) * 0.15, -cast(inf4.props.bump, Float), null);
         }
         this.lockAiS(inf4.lockAiAfter);
         s.playReleaseSfx(null, null);
@@ -452,7 +452,7 @@ class Demon extends en.Mob {
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
         this.frict = Const.value0("EntityFriction");
-        this.fallStartY = (this.cy + this.yr) * 24.0;
+        this.fallStartY = this.getFootY();
         if (safely) {
             super.setAffectS(63, 3.0);
         }
@@ -895,10 +895,10 @@ class Demon extends en.Mob {
                 var noSetS: Bool = this.remainingShots > 0 ? !this.cd.hasSetS("shootTracking", 0.3, false) : false;
                 if (noSetS) {
                     var aTarget4: Entity = this.aTarget;
-                    var searchShootSpot: Bool = this.searchShootSpot(4, 9, -(aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)));
+                    var searchShootSpot: Bool = this.searchShootSpot(4, 9, -(aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1)));
                     if (!searchShootSpot) {
                         var aTarget2: Entity = this.aTarget;
-                        this.searchShootSpot(4, 9, (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)));
+                        this.searchShootSpot(4, 9, (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)));
                     }
                 }
                 var flag7: Bool;
@@ -1066,7 +1066,7 @@ class Demon extends en.Mob {
                 if (flag18) {
                     var flyTo4: tool.CPoint = this.flyTo;
                     var aTarget11: Entity = this.aTarget;
-                    flyTo4.cx = this.aTarget.cx - (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1)) * 2;
+                    flyTo4.cx = this.aTarget.cx - (aTarget11 == null ? this.dir : (this.getFootX() > aTarget11.getFootX() ? -1 : 1)) * 2;
                     flyTo4.cy = this.aTarget.cy;
                 }
             }
@@ -1223,7 +1223,7 @@ class Demon extends en.Mob {
             var value3: Float = this.flyTo.cx + 0.5;
             var value4: Float = this.flyTo.cy + 0.5;
             if (Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) > 1.5) {
-                var a: Float = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.flyTo.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
+                var a: Float = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - this.getCenterY(), (this.flyTo.cx + 0.5) * 24.0 - this.getFootX());
                 this.dx += Math.cos(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
                 this.dy += Math.sin(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
             } else {
@@ -1233,13 +1233,13 @@ class Demon extends en.Mob {
             if (!this.cd.hasSetS("dirUpdate", 0.2, false)) {
                 var dir: Int;
                 if (this.aTarget == null) {
-                    dir = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
+                    dir = (this.getFootX() < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
                 } else {
                     var aTarget2: Entity = this.aTarget;
                     if (aTarget2 == null) {
                         dir = this.dir;
                     } else {
-                        dir = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                        dir = (aTarget2.getFootX() < this.getFootX() ? -1 : 1);
                     }
                 }
                 super.setDirDelayed(dir);

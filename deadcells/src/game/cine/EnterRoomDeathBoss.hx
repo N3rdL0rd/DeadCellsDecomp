@@ -126,7 +126,7 @@ class EnterRoomDeathBoss extends GameCinematic {
                     }
                 };
                 boss.get_mvFly().onTargetReached = function() {
-                    boss.setPosPixel(moveDestX * 24, (boss.cy + boss.yr) * 24.0);
+                    boss.setPosPixel(moveDestX * 24, boss.getFootY());
                     boss.resetMove();
                     this.cm.signal("targetReached");
                 };

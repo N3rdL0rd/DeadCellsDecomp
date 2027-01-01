@@ -37,8 +37,8 @@ class DancingGhosts extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.mobius) {
-            var newSprX: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.mobiusTime + Math.PI / 2.0) * this.xOffset;
-            var newSprY: Float = (this.cy + this.yr) * 24.0 + Math.sin(this.mobiusTime / 2.0) * this.yOffset;
+            var newSprX: Float = this.getFootX() + Math.cos(this.mobiusTime + Math.PI / 2.0) * this.xOffset;
+            var newSprY: Float = this.getFootY() + Math.sin(this.mobiusTime / 2.0) * this.yOffset;
             var spr: HSprite = this.spr;
             spr.x = newSprX;
             spr.y = newSprY;
@@ -60,12 +60,12 @@ class DancingGhosts extends en.Interactive {
         super.onActivate(by, lp);
         this.canTrigger = false;
         this.hero = by;
-        this.baseY = (this.cy + this.yr) * 24.0;
+        this.baseY = this.getFootY();
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             by.cancelVelocities();
             this._level.viewport.track(this, null);
-            gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - this.dir * 6 * 24 * 0.5, -this.dir, (null : Null<Float>), null);
+            gc.heroWalkUntil(by, this.getFootX() - this.dir * 6 * 24 * 0.5, -this.dir, (null : Null<Float>), null);
             end("walk");
             by.lookAt(this);
             500;
@@ -76,7 +76,7 @@ class DancingGhosts extends en.Interactive {
             Audio.ME.overrideMusic(tool.MusicManager.get("ghost_dance", null), null, 1.5);
             by.spr.get_anim().play("sit", null, null).stopOnLastFrame();
             2000;
-            this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var rtValue: Float = cast(_setV, Float); this.setPosPixel((this.cx + this.xr) * 24.0, rtValue); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
+            this.tw.create_(function(): Dynamic { return this.getFootY(); }, function(_setV: Dynamic): Void { var rtValue: Float = cast(_setV, Float); this.setPosPixel(this.getFootX(), rtValue); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
             this._level.fx.surprise(by, null);
             4000;
             this.mobius = true;
@@ -94,7 +94,7 @@ class DancingGhosts extends en.Interactive {
 
     public function onEndCinematic(gc: GameCinematic): Void {
         Audio.ME.stopOverrideMusic(1.5);
-        super.setPosPixel((this.cx + this.xr) * 24.0, this.baseY - this.yOffsetToRoomCenter);
+        super.setPosPixel(this.getFootX(), this.baseY - this.yOffsetToRoomCenter);
         this.mobius = true;
         this.hero.spr.get_anim().stopWithStateAnims();
         this._level.viewport.track(this.hero, null);

@@ -146,7 +146,7 @@ class Bomber extends en.Mob {
             g.onTrigger = () -> {
                 var e: tool.Team.TeamIterator;
                 var r: Float = inf3.radius * 24.0;
-                g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
+                g._level.fx.deflagration(g.getFootX(), g.getCenterY(), r, 16711680, 6041984);
                 g._level.viewport.shakeS(0.5, 0.5, 0.3);
                 if (this._team == null) {
                     e = null;
@@ -162,10 +162,10 @@ class Bomber extends en.Mob {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var gX: Float = (g.cx + g.xr) * 24.0;
-                            var gCenterY: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                            var eX: Float = (e.cx + e.xr) * 24.0;
-                            var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var gX: Float = g.getFootX();
+                            var gCenterY: Float = g.getCenterY();
+                            var eX: Float = e.getFootX();
+                            var eCenterY = e.getCenterY();
                             distSq = (gX - eX) * (gX - eX) + (gCenterY - eCenterY) * (gCenterY - eCenterY);
                         }
                         n = distSq <= r * r;
@@ -178,7 +178,7 @@ class Bomber extends en.Mob {
                         a.carrier = g;
                         tool.atk.AttackUtils.hit(a, e);
                         if (a.isSuccess()) {
-                            var dir = e == null ? g.dir : ((g.cx + g.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+                            var dir = e == null ? g.dir : (g.getFootX() > e.getFootX() ? -1 : 1);
                             e.bump(dir * 0.3, -0.2, null);
                         }
                     }
@@ -231,7 +231,7 @@ class Bomber extends en.Mob {
         atk2.canUseOn = (inf) -> {
             var fn2: ((Int, Int) -> Bool);
             var tr1_var361_2: Bool;
-            if (this.isFlying && (this.cy + this.yr) * 24.0 < (inf.cy + inf.yr) * 24.0) {
+            if (this.isFlying && this.getFootY() < inf.getFootY()) {
                 tr1_var361_2 = this.sightCheck(inf);
             } else {
                 tr1_var361_2 = false;
@@ -332,7 +332,7 @@ class Bomber extends en.Mob {
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 10795474); };
         s.dynOnExecute = function(inf: Float): Void {
             this.startFlight();
-            this._level.fx.flightStartJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 5674665);
+            this._level.fx.flightStartJump(this.getFootX(), this.getFootY(), 5674665);
             var aTarget: Entity = this.aTarget;
             this.bump((aTarget==null?this.dir:((this.cx+this.xr)*24.0 > (aTarget.cx+aTarget.xr)*24.0 ? -1:1)) * (cast(s.data, Int) : Int) / 100.0 * cast(inf3.props.bump, Float) * 0.4, -cast(inf3.props.bump, Float), null);
             this.lockAiS(inf3.lockAiAfter);
@@ -382,7 +382,7 @@ class Bomber extends en.Mob {
         if (this.isFlying && !super.hasSkillCharging()) {
             this._level.fx.tailLine(this, 7812095, 0.6, 1.0, cast 1, cast 0, cast -8);
             if (!this.cd.hasSetS("jetpackFx", 0.03, false)) {
-                this._level.fx.bomberJetpack(this, (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) - this.dir * 13), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
+                this._level.fx.bomberJetpack(this, (((this.spr != null ? this.spr.x : this.getFootX())) - this.dir * 13), ((this.spr != null ? this.spr.y : this.getFootY())) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
             }
             var flag: Bool;
             if (!this.cd.hasSetS("jetpackSmoke", 0.03, false)) {
@@ -397,7 +397,7 @@ class Bomber extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                this._level.fx.bomberJetpackSmoke(this, (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) - this.dir * 13), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1);
+                this._level.fx.bomberJetpackSmoke(this, (((this.spr != null ? this.spr.x : this.getFootX())) - this.dir * 13), ((this.spr != null ? this.spr.y : this.getFootY())) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1);
             }
         }
     }
@@ -422,7 +422,7 @@ class Bomber extends en.Mob {
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
         this.frict = Const.value0("EntityFriction");
-        this.fallStartY = (this.cy + this.yr) * 24.0;
+        this.fallStartY = this.getFootY();
         this.spr.get_anim().stopWithStateAnims();
         if (safely) {
             super.setAffectS(63, 3.0);
@@ -496,7 +496,7 @@ class Bomber extends en.Mob {
             super.enableRepelling();
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("diving");
-            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1119270, 11406091);
+            this._level.fx.landHeavy(this.getFootX(), this.getFootY(), 1119270, 11406091);
             super.lockAiS(inf.lockAiAfter);
             super.getOldSkill("skyDive").playHitSfx(null, null);
             this.spr.get_anim().stopWithStateAnims();
@@ -1178,7 +1178,7 @@ class Bomber extends en.Mob {
                 var value74: Float = this.flyTo.cx + 0.5;
                 var value75: Float = this.flyTo.cy + 0.5;
                 if (Math.sqrt((cellX - value74) * (cellX - value74) + (centerY - value75) * (centerY - value75)) > 0.3) {
-                    var a: Float = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.flyTo.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var a: Float = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - this.getCenterY(), (this.flyTo.cx + 0.5) * 24.0 - this.getFootX());
                     this.dx += Math.cos(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
                     this.dy += Math.sin(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
                     var cellX: Float = this.cx + this.xr;
@@ -1193,13 +1193,13 @@ class Bomber extends en.Mob {
                 if (!this.cd.hasSetS("dirUpdate", 0.2, false)) {
                     var dir: Int;
                     if (this.aTarget == null) {
-                        dir = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
+                        dir = (this.getFootX() < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
                     } else {
                         var aTarget2: Entity = this.aTarget;
                         if (aTarget2 == null) {
                             dir = this.dir;
                         } else {
-                            dir = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                            dir = (aTarget2.getFootX() < this.getFootX() ? -1 : 1);
                         }
                     }
                     super.setDirDelayed(dir);

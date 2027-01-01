@@ -36,8 +36,8 @@ class CaptainChicken extends en.TwitchPet {
         this.userNick = u;
         this.displayName = dname;
         super.disableAllPhysics();
-        this.tx = (this.cx + this.xr) * 24.0;
-        this.ty = (this.cy + this.yr) * 24.0;
+        this.tx = this.getFootX();
+        this.ty = this.getFootY();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
         this.stopFlight();
@@ -68,11 +68,11 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function initGfx(): Void {
@@ -161,12 +161,12 @@ class CaptainChicken extends en.TwitchPet {
     public override function depop(): Void {
         super.depop();
         var parent = this.parent;
-        var x = (this.cx + this.xr) * 24.0;
+        var x = this.getFootX();
         this._level.fx.frostExplosion(
             x,
-            (this.cy + this.yr) * 24.0 - this.hei * 0.5,
+            this.getCenterY(),
             -(if (parent == null) this.dir else {
-                (parent.cx + parent.xr) * 24.0 < x ? -1 : 1;
+                parent.getFootX() < x ? -1 : 1;
             }),
             24.0,
             this.color
@@ -180,7 +180,7 @@ class CaptainChicken extends en.TwitchPet {
 
     public override function onHeroTeleport(): Void {
         super.onHeroTeleport();
-        this.goto((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this.goto(this.getFootX(), this.getCenterY());
     }
 
     public override function postUpdate(): Void {
@@ -252,20 +252,18 @@ class CaptainChicken extends en.TwitchPet {
                         } else {
                             super.bump(0.0, Const.value0("TwitchChickenVBump") * (0.9 + Math.random() * 0.20000000000000007), null);
                         }
-                        var parent4: Entity = this.parent;
-                        var x: Float = (parent4.cx + parent4.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
-                        var parent3: Entity = this.parent;
-                        this.goto(x, (parent3.cy + parent3.yr) * 24.0 - 48.0);
+                        var x: Float = this.parent.getFootX() + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
+                        this.goto(x, this.parent.getFootY() - 48.0);
                     }
                 }
-                var             value5 = (this.cx + this.xr) * 24.0;
-                var yPx: Float = (this.cy + this.yr) * 24.0;
+                var             value5 = this.getFootX();
+                var yPx: Float = this.getFootY();
                 var tx2: Float = this.tx;
                 var ty2: Float = this.ty;
                 var d: Float = Math.sqrt((value5 - tx2) * (value5 - tx2) + (yPx - ty2) * (yPx - ty2));
                 if (d > 5.0) {
                     var spd: Float = Const.value0("TwitchChickenSpeed") * (d > 144.0 ? 1.5 : 1.0);
-                    var a: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
+                    var a: Float = Math.atan2(this.ty - this.getFootY(), this.tx - this.getFootX());
                     this.dx += Math.cos(a) * spd;
                     this.dy += Math.sin(a) * spd;
                 }
@@ -274,13 +272,12 @@ class CaptainChicken extends en.TwitchPet {
                     this.dy *= 0.75;
                 }
             } else {
-                var parent5: Entity = this.parent;
-                this.tx = (parent5.cx + parent5.xr) * 24.0;
+                this.tx = this.parent.getFootX();
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
                 if (this.isOnGround()) {
-                    var value7: Float = this.tx - (this.cx + this.xr) * 24.0;
+                    var value7: Float = this.tx - this.getFootX();
                     if ((value7 < 0.0 ? -value7 : value7) > 66.0) {
                         super.bump(Const.value0("TwitchChickenHBump") * (0.9 + Math.random() * 0.20000000000000007) * (this.tx > (this.cx+this.xr)*24.0 ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
                     } else {
@@ -295,10 +292,10 @@ class CaptainChicken extends en.TwitchPet {
                 if (target2 == null) {
                     dir = this.dir;
                 } else {
-                    dir = (this.cx + this.xr) * 24.0 > (target2.cx + target2.xr) * 24.0 ? -1 : 1;
+                    dir = this.getFootX() > target2.getFootX() ? -1 : 1;
                 }
             } else {
-                dir = (this.tx > (this.cx + this.xr) * 24.0 + 5.0 ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
+                dir = (this.tx > this.getFootX() + 5.0 ? 1 : (this.tx < this.getFootX() - 5.0 ? -1 : 0));
             }
             this.delayedDir(dir);
             var gameHeroAlive: Bool;
@@ -430,7 +427,7 @@ class CaptainChicken extends en.TwitchPet {
                     a.addTag(7);
                     a.dmgType = DamageType.Electricity;
                     tool.atk.AttackUtils.hit(a, target);
-                    this._level.fx.lightningBoltWhip((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, target.get_headX(), target.get_headY(), 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
+                    this._level.fx.lightningBoltWhip(this.getFootX(), this.getCenterY(), target.get_headX(), target.get_headY(), 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
                     this.cd.setF("atkLock", Const.value1("TwitchModChickenDmg")*this.cd.baseFps, false);
                     super.cancelVelocities();
                     super.lockAiS(0.2);

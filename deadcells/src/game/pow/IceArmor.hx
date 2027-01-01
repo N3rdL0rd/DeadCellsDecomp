@@ -52,9 +52,7 @@ class IceArmor extends Power {
                 var lAudio: LevelAudio;
                 lAudio = this.owner._level.lAudio;
                 var loadCache: hxd.res.Sound = hxd.Res.sfx.active.magic_cast1;
-                var owner3: Entity = this.owner;
-                var owner2: Entity = this.owner;
-                lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, null, null, null);
+                lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getFootY(), null, null, null);
             } else {
                 this.setArmor();
             }
@@ -89,19 +87,13 @@ class IceArmor extends Power {
 
     public function setArmor(): Void {
         this.owner.removeAllAffects(90);
-        var owner6: Entity = this.owner;
-        var owner2: Entity = this.owner;
-        this.owner._level.fx.frostExplosionVertical((owner6.cx + owner6.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, 24.0, 14540287, true);
+        this.owner._level.fx.frostExplosionVertical(this.owner.getFootX(), this.owner.getFootY(), 24.0, 14540287, true);
         var lAudio2: LevelAudio = this.owner._level.lAudio;
         var loadCache2: hxd.res.Sound = hxd.Res.sfx.active.spell_ice_release;
-        var owner7: Entity = this.owner;
-        var owner3: Entity = this.owner;
-        lAudio2.playEventAt(loadCache2, (owner7.cx + owner7.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, null, null, null);
+        lAudio2.playEventAt(loadCache2, this.owner.getFootX(), this.owner.getFootY(), null, null, null);
         var lAudio3: LevelAudio = this.owner._level.lAudio;
         var loadCache3: hxd.res.Sound = hxd.Res.sfx.active.spell_ice_hit;
-        var owner8: Entity = this.owner;
-        var owner4: Entity = this.owner;
-        lAudio3.playEventAt(loadCache3, (owner8.cx + owner8.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0, null, null, null);
+        lAudio3.playEventAt(loadCache3, this.owner.getFootX(), this.owner.getFootY(), null, null, null);
         var owner5: Entity = this.owner;
         var modifiedDuration: Float;
         if (this.item.hasAffix("WhiteWalker")) {
@@ -177,7 +169,7 @@ class IceArmor extends Power {
                     }
                 }
                 if (ice.explodeSound != null) {
-                    ice._level.lAudio.playEventAt(ice.explodeSound, (ice.cx + ice.xr) * 24.0, (ice.cy + ice.yr) * 24.0 - ice.hei * 0.5, null, null, null);
+                    ice._level.lAudio.playEventAt(ice.explodeSound, ice.getFootX(), ice.getCenterY(), null, null, null);
                 }
                 ice.destroy();
             }

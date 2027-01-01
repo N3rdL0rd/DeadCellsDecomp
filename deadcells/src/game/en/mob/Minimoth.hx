@@ -80,8 +80,8 @@ class Minimoth extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            eX = (e.cx + e.xr) * 24.0;
-            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            eX = e.getFootX();
+            eCenterY = e.getCenterY();
             var flag2: Bool;
             if ((eX - x2) * (eX - x2) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
@@ -135,8 +135,8 @@ class Minimoth extends en.Mob {
         var cy7: Int;
         this.wave.playReleaseSfx(null, null);
         shockDir = this.dir;
-        this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkB", (this.cx + this.xr) * 24.0 + shockDir * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 7.0, shockDir, null, null, null);
-        this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
+        this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkB", this.getFootX() + shockDir * 45, this.getCenterY() - 7.0, shockDir, null, null, null);
+        this._level.fx.dispLine(this.getFootX(), this.getCenterY(), (shockDir == 1 ? 0.85 : 2.29), 96.0);
         for (d in 1...Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float))) {
             cx = this.cx + d * shockDir;
             levelMap = this.getLevelMap();
@@ -194,7 +194,7 @@ class Minimoth extends en.Mob {
         this.roll.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0ATarget: Entity = this.aTarget;
-        var dir: Int = (arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (arg0ATarget == null ? this.dir : (this.getFootX() > arg0ATarget.getFootX() ? -1 : 1));
         this.dir = -dir;
         this._level.fx.dash(this, this.dir, 7628951);
         this.roll.playReleaseSfx(null, null);
@@ -285,7 +285,7 @@ class Minimoth extends en.Mob {
                 return;
             }
             var aTarget3: Entity = this.aTarget;
-            var dirTo: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+            var dirTo: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
             var aTarget2: Entity = this.aTarget;
             var distTo: Float;
             if (aTarget2 == null) {

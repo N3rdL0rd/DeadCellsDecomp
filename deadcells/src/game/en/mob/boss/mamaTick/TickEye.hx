@@ -56,14 +56,8 @@ class TickEye {
         if (this.target != null) {
             var worldX: Float = topX + this.x * this.tick.dir;
             var worldY: Float = topY + this.y;
-            var target7: Entity = this.target;
-            var target2: Entity = this.target;
-            var target3: Entity = this.target;
-            var target4: Entity = this.target;
-            var dist: Float = Math.sqrt(((target7.cx + target7.xr) * 24.0 - worldX) * ((target2.cx + target2.xr) * 24.0 - worldX) + ((target3.cy + target3.yr) * 24.0 - target3.hei * 0.5 - worldY) * ((target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 - worldY));
-            var target5: Entity = this.target;
-            var target6: Entity = this.target;
-            var angle: Float = Math.atan2((target5.cx + target5.xr) * 24.0 - worldX, (target6.cy + target6.yr) * 24.0 - target6.hei * 0.5 - worldY);
+            var dist: Float = Math.sqrt((this.target.getFootX() - worldX) * (this.target.getFootX() - worldX) + (this.target.getCenterY() - worldY) * (this.target.getCenterY() - worldY));
+            var angle: Float = Math.atan2(this.target.getFootX() - worldX, this.target.getCenterY() - worldY);
             var ratio: Float = 0.5 + Math.min(dist, this.maxDist) / this.maxDist * 0.5;
             var rotation: Float = -this.tick.dir * angle + Math.PI / 2.0;
             this.sprBack.rotation = rotation;

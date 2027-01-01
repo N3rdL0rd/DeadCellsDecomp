@@ -66,8 +66,8 @@ class RichterNpc extends en.inter.Npc {
             this.cage = hSprite;
             this._level.lDisp.applyLayerConf(this.cage, "MainBackProps");
             var cage: HSprite = this.cage;
-            cage.x = (this.cx + this.xr) * 24.0;
-            cage.y = (this.cy + this.yr) * 24.0;
+            cage.x = this.getFootX();
+            cage.y = this.getFootY();
             this._level.scroller.addChildAt(this.cage, Const.DP_ROOM_MAIN_BACK);
         }
         this.spr.get_anim().registerStateAnim("npcRichterFlipTalk", 3, 1.0, function(): Bool {
@@ -168,7 +168,7 @@ class RichterNpc extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
         this.headFlip = dir != this.dir;
     }
 

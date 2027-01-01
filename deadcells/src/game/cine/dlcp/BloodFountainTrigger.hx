@@ -6,7 +6,7 @@ class BloodFountainTrigger extends GameCinematic {
         super();
         var hero: en.Hero = pr.Game.ME.hero;
         this.cm.create({
-            this.heroWalkUntil(hero, (fountain.cx + fountain.xr) * 24.0 - fountain.radius, 1, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, fountain.getFootX() - fountain.radius, 1, (null : (Void -> Void)));
             end("walk");
             hero.lookAt(fountain);
             500;
@@ -17,11 +17,11 @@ class BloodFountainTrigger extends GameCinematic {
             hero.closeSay();
             500;
             hero.spr.get_anim().stopWithoutStateAnims(null, null);
-            this.heroWalkUntil(hero, (fountain.cx + fountain.xr) * 24.0 + fountain.radius, 1, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, fountain.getFootX() + fountain.radius, 1, (null : (Void -> Void)));
             end("walk");
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
             fountain.beginFlow();
-            pr.Game.ME.curLevel.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, null);
+            pr.Game.ME.curLevel.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, fountain.getFootX(), fountain.getCenterY(), null);
             hero.bump(0.1, -0.1, null);
             1000;
             hero.lookAt(fountain);
@@ -46,7 +46,7 @@ class BloodFountainTrigger extends GameCinematic {
                     dir = hero.dir;
                 } else {
                     var heroCellX: Float = hero.cx + hero.xr;
-                    dir = ((fountain.cx + fountain.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+                    dir = (fountain.getFootX() < heroCellX * 24.0 ? -1 : 1);
                 }
                 hero.dir = -dir;
             };

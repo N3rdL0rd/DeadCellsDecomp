@@ -54,7 +54,7 @@ class MessengerTtcl extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.isInGround) {
-            this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20.0);
+            this._level.fx.dirtSpout(this.getFootX(), this.getFootY(), 20.0);
         }
     }
 

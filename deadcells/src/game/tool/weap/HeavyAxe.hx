@@ -121,13 +121,11 @@ class HeavyAxe extends tool.Weapon {
         this.owner._level.viewport.shakeS(0.3, cast(cinf.props.offsetY, Float) * 0.7, 0.3);
         var value: Float = this.owner.cx + this.owner.dir * cast(cinf.props.offsetX, Float);
         var targetCX: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-        var owner2: en.Hero = this.owner;
-        var targetPX: Float = (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * cast(cinf.props.offsetX, Float) * 24.0;
+        var targetPX: Float = this.owner.getFootX() + this.owner.dir * cast(cinf.props.offsetX, Float) * 24.0;
         if (this.owner.isOnGround()) {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
-                var owner4: en.Hero = this.owner;
-                this.owner._level.fx.groundStones(targetPX, (owner4.cy + owner4.yr) * 24.0, null, 0.9);
+                this.owner._level.fx.groundStones(targetPX, this.owner.getFootY(), null, 0.9);
             }
             this.owner.cancelVelocities();
         }

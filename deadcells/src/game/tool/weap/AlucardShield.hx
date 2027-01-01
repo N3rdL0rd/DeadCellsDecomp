@@ -22,9 +22,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
                 this.owner._level.fx.flashMask(15843890, 0.3, 2);
-                var owner3: en.Hero = this.owner;
-                var owner2: en.Hero = this.owner;
-                this.owner._level.fx.dust((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 15843890);
+                this.owner._level.fx.dust(this.owner.getFootX(), this.owner.getCenterY(), 48.0, 60, 15843890);
                 en.inter.ItemDrop.spawn(game.curLevel, this.owner.cx, this.owner.cy, newItem, false);
                 game.data.gameFlags.set("AlucardFullSet", 1);
             }

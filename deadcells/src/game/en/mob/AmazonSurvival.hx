@@ -318,7 +318,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             d = 0.0;
         }
         this._level.fx.teleportArrival((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, d, 15286550);
-        this._level.fx.aggressiveTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
+        this._level.fx.aggressiveTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
         return;
     };
         atk.dynOnInterrupt = function(_arg): Void { this.tpResistance(false); };
@@ -349,16 +349,16 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if (!this.tpAwayFromHeroBool) {
             if (this.fledChase) {
                 atk.playReleaseSfx(null, null);
-                this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
+                this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
                 this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
             } else {
-                this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
+                this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
                 this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
                 atk.playReleaseSfx(null, null);
             }
         } else {
             atk.playReleaseSfx(null, null);
-            this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
+            this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
             this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
         }
         if (this.cd.has("tpInsideRoom")) {
@@ -370,7 +370,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             dir2 = this.dir;
         } else {
             var cellX: Float = this.cx + this.xr;
-            dir2 = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
+            dir2 = (aTarget.getFootX() < cellX * 24.0 ? -1 : 1);
         }
         this.dir = dir2;
         if (this.cd.has("behindDoor")) {
@@ -420,7 +420,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (arg0ATarget == null) {
                 dir = this.dir;
             } else {
-                dir = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                dir = (arg0ATarget.getFootX() < this.getFootX() ? -1 : 1);
             }
             this.dir = dir;
         }
@@ -473,8 +473,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         }
                         var targetX: Float = target.x;
                         var targetY: Float = target.y;
-                        var targetHeroX: Float = (targetHero.cx + targetHero.xr) * 24.0;
-                        var targetHeroCenterY: Float = (targetHero.cy + targetHero.yr) * 24.0 - targetHero.hei * 0.5;
+                        var targetHeroX: Float = targetHero.getFootX();
+                        var targetHeroCenterY: Float = targetHero.getCenterY();
                         var dist: Float = Math.sqrt((targetHeroX - targetX) * (targetHeroX - targetX) + (targetHeroCenterY - targetY) * (targetHeroCenterY - targetY));
                         if ((cast(inf2.props.range, Int) : Int) * 24 + targetHero.radius >= dist) {
                             f(inf2, inf, atk, targetHero);
@@ -502,7 +502,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if (inf.fxId == null || inf.fxId.length <= 0) {
             return;
         }
-        var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, (90: Int), 1.0, atk.getCastSpeed() * cast((this.bossRushModifiers.modifiersEnabled ? 1.0 / this.survivalBossRushModifiers.ccChargeMultiplier : inf.execAnimSpd), Float));
+        var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf.fxId, this.getFootX(), this.getFootY(), this.dir, (90: Int), 1.0, atk.getCastSpeed() * cast((this.bossRushModifiers.modifiersEnabled ? 1.0 / this.survivalBossRushModifiers.ccChargeMultiplier : inf.execAnimSpd), Float));
     };
         var shockWaveHit: ((Float, Float) -> Void) = function(x: Float, y: Float) {
         var e: tool.Team.TeamIterator;
@@ -517,8 +517,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            levelMap = (e.cx + e.xr) * 24.0;
-            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            levelMap = e.getFootX();
+            eCenterY = e.getCenterY();
             var flag2: Bool;
             if ((levelMap - x) * (levelMap - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
@@ -539,9 +539,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
             inf.playReleaseSfx(null, null);
             this._level.viewport.shakeS(1.0, 1.0, 1.0);
             var cx: Int;
-            this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0 + 60.0 * this.dir, (this.cy + this.yr) * 24.0, 3.5, 16776960, 0.7);
+            this._level.fx.radiusExplosion(this.getFootX() + 60.0 * this.dir, this.getFootY(), 3.5, 16776960, 0.7);
             var shockDir: Int = this.dir;
-            this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
+            this._level.fx.dispLine(this.getFootX(), this.getCenterY(), (shockDir == 1 ? 0.85 : 2.29), 96.0);
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("waitBeforeDistAttack", 0.8 * this.cd.baseFps, false);
             if (!atk) {
@@ -626,7 +626,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var w: Float = cast(inf2.props.width, Float) * 24.0;
         var h: Float = cast(inf2.props.height, Float) * 24.0;
         var area: tool.Area = new tool.Area(w, h);
-        area.setRelativePos(this, 0.0, -h * 0.5 + ((this.cy + this.yr) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)));
+        area.setRelativePos(this, 0.0, -h * 0.5 + (this.getFootY() - this.getCenterY()));
         atk2.areas.push(area);
         atk2.dynOnBeforePrepare = function(): Void { f2(inf2, atk2, true); };
         atk2.dynOnChargeStart = function(): Void { f3(inf2, atk2, true); };
@@ -648,8 +648,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if (aTarget == null) {
             enumIndex2 = this.dir;
         } else {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            enumIndex2 = ((aTarget.cx + aTarget.xr) * 24.0 < xPx ? -1 : 1);
+            var xPx: Float = this.getFootX();
+            enumIndex2 = (aTarget.getFootX() < xPx ? -1 : 1);
         }
         this.dir = enumIndex2;
         a.playChargeSfx(null, null);
@@ -1058,7 +1058,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var move: tool.AutoMove = this.move;
                 var pf: Platform = super.get_pf();
                 var aTarget2: Entity = this.aTarget;
-                move.goto((aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1, super.get_pf().walkY);
+                move.goto((aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1, super.get_pf().walkY);
             }
         }
         if (this.aTarget != null && this.aTarget.get_pf() == null && super.inBossRoom()) {
@@ -1249,8 +1249,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     var forwardMaxBumpSpeed: Float = 0.2;
                     var bdx2: Float = this.bdx;
                     if (forwardMaxBumpSpeed < (bdx2 < 0.0 ? -bdx2 : bdx2)) {
-                        var aTarget14: Entity = this.aTarget;
-                        var dx: Float = (aTarget14.cx + aTarget14.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                        var dx: Float = this.aTarget.getFootX() - this.getFootX();
                         var targetDir: Int = (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
                         var bdx3: Float = this.bdx;
                         if (targetDir == (bdx3 > 0.0 ? 1 : (bdx3 < 0.0 ? -1 : 0))) {
@@ -1311,10 +1310,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var handLeftX: Float = this.get_handLeftX();
             var handLeftY: Float = this.get_handLeftY();
             var value2: Float = (this.dir >= 0 ? -Math.PI / 4.0 : Math.PI / 4.0);
-            var gameHero3: en.Hero = this._level.game.hero;
-            var gameHeroX: Float = (gameHero3.cx + gameHero3.xr) * 24.0;
-            var gameHero2: en.Hero = this._level.game.hero;
-            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            var gameHeroX: Float = this._level.game.hero.getFootX();
+            var gameHeroCenterY: Float = this._level.game.hero.getCenterY();
             var value5: Float = handLeftX + Math.cos(value2);
             var value6: Float = handLeftY + Math.sin(value2);
             var value7: Float = (gameHeroX - handLeftX) * (value5 - handLeftX) + (gameHeroCenterY - handLeftY) * (value6 - handLeftY);
@@ -1448,8 +1445,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         if (!this.cd.has("teleport") && !this.cd.has("outOfBossRoomWait") && !this.cd.has("behindDoor") && !this.playingDeathAnim && !this.playingPotionAnim) {
             if (this.needResetFromPos) {
-                this.teleJump.jumpData.jumpFrom.x = (this.cx + this.xr) * 24.0;
-                this.teleJump.jumpData.jumpFrom.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                this.teleJump.jumpData.jumpFrom.x = this.getFootX();
+                this.teleJump.jumpData.jumpFrom.y = this.getCenterY();
                 this.needResetFromPos = false;
             }
             this.teleJump.updateJump();
@@ -1639,12 +1636,10 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var cy2: Float = this.cy;
                 gc.cm.chain({
                     if (Math.sqrt((amazonTacticCx - cx2) * (amazonTacticCx - cx2) + (amazonTacticCy - cy2) * (amazonTacticCy - cy2)) > 16.0) {
-                        this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+                        this._level.viewport.goTo(this.getFootX(), this.getCenterY(), null);
                     } else {
                         @:step {
-                            var managerAmazonSurvival: en.mob.AmazonSurvival = this.manager.amazonSurvival;
-                            var managerAmazonSurvival2: en.mob.AmazonSurvival = this.manager.amazonSurvival;
-                            this._level.viewport.goTo(((managerAmazonSurvival.cx + managerAmazonSurvival.xr) * 24.0 + (this.cx + this.xr) * 24.0) / 2.0, ((managerAmazonSurvival2.cy + managerAmazonSurvival2.yr) * 24.0 - managerAmazonSurvival2.hei * 0.5 + ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / 2.0, null);
+                            this._level.viewport.goTo((this.manager.amazonSurvival.getFootX() + this.getFootX()) / 2.0, (this.manager.amazonSurvival.getCenterY() + this.getCenterY()) / 2.0, null);
                         };
                     }
                 });
@@ -1700,13 +1695,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                     end("deathAnim");
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
                 } else {
                     this.checkForBossRushEnrage();
                     this.spr.get_anim().play("death", null, null).stopOnLastFrame();
                     1300;
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
                 }
                 350;
                 this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null);

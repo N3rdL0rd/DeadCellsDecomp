@@ -323,7 +323,7 @@ class MobSkill extends tool.skill.Skill {
             var owner: Entity = this.owner;
             var ownerAsMobATarget: Entity = ownerAsMob.aTarget;
             var dir: Int = owner.dir;
-            var dir3: Int = (ownerAsMobATarget == null ? owner.dir : ((ownerAsMobATarget.cx + ownerAsMobATarget.xr) * 24.0 < (owner.cx + owner.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (ownerAsMobATarget == null ? owner.dir : (ownerAsMobATarget.getFootX() < owner.getFootX() ? -1 : 1));
             flag = dir != dir3;
         } else {
             flag = false;

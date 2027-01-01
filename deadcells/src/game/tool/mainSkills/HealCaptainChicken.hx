@@ -92,9 +92,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         HUD.ME.setHealings(super.get_healings(), super.get_maxHealings());
         this.hero._level.game.data.corruptedHealingKillCount = 0;
         var c: Null<Int> = this.skillInfos.props.color;
-        var hero3: en.Hero = this.hero;
-        var hero2: en.Hero = this.hero;
-        FlashLight.create(this.hero._level, (hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, cast(c, Int), 288.0, cast 2, 0.5, null);
+        FlashLight.create(this.hero._level, this.hero.getFootX(), this.hero.getCenterY(), cast(c, Int), 288.0, cast 2, 0.5, null);
         var hero4: en.Hero = this.hero;
         var n: Int = cast(c, Int);
         var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);

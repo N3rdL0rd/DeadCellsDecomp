@@ -23,9 +23,8 @@ class LighthousePipeExit extends GameCinematic {
             throw "Homunculus not found!";
         }
         this.hom.detachFromHero();
-        this.hom.setPosPixel((pipe.cx + pipe.xr) * 24.0, (pipe.cy + pipe.yr) * 24.0 - 12.0);
-        var hom: en.Homunculus = this.hom;
-        var baseY: Float = (hom.cy + hom.yr) * 24.0;
+        this.hom.setPosPixel(pipe.getFootX(), pipe.getFootY() - 12.0);
+        var baseY: Float = this.hom.getFootY();
         this.hom.hasGravity = false;
         var insideVol: Float = 0.3;
         this.cm.create({

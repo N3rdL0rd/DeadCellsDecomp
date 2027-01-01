@@ -21,7 +21,7 @@ class PurpleTeleport extends GameCinematic {
         maskTile.dy = -Std.int(0.5 * maskTile.height);
         this.mask.alpha = 0.0;
         this.cm.create({
-            this.heroWalkUntil(hero, (from.cx + from.xr) * 24.0, hero.dir, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, from.getFootX(), hero.dir, (null : (Void -> Void)));
             end;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.reverse_room_use_1, null, null, null);
             hero.spr.get_anim().play("teleport", null, null).stopOnLastFrame();
@@ -30,7 +30,7 @@ class PurpleTeleport extends GameCinematic {
             hero.lockControlsS(totalTime);
             hero.cancelVelocities();
             1000;
-            pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.3, cast 1, 0.3);
+            pr.Game.ME.curLevel.fx.purpleTeleportLightBeam(hero.getFootX(), 16777215, 60, 0.3, cast 1, 0.3);
             300;
             hero.spr.blendMode = h2d.BlendMode.Add;
             this.tw.createMs(hero.sprAlpha, 0.0, 1000.0);

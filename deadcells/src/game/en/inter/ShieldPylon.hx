@@ -41,8 +41,8 @@ class ShieldPylon extends en.Interactive {
         this.parent = t;
         this.shieldTarget = t;
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this._level.fx.heroRespawnArrival((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
+        la.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, this.getFootX(), this.getCenterY(), null, null, null);
+        this._level.fx.heroRespawnArrival(this.getFootX(), this.getFootY(), this.color);
         this.colLayer = 1073741824;
     }
 
@@ -64,7 +64,7 @@ class ShieldPylon extends en.Interactive {
 
     public override function onDie(): Void {
         super.onDie();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.glass_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.glass_break, this.getFootX(), this.getCenterY(), null, null, null);
         this._level.fx.brokenGlass(super.get_headX(), super.get_headY());
         this.onPyloneDestroyed();
     }
@@ -88,8 +88,8 @@ class ShieldPylon extends en.Interactive {
             spr5.y = y2;
         }
         if (!this.cd.hasSetS("shieldFx", 0.03, false)) {
-            this._level.fx.groundLightBeam((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.cd.has("recentPylonHit") ? 16711680 : this.color));
-            this._level.fx.subTeleporter((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (this.cd.has("recentPylonHit") ? 16711680 : this.color));
+            this._level.fx.groundLightBeam(this.getFootX(), this.getFootY(), (this.cd.has("recentPylonHit") ? 16711680 : this.color));
+            this._level.fx.subTeleporter((this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), (this.cd.has("recentPylonHit") ? 16711680 : this.color));
         }
     }
 
@@ -125,9 +125,7 @@ class ShieldPylon extends en.Interactive {
         }
         if (flag17) {
             this.shieldTarget.setAffectS(28, 0.2);
-            var shieldTarget4: Entity = this.shieldTarget;
-            var shieldTarget5: Entity = this.shieldTarget;
-            this._level.fx.shielderLink((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (shieldTarget4.cx + shieldTarget4.xr) * 24.0, (shieldTarget5.cy + shieldTarget5.yr) * 24.0 - shieldTarget5.hei * 0.5, Math.random() * 10.0 * (Std.random(2) * 2 - 1), this.color);
+            this._level.fx.shielderLink((this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), this.shieldTarget.getFootX(), this.shieldTarget.getCenterY(), Math.random() * 10.0 * (Std.random(2) * 2 - 1), this.color);
         }
     }
 

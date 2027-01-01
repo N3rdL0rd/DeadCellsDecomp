@@ -22,7 +22,7 @@ class TeleportationRoR extends GameCinematic {
         pr.Game.ME.curLevel.fx.teleporterStart(from, 16022016, 53492);
         Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use1, null);
         this.cd.setS("heroFx", (ds - 0.1), true, function() {
-            pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 96.0, 1, 1.5, null, null);
+            pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", hero.getFootX(), hero.getCenterY() - 96.0, 1, 1.5, null, null);
         });
         this.cd.setS("preMove", ds, true, function() {
             hero.visible = false;
@@ -43,9 +43,7 @@ class TeleportationRoR extends GameCinematic {
             }
         });
         this.cd.setS("heroFx", 0.7, true, function() {
-            var arg0Hero: en.Hero = this.hero;
-            var arg0Hero2: en.Hero = this.hero;
-            pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 96.0, 1, 1.5, null, null);
+            pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", this.hero.getFootX(), this.hero.getCenterY() - 96.0, 1, 1.5, null, null);
         });
         this.cd.setS("end", 0.8, true, this.end);
         for (e in this.hero._level.getEntities(en.TwitchPet)) {

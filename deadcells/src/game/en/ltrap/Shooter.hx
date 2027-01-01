@@ -59,7 +59,7 @@ class Shooter extends en.LevelTrap {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.shootAng, 0.5)).init();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot, this.getFootX(), this.getCenterY(), null, null, null);
         for (e in this._level.getEntities(en.ltrap.Shooter)) {
             if (e.cy == this.cy && (e.cx == this.cx - 1 || e.cx == this.cx + 1)) {
                 e.trigger();
@@ -72,10 +72,10 @@ class Shooter extends en.LevelTrap {
             if (this._level.viewport != null) {
                 if (this.cPointCheck.cx > this.cx) {
                     var viewport2: Viewport = this._level.viewport;
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
+                    var xPx: Float = this.getFootX();
+                    var value2: Float = this.getCenterY() - 12.0;
                     var padding2: Int = 100;
-                    if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < xPx) && !(xPx + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - padding2)) {
+                    if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < xPx) && !(xPx + ((this.cPointCheck.cx + 0.5) * 24.0 - this.getFootX()) < viewport2.x - (viewport2.wid >> 1) - padding2)) {
                         if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < value2) && !(value2 + 24.0 < viewport2.y - (viewport2.hei >> 1) - padding2)) {
                             return true;
                         }
@@ -85,9 +85,9 @@ class Shooter extends en.LevelTrap {
                 } else {
                     var viewport3: Viewport = this._level.viewport;
                     var value3: Float = (this.cPointCheck.cx + 0.5) * 24.0;
-                    var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
+                    var value4: Float = this.getCenterY() - 12.0;
                     var padding3: Int = 100;
-                    if (!(viewport3.x + (viewport3.wid >> 1) + padding3 < value3) && !(value3 + ((this.cx + this.xr) * 24.0 - (this.cPointCheck.cx + 0.5) * 24.0) < viewport3.x - (viewport3.wid >> 1) - padding3)) {
+                    if (!(viewport3.x + (viewport3.wid >> 1) + padding3 < value3) && !(value3 + (this.getFootX() - (this.cPointCheck.cx + 0.5) * 24.0) < viewport3.x - (viewport3.wid >> 1) - padding3)) {
                         if (!(viewport3.y + (viewport3.hei >> 1) + padding3 < value4) && !(value4 + 24.0 < viewport3.y - (viewport3.hei >> 1) - padding3)) {
                             return true;
                         }

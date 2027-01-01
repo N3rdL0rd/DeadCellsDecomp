@@ -53,12 +53,12 @@ class PrisonFountain extends en.Deco {
             var t: h2d.Tile = hxd.Res.prisonFountainWater.toTile().clone();
             t.dx = -Std.int(0.5 * t.width);
             t.dy = -Std.int(0.0 * t.height);
-            t.setSize(t.width, Std.int(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)));
+            t.setSize(t.width, Std.int(this.waterSurfaceY - this.getCenterY()));
             bmp = new h2d.Bitmap(t, null);
             bmp.set_tileWrap(true);
             bmp.alpha = (i == 0 ? 0.7 : 0.5);
             this._level.scroller.addChildAt(bmp, Const.DP_ROOM_MAIN);
-            this.waters[i] = { bmp: bmp, spd: (this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0 ? 1.5 : 1.0) * (i == 0 ? 1.5 + Math.random() : 1.5 + Math.random() * 0.5), off: i * 20 + Math.random() * 5.0 * (Std.random(2) * 2 - 1) };
+            this.waters[i] = { bmp: bmp, spd: (this.waterSurfaceY - this.getCenterY() >= 144.0 ? 1.5 : 1.0) * (i == 0 ? 1.5 + Math.random() : 1.5 + Math.random() * 0.5), off: i * 20 + Math.random() * 5.0 * (Std.random(2) * 2 - 1) };
         }
         super.initSprite(this._level.slib, "prisonFountain", cast 0, 1.0, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
@@ -79,8 +79,8 @@ class PrisonFountain extends en.Deco {
         var i: Int = 0;
         for (e in this.waters) {
             eBmp = e.bmp;
-            eBmp.x = (this.cx + this.xr) * 24.0 - this.dir;
-            eBmp.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0;
+            eBmp.x = this.getFootX() - this.dir;
+            eBmp.y = this.getCenterY() + 24.0;
             me = pr.Game.ME;
             ftime3 = me.ftime;
             e.bmp.tile.setPosition(0, Std.int(e.off + me.ftime * -e.spd));
@@ -90,19 +90,19 @@ class PrisonFountain extends en.Deco {
             cosVal = Math.cos(e.off + me2.ftime * 0.1);
             eBmp2.scaleX = 1.0 + 0.18 * cosVal;
             eBmp3 = e.bmp;
-            ang = Math.atan2(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), -this.dir * 2);
+            ang = Math.atan2(this.waterSurfaceY - this.getCenterY(), -this.dir * 2);
             eBmp3.rotation = -1.57 + ang;
             i++;
         }
         if (!this.cd.hasSetS("wfx", 0.15, false)) {
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.dir * 2, this.waterSurfaceY);
-            this._level.fx.waterSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0, -this.dir, 12300243);
+            this._level.fx.waterSmallHit(this.getFootX() - this.dir * 2, this.waterSurfaceY);
+            this._level.fx.waterSpout(this.getFootX(), this.getCenterY() + 24.0, -this.dir, 12300243);
         }
-        if (!this.cd.has("whfx") && this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0) {
+        if (!this.cd.has("whfx") && this.waterSurfaceY - this.getCenterY() >= 144.0) {
             var cd3: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
             cd3.setF("whfx", (0.15 + Math.random() * 0.25) * checkedCooldown.baseFps, false);
-            this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1) - this.dir * 2, this.waterSurfaceY);
+            this._level.fx.waterHeavyHit(this.getFootX() + Math.random() * 4.0 * (Std.random(2) * 2 - 1) - this.dir * 2, this.waterSurfaceY);
         }
     }
 
@@ -128,10 +128,10 @@ class PrisonFountain extends en.Deco {
         if (this.cd.hasSetS("shower", 0.1, false)) {
             for (e in this._level.getEntities(en.Hero)) {
                 var flag: Bool;
-                if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {
+                if (e.getCenterY() >= this.getCenterY() + 20.0) {
                     var value: Float = e.get_headY() + 5.0;
                     if (this.waterSurfaceY >= value) {
-                        var value2: Float = (this.cx + this.xr) * 24.0 - ((e.cx + e.xr) * 24.0 - e.dir * 3);
+                        var value2: Float = this.getFootX() - (e.getFootX() - e.dir * 3);
                         flag = (value2 < 0.0 ? -value2 : value2) <= 12.0;
                     } else {
                         flag = false;
@@ -140,7 +140,7 @@ class PrisonFountain extends en.Deco {
                     flag = false;
                 }
                 if (flag) {
-                    this._level.fx.waterShowered((this.cx + this.xr) * 24.0, e.get_headY() + (1.0 + Math.random() * 3.0));
+                    this._level.fx.waterShowered(this.getFootX(), e.get_headY() + (1.0 + Math.random() * 3.0));
                 }
             }
         }

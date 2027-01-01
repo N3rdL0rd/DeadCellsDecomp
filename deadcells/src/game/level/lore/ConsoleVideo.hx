@@ -83,7 +83,7 @@ class ConsoleVideo extends LoreManager {
         this.level.scroller.addChildAt(e.spr, Const.DP_ROOM_FRONT_HERO);
         e.disableAllPhysics(true);
         pr.Game.ME.delayer.addS(null, function() { e.collisionMode = CollisionMode.Normal; return; }, 0.5);
-        var x: Float = (h.cx + h.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+        var x: Float = h.getFootX() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
         var n3: Int = y * 24;
         var rand: Float = 1.0 + Math.random() * 9.0;
         e.setPosPixel(x, n3 + rand);

@@ -126,8 +126,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             cd3.setF("holdJumpLock", this.holdDoubleJumpLock * this.cd.baseFps, false);
         }
         this.hero.ignoreGround = null;
-        var hero7: en.Hero = this.hero;
-        this.hero.fallStartY = (hero7.cy + hero7.yr) * 24.0;
+        this.hero.fallStartY = this.hero.getFootY();
         var heroBdy: Float = this.hero.bdy;
         if (heroBdy < 0.0) {
             this.hero.bdy = 0.0;
@@ -135,9 +134,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         if (this.hero.affects[4].length > 0) {
             this.hero.removeAllAffects(4);
         }
-        var hero8: en.Hero = this.hero;
-        var hero3: en.Hero = this.hero;
-        var p: HParticle = this.hero._level.fx.playAnimOld("fxAirDash", (hero8.cx + hero8.xr) * 24.0, (hero3.cy + hero3.yr) * 24.0, 1, 0.5, cast 1, true);
+        var p: HParticle = this.hero._level.fx.playAnimOld("fxAirDash", this.hero.getFootX(), this.hero.getFootY(), 1, 0.5, cast 1, true);
         if (super.get_airJumps() >= 2) {
             p.colorize(65535);
         }
@@ -152,8 +149,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         for (plant in plants) {
             var flag: Bool;
             if (plant.cd.has("open") && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
-                var hero9: en.Hero = this.hero;
-                flag = (plant.cy + plant.yr) * 24.0 <= (hero9.cy + hero9.yr) * 24.0 + 48.0;
+                flag = plant.getFootY() <= this.hero.getFootY() + 48.0;
             } else {
                 flag = false;
             }

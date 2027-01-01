@@ -194,11 +194,9 @@ class Club extends tool.Weapon {
         }
         if (flag2) {
             var targetCX = Std.int(this.owner.cx + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float));
-            var owner5: en.Hero = this.owner;
-            var targetPX = (owner5.cx + owner5.xr) * 24.0 + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
+            var targetPX = this.owner.getFootX() + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, (null : Null<Int>))) {
-                var owner6: en.Hero = this.owner;
-                this.owner._level.fx.groundStones(targetPX, (owner6.cy + owner6.yr) * 24.0, null, super.get_curSkillInf().props.scale);
+                this.owner._level.fx.groundStones(targetPX, this.owner.getFootY(), null, super.get_curSkillInf().props.scale);
             }
             if (isHeavyHit) {
                 var owner7: en.Hero = this.owner;
@@ -290,10 +288,8 @@ class Club extends tool.Weapon {
             var ratio: Float = spentFrames / this.owner.spr.group.frames.length;
             this.owner.spr.get_anim().setPlayRatio(ratio);
             this.owner.spr.setFrame(spentFrames);
-            var owner9: en.Hero = this.owner;
-            var impactX: Float = (owner9.cx + owner9.xr) * 24.0 + this.owner.dir * 3 * 24;
-            var owner10: en.Hero = this.owner;
-            var impactY: Float = (owner10.cy + owner10.yr) * 24.0 - owner10.hei * 0.5;
+            var impactX: Float = this.owner.getFootX() + this.owner.dir * 3 * 24;
+            var impactY: Float = this.owner.getCenterY();
             Boot.ME.slowMo(0.5, 0.2, false, null);
             this.owner.spr.get_anim().suspendForF(60.0 * cast(super.get_curSkillInf().props.duration2, Float));
             this.owner._level.fx.doorExplosion(impactX, impactY, this.owner.dir, 14063996);
@@ -317,7 +313,7 @@ class Club extends tool.Weapon {
         atk.setTag(2, this._isFullCharge);
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
-            this.owner._level.fx.wood((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 10, this.owner.dir);
+            this.owner._level.fx.wood(e.getFootX(), e.getCenterY(), 10, this.owner.dir);
             var propsBump: Null<Float> = super.get_curSkillInf().props.bump;
             if (propsBump != (cast 0)) {
                 var ownerDir: Int = this.owner.dir;
@@ -444,7 +440,7 @@ class ClubBroken extends tool.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
-            this.owner._level.fx.wood((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 10, this.owner.dir);
+            this.owner._level.fx.wood(e.getFootX(), e.getCenterY(), 10, this.owner.dir);
             var propsBump: Null<Float> = super.get_curSkillInf().props.bump;
             if (propsBump != (cast 0)) {
                 var ownerDir: Int = this.owner.dir;
@@ -538,7 +534,7 @@ class ClubBroken extends tool.Weapon {
         var i: Int = 0;
         while (i < n) {
             i++;
-            var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 300.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + rnd(0.0, 150.0, true), (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 300.0, true), hero.getCenterY() + rnd(0.0, 150.0, true), (null : { var __alloc: Int; }));
             var rnd2: Float = rnd(0.0, 0.4);
             p.colorize(0, rnd2);
             p.scaleX = p.scaleY = rnd(0.5, 1.5);
@@ -599,7 +595,7 @@ class ClubBroken extends tool.Weapon {
         var p: HParticle;
         while (i < 55) {
             i++;
-            p = fx.allocMid(fxTile._fxLongLine[Std.random(fxTile._fxLongLine.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 25.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * rnd(0.2, 0.8), (null : { var __alloc: Int; }));
+            p = fx.allocMid(fxTile._fxLongLine[Std.random(fxTile._fxLongLine.length)], hero.getFootX() + rnd(0.0, 25.0, true), hero.getFootY() - hero.hei * rnd(0.2, 0.8), (null : { var __alloc: Int; }));
             p.setFadeS(rnd(0.4, 0.8), 0.1, 0.2);
             p.colorize(6699527);
             p.dy = rnd(2.0, 4.0, true);
@@ -614,10 +610,10 @@ class ClubBroken extends tool.Weapon {
         i = 0;
         while (i < 20) {
             i++;
-            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 30.0, true), (hero.cy + hero.yr) * 24.0 - rnd(6.0, 8.0), (null : { var __alloc: Int; }));
+            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 30.0, true), hero.getFootY() - rnd(6.0, 8.0), (null : { var __alloc: Int; }));
             p.setFadeS(rnd(0.4, 0.8), 0.1, 0.2);
             p.colorize(c);
-            p.dx = rnd(0.0, 2.0) * (p.x < (hero.cx + hero.xr) * 24.0 ? 1 : -1);
+            p.dx = rnd(0.0, 2.0) * (p.x < hero.getFootX() ? 1 : -1);
             p.gy = -rnd(0.15, 0.32);
             p.rotation = rnd(0.0, 0.05, true);
             p.frictX = p.frictY = rnd(0.85, 0.95);
@@ -634,7 +630,7 @@ class ClubBroken extends tool.Weapon {
         i = 0;
         while (i < 30) {
             i++;
-            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 15.0, true), (hero.cy + hero.yr) * 24.0 - rnd(1.0, 3.0), (null : { var __alloc: Int; }));
+            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 15.0, true), hero.getFootY() - rnd(1.0, 3.0), (null : { var __alloc: Int; }));
             var rnd2: Float = rnd(0.4, 0.6);
             p.maxAlpha = rnd2;
             p.colorize(c);

@@ -35,7 +35,7 @@ class PiggyBankKid extends en.inter.Npc {
     public override function initGfx(): Void {
         this.piggy = this._level.getEntities(en.inter.PiggyBank)[0];
         var piggy: en.inter.PiggyBank = this.piggy;
-        var dir: Int = (piggy == null ? this.dir : ((piggy.cx + piggy.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (piggy == null ? this.dir : (piggy.getFootX() < this.getFootX() ? -1 : 1));
         this.dir = dir;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainKidIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
@@ -51,12 +51,12 @@ class PiggyBankKid extends en.inter.Npc {
         this._level.fx.dispShockWave(super.get_headX(), super.get_headY(), 72.0, cast 1, 0.15);
         this.crying = true;
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEventAt(hxd.Res.sfx.npc.bank_piggybank_cry, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        la.playEventAt(hxd.Res.sfx.npc.bank_piggybank_cry, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this);
+        this._level.fx.attackAnnounceFree(this.getFootX(), this.getCenterY(), this);
     }
 
     public override function fixedUpdate(): Void {
@@ -70,14 +70,14 @@ class PiggyBankKid extends en.inter.Npc {
         var heroCy: Float = this._level.game.hero.cy;
         if (Math.sqrt((cx2 - heroCx) * (cx2 - heroCx) + (cy2 - heroCy) * (cy2 - heroCy)) > 9.0) {
             var piggy: en.inter.PiggyBank = this.piggy;
-            var dir: Int = (piggy == null ? this.dir : ((piggy.cx + piggy.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (piggy == null ? this.dir : (piggy.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
             this.headFlip = false;
             return;
         }
         if (!this.crying) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir3: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             this.headFlip = dir3 != this.dir;
         }
     }

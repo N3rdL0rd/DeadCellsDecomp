@@ -46,8 +46,8 @@ class EnemyGrenadeSub extends en.Grenade {
     public override function postUpdate(): Void {
         super.postUpdate();
         var glow2: HSprite = this.glow;
-        glow2.x = (this.cx + this.xr) * 24.0;
-        glow2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        glow2.x = this.getFootX();
+        glow2.y = this.getCenterY();
         var alpha: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.glow.alpha = alpha;
         var glow3: HSprite = this.glow;

@@ -69,10 +69,10 @@ class GiftSub extends en.Interactive {
             e2.setNemesisTarget(this._level.game.hero);
             e2.addToLoot(LootType.InvItem(tool.InventItem.fromItem("BigGem", null)));
             e2.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
-            this._level.fx.giftExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15523809, 13640757, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
+            this._level.fx.giftExplosion(this.getFootX(), this.getFootY() - (5.0 + Math.random() * 5.0), 15523809, 13640757, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
             this._level.fx.flashMask(5154541, 0.15, 0.6);
             this._level.viewport.shakeS(0.1, 0.5, 1.0);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_explo, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_explo, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
             super.destroy();
         }
     }

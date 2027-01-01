@@ -41,7 +41,7 @@ class TombstoneEntity extends Entity {
         this.dmgRatio = dmgRatio;
         if (doomedMob != null) {
             this.doomedMob = doomedMob;
-            super.setPosPixel((doomedMob.cx + doomedMob.xr) * 24.0, (doomedMob.cy + doomedMob.yr) * 24.0 - doomedMob.hei * 0.5 - 24.0 * cast(this.get_itemInf().props.height, Float));
+            super.setPosPixel(doomedMob.getFootX(), doomedMob.getCenterY() - 24.0 * cast(this.get_itemInf().props.height, Float));
             this.killOnLand = true;
             this.etheral = true;
             super.disableAllPhysics();
@@ -196,7 +196,7 @@ class TombstoneEntity extends Entity {
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("glasDamage");
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_tombstone_hit3, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_tombstone_hit3, this.getFootX(), this.getFootY(), null, null, null);
         var parent: Entity = this.parent;
         if (parent.life > 0 && !parent.destroyed && !this.parent.cd.hasSetF("tombstoneGroundImpactCamShake", 0.1 * this.parent.cd.baseFps, false)) {
             this._level.viewport.bumpAng(-Math.PI * 0.5, 1.5);
@@ -214,7 +214,7 @@ class TombstoneEntity extends Entity {
         if (hasColl) {
             super.kill();
         } else {
-            this._level.fx.groundStones((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, 1.33);
+            this._level.fx.groundStones(this.getFootX(), this.getFootY(), null, 1.33);
             if (this.etheral) {
                 super.uncolorize();
                 super.set_sprAlpha(1.0);
@@ -239,12 +239,12 @@ class TombstoneEntity extends Entity {
 
     public override function onDie(): Void {
         super.onDie();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_depop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_depop, this.getFootX(), this.getCenterY(), null, null, null);
         if (this.etheral) {
             tool.OnionSkin.fromEntity(this, null, 4456635, 0.5);
-            this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4456635, 5587165, 0.6, 0.3);
+            this._level.fx.solidExplosion(this.getFootX(), this.getCenterY(), 4456635, 5587165, 0.6, 0.3);
         } else {
-            this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4678275, 8672070, 0.7);
+            this._level.fx.solidExplosion(this.getFootX(), this.getCenterY(), 4678275, 8672070, 0.7);
         }
     }
 
@@ -306,10 +306,10 @@ class TombstoneEntity extends Entity {
                         if (doomedMob == null) {
                             dist = 99999.0;
                         } else {
-                            var mobX: Float = (mob.cx + mob.xr) * 24.0;
-                            var mobCenterY: Float = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
-                            var doomedMobX: Float = (doomedMob.cx + doomedMob.xr) * 24.0;
-                            var doomedMobCenterY: Float = (doomedMob.cy + doomedMob.yr) * 24.0 - doomedMob.hei * 0.5;
+                            var mobX: Float = mob.getFootX();
+                            var mobCenterY: Float = mob.getCenterY();
+                            var doomedMobX: Float = doomedMob.getFootX();
+                            var doomedMobCenterY: Float = doomedMob.getCenterY();
                             dist = Math.sqrt((mobX - doomedMobX) * (mobX - doomedMobX) + (mobCenterY - doomedMobCenterY) * (mobCenterY - doomedMobCenterY));
                         }
                         inRange = dist <= cast(weaponSkillInf.props.range, Float) * 24.0;
@@ -377,13 +377,11 @@ class TombstoneEntity extends Entity {
         if (this.etheral && this.doomedMob != null && (this.cd.has("hover") || this.cd.has("glasDamage"))) {
             var doomedMob3: en.Mob = this.doomedMob;
             if (doomedMob3.life > 0 && !doomedMob3.destroyed) {
-                var posY: Float = (this.cy + this.yr) * 24.0;
+                var posY: Float = this.getFootY();
                 if (this.cd.has("hover")) {
-                    var doomedMob2: en.Mob = this.doomedMob;
-                    posY = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5 - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd.getRatio("hover")));
+                    posY = this.doomedMob.getCenterY() - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd.getRatio("hover")));
                 }
-                var doomedMob4: en.Mob = this.doomedMob;
-                this.setPosFluid((doomedMob4.cx + doomedMob4.xr) * 24.0, posY);
+                this.setPosFluid(this.doomedMob.getFootX(), posY);
             } else {
                 super.destroy();
             }

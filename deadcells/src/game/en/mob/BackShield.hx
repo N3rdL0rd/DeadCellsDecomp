@@ -200,7 +200,7 @@ class BackShield extends en.Mob {
         atk.dynOnExecute = function(_arg: Float) {
         this.spr.get_anim().play("atk", null, null);
         var d: Int = this.dir * 3;
-        this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + d * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16742656);
+        this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), this.getFootX() + d * 24, this.getCenterY(), 16742656);
         var dx: Float = this.dir * 0.33;
         if (this.life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
@@ -236,7 +236,7 @@ class BackShield extends en.Mob {
         atk.dynOnExecute = function(_arg: Float) {
         this.spr.get_anim().play("atk", null, null);
         var d: Int = this.dir * 3;
-        this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + d * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680);
+        this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), this.getFootX() + d * 24, this.getCenterY(), 16711680);
         this.setPosCase(this.cx + d, this.cy, null, null);
     };
         atk.dynOnTouchEntity = function(inf: Entity): Void {
@@ -255,9 +255,9 @@ class BackShield extends en.Mob {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
-                this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 16777215, null);
+                this._level.fx.hitLines(this.getFootX(), this.getCenterY(), -this.dir, 16777215, null);
             }
-            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6 + Math.random() * 0.20000000000000007, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, this.getFootX(), this.getCenterY(), 0.6 + Math.random() * 0.20000000000000007, null, null);
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 this._level.fx.flashMask(2142719, 0.1);
                 a.source.bump(-a.source.dir * 0.1, -0.3, null);
@@ -327,7 +327,7 @@ class BackShield extends en.Mob {
                     } else {
                         var minDist: Int = 3;
                         var aTarget3: Entity = this.aTarget;
-                        var dir: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -347,7 +347,7 @@ class BackShield extends en.Mob {
                         if (d < minDist && !this.cd.hasSetF("backDash", 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
                             var mvWalk: tool.mv.MobWalk = super.get_mvWalk();
                             var aTarget2: Entity = this.aTarget;
-                            mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * (minDist - d), 0.2, 0.8, false);
+                            mvWalk.hJump(-(aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
                                 var move: tool.AutoMove;
@@ -358,7 +358,7 @@ class BackShield extends en.Mob {
                                 if (minDist2 == null) {
                                     minDist2 = 0;
                                 }
-                                move.goto(((aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) == -1 ? pf2.left + cast(minDist2, Int) : pf2.left + pf2.wid - 1 - cast(minDist2, Int)), super.get_pf().walkY);
+                                move.goto(((aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1)) == -1 ? pf2.left + cast(minDist2, Int) : pf2.left + pf2.wid - 1 - cast(minDist2, Int)), super.get_pf().walkY);
                             }
                         }
                     }

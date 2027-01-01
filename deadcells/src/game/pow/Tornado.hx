@@ -18,10 +18,8 @@ class Tornado extends Power {
     public function new(e: Entity, i: tool.InventItem) {
         super(e, i);
         this.onGround = true;
-        var owner2: Entity = this.owner;
-        this.curX = (owner2.cx + owner2.xr) * 24.0;
-        var owner3: Entity = this.owner;
-        this.curY = (owner3.cy + owner3.yr) * 24.0;
+        this.curX = this.owner.getFootX();
+        this.curY = this.owner.getFootY();
         this.dir = this.owner.dir;
         this.dx = 0.0;
         var itemData: Data.Item;
@@ -378,18 +376,18 @@ class Tornado extends Power {
                             rpHit0Var17 = area2.x;
                         } else {
                             var rpHit0Relativeto2: Entity = area2.relativeTo;
-                            rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
+                            rpHit0Var17 = rpHit0Relativeto2.getFootX() + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var22: Bool;
-                        if (rpHit0Var17 >= (e.cx + e.xr) * 24.0 - e.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (rpHit0Var17 >= e.getFootX() - e.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var rpHit0Var64: Float;
                             if (area2.relativeTo == null) {
                                 rpHit0Var64 = area2.x;
                             } else {
                                 var rpHit0Relativeto3: Entity = area2.relativeTo;
-                                rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
+                                rpHit0Var64 = rpHit0Relativeto3.getFootX() + area2.x * area2.relativeTo.dir;
                             }
-                            rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            rpHit0Var22 = rpHit0Var64 < e.getFootX() + e.radius + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             rpHit0Var22 = false;
                         }
@@ -401,13 +399,13 @@ class Tornado extends Power {
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto4: Entity = area2.relativeTo;
-                                    rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                                    rpHit0Var95 = rpHit0Relativeto4.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
                                     var rpHit0Relativeto5: Entity = area2.relativeTo;
-                                    rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + area2.y;
+                                    rpHit0Var95 = rpHit0Relativeto5.getCenterY() + area2.y;
                                 }
                             }
-                            rpHit0Var26 = rpHit0Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            rpHit0Var26 = rpHit0Var95 >= e.getCenterY() - e.hei * 0.5 - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             rpHit0Var26 = false;
                         }
@@ -418,13 +416,13 @@ class Tornado extends Power {
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto6: Entity = area2.relativeTo;
-                                    rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                                    rpHit0Var153 = rpHit0Relativeto6.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
                                     var rpHit0Relativeto7: Entity = area2.relativeTo;
-                                    rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + area2.y;
+                                    rpHit0Var153 = rpHit0Relativeto7.getCenterY() + area2.y;
                                 }
                             }
-                            flag3 = rpHit0Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = rpHit0Var153 < e.getCenterY() + e.hei * 0.5 + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -434,18 +432,18 @@ class Tornado extends Power {
                             rpHit0Var215 = area2.x;
                         } else {
                             var rpHit0Relativeto8: Entity = area2.relativeTo;
-                            rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
+                            rpHit0Var215 = rpHit0Relativeto8.getFootX() + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var266: Bool;
-                        if (rpHit0Var215 >= (e.cx + e.xr) * 24.0 - e.radius - area2.widPx * 0.5) {
+                        if (rpHit0Var215 >= e.getFootX() - e.radius - area2.widPx * 0.5) {
                             var rpHit0Var241: Float;
                             if (area2.relativeTo == null) {
                                 rpHit0Var241 = area2.x;
                             } else {
                                 var rpHit0Relativeto9: Entity = area2.relativeTo;
-                                rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
+                                rpHit0Var241 = rpHit0Relativeto9.getFootX() + area2.x * area2.relativeTo.dir;
                             }
-                            rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + area2.widPx * 0.5;
+                            rpHit0Var266 = rpHit0Var241 < e.getFootX() + e.radius + area2.widPx * 0.5;
                         } else {
                             rpHit0Var266 = false;
                         }
@@ -457,13 +455,13 @@ class Tornado extends Power {
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto10: Entity = area2.relativeTo;
-                                    rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                                    rpHit0Var268 = rpHit0Relativeto10.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
                                     var rpHit0Relativeto11: Entity = area2.relativeTo;
-                                    rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + area2.y;
+                                    rpHit0Var268 = rpHit0Relativeto11.getCenterY() + area2.y;
                                 }
                             }
-                            rpHit0Var321 = rpHit0Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area2.heiPx * 0.5;
+                            rpHit0Var321 = rpHit0Var268 >= e.getCenterY() - e.hei * 0.5 - area2.heiPx * 0.5;
                         } else {
                             rpHit0Var321 = false;
                         }
@@ -474,13 +472,13 @@ class Tornado extends Power {
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto12: Entity = area2.relativeTo;
-                                    rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                                    rpHit0Var323 = rpHit0Relativeto12.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
                                     var rpHit0Relativeto13: Entity = area2.relativeTo;
-                                    rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + area2.y;
+                                    rpHit0Var323 = rpHit0Relativeto13.getCenterY() + area2.y;
                                 }
                             }
-                            flag3 = rpHit0Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area2.heiPx * 0.5;
+                            flag3 = rpHit0Var323 < e.getCenterY() + e.hei * 0.5 + area2.heiPx * 0.5;
                         } else {
                             flag3 = false;
                         }
@@ -492,7 +490,7 @@ class Tornado extends Power {
                             rpHit0Var16 = area2.x;
                         } else {
                             var rpHit0Relativeto14: Entity = area2.relativeTo;
-                            rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
+                            rpHit0Var16 = rpHit0Relativeto14.getFootX() + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var396: Float;
                         if (area2.relativeTo == null) {
@@ -500,14 +498,14 @@ class Tornado extends Power {
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
                                 var rpHit0Relativeto15: Entity = area2.relativeTo;
-                                rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                                rpHit0Var396 = rpHit0Relativeto15.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
                                 var rpHit0Relativeto16: Entity = area2.relativeTo;
-                                rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + area2.y;
+                                rpHit0Var396 = rpHit0Relativeto16.getCenterY() + area2.y;
                             }
                         }
-                        var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
-                        var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var rpHit0Var438: Float = e.getFootX();
+                        var rpHit0Var448: Float = e.getCenterY();
                         flag3 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var rpHit0Var476: Float;
@@ -515,18 +513,18 @@ class Tornado extends Power {
                             rpHit0Var476 = area2.x;
                         } else {
                             var rpHit0Relativeto17: Entity = area2.relativeTo;
-                            rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
+                            rpHit0Var476 = rpHit0Relativeto17.getFootX() + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var534: Bool;
-                        if ((e.cx + e.xr) * 24.0 >= rpHit0Var476 - area2.widPx * 0.5 - e.radius * 0.75) {
+                        if (e.getFootX() >= rpHit0Var476 - area2.widPx * 0.5 - e.radius * 0.75) {
                             var rpHit0Var506: Float;
                             if (area2.relativeTo == null) {
                                 rpHit0Var506 = area2.x;
                             } else {
                                 var rpHit0Relativeto18: Entity = area2.relativeTo;
-                                rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
+                                rpHit0Var506 = rpHit0Relativeto18.getFootX() + area2.x * area2.relativeTo.dir;
                             }
-                            rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + area2.widPx * 0.5 + e.radius * 0.75;
+                            rpHit0Var534 = e.getFootX() < rpHit0Var506 + area2.widPx * 0.5 + e.radius * 0.75;
                         } else {
                             rpHit0Var534 = false;
                         }
@@ -538,13 +536,13 @@ class Tornado extends Power {
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto19: Entity = area2.relativeTo;
-                                    rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                                    rpHit0Var537 = rpHit0Relativeto19.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
                                     var rpHit0Relativeto20: Entity = area2.relativeTo;
-                                    rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + area2.y;
+                                    rpHit0Var537 = rpHit0Relativeto20.getCenterY() + area2.y;
                                 }
                             }
-                            rpHit0Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit0Var537 - area2.heiPx * 0.5 - e.radius * 0.75;
+                            rpHit0Var592 = e.getCenterY() >= rpHit0Var537 - area2.heiPx * 0.5 - e.radius * 0.75;
                         } else {
                             rpHit0Var592 = false;
                         }
@@ -555,13 +553,13 @@ class Tornado extends Power {
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto21: Entity = area2.relativeTo;
-                                    rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                                    rpHit0Var595 = rpHit0Relativeto21.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
                                     var rpHit0Relativeto22: Entity = area2.relativeTo;
-                                    rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + area2.y;
+                                    rpHit0Var595 = rpHit0Relativeto22.getCenterY() + area2.y;
                                 }
                             }
-                            flag3 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit0Var595 + area2.heiPx * 0.5 + e.radius * 0.75;
+                            flag3 = e.getCenterY() < rpHit0Var595 + area2.heiPx * 0.5 + e.radius * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -623,18 +621,18 @@ class Tornado extends Power {
                                     rpHit1Var17 = area3.x;
                                 } else {
                                     var rpHit1Relativeto2: Entity = area3.relativeTo;
-                                    rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + area3.x * area3.relativeTo.dir;
+                                    rpHit1Var17 = rpHit1Relativeto2.getFootX() + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var22: Bool;
-                                if (rpHit1Var17 >= (e2.cx + e2.xr) * 24.0 - e2.radius - area3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (rpHit1Var17 >= e2.getFootX() - e2.radius - area3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var rpHit1Var64: Float;
                                     if (area3.relativeTo == null) {
                                         rpHit1Var64 = area3.x;
                                     } else {
                                         var rpHit1Relativeto3: Entity = area3.relativeTo;
-                                        rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + area3.x * area3.relativeTo.dir;
+                                        rpHit1Var64 = rpHit1Relativeto3.getFootX() + area3.x * area3.relativeTo.dir;
                                     }
-                                    rpHit1Var22 = rpHit1Var64 < (e2.cx + e2.xr) * 24.0 + e2.radius + area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit1Var22 = rpHit1Var64 < e2.getFootX() + e2.radius + area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit1Var22 = false;
                                 }
@@ -646,13 +644,13 @@ class Tornado extends Power {
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
                                             var rpHit1Relativeto4: Entity = area3.relativeTo;
-                                            rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
+                                            rpHit1Var95 = rpHit1Relativeto4.getFootY() - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
                                             var rpHit1Relativeto5: Entity = area3.relativeTo;
-                                            rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + area3.y;
+                                            rpHit1Var95 = rpHit1Relativeto5.getCenterY() + area3.y;
                                         }
                                     }
-                                    rpHit1Var26 = rpHit1Var95 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit1Var26 = rpHit1Var95 >= e2.getCenterY() - e2.hei * 0.5 - area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit1Var26 = false;
                                 }
@@ -663,13 +661,13 @@ class Tornado extends Power {
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
                                             var rpHit1Relativeto6: Entity = area3.relativeTo;
-                                            rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
+                                            rpHit1Var153 = rpHit1Relativeto6.getFootY() - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
                                             var rpHit1Relativeto7: Entity = area3.relativeTo;
-                                            rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + area3.y;
+                                            rpHit1Var153 = rpHit1Relativeto7.getCenterY() + area3.y;
                                         }
                                     }
-                                    flag5 = rpHit1Var153 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag5 = rpHit1Var153 < e2.getCenterY() + e2.hei * 0.5 + area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag5 = false;
                                 }
@@ -679,18 +677,18 @@ class Tornado extends Power {
                                     rpHit1Var215 = area3.x;
                                 } else {
                                     var rpHit1Relativeto8: Entity = area3.relativeTo;
-                                    rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + area3.x * area3.relativeTo.dir;
+                                    rpHit1Var215 = rpHit1Relativeto8.getFootX() + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var266: Bool;
-                                if (rpHit1Var215 >= (e2.cx + e2.xr) * 24.0 - e2.radius - area3.widPx * 0.5) {
+                                if (rpHit1Var215 >= e2.getFootX() - e2.radius - area3.widPx * 0.5) {
                                     var rpHit1Var241: Float;
                                     if (area3.relativeTo == null) {
                                         rpHit1Var241 = area3.x;
                                     } else {
                                         var rpHit1Relativeto9: Entity = area3.relativeTo;
-                                        rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + area3.x * area3.relativeTo.dir;
+                                        rpHit1Var241 = rpHit1Relativeto9.getFootX() + area3.x * area3.relativeTo.dir;
                                     }
-                                    rpHit1Var266 = rpHit1Var241 < (e2.cx + e2.xr) * 24.0 + e2.radius + area3.widPx * 0.5;
+                                    rpHit1Var266 = rpHit1Var241 < e2.getFootX() + e2.radius + area3.widPx * 0.5;
                                 } else {
                                     rpHit1Var266 = false;
                                 }
@@ -702,13 +700,13 @@ class Tornado extends Power {
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
                                             var rpHit1Relativeto10: Entity = area3.relativeTo;
-                                            rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
+                                            rpHit1Var268 = rpHit1Relativeto10.getFootY() - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
                                             var rpHit1Relativeto11: Entity = area3.relativeTo;
-                                            rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + area3.y;
+                                            rpHit1Var268 = rpHit1Relativeto11.getCenterY() + area3.y;
                                         }
                                     }
-                                    rpHit1Var321 = rpHit1Var268 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - area3.heiPx * 0.5;
+                                    rpHit1Var321 = rpHit1Var268 >= e2.getCenterY() - e2.hei * 0.5 - area3.heiPx * 0.5;
                                 } else {
                                     rpHit1Var321 = false;
                                 }
@@ -719,13 +717,13 @@ class Tornado extends Power {
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
                                             var rpHit1Relativeto12: Entity = area3.relativeTo;
-                                            rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
+                                            rpHit1Var323 = rpHit1Relativeto12.getFootY() - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
                                             var rpHit1Relativeto13: Entity = area3.relativeTo;
-                                            rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + area3.y;
+                                            rpHit1Var323 = rpHit1Relativeto13.getCenterY() + area3.y;
                                         }
                                     }
-                                    flag5 = rpHit1Var323 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + area3.heiPx * 0.5;
+                                    flag5 = rpHit1Var323 < e2.getCenterY() + e2.hei * 0.5 + area3.heiPx * 0.5;
                                 } else {
                                     flag5 = false;
                                 }
@@ -737,7 +735,7 @@ class Tornado extends Power {
                                     rpHit1Var16 = area3.x;
                                 } else {
                                     var rpHit1Relativeto14: Entity = area3.relativeTo;
-                                    rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + area3.x * area3.relativeTo.dir;
+                                    rpHit1Var16 = rpHit1Relativeto14.getFootX() + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var396: Float;
                                 if (area3.relativeTo == null) {
@@ -745,14 +743,14 @@ class Tornado extends Power {
                                 } else {
                                     if (area3.relativeTo.affects[0].length > 0) {
                                         var rpHit1Relativeto15: Entity = area3.relativeTo;
-                                        rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
+                                        rpHit1Var396 = rpHit1Relativeto15.getFootY() - area3.relativeTo.hei * 0.5 + area3.y;
                                     } else {
                                         var rpHit1Relativeto16: Entity = area3.relativeTo;
-                                        rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + area3.y;
+                                        rpHit1Var396 = rpHit1Relativeto16.getCenterY() + area3.y;
                                     }
                                 }
-                                var rpHit1Var438: Float = (e2.cx + e2.xr) * 24.0;
-                                var rpHit1Var448: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                var rpHit1Var438: Float = e2.getFootX();
+                                var rpHit1Var448: Float = e2.getCenterY();
                                 flag5 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (area3.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (area3.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var rpHit1Var476: Float;
@@ -760,18 +758,18 @@ class Tornado extends Power {
                                     rpHit1Var476 = area3.x;
                                 } else {
                                     var rpHit1Relativeto17: Entity = area3.relativeTo;
-                                    rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + area3.x * area3.relativeTo.dir;
+                                    rpHit1Var476 = rpHit1Relativeto17.getFootX() + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var534: Bool;
-                                if ((e2.cx + e2.xr) * 24.0 >= rpHit1Var476 - area3.widPx * 0.5 - e2.radius * 0.75) {
+                                if (e2.getFootX() >= rpHit1Var476 - area3.widPx * 0.5 - e2.radius * 0.75) {
                                     var rpHit1Var506: Float;
                                     if (area3.relativeTo == null) {
                                         rpHit1Var506 = area3.x;
                                     } else {
                                         var rpHit1Relativeto18: Entity = area3.relativeTo;
-                                        rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + area3.x * area3.relativeTo.dir;
+                                        rpHit1Var506 = rpHit1Relativeto18.getFootX() + area3.x * area3.relativeTo.dir;
                                     }
-                                    rpHit1Var534 = (e2.cx + e2.xr) * 24.0 < rpHit1Var506 + area3.widPx * 0.5 + e2.radius * 0.75;
+                                    rpHit1Var534 = e2.getFootX() < rpHit1Var506 + area3.widPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     rpHit1Var534 = false;
                                 }
@@ -783,13 +781,13 @@ class Tornado extends Power {
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
                                             var rpHit1Relativeto19: Entity = area3.relativeTo;
-                                            rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
+                                            rpHit1Var537 = rpHit1Relativeto19.getFootY() - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
                                             var rpHit1Relativeto20: Entity = area3.relativeTo;
-                                            rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + area3.y;
+                                            rpHit1Var537 = rpHit1Relativeto20.getCenterY() + area3.y;
                                         }
                                     }
-                                    rpHit1Var592 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= rpHit1Var537 - area3.heiPx * 0.5 - e2.radius * 0.75;
+                                    rpHit1Var592 = e2.getCenterY() >= rpHit1Var537 - area3.heiPx * 0.5 - e2.radius * 0.75;
                                 } else {
                                     rpHit1Var592 = false;
                                 }
@@ -800,13 +798,13 @@ class Tornado extends Power {
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
                                             var rpHit1Relativeto21: Entity = area3.relativeTo;
-                                            rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
+                                            rpHit1Var595 = rpHit1Relativeto21.getFootY() - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
                                             var rpHit1Relativeto22: Entity = area3.relativeTo;
-                                            rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + area3.y;
+                                            rpHit1Var595 = rpHit1Relativeto22.getCenterY() + area3.y;
                                         }
                                     }
-                                    flag5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < rpHit1Var595 + area3.heiPx * 0.5 + e2.radius * 0.75;
+                                    flag5 = e2.getCenterY() < rpHit1Var595 + area3.heiPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     flag5 = false;
                                 }
@@ -886,18 +884,18 @@ class Tornado extends Power {
                                 rpHit2Var17 = area4.x;
                             } else {
                                 var rpHit2Relativeto2: Entity = area4.relativeTo;
-                                rpHit2Var17 = (rpHit2Relativeto2.cx + rpHit2Relativeto2.xr) * 24.0 + area4.x * area4.relativeTo.dir;
+                                rpHit2Var17 = rpHit2Relativeto2.getFootX() + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var22: Bool;
-                            if (rpHit2Var17 >= (e.cx + e.xr) * 24.0 - e.radius - area4.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (rpHit2Var17 >= e.getFootX() - e.radius - area4.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var rpHit2Var64: Float;
                                 if (area4.relativeTo == null) {
                                     rpHit2Var64 = area4.x;
                                 } else {
                                     var rpHit2Relativeto3: Entity = area4.relativeTo;
-                                    rpHit2Var64 = (rpHit2Relativeto3.cx + rpHit2Relativeto3.xr) * 24.0 + area4.x * area4.relativeTo.dir;
+                                    rpHit2Var64 = rpHit2Relativeto3.getFootX() + area4.x * area4.relativeTo.dir;
                                 }
-                                rpHit2Var22 = rpHit2Var64 < (e.cx + e.xr) * 24.0 + e.radius + area4.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit2Var22 = rpHit2Var64 < e.getFootX() + e.radius + area4.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit2Var22 = false;
                             }
@@ -909,13 +907,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
                                         var rpHit2Relativeto4: Entity = area4.relativeTo;
-                                        rpHit2Var95 = (rpHit2Relativeto4.cy + rpHit2Relativeto4.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
+                                        rpHit2Var95 = rpHit2Relativeto4.getFootY() - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
                                         var rpHit2Relativeto5: Entity = area4.relativeTo;
-                                        rpHit2Var95 = (rpHit2Relativeto5.cy + rpHit2Relativeto5.yr) * 24.0 - rpHit2Relativeto5.hei * 0.5 + area4.y;
+                                        rpHit2Var95 = rpHit2Relativeto5.getCenterY() + area4.y;
                                     }
                                 }
-                                rpHit2Var26 = rpHit2Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area4.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit2Var26 = rpHit2Var95 >= e.getCenterY() - e.hei * 0.5 - area4.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit2Var26 = false;
                             }
@@ -926,13 +924,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
                                         var rpHit2Relativeto6: Entity = area4.relativeTo;
-                                        rpHit2Var153 = (rpHit2Relativeto6.cy + rpHit2Relativeto6.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
+                                        rpHit2Var153 = rpHit2Relativeto6.getFootY() - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
                                         var rpHit2Relativeto7: Entity = area4.relativeTo;
-                                        rpHit2Var153 = (rpHit2Relativeto7.cy + rpHit2Relativeto7.yr) * 24.0 - rpHit2Relativeto7.hei * 0.5 + area4.y;
+                                        rpHit2Var153 = rpHit2Relativeto7.getCenterY() + area4.y;
                                     }
                                 }
-                                flag8 = rpHit2Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area4.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag8 = rpHit2Var153 < e.getCenterY() + e.hei * 0.5 + area4.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -942,18 +940,18 @@ class Tornado extends Power {
                                 rpHit2Var215 = area4.x;
                             } else {
                                 var rpHit2Relativeto8: Entity = area4.relativeTo;
-                                rpHit2Var215 = (rpHit2Relativeto8.cx + rpHit2Relativeto8.xr) * 24.0 + area4.x * area4.relativeTo.dir;
+                                rpHit2Var215 = rpHit2Relativeto8.getFootX() + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var266: Bool;
-                            if (rpHit2Var215 >= (e.cx + e.xr) * 24.0 - e.radius - area4.widPx * 0.5) {
+                            if (rpHit2Var215 >= e.getFootX() - e.radius - area4.widPx * 0.5) {
                                 var rpHit2Var241: Float;
                                 if (area4.relativeTo == null) {
                                     rpHit2Var241 = area4.x;
                                 } else {
                                     var rpHit2Relativeto9: Entity = area4.relativeTo;
-                                    rpHit2Var241 = (rpHit2Relativeto9.cx + rpHit2Relativeto9.xr) * 24.0 + area4.x * area4.relativeTo.dir;
+                                    rpHit2Var241 = rpHit2Relativeto9.getFootX() + area4.x * area4.relativeTo.dir;
                                 }
-                                rpHit2Var266 = rpHit2Var241 < (e.cx + e.xr) * 24.0 + e.radius + area4.widPx * 0.5;
+                                rpHit2Var266 = rpHit2Var241 < e.getFootX() + e.radius + area4.widPx * 0.5;
                             } else {
                                 rpHit2Var266 = false;
                             }
@@ -965,13 +963,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
                                         var rpHit2Relativeto10: Entity = area4.relativeTo;
-                                        rpHit2Var268 = (rpHit2Relativeto10.cy + rpHit2Relativeto10.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
+                                        rpHit2Var268 = rpHit2Relativeto10.getFootY() - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
                                         var rpHit2Relativeto11: Entity = area4.relativeTo;
-                                        rpHit2Var268 = (rpHit2Relativeto11.cy + rpHit2Relativeto11.yr) * 24.0 - rpHit2Relativeto11.hei * 0.5 + area4.y;
+                                        rpHit2Var268 = rpHit2Relativeto11.getCenterY() + area4.y;
                                     }
                                 }
-                                rpHit2Var321 = rpHit2Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area4.heiPx * 0.5;
+                                rpHit2Var321 = rpHit2Var268 >= e.getCenterY() - e.hei * 0.5 - area4.heiPx * 0.5;
                             } else {
                                 rpHit2Var321 = false;
                             }
@@ -982,13 +980,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
                                         var rpHit2Relativeto12: Entity = area4.relativeTo;
-                                        rpHit2Var323 = (rpHit2Relativeto12.cy + rpHit2Relativeto12.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
+                                        rpHit2Var323 = rpHit2Relativeto12.getFootY() - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
                                         var rpHit2Relativeto13: Entity = area4.relativeTo;
-                                        rpHit2Var323 = (rpHit2Relativeto13.cy + rpHit2Relativeto13.yr) * 24.0 - rpHit2Relativeto13.hei * 0.5 + area4.y;
+                                        rpHit2Var323 = rpHit2Relativeto13.getCenterY() + area4.y;
                                     }
                                 }
-                                flag8 = rpHit2Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area4.heiPx * 0.5;
+                                flag8 = rpHit2Var323 < e.getCenterY() + e.hei * 0.5 + area4.heiPx * 0.5;
                             } else {
                                 flag8 = false;
                             }
@@ -1000,7 +998,7 @@ class Tornado extends Power {
                                 rpHit2Var16 = area4.x;
                             } else {
                                 var rpHit2Relativeto14: Entity = area4.relativeTo;
-                                rpHit2Var16 = (rpHit2Relativeto14.cx + rpHit2Relativeto14.xr) * 24.0 + area4.x * area4.relativeTo.dir;
+                                rpHit2Var16 = rpHit2Relativeto14.getFootX() + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var396: Float;
                             if (area4.relativeTo == null) {
@@ -1008,14 +1006,14 @@ class Tornado extends Power {
                             } else {
                                 if (area4.relativeTo.affects[0].length > 0) {
                                     var rpHit2Relativeto15: Entity = area4.relativeTo;
-                                    rpHit2Var396 = (rpHit2Relativeto15.cy + rpHit2Relativeto15.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
+                                    rpHit2Var396 = rpHit2Relativeto15.getFootY() - area4.relativeTo.hei * 0.5 + area4.y;
                                 } else {
                                     var rpHit2Relativeto16: Entity = area4.relativeTo;
-                                    rpHit2Var396 = (rpHit2Relativeto16.cy + rpHit2Relativeto16.yr) * 24.0 - rpHit2Relativeto16.hei * 0.5 + area4.y;
+                                    rpHit2Var396 = rpHit2Relativeto16.getCenterY() + area4.y;
                                 }
                             }
-                            var rpHit2Var438: Float = (e.cx + e.xr) * 24.0;
-                            var rpHit2Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var rpHit2Var438: Float = e.getFootX();
+                            var rpHit2Var448: Float = e.getCenterY();
                             flag8 = (rpHit2Var16 - rpHit2Var438) * (rpHit2Var16 - rpHit2Var438) + (rpHit2Var396 - rpHit2Var448) * (rpHit2Var396 - rpHit2Var448) <= (area4.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area4.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var rpHit2Var476: Float;
@@ -1023,18 +1021,18 @@ class Tornado extends Power {
                                 rpHit2Var476 = area4.x;
                             } else {
                                 var rpHit2Relativeto17: Entity = area4.relativeTo;
-                                rpHit2Var476 = (rpHit2Relativeto17.cx + rpHit2Relativeto17.xr) * 24.0 + area4.x * area4.relativeTo.dir;
+                                rpHit2Var476 = rpHit2Relativeto17.getFootX() + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var534: Bool;
-                            if ((e.cx + e.xr) * 24.0 >= rpHit2Var476 - area4.widPx * 0.5 - e.radius * 0.75) {
+                            if (e.getFootX() >= rpHit2Var476 - area4.widPx * 0.5 - e.radius * 0.75) {
                                 var rpHit2Var506: Float;
                                 if (area4.relativeTo == null) {
                                     rpHit2Var506 = area4.x;
                                 } else {
                                     var rpHit2Relativeto18: Entity = area4.relativeTo;
-                                    rpHit2Var506 = (rpHit2Relativeto18.cx + rpHit2Relativeto18.xr) * 24.0 + area4.x * area4.relativeTo.dir;
+                                    rpHit2Var506 = rpHit2Relativeto18.getFootX() + area4.x * area4.relativeTo.dir;
                                 }
-                                rpHit2Var534 = (e.cx + e.xr) * 24.0 < rpHit2Var506 + area4.widPx * 0.5 + e.radius * 0.75;
+                                rpHit2Var534 = e.getFootX() < rpHit2Var506 + area4.widPx * 0.5 + e.radius * 0.75;
                             } else {
                                 rpHit2Var534 = false;
                             }
@@ -1046,13 +1044,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
                                         var rpHit2Relativeto19: Entity = area4.relativeTo;
-                                        rpHit2Var537 = (rpHit2Relativeto19.cy + rpHit2Relativeto19.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
+                                        rpHit2Var537 = rpHit2Relativeto19.getFootY() - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
                                         var rpHit2Relativeto20: Entity = area4.relativeTo;
-                                        rpHit2Var537 = (rpHit2Relativeto20.cy + rpHit2Relativeto20.yr) * 24.0 - rpHit2Relativeto20.hei * 0.5 + area4.y;
+                                        rpHit2Var537 = rpHit2Relativeto20.getCenterY() + area4.y;
                                     }
                                 }
-                                rpHit2Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit2Var537 - area4.heiPx * 0.5 - e.radius * 0.75;
+                                rpHit2Var592 = e.getCenterY() >= rpHit2Var537 - area4.heiPx * 0.5 - e.radius * 0.75;
                             } else {
                                 rpHit2Var592 = false;
                             }
@@ -1063,13 +1061,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
                                         var rpHit2Relativeto21: Entity = area4.relativeTo;
-                                        rpHit2Var595 = (rpHit2Relativeto21.cy + rpHit2Relativeto21.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
+                                        rpHit2Var595 = rpHit2Relativeto21.getFootY() - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
                                         var rpHit2Relativeto22: Entity = area4.relativeTo;
-                                        rpHit2Var595 = (rpHit2Relativeto22.cy + rpHit2Relativeto22.yr) * 24.0 - rpHit2Relativeto22.hei * 0.5 + area4.y;
+                                        rpHit2Var595 = rpHit2Relativeto22.getCenterY() + area4.y;
                                     }
                                 }
-                                flag8 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit2Var595 + area4.heiPx * 0.5 + e.radius * 0.75;
+                                flag8 = e.getCenterY() < rpHit2Var595 + area4.heiPx * 0.5 + e.radius * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -1093,18 +1091,18 @@ class Tornado extends Power {
                                 rpHit3Var17 = area5.x;
                             } else {
                                 var rpHit3Relativeto2: Entity = area5.relativeTo;
-                                rpHit3Var17 = (rpHit3Relativeto2.cx + rpHit3Relativeto2.xr) * 24.0 + area5.x * area5.relativeTo.dir;
+                                rpHit3Var17 = rpHit3Relativeto2.getFootX() + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var22: Bool;
-                            if (rpHit3Var17 >= (e2.cx + e2.xr) * 24.0 - e2.radius - area5.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (rpHit3Var17 >= e2.getFootX() - e2.radius - area5.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var rpHit3Var64: Float;
                                 if (area5.relativeTo == null) {
                                     rpHit3Var64 = area5.x;
                                 } else {
                                     var rpHit3Relativeto3: Entity = area5.relativeTo;
-                                    rpHit3Var64 = (rpHit3Relativeto3.cx + rpHit3Relativeto3.xr) * 24.0 + area5.x * area5.relativeTo.dir;
+                                    rpHit3Var64 = rpHit3Relativeto3.getFootX() + area5.x * area5.relativeTo.dir;
                                 }
-                                rpHit3Var22 = rpHit3Var64 < (e2.cx + e2.xr) * 24.0 + e2.radius + area5.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit3Var22 = rpHit3Var64 < e2.getFootX() + e2.radius + area5.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit3Var22 = false;
                             }
@@ -1116,13 +1114,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
                                         var rpHit3Relativeto4: Entity = area5.relativeTo;
-                                        rpHit3Var95 = (rpHit3Relativeto4.cy + rpHit3Relativeto4.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
+                                        rpHit3Var95 = rpHit3Relativeto4.getFootY() - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
                                         var rpHit3Relativeto5: Entity = area5.relativeTo;
-                                        rpHit3Var95 = (rpHit3Relativeto5.cy + rpHit3Relativeto5.yr) * 24.0 - rpHit3Relativeto5.hei * 0.5 + area5.y;
+                                        rpHit3Var95 = rpHit3Relativeto5.getCenterY() + area5.y;
                                     }
                                 }
-                                rpHit3Var26 = rpHit3Var95 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - area5.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit3Var26 = rpHit3Var95 >= e2.getCenterY() - e2.hei * 0.5 - area5.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit3Var26 = false;
                             }
@@ -1133,13 +1131,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
                                         var rpHit3Relativeto6: Entity = area5.relativeTo;
-                                        rpHit3Var153 = (rpHit3Relativeto6.cy + rpHit3Relativeto6.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
+                                        rpHit3Var153 = rpHit3Relativeto6.getFootY() - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
                                         var rpHit3Relativeto7: Entity = area5.relativeTo;
-                                        rpHit3Var153 = (rpHit3Relativeto7.cy + rpHit3Relativeto7.yr) * 24.0 - rpHit3Relativeto7.hei * 0.5 + area5.y;
+                                        rpHit3Var153 = rpHit3Relativeto7.getCenterY() + area5.y;
                                     }
                                 }
-                                flag9 = rpHit3Var153 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + area5.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag9 = rpHit3Var153 < e2.getCenterY() + e2.hei * 0.5 + area5.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -1149,18 +1147,18 @@ class Tornado extends Power {
                                 rpHit3Var215 = area5.x;
                             } else {
                                 var rpHit3Relativeto8: Entity = area5.relativeTo;
-                                rpHit3Var215 = (rpHit3Relativeto8.cx + rpHit3Relativeto8.xr) * 24.0 + area5.x * area5.relativeTo.dir;
+                                rpHit3Var215 = rpHit3Relativeto8.getFootX() + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var266: Bool;
-                            if (rpHit3Var215 >= (e2.cx + e2.xr) * 24.0 - e2.radius - area5.widPx * 0.5) {
+                            if (rpHit3Var215 >= e2.getFootX() - e2.radius - area5.widPx * 0.5) {
                                 var rpHit3Var241: Float;
                                 if (area5.relativeTo == null) {
                                     rpHit3Var241 = area5.x;
                                 } else {
                                     var rpHit3Relativeto9: Entity = area5.relativeTo;
-                                    rpHit3Var241 = (rpHit3Relativeto9.cx + rpHit3Relativeto9.xr) * 24.0 + area5.x * area5.relativeTo.dir;
+                                    rpHit3Var241 = rpHit3Relativeto9.getFootX() + area5.x * area5.relativeTo.dir;
                                 }
-                                rpHit3Var266 = rpHit3Var241 < (e2.cx + e2.xr) * 24.0 + e2.radius + area5.widPx * 0.5;
+                                rpHit3Var266 = rpHit3Var241 < e2.getFootX() + e2.radius + area5.widPx * 0.5;
                             } else {
                                 rpHit3Var266 = false;
                             }
@@ -1172,13 +1170,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
                                         var rpHit3Relativeto10: Entity = area5.relativeTo;
-                                        rpHit3Var268 = (rpHit3Relativeto10.cy + rpHit3Relativeto10.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
+                                        rpHit3Var268 = rpHit3Relativeto10.getFootY() - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
                                         var rpHit3Relativeto11: Entity = area5.relativeTo;
-                                        rpHit3Var268 = (rpHit3Relativeto11.cy + rpHit3Relativeto11.yr) * 24.0 - rpHit3Relativeto11.hei * 0.5 + area5.y;
+                                        rpHit3Var268 = rpHit3Relativeto11.getCenterY() + area5.y;
                                     }
                                 }
-                                rpHit3Var321 = rpHit3Var268 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - area5.heiPx * 0.5;
+                                rpHit3Var321 = rpHit3Var268 >= e2.getCenterY() - e2.hei * 0.5 - area5.heiPx * 0.5;
                             } else {
                                 rpHit3Var321 = false;
                             }
@@ -1189,13 +1187,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
                                         var rpHit3Relativeto12: Entity = area5.relativeTo;
-                                        rpHit3Var323 = (rpHit3Relativeto12.cy + rpHit3Relativeto12.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
+                                        rpHit3Var323 = rpHit3Relativeto12.getFootY() - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
                                         var rpHit3Relativeto13: Entity = area5.relativeTo;
-                                        rpHit3Var323 = (rpHit3Relativeto13.cy + rpHit3Relativeto13.yr) * 24.0 - rpHit3Relativeto13.hei * 0.5 + area5.y;
+                                        rpHit3Var323 = rpHit3Relativeto13.getCenterY() + area5.y;
                                     }
                                 }
-                                flag9 = rpHit3Var323 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + area5.heiPx * 0.5;
+                                flag9 = rpHit3Var323 < e2.getCenterY() + e2.hei * 0.5 + area5.heiPx * 0.5;
                             } else {
                                 flag9 = false;
                             }
@@ -1207,7 +1205,7 @@ class Tornado extends Power {
                                 rpHit3Var16 = area5.x;
                             } else {
                                 var rpHit3Relativeto14: Entity = area5.relativeTo;
-                                rpHit3Var16 = (rpHit3Relativeto14.cx + rpHit3Relativeto14.xr) * 24.0 + area5.x * area5.relativeTo.dir;
+                                rpHit3Var16 = rpHit3Relativeto14.getFootX() + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var396: Float;
                             if (area5.relativeTo == null) {
@@ -1215,14 +1213,14 @@ class Tornado extends Power {
                             } else {
                                 if (area5.relativeTo.affects[0].length > 0) {
                                     var rpHit3Relativeto15: Entity = area5.relativeTo;
-                                    rpHit3Var396 = (rpHit3Relativeto15.cy + rpHit3Relativeto15.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
+                                    rpHit3Var396 = rpHit3Relativeto15.getFootY() - area5.relativeTo.hei * 0.5 + area5.y;
                                 } else {
                                     var rpHit3Relativeto16: Entity = area5.relativeTo;
-                                    rpHit3Var396 = (rpHit3Relativeto16.cy + rpHit3Relativeto16.yr) * 24.0 - rpHit3Relativeto16.hei * 0.5 + area5.y;
+                                    rpHit3Var396 = rpHit3Relativeto16.getCenterY() + area5.y;
                                 }
                             }
-                            var rpHit3Var438: Float = (e2.cx + e2.xr) * 24.0;
-                            var rpHit3Var448: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            var rpHit3Var438: Float = e2.getFootX();
+                            var rpHit3Var448: Float = e2.getCenterY();
                             flag9 = (rpHit3Var16 - rpHit3Var438) * (rpHit3Var16 - rpHit3Var438) + (rpHit3Var396 - rpHit3Var448) * (rpHit3Var396 - rpHit3Var448) <= (area5.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (area5.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var rpHit3Var476: Float;
@@ -1230,18 +1228,18 @@ class Tornado extends Power {
                                 rpHit3Var476 = area5.x;
                             } else {
                                 var rpHit3Relativeto17: Entity = area5.relativeTo;
-                                rpHit3Var476 = (rpHit3Relativeto17.cx + rpHit3Relativeto17.xr) * 24.0 + area5.x * area5.relativeTo.dir;
+                                rpHit3Var476 = rpHit3Relativeto17.getFootX() + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var534: Bool;
-                            if ((e2.cx + e2.xr) * 24.0 >= rpHit3Var476 - area5.widPx * 0.5 - e2.radius * 0.75) {
+                            if (e2.getFootX() >= rpHit3Var476 - area5.widPx * 0.5 - e2.radius * 0.75) {
                                 var rpHit3Var506: Float;
                                 if (area5.relativeTo == null) {
                                     rpHit3Var506 = area5.x;
                                 } else {
                                     var rpHit3Relativeto18: Entity = area5.relativeTo;
-                                    rpHit3Var506 = (rpHit3Relativeto18.cx + rpHit3Relativeto18.xr) * 24.0 + area5.x * area5.relativeTo.dir;
+                                    rpHit3Var506 = rpHit3Relativeto18.getFootX() + area5.x * area5.relativeTo.dir;
                                 }
-                                rpHit3Var534 = (e2.cx + e2.xr) * 24.0 < rpHit3Var506 + area5.widPx * 0.5 + e2.radius * 0.75;
+                                rpHit3Var534 = e2.getFootX() < rpHit3Var506 + area5.widPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 rpHit3Var534 = false;
                             }
@@ -1253,13 +1251,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
                                         var rpHit3Relativeto19: Entity = area5.relativeTo;
-                                        rpHit3Var537 = (rpHit3Relativeto19.cy + rpHit3Relativeto19.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
+                                        rpHit3Var537 = rpHit3Relativeto19.getFootY() - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
                                         var rpHit3Relativeto20: Entity = area5.relativeTo;
-                                        rpHit3Var537 = (rpHit3Relativeto20.cy + rpHit3Relativeto20.yr) * 24.0 - rpHit3Relativeto20.hei * 0.5 + area5.y;
+                                        rpHit3Var537 = rpHit3Relativeto20.getCenterY() + area5.y;
                                     }
                                 }
-                                rpHit3Var592 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= rpHit3Var537 - area5.heiPx * 0.5 - e2.radius * 0.75;
+                                rpHit3Var592 = e2.getCenterY() >= rpHit3Var537 - area5.heiPx * 0.5 - e2.radius * 0.75;
                             } else {
                                 rpHit3Var592 = false;
                             }
@@ -1270,13 +1268,13 @@ class Tornado extends Power {
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
                                         var rpHit3Relativeto21: Entity = area5.relativeTo;
-                                        rpHit3Var595 = (rpHit3Relativeto21.cy + rpHit3Relativeto21.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
+                                        rpHit3Var595 = rpHit3Relativeto21.getFootY() - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
                                         var rpHit3Relativeto22: Entity = area5.relativeTo;
-                                        rpHit3Var595 = (rpHit3Relativeto22.cy + rpHit3Relativeto22.yr) * 24.0 - rpHit3Relativeto22.hei * 0.5 + area5.y;
+                                        rpHit3Var595 = rpHit3Relativeto22.getCenterY() + area5.y;
                                     }
                                 }
-                                flag9 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < rpHit3Var595 + area5.heiPx * 0.5 + e2.radius * 0.75;
+                                flag9 = e2.getCenterY() < rpHit3Var595 + area5.heiPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 flag9 = false;
                             }

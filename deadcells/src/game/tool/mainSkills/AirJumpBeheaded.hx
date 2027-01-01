@@ -16,8 +16,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         super.onStart();
         var self = this;
         this.hero.ignoreGround = null;
-        var hero3: en.Hero = this.hero;
-        this.hero.fallStartY = (hero3.cy + hero3.yr) * 24.0;
+        this.hero.fallStartY = this.hero.getFootY();
         var heroBdy: Float = this.hero.bdy;
         if (heroBdy < 0.0) {
             this.hero.bdy = 0.0;
@@ -34,9 +33,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         if (this.hero.affects[4].length > 0) {
             this.hero.removeAllAffects(4);
         }
-        var hero4: en.Hero = this.hero;
-        var hero2: en.Hero = this.hero;
-        var p: HParticle = this.hero._level.fx.playAnimOld("fxAirDash", (hero4.cx + hero4.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0, 1, 0.5, cast 1, true);
+        var p: HParticle = this.hero._level.fx.playAnimOld("fxAirDash", this.hero.getFootX(), this.hero.getFootY(), 1, 0.5, cast 1, true);
         if (super.get_airJumps() >= 2) {
             {
                 p.colorize(65535);
@@ -58,8 +55,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         for (plant in plants) {
             var flag: Bool;
             if (plant.cd.has("open") && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
-                var hero5: en.Hero = this.hero;
-                flag = (plant.cy + plant.yr) * 24.0 <= (hero5.cy + hero5.yr) * 24.0 + 48.0;
+                flag = plant.getFootY() <= this.hero.getFootY() + 48.0;
             } else {
                 flag = false;
             }

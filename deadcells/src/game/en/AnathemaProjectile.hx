@@ -586,7 +586,7 @@ class AnathemaProjectile extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function shouldSave(): Bool {
@@ -649,8 +649,8 @@ class AnathemaProjectile extends Entity {
             return;
         }
         var r: Null<Float> = this.infos.props.distance;
-        this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(r, Float), cast(this.infos.props.color, Int), cast(this.infos.props.color2, Int));
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.infos.props.color, Int), 24.0 * cast(r, Float) * 2.0, cast 2, null, null);
+        this._level.fx.deflagration(this.getFootX(), this.getCenterY(), 24.0 * cast(r, Float), cast(this.infos.props.color, Int), cast(this.infos.props.color2, Int));
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), cast(this.infos.props.color, Int), 24.0 * cast(r, Float) * 2.0, cast 2, null, null);
         this._level.fx.flashMask(cast(this.infos.props.color, Int), 0.1);
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
@@ -669,7 +669,7 @@ class AnathemaProjectile extends Entity {
         for (target in targets) {
             tool.atk.AttackUtils.hit(a, target);
             attacks.push({ a: a, target: target });
-            target.bump((target == null ? this.dir : ((this.cx + this.xr) * 24.0 > (target.cx + target.xr) * 24.0 ? -1 : 1)) * (if (a.isSuccess()) 0.3 else 0.1), 0.0, null);
+            target.bump((target == null ? this.dir : (this.getFootX() > target.getFootX() ? -1 : 1)) * (if (a.isSuccess()) 0.3 else 0.1), 0.0, null);
         }
         if (!this.appliedCurse && attacks.length > 0) {
             var oneDied: Bool = false;
@@ -688,7 +688,7 @@ class AnathemaProjectile extends Entity {
                 this.tryApplyCurse();
             }
         }
-        this._level.lAudio.playEventAt(Audio.a.get("anathema_explosion", SoundType.Weapon), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(Audio.a.get("anathema_explosion", SoundType.Weapon), this.getFootX(), this.getCenterY(), null, null, null);
         super.destroy();
     }
 

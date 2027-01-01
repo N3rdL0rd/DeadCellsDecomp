@@ -217,13 +217,13 @@ class GenericCell extends en.Loot {
         var ty: Float = headY + (magnetedTo3.dy + magnetedTo3.bdy) * 24.0 * 2.0;
         if (!this.stuckToHead) {
             this.frict = 0.92 - 0.6 * pow;
-            var a: Float = Math.atan2(ty - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), tx - (this.cx + this.xr) * 24.0);
+            var a: Float = Math.atan2(ty - this.getCenterY(), tx - this.getFootX());
             var s: Float = 0.1 + 0.4 * pow;
             this.dx += Math.cos(a) * s;
             this.dy += Math.sin(a) * s;
             this.scale *= 0.98;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             if (Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 4.0) {
                 this.cell.setBlendMode(h2d.BlendMode.Add);
                 var cell: UpgradeCell;

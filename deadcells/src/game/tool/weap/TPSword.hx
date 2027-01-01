@@ -36,7 +36,7 @@ class TPSword extends tool.Weapon {
                 itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
                 this.owner._level.fx.flashMask(15843890, 0.3, 2);
-                this.owner._level.fx.dust((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 48.0, 60, 15843890);
+                this.owner._level.fx.dust(owner.getFootX(), owner.getCenterY(), 48.0, 60, 15843890);
                 en.inter.ItemDrop.spawn(game.curLevel, owner.cx, owner.cy, newItem, false);
                 game.data.gameFlags.set("AlucardFullSet", 1);
             }
@@ -150,18 +150,18 @@ class TPSword extends tool.Weapon {
                             value = area.x;
                         } else {
                             var relativeTo44: Entity = area.relativeTo;
-                            value = (relativeTo44.cx + relativeTo44.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value = relativeTo44.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value >= (item.cx + item.xr) * 24.0 - item.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= item.getFootX() - item.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
                                 var relativeTo45: Entity = area.relativeTo;
-                                value2 = (relativeTo45.cx + relativeTo45.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value2 = relativeTo45.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag2 = value2 < (item.cx + item.xr) * 24.0 + item.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value2 < item.getFootX() + item.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -173,13 +173,13 @@ class TPSword extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo46: Entity = area.relativeTo;
-                                    value4 = (relativeTo46.cy + relativeTo46.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value4 = relativeTo46.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo47: Entity = area.relativeTo;
-                                    value4 = (relativeTo47.cy + relativeTo47.yr) * 24.0 - relativeTo47.hei * 0.5 + area.y;
+                                    value4 = relativeTo47.getCenterY() + area.y;
                                 }
                             }
-                            flag3 = value4 >= (item.cy + item.yr) * 24.0 - item.hei * 0.5 - item.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value4 >= item.getCenterY() - item.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -190,13 +190,13 @@ class TPSword extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo48: Entity = area.relativeTo;
-                                    value5 = (relativeTo48.cy + relativeTo48.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value5 = relativeTo48.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo49: Entity = area.relativeTo;
-                                    value5 = (relativeTo49.cy + relativeTo49.yr) * 24.0 - relativeTo49.hei * 0.5 + area.y;
+                                    value5 = relativeTo49.getCenterY() + area.y;
                                 }
                             }
-                            flag = value5 < (item.cy + item.yr) * 24.0 - item.hei * 0.5 + item.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value5 < item.getCenterY() + item.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -206,18 +206,18 @@ class TPSword extends tool.Weapon {
                             value6 = area.x;
                         } else {
                             var relativeTo50: Entity = area.relativeTo;
-                            value6 = (relativeTo50.cx + relativeTo50.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value6 = relativeTo50.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value6 >= (item.cx + item.xr) * 24.0 - item.radius - area.widPx * 0.5) {
+                        if (value6 >= item.getFootX() - item.radius - area.widPx * 0.5) {
                             var value7: Float;
                             if (area.relativeTo == null) {
                                 value7 = area.x;
                             } else {
                                 var relativeTo51: Entity = area.relativeTo;
-                                value7 = (relativeTo51.cx + relativeTo51.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value7 = relativeTo51.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag4 = value7 < (item.cx + item.xr) * 24.0 + item.radius + area.widPx * 0.5;
+                            flag4 = value7 < item.getFootX() + item.radius + area.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -229,13 +229,13 @@ class TPSword extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo52: Entity = area.relativeTo;
-                                    value8 = (relativeTo52.cy + relativeTo52.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value8 = relativeTo52.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo53: Entity = area.relativeTo;
-                                    value8 = (relativeTo53.cy + relativeTo53.yr) * 24.0 - relativeTo53.hei * 0.5 + area.y;
+                                    value8 = relativeTo53.getCenterY() + area.y;
                                 }
                             }
-                            flag5 = value8 >= (item.cy + item.yr) * 24.0 - item.hei * 0.5 - item.hei * 0.5 - area.heiPx * 0.5;
+                            flag5 = value8 >= item.getCenterY() - item.hei * 0.5 - area.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -246,13 +246,13 @@ class TPSword extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo54: Entity = area.relativeTo;
-                                    value9 = (relativeTo54.cy + relativeTo54.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value9 = relativeTo54.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo55: Entity = area.relativeTo;
-                                    value9 = (relativeTo55.cy + relativeTo55.yr) * 24.0 - relativeTo55.hei * 0.5 + area.y;
+                                    value9 = relativeTo55.getCenterY() + area.y;
                                 }
                             }
-                            flag = value9 < (item.cy + item.yr) * 24.0 - item.hei * 0.5 + item.hei * 0.5 + area.heiPx * 0.5;
+                            flag = value9 < item.getCenterY() + item.hei * 0.5 + area.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -264,7 +264,7 @@ class TPSword extends tool.Weapon {
                             value10 = area.x;
                         } else {
                             var relativeTo56: Entity = area.relativeTo;
-                            value10 = (relativeTo56.cx + relativeTo56.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value10 = relativeTo56.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var value11: Float;
                         if (area.relativeTo == null) {
@@ -272,14 +272,14 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var relativeTo57: Entity = area.relativeTo;
-                                value11 = (relativeTo57.cy + relativeTo57.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value11 = relativeTo57.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var relativeTo58: Entity = area.relativeTo;
-                                value11 = (relativeTo58.cy + relativeTo58.yr) * 24.0 - relativeTo58.hei * 0.5 + area.y;
+                                value11 = relativeTo58.getCenterY() + area.y;
                             }
                         }
-                        var targetX: Float = (item.cx + item.xr) * 24.0;
-                        var targetCenterY: Float = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
+                        var targetX: Float = item.getFootX();
+                        var targetCenterY: Float = item.getCenterY();
                         flag = (value10 - targetX) * (value10 - targetX) + (value11 - targetCenterY) * (value11 - targetCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + item.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + item.radius);
                     } else {
                         var value14: Float;
@@ -287,18 +287,18 @@ class TPSword extends tool.Weapon {
                             value14 = area.x;
                         } else {
                             var relativeTo59: Entity = area.relativeTo;
-                            value14 = (relativeTo59.cx + relativeTo59.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value14 = relativeTo59.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((item.cx + item.xr) * 24.0 >= value14 - area.widPx * 0.5 - item.radius * 0.75) {
+                        if (item.getFootX() >= value14 - area.widPx * 0.5 - item.radius * 0.75) {
                             var value15: Float;
                             if (area.relativeTo == null) {
                                 value15 = area.x;
                             } else {
                                 var relativeTo60: Entity = area.relativeTo;
-                                value15 = (relativeTo60.cx + relativeTo60.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value15 = relativeTo60.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag6 = (item.cx + item.xr) * 24.0 < value15 + area.widPx * 0.5 + item.radius * 0.75;
+                            flag6 = item.getFootX() < value15 + area.widPx * 0.5 + item.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -310,13 +310,13 @@ class TPSword extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     relativeTo61 = area.relativeTo;
-                                    value16 = (relativeTo61.cy + relativeTo61.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value16 = relativeTo61.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo62: Entity = area.relativeTo;
-                                    value16 = (relativeTo62.cy + relativeTo62.yr) * 24.0 - relativeTo62.hei * 0.5 + area.y;
+                                    value16 = relativeTo62.getCenterY() + area.y;
                                 }
                             }
-                            flag7 = (item.cy + item.yr) * 24.0 - item.hei * 0.5 >= value16 - area.heiPx * 0.5 - item.radius * 0.75;
+                            flag7 = item.getCenterY() >= value16 - area.heiPx * 0.5 - item.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -327,13 +327,13 @@ class TPSword extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo63: Entity = area.relativeTo;
-                                    value17 = (relativeTo63.cy + relativeTo63.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value17 = relativeTo63.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo64: Entity = area.relativeTo;
-                                    value17 = (relativeTo64.cy + relativeTo64.yr) * 24.0 - relativeTo64.hei * 0.5 + area.y;
+                                    value17 = relativeTo64.getCenterY() + area.y;
                                 }
                             }
-                            flag = (item.cy + item.yr) * 24.0 - item.hei * 0.5 < value17 + area.heiPx * 0.5 + item.radius * 0.75;
+                            flag = item.getCenterY() < value17 + area.heiPx * 0.5 + item.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -442,17 +442,17 @@ class TPSword extends tool.Weapon {
                         value18 = arg0TpArea.x;
                     } else {
                         relativeTo2 = arg0TpArea.relativeTo;
-                        value18 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + arg0TpArea.x * arg0TpArea.relativeTo.dir;
+                        value18 = relativeTo2.getFootX() + arg0TpArea.x * arg0TpArea.relativeTo.dir;
                     }
                     var item: Bool;
-                    if (value18 >= (e.cx + e.xr) * 24.0 - e.radius - arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                    if (value18 >= e.getFootX() - e.radius - arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                         if (arg0TpArea.relativeTo == null) {
                             value19 = arg0TpArea.x;
                         } else {
                             relativeTo3 = arg0TpArea.relativeTo;
-                            value19 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + arg0TpArea.x * arg0TpArea.relativeTo.dir;
+                            value19 = relativeTo3.getFootX() + arg0TpArea.x * arg0TpArea.relativeTo.dir;
                         }
-                        item = value19 < (e.cx + e.xr) * 24.0 + e.radius + arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        item = value19 < e.getFootX() + e.radius + arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         item = false;
                     }
@@ -463,13 +463,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpArea.relativeTo.affects[0].length > 0) {
                                 relativeTo4 = arg0TpArea.relativeTo;
-                                value20 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
+                                value20 = relativeTo4.getFootY() - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
                             } else {
                                 relativeTo5 = arg0TpArea.relativeTo;
-                                value20 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + arg0TpArea.y;
+                                value20 = relativeTo5.getCenterY() + arg0TpArea.y;
                             }
                         }
-                        flag9 = value20 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag9 = value20 >= e.getCenterY() - e.hei * 0.5 - arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag9 = false;
                     }
@@ -479,13 +479,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpArea.relativeTo.affects[0].length > 0) {
                                 relativeTo6 = arg0TpArea.relativeTo;
-                                value21 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
+                                value21 = relativeTo6.getFootY() - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
                             } else {
                                 relativeTo7 = arg0TpArea.relativeTo;
-                                value21 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + arg0TpArea.y;
+                                value21 = relativeTo7.getCenterY() + arg0TpArea.y;
                             }
                         }
-                        flag8 = value21 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag8 = value21 < e.getCenterY() + e.hei * 0.5 + arg0TpArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag8 = false;
                     }
@@ -494,17 +494,17 @@ class TPSword extends tool.Weapon {
                         value22 = arg0TpArea.x;
                     } else {
                         relativeTo8 = arg0TpArea.relativeTo;
-                        value22 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + arg0TpArea.x * arg0TpArea.relativeTo.dir;
+                        value22 = relativeTo8.getFootX() + arg0TpArea.x * arg0TpArea.relativeTo.dir;
                     }
                     var flag10: Bool;
-                    if (value22 >= (e.cx + e.xr) * 24.0 - e.radius - arg0TpArea.widPx * 0.5) {
+                    if (value22 >= e.getFootX() - e.radius - arg0TpArea.widPx * 0.5) {
                         if (arg0TpArea.relativeTo == null) {
                             value23 = arg0TpArea.x;
                         } else {
                             relativeTo9 = arg0TpArea.relativeTo;
-                            value23 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + arg0TpArea.x * arg0TpArea.relativeTo.dir;
+                            value23 = relativeTo9.getFootX() + arg0TpArea.x * arg0TpArea.relativeTo.dir;
                         }
-                        flag10 = value23 < (e.cx + e.xr) * 24.0 + e.radius + arg0TpArea.widPx * 0.5;
+                        flag10 = value23 < e.getFootX() + e.radius + arg0TpArea.widPx * 0.5;
                     } else {
                         flag10 = false;
                     }
@@ -515,13 +515,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpArea.relativeTo.affects[0].length > 0) {
                                 relativeTo10 = arg0TpArea.relativeTo;
-                                value24 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
+                                value24 = relativeTo10.getFootY() - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
                             } else {
                                 relativeTo11 = arg0TpArea.relativeTo;
-                                value24 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + arg0TpArea.y;
+                                value24 = relativeTo11.getCenterY() + arg0TpArea.y;
                             }
                         }
-                        flag11 = value24 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - arg0TpArea.heiPx * 0.5;
+                        flag11 = value24 >= e.getCenterY() - e.hei * 0.5 - arg0TpArea.heiPx * 0.5;
                     } else {
                         flag11 = false;
                     }
@@ -531,13 +531,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpArea.relativeTo.affects[0].length > 0) {
                                 relativeTo12 = arg0TpArea.relativeTo;
-                                value25 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
+                                value25 = relativeTo12.getFootY() - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
                             } else {
                                 relativeTo13 = arg0TpArea.relativeTo;
-                                value25 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + arg0TpArea.y;
+                                value25 = relativeTo13.getCenterY() + arg0TpArea.y;
                             }
                         }
-                        flag8 = value25 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + arg0TpArea.heiPx * 0.5;
+                        flag8 = value25 < e.getCenterY() + e.hei * 0.5 + arg0TpArea.heiPx * 0.5;
                     } else {
                         flag8 = false;
                     }
@@ -548,38 +548,38 @@ class TPSword extends tool.Weapon {
                         value3 = arg0TpArea.x;
                     } else {
                         relativeTo14 = arg0TpArea.relativeTo;
-                        value3 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + arg0TpArea.x * arg0TpArea.relativeTo.dir;
+                        value3 = relativeTo14.getFootX() + arg0TpArea.x * arg0TpArea.relativeTo.dir;
                     }
                     if (arg0TpArea.relativeTo == null) {
                         value26 = arg0TpArea.y;
                     } else {
                         if (arg0TpArea.relativeTo.affects[0].length > 0) {
                             relativeTo15 = arg0TpArea.relativeTo;
-                            value26 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
+                            value26 = relativeTo15.getFootY() - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
                         } else {
                             relativeTo16 = arg0TpArea.relativeTo;
-                            value26 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0TpArea.y;
+                            value26 = relativeTo16.getCenterY() + arg0TpArea.y;
                         }
                     }
-                    var eX = (e.cx + e.xr) * 24.0;
-                    var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX = e.getFootX();
+                    var eCenterY = e.getCenterY();
                     flag8 = (value3 - eX) * (value3 - eX) + (value26 - eCenterY) * (value26 - eCenterY) <= (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     if (arg0TpArea.relativeTo == null) {
                         value27 = arg0TpArea.x;
                     } else {
                         relativeTo17 = arg0TpArea.relativeTo;
-                        value27 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + arg0TpArea.x * arg0TpArea.relativeTo.dir;
+                        value27 = relativeTo17.getFootX() + arg0TpArea.x * arg0TpArea.relativeTo.dir;
                     }
                     var flag12: Bool;
-                    if ((e.cx + e.xr) * 24.0 >= value27 - arg0TpArea.widPx * 0.5 - e.radius * 0.75) {
+                    if (e.getFootX() >= value27 - arg0TpArea.widPx * 0.5 - e.radius * 0.75) {
                         if (arg0TpArea.relativeTo == null) {
                             value28 = arg0TpArea.x;
                         } else {
                             relativeTo18 = arg0TpArea.relativeTo;
-                            value28 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + arg0TpArea.x * arg0TpArea.relativeTo.dir;
+                            value28 = relativeTo18.getFootX() + arg0TpArea.x * arg0TpArea.relativeTo.dir;
                         }
-                        flag12 = (e.cx + e.xr) * 24.0 < value28 + arg0TpArea.widPx * 0.5 + e.radius * 0.75;
+                        flag12 = e.getFootX() < value28 + arg0TpArea.widPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag12 = false;
                     }
@@ -590,13 +590,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpArea.relativeTo.affects[0].length > 0) {
                                 relativeTo19 = arg0TpArea.relativeTo;
-                                value29 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
+                                value29 = relativeTo19.getFootY() - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
                             } else {
                                 relativeTo20 = arg0TpArea.relativeTo;
-                                value29 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + arg0TpArea.y;
+                                value29 = relativeTo20.getCenterY() + arg0TpArea.y;
                             }
                         }
-                        flag13 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value29 - arg0TpArea.heiPx * 0.5 - e.radius * 0.75;
+                        flag13 = e.getCenterY() >= value29 - arg0TpArea.heiPx * 0.5 - e.radius * 0.75;
                     } else {
                         flag13 = false;
                     }
@@ -606,13 +606,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpArea.relativeTo.affects[0].length > 0) {
                                 relativeTo21 = arg0TpArea.relativeTo;
-                                relativeTo61 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
+                                relativeTo61 = relativeTo21.getFootY() - arg0TpArea.relativeTo.hei * 0.5 + arg0TpArea.y;
                             } else {
                                 relativeTo22 = arg0TpArea.relativeTo;
-                                relativeTo61 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + arg0TpArea.y;
+                                relativeTo61 = relativeTo22.getCenterY() + arg0TpArea.y;
                             }
                         }
-                        flag8 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < relativeTo61 + arg0TpArea.heiPx * 0.5 + e.radius * 0.75;
+                        flag8 = e.getCenterY() < relativeTo61 + arg0TpArea.heiPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag8 = false;
                     }
@@ -628,17 +628,17 @@ class TPSword extends tool.Weapon {
                         value30 = arg0TpAreaUp.x;
                     } else {
                         relativeTo23 = arg0TpAreaUp.relativeTo;
-                        value30 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
+                        value30 = relativeTo23.getFootX() + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
                     }
                     var flag14: Bool;
-                    if (value30 >= (e.cx + e.xr) * 24.0 - e.radius - arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                    if (value30 >= e.getFootX() - e.radius - arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                         if (arg0TpAreaUp.relativeTo == null) {
                             value31 = arg0TpAreaUp.x;
                         } else {
                             relativeTo24 = arg0TpAreaUp.relativeTo;
-                            value31 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
+                            value31 = relativeTo24.getFootX() + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
                         }
-                        flag14 = value31 < (e.cx + e.xr) * 24.0 + e.radius + arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag14 = value31 < e.getFootX() + e.radius + arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag14 = false;
                     }
@@ -649,13 +649,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpAreaUp.relativeTo.affects[0].length > 0) {
                                 relativeTo25 = arg0TpAreaUp.relativeTo;
-                                value32 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
+                                value32 = relativeTo25.getFootY() - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
                             } else {
                                 relativeTo26 = arg0TpAreaUp.relativeTo;
-                                value32 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + arg0TpAreaUp.y;
+                                value32 = relativeTo26.getCenterY() + arg0TpAreaUp.y;
                             }
                         }
-                        flag15 = value32 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag15 = value32 >= e.getCenterY() - e.hei * 0.5 - arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag15 = false;
                     }
@@ -665,13 +665,13 @@ class TPSword extends tool.Weapon {
                         } else {
                             if (arg0TpAreaUp.relativeTo.affects[0].length > 0) {
                                 relativeTo27 = arg0TpAreaUp.relativeTo;
-                                value33 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
+                                value33 = relativeTo27.getFootY() - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
                             } else {
                                 relativeTo28 = arg0TpAreaUp.relativeTo;
-                                value33 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + arg0TpAreaUp.y;
+                                value33 = relativeTo28.getCenterY() + arg0TpAreaUp.y;
                             }
                         }
-                        return value33 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        return value33 < e.getCenterY() + e.hei * 0.5 + arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         return false;
                     }
@@ -680,17 +680,17 @@ class TPSword extends tool.Weapon {
                     value34 = arg0TpAreaUp.x;
                 } else {
                     relativeTo29 = arg0TpAreaUp.relativeTo;
-                    value34 = (relativeTo29.cx + relativeTo29.xr) * 24.0 + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
+                    value34 = relativeTo29.getFootX() + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
                 }
                 var flag16: Bool;
-                if (value34 >= (e.cx + e.xr) * 24.0 - e.radius - arg0TpAreaUp.widPx * 0.5) {
+                if (value34 >= e.getFootX() - e.radius - arg0TpAreaUp.widPx * 0.5) {
                     if (arg0TpAreaUp.relativeTo == null) {
                         value35 = arg0TpAreaUp.x;
                     } else {
                         relativeTo30 = arg0TpAreaUp.relativeTo;
-                        value35 = (relativeTo30.cx + relativeTo30.xr) * 24.0 + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
+                        value35 = relativeTo30.getFootX() + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
                     }
-                    flag16 = value35 < (e.cx + e.xr) * 24.0 + e.radius + arg0TpAreaUp.widPx * 0.5;
+                    flag16 = value35 < e.getFootX() + e.radius + arg0TpAreaUp.widPx * 0.5;
                 } else {
                     flag16 = false;
                 }
@@ -701,13 +701,13 @@ class TPSword extends tool.Weapon {
                     } else {
                         if (arg0TpAreaUp.relativeTo.affects[0].length > 0) {
                             relativeTo31 = arg0TpAreaUp.relativeTo;
-                            value36 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
+                            value36 = relativeTo31.getFootY() - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
                         } else {
                             relativeTo32 = arg0TpAreaUp.relativeTo;
-                            value36 = (relativeTo32.cy + relativeTo32.yr) * 24.0 - relativeTo32.hei * 0.5 + arg0TpAreaUp.y;
+                            value36 = relativeTo32.getCenterY() + arg0TpAreaUp.y;
                         }
                     }
-                    flag17 = value36 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - arg0TpAreaUp.heiPx * 0.5;
+                    flag17 = value36 >= e.getCenterY() - e.hei * 0.5 - arg0TpAreaUp.heiPx * 0.5;
                 } else {
                     flag17 = false;
                 }
@@ -717,13 +717,13 @@ class TPSword extends tool.Weapon {
                     } else {
                         if (arg0TpAreaUp.relativeTo.affects[0].length > 0) {
                             relativeTo33 = arg0TpAreaUp.relativeTo;
-                            value37 = (relativeTo33.cy + relativeTo33.yr) * 24.0 - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
+                            value37 = relativeTo33.getFootY() - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
                         } else {
                             relativeTo34 = arg0TpAreaUp.relativeTo;
-                            value37 = (relativeTo34.cy + relativeTo34.yr) * 24.0 - relativeTo34.hei * 0.5 + arg0TpAreaUp.y;
+                            value37 = relativeTo34.getCenterY() + arg0TpAreaUp.y;
                         }
                     }
-                    return value37 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + arg0TpAreaUp.heiPx * 0.5;
+                    return value37 < e.getCenterY() + e.hei * 0.5 + arg0TpAreaUp.heiPx * 0.5;
                 } else {
                     return false;
                 }
@@ -733,38 +733,38 @@ class TPSword extends tool.Weapon {
                     value38 = arg0TpAreaUp.x;
                 } else {
                     relativeTo35 = arg0TpAreaUp.relativeTo;
-                    value38 = (relativeTo35.cx + relativeTo35.xr) * 24.0 + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
+                    value38 = relativeTo35.getFootX() + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
                 }
                 if (arg0TpAreaUp.relativeTo == null) {
                     value39 = arg0TpAreaUp.y;
                 } else {
                     if (arg0TpAreaUp.relativeTo.affects[0].length > 0) {
                         relativeTo36 = arg0TpAreaUp.relativeTo;
-                        value39 = (relativeTo36.cy + relativeTo36.yr) * 24.0 - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
+                        value39 = relativeTo36.getFootY() - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
                     } else {
                         relativeTo37 = arg0TpAreaUp.relativeTo;
-                        value39 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + arg0TpAreaUp.y;
+                        value39 = relativeTo37.getCenterY() + arg0TpAreaUp.y;
                     }
                 }
-                var eX = (e.cx + e.xr) * 24.0;
-                var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var eX = e.getFootX();
+                var eCenterY = e.getCenterY();
                 return (value38 - eX) * (value38 - eX) + (value39 - eCenterY) * (value39 - eCenterY) <= (arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 + e.radius);
             }
             if (arg0TpAreaUp.relativeTo == null) {
                 value40 = arg0TpAreaUp.x;
             } else {
                 relativeTo38 = arg0TpAreaUp.relativeTo;
-                value40 = (relativeTo38.cx + relativeTo38.xr) * 24.0 + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
+                value40 = relativeTo38.getFootX() + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
             }
             var flag18: Bool;
-            if ((e.cx + e.xr) * 24.0 >= value40 - arg0TpAreaUp.widPx * 0.5 - e.radius * 0.75) {
+            if (e.getFootX() >= value40 - arg0TpAreaUp.widPx * 0.5 - e.radius * 0.75) {
                 if (arg0TpAreaUp.relativeTo == null) {
                     value41 = arg0TpAreaUp.x;
                 } else {
                     relativeTo39 = arg0TpAreaUp.relativeTo;
-                    value41 = (relativeTo39.cx + relativeTo39.xr) * 24.0 + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
+                    value41 = relativeTo39.getFootX() + arg0TpAreaUp.x * arg0TpAreaUp.relativeTo.dir;
                 }
-                flag18 = (e.cx + e.xr) * 24.0 < value41 + arg0TpAreaUp.widPx * 0.5 + e.radius * 0.75;
+                flag18 = e.getFootX() < value41 + arg0TpAreaUp.widPx * 0.5 + e.radius * 0.75;
             } else {
                 flag18 = false;
             }
@@ -775,13 +775,13 @@ class TPSword extends tool.Weapon {
                 } else {
                     if (arg0TpAreaUp.relativeTo.affects[0].length > 0) {
                         relativeTo40 = arg0TpAreaUp.relativeTo;
-                        value42 = (relativeTo40.cy + relativeTo40.yr) * 24.0 - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
+                        value42 = relativeTo40.getFootY() - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
                     } else {
                         relativeTo41 = arg0TpAreaUp.relativeTo;
-                        value42 = (relativeTo41.cy + relativeTo41.yr) * 24.0 - relativeTo41.hei * 0.5 + arg0TpAreaUp.y;
+                        value42 = relativeTo41.getCenterY() + arg0TpAreaUp.y;
                     }
                 }
-                flag19 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value42 - arg0TpAreaUp.heiPx * 0.5 - e.radius * 0.75;
+                flag19 = e.getCenterY() >= value42 - arg0TpAreaUp.heiPx * 0.5 - e.radius * 0.75;
             } else {
                 flag19 = false;
             }
@@ -791,13 +791,13 @@ class TPSword extends tool.Weapon {
                 } else {
                     if (arg0TpAreaUp.relativeTo.affects[0].length > 0) {
                         relativeTo42 = arg0TpAreaUp.relativeTo;
-                        value43 = (relativeTo42.cy + relativeTo42.yr) * 24.0 - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
+                        value43 = relativeTo42.getFootY() - arg0TpAreaUp.relativeTo.hei * 0.5 + arg0TpAreaUp.y;
                     } else {
                         relativeTo43 = arg0TpAreaUp.relativeTo;
-                        value43 = (relativeTo43.cy + relativeTo43.yr) * 24.0 - relativeTo43.hei * 0.5 + arg0TpAreaUp.y;
+                        value43 = relativeTo43.getCenterY() + arg0TpAreaUp.y;
                     }
                 }
-                return (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value43 + arg0TpAreaUp.heiPx * 0.5 + e.radius * 0.75;
+                return e.getCenterY() < value43 + arg0TpAreaUp.heiPx * 0.5 + e.radius * 0.75;
             } else {
                 return false;
             }
@@ -917,8 +917,8 @@ class TPSword extends tool.Weapon {
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(t.height);
         var owner5: en.Hero = this.owner;
-        var ownerX: Float = (owner5.cx + owner5.xr) * 24.0;
-        var ownerCenterY: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
+        var ownerX: Float = owner5.getFootX();
+        var ownerCenterY: Float = owner5.getCenterY();
         var count: Int = Math.floor(Math.sqrt((ownerX - destX) * (ownerX - destX) + (ownerCenterY - destY) * (ownerCenterY - destY)) / (cast(this.itemInf.props.distance, Float) * 24.0));
         for (i in 0...count) {
             var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
@@ -958,12 +958,12 @@ class TPSword extends tool.Weapon {
     }
 
     public function teleportTo(e: Entity): Bool {
-        var x: Float = (e.cx + e.xr) * 24.0;
+        var x: Float = e.getFootX();
         var y: Float;
         if (e.hei > 288.0) {
-            y = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 2.4000000000000004;
+            y = e.getCenterY() - 2.4000000000000004;
         } else {
-            y = (e.cy + e.yr) * 24.0 - 2.4000000000000004;
+            y = e.getFootY() - 2.4000000000000004;
         }
         var tcx: Int = Std.int(x / 24.0);
         var tcy: Int = Std.int(y / 24.0);
@@ -974,7 +974,7 @@ class TPSword extends tool.Weapon {
         if (e == null) {
             dir = owner2.dir;
         } else {
-            if ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0) {
+            if (owner2.getFootX() > e.getFootX()) {
                 dir = -1;
             } else {
                 dir = 1;

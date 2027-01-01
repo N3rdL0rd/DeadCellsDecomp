@@ -157,10 +157,10 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
             if (opponent2 == null) {
                 dist = 99999.0;
             } else {
-                var skillOwnerX: Float = (skillOwner2.cx + skillOwner2.xr) * 24.0;
-                var skillOwnerCenterY: Float = (skillOwner2.cy + skillOwner2.yr) * 24.0 - skillOwner2.hei * 0.5;
-                var opponentX: Float = (opponent2.cx + opponent2.xr) * 24.0;
-                var opponentCenterY: Float = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                var skillOwnerX: Float = skillOwner2.getFootX();
+                var skillOwnerCenterY: Float = skillOwner2.getCenterY();
+                var opponentX: Float = opponent2.getFootX();
+                var opponentCenterY: Float = opponent2.getCenterY();
                 dist = Math.sqrt((skillOwnerX - opponentX) * (skillOwnerX - opponentX) + (skillOwnerCenterY - opponentCenterY) * (skillOwnerCenterY - opponentCenterY));
             }
             if (dist < closestDist) {

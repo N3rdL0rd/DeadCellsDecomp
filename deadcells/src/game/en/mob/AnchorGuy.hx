@@ -41,24 +41,20 @@ class AnchorGuy extends en.Mob {
 
     public function get_anchorPointX(): Float {
         if (this.anchorBullet != null) {
-            var anchorBullet: en.bu.Anchor = this.anchorBullet;
-            return (anchorBullet.cx + anchorBullet.xr) * 24.0;
+            return this.anchorBullet.getFootX();
         }
         if (this.anchorAmmo != null) {
-            var anchorAmmo: en.bu.AnchorAmmo = this.anchorAmmo;
-            return (anchorAmmo.cx + anchorAmmo.xr) * 24.0;
+            return this.anchorAmmo.getFootX();
         }
         return super.get_headX();
     }
 
     public function get_anchorPointY(): Float {
         if (this.anchorBullet != null) {
-            var anchorBullet: en.bu.Anchor = this.anchorBullet;
-            return (anchorBullet.cy + anchorBullet.yr) * 24.0 - anchorBullet.hei * 0.5;
+            return this.anchorBullet.getCenterY();
         }
         if (this.anchorAmmo != null) {
-            var anchorAmmo: en.bu.AnchorAmmo = this.anchorAmmo;
-            return (anchorAmmo.cy + anchorAmmo.yr) * 24.0 - anchorAmmo.hei * 0.5;
+            return this.anchorAmmo.getCenterY();
         }
         return super.get_headY() + 10.0;
     }
@@ -217,7 +213,7 @@ class AnchorGuy extends en.Mob {
                 this.anchorBullet.tail = en.BulletTail.Line(16758801, 0.4, null);
                 this.anchorBullet.onBulletHit = function(r: Entity, e: tool.atk.AttackData) {
                 if (e != null && e.isSuccess()) {
-                    r.bump((r == null ? this.dir : ((this.cx + this.xr) * 24.0 > (r.cx + r.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
+                    r.bump((r == null ? this.dir : (this.getFootX() > r.getFootX() ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
                     var propsDuration: Float = cast(inf.props.duration, Float);
                     r.setAffectS(8, propsDuration);
                 }
@@ -284,7 +280,7 @@ class AnchorGuy extends en.Mob {
         return;
     };
         var fn: (Void -> Array<en.inter.BreakableOneWay>) = () -> {
-        this._level.fx.playEnmAnim(inf2.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk.getCastSpeed(), false);
+        this._level.fx.playEnmAnim(inf2.fxId, this.getFootX(), this.getFootY(), this.dir, 1.0, atk.getCastSpeed(), false);
         this._level.viewport.shakeS(0.0, 0.4, 0.4);
         this.setAffectS(63, cast(inf2.props.delay, Float));
         for (e in this.oneWayToDestroyCandidates) {

@@ -80,11 +80,11 @@ class BankEntrance extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack: HSprite = this.rockBack;
-        rockBack.x = (this.cx + this.xr) * 24.0;
-        rockBack.y = (this.cy + this.yr) * 24.0;
+        rockBack.x = this.getFootX();
+        rockBack.y = this.getFootY();
         var rockFront: HSprite = this.rockFront;
-        rockFront.x = (this.cx + this.xr) * 24.0;
-        rockFront.y = (this.cy + this.yr) * 24.0;
+        rockFront.x = this.getFootX();
+        rockFront.y = this.getFootY();
         var hSprite4: HSprite = Assets.gameElements.h_get("U28Bank/chestBankRune", 0, 0.715, 0.6, __dcNs, __dcNp);
         this.rune = hSprite4;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
@@ -190,8 +190,8 @@ class BankEntrance extends en.Interactive {
         var value4: Float = 1.0 - d / 9.0;
         var int: Float = (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4));
         var rune: HSprite = this.rune;
-        rune.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune.y = (this.cy + this.yr) * 24.0 - 52.0;
+        rune.x = this.getFootX() - this.dir * 8;
+        rune.y = this.getFootY() - 52.0;
         var runeGlow: HSprite = this.runeGlow;
         runeGlow.x = this.rune.x;
         runeGlow.y = this.rune.y;
@@ -201,15 +201,15 @@ class BankEntrance extends en.Interactive {
         this.rune.alpha = 0.6 + 0.4 * int;
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
-            this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
+            this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd1: tool.Cooldown = this.cd;
             if (!cd1.hasSetS("shine", (0.1 + Math.random() * 0.1), false)) {
-                this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
+                this._level.fx.bigChestShine(this.getFootX(), this.getFootY(), 80.4, 62.400000000000006);
             }
         }
         if ((this.cd.has("openShining") || this.isOpen) && !this.cd.hasSetS("openShineFx", 0.06, false)) {
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 5014903);
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 16757319);
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 35.0, 64.80000000000001, 5014903);
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 34.0, 72.0, 16757319);
         }
         if (this.isOpen) {
             var g: libs.heaps.slib.HSpriteBE = this.godRays;
@@ -337,14 +337,14 @@ class BankEntrance extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
-            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
+            FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
         this._level.viewport.tweenZoom(1.0, 500.0);
         this.isFocused = false;
         this.chestOpenTop.alpha = 1.0;
         var spr: HSprite = this.spr;
         spr.set(null, "U28Bank/chestBankOpenBottom");
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, this.getFootX(), this.getFootY(), null, null, null);
         this.minimapTracking();
     }
 

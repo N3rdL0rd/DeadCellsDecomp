@@ -196,7 +196,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         eCd.setF("risingFx", 1.5 * e.cd.baseFps, false);
         var eCd2: tool.Cooldown = e.cd;
         eCd2.setF("rising", e.cd.baseFps, false);
-        this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, 14305573, 1501552);
+        this._level.fx.risingMob(this.getFootX(), this.getFootY(), 0.5, 14305573, 1501552);
         e.setAffectS(8, 0.5);
         e.setAffectS(79, 99999.0);
         e.parent = necromancerSource;
@@ -250,10 +250,10 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var colorStart: Null<Int> = glowOuterColor;
         var colorEnd: Null<Int> = glowInnerColor;
         var offset: Int = (necromant.dir > 0 ? 48 : -48);
-        var fromX: Float = (necromant.cx + necromant.xr) * 24.0 + offset;
-        var fromY: Float = (necromant.cy + necromant.yr) * 24.0 - necromant.hei * 0.5;
-        var targetX: Float = (soul.cx + soul.xr) * 24.0;
-        var targetY: Float = (soul.cy + soul.yr) * 24.0 - soul.hei * 0.5;
+        var fromX: Float = necromant.getFootX() + offset;
+        var fromY: Float = necromant.getCenterY();
+        var targetX: Float = soul.getFootX();
+        var targetY: Float = soul.getCenterY();
         var ConstGRID: Int = 24;
         var a: Float = atan2(targetY - fromY, targetX - fromX);
         fromX += cos(a) * 25.0;
@@ -299,9 +299,9 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     public override function get_headY(): Float {
         if (this.cd != null) {
             if (this.cd.has("resurrectDelay")) {
-                return (this.cy + this.yr) * 24.0 - this.hei * (1.0 - this.cd.getRatio("resurrectDelay"));
+                return this.getFootY() - this.hei * (1.0 - this.cd.getRatio("resurrectDelay"));
             }
-            return (this.cy + this.yr) * 24.0 - this.hei + Math.cos(pr.Game.ME.ftime * 0.03 * Math.PI * this.flameBobSpeed) * this.bobDist;
+            return this.getFootY() - this.hei + Math.cos(pr.Game.ME.ftime * 0.03 * Math.PI * this.flameBobSpeed) * this.bobDist;
         }
         return super.get_headY();
     }

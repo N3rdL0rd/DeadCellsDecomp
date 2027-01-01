@@ -105,12 +105,12 @@ class DeathChain extends Entity {
         this.chain.getEndX = () -> this.originX;
         this.chain.getEndY = () -> this.originY;
         this.chain.getStartX = function(): Float {
-        var a: Float = Math.atan2(this.originY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), this.originX - (this.cx + this.xr) * 24.0);
-        return (this.cx + this.xr) * 24.0 + Math.cos(a) * this.radius;
+        var a: Float = Math.atan2(this.originY - this.getCenterY(), this.originX - this.getFootX());
+        return this.getFootX() + Math.cos(a) * this.radius;
     };
         this.chain.getStartY = function(): Float {
-        var a: Float = Math.atan2(this.originY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), this.originX - (this.cx + this.xr) * 24.0);
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(a) * this.radius;
+        var a: Float = Math.atan2(this.originY - this.getCenterY(), this.originX - this.getFootX());
+        return this.getCenterY() + Math.sin(a) * this.radius;
     };
         var e: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_LoopChain, this, null, null, null);
         e.holdWhile(() -> !this.targetReached, true, 0.1, null);
@@ -158,10 +158,10 @@ class DeathChain extends Entity {
             if (target3 == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var targetX: Float = (target3.cx + target3.xr) * 24.0;
-                var targetCenterY: Float = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
+                var targetX: Float = target3.getFootX();
+                var targetCenterY: Float = target3.getCenterY();
                 dist = Math.sqrt((xPx - targetX) * (xPx - targetX) + (centerY - targetCenterY) * (centerY - targetCenterY));
             }
             var a: Float;
@@ -171,7 +171,7 @@ class DeathChain extends Entity {
                 this.dx = 0.0;
                 this.dy = 0.0;
                 var target2: Entity = this.target;
-                a = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5), (this.cx + this.xr) * 24.0 - (target2.cx + target2.xr) * 24.0);
+                a = Math.atan2(this.getCenterY() - target2.getCenterY(), this.getFootX() - target2.getFootX());
                 this.setPosPixel(this.target.spr.x + Math.cos(a) * 12.0, this.target.spr.y - this.target.hei * 0.5 + Math.sin(a) * 12.0);
                 var firstTimeCaught: Bool = this.parent == null || this.get_parentDeath().onHeroCaughtByChain();
                 if (this.gameCine != null) {
@@ -201,24 +201,24 @@ class DeathChain extends Entity {
                 if (target4 == null) {
                     a = 0.0;
                 } else {
-                    a = Math.atan2((target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target4.cx + target4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    a = Math.atan2(target4.getCenterY() - this.getCenterY(), target4.getFootX() - this.getFootX());
                 }
                 var target5: Entity = this.target;
                 var dist: Float;
                 if (target5 == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var targetX: Float = (target5.cx + target5.xr) * 24.0;
-                    var targetCenterY: Float = (target5.cy + target5.yr) * 24.0 - target5.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var targetX: Float = target5.getFootX();
+                    var targetCenterY: Float = target5.getCenterY();
                     dist = Math.sqrt((xPx - targetX) * (xPx - targetX) + (centerY - targetCenterY) * (centerY - targetCenterY));
                 }
                 var value11: Float = dist / 240.0;
                 speed = (value11 < 0.7 ? 0.7 : (value11 > 1.5 ? 1.5 : value11));
                 this.dx = speed * Math.cos(a);
                 this.dy = speed * Math.sin(a);
-                this.dir = (this.cx + this.xr) * 24.0 - this.originX > 0.0 ? 1 : -1;
+                this.dir = this.getFootX() - this.originX > 0.0 ? 1 : -1;
             }
         }
     }
@@ -231,7 +231,7 @@ class DeathChain extends Entity {
         }
         if (this.dx != 0.0 || this.dy != 0.0) {
             var spr2: HSprite = this.spr;
-            var rotation: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.originY, (this.cx + this.xr) * 24.0 - this.originX);
+            var rotation: Float = Math.atan2(this.getCenterY() - this.originY, this.getFootX() - this.originX);
             spr2.rotation = rotation;
             if (Math.PI / 2.0 < this.spr.rotation) {
                 var spr3: HSprite = this.spr;
@@ -246,7 +246,7 @@ class DeathChain extends Entity {
         }
         if (this.active && this.target != null && this.chainGrabSprite != null) {
             var target: Entity = this.target;
-            var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((target.cy + target.yr) * 24.0 - target.hei * 0.5), (this.cx + this.xr) * 24.0 - (target.cx + target.xr) * 24.0);
+            var a: Float = Math.atan2(this.getCenterY() - target.getCenterY(), this.getFootX() - target.getFootX());
             this.setPosPixel(this.target.spr.x + Math.cos(a) * 12.0, this.target.spr.y - this.target.hei * 0.5 + Math.sin(a) * 12.0);
             var chainGrabSprite: HSprite = this.chainGrabSprite;
             chainGrabSprite.x = this.target.spr.x;

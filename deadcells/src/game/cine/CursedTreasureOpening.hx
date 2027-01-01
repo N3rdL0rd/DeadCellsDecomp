@@ -14,7 +14,7 @@ class CursedTreasureOpening extends GameCinematic {
             100;
             pr.Game.ME.curLevel.viewport.track(chest, null);
             100;
-            this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 44.0, 1, () -> this.cm.signal(null));
+            this.heroWalkUntil(hero, chest.getFootX() - 44.0, 1, () -> this.cm.signal(null));
             end;
             200;
             hero.spr.get_anim().play("openChest", null, null).stopOnLastFrame();

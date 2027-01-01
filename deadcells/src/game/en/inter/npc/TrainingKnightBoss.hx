@@ -24,7 +24,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
             this.h.lookAt(this);
             this._level.viewport.track(this, null);
             400;
-            gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
+            gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
             end;
             100;
             this.say(Lang.t._("Are you still eager to practice? You're in the right place! || TutoKnight boss room tuto"), null, null, null);
@@ -51,7 +51,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                     this._level.viewport.track(this, null);
                     h.heroHead.cineHeadMode = tool.HeadMode.Normal;
                     400;
-                    gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : Void -> Void));
+                    gc.heroWalkUntil(h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : Void -> Void));
                     end;
                     100;
                     this.say(Lang.t._("So this is were these doors lead! Neat! || TutoKnight boss room tuto first time"), null, null, null);

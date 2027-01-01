@@ -365,15 +365,15 @@ class BoneThrower extends en.Mob {
         s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
-        mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
+        mvWalk.hJump(-(aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("smokeLand", 2.0 * this.cd.baseFps, false);
-        this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
+        this._level.fx.landSmoke(this.getFootX(), this.getFootY(), null);
         var aTarget3: Entity = this.aTarget;
         if (aTarget3 == null) {
             dir = this.dir;
         } else {
-            dir = ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1);
+            dir = (this.getFootX() > aTarget3.getFootX() ? -1 : 1);
         }
         this.dir = dir;
         var cd3: tool.Cooldown = this.cd;
@@ -383,11 +383,11 @@ class BoneThrower extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 24;
+        return this.getFootX() + this.dir * 24;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 22.0;
+        return this.getCenterY() - 22.0;
     }
 
     public override function getSkillSpeedMul(): Float {
@@ -510,7 +510,7 @@ class BoneThrower extends en.Mob {
                         }
                         if (dist < jumpDist) {
                             var aTarget3: Entity = this.aTarget;
-                            var dir: Int = (aTarget3 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0) ? -1 : 1));
+                            var dir: Int = (aTarget3 == null ? this.dir : ((this.getFootX() > aTarget3.getFootX()) ? -1 : 1));
                             var absDiff: Float;
                             if (super.get_pf() == null) {
                                 absDiff = 0.0;
@@ -548,7 +548,7 @@ class BoneThrower extends en.Mob {
                             }
                             if ((cast Const.value0("ShootRange")) < dist) {
                                 var aTarget4: Entity = this.aTarget;
-                                var dir2: Int = (aTarget4 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0) ? -1 : 1));
+                                var dir2: Int = (aTarget4 == null ? this.dir : ((this.getFootX() > aTarget4.getFootX()) ? -1 : 1));
                                 var absDiff: Float;
                                 if (super.get_pf() == null) {
                                     absDiff = 0.0;
@@ -571,7 +571,7 @@ class BoneThrower extends en.Mob {
                                     var move2: tool.AutoMove = this.move;
                                     var pf4: Platform = super.get_pf();
                                     var aTarget9: Entity = this.aTarget;
-                                    move2.goto((((aTarget9 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0) ? -1 : 1)) == -1) ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
+                                    move2.goto((((aTarget9 == null ? this.dir : ((this.getFootX() > aTarget9.getFootX()) ? -1 : 1)) == -1) ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                                 }
                             }
                         }
@@ -592,7 +592,7 @@ class BoneThrower extends en.Mob {
                             this.move.goto(this.aTarget.cx + 1, this.cy);
                         } else {
                             var aTarget10: Entity = this.aTarget;
-                            var dir3: Int = (aTarget10 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget10.cx + aTarget10.xr) * 24.0) ? -1 : 1));
+                            var dir3: Int = (aTarget10 == null ? this.dir : ((this.getFootX() > aTarget10.getFootX()) ? -1 : 1));
                             var absDiff: Float;
                             if (super.get_pf() == null) {
                                 absDiff = 0.0;
@@ -612,7 +612,7 @@ class BoneThrower extends en.Mob {
                                 var move3: tool.AutoMove = this.move;
                                 var pf7: Platform = super.get_pf();
                                 var aTarget11: Entity = this.aTarget;
-                                move3.goto((((aTarget11 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0) ? -1 : 1)) == -1) ? pf7.left : pf7.left + pf7.wid - 1), this.cy);
+                                move3.goto((((aTarget11 == null ? this.dir : ((this.getFootX() > aTarget11.getFootX()) ? -1 : 1)) == -1) ? pf7.left : pf7.left + pf7.wid - 1), this.cy);
                             } else {
                                 super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                             }
@@ -639,7 +639,7 @@ class BoneThrower extends en.Mob {
     public override function setDirDelayed(d: Int): Bool {
         if (this.cd.has("runAway") && this.aTarget != null) {
             var aTarget: Entity = this.aTarget;
-            var dir: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (aTarget == null ? this.dir : (aTarget.getFootX() < this.getFootX() ? -1 : 1));
             d = dir;
         }
         return super.setDirDelayed(d);
@@ -654,7 +654,7 @@ class BoneThrower extends en.Mob {
         this.delayedVolte = null;
         if (this.delayedVolte == null) {
             var aTarget: Entity = this.aTarget;
-            var dir: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (aTarget == null ? this.dir : (aTarget.getFootX() < this.getFootX() ? -1 : 1));
             this.setDirDelayed(dir);
             if (this.dir == 1) {
                 this.move.goto(super.get_pf().left + this.pfEndMinDist, super.get_pf().walkY);

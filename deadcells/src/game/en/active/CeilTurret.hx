@@ -187,11 +187,11 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 10.0;
+        return this.getFootY() - 10.0;
     }
 
     public override function initStats(): Void {
@@ -265,7 +265,7 @@ class CeilTurret extends en.active.Turret {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
         atk.breachBonus = -1.0;
-        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())));
+        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())));
         var bSpr: HSprite = b.spr;
         var rtVisualLibrary:SpriteLib = null;
         var rtVisualFrame:Int = 0;
@@ -317,7 +317,7 @@ class CeilTurret extends en.active.Turret {
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(4370515, 0.5, null);
         b.beforeHit = (e, atk) -> atk.setTag(2, e.affects[90].length > 0);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
+        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_ceillingturret_shot, super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 
@@ -379,8 +379,8 @@ class CeilTurret extends en.active.Turret {
         var w: Int = 15;
         for (e in this.balloons) {
             var r: Float = (this.balloons.length == 1 ? 0.5 : i / (this.balloons.length - 1));
-            e.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - w * 0.5 + w * r;
-            var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            e.x = (this.spr != null ? this.spr.x : this.getFootX()) - w * 0.5 + w * r;
+            var value2: Float = (this.spr != null ? this.spr.y : this.getFootY());
             var cosVal: Float = Math.cos(i);
             e.y = value2 - 20.0 + cosVal * 2.0;
             var cosVal2: Float = Math.cos(i * 2 + pr.Game.ME.ftime * (0.04 + i * 0.02));
@@ -482,7 +482,7 @@ class CeilTurret extends en.active.Turret {
     }
 
     public function snap(): Void {
-        this._level.fx.ceilTurretSnap((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.ceilTurretSnap(this.getFootX(), this.getCenterY());
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.7 * this.cd.baseFps, false);
@@ -557,8 +557,8 @@ class CeilTurret extends en.active.Turret {
                 e = assetsGameElements.h_get("ceilTurretLink", rpRandom2((assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length), rpParent);
                 this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
                 e.setCenterRatio(0.05, 0.5);
-                var x: Float = (this.cx + this.xr) * 24.0 + Math.random() * 6.0 * (Std.random(2) * 2 - 1);
-                var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                var x: Float = this.getFootX() + Math.random() * 6.0 * (Std.random(2) * 2 - 1);
+                var y: Float = this.getCenterY() + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
                 e.x = x;
                 e.y = y;
                 var rotation: Float = Math.atan2(ty - e.y, tx - e.x);
@@ -615,8 +615,8 @@ class CeilTurret extends en.active.Turret {
     }
 
     public function explode(): Void {
-        this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7121686, 9506575, 0.5);
-        this._level.fx.gibExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.solidExplosion(this.getFootX(), this.getCenterY(), 7121686, 9506575, 0.5);
+        this._level.fx.gibExplosion(this.getFootX(), this.getCenterY());
         super.destroy();
     }
 
@@ -655,7 +655,7 @@ class CeilTurret extends en.active.Turret {
                 if (!this.cd.hasSetS("announce", 99999.0, false)) {
                     this._level.fx.trapShine((this.target.cx + 0.5) * 24.0, (this.target.cy + 0.5) * 24.0, 8635452);
                 }
-                var a: Float = Math.atan2((this.target.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.target.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
+                var a: Float = Math.atan2((this.target.cy + 0.5) * 24.0 - this.getCenterY(), (this.target.cx + 0.5) * 24.0 - this.getFootX());
                 this.dx += Math.cos(a) * this.gravity;
                 this.dy += Math.sin(a) * this.gravity;
                 if (this.cx == this.target.cx && this.cy == this.target.cy) {

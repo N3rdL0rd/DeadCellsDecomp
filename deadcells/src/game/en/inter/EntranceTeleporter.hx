@@ -83,7 +83,7 @@ class EntranceTeleporter extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.entranceTeleporter((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 31.200000000000003, 16763904);
+            this._level.fx.entranceTeleporter(this.getFootX(), this.getFootY() - 31.200000000000003, 16763904);
         }
     }
 

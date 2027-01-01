@@ -176,8 +176,8 @@ class Homunculus extends Entity {
         eye2.rotation = 1.57;
         this.eye.colorize(Const.color("HeroEyeDot"));
         var eye3: HSprite = this.eye;
-        eye3.x = (this.cx + this.xr) * 24.0;
-        eye3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        eye3.x = this.getFootX();
+        eye3.y = this.getCenterY();
         this._level.scroller.addChildAt(this.eye, layer);
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -336,7 +336,7 @@ class Homunculus extends Entity {
         super.onDie();
         this.releaseItem(false);
         this.controlsToHero();
-        this._level.fx.headDotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16208154);
+        this._level.fx.headDotsExplosion(this.getFootX(), this.getCenterY(), 16208154);
         if (this._level.game.hero != null) {
             this._level.fx.dirtExplosion(this._level.game.hero.get_headX(), this._level.game.hero.get_headY(), 24.0, this.color, 4026967);
         }
@@ -393,7 +393,7 @@ class Homunculus extends Entity {
         var cd3: tool.Cooldown = this.cd;
         cd3.unset("dashing");
         var gameHero: en.Hero = this._level.game.hero;
-        var a: Float = (gameHero == null ? 0.0 : Math.atan2(gameHero.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), gameHero.get_headX() - (this.cx + this.xr) * 24.0));
+        var a: Float = (gameHero == null ? 0.0 : Math.atan2(gameHero.get_headY() - 4.0 - this.getCenterY(), gameHero.get_headX() - this.getFootX()));
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
         cd4.setF("reincarnateComeBack", 0.3 * this.cd.baseFps, false);
@@ -436,13 +436,13 @@ class Homunculus extends Entity {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
             this._level.viewport.shakeS(0.3, 0.5, 0.4);
-            this._level.fx.homunculusLand((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
-            this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+            this._level.fx.homunculusLand(this.getFootX(), this.getFootY(), this.color);
+            this._level.fx.landDirt(this.getFootX(), this.getFootY());
         } else {
             if (floors >= 0.5) {
                 this._level.viewport.shakeS(0.3, 0.5, 0.15);
-                this._level.fx.homunculusLand((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
-                this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
+                this._level.fx.homunculusLand(this.getFootX(), this.getFootY(), this.color);
+                this._level.fx.landSmoke(this.getFootX(), this.getFootY(), null);
             }
         }
     }
@@ -744,7 +744,7 @@ class Homunculus extends Entity {
                 if (flag10 && (!Main.ME.options.holdToJump || !this.isHoldJumpLock)) {
                     this.cd.setF("doubleJump", 99999.*this.cd.baseFps, false);
                     this.dy= -(Const.value0("HomDoubleJump"):Float);
-                    this.fallStartY = (this.cy + this.yr) * 24.0;
+                    this.fallStartY = this.getFootY();
                     this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
                     this._level.fx.homunculusJump(this, this.color);
                 }
@@ -1159,8 +1159,8 @@ class Homunculus extends Entity {
             e = e2;
             var inRange: Bool;
             if (e.visible && e.canBeActivatedByHomunculus(this)) {
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var interactX: Float = e.get_interactX();
                 var interactY: Float = e.get_interactY();
                 inRange = Math.sqrt((xPx - interactX) * (xPx - interactX) + (centerY - interactY) * (centerY - interactY)) < 48.0;
@@ -1173,8 +1173,8 @@ class Homunculus extends Entity {
         }
         var dh: tool.DecisionHelper<en.Interactive> = new tool.DecisionHelper<en.Interactive>((cast all : Array<en.Interactive>));
         dh.score(function(element1) {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             var interactX2: Float = element1.get_interactX();
             var interactY2: Float = element1.get_interactY();
             return -Math.sqrt((xPx - interactX2) * (xPx - interactX2) + (centerY - interactY2) * (centerY - interactY2)) / 24.0;
@@ -2162,7 +2162,7 @@ class Homunculus extends Entity {
             }
             if (flag23) {
                 var gameHero4: en.Hero = this._level.game.hero;
-                var a=gameHero4==null?0.:Math.atan2((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (gameHero4.cx + gameHero4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                var a=gameHero4==null?0.:Math.atan2(gameHero4.getCenterY() - this.getCenterY(), gameHero4.getFootX() - this.getFootX());
                 var gameHero5: en.Hero = this._level.game.hero;
                 var dist: Float;
                 if (gameHero5 == null) {
@@ -2192,8 +2192,8 @@ class Homunculus extends Entity {
         }
         var inRange: Bool;
         if (this.cd.has("comingBack")) {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             var headX: Float = this._level.game.hero.get_headX();
             var headY: Float = this._level.game.hero.get_headY();
             inRange = Math.sqrt((xPx - headX) * (xPx - headX) + (centerY - headY) * (centerY - headY)) <= 36.0;
@@ -2520,7 +2520,7 @@ class Homunculus extends Entity {
                     var cx24: Float = cx23;
                     var xr7: Float = item7.xr;
                     var value29: Float = value28 - (cx24 + xr7) * 24.0;
-                    flag38 = (value29 < 0.0 ? -value29 : value29) > 48.0 || (self.cy + self.yr) * 24.0 - self.hei * 0.5 < item7.get_headY() - 36.0 - self.radius || (self.cy + self.yr) * 24.0 - self.hei * 0.5 > (item7.cy + item7.yr) * 24.0 + 15.0;
+                    flag38 = (value29 < 0.0 ? -value29 : value29) > 48.0 || self.getCenterY() < item7.get_headY() - 36.0 - self.radius || self.getCenterY() > item7.getFootY() + 15.0;
                 } else {
                     flag38 = false;
                 }
@@ -2815,8 +2815,8 @@ class Homunculus extends Entity {
             if (flag39) {
                 return false;
             }
-            var dx: Float = (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0;
-            if ((dx < 0.0 ? -dx : dx) > 48.0 || (this.cy + this.yr) * 24.0 - this.hei * 0.5 < e.get_headY() - 36.0 - this.radius || (this.cy + this.yr) * 24.0 - this.hei * 0.5 > (this.cy + this.yr) * 24.0 + 15.0) {
+            var dx: Float = this.getFootX() - e.getFootX();
+            if ((dx < 0.0 ? -dx : dx) > 48.0 || this.getCenterY() < e.get_headY() - 36.0 - this.radius || this.getCenterY() > this.getFootY() + 15.0) {
                 return false;
             }
             var arg0Cd: tool.Cooldown = this.cd;

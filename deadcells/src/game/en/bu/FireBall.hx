@@ -34,7 +34,7 @@ class FireBall extends en.Bullet {
     }
 
     public override function vanish(): Void {
-        this._level.fx.fireBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.fireBallVanish(this.getFootX(), this.getCenterY());
         super.destroy();
     }
 
@@ -268,7 +268,7 @@ var n3: Bool;
 
     public override function playBlockSound(): Void {
         var lAudio: LevelAudio = this._level.lAudio;
-        lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
     }
 
     public override function postUpdate(): Void {

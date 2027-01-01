@@ -189,10 +189,10 @@ class RotatingBall extends en.LevelTrap {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var offsetX: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-            var offsetY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var offsetX: Float = this.getFootX() + Math.cos(this.ang) * this.radius;
+            var offsetY: Float = this.getCenterY() + Math.sin(this.ang) * this.radius;
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             var dist: Float = Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY));
             if (this.bRadius + e.radius >= dist && !e.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                 var value6: Float = Const.rollRange([15.0]);
@@ -206,7 +206,7 @@ class RotatingBall extends en.LevelTrap {
                         this.onHitHero(hero);
                     }
                     e.setAffectS(8, 0.15);
-                    var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                     e.bump(dir * 0.35, -0.15, null);
                     if (Std.is(e, en.Hero)) {
                         Boot.ME.slowMo(0.4, 0.3, null, null);
@@ -237,8 +237,8 @@ class RotatingBall extends en.LevelTrap {
         var value4: Float;
         super.postUpdate();
         var spr: HSprite = this.spr;
-        spr.x = (this.cx + this.xr) * 24.0;
-        spr.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        spr.x = this.getFootX();
+        spr.y = this.getCenterY();
         var ang: Float = this.dir * pr.Game.ME.ftime * 0.035 * (this.speed * (Main.ME.options.assistMode.easyTrap ? 0.75 : 1.0)) + this.syncGroup * 1.57 + this.angOffset;
         while (ang < -3.141592653589793) {
             ang += 6.283185307179586;
@@ -253,25 +253,25 @@ class RotatingBall extends en.LevelTrap {
             cellX = this.cx + this.xr;
             value2 = Math.cos(this.ang) * i * this.radius / this.chains.length;
             e.x = cellX * 24.0 + value2;
-            centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            centerY = this.getCenterY();
             value4 = Math.sin(this.ang) * i * this.radius / this.chains.length;
             e.y = centerY + value4;
             e.rotation = this.ang;
         }
         var ball2: HSprite = this.ball;
-        var x: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+        var x: Float = this.getFootX() + Math.cos(this.ang) * this.radius;
         ball2.x = x;
         var ball3: HSprite = this.ball;
-        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+        var y: Float = this.getCenterY() + Math.sin(this.ang) * this.radius;
         ball3.y = y;
         var ball4: HSprite = this.ball;
         var rotation: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
         ball4.rotation = rotation;
-        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail"), 0.4, null);
+        this._level.fx.tailBall(this, this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail"), 0.4, null);
     }
 
     public override function _isOnScreen(): Bool {
-        var value: Float = (this.cx + this.xr) * 24.0 - this.radius;
+        var value: Float = this.getFootX() - this.radius;
         var ball2: HSprite = this.ball;
         var iPoint: h2d.col.IPoint;
         if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null && ball2.frameData != null) {
@@ -313,7 +313,7 @@ class RotatingBall extends en.LevelTrap {
         ball2.rawTile.dx = iPoint.x;
         ball2.rawTile.dy = iPoint.y;
         var x: Float = value - ball2.rawTile.width / 2.0;
-        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.radius;
+        var value2: Float = this.getCenterY() - this.radius;
         var ball3: HSprite = this.ball;
         if (!ball3.destroyed && ball3.lib != null && ball3.groupName != null && ball3.frameData != null) {
             var frameData3: FrameData = ball3.frameData;

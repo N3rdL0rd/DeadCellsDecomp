@@ -13,8 +13,7 @@ class ThrowingKnife extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onExecute(): Bool {
@@ -29,7 +28,7 @@ class ThrowingKnife extends tool.Weapon {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
                 var arg0Owner: en.Hero = this.owner;
                 var dir: Int = arg0Owner.dir;
-                var dir3: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (e == null ? arg0Owner.dir : (e.getFootX() < arg0Owner.getFootX() ? -1 : 1));
                 return dir != dir3;
             }
             return true;
@@ -51,7 +50,7 @@ class ThrowingKnife extends tool.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            var ang2: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
+            var ang2: Float = (t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.get_shootY(), t.getFootX() - owner3.get_shootX()));
             ang = ang2;
         }
         var owner4: en.Hero = this.owner;

@@ -34,7 +34,7 @@ class HotkBossCellNote extends en.Interactive {
         super.onActivate(by, lp);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
-            gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 + this.dir * 24, null, (null : (Void -> Void)));
+            gc.heroWalkUntil(by, this.getFootX() + this.dir * 24, null, (null : (Void -> Void)));
             end("walk");
             100;
             by.lookAt(this);

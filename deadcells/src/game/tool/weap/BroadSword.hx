@@ -62,9 +62,7 @@ class BroadSword extends tool.Weapon {
                 flag = false;
             }
             if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
-                var owner4: en.Hero = this.owner;
-                var owner5: en.Hero = this.owner;
-                this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 3, (owner5.cy + owner5.yr) * 24.0, null, 0.5);
+                this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * 3, this.owner.getFootY(), null, 0.5);
             }
         }
         if (super.get_cycle() == 2) {
@@ -90,9 +88,7 @@ class BroadSword extends tool.Weapon {
                 flag2 = false;
             }
             if (flag2 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 4, this.owner.cy, (null : Null<Int>))) {
-                var owner7: en.Hero = this.owner;
-                var owner8: en.Hero = this.owner;
-                this.owner._level.fx.groundStones((owner7.cx + owner7.xr) * 24.0 + this.owner.dir * 24 * 4, (owner8.cy + owner8.yr) * 24.0, null, 1.33);
+                this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * 4, this.owner.getFootY(), null, 1.33);
             }
         }
         var anyHit: Bool = false;

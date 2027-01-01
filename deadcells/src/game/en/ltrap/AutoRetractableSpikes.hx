@@ -37,7 +37,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         this.inGround = false;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("goIn", (this.tOut + (Main.ME.options.assistMode.easyTrap ? this.tOut / 2.0 : 0.0)) * this.cd.baseFps, false);
-        var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_spike, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
+        var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_spike, this.getFootX(), this.getCenterY(), 0.25, null, null);
         e.holdWhile(function(): Bool {
         if (this.life > 0) {
             return !this.destroyed;
@@ -49,10 +49,10 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         if (gameHero == null) {
             dist = 99999.0;
         } else {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
-            var gameHeroCenterY: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
+            var gameHeroX: Float = gameHero.getFootX();
+            var gameHeroCenterY: Float = gameHero.getCenterY();
             dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
         }
         var value6: Float = dist / 240.0;

@@ -87,7 +87,7 @@ class GuillainMimic extends en.inter.Npc {
         super.onGreet(h);
         this.sayAside(Lang.t._("U28_GUILLAIN_MIMIC_GREET_1"));
         if (this._level.map.id != "Bank") {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.npc.npc_guillain_affraid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.npc.npc_guillain_affraid, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 

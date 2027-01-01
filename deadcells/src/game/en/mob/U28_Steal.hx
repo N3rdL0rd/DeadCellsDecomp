@@ -42,7 +42,7 @@ class U28_Steal extends en.Mob {
         this.getGoldPile();
     }
 
-    public override function initGfx(): Void { super.initGfx(); var lib: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas"); super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.guillainThief0_n)); this.spr.get_anim().registerStateAnim("fly", 12, null, function(): Bool {   if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.cd.has("jump")) { return this.affects[8].length <= 0; } return false; }); this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {  var onGround: Bool = this.isOnGround(); var onLadder: Bool; if (!onGround) { onLadder = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab; } else { return false; } return !onLadder; }); this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15); this.spr.get_anim().registerStateAnim("frisk", 3, 0.8 + Math.random() * 0.3999999999999999, () -> this.onGoldPile); this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.cd.has("run") && this.dx != 0.0, true); this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null, true); this.spr.get_anim().registerStateAnim("idle", 0, null, null, true); this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null); this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null); this.spr.get_anim().registerTransition("frisk", "idle", "friskIdle", null, null, null); this.spr.get_anim().onEnterFrame = function(f: Int) { var anim: AnimManager = this.spr.get_anim(); if (!anim.destroyed && anim.stack.length > 0) { if (anim.stack[0].group == "run" && (f == 3 || f == 9)) { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_steal_step, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.getOldSkillInfos("run").props.height, null, null); } } }; }
+    public override function initGfx(): Void { super.initGfx(); var lib: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas"); super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.guillainThief0_n)); this.spr.get_anim().registerStateAnim("fly", 12, null, function(): Bool {   if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.cd.has("jump")) { return this.affects[8].length <= 0; } return false; }); this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {  var onGround: Bool = this.isOnGround(); var onLadder: Bool; if (!onGround) { onLadder = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab; } else { return false; } return !onLadder; }); this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15); this.spr.get_anim().registerStateAnim("frisk", 3, 0.8 + Math.random() * 0.3999999999999999, () -> this.onGoldPile); this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.cd.has("run") && this.dx != 0.0, true); this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null, true); this.spr.get_anim().registerStateAnim("idle", 0, null, null, true); this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null); this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null); this.spr.get_anim().registerTransition("frisk", "idle", "friskIdle", null, null, null); this.spr.get_anim().onEnterFrame = function(f: Int) { var anim: AnimManager = this.spr.get_anim(); if (!anim.destroyed && anim.stack.length > 0) { if (anim.stack[0].group == "run" && (f == 3 || f == 9)) { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_steal_step, this.getFootX(), this.getFootY(), this.getOldSkillInfos("run").props.height, null, null); } } }; }
 
     public function getGoldPile(): Void {
         for (pile in this._level.getEntities(en.inter.PileOfGold)) {
@@ -57,9 +57,7 @@ class U28_Steal extends en.Mob {
                 var lAudio: LevelAudio;
                 lAudio = this._level.lAudio;
                 var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.bank_steal_rummage;
-                var goldPile2: en.inter.PileOfGold = this.goldPile;
-                var goldPile3: en.inter.PileOfGold = this.goldPile;
-                var s: Event = lAudio.playEventAt(loadCache, (goldPile2.cx + goldPile2.xr) * 24.0, (goldPile3.cy + goldPile3.yr) * 24.0 - goldPile3.hei * 0.5, null, null, null);
+                var s: Event = lAudio.playEventAt(loadCache, this.goldPile.getFootX(), this.goldPile.getCenterY(), null, null, null);
                 s.holdWhile(function(): Bool {
         if (this.onGoldPile) {
             if (this.life > 0) {
@@ -108,7 +106,7 @@ class U28_Steal extends en.Mob {
         return false;
         });
         var arg0ATarget: Entity = this.aTarget;
-        this.jumpInDir = (arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1));
+        this.jumpInDir = (arg0ATarget == null ? this.dir : (this.getFootX() > arg0ATarget.getFootX() ? -1 : 1));
         this.spr.get_anim().play("rage", null, null);
         this._level.fx.wakeUp(this);
         this.comboHit = false;
@@ -161,7 +159,7 @@ class U28_Steal extends en.Mob {
                 this.bump(bump, 0.0, true);
             }
         }
-        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atkCCJump.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkA", this.getFootX(), this.getFootY(), this.dir, 1.0, atkCCJump.getCastSpeed(), null);
         var oldSkill: OldSkill = this.getOldSkill("cc2");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "cc2";
@@ -221,7 +219,7 @@ class U28_Steal extends en.Mob {
                 this.bump(bump, 0.0, true);
             }
         }
-        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkA", this.getFootX(), this.getFootY(), this.dir, 1.0, atk.getCastSpeed(), null);
         var oldSkill: OldSkill = this.getOldSkill("cc2");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "cc2";
@@ -265,7 +263,7 @@ class U28_Steal extends en.Mob {
                 this.bump(bump, 0.0, true);
             }
         }
-        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk3.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkB", this.getFootX(), this.getFootY(), this.dir, 1.0, atk3.getCastSpeed(), null);
         var oldSkill: OldSkill = this.getOldSkill("cc3");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "cc3";
@@ -321,7 +319,7 @@ class U28_Steal extends en.Mob {
                 this.bump(bump, 0.0, true);
             }
         }
-        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk2.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkC", this.getFootX(), this.getFootY(), this.dir, 1.0, atk2.getCastSpeed(), null);
         if (this.nextIsJumpBack) {
             var flag: Bool;
             if (this.aTarget != null) {
@@ -339,7 +337,7 @@ class U28_Steal extends en.Mob {
             }
             if (flag) {
                 var aTarget2: Entity = this.aTarget;
-                this.jumpBack.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)));
+                this.jumpBack.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1)));
             }
         }
         return;
@@ -370,7 +368,7 @@ class U28_Steal extends en.Mob {
             }
             if (flag2) {
                 var aTarget2: Entity = this.aTarget;
-                this.jumpBack.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)));
+                this.jumpBack.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1)));
             }
         }
         return;
@@ -401,13 +399,13 @@ class U28_Steal extends en.Mob {
         this.jumpBack.dynOnChargeComplete = function() {
         if (this.aTarget != null) {
             var arg0ATarget: Entity = this.aTarget;
-            this.dir = arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1);
+            this.dir = arg0ATarget == null ? this.dir : (this.getFootX() > arg0ATarget.getFootX() ? -1 : 1);
         }
     };
         this.jumpBack.dynOnInterrupt = function(r: Float) {
         if (this.aTarget != null) {
             var arg0ATarget: Entity = this.aTarget;
-            this.dir = arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1);
+            this.dir = arg0ATarget == null ? this.dir : (this.getFootX() > arg0ATarget.getFootX() ? -1 : 1);
         }
     };
         this.jumpBack.useSoundsFromMob(inf5);
@@ -419,7 +417,7 @@ class U28_Steal extends en.Mob {
         var flag4: Bool;
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            flag4 = this.jumpInDir != (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) || Math.abs(this.cx - this.aTarget.cx) < 3.5;
+            flag4 = this.jumpInDir != (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1)) || Math.abs(this.cx - this.aTarget.cx) < 3.5;
         } else {
             flag4 = true;
         }
@@ -432,8 +430,7 @@ class U28_Steal extends en.Mob {
         this._level.fx.dash(this, cast(this.jumpBack.data, Int), 7628951);
         this.get_mvWalk().cancelJump();
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
-        var aTarget3: Entity = this.aTarget;
-        mvWalk.hJumpTo((aTarget3.cx + aTarget3.xr) * 24.0 + this.aTarget.dx * 144.0, cast(inf6.props.height, Float), cast(inf6.props.move, Float));
+        mvWalk.hJumpTo(this.aTarget.getFootX() + this.aTarget.dx * 144.0, cast(inf6.props.height, Float), cast(inf6.props.move, Float));
         this.jumpIn.playReleaseSfx(null, null);
         return;
     });
@@ -534,7 +531,7 @@ class U28_Steal extends en.Mob {
         if (inRange && Math.abs(this.cx - this.aTarget.cx) > 3.5) {
             var aTarget3: Entity = this.aTarget;
             var jumpIn: OldSkill = this.jumpIn;
-            jumpIn.prepare(((aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) : Int));
+            jumpIn.prepare(((aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1)) : Int));
         }
         var flag4: Bool = this.isOnGround();
         var flag5: Bool;
@@ -552,7 +549,7 @@ class U28_Steal extends en.Mob {
             if ((pr.Game.ME.curLevel == this._level) && (this._level.viewport != null)) {
                 var viewport: Viewport = this._level.viewport;
                 var cellX: Float = this.cx + this.xr;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var centerY: Float = this.getCenterY();
                 var propsNear: Int = Std.int(cast(this.infos.props.near, Float));
                 var value3: Float = cellX * 24.0 - viewport.x;
                 if (((viewport.wid >> 1) + propsNear : Float) >= (value3 < 0.0 ? -value3 : value3)) {
@@ -579,7 +576,7 @@ class U28_Steal extends en.Mob {
             var flag10: Bool;
             if ((!(0.0 < this.runSkl.chargeF)) && ((this.affects[8].length <= 0) && (this.affects[23].length <= 0 && this.aTarget != null))) {
                 var aTarget5: Entity = this.aTarget;
-                var dir: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (aTarget5 == null ? this.dir : (this.getFootX() > aTarget5.getFootX() ? -1 : 1));
                 flag10 = dir == this.dir;
             } else {
                 flag10 = false;
@@ -641,7 +638,7 @@ class U28_Steal extends en.Mob {
         var flag: Bool;
         if (this.cd.has("jump") && this.cd.has("run") && this.aTarget != null) {
             var aTarget: Entity = this.aTarget;
-            var dir: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (aTarget == null ? this.dir : (aTarget.getFootX() < this.getFootX() ? -1 : 1));
             flag = dir != this.dir;
         } else {
             flag = false;
@@ -661,11 +658,9 @@ class U28_Steal extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             cd3.setF("HitGoldPile", (0.3 + (0.1 + Math.random() * 0.19999999999999998)) * cd4.baseFps, false);
-            var goldPile2: en.inter.PileOfGold = this.goldPile;
-            var goldPile3: en.inter.PileOfGold = this.goldPile;
             var goldPile4: Entity = this.goldPile;
             var fx2: Fx = this._level.fx;
-            fx2.hitLooseGold((goldPile2.cx + goldPile2.xr) * 24.0, (goldPile3.cy + goldPile3.yr) * 24.0 - goldPile3.hei * 0.5, -((goldPile4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (goldPile4.cx + goldPile4.xr) * 24.0 ? -1 : 1))), 5, 10);
+            fx2.hitLooseGold(this.goldPile.getFootX(), this.goldPile.getCenterY(), -((goldPile4 == null ? this.dir : (this.getFootX() > goldPile4.getFootX() ? -1 : 1))), 5, 10);
         }
         if (this.aTarget != null) {
             if (this.aTarget.affects[48].length > 0 && this.cd.has("run")) {

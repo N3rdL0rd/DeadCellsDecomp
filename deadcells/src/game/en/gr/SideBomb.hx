@@ -29,7 +29,7 @@ class SideBomb extends en.gr.GrenadeSkill {
     public override function postUpdate(): Void {
         super.postUpdate();
         var fx2: Fx = this._level.fx;
-        fx2.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
+        fx2.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             var cd2: tool.Cooldown = this.cd;
@@ -88,9 +88,9 @@ class SideBomb extends en.gr.GrenadeSkill {
             item3._itemData = dataItem.byId.get(kindId);
         }
         var mInf: Data.Mob = dataMob.byId.get(item3._itemData.props.mobId.toString());
-        this._level.fx.smokeBombShort((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, cast(mInf.flesh1, Int), null, null);
-        this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 13411091, 120.0, cast 2, 0.6, null);
+        this._level.fx.smokeBombShort(this.getFootX(), this.getCenterY(), 48.0, cast(mInf.flesh1, Int), null, null);
+        this._level.fx.dirtExplosion(this.getFootX(), this.getCenterY(), 48.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 13411091, 120.0, cast 2, 0.6, null);
         var existings: Int = 0;
         var e: en.mob.S_HeroWorm = null;
         for (e2 in this._level.getEntities(en.mob.S_HeroWorm)) {
@@ -386,6 +386,6 @@ class SideBomb extends en.gr.GrenadeSkill {
             var duration: Null<Float> = props3.duration;
             e.setDurationS(cast(props3.duration, Float) * (0.85 + Math.random() * 0.15000000000000002));
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_sidekick_worm_pop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_sidekick_worm_pop, this.getFootX(), this.getCenterY(), 0.5, null, null);
     }
 }

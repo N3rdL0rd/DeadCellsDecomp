@@ -30,9 +30,7 @@ class BossRushStatueSelector extends GridSelector {
     }
 
     public override function pauseGame(): Void {
-        var statue2: en.deco.BossRushStatue = this.statue;
-        var statue3: en.deco.BossRushStatue = this.statue;
-        pr.Game.ME.curLevel.viewport.goTo((statue2.cx + statue2.xr) * 24.0 - 24.0, (statue3.cy + statue3.yr) * 24.0 + 144.0, null);
+        pr.Game.ME.curLevel.viewport.goTo(this.statue.getFootX() - 24.0, this.statue.getFootY() + 144.0, null);
         HUD.ME.hide(null);
     }
 

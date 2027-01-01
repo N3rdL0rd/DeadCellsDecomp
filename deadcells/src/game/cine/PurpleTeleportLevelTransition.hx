@@ -43,7 +43,7 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
             hero.spr.blendMode = h2d.BlendMode.Add;
             hero.set_sprAlpha(0.0);
             pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.0, 0.5, 1.0, false);
-            pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.05, 2.5, 0.3);
+            pr.Game.ME.curLevel.fx.purpleTeleportLightBeam(hero.getFootX(), 16777215, 60, 0.05, 2.5, 0.3);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.reverse_room_use_2, null, null, null);
             1500;
             this.tw.createMs(hero.sprAlpha, 1.0, 1000.0);

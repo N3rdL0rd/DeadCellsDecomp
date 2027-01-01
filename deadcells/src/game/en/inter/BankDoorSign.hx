@@ -22,8 +22,8 @@ class BankDoorSign extends en.Interactive {
         super.init();
         var door = this._level.getEntities(en.inter.door.BankNpcDoor)[0];
         var direction = if (door == null) this.dir else {
-            var x = (this.cx + this.xr) * 24.0;
-            (door.cx + door.xr) * 24.0 < x ? -1 : 1;
+            var x = this.getFootX();
+            door.getFootX() < x ? -1 : 1;
         };
         this.dir = direction;
         if (cast(pr.Game.ME.getBiomeVisitCount("Bank"), Int) > 1 && !this.droppedKey) {
@@ -31,7 +31,7 @@ class BankDoorSign extends en.Interactive {
             var key: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true);
             key.dx = 0.65;
             key.dy = -0.6;
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, key.getFootX(), key.getCenterY(), null, null, null);
         }
     }
 

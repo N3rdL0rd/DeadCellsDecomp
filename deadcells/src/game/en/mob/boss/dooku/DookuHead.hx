@@ -103,13 +103,13 @@ class DookuHead extends Entity {
         super.postUpdate();
         if (this.get_shouldOpen()) {
             if (this.lastHeadFx != null && this.lastHeadFx.killed == false) {
-                this.lastHeadFx.x = (this.cx + this.xr) * 24.0;
-                this.lastHeadFx.y = (this.cy + this.yr) * 24.0;
+                this.lastHeadFx.x = this.getFootX();
+                this.lastHeadFx.y = this.getFootY();
                 this.lastHeadFx.rotation = 0.01745329238 * (this.targetAngle / 180.0 * 50.0 - 20.0);
             } else {
                 var newFx: String = this.getFxSpr();
                 if (newFx != "") {
-                    this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, newFx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 6, 1.2, null);
+                    this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, newFx, this.getFootX(), this.getFootY(), 1, 6, 1.2, null);
                     this.lastHeadFx.onKill = function(): Void { this.lastHeadFx = null; };
                 }
             }
@@ -210,7 +210,7 @@ class DookuHead extends Entity {
                 this.lastHeadFx = null;
             }
             if (this.getFxSpr() != "") {
-                this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, this.getFxSpr(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 6, 1.2, null);
+                this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, this.getFxSpr(), this.getFootX(), this.getFootY(), 1, 6, 1.2, null);
                 this.lastHeadFx.onKill = function(): Void { this.lastHeadFx = null; };
             }
         }

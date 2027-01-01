@@ -19,9 +19,7 @@ class DarkCamp extends LoreManager {
             this.get_viewport().shakeS(0.4, 0.6, 5.0);
             var levelLAudio: LevelAudio = this.level.lAudio;
             var loadCache: hxd.res.Sound = hxd.Res.sfx.gpfeedback.lore_room_quake;
-            var hero2: en.Hero = pr.Game.ME.hero;
-            var hero3: en.Hero = pr.Game.ME.hero;
-            levelLAudio.playEventAt(loadCache, (hero2.cx + hero2.xr) * 24.0 + 120.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, null, null, null);
+            levelLAudio.playEventAt(loadCache, pr.Game.ME.hero.getFootX() + 120.0, pr.Game.ME.hero.getCenterY(), null, null, null);
         }
         if (id == "repop") {
             var rseed: Rand = new Rand(this.get_lMap().seed);

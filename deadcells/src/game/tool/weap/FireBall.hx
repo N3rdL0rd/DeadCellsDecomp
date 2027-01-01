@@ -11,8 +11,7 @@ class FireBall extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 15;
+        return this.owner.getFootX() + this.owner.dir * 15;
     }
 
     public override function get_shootY(): Float {
@@ -57,9 +56,9 @@ class FireBall extends tool.Weapon {
         if (e.isSuccess()) {
             if (c >= 3 && e2.life > 0 && !e2.destroyed && this.item.hasAffix("FireVacuum")) {
                 this.owner._level.fx.fireballChargeNova(e2, 24.0);
-                this.owner.delayer.addS(null, () -> this.explode(c, (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, e2, 10), 1.0);
+                this.owner.delayer.addS(null, () -> this.explode(c, e2.getFootX(), e2.getCenterY(), e2, 10), 1.0);
             } else {
-                this.explode(c, (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, e2, null);
+                this.explode(c, e2.getFootX(), e2.getCenterY(), e2, null);
             }
         }
         return;

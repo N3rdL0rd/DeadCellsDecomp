@@ -82,7 +82,7 @@ class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteracti
                 bSpr.scaleX = 1.0;
                 bSpr.scaleY = 1.0;
                 b.ignoreWalls = true;
-                var p: libs.heaps.HParticle = this.parent._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.parent.dir);
+                var p: libs.heaps.HParticle = this.parent._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.parent.dir);
             } : Void -> Void), cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float) * i);
         }
     }

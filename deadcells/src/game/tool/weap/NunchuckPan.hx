@@ -175,18 +175,18 @@ class NunchuckPan extends tool.Weapon {
                         value = area.x;
                     } else {
                         var areaRelativeTo: Entity = area.relativeTo;
-                        value = (areaRelativeTo.cx + areaRelativeTo.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value = areaRelativeTo.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var flag: Bool;
-                    if (value >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                    if (value >= e.getFootX() - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                         var value2: Float;
                         if (area.relativeTo == null) {
                             value2 = area.x;
                         } else {
                             var areaRelativeTo2: Entity = area.relativeTo;
-                            value2 = (areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value2 = areaRelativeTo2.getFootX() + area.x * area.relativeTo.dir;
                         }
-                        flag = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag = value2 < e.getFootX() + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag = false;
                     }
@@ -198,13 +198,13 @@ class NunchuckPan extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo3: Entity = area.relativeTo;
-                                value3 = (areaRelativeTo3.cy + areaRelativeTo3.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value3 = areaRelativeTo3.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo4: Entity = area.relativeTo;
-                                value3 = (areaRelativeTo4.cy + areaRelativeTo4.yr) * 24.0 - areaRelativeTo4.hei * 0.5 + area.y;
+                                value3 = areaRelativeTo4.getCenterY() + area.y;
                             }
                         }
-                        flag2 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag2 = value3 >= e.getCenterY() - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag2 = false;
                     }
@@ -215,13 +215,13 @@ class NunchuckPan extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo5: Entity = area.relativeTo;
-                                value4 = (areaRelativeTo5.cy + areaRelativeTo5.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value4 = areaRelativeTo5.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo6: Entity = area.relativeTo;
-                                value4 = (areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0 - areaRelativeTo6.hei * 0.5 + area.y;
+                                value4 = areaRelativeTo6.getCenterY() + area.y;
                             }
                         }
-                        areaHits = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        areaHits = value4 < e.getCenterY() + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         areaHits = false;
                     }
@@ -231,18 +231,18 @@ class NunchuckPan extends tool.Weapon {
                         value5 = area.x;
                     } else {
                         var areaRelativeTo7: Entity = area.relativeTo;
-                        value5 = (areaRelativeTo7.cx + areaRelativeTo7.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value5 = areaRelativeTo7.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var flag3: Bool;
-                    if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
+                    if (value5 >= e.getFootX() - e.radius - area.widPx * 0.5) {
                         var value6: Float;
                         if (area.relativeTo == null) {
                             value6 = area.x;
                         } else {
                             var areaRelativeTo8: Entity = area.relativeTo;
-                            value6 = (areaRelativeTo8.cx + areaRelativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value6 = areaRelativeTo8.getFootX() + area.x * area.relativeTo.dir;
                         }
-                        flag3 = value6 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
+                        flag3 = value6 < e.getFootX() + e.radius + area.widPx * 0.5;
                     } else {
                         flag3 = false;
                     }
@@ -254,13 +254,13 @@ class NunchuckPan extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo9: Entity = area.relativeTo;
-                                value7 = (areaRelativeTo9.cy + areaRelativeTo9.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value7 = areaRelativeTo9.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo10: Entity = area.relativeTo;
-                                value7 = (areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0 - areaRelativeTo10.hei * 0.5 + area.y;
+                                value7 = areaRelativeTo10.getCenterY() + area.y;
                             }
                         }
-                        flag4 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
+                        flag4 = value7 >= e.getCenterY() - e.hei * 0.5 - area.heiPx * 0.5;
                     } else {
                         flag4 = false;
                     }
@@ -271,13 +271,13 @@ class NunchuckPan extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo11: Entity = area.relativeTo;
-                                value8 = (areaRelativeTo11.cy + areaRelativeTo11.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value8 = areaRelativeTo11.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo12: Entity = area.relativeTo;
-                                value8 = (areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0 - areaRelativeTo12.hei * 0.5 + area.y;
+                                value8 = areaRelativeTo12.getCenterY() + area.y;
                             }
                         }
-                        areaHits = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
+                        areaHits = value8 < e.getCenterY() + e.hei * 0.5 + area.heiPx * 0.5;
                     } else {
                         areaHits = false;
                     }
@@ -289,7 +289,7 @@ class NunchuckPan extends tool.Weapon {
                         value9 = area.x;
                     } else {
                         var areaRelativeTo13: Entity = area.relativeTo;
-                        value9 = (areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value9 = areaRelativeTo13.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var value10: Float;
                     if (area.relativeTo == null) {
@@ -297,14 +297,14 @@ class NunchuckPan extends tool.Weapon {
                     } else {
                         if (area.relativeTo.affects[0].length > 0) {
                             var areaRelativeTo14: Entity = area.relativeTo;
-                            value10 = (areaRelativeTo14.cy + areaRelativeTo14.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                            value10 = areaRelativeTo14.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                         } else {
                             var areaRelativeTo15: Entity = area.relativeTo;
-                            value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
+                            value10 = areaRelativeTo15.getCenterY() + area.y;
                         }
                     }
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     areaHits = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
@@ -312,18 +312,18 @@ class NunchuckPan extends tool.Weapon {
                         value13 = area.x;
                     } else {
                         var areaRelativeTo16: Entity = area.relativeTo;
-                        value13 = (areaRelativeTo16.cx + areaRelativeTo16.xr) * 24.0 + area.x * area.relativeTo.dir;
+                        value13 = areaRelativeTo16.getFootX() + area.x * area.relativeTo.dir;
                     }
                     var flag5: Bool;
-                    if ((e.cx + e.xr) * 24.0 >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
+                    if (e.getFootX() >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
                         var value14: Float;
                         if (area.relativeTo == null) {
                             value14 = area.x;
                         } else {
                             var areaRelativeTo17: Entity = area.relativeTo;
-                            value14 = (areaRelativeTo17.cx + areaRelativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value14 = areaRelativeTo17.getFootX() + area.x * area.relativeTo.dir;
                         }
-                        flag5 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
+                        flag5 = e.getFootX() < value14 + area.widPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag5 = false;
                     }
@@ -335,13 +335,13 @@ class NunchuckPan extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo18: Entity = area.relativeTo;
-                                value15 = (areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value15 = areaRelativeTo18.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo19: Entity = area.relativeTo;
-                                value15 = (areaRelativeTo19.cy + areaRelativeTo19.yr) * 24.0 - areaRelativeTo19.hei * 0.5 + area.y;
+                                value15 = areaRelativeTo19.getCenterY() + area.y;
                             }
                         }
-                        flag6 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
+                        flag6 = e.getCenterY() >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
                     } else {
                         flag6 = false;
                     }
@@ -352,13 +352,13 @@ class NunchuckPan extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var areaRelativeTo20: Entity = area.relativeTo;
-                                value16 = (areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value16 = areaRelativeTo20.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var areaRelativeTo21: Entity = area.relativeTo;
-                                value16 = (areaRelativeTo21.cy + areaRelativeTo21.yr) * 24.0 - areaRelativeTo21.hei * 0.5 + area.y;
+                                value16 = areaRelativeTo21.getCenterY() + area.y;
                             }
                         }
-                        areaHits = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + area.heiPx * 0.5 + e.radius * 0.75;
+                        areaHits = e.getCenterY() < value16 + area.heiPx * 0.5 + e.radius * 0.75;
                     } else {
                         areaHits = false;
                     }

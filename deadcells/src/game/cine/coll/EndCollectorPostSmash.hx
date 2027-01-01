@@ -106,12 +106,12 @@ class EndCollectorPostSmash extends GameCinematic {
             @:step {
                 var arg0RayOfLight: HSprite = this.rayOfLight;
                 var arg0Hero: en.Hero = this.hero;
-                var hSprite: Float = (arg0Hero.cx + arg0Hero.xr) * 24.0 + this.hero.dir * 10;
+                var hSprite: Float = arg0Hero.getFootX() + this.hero.dir * 10;
                 var arg0Hero2: en.Hero = this.hero;
                 arg0RayOfLight.posChanged = true;
                 @:bypassAccessor arg0RayOfLight.x = hSprite;
                 arg0RayOfLight.posChanged = true;
-                @:bypassAccessor arg0RayOfLight.y = (arg0Hero2.cy + arg0Hero2.yr) * 24.0;
+                @:bypassAccessor arg0RayOfLight.y = arg0Hero2.getFootY();
             };
             350 >> @:step {
                 var fn2: ((Float) -> Void);
@@ -139,14 +139,14 @@ class EndCollectorPostSmash extends GameCinematic {
                 if (arg0Hero2.spr != null) {
                     customSlowSpeed = arg0Hero2.spr.x;
                 } else {
-                    customSlowSpeed = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
+                    customSlowSpeed = arg0Hero2.getFootX();
                 }
                 @:bypassAccessor arg0DeadHero.x = customSlowSpeed;
                 arg0DeadHero.posChanged = true;
                 if (arg0Hero.spr != null) {
                     y = arg0Hero.spr.y;
                 } else {
-                    y = (arg0Hero.cy + arg0Hero.yr) * 24.0;
+                    y = arg0Hero.getFootY();
                 }
                 @:bypassAccessor arg0DeadHero.y = y;
                 var play: AnimManager = this.deadHero.get_anim().play("knee", null, null);
@@ -158,14 +158,14 @@ class EndCollectorPostSmash extends GameCinematic {
                 this.consumeFx.consume(tool.ConsumeDir.Down, 12, 1.5, 4.0);
             };
             500 >> @:step {
-                var homunculus: en.Homunculus = new en.Homunculus(pr.Game.ME.curLevel, (this).hero.cx, (this).hero.cy, true, false, null);
+                var homunculus: en.Homunculus = new en.Homunculus(pr.Game.ME.curLevel, this.hero.cx, this.hero.cy, true, false, null);
                 homunculus.init();
-                (this).hom = homunculus;
-                var arg0Hero2: en.Hero = (this).hero;
-                var arg0Hero: en.Hero = (this).hero;
-                (this).hom.setPosPixel((arg0Hero2.cx + arg0Hero2.xr) * 24.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - 1.0);
-                var arg0Hom: en.Homunculus = (this).hom;
-                var dir: Int = ((this).hero.dir >= 0 ? 1 : -1);
+                this.hom = homunculus;
+                var arg0Hero2: en.Hero = this.hero;
+                var arg0Hero: en.Hero = this.hero;
+                this.hom.setPosPixel(arg0Hero2.getFootX(), arg0Hero.getFootY() - 1.0);
+                var arg0Hom: en.Homunculus = this.hom;
+                var dir: Int = (this.hero.dir >= 0 ? 1 : -1);
                 if (arg0Hom.onDirChange != null && arg0Hom.dir != dir) {
                     arg0Hom.onDirChange(dir);
                 }
@@ -188,11 +188,11 @@ class EndCollectorPostSmash extends GameCinematic {
             this.closeAllSays();
             @:step {
                 var arg0Hom: en.Homunculus = this.hom;
-                this.walkUntil(this.hom, (arg0Hom.cx + arg0Hom.xr) * 24.0 + 120.0, null, 0.1, true, 2.0, null);
+                this.walkUntil(this.hom, arg0Hom.getFootX() + 120.0, null, 0.1, true, 2.0, null);
             };
             500 >> @:step {
                 var customSlowSpeed: ((Float) -> Void);
-                var arg0Tw: Tweenie = (this).tw;
+                var arg0Tw: Tweenie = this.tw;
                 arg0Tw.createMs(this.endMask.alpha, 1.0, 3000);
             };
             pr.Game.ME.curLevel.viewport.slowDown(99999.0, 0.1);

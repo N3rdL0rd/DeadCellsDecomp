@@ -122,8 +122,7 @@ class EnterDualBehemoth extends GameCinematic {
                     this.secondBoss.spr.get_anim().play("behemothLand", null, null).loop(null);
                     @:step {
                         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
-                        var arg0SecondBoss2: en.mob.boss.Behemoth = this.secondBoss;
-                        pr.Game.ME.curLevel.fx.landHeavy((arg0SecondBoss.cx + arg0SecondBoss.xr) * 24.0, (arg0SecondBoss2.cy + arg0SecondBoss2.yr) * 24.0, null, null);
+                        pr.Game.ME.curLevel.fx.landHeavy(arg0SecondBoss.getFootX(), this.secondBoss.getFootY(), null, null);
                     };
                     hero.bump(0.5, -0.2, null);
                     hero.lookAt(this.secondBoss);

@@ -108,7 +108,7 @@ class DeadCultist extends en.Interactive {
                     offsetX = 0;
                     offsetY = -24;
             }
-            this._level.fx.bloodDrop(this, (this.cx + this.xr) * 24.0 + offsetX + Math.random() * 9.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY + (-10.0 + Math.random() * 20.0));
+            this._level.fx.bloodDrop(this, this.getFootX() + offsetX + Math.random() * 9.0 * (Std.random(2) * 2 - 1), this.getCenterY() + offsetY + (-10.0 + Math.random() * 20.0));
         }
     }
 

@@ -64,9 +64,9 @@ class Stalactite extends en.Bullet {
         if (!this.cd.hasSetS("otStalactite", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
         }
-        var q: Float = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.oy) * 2.0 / (this.groundY - this.oy);
+        var q: Float = (this.getCenterY() - this.oy) * 2.0 / (this.groundY - this.oy);
         if (q < 1.0) {
-            this._level.fx.warnGiantStalactite(q, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.oy, (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, 15229200);
+            this._level.fx.warnGiantStalactite(q, this.spr != null ? this.spr.x : this.getFootX(), this.oy, (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, 15229200);
         }
     }
 

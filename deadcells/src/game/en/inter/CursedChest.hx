@@ -57,8 +57,8 @@ class CursedChest extends en.Interactive {
         super.set_targetable(true);
         super.set_team(this._level.teamMob);
         this.activationPriority = 3.0;
-        this.originX = (this.cx + this.xr) * 24.0;
-        this.originY = (this.cy + this.yr) * 24.0;
+        this.originX = this.getFootX();
+        this.originY = this.getFootY();
         this.isFocused = false;
         this.contents = ([] : Array<tool.InventItem>);
         if (items != null) {
@@ -130,8 +130,8 @@ class CursedChest extends en.Interactive {
         this.chainLeft = hSprite2;
         this._level.scroller.addChildAt(this.chainLeft, Const.DP_ROOM_BACK);
         var chainLeft: HSprite = this.chainLeft;
-        chainLeft.x = (this.cx + this.xr) * 24.0 - 85.0;
-        chainLeft.y = (this.cy + this.yr) * 24.0;
+        chainLeft.x = this.getFootX() - 85.0;
+        chainLeft.y = this.getFootY();
         super.initSprite(Assets.common, "chestBot", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
         var hSprite3: HSprite = Assets.common.h_get("chestTop", 0, 0.5, 1, __dcNs, __dcNp);
@@ -141,8 +141,8 @@ class CursedChest extends en.Interactive {
         this.chainRight = hSprite4;
         this._level.scroller.addChildAt(this.chainRight, Const.DP_ROOM_BACK);
         var chainRight: HSprite = this.chainRight;
-        chainRight.x = (this.cx + this.xr) * 24.0 + 80.0;
-        chainRight.y = (this.cy + this.yr) * 24.0;
+        chainRight.x = this.getFootX() + 80.0;
+        chainRight.y = this.getFootY();
         var hSprite5: HSprite = Assets.common.h_get("chestHeadBot", 0, 0.5, 0, __dcNs, __dcNp);
         this.headBot = hSprite5;
         this._level.scroller.addChildAt(this.headBot, Const.DP_ROOM_BACK);
@@ -178,11 +178,11 @@ class CursedChest extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack: HSprite = this.rockBack;
-        rockBack.x = (this.cx + this.xr) * 24.0;
-        rockBack.y = (this.cy + this.yr) * 24.0;
+        rockBack.x = this.getFootX();
+        rockBack.y = this.getFootY();
         var rockFront: HSprite = this.rockFront;
-        rockFront.x = (this.cx + this.xr) * 24.0;
-        rockFront.y = (this.cy + this.yr) * 24.0;
+        rockFront.x = this.getFootX();
+        rockFront.y = this.getFootY();
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
@@ -200,11 +200,11 @@ class CursedChest extends en.Interactive {
     }
 
     public override function get_headX(): Float {
-        return (this.cx + this.xr) * 24.0 - 8.0;
+        return this.getFootX() - 8.0;
     }
 
     public override function get_headY(): Float {
-        return (this.cy + this.yr) * 24.0 - 37.0;
+        return this.getFootY() - 37.0;
     }
 
     public override function dispose(): Void {
@@ -307,7 +307,7 @@ class CursedChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
-            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
+            FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
         this.popIdx = 0;
         var cd3: tool.Cooldown = this.cd;
@@ -369,7 +369,7 @@ class CursedChest extends en.Interactive {
                     } else {
                         e2 = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.popIdx == 0, false);
                         e2.init();
-                        e2.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+                        e2.setPosPixel(this.getFootX() - 10.0, this.getFootY() - 30.0);
                         e2.dy = -0.15;
                         value = (this.popIdx == 0 ? 1.0 : 0.1);
                         if (this.popIdx == 0) {
@@ -448,14 +448,14 @@ class CursedChest extends en.Interactive {
         var godRaysA: Float;
         super.postUpdate();
         if (!this.isOpen) {
-            this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
+            this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             if (!this.cd.hasSetS("shine", (0.1 + Math.random() * 0.1), false)) {
-                this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
+                this._level.fx.bigChestShine(this.getFootX(), this.getFootY(), 80.4, 62.400000000000006);
             }
         }
         if (this.cd.has("openShining") && !this.cd.hasSetS("openShineFx", 0.06, false)) {
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 391826);
-            this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 8936388);
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 35.0, 64.80000000000001, 391826);
+            this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 34.0, 72.0, 8936388);
         }
         if (!this.isOpen) {
             var h: en.Hero = this._level.game.hero;
@@ -556,7 +556,7 @@ class CursedChest extends en.Interactive {
                     @:bypassAccessor headBot8.scaleY = scaleY3;
                 }
             }
-            var value8: Float = ((h.cx + h.xr) * 24.0 - this.headTop.x) / 40.0;
+            var value8: Float = (h.getFootX() - this.headTop.x) / 40.0;
             var ex: Float = (value8 < -1.0 ? -1.0 : (value8 > 1.0 ? 1.0 : value8)) * 2.5;
             var eye02: HSprite = this.eye0;
             eye02.posChanged = true;
@@ -568,10 +568,10 @@ class CursedChest extends en.Interactive {
             var x3: Float = eye12.x;
             value7 = (this.headTop.x + 4.0 + ex - this.eye1.x) * 0.2;
             @:bypassAccessor eye12.x = x3 + value7;
-            if ((h.cy + h.yr) * 24.0 < this.headTop.y - 20.0) {
+            if (h.getFootY() < this.headTop.y - 20.0) {
                 ey = -1;
             } else {
-                ey = (this.headTop.y + 10.0 < (h.cy + h.yr) * 24.0 - h.hei * 0.5 ? 1 : 0);
+                ey = (this.headTop.y + 10.0 < h.getCenterY() ? 1 : 0);
             }
             var eye03: HSprite = this.eye0;
             eye03.posChanged = true;
@@ -581,7 +581,7 @@ class CursedChest extends en.Interactive {
             @:bypassAccessor eye13.y = this.eye0.y;
             if (this.isOnGround() && afraid && !this.cd.hasSetS("jump", (0.1 + Math.random() * 0.19999999999999998), false)) {
                 if (!this.cd.hasSetS("jumpX", (0.2 + Math.random() * 0.39999999999999997), false)) {
-                    this.dx = Math.random() * 0.04 * (this.originX < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    this.dx = Math.random() * 0.04 * (this.originX < this.getFootX() ? -1 : 1);
                 }
                 this.dy = -(0.12 + Math.random() * 0.08000000000000002);
             }
@@ -628,16 +628,16 @@ class CursedChest extends en.Interactive {
         }
         var chainLeft2: HSprite = this.chainLeft;
         chainLeft2.posChanged = true;
-        @:bypassAccessor chainLeft2.scaleX = 1.0 - (this.originX - (this.cx + this.xr) * 24.0) * 0.02;
+        @:bypassAccessor chainLeft2.scaleX = 1.0 - (this.originX - this.getFootX()) * 0.02;
         var chainLeft3: HSprite = this.chainLeft;
         chainLeft3.posChanged = true;
-        @:bypassAccessor chainLeft3.scaleY = (1.0 + (this.originY - (this.cy + this.yr) * 24.0) * 0.02) * (1.0 - this.chainFall);
+        @:bypassAccessor chainLeft3.scaleY = (1.0 + (this.originY - this.getFootY()) * 0.02) * (1.0 - this.chainFall);
         var chainRight2: HSprite = this.chainRight;
         chainRight2.posChanged = true;
-        @:bypassAccessor chainRight2.scaleX = 1.0 + (this.originX - (this.cx + this.xr) * 24.0) * 0.02;
+        @:bypassAccessor chainRight2.scaleX = 1.0 + (this.originX - this.getFootX()) * 0.02;
         var chainRight3: HSprite = this.chainRight;
         chainRight3.posChanged = true;
-        @:bypassAccessor chainRight3.scaleY = (1.0 + (this.originY - (this.cy + this.yr) * 24.0) * 0.02) * (1.0 - this.chainFall);
+        @:bypassAccessor chainRight3.scaleY = (1.0 + (this.originY - this.getFootY()) * 0.02) * (1.0 - this.chainFall);
         if (!this.isOpen) {
             var ctlRays = this.godRays; ctlRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {

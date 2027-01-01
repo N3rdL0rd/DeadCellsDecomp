@@ -253,7 +253,7 @@ class RotatingAxes extends en.LevelTrap {
         axe13.scaleX = scaleX4;
         axe13.scaleY = scaleX4;
         this._level.scroller.over(this.spr);
-        this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.trap_axe_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+        this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.trap_axe_loop, this.getFootX(), this.getCenterY(), null);
     }
 
     public override function onOutOfGameChange(): Void {
@@ -311,18 +311,18 @@ class RotatingAxes extends en.LevelTrap {
         }
         while (e.hasNext()) {
             var e2: Entity = e.next();
-            var offsetX: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-            var offsetY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-            var eX: Float = (e2.cx + e2.xr) * 24.0;
-            var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+            var offsetX: Float = this.getFootX() + Math.cos(this.ang) * this.radius;
+            var offsetY: Float = this.getCenterY() + Math.sin(this.ang) * this.radius;
+            var eX: Float = e2.getFootX();
+            var eCenterY: Float = e2.getCenterY();
             var dist: Float = Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY));
             if (this.bRadius + e2.radius >= dist && !e2.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                 this.hitHero(e2, 0);
             }
-            var value6: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
-            var value7: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
-            var eX2: Float = (e2.cx + e2.xr) * 24.0;
-            var eCenterY2: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+            var value6: Float = this.getFootX() - Math.cos(this.ang) * this.radius;
+            var value7: Float = this.getCenterY() - Math.sin(this.ang) * this.radius;
+            var eX2: Float = e2.getFootX();
+            var eCenterY2: Float = e2.getCenterY();
             var dist2: Float = Math.sqrt((eX2 - value6) * (eX2 - value6) + (eCenterY2 - value7) * (eCenterY2 - value7));
             if (this.bRadius + e2.radius >= dist2 && !e2.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                 this.hitHero(e2, 1);
@@ -341,7 +341,7 @@ class RotatingAxes extends en.LevelTrap {
                 (cast e : en.Hero).cancelMainSkills(null);
             }
             e.setAffectS(8, 0.15);
-            var dir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
             e.bump(dir * 0.35, -0.15, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, null, null);
@@ -471,8 +471,8 @@ class RotatingAxes extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr: HSprite = this.spr;
-        spr.x = (this.cx + this.xr) * 24.0;
-        spr.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        spr.x = this.getFootX();
+        spr.y = this.getCenterY();
         var ang: Float = this.dir * pr.Game.ME.ftime * 0.035 * this.speed + this.syncGroup * 1.57 + this.angOffset;
         while (ang < -3.141592653589793) {
             ang += 6.283185307179586;
@@ -488,7 +488,7 @@ class RotatingAxes extends en.LevelTrap {
             var cellX: Float = this.cx + this.xr;
             var value2: Float = Math.cos(this.ang) * i * this.radius / this.chains0.length;
             e.x = cellX * 24.0 + value2;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var value4: Float = Math.sin(this.ang) * i * this.radius / this.chains0.length;
             e.y = centerY + value4;
             e.rotation = this.ang;
@@ -499,31 +499,31 @@ class RotatingAxes extends en.LevelTrap {
             var cellX: Float = this.cx + this.xr;
             var value6: Float = Math.cos(this.ang) * (i + 1) * this.radius / this.chains1.length;
             e.x = cellX * 24.0 - value6;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var value8: Float = Math.sin(this.ang) * (i + 1) * this.radius / this.chains1.length;
             e.y = centerY - value8;
             e.rotation = this.ang;
         }
         var axe02: HSprite = this.axe0;
-        var x: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+        var x: Float = this.getFootX() + Math.cos(this.ang) * this.radius;
         axe02.x = x;
         var axe03: HSprite = this.axe0;
-        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+        var y: Float = this.getCenterY() + Math.sin(this.ang) * this.radius;
         axe03.y = y;
         var axe04: HSprite = this.axe0;
         var rotation: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
         axe04.rotation = rotation;
         var axe12: HSprite = this.axe1;
-        var x2: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
+        var x2: Float = this.getFootX() - Math.cos(this.ang) * this.radius;
         axe12.x = x2;
         var axe13: HSprite = this.axe1;
-        var y2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
+        var y2: Float = this.getCenterY() - Math.sin(this.ang) * this.radius;
         axe13.y = y2;
         var axe14: HSprite = this.axe1;
         var rotation2: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
         axe14.rotation = rotation2;
-        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail0"), 0.4, null);
-        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail1"), this.secondLastTail);
+        this._level.fx.tailBall(this, this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail0"), 0.4, null);
+        this._level.fx.tailBall(this, this.getFootX() - Math.cos(this.ang) * this.radius, this.getCenterY() - Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail1"), this.secondLastTail);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -38,7 +38,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
 
     public function dropItem(i: tool.InventItem): en.inter.ItemDrop {
         var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, i, false);
-        super.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        super.setPosPixel(this.getFootX(), this.getFootY());
         e.dx = this.dir * 0.3;
         e.dy = -0.4;
         return e;
@@ -90,7 +90,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
                 }
             }
         }
-        this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(range, Float) * 24.0, 300543, null, null);
+        this._level.fx.smokeBomb(this.getFootX(), this.getCenterY(), cast(range, Float) * 24.0, 300543, null, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
     }
 }

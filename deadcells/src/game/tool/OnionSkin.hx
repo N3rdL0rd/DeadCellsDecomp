@@ -112,8 +112,8 @@ class OnionSkin extends h2d.Bitmap {
             o.dy = 24.0 * (e.dy + e.bdy) * (0.05 + Math.random() * 0.05);
             o.ds = -(0.005 + Math.random() * 0.007);
         }
-        o.x = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
-        o.y = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0);
+        o.x = (e.spr != null ? e.spr.x : e.getFootX());
+        o.y = (e.spr != null ? e.spr.y : e.getFootY());
         o.scaleX = e.spr.scaleX;
         o.scaleY = e.spr.scaleY;
         var hasC: Bool = c != null;

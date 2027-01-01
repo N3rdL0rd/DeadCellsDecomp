@@ -186,8 +186,8 @@ class Spiker extends en.Mob {
             this4.right++;
         }
         atk.playChargeSfx(null, null);
-        this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.left * 24, (this.tcy + 1) * 24, 20.0, 13277009, 10766406, null, null, null);
-        this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.right + 1) * 24, (this.tcy + 1) * 24, 20.0, 13277009, 10766406, null, null, null);
+        this._level.fx.lightningBolt(this.getFootX(), this.getCenterY(), this.left * 24, (this.tcy + 1) * 24, 20.0, 13277009, 10766406, null, null, null);
+        this._level.fx.lightningBolt(this.getFootX(), this.getCenterY(), (this.right + 1) * 24, (this.tcy + 1) * 24, 20.0, 13277009, 10766406, null, null, null);
         return;
     };
         atk.dynOnCharging = function(r: Float) {

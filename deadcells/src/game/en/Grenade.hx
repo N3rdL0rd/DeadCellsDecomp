@@ -36,7 +36,7 @@ class Grenade extends Entity {
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx2, cy2)) {
-            this.setPosPixel((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
+            this.setPosPixel(from.getFootX(), from.getCenterY());
         }
         var n: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
         super.setBrutalityTier(n);
@@ -47,7 +47,7 @@ class Grenade extends Entity {
         this.baseWeight = 0.0;
         this.hei = 24.0;
         this.radius = this.hei * 0.5;
-        this.origin = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        this.origin = new tool.FPoint(this.getFootX(), this.getFootY());
         this.useFakePhysics = false;
         this.isAlwaysUpdated = true;
         super.set_targetable(false);
@@ -65,11 +65,11 @@ class Grenade extends Entity {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public function getIntensityFromDist(target: Entity, maxRangeCase: Float): Float {
@@ -125,12 +125,12 @@ class Grenade extends Entity {
 
     public override function setPosPixel(x: Float, y: Float): Void {
         super.setPosPixel(x, y);
-        this.origin = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        this.origin = new tool.FPoint(this.getFootX(), this.getFootY());
     }
 
     public override function setPosCase(x: Int, y: Int, xr: Null<Float>, yr: Null<Float>): Void {
         super.setPosCase(x, y, xr, yr);
-        this.origin = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        this.origin = new tool.FPoint(this.getFootX(), this.getFootY());
     }
 
     public function throwFree(dx: Float, dy: Float): Void {
@@ -176,10 +176,10 @@ class Grenade extends Entity {
 
     public function traceFakePhysicsTrajectory(c: Int): Void {
         var bytes: hl.Bytes = new hl.Bytes(8);
-        bytes.setF64(0 << 3, (this.cx + this.xr) * 24.0);
+        bytes.setF64(0 << 3, this.getFootX());
         var simX: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
         var bytes2: hl.Bytes = new hl.Bytes(8);
-        bytes2.setF64(0 << 3, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        bytes2.setF64(0 << 3, this.getCenterY());
         var simY: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes2, 1);
         var simCurvePow: Float = this.curvePow;
         var getSimProgress: (Void -> Float) = () -> {
@@ -213,8 +213,8 @@ class Grenade extends Entity {
         if (null != null) {
             var x2: Float = origin3.x;
             var y2: Float = origin3.y;
-            var targetX: Float = (null.cx + null.xr) * 24.0;
-            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var targetX: Float = null.getFootX();
+            var targetCenterY: Float = null.getCenterY();
             dist = Math.sqrt((targetX - x2) * (targetX - x2) + (targetCenterY - y2) * (targetCenterY - y2));
         } else {
             var x3: Float = origin3.x;
@@ -230,8 +230,8 @@ class Grenade extends Entity {
         if (null != null) {
             var x4: Float = origin2.x;
             var y4: Float = origin2.y;
-            var targetX: Float = (null.cx + null.xr) * 24.0;
-            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var targetX: Float = null.getFootX();
+            var targetCenterY: Float = null.getCenterY();
             dist2 = Math.sqrt((targetX - x4) * (targetX - x4) + (targetCenterY - y4) * (targetCenterY - y4));
         } else {
             var x5: Float = origin2.x;
@@ -319,9 +319,9 @@ class Grenade extends Entity {
         }
         var value5: Float = dist / 10.0;
         var distR: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
-                var sdx: Float = (((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1)) * (4.0 + Math.random()) * (1.0 - distR);
+                var sdx: Float = ((by.getFootX() > this.getFootX() ? -1 : 1)) * (4.0 + Math.random()) * (1.0 - distR);
                 var sdy: Float = -(2.0 + Math.random()) - (Math.random() * 4.0) * (1.0 - distR);
-                var sdr: Float = ((0.5 + Math.random() * 0.30000000000000004) * ((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var sdr: Float = ((0.5 + Math.random() * 0.30000000000000004) * (by.getFootX() > this.getFootX() ? -1 : 1));
         var ss: Float = 0.98 + Math.random() * 0.010000000000000009;
         var g: Float = 0.07 + Math.random() * 0.22999999999999998;
         var t: Float = 60.0 * (0.2 + Math.random() * 0.2);
@@ -424,7 +424,7 @@ if (t <= 0.0) {
                 }
             }
             if (this.explodeSound != null) {
-                this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
             }
             super.destroy();
         }
@@ -482,7 +482,7 @@ if (t <= 0.0) {
                 }
             }
             if (this.explodeSound != null) {
-                this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
             }
             super.destroy();
         }
@@ -539,7 +539,7 @@ if (t <= 0.0) {
                 }
             }
             if (this.explodeSound != null) {
-                this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
             }
             super.destroy();
         }
@@ -577,7 +577,7 @@ if (t <= 0.0) {
             this.dir = -1;
         }
         if (this.useFakePhysics) {
-            var ang: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
+            var ang: Float = Math.atan2(this.getFootY() - this.origin.y, this.getFootX() - this.origin.x);
             var ang2: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
             var rpFirst:Float;
             var rpSecond:Float;
@@ -608,14 +608,14 @@ if (t <= 0.0) {
             var value11: Float = (value10 < 0.0 ? -value10 : value10);
             var origin4: tool.FPoint = this.origin;
             var rpE: Entity = null;
-            var xPx: Null<Float> = (this.cx + this.xr) * 24.0;
-            var yPx: Null<Float> = (this.cy + this.yr) * 24.0;
+            var xPx: Null<Float> = this.getFootX();
+            var yPx: Null<Float> = this.getFootY();
             var dist: Float;
             if (rpE != null) {
                 var x2: Float = origin4.x;
                 var y2: Float = origin4.y;
-                var rpEX: Float = (rpE.cx + rpE.xr) * 24.0;
-                var rpECenterY: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
+                var rpEX: Float = rpE.getFootX();
+                var rpECenterY: Float = rpE.getCenterY();
                 dist = Math.sqrt((rpEX - x2) * (rpEX - x2) + (rpECenterY - y2) * (rpECenterY - y2));
             } else {
                 var x3: Float = origin4.x;
@@ -633,8 +633,8 @@ if (t <= 0.0) {
             if (rpE != null) {
                 var x4: Float = origin2.x;
                 var y4: Float = origin2.y;
-                var rpEX: Float = (rpE.cx + rpE.xr) * 24.0;
-                var rpECenterY: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
+                var rpEX: Float = rpE.getFootX();
+                var rpECenterY: Float = rpE.getCenterY();
                 dist2 = Math.sqrt((rpEX - x4) * (rpEX - x4) + (rpECenterY - y4) * (rpECenterY - y4));
             } else {
                 var x5: Float = origin2.x;
@@ -647,8 +647,8 @@ if (t <= 0.0) {
             if ((value23 < 0.0 ? 0.0 : (value23 > 1.0 ? 1.0 : value23)) >= 0.95) {
                 this.disableFakePhysics();
             } else {
-                var a: Float = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
-                var ang: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
+                var a: Float = Math.atan2(this.target.y - this.getFootY(), this.target.x - this.getFootX());
+                var ang: Float = Math.atan2(this.getFootY() - this.origin.y, this.getFootX() - this.origin.x);
                 var ang2: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
                 var rpSecond = ang2;
                 var ang3: Float = ang;
@@ -676,14 +676,14 @@ if (t <= 0.0) {
                 var value28: Float = (value27 < 0.0 ? -value27 : value27);
                 var origin5: tool.FPoint = this.origin;
                 var rpE: Entity = null;
-                var xPx: Null<Float> = (this.cx + this.xr) * 24.0;
-                var yPx: Null<Float> = (this.cy + this.yr) * 24.0;
+                var xPx: Null<Float> = this.getFootX();
+                var yPx: Null<Float> = this.getFootY();
                 var dist: Float;
                 if (rpE != null) {
                     var x6: Float = origin5.x;
                     var y6: Float = origin5.y;
-                    var rpEX: Float = (rpE.cx + rpE.xr) * 24.0;
-                    var rpECenterY: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
+                    var rpEX: Float = rpE.getFootX();
+                    var rpECenterY: Float = rpE.getCenterY();
                     dist = Math.sqrt((rpEX - x6) * (rpEX - x6) + (rpECenterY - y6) * (rpECenterY - y6));
                 } else {
                     var x7: Float = origin5.x;
@@ -701,8 +701,8 @@ if (t <= 0.0) {
                 if (rpE != null) {
                     var x8: Float = origin3.x;
                     var y8: Float = origin3.y;
-                    var rpEX: Float = (rpE.cx + rpE.xr) * 24.0;
-                    var rpECenterY: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
+                    var rpEX: Float = rpE.getFootX();
+                    var rpECenterY: Float = rpE.getCenterY();
                     dist2 = Math.sqrt((rpEX - x8) * (rpEX - x8) + (rpECenterY - y8) * (rpECenterY - y8));
                 } else {
                     var x9: Float = origin3.x;
@@ -784,7 +784,7 @@ if (t <= 0.0) {
                 }
             }
             if (this.explodeSound != null) {
-                this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
             }
             super.destroy();
         }

@@ -39,7 +39,7 @@ class DLCPUnlock extends GameCinematic {
             };
             pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
             pr.Game.ME.curLevel.fx.flashMask(16777215, 0.15, 0.5);
-            pr.Game.ME.curLevel.fx.purpleSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 100.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 14706278, -1);
+            pr.Game.ME.curLevel.fx.purpleSmokeExplosion(h.getFootX() + pr.Game.ME.curLevel.viewport.wid * 0.5 + 100.0, h.getCenterY() + 30.0, 14706278, -1);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_batsIntro, null, null, null);
             pr.Game.ME.curLevel.tw.createMs(pr.Game.ME.curLevel.scroller.lightFactor, 1>0.3, TType.TBurnIn, 300.0);
             500;

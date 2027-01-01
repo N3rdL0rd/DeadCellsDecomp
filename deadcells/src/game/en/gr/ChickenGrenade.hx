@@ -82,7 +82,7 @@ class ChickenGrenade extends en.Grenade {
                 }
             }
             if (this.explodeSound != null) {
-                this._level.lAudio.playEventAt(this.explodeSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(this.explodeSound, this.getFootX(), this.getCenterY(), null, null, null);
             }
             super.destroy();
         }
@@ -135,7 +135,7 @@ class ChickenGrenade extends en.Grenade {
             }
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
-                var dir: Int = (e == null ? g.dir : ((g.cx + g.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (e == null ? g.dir : (g.getFootX() > e.getFootX() ? -1 : 1));
                 e.bump(dir * 0.07, -0.1, null);
                 e.setAffectS(129, stackTime, 0.0);
             }

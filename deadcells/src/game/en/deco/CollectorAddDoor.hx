@@ -72,13 +72,13 @@ class CollectorAddDoor extends en.Deco {
         cd2.setF("close", this.cd.baseFps, false);
         return;
     };
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_collector_door_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_collector_door_open, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public function close(): Void {
 
         this.tw.createMs(this.offY, 0.0, 500.0);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_collector_door_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_collector_door_close, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function onFocus(): Void {
@@ -87,13 +87,13 @@ class CollectorAddDoor extends en.Deco {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        hsFront2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        hsFront2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
         var hsDarkDoor: HSprite = this.hsDarkDoor;
-        hsDarkDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsDarkDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + this.offY;
+        hsDarkDoor.x = (this.spr != null ? this.spr.x : this.getFootX());
+        hsDarkDoor.y = (this.spr != null ? this.spr.y : this.getFootY()) + this.offY;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

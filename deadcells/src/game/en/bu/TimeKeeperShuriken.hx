@@ -59,8 +59,8 @@ class TimeKeeperShuriken extends en.Bullet {
         var spr: HSprite = this.spr;
         spr.rotation = this.angRotation;
         var glow: HSprite = this.glow;
-        glow.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        glow.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        glow.x = (this.spr != null ? this.spr.x : this.getFootX());
+        glow.y = (this.spr != null ? this.spr.y : this.getFootY());
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;

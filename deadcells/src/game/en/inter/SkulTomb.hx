@@ -69,19 +69,19 @@ class SkulTomb extends en.Interactive {
             this._level.game.log.blueprint("Skul", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.6);
             Boot.ME.slowMo(1.5, 0.4, true, null);
-            this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
+            this._level.fx.dust(this.getFootX(), this.getCenterY(), 48.0, 60, 16777215);
             this._level.fx.flashMask(16777215, 0.3, 1.5);
         }
         this._level.fx.destroySkullTomb(this, 16777215);
-        this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 19.200000000000003, 16777215, null, null);
-        this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
+        this._level.fx.stoneExplosion(this.getFootX(), this.getFootY(), 19.200000000000003, 16777215, null, null);
+        this._level.fx.jarExplosion(this.getFootX(), this.getFootY() - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         this.spr.set(null, "update26_CemeteryTombSkul_Broken");
         this._level.lAudio.playEventAt(switch (Std.random(4)) {
             case 0: hxd.Res.sfx.env.item_break1;
             case 1: hxd.Res.sfx.env.item_break2;
             case 2: hxd.Res.sfx.env.item_break3;
             default: hxd.Res.sfx.env.item_break4;
-        }, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        }, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
         this.isBreak = true;
     }
 

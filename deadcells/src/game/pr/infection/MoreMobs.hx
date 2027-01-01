@@ -224,7 +224,7 @@ class MoreMobs extends pr.InfectionRule {
             var game: pr.Game = super.get_game();
             mob.setAttackTarget(game.hero);
             mob._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_tp, null, null, null);
-            super.get_game().curLevel.fx.risingMob((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0, 0.5, 14305573, 1501552);
+            super.get_game().curLevel.fx.risingMob(mob.getFootX(), mob.getFootY(), 0.5, 14305573, 1501552);
             mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {

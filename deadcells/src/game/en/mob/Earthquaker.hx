@@ -93,11 +93,11 @@ class Earthquaker extends en.Mob {
                 super.colorBlink(16777215, 0.45, 0.1);
             }
             if (a.source != null && Std.is(a.source, en.Hero)) {
-                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, this.getFootX(), this.getCenterY(), null, null, null);
             }
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 var aSource: Entity = a.source;
-                a.source.bump(((aSource == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource.cx + aSource.xr) * 24.0 ? -1 : 1))) * 0.09, 0.0, null);
+                a.source.bump(((aSource == null ? this.dir : (this.getFootX() > aSource.getFootX() ? -1 : 1))) * 0.09, 0.0, null);
                 a.source.setAffectS(8, 0.15);
             }
         }
@@ -114,7 +114,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", this.getFootX(), this.getFootY(), this.dir, cast 1, atk.getCastSpeed(), null);
         };
         atk.dynOnAttackAnim = () -> {
         var absDiff: Float;
@@ -146,7 +146,7 @@ class Earthquaker extends en.Mob {
     };
         atk.dynOnExecute = function(value3: Float): Void {
             atk.playHitSfx(null, null);
-            this.legHitAt((this.cx + this.xr) * 24.0 + (this.dir * 24) * inf.radius * 0.5, (this.cy + this.yr) * 24.0, true);
+            this.legHitAt(this.getFootX() + (this.dir * 24) * inf.radius * 0.5, this.getFootY(), true);
             var oldSkill: OldSkill = this.getOldSkill("cc2");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "cc2";
@@ -173,7 +173,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk1.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxEarthQuakerAtkB/fxEarthQuakerAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkB/fxEarthQuakerAtkB", this.getFootX(), this.getFootY(), this.dir, cast 1, atk1.getCastSpeed(), null);
         };
         atk1.dynOnAttackAnim = () -> {
         var absDiff: Float;
@@ -205,7 +205,7 @@ class Earthquaker extends en.Mob {
     };
         atk1.dynOnExecute = (inf) -> {
         atk1.playHitSfx(null, null);
-        this.legHitAt((this.cx + this.xr) * 24.0 + (this.dir * 24) * inf1.radius * 0.5, (this.cy + this.yr) * 24.0, true);
+        this.legHitAt(this.getFootX() + (this.dir * 24) * inf1.radius * 0.5, this.getFootY(), true);
         var oldSkill: OldSkill = this.getOldSkill("cc3");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "cc3";
@@ -234,7 +234,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk2.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", this.getFootX(), this.getFootY(), this.dir, cast 1, atk2.getCastSpeed(), null);
         };
         atk2.dynOnAttackAnim = () -> {
         var absDiff: Float;
@@ -266,7 +266,7 @@ class Earthquaker extends en.Mob {
     };
         atk2.dynOnExecute = (inf) -> {
         atk2.playHitSfx(null, null);
-        this.legHitAt((this.cx + this.xr) * 24.0 + (this.dir * 24) * inf2.radius * 0.5, (this.cy + this.yr) * 24.0, true);
+        this.legHitAt(this.getFootX() + (this.dir * 24) * inf2.radius * 0.5, this.getFootY(), true);
         var oldSkill: OldSkill = this.getOldSkill("cc4");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "cc4";
@@ -327,7 +327,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk3.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("fxEarthQuakerAtkC/fxEarthQuakerAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkC/fxEarthQuakerAtkC", this.getFootX(), this.getFootY(), this.dir, cast 1, atk3.getCastSpeed(), null);
         };
         atk3.dynOnAttackAnim = () -> {
         this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
@@ -360,7 +360,7 @@ class Earthquaker extends en.Mob {
                 this.bump(bump, 0.0, true);
             }
         }
-        this.legHitAt((this.cx + this.xr) * 24.0 + this.dir * 24 * 3, (this.cy + this.yr) * 24.0, true);
+        this.legHitAt(this.getFootX() + this.dir * 24 * 3, this.getFootY(), true);
         var x: Int = this.cx + this.dir * bodyOff;
         if (len > 0.0) {
             var n56: Int = Std.int(len + 0.5);
@@ -451,7 +451,7 @@ class Earthquaker extends en.Mob {
         atk4.dynOnExecute = (inf) -> {
         var fallCy: Int;
         var props: Data.Mob_skill_props;
-        this.legHitAt((this.cx + this.xr) * 24.0 + 60.0 * this.dir, (this.cy + this.yr) * 24.0, true);
+        this.legHitAt(this.getFootX() + 60.0 * this.dir, this.getFootY(), true);
         atk4.playHitSfx(null, null);
         this._level.viewport.bumpAng(0.0, cast 3);
         this._level.viewport.shakeS(1.0, 0.2, 1.0);
@@ -544,9 +544,9 @@ class Earthquaker extends en.Mob {
             }
             var value5: Float = 1.0 - dist / 20.0;
             var int: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
-            this.legHitAt((this.cx + this.xr) * 24.0 + this.dir * 24 * (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 ? 2.1 : 1.1), (this.cy + this.yr) * 24.0, false);
+            this.legHitAt(this.getFootX() + this.dir * 24 * (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 ? 2.1 : 1.1), this.getFootY(), false);
             this._level.viewport.bumpAng(-1.57, int);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_heavy, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.6, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_heavy, this.getFootX(), this.getFootY(), 0.6, null, null);
         }
         this.lastFrame = this.spr.frame;
     }

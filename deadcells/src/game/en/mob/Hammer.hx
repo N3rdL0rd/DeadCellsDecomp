@@ -208,11 +208,11 @@ class Hammer extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 72.0;
+        return this.getFootY() - 72.0;
     }
 
     public override function initSkills(): Void {
@@ -267,7 +267,7 @@ class Hammer extends en.Mob {
         var value9: Float;
         var distSq2: Float;
         var r: Float = inf3.radius;
-        g._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, null);
+        g._level.fx.minorDeflagration(g.getFootX(), g.getCenterY(), r * 24.0, 16711680, null);
         g._level.viewport.shakeS(0.15, 0.25, 0.25);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         a.addTag(9);
@@ -354,15 +354,15 @@ class Hammer extends en.Mob {
         this.spr.get_anim().play("atk", null, null).setSpeed(1.5);
     };
         atk2.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 30, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, cast 1, atk2.getCastSpeed(), null);
-        var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 - this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, -this.dir, 0.5, atk2.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 30, this.getCenterY(), this.dir, cast 1, atk2.getCastSpeed(), null);
+        var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() - this.dir * 25, this.getCenterY() + 10.0, -this.dir, 0.5, atk2.getCastSpeed(), null);
         p.scaleY *= -1.0;
         return;
     };
         atk2.dynOnExecute = (inf) -> {
         this._level.viewport.shakeS(0.2, 0.5, 0.3);
         atk2.playReleaseSfx(null, null);
-        this._level.fx.hammerPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 75.6);
+        this._level.fx.hammerPop(this.getFootX(), this.getFootY() - 75.6);
         var propsCount: Null<Int> = inf2.props.count;
         for (i in 0...cast(propsCount, Int)) {
             var level2: pr.Level = this._level;
@@ -437,7 +437,7 @@ class Hammer extends en.Mob {
         }
         var aTarget3: Entity = this.aTarget;
         var dir2: Int = this.dir;
-        var dir: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
         if (dir2 != dir && !super.lookAtDelayed(this.aTarget)) {
             return;
         }
@@ -469,8 +469,7 @@ class Hammer extends en.Mob {
             flag = false;
         }
         if (flag) {
-            var aTarget5: Entity = this.aTarget;
-            var fDir: Int = ((aTarget5.cx + aTarget5.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
+            var fDir: Int = (this.aTarget.getFootX() > this.getFootX() ? -1 : 1);
             var move2: tool.AutoMove = this.move;
             var pf: Platform = super.get_pf();
             move2.goto((fDir == -1 ? pf.left : pf.left + pf.wid - 1), this.cy);
@@ -515,7 +514,7 @@ class Hammer extends en.Mob {
                 if (dist <= 9.0) {
                     var aTarget8: Entity = this.aTarget;
                     var dir3: Int = this.dir;
-                    var dir4: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                    var dir4: Int = (aTarget8 == null ? this.dir : (this.getFootX() > aTarget8.getFootX() ? -1 : 1));
                     flag15 = dir3 == dir4;
                 } else {
                     flag15 = false;
@@ -554,7 +553,7 @@ class Hammer extends en.Mob {
                 this.move.stop();
             } else {
                 var aTarget9: Entity = this.aTarget;
-                var dir5: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
+                var dir5: Int = (aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
@@ -576,7 +575,7 @@ class Hammer extends en.Mob {
                     var move3: tool.AutoMove = this.move;
                     var pf4: Platform = super.get_pf();
                     var aTarget10: Entity = this.aTarget;
-                    move3.goto(((aTarget10 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget10.cx + aTarget10.xr) * 24.0 ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
+                    move3.goto(((aTarget10 == null ? this.dir : (this.getFootX() > aTarget10.getFootX() ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                 }
             }
         }

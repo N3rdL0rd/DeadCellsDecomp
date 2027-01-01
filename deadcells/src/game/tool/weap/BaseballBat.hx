@@ -414,7 +414,7 @@ class BaseballBat extends tool.Weapon {
         var value: Float = (this.skills == null ? 0.0 : this.skills.length - 2);
         if (value == super.get_cycle()) {
             var owner2: en.Hero = this.owner;
-            e.bump((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(super.get_curSkillInf().props.scale, Float), 0.0, null);
+            e.bump((e == null ? owner2.dir : (owner2.getFootX() > e.getFootX() ? -1 : 1)) * cast(super.get_curSkillInf().props.scale, Float), 0.0, null);
         }
         if (shouldCrit && atk.isSuccess() && Std.is(e, en.Mob)) {
             if ((e.life <= 0 || e.destroyed) && this.item.hasAffix("GraphicViolence")) {
@@ -427,7 +427,7 @@ class BaseballBat extends tool.Weapon {
                     }
                     Splatter.explosion(e);
                 }
-                this.owner._level.fx.radiusExplosion((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.legRadius, 4849664, 0.9);
+                this.owner._level.fx.radiusExplosion(e.getFootX(), e.getCenterY(), this.legRadius, 4849664, 0.9);
                 for (mob in this.owner._level.getEntities(en.Mob)) {
                     var owner3: en.Hero = this.owner;
                     var dist: Float;

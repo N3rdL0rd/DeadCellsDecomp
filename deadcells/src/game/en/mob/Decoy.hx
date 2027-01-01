@@ -60,7 +60,7 @@ class Decoy extends en.Mob {
         cd3.setF("alive", cast(item2.getItemData().props.duration, Float) * cd4.baseFps, false);
         this.isAlwaysUpdated = true;
         this._level.fx.flashMask(10204360, 0.2, 0.3);
-        this._level.fx.smokeBomb((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 72.0, 10204360, null, null);
+        this._level.fx.smokeBomb(owner.getFootX(), owner.getCenterY(), 72.0, 10204360, null, null);
         var item3: tool.InventItem = this.item;
         owner.setAffectS(48, cast(item3.getItemData().props.duration, Float));
         this._level.lAudio.playEvent(hxd.Res.sfx.active.active_dummy_pop, null, null, null);
@@ -470,7 +470,7 @@ class Decoy extends en.Mob {
             flag3 = false;
         }
         if (flag3) {
-            e.bump((e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * 0.1, 0.0, null);
+            e.bump((e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1)) * 0.1, 0.0, null);
         }
     }
 
@@ -493,7 +493,7 @@ class Decoy extends en.Mob {
             } else {
                 carrier2 = a.source;
             }
-            spr.rotation += -((this.cx + this.xr) * 24.0 < (carrier2.cx + carrier2.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
+            spr.rotation += -(this.getFootX() < carrier2.getFootX() ? -1 : 1) * (0.1 + 0.8 * p);
         }
         if (a.source != null && a.isSuccess() && (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource: Entity = a.source;
@@ -506,7 +506,7 @@ class Decoy extends en.Mob {
             aSource4.bdy *= 0.3;
             a.source.setAffectS(8, 0.5 * a.source.getDiminishingFactor(55, 1, 5, null));
         }
-        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, this.getFootX(), this.getCenterY(), 0.8, null, null);
     }
 
     public override function postUpdate(): Void {
@@ -606,8 +606,8 @@ class Decoy extends en.Mob {
         var kind10: tool.InventItemKind;
         var item3: tool.InventItem = this.item;
         var r: Float = 24.0 * cast(item3.getItemData().props.distance, Float);
-        this._level.fx.decoyExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_explo, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.fx.decoyExplosion(this.getFootX(), this.getCenterY(), r);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_explo, this.getFootX(), this.getCenterY(), cast 1, null, null);
         this._level.viewport.shakeS(0.7, 1.5, 2.0);
         var item4: tool.InventItem = this.item;
         var throwPow: Null<Float> = item4.getItemData().props.bump;

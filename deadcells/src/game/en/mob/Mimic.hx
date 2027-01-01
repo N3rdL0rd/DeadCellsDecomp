@@ -182,8 +182,8 @@ class Mimic extends en.Mob {
             this._level.lDisp.applyLayerConf(this.hideSpr, "MainBackProps");
             this._level.scroller.addChildAt(this.hideSpr, Const.DP_ROOM_MAIN_BACK);
             var hideSpr: HSprite = this.hideSpr;
-            hideSpr.x = (this.cx + this.xr) * 24.0;
-            hideSpr.y = (this.cy + this.yr) * 24.0;
+            hideSpr.x = this.getFootX();
+            hideSpr.y = this.getFootY();
             var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
             super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, this.hideSpr);
         }
@@ -249,10 +249,10 @@ class Mimic extends en.Mob {
                     if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) && (this.getLevelMap()).hasColl(e.cx, e.cy)) {
                         sightCheckCase = (!(this.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>))) ? this.sightCheckCase((e.cx + 1), e.cy, (null : Null<Int>)) : true);
                     } else {
-                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int(this.getFootX() / 24.0);
+                        var centerCy: Int = Std.int(this.getCenterY() / 24.0);
+                        var eCx: Int = Std.int(e.getFootX() / 24.0);
+                        var eCenterCy: Int = Std.int(e.getCenterY() / 24.0);
                         if (pickLimit != null) {
                             var n5: Int = cx;
                             var n6: Int = centerCy;
@@ -474,7 +474,7 @@ class Mimic extends en.Mob {
                     a.addTag(9);
                     a.addTag(21);
                     tool.atk.AttackUtils.hit(a, e);
-                    e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (((this.cy + this.yr) * 24.0 - this.hei * 0.5) < (e.cy + e.yr) * 24.0 - e.hei * 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
+                    e.bump((e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (this.getCenterY() < e.getCenterY() ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
                     if (a.isSuccess()) {
                         var inf4: Data.Mob_skill = inf;
                         var props: Data.Mob_skill_props;
@@ -483,7 +483,7 @@ class Mimic extends en.Mob {
                     }
                 }
             }
-            this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 16719904, 5687704, true);
+            this._level.fx.deflagration(this.getFootX(), this.getCenterY(), cast(inf.props.distance, Float) * 24.0, 16719904, 5687704, true);
         };
         this.explode = atk;
         this.explodeInf = inf;
@@ -530,7 +530,7 @@ class Mimic extends en.Mob {
         super.enableRepelling();
         if (this.revealer != null) {
             var revealer: Entity = this.revealer;
-            var dir: Int = (revealer == null ? this.dir : ((revealer.cx + revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (revealer == null ? this.dir : (revealer.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
             super.addThreat(this.revealer, 100.0);
         }
@@ -543,7 +543,7 @@ class Mimic extends en.Mob {
         cd2.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
         this.hideSpr.set_visible(false);
         this.hideSpr = null;
-        this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(this.spikesInf.props.distance, Float), 16711680);
+        this._level.fx.radiusExplosion(this.getFootX(), this.getCenterY(), 24.0 * cast(this.spikesInf.props.distance, Float), 16711680);
         this._level.lAudio.playEventOn(this.sfxAppear, this, null, null, null);
         for (i in 0...5) {
             var name: String = "fxDistillerySmoke";
@@ -553,7 +553,7 @@ class Mimic extends en.Mob {
             var angle: Float = -Math.PI * (0.09999999999999998 + i * 0.2);
             var offsetX: Float = this.radius * Math.cos(angle);
             var offsetY: Float = this.radius * Math.cos(angle);
-            var p: HParticle = this._level.fx.playAnimOld(name, (this.cx + this.xr) * 24.0 + offsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY, 1, 0.45 + Math.random() * 0.2, 1.0 + Math.random() * 0.5, true);
+            var p: HParticle = this._level.fx.playAnimOld(name, this.getFootX() + offsetX, this.getCenterY() + offsetY, 1, 0.45 + Math.random() * 0.2, 1.0 + Math.random() * 0.5, true);
             var pT: h2d.Tile = p.t;
             var width: Int;
             width = pT.width;
@@ -572,7 +572,7 @@ class Mimic extends en.Mob {
         super.postUpdate();
         this.teleJump.updateJump();
         if (this.spr.groupName == "appear" && this.spr.frame == 1 && !this.hasAppearFxBeenPlayed) {
-            this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 18.0, 20, null);
+            this._level.fx.wood(this.getFootX(), this.getCenterY() - 18.0, 20, null);
             this.hasAppearFxBeenPlayed = true;
         }
         if (this.cd.has("countdown")) {
@@ -617,7 +617,7 @@ class Mimic extends en.Mob {
         var angle: Float = -Math.PI * (this.angleSign * 0.05 + 0.5);
         var offsetX: Float = (this.radius + 10.0) * Math.cos(angle);
         var offsetY: Float = (this.radius + 10.0) * Math.cos(angle) + dy;
-        var p: HParticle = this._level.fx.playAnimOld(name, (this.cx + this.xr) * 24.0 + offsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY, 1, 0.32 + Math.random() * 0.12, 0.7 + Math.random() * 0.30000000000000004, true);
+        var p: HParticle = this._level.fx.playAnimOld(name, this.getFootX() + offsetX, this.getCenterY() + offsetY, 1, 0.32 + Math.random() * 0.12, 0.7 + Math.random() * 0.30000000000000004, true);
         {
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.0 * pT.width);
@@ -631,8 +631,8 @@ class Mimic extends en.Mob {
         p.rotation = angle;
         p.a = alpha;
         p.onUpdate = (function(particle: HParticle): Float {
-            p.x = (this.cx + this.xr) * 24.0 + offsetX;
-            return p.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY;
+            p.x = this.getFootX() + offsetX;
+            return p.y = this.getCenterY() + offsetY;
         } : HParticle -> Float);
         this.angleSign *= -1;
     }
@@ -655,7 +655,7 @@ class Mimic extends en.Mob {
 
     public function shootSpikes(): Void {
         this.spikes.playReleaseSfx(null, null);
-        this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(this.spikesInf.props.distance, Float), 10370559);
+        this._level.fx.radiusExplosion(this.getFootX(), this.getCenterY(), 24.0 * cast(this.spikesInf.props.distance, Float), 10370559);
         var hitLimit: haxe.ds.IntMap<Int> = new haxe.ds.IntMap<Int>();
         var n: Null<Int> = this.spikesInf.props.count;
         for (i in 0...cast(n, Int)) {

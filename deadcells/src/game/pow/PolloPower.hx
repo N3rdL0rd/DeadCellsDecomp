@@ -34,7 +34,7 @@ class PolloPower extends Entity {
         this.destroy();
     };
         this.dir = this.pHero.dir;
-        this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
+        this._level.fx.playAnimOld("fxChickenTransform", this.getFootX(), (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.active.active_pollo, 3.0, null, null);
         var loopAudio: Event = this._level.lAudio.playEvent(hxd.Res.sfx.active.active_pollo_loop, 2.5, null, null);
         loopAudio.holdWhile(() -> !this.destroyed == true, true, (null : Null<(hxd.snd.Channel) -> Void>));
@@ -97,8 +97,8 @@ class PolloPower extends Entity {
 
     public function onEnd(): Void {
         this.resetHero();
-        this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
-        this.pHero.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0);
+        this._level.fx.playAnimOld("fxChickenTransform", this.getFootX(), (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
+        this.pHero.setPosPixel(this.getFootX(), (this.cy + this.yr - 0.1) * 24.0);
         this._level.viewport.track(this.pHero, null);
         var skinInf: Data.Skin = this.pHero.getSkinInfo();
         this.pHero.heroHead.heroHasHead = skinInf.head;
@@ -204,7 +204,7 @@ class PolloPower extends Entity {
             flag = false;
         }
         if (flag) {
-            g.setPosPixel((g.cx + g.xr) * 24.0, (g.cy + g.yr - cast(this.baseInf.props.offsetY, Float)) * 24.0);
+            g.setPosPixel(g.getFootX(), (g.cy + g.yr - cast(this.baseInf.props.offsetY, Float)) * 24.0);
         } else {
             g.setPosPixel((g.cx + g.xr - this.dir * cast(this.baseInf.props.offsetX, Float)) * 24.0, (g.cy + g.yr - cast(this.baseInf.props.offsetY, Float)) * 24.0);
         }
@@ -215,7 +215,7 @@ class PolloPower extends Entity {
         var propsPower2: Float = Const.toFloat(propsPower);
         g.explosion(g, propsPower2, cast(this.baseInf.props.range, Float), cast(this.baseInf.props.bonus, Float), cast(this.baseInf.props.duration, Float) + cast(this.baseInf.props.duration2, Float) + 1.0);
     };
-        this._level.lAudio.playEventAt(this.newBombSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+        this._level.lAudio.playEventAt(this.newBombSound, this.getFootX(), this.getCenterY(), 0.75, null, null);
     }
 
     public function tryToJump(): Void {
@@ -276,7 +276,7 @@ class PolloPower extends Entity {
             if (this.bdy < 0.0) {
                 this.bdy = 0.0;
             }
-            this._level.lAudio.playEventAt(this.jumpSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.jumpSound, this.getFootX(), this.getCenterY(), null, null, null);
             this.dy = -cast(this.baseInf.props.bump, Float);
         }
     }
@@ -290,7 +290,7 @@ class PolloPower extends Entity {
             return;
         }
         this.tryToJump();
-        this.pHero.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0);
+        this.pHero.setPosPixel(this.getFootX(), (this.cy + this.yr - 0.1) * 24.0);
         this.pHero.bdx = 0.0;
         this.pHero.bdy = 0.0;
         var flag: Bool;
@@ -378,8 +378,8 @@ class PolloPower extends Entity {
         var frames: Float = this.pHero.cd.getF("imAChickenNow");
         pHero.setAffectS(5, frames / this.pHero.cd.baseFps);
         if (heroAtk.isSuccess() && a.isSuccess()) {
-            this._level.fx.chickenHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
-            this._level.lAudio.playEventAt(this.hitSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.fx.chickenHit(this.getFootX(), this.getCenterY(), this.dir);
+            this._level.lAudio.playEventAt(this.hitSound, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 

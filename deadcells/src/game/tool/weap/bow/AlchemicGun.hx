@@ -43,8 +43,7 @@ class AlchemicGun extends tool.weap.BaseBow {
 
     public override function get_shootY(): Float {
         if (this.owner.affects[0].length > 0) {
-            var owner2: en.Hero = this.owner;
-            return (owner2.cy + owner2.yr) * 24.0 - 24.0;
+            return this.owner.getFootY() - 24.0;
         }
         var owner3: en.Hero = this.owner;
         var ownerCellY: Float = owner3.cy + owner3.yr;
@@ -75,8 +74,8 @@ class AlchemicGun extends tool.weap.BaseBow {
             return;
         }
         super.playHitSfx(null, null);
-        this.owner._level.fx.brokenGlass((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5);
-        this.owner._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0 * cast(super.get_curSkillInf().props.range, Float), 9749053, 5404333);
+        this.owner._level.fx.brokenGlass(b.getFootX(), b.getCenterY());
+        this.owner._level.fx.deflagration(b.getFootX(), b.getCenterY(), 24.0 * cast(super.get_curSkillInf().props.range, Float), 9749053, 5404333);
         this.owner._level.fx.slimeExplosion((b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, 24.0, -b.dir, 5353062, 9520745);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         Bresenham.iterateDisc(b.cx, b.cy, Std.int(cast(super.get_curSkillInf().props.range, Float)), (x2, y) -> {
@@ -336,7 +335,7 @@ class AlchemicGun extends tool.weap.BaseBow {
 		b.onFixedUpdate = () -> {
 			b.bulletRotation += 0.2 * b.dir;
 			if (!b.cd.hasSetF("trail", 0.06 * b.cd.baseFps, false)) {
-				this.owner._level.fx.slimeTrail((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.dir, 6600567, 11491458);
+				this.owner._level.fx.slimeTrail(b.getFootX(), b.getCenterY(), b.dir, 6600567, 11491458);
 			}
 			for (off in 0...2) {
 				var level: pr.Level = b._level;

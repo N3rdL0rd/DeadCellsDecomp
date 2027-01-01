@@ -333,18 +333,18 @@ class Spinner extends en.Mob {
                                     value9 = hitArea.x;
                                 } else {
                                     var relativeTo2: Entity = hitArea.relativeTo;
-                                    value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value9 = relativeTo2.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var flag2: Bool;
-                                if (value9 >= (e2.cx + e2.xr) * 24.0 - e2.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value9 >= e2.getFootX() - e2.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value10: Float;
                                     if (hitArea.relativeTo == null) {
                                         value10 = hitArea.x;
                                     } else {
                                         var relativeTo3: Entity = hitArea.relativeTo;
-                                        value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                        value10 = relativeTo3.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    flag2 = value10 < (e2.cx + e2.xr) * 24.0 + e2.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag2 = value10 < e2.getFootX() + e2.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -356,13 +356,13 @@ class Spinner extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo4: Entity = hitArea.relativeTo;
-                                            value11 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value11 = relativeTo4.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var relativeTo5: Entity = hitArea.relativeTo;
-                                            value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + hitArea.y;
+                                            value11 = relativeTo5.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag3 = value11 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag3 = value11 >= e2.getCenterY() - e2.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag3 = false;
                                 }
@@ -373,13 +373,13 @@ class Spinner extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo6: Entity = hitArea.relativeTo;
-                                            value12 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value12 = relativeTo6.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var relativeTo7: Entity = hitArea.relativeTo;
-                                            value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + hitArea.y;
+                                            value12 = relativeTo7.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag = value12 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag = value12 < e2.getCenterY() + e2.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -389,18 +389,18 @@ class Spinner extends en.Mob {
                                     value13 = hitArea.x;
                                 } else {
                                     var relativeTo8: Entity = hitArea.relativeTo;
-                                    value13 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value13 = relativeTo8.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var flag4: Bool;
-                                if (value13 >= (e2.cx + e2.xr) * 24.0 - e2.radius - hitArea.widPx * 0.5) {
+                                if (value13 >= e2.getFootX() - e2.radius - hitArea.widPx * 0.5) {
                                     var value14: Float;
                                     if (hitArea.relativeTo == null) {
                                         value14 = hitArea.x;
                                     } else {
                                         var relativeTo9: Entity = hitArea.relativeTo;
-                                        value14 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                        value14 = relativeTo9.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    flag4 = value14 < (e2.cx + e2.xr) * 24.0 + e2.radius + hitArea.widPx * 0.5;
+                                    flag4 = value14 < e2.getFootX() + e2.radius + hitArea.widPx * 0.5;
                                 } else {
                                     flag4 = false;
                                 }
@@ -412,13 +412,13 @@ class Spinner extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo10: Entity = hitArea.relativeTo;
-                                            value15 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value15 = relativeTo10.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var relativeTo11: Entity = hitArea.relativeTo;
-                                            value15 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + hitArea.y;
+                                            value15 = relativeTo11.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag5 = value15 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - hitArea.heiPx * 0.5;
+                                    flag5 = value15 >= e2.getCenterY() - e2.hei * 0.5 - hitArea.heiPx * 0.5;
                                 } else {
                                     flag5 = false;
                                 }
@@ -429,13 +429,13 @@ class Spinner extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo12: Entity = hitArea.relativeTo;
-                                            value16 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value16 = relativeTo12.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var relativeTo13: Entity = hitArea.relativeTo;
-                                            value16 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + hitArea.y;
+                                            value16 = relativeTo13.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag = value16 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + hitArea.heiPx * 0.5;
+                                    flag = value16 < e2.getCenterY() + e2.hei * 0.5 + hitArea.heiPx * 0.5;
                                 } else {
                                     flag = false;
                                 }
@@ -447,7 +447,7 @@ class Spinner extends en.Mob {
                                     value17 = hitArea.x;
                                 } else {
                                     var relativeTo14: Entity = hitArea.relativeTo;
-                                    value17 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value17 = relativeTo14.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var value18: Float;
                                 if (hitArea.relativeTo == null) {
@@ -455,14 +455,14 @@ class Spinner extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo15: Entity = hitArea.relativeTo;
-                                        value18 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value18 = relativeTo15.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var relativeTo16: Entity = hitArea.relativeTo;
-                                        value18 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea.y;
+                                        value18 = relativeTo16.getCenterY() + hitArea.y;
                                     }
                                 }
-                                var eX: Float = (e2.cx + e2.xr) * 24.0;
-                                var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                var eX: Float = e2.getFootX();
+                                var eCenterY: Float = e2.getCenterY();
                                 flag = (value17 - eX) * (value17 - eX) + (value18 - eCenterY) * (value18 - eCenterY) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value21: Float;
@@ -470,18 +470,18 @@ class Spinner extends en.Mob {
                                     value21 = hitArea.x;
                                 } else {
                                     var relativeTo17: Entity = hitArea.relativeTo;
-                                    value21 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value21 = relativeTo17.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var flag6: Bool;
-                                if ((e2.cx + e2.xr) * 24.0 >= value21 - hitArea.widPx * 0.5 - e2.radius * 0.75) {
+                                if (e2.getFootX() >= value21 - hitArea.widPx * 0.5 - e2.radius * 0.75) {
                                     var value22: Float;
                                     if (hitArea.relativeTo == null) {
                                         value22 = hitArea.x;
                                     } else {
                                         var relativeTo18: Entity = hitArea.relativeTo;
-                                        value22 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                        value22 = relativeTo18.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    flag6 = (e2.cx + e2.xr) * 24.0 < value22 + hitArea.widPx * 0.5 + e2.radius * 0.75;
+                                    flag6 = e2.getFootX() < value22 + hitArea.widPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     flag6 = false;
                                 }
@@ -493,13 +493,13 @@ class Spinner extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo19: Entity = hitArea.relativeTo;
-                                            value23 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value23 = relativeTo19.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var relativeTo20: Entity = hitArea.relativeTo;
-                                            value23 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + hitArea.y;
+                                            value23 = relativeTo20.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag7 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value23 - hitArea.heiPx * 0.5 - e2.radius * 0.75;
+                                    flag7 = e2.getCenterY() >= value23 - hitArea.heiPx * 0.5 - e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
                                 }
@@ -510,13 +510,13 @@ class Spinner extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo21: Entity = hitArea.relativeTo;
-                                            value24 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value24 = relativeTo21.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var relativeTo22: Entity = hitArea.relativeTo;
-                                            value24 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + hitArea.y;
+                                            value24 = relativeTo22.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value24 + hitArea.heiPx * 0.5 + e2.radius * 0.75;
+                                    flag = e2.getCenterY() < value24 + hitArea.heiPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }

@@ -191,7 +191,7 @@ class LockedDoorButton extends en.Interactive {
         var i: tool.InventItem;
         if (!this.hasKey()) {
             i = tool.InventItem.fromItem(this.door.keyKind, null);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, this.getFootX(), this.getCenterY(), null, null, null);
             i = tool.InventItem.fromItem(this.door.keyKind, null);
             var langT: GetText = Lang.t;
             var rtNeutral2015: Bool = false;

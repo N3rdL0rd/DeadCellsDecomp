@@ -26,14 +26,14 @@ class EndCollectorPreSmash extends GameCinematic {
         m.fadeTo(1.0, 10.0, null);
         this.cm.create({
             collector.lookAt(this.hero);
-            pr.Game.ME.curLevel.viewport.goTo((collector.cx + collector.xr) * 24.0, (collector.cy + collector.yr) * 24.0 - collector.hei * 0.5, null);
+            pr.Game.ME.curLevel.viewport.goTo(collector.getFootX(), collector.getCenterY(), null);
             collector.spr.get_anim().play("lethalHit", null, null).onEnd(() -> this.cm.signal("anim"));
             end("anim");
             250;
             collector.say(Lang.t.get("Vous...", null), null, null, null);
             1500;
             this.closeAllSays();
-            this.walkUntil(this.hero, (collector.cx + collector.xr) * 24.0 + 24 * (this.hero.getFootX() > (collector.cx + collector.xr) * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
+            this.walkUntil(this.hero, collector.getFootX() + 24 * (this.hero.getFootX() > collector.getFootX() ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
             1500;
             reduceCollectorHei();
             collector.say(Lang.t.get("Qu'avez vous fait, misérable...", null), null, null, null);

@@ -10,9 +10,7 @@ class TimeDistorsion extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var owner2: Entity = this.owner;
-        var owner3: Entity = this.owner;
-        this.owner._level.fx.timeDistorsionStart((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 192.0, 3591558);
+        this.owner._level.fx.timeDistorsionStart(this.owner.getFootX(), this.owner.getCenterY(), 192.0, 3591558);
         this.tick();
         var item: tool.InventItem = this.item;
         super.setDurationS(cast(item.getItemData().props.duration, Float));
@@ -66,9 +64,7 @@ class TimeDistorsion extends Power {
 
     public override function onEnd(): Void {
         super.onEnd();
-        var owner2: Entity = this.owner;
-        var owner3: Entity = this.owner;
-        this.owner._level.fx.timeDistorsionEnd((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 192.0, 3591558);
+        this.owner._level.fx.timeDistorsionEnd(this.owner.getFootX(), this.owner.getCenterY(), 192.0, 3591558);
         Audio.ME.fadeTimeDistortEffect(0.0);
         for (e in this.owner._level.getEntities(en.Mob)) {
             e.removeAllAffects(24);

@@ -262,9 +262,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                             flag2 = true;
                         }
                         if (flag2) {
-                            var parent3: en.Mob = this.parent;
-                            var parent4: en.Mob = this.parent;
-                            this.parent._level.fx.lightningBolt((parent3.cx + parent3.xr) * 24.0, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 0.2, 3276031, 56774, null, null, null);
+                            this.parent._level.fx.lightningBolt(this.parent.getFootX(), this.parent.getCenterY(), e.getFootX(), e.getCenterY(), 0.2, 3276031, 56774, null, null, null);
                         }
                     }
                 }

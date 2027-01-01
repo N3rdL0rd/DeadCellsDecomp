@@ -177,11 +177,11 @@ class Ammo extends en.Loot {
             yOffSet = -e.hei * 0.25;
         }
         if (Std.is(e, en.Mob)) {
-            super.setPosPixel((e.cx + e.xr) * 24.0 - bDir * e.radius * (Math.random() * 0.2), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.radius * (0.2 + Math.random() * 0.3) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1) + yOffSet);
+            super.setPosPixel(e.getFootX() - bDir * e.radius * (Math.random() * 0.2), e.getCenterY() + e.radius * (0.2 + Math.random() * 0.3) * (e.getCenterY() < this.getCenterY() ? 1 : -1) + yOffSet);
         } else {
             var eCellX: Float = e.cx + e.xr;
             var value6: Float = Math.random() * 7.0;
-            super.setPosPixel(eCellX * 24.0 - bDir * (8.0 + value6), (this.cy + this.yr) * 24.0);
+            super.setPosPixel(eCellX * 24.0 - bDir * (8.0 + value6), this.getFootY());
         }
         var spr: HSprite = this.spr;
         var centerFactorX: Float = 0.7 + Math.random() * 0.15000000000000002;
@@ -190,7 +190,7 @@ class Ammo extends en.Loot {
         this.snappedEnt = e;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("snapMaintain", (cast Const.value0("AmmoAutoDrop")) * this.cd.baseFps, false);
-        this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
+        this.snapOff = { ox: this.getFootX() - e.getFootX(), oy: this.getFootY() - e.getFootY(), dir: e.dir };
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
         super.disableAllPhysics();
         super.cancelVelocities();
@@ -261,7 +261,7 @@ class Ammo extends en.Loot {
 
     public override function pickUp(h: en.Hero): Void {
         super.pickUp(h);
-        this._level.fx.pickUpAmmo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.pickUpAmmo(this.getFootX(), this.getCenterY());
         this.retrieve(h);
     }
 
@@ -366,9 +366,7 @@ class Ammo extends en.Loot {
             this.spr.alpha = 0.4;
         } else {
             if (this.snappedEnt != null) {
-                var snappedEnt4: Entity = this.snappedEnt;
-                var snappedEnt2: Entity = this.snappedEnt;
-                super.setPosPixel(((snappedEnt4.cx + snappedEnt4.xr) * 24.0 + this.snapOff.ox * this.snappedEnt.dir * this.snapOff.dir), ((snappedEnt2.cy + snappedEnt2.yr) * 24.0 + this.snapOff.oy) + ((this.snappedEnt.affects[8].length > 0 ? this.snappedEnt.hei * 0.35 : 0.0)));
+                super.setPosPixel((this.snappedEnt.getFootX() + this.snapOff.ox * this.snappedEnt.dir * this.snapOff.dir), (this.snappedEnt.getFootY() + this.snapOff.oy) + ((this.snappedEnt.affects[8].length > 0 ? this.snappedEnt.hei * 0.35 : 0.0)));
                 var movedEnt: Entity = this.snappedEnt;
                 var flag: Bool;
                 if (movedEnt.dx + movedEnt.bdx == 0.0) {

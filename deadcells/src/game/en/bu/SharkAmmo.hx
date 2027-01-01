@@ -75,11 +75,11 @@ class SharkAmmo extends en.loot.Ammo {
     public function snapEntity(e: Entity, bDir: Int): Void {
         var prct: Null<Float>;
         if (Std.is(e, en.Mob)) {
-            super.setPosPixel((e.cx + e.xr) * 24.0 - bDir * e.radius * (Math.random() * 0.2), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.radius * (0.2 + Math.random() * 0.3) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1));
+            super.setPosPixel(e.getFootX() - bDir * e.radius * (Math.random() * 0.2), e.getCenterY() + e.radius * (0.2 + Math.random() * 0.3) * (e.getCenterY() < this.getCenterY() ? 1 : -1));
         } else {
             var eCellX: Float = e.cx + e.xr;
             var value2: Float = Math.random() * 7.0;
-            super.setPosPixel(eCellX * 24.0 - bDir * (8.0 + value2), (this.cy + this.yr) * 24.0);
+            super.setPosPixel(eCellX * 24.0 - bDir * (8.0 + value2), this.getFootY());
         }
         this.spr.setCenterRatio(0.55, 0.5);
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
@@ -129,7 +129,7 @@ class SharkAmmo extends en.loot.Ammo {
             var item4: tool.InventItem = this.item;
             cd3.setF("snapMaintain", cast(item4.getItemData().props.duration, Float) * cd4.baseFps, false);
         }
-        this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
+        this.snapOff = { ox: this.getFootX() - e.getFootX(), oy: this.getFootY() - e.getFootY(), dir: e.dir };
         super.disableAllPhysics(this.hasEntityTouchChecks);
         super.cancelVelocities();
         this.hasSnapped = true;
@@ -163,13 +163,13 @@ class SharkAmmo extends en.loot.Ammo {
             flag = false;
         }
         if (flag) {
-            var dir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
             this.dir = dir;
             var ang: Float;
             if (e == null) {
                 ang = 0.0;
             } else {
-                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                ang = Math.atan2(e.getCenterY() - this.getCenterY(), e.getFootX() - this.getFootX());
             }
             this.baseAng = ang + Math.random() * 0.15 * (Std.random(2) * 2 - 1);
             this.ang = this.baseAng + (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
@@ -179,7 +179,7 @@ class SharkAmmo extends en.loot.Ammo {
 
     public override function stickInWall(b: en.Bullet): Void {
         super.stickInWall(b);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shark_hitfloor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shark_hitfloor, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

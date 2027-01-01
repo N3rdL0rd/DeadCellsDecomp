@@ -54,7 +54,7 @@ class Elevator extends en.Interactive {
         super.setPosPixel((x + w * 0.5) * 24.0, (y + h) * 24);
         this.cy--;
         this.yr = 1.0;
-        this.oldFootY = (this.cy + this.yr) * 24.0;
+        this.oldFootY = this.getFootY();
         var snappeds: Array<Entity> = ([] : Array<Entity>);
         snappeds[31] = cast null;
         this.snappeds = cast snappeds;
@@ -306,27 +306,27 @@ class Elevator extends en.Interactive {
     }
 
     public function isReady(): Bool {
-        return (this.cy + this.yr) * 24.0 == this.ty;
+        return this.getFootY() == this.ty;
     }
 
     public function isMoving(): Bool {
-        return (this.cy + this.yr) * 24.0 != this.ty;
+        return this.getFootY() != this.ty;
     }
 
     public function onArrival(aDir: Int): Void {
-        super.setPosPixel((this.cx + this.xr) * 24.0, this.ty);
+        super.setPosPixel(this.getFootX(), this.ty);
         this.cy--;
         this.yr = 1.0;
         this.dy = 0.0;
         this.mainShakeAmp = this.maxSpeed;
         this._level.fx.elevatorArrival(this);
-        this._level.lAudio.playEventAt(this.sfxElevatorStop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(this.sfxElevatorStop, this.getFootX(), this.getFootY(), null, null, null);
         var viewport: Viewport = this._level.viewport;
-        var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var dx: Float = this.getFootX() - viewport.x;
         var _abs54: Float = dx < 0.0 ? -dx : dx;
         var flag: Bool;
         if (((viewport.wid >> 1) + 100 : Float) >= _abs54) {
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            var dy: Float = this.getCenterY() - viewport.y;
             flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + 100 : Float);
         } else {
             flag = false;
@@ -349,7 +349,7 @@ class Elevator extends en.Interactive {
     public override function onStep(): Void {
         super.onStep();
         var flag: Bool;
-        if ((this.cy + this.yr) * 24.0 != this.ty) {
+        if (this.getFootY() != this.ty) {
             var value: Float = this.dy + this.bdy;
             flag = (value < 0.0 ? -value : value) >= 0.3;
         } else {
@@ -362,8 +362,8 @@ class Elevator extends en.Interactive {
         for (e in entities) {
             if (e != this && !e.destroyed && (Std.is(e, en.Mob) || Std.is(e, en.Hero) || Std.is(e, en.Active)) && !e.cd.has("elevatorHit")) {
                 var flag2: Bool;
-                if (!((e.cy + e.yr) * 24.0 < (this.cy + this.yr) * 24.0 + 10.0) && !((this.cy + this.yr) * 24.0 + 48.0 < (e.cy + e.yr) * 24.0)) {
-                    var dx: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                if (!(e.getFootY() < this.getFootY() + 10.0) && !(this.getFootY() + 48.0 < e.getFootY())) {
+                    var dx: Float = e.getFootX() - this.getFootX();
                     flag2 = (dx < 0.0 ? -dx : dx) >= (this.cWid * 0.5 + 0.35) * 24.0;
                 } else {
                     flag2 = true;
@@ -395,7 +395,7 @@ class Elevator extends en.Interactive {
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                     var rand: Float = dir * (0.4 + Math.random() * 0.09999999999999998);
                     e.bump(rand, 0.0, null);
                     if (e.life <= 0) {
@@ -413,7 +413,7 @@ class Elevator extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-	var oldY:Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+	var oldY:Float = (this.spr != null ? this.spr.y : this.getFootY());
 	super.postUpdate();
 	var viewport:Viewport = this._level.viewport;
 	var bounds:h2d.col.Bounds = this.chainsCullingBound;
@@ -429,7 +429,7 @@ class Elevator extends en.Interactive {
 		    && !(yMin + (bounds.yMax - yMin) < viewport.y - (viewport.hei >> 1) - 10.0);
 	}
 	this.set_chainsIsVisible(visible);
-	if ((this.cy + this.yr) * 24.0 != this.ty) {
+	if (this.getFootY() != this.ty) {
 		var value:Float = (this.dy + this.bdy) / 0.3;
 		var fastFactor:Float = (value < 0.0 ? -value : value);
 		var spr:HSprite = this.spr;
@@ -440,7 +440,7 @@ class Elevator extends en.Interactive {
 		spr.rotation = 0.0;
 	}
 	if (this.chainsIsVisible) {
-		chainOffset = chainOffset + ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - oldY);
+		chainOffset = chainOffset + ((this.spr != null ? this.spr.y : this.getFootY()) - oldY);
 		while (chainOffset > 24.0) {
 			chainOffset -= 24.0;
 		}
@@ -453,8 +453,8 @@ class Elevator extends en.Interactive {
 		mainChainsRight.y = chainOffset + (this.offSetRight - 1) * 24;
 		var bgChains:HSpriteBatch = this.bgChains;
 		bgChains.y = -chainOffset;
-		if ((this.cy + this.yr) * 24.0 != this.ty) {
-			if ((this.cy + this.yr) * 24.0 < this.ty) {
+		if (this.getFootY() != this.ty) {
+			if (this.getFootY() < this.ty) {
 				this.mainShakeAmp = 0.9;
 			} else {
 				this.mainShakeAmp = 0.5;
@@ -488,7 +488,7 @@ class Elevator extends en.Interactive {
 			e = eNext2;
 		}
 		var i2:Int = 0;
-		var shakeSpd:Int = ((this.cy + this.yr) * 24.0 != this.ty ? 3 : 1);
+		var shakeSpd:Int = (this.getFootY() != this.ty ? 3 : 1);
 		e = this.bgChains.first;
 		while (e != null) {
 			var eNext3:h2d.SpriteBatch.BatchElement = e.next;
@@ -505,7 +505,7 @@ class Elevator extends en.Interactive {
 		this.bgShakeAmp *= Math.pow(0.97, super.get_tmod());
 		this.mainShakeAmp *= Math.pow(0.96, super.get_tmod());
 	}
-	if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd.hasSetS("fx", 0.03, false)) {
+	if (this.getFootY() != this.ty && !this.cd.hasSetS("fx", 0.03, false)) {
 		this._level.fx.elevator(this);
 	}
 }
@@ -523,17 +523,17 @@ class Elevator extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        this.oldFootY = (this.cy + this.yr) * 24.0;
+        this.oldFootY = this.getFootY();
         var i: Int = 0;
         var cx: Int;
-        if ((this.cy + this.yr) * 24.0 != this.ty) {
+        if (this.getFootY() != this.ty) {
             for (e in this._level.entities) {
                 if (!Std.is(e, en.Hero) && !Std.is(e, en.Active) && !Std.is(e, en.Mob) && !Std.is(e, en.inter.ItemDrop) && !Std.is(e, en.Loot) || Std.is(e, en.mob.S_LilStaphy)) {
                     continue;
                 }
                 var inRange: Bool;
                 if (e.cx >= this.cx - this.cWid * 0.5 && e.cx < this.cx + this.cWid * 0.5) {
-                    var dy: Float = (e.cy + e.yr) * 24.0 - (this.cy + this.yr) * 24.0;
+                    var dy: Float = e.getFootY() - this.getFootY();
                     inRange = (dy < 0.0 ? -dy : dy) <= 2.0;
                 } else {
                     inRange = false;
@@ -552,21 +552,21 @@ class Elevator extends en.Interactive {
         for (j in i...this.snappeds.length) {
             this.snappeds[j] = null;
         }
-        if ((this.cy + this.yr) * 24.0 != this.ty) {
+        if (this.getFootY() != this.ty) {
             var s: Float = this.acceleration * this.speed;
-            var d: Int = (this.ty > (this.cy + this.yr) * 24.0 ? 1 : -1);
-            if (this.moveDir == 1 && (this.cy + this.yr) * 24.0 > this.ty - 10.0 || this.moveDir == -1 && (this.cy + this.yr) * 24.0 < this.ty + 10.0) {
+            var d: Int = (this.ty > this.getFootY() ? 1 : -1);
+            if (this.moveDir == 1 && this.getFootY() > this.ty - 10.0 || this.moveDir == -1 && this.getFootY() < this.ty + 10.0) {
                 this.onArrival(d);
             } else {
                 this.dy += d * s;
                 this.frict = 0.98;
             }
-            if (this.dy > 0.0 && (this.cy + this.yr) * 24.0 >= (this.yBottom + 1) * 24) {
+            if (this.dy > 0.0 && this.getFootY() >= (this.yBottom + 1) * 24) {
                 this.cy = this.yBottom;
                 this.yr = 1.0;
                 this.dy = 0.0;
             }
-            if (this.dy < 0.0 && (this.cy + this.yr) * 24.0 <= (this.yTop + 1) * 24) {
+            if (this.dy < 0.0 && this.getFootY() <= (this.yTop + 1) * 24) {
                 this.cy = this.yTop;
                 this.yr = 1.0;
                 this.dy = 0.0;

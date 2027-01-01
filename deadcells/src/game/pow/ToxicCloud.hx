@@ -24,9 +24,7 @@ class ToxicCloud extends Power {
         super.onEnd();
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_poisongas, null, null, null);
         FlashLight.create(this.owner._level, this.owner.get_shootX(), this.owner.get_shootY(), 8435783, 168.0, cast 1, 1.5, null);
-        var owner3: Entity = this.owner;
-        var owner2: Entity = this.owner;
-        this.owner._level.fx.radiusExplosion((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 72.0, 10803749);
+        this.owner._level.fx.radiusExplosion(this.owner.getFootX(), this.owner.getCenterY(), 72.0, 10803749);
         if (this.item == null) {
             itemData = null;
         } else {

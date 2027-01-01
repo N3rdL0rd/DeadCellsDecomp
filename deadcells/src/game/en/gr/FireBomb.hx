@@ -29,7 +29,7 @@ class FireBomb extends en.gr.GrenadeSkill {
     public override function postUpdate(): Void {
         super.postUpdate();
         var fx2: Fx = this._level.fx;
-        fx2.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
+        fx2.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             var cd2: tool.Cooldown = this.cd;
@@ -132,14 +132,14 @@ class FireBomb extends en.gr.GrenadeSkill {
             }
         }
         var fx2: Fx = this._level.fx;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var item11: tool.InventItem = this.item;
         fx2.fireNova(xPx, centerY, 24.0 * (cast(item11.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float)));
         this._level.fx.flashMask(16291847, 0.2, 0.1);
         var level3: pr.Level = this._level;
-        var xPx2: Float = (this.cx + this.xr) * 24.0;
-        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = this.getFootX();
+        var centerY2: Float = this.getCenterY();
         var item12: tool.InventItem = this.item;
         FlashLight.create(level3, xPx2, centerY2, 16711680, 24.0 * (cast(item12.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float)), 0.8, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);

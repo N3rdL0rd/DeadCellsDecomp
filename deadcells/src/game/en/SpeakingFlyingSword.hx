@@ -60,9 +60,9 @@ class SpeakingFlyingSword extends Entity {
         var targetY: Int = this.cy * 24;
         var cxOffset: Int = 72;
         var startX: Int = (this.dir < 0 ? targetX - cxOffset : targetX + cxOffset);
-        super.setPosPixel(startX, (this.cy + this.yr) * 24.0 + 24.0);
+        super.setPosPixel(startX, this.getFootY() + 24.0);
         this.cachedPositionX = startX;
-        this.cachedPositionY = (this.cy + this.yr) * 24.0 + 24.0;
+        this.cachedPositionY = this.getFootY() + 24.0;
         this.anchorPositionX = targetX;
         var _tween: Tween = this.tw.createMs(this.cachedPositionX, targetX, TType.TLinear, 500.0);
         this.tw.createMs(this.cachedPositionY, targetY, TType.TLinear, 500.0);
@@ -80,7 +80,7 @@ class SpeakingFlyingSword extends Entity {
             super.setPosPixel(this.cachedPositionX, this.cachedPositionY);
         } else {
             if (this.idleState) {
-                super.setPosPixel(this.anchorPositionX + Math.cos(pr.Game.ME.ftime * 0.04) * 8.0, (this.cy + this.yr) * 24.0);
+                super.setPosPixel(this.anchorPositionX + Math.cos(pr.Game.ME.ftime * 0.04) * 8.0, this.getFootY());
             }
         }
     }

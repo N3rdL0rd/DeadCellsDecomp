@@ -520,7 +520,7 @@ class SwitchBossRune extends en.Interactive {
         this.needToDropStick = true;
         this.needToDropValidate = false;
         this._level.viewport.tweenZoom(1.25, 200.0);
-        this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 100.0);
+        this._level.viewport.showFocus(this.getFootX(), this.getFootY() - 100.0);
         HUD.ME.hide(null);
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
@@ -834,11 +834,11 @@ class SwitchBossRune extends en.Interactive {
             summary4.y = value - 120.0 * Main.ME.pixelScale;
         }
         var mask: HSprite = this.mask;
-        mask.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        mask.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 65.0;
+        mask.x = (this.spr != null ? this.spr.x : this.getFootX());
+        mask.y = (this.spr != null ? this.spr.y : this.getFootY()) - 65.0;
         var cellsContainer: h2d.Object = this.cellsContainer;
-        cellsContainer.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        cellsContainer.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 66.0;
+        cellsContainer.x = (this.spr != null ? this.spr.x : this.getFootX());
+        cellsContainer.y = (this.spr != null ? this.spr.y : this.getFootY()) - 66.0;
         var i: Int = 0;
         for (c in this.cells) {
             var cRoot: h2d.Layers = c.root;

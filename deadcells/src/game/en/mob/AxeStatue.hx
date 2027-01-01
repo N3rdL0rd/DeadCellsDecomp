@@ -149,15 +149,15 @@ class AxeStatue extends en.Mob {
             this.hideSpr.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(this.hideSpr, "MainProps");
             var hideSpr: HSprite = this.hideSpr;
-            hideSpr.x = (this.cx + this.xr) * 24.0;
-            hideSpr.y = (this.cy + this.yr) * 24.0;
+            hideSpr.x = this.getFootX();
+            hideSpr.y = this.getFootY();
         }
     }
 
     public override function onDie(): Void {
         super.onDie();
         if (this.lastAtkData != null) {
-            this._level.fx.axeStatueDeath(this.lastAtkData.getHitX(), this.lastAtkData.getHitY(), this.radius * 2.0, this.hei, this.lastAtkData.dirSourceToTarget(), (this.cy + this.yr) * 24.0);
+            this._level.fx.axeStatueDeath(this.lastAtkData.getHitX(), this.lastAtkData.getHitY(), this.radius * 2.0, this.hei, this.lastAtkData.dirSourceToTarget(), this.getFootY());
         }
         this._level.viewport.shakeS(1.2, 1.2, 0.5);
         if (this.antichamber != null) {
@@ -212,7 +212,7 @@ class AxeStatue extends en.Mob {
     };
         stomp.dynOnExecute = function(_arg): Void { stomp.playReleaseSfx(null, null); };
         stomp.dynOnChargeComplete = () -> {
-        var stompCenterX: Float = (this.cx + this.xr) * 24.0 - stompOffset * 24.0 * this.dir;
+        var stompCenterX: Float = this.getFootX() - stompOffset * 24.0 * this.dir;
         var stompRadius: Float = (inf.radius + 2.0) * 24.0;
         this._level.fx.axeStatueStomp(stompCenterX, (this.cy + 1) * 24, stompRadius, 8945266);
         this._level.viewport.shakeS(0.0, 1.0, 0.5);
@@ -223,7 +223,7 @@ class AxeStatue extends en.Mob {
         a.addTag(7);
         tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
-            e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
+            e.bump((e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
             e.setAffectS(8, cast(inf.props.duration, Float));
         }
         return;
@@ -232,7 +232,7 @@ class AxeStatue extends en.Mob {
         stomp.dynOnTouchOtherMobs = (e) -> {
         var mob: en.mob.AxeStatue = Std.downcast(e, en.mob.AxeStatue);
         if (mob == null) {
-            e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
+            e.bump((e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
             var propsDuration: Float = cast(inf.props.duration, Float);
             e.setAffectS(8, propsDuration);
         }
@@ -245,7 +245,7 @@ class AxeStatue extends en.Mob {
         slash.dynOnChargeStart = () -> {
         this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).play("loadAtkB", 99999, true);
         slash.playChargeSfx(null, null);
-        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 2.8, (this.cy + this.yr) * 24.0 - 72.0, inf2.charge, 10862801);
+        this._level.fx.chargeStarFree(this.getFootX() - this.dir * 24 * 2.8, this.getFootY() - 72.0, inf2.charge, 10862801);
         return;
     };
         slash.dynOnAttackAnim = () -> {
@@ -259,7 +259,7 @@ class AxeStatue extends en.Mob {
     };
         slash.dynOnChargeComplete = () -> {
         slash.playReleaseSfx(null, null);
-        this._level.fx.playEnmAnim("FxStatueAtkB/fxStatueAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 7.0, this.dir, cast 1, 1.25 * slash.getCastSpeed(), true, 0.8);
+        this._level.fx.playEnmAnim("FxStatueAtkB/fxStatueAtkB", this.getFootX(), this.getFootY() + 7.0, this.dir, cast 1, 1.25 * slash.getCastSpeed(), true, 0.8);
         return;
     };
         slash.dynOnTouchEntity = (inf) -> {
@@ -273,7 +273,7 @@ class AxeStatue extends en.Mob {
         a.addTag(22);
         tool.atk.AttackUtils.hit(a, inf);
         if (a.isSuccess()) {
-            inf.bump((inf == null ? this.dir : ((this.cx + this.xr) * 24.0 > (inf.cx + inf.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.bump, Float), 0.0, null);
+            inf.bump((inf == null ? this.dir : (this.getFootX() > inf.getFootX() ? -1 : 1)) * cast(inf2.props.bump, Float), 0.0, null);
             inf.cd.setF("slashHit" + this.__uid, 0.5 * inf.cd.baseFps, false);
         }
         return;
@@ -282,7 +282,7 @@ class AxeStatue extends en.Mob {
 
     public override function playDamageSounds(a: tool.atk.AttackData): Void {
         if (this.life <= 0) {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_die, this.getFootX(), this.getCenterY(), null, null, null);
         } else {
             var dotCd: Float = 0.25;
             var enumIndex: Int = Type.enumIndex(a.dmgType);
@@ -310,7 +310,7 @@ class AxeStatue extends en.Mob {
                     snd = hxd.Res.sfx.enm.enm_zmb_dmg;
             }
             if (snd != null) {
-                this._level.lAudio.playEventAt(snd, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+                this._level.lAudio.playEventAt(snd, this.getFootX(), this.getCenterY(), 0.75, null, null);
             }
         }
     }
@@ -327,7 +327,7 @@ class AxeStatue extends en.Mob {
                 var aTarget2: Entity = this.aTarget;
                 var dir: Int;
                 dir = this.dir;
-                var dir3: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (aTarget2 == null ? this.dir : (aTarget2.getFootX() < this.getFootX() ? -1 : 1));
                 flag = dir == dir3;
             } else {
                 flag = false;
@@ -369,7 +369,7 @@ class AxeStatue extends en.Mob {
         }
         this.isRevealed = true;
         this._level.cm.create({
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_wake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_wake, this.getFootX(), this.getFootY(), null, null, null);
             this.changeStatueGlowColor(cast(this.infos.glowInnerColor, Int), cast(this.infos.glowOuterColor, Int));
             this._level.viewport.shakeS(1.2, 1.2, 2.0);
             @:step {
@@ -378,9 +378,9 @@ class AxeStatue extends en.Mob {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
                 var value2: Float = this.radius / 2.0;
-                fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+                fx2.lightningBolt(cellX * 24.0, ceilY, this.getFootX() + Math.random() * value2 * (Std.random(2) * 2 - 1), this.getFootY() - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             };
-            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50);
+            this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), 50);
             400;
             @:step {
                 var fx2: Fx = this._level.fx;
@@ -388,9 +388,9 @@ class AxeStatue extends en.Mob {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
                 var value2: Float = this.radius / 2.0;
-                fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+                fx2.lightningBolt(cellX * 24.0, ceilY, this.getFootX() + Math.random() * value2 * (Std.random(2) * 2 - 1), this.getFootY() - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             };
-            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50);
+            this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), 50);
             400;
             @:step {
                 var fx2: Fx = this._level.fx;
@@ -398,11 +398,11 @@ class AxeStatue extends en.Mob {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
                 var value2: Float = this.radius / 2.0;
-                fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+                fx2.lightningBolt(cellX * 24.0, ceilY, this.getFootX() + Math.random() * value2 * (Std.random(2) * 2 - 1), this.getFootY() - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             };
-            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50);
+            this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), 50);
             400;
-            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 200);
+            this._level.fx.statueExplosion(this.getFootX(), this.getCenterY(), 10197915, 14671839, this.radius * 2.0, this.hei, this.getFootY(), 200);
             this.tw.createMs(this.hideSpr.alpha, 0.0, 400.0);
             200;
             this.hidden = false;
@@ -434,7 +434,7 @@ class AxeStatue extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cd.has("rising") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd.getRatio("rising"), null);
+            this._level.fx.riseFromGround(this.getFootX(), this.getFootY(), this.cd.getRatio("rising"), null);
         }
         if (!super.aiLocked() && !super.hasSkillCharging() && (this.spr.groupName == "atk" || this.spr.groupName == "hit" || this.spr.groupName == "atkLoad")) {
             this.spr.get_anim().stopWithStateAnims();

@@ -82,7 +82,7 @@ class MachetePistol extends tool.Weapon {
             (cast e : en.Mob).onBodyPartCreated = function(bodyParts: Array<en.BodyPart>) {
                 for (parts in bodyParts) {
                     var owner = this.owner;
-                    parts.dx = (e == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(this.itemInf.props.distance, Float) * (0.07 + Math.random() * 0.07999999999999999);
+                    parts.dx = (e == null ? owner.dir : (owner.getFootX() > e.getFootX() ? -1 : 1)) * cast(this.itemInf.props.distance, Float) * (0.07 + Math.random() * 0.07999999999999999);
                 }
             };
         }

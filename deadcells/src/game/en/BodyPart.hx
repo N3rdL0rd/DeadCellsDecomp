@@ -44,8 +44,8 @@ class BodyPart extends Entity {
                 var e: en.BodyPart = null;
                 if (Std.is(from, en.mob.boss.Behemoth)) {
                     var level2: pr.Level = from._level;
-                    var xf: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 72.0, false) * from.dir;
-                    var yf: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, 12.0);
+                    var xf: Float = from.getFootX() + rnd(0.0, 72.0, false) * from.dir;
+                    var yf: Float = from.getFootY() - 5.0 - rnd(0.0, 12.0);
                     var front2: Null<Bool> = front;
                     var haveBlood2: Null<Bool> = haveBlood;
                     if (haveBlood == null) {
@@ -58,8 +58,8 @@ class BodyPart extends Entity {
                     e.init();
                 } else {
                     var level3: pr.Level = from._level;
-                    var xf: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 6.0, true);
-                    var yf: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, from.hei);
+                    var xf: Float = from.getFootX() + rnd(0.0, 6.0, true);
+                    var yf: Float = from.getFootY() - 5.0 - rnd(0.0, from.hei);
                     var front3: Null<Bool> = front;
                     var haveBlood3: Null<Bool> = haveBlood;
                     if (haveBlood == null) {
@@ -210,8 +210,8 @@ class BodyPart extends Entity {
         super.onCooldownEnd(k, idx);
         if (k == en.BodyPart.cadaverExp) {
             var inf = Data.affix.byId.get("DeathExplosion");
-            this._level.fx.cadaverExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, 5846119);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.death_impact1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
+            this._level.fx.cadaverExplosion(this.getFootX(), this.getCenterY(), cast(inf.props.radius, Float) * 24.0, 5846119);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.death_impact1, this.getFootX(), this.getCenterY(), 0.25, null, null);
             for (e in this._level.teamMob.members) {
                 var flag: Bool;
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
@@ -262,8 +262,8 @@ class BodyPart extends Entity {
                         flag2 = super.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var cx: Int;
-                        cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var yPx: Float = (this.cy + this.yr) * 24.0;
+                        cx = Std.int(this.getFootX() / 24.0);
+                        var yPx: Float = this.getFootY();
                         var n3: Int = Std.int((yPx - this.hei * 0.5) / 24.0);
                         var eCx6: Float = e.cx;
                         var n4: Int = Std.int((eCx6 + e.xr) * 24.0 / 24.0);
@@ -558,9 +558,9 @@ class BodyPart extends Entity {
         super.postUpdate();
         var r: Float = this._level.accu * 0.5;
         var lastSprX2: Float = this.lastSprX;
-        this.be.x = Math.round(lastSprX2 + r * ((this.cx + this.xr) * 24.0 - lastSprX2));
+        this.be.x = Math.round(lastSprX2 + r * (this.getFootX() - lastSprX2));
         var lastSprY2: Float = this.lastSprY;
-        this.be.y = Math.round(lastSprY2 + r * ((this.cy + this.yr) * 24.0 - lastSprY2));
+        this.be.y = Math.round(lastSprY2 + r * (this.getFootY() - lastSprY2));
         this.be.scaleX = this.sprScaleX * this.dir;
         this.be.scaleY = this.sprScaleY;
         var be2: HSpriteBE = this.be;
@@ -690,10 +690,10 @@ class BodyPart extends Entity {
         }
         if (!this.cd.has("push")) {
             for (e in this._level.getEntities(en.Hero)) {
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var yPx: Float = (this.cy + this.yr) * 24.0;
-                var eX: Float = (e.cx + e.xr) * 24.0;
-                var eY: Float = (e.cy + e.yr) * 24.0;
+                var xPx: Float = this.getFootX();
+                var yPx: Float = this.getFootY();
+                var eX: Float = e.getFootX();
+                var eY: Float = e.getFootY();
                 var canBounce: Bool;
                 if (Math.sqrt((xPx - eX) * (xPx - eX) + (yPx - eY) * (yPx - eY)) <= 16.0) {
                     var knockCooldown = this.cd;

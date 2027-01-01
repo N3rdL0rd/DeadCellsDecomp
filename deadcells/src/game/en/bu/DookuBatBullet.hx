@@ -154,8 +154,8 @@ class DookuBatBullet extends en.Bullet {
             return;
         }
         var sprite: HSpriteBE = this.sprite;
-        sprite.x = (this.cx + this.xr) * 24.0;
-        sprite.y = (this.cy + this.yr) * 24.0;
+        sprite.x = this.getFootX();
+        sprite.y = this.getFootY();
         var point: h2d.col.Point = new h2d.col.Point(this.cleanDx, this.cleanDy);
         point.normalize();
         var wave: Float = -1.0 * Math.sin(this.theta * this.waveFrequency) * this.amplitude;

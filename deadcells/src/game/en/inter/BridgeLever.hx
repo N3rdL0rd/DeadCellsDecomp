@@ -123,7 +123,7 @@ class BridgeLever extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         this.getUser().story.counters.set("activatedGardenBridge", 1);
         gc.cm.create({
-            gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 30.0, this.dir, (null : (Void -> Void)));
+            gc.heroWalkUntil(by, this.getFootX() - 30.0, this.dir, (null : (Void -> Void)));
             end;
             by.lookAt(this);
             by.spr.get_anim().play("activationLevier", null, null);
@@ -136,9 +136,7 @@ class BridgeLever extends en.Interactive {
             };
             3000;
             @:step {
-                var arg0Bridge: en.inter.PurpleBridge = this.bridge;
-                var arg0Bridge2: en.inter.PurpleBridge = this.bridge;
-                this._level.viewport.goTo((arg0Bridge.cx + arg0Bridge.xr) * 24.0 + this.bridge.dir * 6 * 24, (arg0Bridge2.cy + arg0Bridge2.yr) * 24.0 - arg0Bridge2.hei * 0.5 - 48.0, null);
+                this._level.viewport.goTo(this.bridge.getFootX() + this.bridge.dir * 6 * 24, this.bridge.getCenterY() - 48.0, null);
             };
             this._level.viewport.tweenZoom(0.7, 500.0);
             @:step {

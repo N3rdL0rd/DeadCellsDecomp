@@ -65,7 +65,7 @@ class MultiKickBoots extends tool.Weapon {
                 value6 = area.x;
             } else {
                 var relativeTo2: Entity = area.relativeTo;
-                value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                value6 = relativeTo2.getFootX() + area.x * area.relativeTo.dir;
             }
             var area2: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             var value7: Float;
@@ -74,10 +74,10 @@ class MultiKickBoots extends tool.Weapon {
             } else {
                 if (area2.relativeTo.affects[0].length > 0) {
                     var relativeTo3: Entity = area2.relativeTo;
-                    value7 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
+                    value7 = relativeTo3.getFootY() - area2.relativeTo.hei * 0.5 + area2.y;
                 } else {
                     var relativeTo4: Entity = area2.relativeTo;
-                    value7 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + area2.y;
+                    value7 = relativeTo4.getCenterY() + area2.y;
                 }
             }
             fx2.kickShockWave(value6, value7, ((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0 * 24.0 * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
@@ -95,7 +95,7 @@ class MultiKickBoots extends tool.Weapon {
                     e2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                     var owner5: en.Hero = this.owner;
                     var bump2: Float = cast(bump, Float);
-                    var dir: Int = (e2 == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e2 == null ? owner5.dir : (owner5.getFootX() > e2.getFootX() ? -1 : 1));
                     var value8: Float = bump2 * dir * e2.getDiminishingFactor(42, 5, 40, null);
                     e2.bump(value8, 0.0, null);
                 }
@@ -113,10 +113,10 @@ class MultiKickBoots extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (!super.isLastCycle()) {
             var owner2: en.Hero = this.owner;
-            e.bump((cast(bump, Float) * ((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * e.getDiminishingFactor(42, 5, 40, null)), (bump != (cast 0) ? -0.15 : 0.0), null);
+            e.bump((cast(bump, Float) * ((e == null ? owner2.dir : (owner2.getFootX() > e.getFootX() ? -1 : 1))) * e.getDiminishingFactor(42, 5, 40, null)), (bump != (cast 0) ? -0.15 : 0.0), null);
         } else {
             if (atk.hasAffix("SuperBump")) {
-                e.bump(((cast(bump, Float) * cast(Data.affix.byId.get("SuperBump").props.multiplier, Float)) * ({ var owner3: en.Hero = this.owner; (e == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)); }) * e.getDiminishingFactor(42, 5, 40, null)), ((bump != (cast 0) ? -0.15 : 0.0) * cast(Data.affix.byId.get("SuperBump").props.radius, Float)), null);
+                e.bump(((cast(bump, Float) * cast(Data.affix.byId.get("SuperBump").props.multiplier, Float)) * ({ var owner3: en.Hero = this.owner; (e == null ? owner3.dir : (owner3.getFootX() > e.getFootX() ? -1 : 1)); }) * e.getDiminishingFactor(42, 5, 40, null)), ((bump != (cast 0) ? -0.15 : 0.0) * cast(Data.affix.byId.get("SuperBump").props.radius, Float)), null);
             }
         }
         if (atk.isSuccess() && super.get_curSkillInf().props.duration != null) {

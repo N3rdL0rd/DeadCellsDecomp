@@ -43,7 +43,7 @@ class RootTrap extends en.Active {
     }
 
     public function remove(): Void {
-        this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 7838143, 3362668, 0.5);
+        this._level.fx.solidExplosion(this.getFootX(), this.getFootY(), 7838143, 3362668, 0.5);
         super.triggerOnDestroyAffixes();
         super.destroy();
     }
@@ -156,7 +156,7 @@ class RootTrap extends en.Active {
                         spr.set(null, "rootTrapClosed");
                         var level2: pr.Level = this._level;
                         var fx2: Fx = level2.fx;
-                        fx2.rootTrapClosed((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 8032689);
+                        fx2.rootTrapClosed(this.getFootX(), this.getFootY(), 8032689);
                         super.colorBlink(16777215, cast 1, 0.2);
                         var victim7: en.Mob = this.victim;
                         victim7.dx *= 0.5;
@@ -217,7 +217,7 @@ class RootTrap extends en.Active {
                         cd3.setF("alive", value5 * cd2.baseFps, false);
 
                         var lAudio: LevelAudio = this._level.lAudio;
-                        lAudio.playEventAt(hxd.Res.sfx.active.active_trap_root, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                        lAudio.playEventAt(hxd.Res.sfx.active.active_trap_root, this.getFootX(), this.getFootY(), null, null, null);
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, 1);
                         tool.atk.AttackUtils.hit(a, this.victim);
                         break;
@@ -341,14 +341,11 @@ class RootTrap extends en.Active {
             }
             var victim11: en.Mob = this.victim;
             victim11.bdx *= 0.4;
-            var victim12: en.Mob = this.victim;
-            var dx: Float = (this.cx + this.xr) * 24.0 - (victim12.cx + victim12.xr) * 24.0;
+            var dx: Float = this.getFootX() - this.victim.getFootX();
             if ((dx < 0.0 ? -dx : dx) >= 2.0) {
-                var victim13: en.Mob = this.victim;
-                var victim2: en.Mob = this.victim;
-                var dx: Float = (this.cx + this.xr) * 24.0 - (victim2.cx + victim2.xr) * 24.0;
+                var dx: Float = this.getFootX() - this.victim.getFootX();
                 var victim3: en.Mob = this.victim;
-                victim3.dx += ((this.cx + this.xr) * 24.0 < (victim13.cx + victim13.xr) * 24.0 ? -1 : 1) * (dx < 0.0 ? -dx : dx) / 24.0 * 0.4;
+                victim3.dx += (this.getFootX() < this.victim.getFootX() ? -1 : 1) * (dx < 0.0 ? -dx : dx) / 24.0 * 0.4;
             }
         }
     }

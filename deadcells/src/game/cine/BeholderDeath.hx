@@ -163,10 +163,8 @@ class BeholderDeath extends GameCinematic {
         while (i < 50) {
             i++;
             var level2: pr.Level = this.b._level;
-            var b4: en.mob.boss.Beholder = this.b;
-            var bX: Float = (b4.cx + b4.xr) * 24.0;
-            var b2: en.mob.boss.Beholder = this.b;
-            var bCenterY: Float = (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5;
+            var bX: Float = this.b.getFootX();
+            var bCenterY: Float = this.b.getCenterY();
             var affixes = this.b.receivedAffixes;
             var flesh1: Null<Int> = this.b.infos.flesh1;
             var bp: en.BodyPart = new en.BodyPart(level2, bX, bCenterY, cast affixes, cast([flesh1, this.b.infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);

@@ -360,7 +360,7 @@ class FloatingPlatform extends en.Interactive {
             }
             var flag: Bool;
             if (e.cx >= this.get_leftX() && e.cx < this.get_rightX()) {
-                var value: Float = (e.cy + e.yr) * 24.0 - this.get_rFootY();
+                var value: Float = e.getFootY() - this.get_rFootY();
                 flag = (value < 0.0 ? -value : value) <= 2.0;
             } else {
                 flag = false;

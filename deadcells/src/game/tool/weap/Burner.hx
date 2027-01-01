@@ -36,13 +36,9 @@ class Burner extends tool.Weapon {
             }
         }
         if ((super.get_cycle() : Int) % 2 != 0) {
-            var owner3: en.Hero = this.owner;
-            var owner4: en.Hero = this.owner;
-            this.owner._level.fx.fireEmber((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 50, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5 - 10.0, this.owner.dir, 25.0, 40.0);
+            this.owner._level.fx.fireEmber(this.owner.getFootX() + this.owner.dir * 50, this.owner.getCenterY() - 10.0, this.owner.dir, 25.0, 40.0);
         } else {
-            var owner5: en.Hero = this.owner;
-            var owner6: en.Hero = this.owner;
-            this.owner._level.fx.fireEmber((owner5.cx + owner5.xr) * 24.0 + this.owner.dir * 50, (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5 - 10.0, this.owner.dir, 15.0, 12.0);
+            this.owner._level.fx.fireEmber(this.owner.getFootX() + this.owner.dir * 50, this.owner.getCenterY() - 10.0, this.owner.dir, 15.0, 12.0);
         }
         var item: tool.InventItem = this.item;
         var inf: Data.Item = item.getItemData();

@@ -230,10 +230,10 @@ class PetMob extends en.Mob {
             if (parent3 == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var parentX: Float = (parent3.cx + parent3.xr) * 24.0;
-                var parentCenterY: Float = (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
+                var parentX: Float = parent3.getFootX();
+                var parentCenterY: Float = parent3.getCenterY();
                 dist = Math.sqrt((xPx - parentX) * (xPx - parentX) + (centerY - parentCenterY) * (centerY - parentCenterY));
             }
             distRatio = dist / 96.0;
@@ -256,11 +256,11 @@ class PetMob extends en.Mob {
 
     public function depop(): Void {
         if (this._level != null) {
-            this._level.lAudio.playEventAt(this.getDepopSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.getDepopSound(), this.getFootX(), this.getCenterY(), null, null, null);
         }
         var fx2: Fx = this._level.fx;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var flesh: Null<Int> = this.infos.flesh1;
         fx2.dirtExplosion(xPx, centerY, 24.0, cast(flesh, Int), cast(this.infos.flesh2, Int));
         super.destroy();
@@ -422,9 +422,7 @@ class PetMob extends en.Mob {
     }
 
     public function onHeroTeleport(): Void {
-        var parent2: Entity = this.parent;
-        var parent3: Entity = this.parent;
-        super.setPosPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5);
+        super.setPosPixel(this.parent.getFootX(), this.parent.getCenterY());
     }
 
     public function playIdleAnim(): Void {
@@ -440,7 +438,7 @@ class PetMob extends en.Mob {
             if (!this.cd.hasSetS("blockedFx", 0.2, false)) {
                 var aSource: Entity = a.source;
                 var fx2: Fx = this._level.fx;
-                fx2.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), 16777215, null);
+                fx2.hitLines(this.getFootX(), this.getCenterY(), (aSource == null ? this.dir : (aSource.getFootX() < this.getFootX() ? -1 : 1)), 16777215, null);
             }
             super.lockAiS(0.5);
         }

@@ -256,11 +256,11 @@ class U28_VacuumCleaner extends en.Mob {
             var enumIndex2: Int = Type.enumIndex(this.state);
             switch (enumIndex2) {
                 case 0:
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("megaPunchSmall"), (this.cx + this.xr) * 24.0 + -this.dir, (this.cy + this.yr) * 24.0, -this.dir, 90, 1.0, atk.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("megaPunchSmall"), this.getFootX() + -this.dir, this.getFootY(), -this.dir, 90, 1.0, atk.getCastSpeed());
                 case 1:
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("megaPunchMedium"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("megaPunchMedium"), this.getFootX() + this.dir, this.getFootY(), this.dir, 90, 1.0, atk.getCastSpeed());
                 case 2:
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("megaPunchBig"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("megaPunchBig"), this.getFootX() + this.dir, this.getFootY(), this.dir, 90, 1.0, atk.getCastSpeed());
             }
             var state2: en.mob.VacuumState = this.state;
             if (state2 != en.mob.VacuumState.Small) {
@@ -347,10 +347,10 @@ class U28_VacuumCleaner extends en.Mob {
                 case 0:
                 case 1:
                     this._level.viewport.shakeS(0.6, 0.9, 0.35);
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboMedium"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk4.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboMedium"), this.getFootX() + this.dir, this.getFootY(), this.dir, 90, 1.0, atk4.getCastSpeed());
                 case 2:
                     this._level.viewport.shakeS(1.6, 1.9, 0.35);
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboBig"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk4.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboBig"), this.getFootX() + this.dir, this.getFootY(), this.dir, 90, 1.0, atk4.getCastSpeed());
             }
             return;
         };
@@ -371,7 +371,7 @@ class U28_VacuumCleaner extends en.Mob {
         atk2.dynOnChargeComplete = () -> {
             var dir: Int;
             this.resetNextIsTeleport();
-            this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
+            this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
             var dir = this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir;
             this.dir = dir;
             this.setPosCase(this.tcx, this.tcy, null, null);
@@ -457,7 +457,7 @@ class U28_VacuumCleaner extends en.Mob {
             if (sprFrame == 11) {
                 var sprGroupName: String = this.spr.groupName;
                 if (sprGroupName == "AtkSpikes") {
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("spike"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk3.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("spike"), this.getFootX() + this.dir, this.getFootY(), this.dir, 90, 1.0, atk3.getCastSpeed());
                 }
             }
             var atkPo: tool.CPoint = atkPos[0];
@@ -508,18 +508,18 @@ class U28_VacuumCleaner extends en.Mob {
                                 rpHit0Var17 = area.x;
                             } else {
                                 var rpHit0Relativeto2: Entity = area.relativeTo;
-                                rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                rpHit0Var17 = rpHit0Relativeto2.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var22: Bool;
-                            if (rpHit0Var17 >= (aTarget.cx + aTarget.xr) * 24.0 - aTarget.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (rpHit0Var17 >= aTarget.getFootX() - aTarget.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var rpHit0Var64: Float;
                                 if (area.relativeTo == null) {
                                     rpHit0Var64 = area.x;
                                 } else {
                                     var rpHit0Relativeto3: Entity = area.relativeTo;
-                                    rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                    rpHit0Var64 = rpHit0Relativeto3.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                rpHit0Var22 = rpHit0Var64 < (aTarget.cx + aTarget.xr) * 24.0 + aTarget.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit0Var22 = rpHit0Var64 < aTarget.getFootX() + aTarget.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit0Var22 = false;
                             }
@@ -531,13 +531,13 @@ class U28_VacuumCleaner extends en.Mob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto4: Entity = area.relativeTo;
-                                        rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        rpHit0Var95 = rpHit0Relativeto4.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var rpHit0Relativeto5: Entity = area.relativeTo;
-                                        rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + area.y;
+                                        rpHit0Var95 = rpHit0Relativeto5.getCenterY() + area.y;
                                     }
                                 }
-                                rpHit0Var26 = rpHit0Var95 >= (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - aTarget.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit0Var26 = rpHit0Var95 >= aTarget.getCenterY() - aTarget.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit0Var26 = false;
                             }
@@ -548,13 +548,13 @@ class U28_VacuumCleaner extends en.Mob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto6: Entity = area.relativeTo;
-                                        rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        rpHit0Var153 = rpHit0Relativeto6.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var rpHit0Relativeto7: Entity = area.relativeTo;
-                                        rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + area.y;
+                                        rpHit0Var153 = rpHit0Relativeto7.getCenterY() + area.y;
                                     }
                                 }
-                                flag4 = rpHit0Var153 < (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 + aTarget.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag4 = rpHit0Var153 < aTarget.getCenterY() + aTarget.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -564,18 +564,18 @@ class U28_VacuumCleaner extends en.Mob {
                                 rpHit0Var215 = area.x;
                             } else {
                                 var rpHit0Relativeto8: Entity = area.relativeTo;
-                                rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                rpHit0Var215 = rpHit0Relativeto8.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var266: Bool;
-                            if (rpHit0Var215 >= (aTarget.cx + aTarget.xr) * 24.0 - aTarget.radius - area.widPx * 0.5) {
+                            if (rpHit0Var215 >= aTarget.getFootX() - aTarget.radius - area.widPx * 0.5) {
                                 var rpHit0Var241: Float;
                                 if (area.relativeTo == null) {
                                     rpHit0Var241 = area.x;
                                 } else {
                                     var rpHit0Relativeto9: Entity = area.relativeTo;
-                                    rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                    rpHit0Var241 = rpHit0Relativeto9.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                rpHit0Var266 = rpHit0Var241 < (aTarget.cx + aTarget.xr) * 24.0 + aTarget.radius + area.widPx * 0.5;
+                                rpHit0Var266 = rpHit0Var241 < aTarget.getFootX() + aTarget.radius + area.widPx * 0.5;
                             } else {
                                 rpHit0Var266 = false;
                             }
@@ -587,13 +587,13 @@ class U28_VacuumCleaner extends en.Mob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto10: Entity = area.relativeTo;
-                                        rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        rpHit0Var268 = rpHit0Relativeto10.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var rpHit0Relativeto11: Entity = area.relativeTo;
-                                        rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + area.y;
+                                        rpHit0Var268 = rpHit0Relativeto11.getCenterY() + area.y;
                                     }
                                 }
-                                rpHit0Var321 = rpHit0Var268 >= (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - aTarget.hei * 0.5 - area.heiPx * 0.5;
+                                rpHit0Var321 = rpHit0Var268 >= aTarget.getCenterY() - aTarget.hei * 0.5 - area.heiPx * 0.5;
                             } else {
                                 rpHit0Var321 = false;
                             }
@@ -604,13 +604,13 @@ class U28_VacuumCleaner extends en.Mob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto12: Entity = area.relativeTo;
-                                        rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        rpHit0Var323 = rpHit0Relativeto12.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var rpHit0Relativeto13: Entity = area.relativeTo;
-                                        rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + area.y;
+                                        rpHit0Var323 = rpHit0Relativeto13.getCenterY() + area.y;
                                     }
                                 }
-                                flag4 = rpHit0Var323 < (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 + aTarget.hei * 0.5 + area.heiPx * 0.5;
+                                flag4 = rpHit0Var323 < aTarget.getCenterY() + aTarget.hei * 0.5 + area.heiPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -622,7 +622,7 @@ class U28_VacuumCleaner extends en.Mob {
                                 rpHit0Var16 = area.x;
                             } else {
                                 var rpHit0Relativeto14: Entity = area.relativeTo;
-                                rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                rpHit0Var16 = rpHit0Relativeto14.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var396: Float;
                             if (area.relativeTo == null) {
@@ -630,14 +630,14 @@ class U28_VacuumCleaner extends en.Mob {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto15: Entity = area.relativeTo;
-                                    rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    rpHit0Var396 = rpHit0Relativeto15.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var rpHit0Relativeto16: Entity = area.relativeTo;
-                                    rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + area.y;
+                                    rpHit0Var396 = rpHit0Relativeto16.getCenterY() + area.y;
                                 }
                             }
-                            var rpHit0Var438: Float = (aTarget.cx + aTarget.xr) * 24.0;
-                            var rpHit0Var448: Float = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5;
+                            var rpHit0Var438: Float = aTarget.getFootX();
+                            var rpHit0Var448: Float = aTarget.getCenterY();
                             flag4 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius);
                         } else {
                             var rpHit0Var476: Float;
@@ -645,18 +645,18 @@ class U28_VacuumCleaner extends en.Mob {
                                 rpHit0Var476 = area.x;
                             } else {
                                 var rpHit0Relativeto17: Entity = area.relativeTo;
-                                rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                rpHit0Var476 = rpHit0Relativeto17.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var534: Bool;
-                            if ((aTarget.cx + aTarget.xr) * 24.0 >= rpHit0Var476 - area.widPx * 0.5 - aTarget.radius * 0.75) {
+                            if (aTarget.getFootX() >= rpHit0Var476 - area.widPx * 0.5 - aTarget.radius * 0.75) {
                                 var rpHit0Var506: Float;
                                 if (area.relativeTo == null) {
                                     rpHit0Var506 = area.x;
                                 } else {
                                     var rpHit0Relativeto18: Entity = area.relativeTo;
-                                    rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                    rpHit0Var506 = rpHit0Relativeto18.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                rpHit0Var534 = (aTarget.cx + aTarget.xr) * 24.0 < rpHit0Var506 + area.widPx * 0.5 + aTarget.radius * 0.75;
+                                rpHit0Var534 = aTarget.getFootX() < rpHit0Var506 + area.widPx * 0.5 + aTarget.radius * 0.75;
                             } else {
                                 rpHit0Var534 = false;
                             }
@@ -668,13 +668,13 @@ class U28_VacuumCleaner extends en.Mob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto19: Entity = area.relativeTo;
-                                        rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        rpHit0Var537 = rpHit0Relativeto19.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var rpHit0Relativeto20: Entity = area.relativeTo;
-                                        rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + area.y;
+                                        rpHit0Var537 = rpHit0Relativeto20.getCenterY() + area.y;
                                     }
                                 }
-                                rpHit0Var592 = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 >= rpHit0Var537 - area.heiPx * 0.5 - aTarget.radius * 0.75;
+                                rpHit0Var592 = aTarget.getCenterY() >= rpHit0Var537 - area.heiPx * 0.5 - aTarget.radius * 0.75;
                             } else {
                                 rpHit0Var592 = false;
                             }
@@ -685,13 +685,13 @@ class U28_VacuumCleaner extends en.Mob {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto21: Entity = area.relativeTo;
-                                        rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        rpHit0Var595 = rpHit0Relativeto21.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var rpHit0Relativeto22: Entity = area.relativeTo;
-                                        rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + area.y;
+                                        rpHit0Var595 = rpHit0Relativeto22.getCenterY() + area.y;
                                     }
                                 }
-                                flag4 = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 < rpHit0Var595 + area.heiPx * 0.5 + aTarget.radius * 0.75;
+                                flag4 = aTarget.getCenterY() < rpHit0Var595 + area.heiPx * 0.5 + aTarget.radius * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -810,7 +810,7 @@ class U28_VacuumCleaner extends en.Mob {
         if (!this._level.cd.has("pickSound")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("pickSound", 0.05 * this.cd.baseFps, false);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_absorb, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_absorb, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -868,11 +868,11 @@ class U28_VacuumCleaner extends en.Mob {
         this.iceClones = null;
         this.necromancyClones = null;
         this.initGfx();
-        this._level.fx.eliteWakeUp((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null);
+        this._level.fx.eliteWakeUp(this.getFootX(), this.getCenterY(), null, null);
         this._level.viewport.shakeS(0.3 * this.upgradeMultiplier, 0.3 * this.upgradeMultiplier, 1.0);
         this._level.fx.flashMask(7379394, 0.2, 0.4 * this.upgradeMultiplier);
         this.setAffectResistPerState();
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_evolve, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_evolve, this.getFootX(), this.getCenterY(), null, null, null);
         var enumIndex: Int = Type.enumIndex(this.state);
         switch (enumIndex) {
             case 0:
@@ -888,7 +888,7 @@ class U28_VacuumCleaner extends en.Mob {
                 light3.l.setColor(16768303);
                 super.setAffectS(120, 99999.0, this.infos.props.armor, null);
                 this.bumpResistance = cast(this.infos.props.bumpResistance, Float);
-                this._level.fx.impact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 35, 16757319, 1.7);
+                this._level.fx.impact(this.getFootX(), this.getCenterY(), 35, 16757319, 1.7);
             case 2:
                 this.hei = 91.19999999999999;
                 this.radius = 39.599999999999994;
@@ -900,7 +900,7 @@ class U28_VacuumCleaner extends en.Mob {
                 light5.invalidateDebug = true;
                 light5.l.setColor(16711680);
                 this.bumpResistance = cast(this.infos.props.bumpResistance, Float) * 2.0;
-                this._level.fx.impact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 55, 16757319, 2.0);
+                this._level.fx.impact(this.getFootX(), this.getCenterY(), 55, 16757319, 2.0);
         }
     }
 
@@ -1208,7 +1208,7 @@ class U28_VacuumCleaner extends en.Mob {
         if (super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
             var dir: Int = this.dir;
-            var dir3: Int = aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1);
+            var dir3: Int = aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1);
             if (dir != dir3) {
                 super.lookAtDelayed(this.aTarget);
             } else {
@@ -1231,7 +1231,7 @@ class U28_VacuumCleaner extends en.Mob {
                 if (dist > 2.0) {
                     var aTarget2: Entity = this.aTarget;
                     var move: tool.AutoMove = this.move;
-                    move.goto(this.aTarget.cx - (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * 2, super.get_pf().walkY);
+                    move.goto(this.aTarget.cx - (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) * 2, super.get_pf().walkY);
                 } else {
                     this.move.stop();
                 }

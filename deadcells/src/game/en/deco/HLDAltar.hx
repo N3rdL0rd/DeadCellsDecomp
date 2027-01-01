@@ -78,8 +78,8 @@ class HLDAltar extends en.Deco {
 
     public override function fixedUpdate(): Void {
         var glow: HSprite = this.glow;
-        glow.x = (this.cx + this.xr) * 24.0;
-        glow.y = (this.cy + this.yr) * 24.0;
+        glow.x = this.getFootX();
+        glow.y = this.getFootY();
     }
 
     public override function shouldSave(): Bool {

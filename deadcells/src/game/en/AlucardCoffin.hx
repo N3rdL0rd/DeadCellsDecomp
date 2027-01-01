@@ -37,7 +37,7 @@ class AlucardCoffin extends Entity {
         }
         this.spr.get_anim().stopOnLastFrame();
         var atlas: SpriteLib = this._level.lDisp.level.slib;
-        var baseY: Float = (this.cy + this.yr) * 24.0;
+        var baseY: Float = this.getFootY();
         {
             var smooth: Null<Bool> = null;
             var hSprite = atlas.h_get("ukood_coffin_glowWireframe");
@@ -54,7 +54,7 @@ class AlucardCoffin extends Entity {
         var glowSDR: GlowKey = new GlowKey(glowColorsData);
         (cast this.glow_wireframe.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow_wireframe, Const.DP_ROOM_MAIN);
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var y = cast(_setV, Float); this.setPosPixel((this.cx + this.xr) * 24.0, y); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.getFootY(); }, function(_setV: Dynamic): Void { var y = cast(_setV, Float); this.setPosPixel(this.getFootX(), y); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
         _tween.onEnd = function() {
         var arg0Glow_wireframe: HSprite = this.glow_wireframe;
         var cellY: Float = this.cy + this.yr;

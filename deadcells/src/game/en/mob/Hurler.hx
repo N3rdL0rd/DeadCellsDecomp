@@ -167,8 +167,8 @@ class Hurler extends en.Mob {
             barrel.init();
             barrel.activate();
             barrel.setAffectS(5, 0.1);
-            this._level.fx.dirtExplosion(x * 24, (this.cy + this.yr) * 24.0, 24.0, 6507316, 6451334);
-            this._level.fx.wood(x * 24, (this.cy + this.yr) * 24.0, 6, null);
+            this._level.fx.dirtExplosion(x * 24, this.getFootY(), 24.0, 6507316, 6451334);
+            this._level.fx.wood(x * 24, this.getFootY(), 6, null);
             this._level.viewport.shakeS(0.0, 0.8, 0.5);
             this.queueAttack(this.jumpBack, false, null);
             barrel.cd.setF("hurlerBarrel" + this.__uid, 99999.0 * barrel.cd.baseFps, false);
@@ -212,7 +212,7 @@ class Hurler extends en.Mob {
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
         if (this.jumpBack.coolDownF > 0.0) {
-            this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
+            this._level.fx.landSmoke(this.getFootX(), this.getFootY(), null);
         }
     }
 

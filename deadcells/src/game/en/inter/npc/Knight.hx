@@ -98,7 +98,7 @@ class Knight extends en.inter.Npc {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
                 this._level.viewport.track(this, null);
-                gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
+                gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.h.lookAt(this);
@@ -149,7 +149,7 @@ class Knight extends en.inter.Npc {
             var gc1: GameCinematic = new GameCinematic();
             gc1.cm.create({
                 this._level.viewport.track(this, null);
-                gc1.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
+                gc1.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.h.lookAt(this);
@@ -193,7 +193,7 @@ class Knight extends en.inter.Npc {
             var gc2: GameCinematic = new GameCinematic();
             gc2.cm.create({
                 this._level.viewport.track(this, null);
-                gc2.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 2.4, this.dir, (null : (Void -> Void)));
+                gc2.heroWalkUntil(this.h, this.getFootX() - this.dir * 24 * 2.4, this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.h.lookAt(this);
@@ -234,7 +234,7 @@ class Knight extends en.inter.Npc {
             var gc3: GameCinematic = new GameCinematic();
             gc3.cm.create({
                 this._level.viewport.track(this, null);
-                gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
+                gc3.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.h.setAffectS(0, 99999.0);
@@ -262,11 +262,11 @@ class Knight extends en.inter.Npc {
                 700;
                 this.h.spr.get_anim().play("what", null, null);
                 1500;
-                gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24, -this.dir, (null : (Void -> Void)));
+                gc3.heroWalkUntil(this.h, this.getFootX() + this.dir * 24, -this.dir, (null : (Void -> Void)));
                 end;
                 this.h.spr.get_anim().play("kickChest", null, null);
                 600;
-                this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, this.getFootX(), this.getCenterY(), cast 1, null, null);
                 this._level.fx.footKick(this.h);
                 this.h.bump(this.dir * 0.1, 0.0, null);
                 this.bump(-this.dir * 0.1, 0.0, null);
@@ -293,7 +293,7 @@ class Knight extends en.inter.Npc {
             var gc4: GameCinematic = new GameCinematic();
             gc4.cm.create({
                 this._level.viewport.track(this, null);
-                gc4.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.6, -this.dir, (null : (Void -> Void)));
+                gc4.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 1.6, -this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.h.setAffectS(0, 99999.0);
@@ -347,7 +347,7 @@ class Knight extends en.inter.Npc {
         }
         if (this.gotKilled() && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.smellSmoke(this, 5989945, null);
-            this._level.fx.flies((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 20.0, null, null);
+            this._level.fx.flies(this.getFootX(), this.getFootY() - 20.0, null, null);
         }
     }
 
@@ -414,7 +414,7 @@ class Knight extends en.inter.Npc {
             if (gameHero == null) {
                 dir = this.dir;
             } else {
-                dir = ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+                dir = (this.getFootX() > gameHero.getFootX() ? -1 : 1);
             }
             var tooFar: Bool;
             if (dir != this.dir) {

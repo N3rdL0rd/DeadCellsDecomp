@@ -172,10 +172,10 @@ class GiantWhistle extends Power {
             var flag: Bool;
             if (element1.life > 0 && !element1.destroyed && element1._targetable && this.owner.isOpponent(element1) && element1.canBeDetected()) {
                 var viewport: Viewport = this.owner._level.viewport;
-                var dx: Float = (element1.cx + element1.xr) * 24.0 - viewport.x;
+                var dx: Float = element1.getFootX() - viewport.x;
                 var flag2: Bool;
                 if ((dx < 0.0 ? -dx : dx) <= (viewport.wid >> 1 : Float)) {
-                    var dy: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport.y;
+                    var dy: Float = element1.getCenterY() - viewport.y;
                     flag2 = (dy < 0.0 ? -dy : dy) <= (viewport.hei >> 1 : Float);
                 } else {
                     flag2 = false;
@@ -188,11 +188,11 @@ class GiantWhistle extends Power {
         });
         dh.score(function(element2) {
             var owner2: Entity = this.owner;
-            return owner2.dir == ((element2 == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (element2.cx + element2.xr) * 24.0 ? -1 : 1))) ? 2.0 : 0.0;
+            return owner2.dir == ((element2 == null ? owner2.dir : (owner2.getFootX() > element2.getFootX() ? -1 : 1))) ? 2.0 : 0.0;
         });
         dh.score(function(element3) {
             var owner3: Entity = this.owner;
-            return element3.dir == ((owner3 == null ? element3.dir : ((element3.cx + element3.xr) * 24.0 > (owner3.cx + owner3.xr) * 24.0 ? -1 : 1))) ? 2.0 : 0.0;
+            return element3.dir == ((owner3 == null ? element3.dir : (element3.getFootX() > owner3.getFootX() ? -1 : 1))) ? 2.0 : 0.0;
         });
         dh.score(function(element4) return element4.getLifeRatio() * 3.0);
         dh.score(function(element5) return element5.isSideKick() ? -10.0 : 0.0);
@@ -270,9 +270,9 @@ class GiantWhistle extends Power {
                 flag2 = false;
             }
             if (flag2) {
-                this.owner._level.fx.groundStones((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, null, 1.5);
+                this.owner._level.fx.groundStones(e.getFootX(), e.getFootY(), null, 1.5);
             }
-            var p: HParticle = this.owner._level.fx.playAnimOld("fxGiantFist", (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1, cast 1, 1.5, true);
+            var p: HParticle = this.owner._level.fx.playAnimOld("fxGiantFist", e.getFootX(), e.getCenterY(), 1, cast 1, 1.5, true);
             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_hit, e.get_headX(), e.get_headY(), null, null, null);
             this.owner._level.viewport.shakeS(0.0, 4.0, 0.5);
             var me: Boot = Boot.ME;
@@ -341,7 +341,7 @@ class GiantWhistle extends Power {
                         itemData5 = (item8.getItemData());
                     }
                     var propsBump: Float = cast(itemData5.props.bump, Float);
-                    var dir: Int = (oth2 == null ? e.dir : ((oth2.cx + oth2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (oth2 == null ? e.dir : (oth2.getFootX() < e.getFootX() ? -1 : 1));
                     var rand: Float = propsBump * dir * (0.8 + Math.random() * 0.3999999999999999);
                     var itemData6: Data.Item;
                     if (this.item == null) {

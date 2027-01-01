@@ -43,8 +43,8 @@ class BossDoor extends en.inter.Door {
         if (this.get_isADlcPLevel()) {
             this.bgFx = new HSprite(super.getLevelAtlas("prisonBossDoorSideFx"), "prisonBossDoorSideFx");
             var bgFx: HSprite = this.bgFx;
-            bgFx.x = (this.cx + this.xr) * 24.0;
-            bgFx.y = (this.cy + this.yr) * 24.0;
+            bgFx.x = this.getFootX();
+            bgFx.y = this.getFootY();
             var loop: AnimManager = this.bgFx.get_anim().play("prisonBossDoorSideFx", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.2;

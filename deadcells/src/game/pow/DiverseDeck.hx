@@ -62,8 +62,7 @@ class DiverseDeckBase extends PassivePower {
             var fx2: Fx = this.owner._level.fx;
             var gameHero: en.Hero = this.owner._level.game.hero;
             var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
-            var gameHero2: en.Hero = this.owner._level.game.hero;
-            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            var gameHeroCenterY: Float = this.owner._level.game.hero.getCenterY();
             var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
@@ -82,10 +81,10 @@ class DiverseDeckBase extends PassivePower {
             var flag: Bool;
             if (element1.life > 0 && !element1.destroyed && element1._targetable && this.owner.isOpponent(element1) && element1.canBeDetected()) {
                 var viewport: Viewport = this.owner._level.viewport;
-                var dx: Float = (element1.cx + element1.xr) * 24.0 - viewport.x;
+                var dx: Float = element1.getFootX() - viewport.x;
                 var flag2: Bool;
                 if ((dx < 0.0 ? -dx : dx) <= (viewport.wid >> 1 : Float)) {
-                    var dy: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport.y;
+                    var dy: Float = element1.getCenterY() - viewport.y;
                     flag2 = (dy < 0.0 ? -dy : dy) <= (viewport.hei >> 1 : Float);
                 } else {
                     flag2 = false;
@@ -98,11 +97,11 @@ class DiverseDeckBase extends PassivePower {
         });
         dh.score(function(element2) {
             var owner2: Entity = this.owner;
-            return owner2.dir == ((element2 == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (element2.cx + element2.xr) * 24.0 ? -1 : 1))) ? 2.0 : 0.0;
+            return owner2.dir == ((element2 == null ? owner2.dir : (owner2.getFootX() > element2.getFootX() ? -1 : 1))) ? 2.0 : 0.0;
         });
         dh.score(function(element3) {
             var owner3: Entity = this.owner;
-            return element3.dir == ((owner3 == null ? element3.dir : ((element3.cx + element3.xr) * 24.0 > (owner3.cx + owner3.xr) * 24.0 ? -1 : 1))) ? 2.0 : 0.0;
+            return element3.dir == ((owner3 == null ? element3.dir : (element3.getFootX() > owner3.getFootX() ? -1 : 1))) ? 2.0 : 0.0;
         });
         dh.score(function(element4) return element4.getLifeRatio() * 3.0);
         dh.score(function(element5) return element5.isSideKick() ? -10.0 : 0.0);
@@ -531,16 +530,16 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                     atk.addTag(14);
                     atk.removeTag(5);
                     atk.breachBonus = -1.0;
-                    FlashLight.create(this.owner._level, (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, 11141120, 60.0, 2.5, 1.5, null);
+                    FlashLight.create(this.owner._level, mob.getFootX(), mob.getCenterY(), 11141120, 60.0, 2.5, 1.5, null);
                     switch (higherDamageType) {
                         case 88:
-                            this.owner._level.fx.fireNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0);
+                            this.owner._level.fx.fireNova(mob.getFootX(), mob.getCenterY(), mob.radius * 0.25 * 24.0);
                             atk.dmgType = DamageType.Fire;
                         case 89:
-                            this.owner._level.fx.bloodNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0);
+                            this.owner._level.fx.bloodNova(mob.getFootX(), mob.getCenterY(), mob.radius * 0.25 * 24.0);
                             atk.dmgType = DamageType.Bleed;
                         case 90:
-                            this.owner._level.fx.liquidNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0, 2575891, 2575891, 2575891, 3700253, 1584908);
+                            this.owner._level.fx.liquidNova(mob.getFootX(), mob.getCenterY(), mob.radius * 0.25 * 24.0, 2575891, 2575891, 2575891, 3700253, 1584908);
                             atk.dmgType = DamageType.Poison;
                         case 91:
                             this.owner._level.fx.electricArea(mob, mob.radius * 0.25 * 24.0, 16777215, 16760576);

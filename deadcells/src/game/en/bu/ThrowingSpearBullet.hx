@@ -47,8 +47,8 @@ class ThrowingSpearBullet extends en.Bullet {
         a.cd.setS("manualFx", 0.2, false);
         a.doCustomFx = function() {
         var fx2: Fx = a._level.fx;
-        var x: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        var y: Float = (a.spr != null ? a.spr.y : (a.cy + a.yr) * 24.0);
+        var x: Float = (a.spr != null ? a.spr.x : a.getFootX());
+        var y: Float = (a.spr != null ? a.spr.y : a.getFootY());
         var ang: Float = a.spr.rotation + 3.14;
         var aCd: tool.Cooldown = a.cd;
         var frames: Float = 0.33 * a.cd.baseFps;
@@ -63,8 +63,8 @@ class ThrowingSpearBullet extends en.Bullet {
     };
         a.onManualPickUp = () -> {
         var fx2: Fx = this._level.fx;
-        fx2.pickUpSpear((a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0), (a.spr != null ? a.spr.y : (a.cy + a.yr) * 24.0), a.spr.rotation + 3.14, 40.0, 5728667);
-        a._level.lAudio.playEventAt(hxd.Res.sfx.inter.pick_spear, (a.cx + a.xr) * 24.0, (a.cy + a.yr) * 24.0 - a.hei * 0.5, null, null, null);
+        fx2.pickUpSpear((a.spr != null ? a.spr.x : a.getFootX()), (a.spr != null ? a.spr.y : a.getFootY()), a.spr.rotation + 3.14, 40.0, 5728667);
+        a._level.lAudio.playEventAt(hxd.Res.sfx.inter.pick_spear, a.getFootX(), a.getCenterY(), null, null, null);
         return;
     };
         a.doCustomUpdate = () -> {

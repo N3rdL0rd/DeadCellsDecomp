@@ -182,9 +182,7 @@ class BehemothHammer extends tool.Weapon {
             }
         }
         if (super.checkGroundHit(3)) {
-            var owner4: en.Hero = this.owner;
-            var owner5: en.Hero = this.owner;
-            this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 3.5, (owner5.cy + owner5.yr) * 24.0, null, null);
+            this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * 3.5, this.owner.getFootY(), null, null);
         }
         var item: tool.InventItem = this.item;
         var inf: Data.Item = item.getItemData();
@@ -262,9 +260,9 @@ class BehemothHammer extends tool.Weapon {
         }
         while (e.hasNext()) {
             e2 = e.next();
-            var dx: Float = (e2.cx + e2.xr) * 24.0 - x2;
-            var dy: Float = (e2.cy + e2.yr) * 24.0 - y;
-            if (dx * dx + dy * dy <= 2304.0 && y >= (e2.cy + e2.yr) * 24.0 && !e2.cd.hasSetS("beheHammerNova", 0.5, false)) {
+            var dx: Float = e2.getFootX() - x2;
+            var dy: Float = e2.getFootY() - y;
+            if (dx * dx + dy * dy <= 2304.0 && y >= e2.getFootY() && !e2.cd.hasSetS("beheHammerNova", 0.5, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.itemInf.props.power, this.owner.getRelevantTierFor(this.item));
                 a.addTag(1);
                 a.addTag(14);
@@ -279,9 +277,7 @@ class BehemothHammer extends tool.Weapon {
         return;
     };
             this.owner.breakBreakableGround(this.owner.cx + Std.int(this.owner.dir * 3.5), this.owner.cy);
-            var owner7: en.Hero = this.owner;
-            var owner8: en.Hero = this.owner;
-            this.owner._level.fx.dispLine((owner7.cx + owner7.xr) * 24.0, (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5, (this.owner.dir == 1 ? 0.85 : 2.29), 96.0);
+            this.owner._level.fx.dispLine(this.owner.getFootX(), this.owner.getCenterY(), (this.owner.dir == 1 ? 0.85 : 2.29), 96.0);
             for (d in 0...Std.int(cast(super.get_curSkillInf().props.limit, Float) + cast(super.get_curSkillInf().props.range, Float))) {
                 var cx = this.owner.cx + d * this.owner.dir;
                 levelMap = this.owner._level.map;

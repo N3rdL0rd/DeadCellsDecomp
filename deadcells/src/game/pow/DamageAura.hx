@@ -36,7 +36,7 @@ class DamageAura extends Power {
             itemData2 = (item4.getItemData());
         }
         this.range = cast(itemData2.props.distance, Float) * 24.0;
-        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_laceration, (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.5, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_laceration, owner.getFootX(), owner.getCenterY(), 0.5, null, null);
         if (this.get_hudSkill() != null) {
             this.get_hudSkill().hideIcon();
         }
@@ -74,9 +74,7 @@ class DamageAura extends Power {
         }
         var lAudio: LevelAudio = this.owner._level.lAudio;
         var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_laceration_end;
-        var owner3: Entity = this.owner;
-        var owner2: Entity = this.owner;
-        lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 0.5, null, null);
+        lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), 0.5, null, null);
         (cast this.owner : en.Hero).startCooldownForItem(this.item, null);
         if (this.get_hudSkill() != null) {
             this.get_hudSkill().showIcon();
@@ -143,11 +141,11 @@ class DamageAura extends Power {
             }
             var a: Float = this.ang + 6.28 * i / this.parts.length;
             var owner2: Entity = this.owner;
-            var value2: Float = (owner2.spr != null ? owner2.spr.x : (owner2.cx + owner2.xr) * 24.0);
+            var value2: Float = (owner2.spr != null ? owner2.spr.x : owner2.getFootX());
             var value3: Float = Math.cos(a) * this.range * this.distScale;
             e.x = value2 + value3 * (i % 2 == 0 ? 0.55 : 1.0);
             var owner3: Entity = this.owner;
-            var value4: Float = (owner3.spr != null ? owner3.spr.y : (owner3.cy + owner3.yr) * 24.0);
+            var value4: Float = (owner3.spr != null ? owner3.spr.y : owner3.getFootY());
             var value5: Float = value4 - this.owner.hei * 0.5;
             var value6: Float = Math.sin(a) * this.range * this.distScale;
             e.y = value5 + value6 * (i % 2 == 0 ? 0.7 : 1.0);

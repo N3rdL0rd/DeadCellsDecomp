@@ -53,7 +53,7 @@ class DoubleHero extends GameCinematic {
         }
         this.king.collisionMode = CollisionMode.None;
         this.king.hasGravity = false;
-        this.king.setPosPixel(((throne.spr != null ? throne.spr.x : (throne.cx + throne.xr) * 24.0)) - 12.0 + 10.0, ((throne.spr != null ? throne.spr.y : (throne.cy + throne.yr) * 24.0)) - 24.0 - 6.0);
+        this.king.setPosPixel(((throne.spr != null ? throne.spr.x : throne.getFootX())) - 12.0 + 10.0, ((throne.spr != null ? throne.spr.y : throne.getFootY())) - 24.0 - 6.0);
         this.king.spr.get_anim().play("winePose", null, null).loop(null);
         this.hero.applySkin("PrisonerDefault");
         this.hero.setPosCase(throne.cx - 35, throne.cy, null, null);
@@ -96,8 +96,8 @@ class DoubleHero extends GameCinematic {
             pr.Game.ME.curLevel.viewport.setZoom(1.3);
             @:step {
                 var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-                var ty: Float = (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0;
-                @:bypassAccessor curLevelViewport.x = curLevelViewport.tx = (throne.cx + throne.xr) * 24.0 + 384.0;
+                var ty: Float = throne.getCenterY() - 24.0;
+                @:bypassAccessor curLevelViewport.x = curLevelViewport.tx = throne.getFootX() + 384.0;
                 curLevelViewport.ty = ty;
                 @:bypassAccessor curLevelViewport.y = ty;
                 curLevelViewport.dx = curLevelViewport.dy = 0.0;
@@ -106,7 +106,7 @@ class DoubleHero extends GameCinematic {
                 curLevelViewport.oldRealY = curLevelViewport.realY;
             };
             pr.Game.ME.curLevel.viewport.slowDown(99999.0, 0.25);
-            pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0 - 48.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0, null);
+            pr.Game.ME.curLevel.viewport.goTo(throne.getFootX() - 48.0, throne.getCenterY() - 24.0, null);
             4500;
             this.king.say(Lang.t._("Y'a pas à dire..."), null, null, null);
             end;
@@ -146,8 +146,8 @@ class DoubleHero extends GameCinematic {
                 spit[0] = hSprite;
             };
             @:step {
-                var spitX: Float = (throne.cx + throne.xr) * 24.0 - 62.400000000000006;
-                var spitY: Float = ((throne.cy + throne.yr) * 24.0 - throne.hei * 0.5) - 38.400000000000006;
+                var spitX: Float = throne.getFootX() - 62.400000000000006;
+                var spitY: Float = throne.getCenterY() - 38.400000000000006;
                 spit[0].posChanged = true;
                 @:bypassAccessor spit[0].x = spitX;
                 spit[0].posChanged = true;
@@ -158,7 +158,7 @@ class DoubleHero extends GameCinematic {
                 var snd: hxd.res.Sound = hxd.Res.sfx.cine.rtc_spit_wine;
                 var arg0King: en.KingSkin = this.king;
                 var arg0King2: en.KingSkin = this.king;
-                lAudio.playEventAt(snd, (arg0King.cx + arg0King.xr) * 24.0, (arg0King2.cy + arg0King2.yr) * 24.0 - arg0King2.hei * 0.5, null, null, null);
+                lAudio.playEventAt(snd, arg0King.getFootX(), arg0King2.getCenterY(), null, null, null);
             };
             pr.Game.ME.curLevel.scroller.addChildAt(spit[0], Const.DP_ROOM_FRONT_HERO);
             800;
@@ -172,10 +172,10 @@ class DoubleHero extends GameCinematic {
             this.king.spr.get_anim().play("wineThrow", null, null).chain("wineThrowIdle");
             100 >> @:step {
                 var levelFx = pr.Game.ME.curLevel.fx;
-                var glassX: Float = (this).king.get_headX() + (this).king.dir * 7;
-                var glassY: Float = (this).king.get_headY() - 7.0;
-                var arg0King: en.KingSkin = (this).king;
-                levelFx.throwWineGlass(glassX, glassY, (arg0King.cy + arg0King.yr) * 24.0, -(this).king.dir);
+                var glassX: Float = this.king.get_headX() + this.king.dir * 7;
+                var glassY: Float = this.king.get_headY() - 7.0;
+                var arg0King: en.KingSkin = this.king;
+                levelFx.throwWineGlass(glassX, glassY, arg0King.getFootY(), -this.king.dir);
             };
             this.king.hasWineGlass = false;
             @:step {
@@ -230,18 +230,18 @@ class DoubleHero extends GameCinematic {
             this.king.spr.get_anim().play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true);
             end("next");
             300 >> @:step {
-                var arg0Hero2: en.Hero = (this).hero;
-                (this).walkUntil((this).hero, (arg0Hero2.cx + arg0Hero2.xr) * 24.0 - 144.0, null, 0.1, true, function() {
-                    (this).hero.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
-                    var arg0Hero: en.Hero = (this).hero;
+                var arg0Hero2: en.Hero = this.hero;
+                this.walkUntil(this.hero, arg0Hero2.getFootX() - 144.0, null, 0.1, true, function() {
+                    this.hero.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
+                    var arg0Hero: en.Hero = this.hero;
                     arg0Hero.dir = 1;
                 });
             };
             300 >> @:step {
-                var arg0King2: en.KingSkin = (this).king;
-                (this).walkUntil((this).king, (arg0King2.cx + arg0King2.xr) * 24.0 + 144.0, null, 0.1, true, function() {
-                    (this).king.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
-                    var arg0King: en.KingSkin = (this).king;
+                var arg0King2: en.KingSkin = this.king;
+                this.walkUntil(this.king, arg0King2.getFootX() + 144.0, null, 0.1, true, function() {
+                    this.king.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
+                    var arg0King: en.KingSkin = this.king;
                     arg0King.dir = -1;
                 });
             };
@@ -361,18 +361,10 @@ class DoubleHero extends GameCinematic {
         this.fxPool.update(this.tmod * 0.5, null);
                 if (this.cd.has("charge")) {
             var offX: Int = 20;
-            var hero2: en.Hero = this.hero;
-            var hero3: en.Hero = this.hero;
-            pr.Game.ME.curLevel.fx.chargePunchGolem(0, (hero2.cx + hero2.xr) * 24.0 - offX, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, 100.0, (1.0 - this.cd.getRatio("charge")), 16777215);
-            var king2: en.KingSkin = this.king;
-            var king3: en.KingSkin = this.king;
-            pr.Game.ME.curLevel.fx.chargePunchGolem(1, (king2.cx + king2.xr) * 24.0 + offX, (king3.cy + king3.yr) * 24.0 - king3.hei * 0.5, 100.0, (1.0 - this.cd.getRatio("charge")), 16777215);
-            var hero4: en.Hero = this.hero;
-            var hero5: en.Hero = this.hero;
-            pr.Game.ME.curLevel.fx.chargeCircleToDot((hero4.cx + hero4.xr) * 24.0 - offX, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, 50.0, (1.0 - this.cd.getRatio("charge")), 16711680, null);
-            var king4: en.KingSkin = this.king;
-            var king5: en.KingSkin = this.king;
-            pr.Game.ME.curLevel.fx.chargeCircleToDot((king4.cx + king4.xr) * 24.0 + offX, (king5.cy + king5.yr) * 24.0 - king5.hei * 0.5, 50.0, (1.0 - this.cd.getRatio("charge")), 16711680, null);
+            pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.getFootX() - offX, this.hero.getCenterY(), 100.0, (1.0 - this.cd.getRatio("charge")), 16777215);
+            pr.Game.ME.curLevel.fx.chargePunchGolem(1, this.king.getFootX() + offX, this.king.getCenterY(), 100.0, (1.0 - this.cd.getRatio("charge")), 16777215);
+            pr.Game.ME.curLevel.fx.chargeCircleToDot(this.hero.getFootX() - offX, this.hero.getCenterY(), 50.0, (1.0 - this.cd.getRatio("charge")), 16711680, null);
+            pr.Game.ME.curLevel.fx.chargeCircleToDot(this.king.getFootX() + offX, this.king.getCenterY(), 50.0, (1.0 - this.cd.getRatio("charge")), 16711680, null);
             var cd2: Cooldown = this.cd;
             var value: Float = 0.1 * this.cd.baseFps;
             var flag: Bool;
@@ -384,20 +376,12 @@ class DoubleHero extends GameCinematic {
             }
             if (!flag) {
                 var curLevelFx2: Fx = pr.Game.ME.curLevel.fx;
-                var hero6: en.Hero = this.hero;
-                var dx: Float = (hero6.cx + hero6.xr) * 24.0 - offX;
+                var dx: Float = this.hero.getFootX() - offX;
                 dx += Math.random() * 50.0 * (Std.random(2) * 2 - 1);
-                var hero7: en.Hero = this.hero;
-                var hero8: en.Hero = this.hero;
-                var hero9: en.Hero = this.hero;
-                curLevelFx2.lightningBolt(dx, (hero7.cy + hero7.yr) * 24.0, (hero8.cx + hero8.xr) * 24.0 - offX, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
+                curLevelFx2.lightningBolt(dx, this.hero.getFootY(), this.hero.getFootX() - offX, this.hero.getCenterY(), 5.0, 16777215, 16711680, cast 1, true, false);
                 var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-                var king6: en.KingSkin = this.king;
-                var kingBoltX: Float = (king6.cx + king6.xr) * 24.0 + offX + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
-                var king7: en.KingSkin = this.king;
-                var king8: en.KingSkin = this.king;
-                var king9: en.KingSkin = this.king;
-                curLevelFx.lightningBolt(kingBoltX, (king7.cy + king7.yr) * 24.0, (king8.cx + king8.xr) * 24.0 + offX, (king9.cy + king9.yr) * 24.0 - king9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
+                var kingBoltX: Float = this.king.getFootX() + offX + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
+                curLevelFx.lightningBolt(kingBoltX, this.king.getFootY(), this.king.getFootX() + offX, this.king.getCenterY(), 5.0, 16777215, 16711680, cast 1, true, false);
             }
         }
         if (this.cd.has("dash")) {

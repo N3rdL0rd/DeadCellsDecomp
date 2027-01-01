@@ -77,7 +77,7 @@ class OilSword extends tool.Weapon {
         }
         if (atk.isSuccess()) {
             if (this.owner.cd.has("hotOilSword" + this.item.permanentId)) {
-                this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.hit_fire, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
+                this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.hit_fire, e.getFootX(), e.getCenterY(), null, null, null);
             }
             if (e.affects[88].length > 0) {
                 this.owner.cd.setF("hotOilSword" + this.item.permanentId, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);

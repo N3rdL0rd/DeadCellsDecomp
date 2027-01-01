@@ -13,7 +13,7 @@ class BankEntering extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(chest, null);
             100;
             if (!isOpen) {
-                this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 38.0, 1, (null : (Void -> Void)));
+                this.heroWalkUntil(hero, chest.getFootX() - 38.0, 1, (null : (Void -> Void)));
                 end("walk");
                 hero.spr.get_anim().play("kickChest", null, null);
                 600;
@@ -25,10 +25,10 @@ class BankEntering extends GameCinematic {
                 pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
                 pr.Game.ME.curLevel.viewport.track(hero, null);
             } else {
-                this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 20.0, 1, (null : (Void -> Void)));
+                this.heroWalkUntil(hero, chest.getFootX() - 20.0, 1, (null : (Void -> Void)));
                 end;
                 250;
-                pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.hero.jump, (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, null, null);
+                pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.hero.jump, hero.getFootX(), hero.getCenterY(), null, null, null);
                 hero.bump(0.0, -0.6, null);
                 500;
                 chest.setDepth(Const.DP_ROOM_FRONT_HERO);

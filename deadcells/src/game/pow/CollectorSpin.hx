@@ -256,7 +256,7 @@ class CollectorSpin extends Power {
             var owner7: en.Hero = (cast this.owner : en.Hero);
             var ownerCellX: Float = owner7.cx + owner7.xr;
             var owner8: en.Hero = (cast this.owner : en.Hero);
-            var ownerCenterY: Float = (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5;
+            var ownerCenterY: Float = owner8.getCenterY();
             var itemData18: Data.Item;
             if (this.item == null) {
                 itemData18 = null;
@@ -1583,7 +1583,7 @@ class CollectorSpin extends Power {
             if (!flag) {
                 var owner3: en.Hero = (cast this.owner : en.Hero);
                 var owner2: en.Hero = (cast this.owner : en.Hero);
-                FlashLight.create((cast this.owner : en.Hero)._level, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 16733440, 240.0, cast 2, 0.1, null);
+                FlashLight.create((cast this.owner : en.Hero)._level, owner3.getFootX(), owner2.getCenterY(), 16733440, 240.0, cast 2, 0.1, null);
             }
         }
         var cdFx: Bool = this.owner.cd.has("spinFx");

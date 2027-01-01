@@ -25,8 +25,8 @@ class ScoreTip extends Process {
         super(e._level.game);
         this.e = e;
         this.level = e._level;
-        this.fromX = (e.cx + e.xr) * 24.0;
-        this.fromY = cast(isTop, Bool) ? (e.cy + e.yr) * 24.0 - e.hei : (e.cy + e.yr) * 24.0;
+        this.fromX = e.getFootX();
+        this.fromY = cast(isTop, Bool) ? e.getFootY() - e.hei : e.getFootY();
         this.isTop = cast(isTop, Bool);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
         this.f = new h2d.Flow(this.root);

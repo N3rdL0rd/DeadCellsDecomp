@@ -196,10 +196,10 @@ class TriggeredPF extends en.LevelTrap {
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy + cast(n, Int)));
         if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
             var la: level.LevelAudio = this._level.lAudio;
-            la.playEventAt(hxd.Res.sfx.hero.step_trap, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, null, null);
+            la.playEventAt(hxd.Res.sfx.hero.step_trap, this.getFootX(), this.getCenterY(), 0.3, null, null);
         } else {
             var la2: level.LevelAudio = this._level.lAudio;
-            la2.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
+            la2.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, this.getFootX(), this.getCenterY(), 0.7, null, null);
         }
     }
 

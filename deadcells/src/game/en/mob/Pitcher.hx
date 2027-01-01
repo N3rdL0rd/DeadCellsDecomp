@@ -326,7 +326,7 @@ class Pitcher extends en.Mob {
             dir3 = this.dir;
         } else {
             var cellX: Float = this.cx + this.xr;
-            dir3 = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
+            dir3 = (aTarget.getFootX() < cellX * 24.0 ? -1 : 1);
         }
         this.dir = dir3;
         var throwingSpot: tool.CPoint = this.chooseThrowingSpot();
@@ -338,8 +338,8 @@ class Pitcher extends en.Mob {
             satyr.turnBackAt(this);
         }
         this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).play("loadAtk", 99999, true);
-        var x: Float = (throwingSpot.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0;
-        var y: Float = (throwingSpot.cy + 1) * 24 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        var x: Float = (throwingSpot.cx + 0.5) * 24.0 - this.getFootX();
+        var y: Float = (throwingSpot.cy + 1) * 24 - this.getCenterY();
         this.ang = Math.atan2(y, x);
         var cellX: Float = this.cx + this.xr;
         var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
@@ -347,11 +347,11 @@ class Pitcher extends en.Mob {
         var value5: Float = throwingSpot.cy + 0.5;
         var dist: Float = Math.sqrt((cellX - value4) * (cellX - value4) + (centerY - value5) * (centerY - value5));
         this.dis = dist * 24.0;
-        this._level.fx.linePreview((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * 24.0, this.ang, this.dis, inf.charge, 16711680, null);
+        this._level.fx.linePreview(this.getFootX() + Math.cos(this.ang) * 24.0, this.getCenterY() + Math.sin(this.ang) * 24.0, this.ang, this.dis, inf.charge, 16711680, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this._level.fx.playEnmAnim("fxLaurelAtk/fxLaurelAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, cast(inf.execAnimSpd, Float) * atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("fxLaurelAtk/fxLaurelAtk", this.getFootX(), this.getFootY(), this.dir, 1.0, cast(inf.execAnimSpd, Float) * atk.getCastSpeed(), null);
         this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).chain("atkIdle");
         atk.playReleaseSfx(null, null);
         return;
@@ -461,10 +461,10 @@ class Pitcher extends en.Mob {
                 if (item3 == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    targetX = (item3.cx + item3.xr) * 24.0;
-                    var targetCenterY: Float = (item3.cy + item3.yr) * 24.0 - item3.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    targetX = item3.getFootX();
+                    var targetCenterY: Float = item3.getCenterY();
                     dist = Math.sqrt((xPx - targetX) * (xPx - targetX) + (centerY - targetCenterY) * (centerY - targetCenterY));
                 }
                 all.score = score + -dist;
@@ -491,7 +491,7 @@ class Pitcher extends en.Mob {
             if (arg0THardy == null) {
                 dir7 = this.dir;
             } else {
-                dir7 = ((this.cx + this.xr) * 24.0 > (arg0THardy.cx + arg0THardy.xr) * 24.0 ? -1 : 1);
+                dir7 = (this.getFootX() > arg0THardy.getFootX() ? -1 : 1);
             }
             this.dir = dir7;
             this.tHardy.laurelCalled(this);
@@ -571,7 +571,7 @@ class Pitcher extends en.Mob {
         };
         this.throwHardyAtk.dynOnAnnounce = () -> {
         tLocked = true;
-        this.dir = (tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1;
+        this.dir = (tPoint_cx[0] + 0.5) * 24.0 < this.getFootX() ? -1 : 1;
         return;
     };
         this.throwHardyAtk.dynOnAttackAnim = () -> {
@@ -621,14 +621,14 @@ class Pitcher extends en.Mob {
     };
         this.throwRockAtk.dynOnAnnounce = () -> {
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
-        this._level.fx.linePreview((this.cx + this.xr) * 24.0 + this.dir * 24 * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, ang, 24.0 * cast(inf2.props.distance, Float), 0.6, 12947475, null);
+        this._level.fx.linePreview(this.getFootX() + this.dir * 24 * 0.5, this.getCenterY(), ang, 24.0 * cast(inf2.props.distance, Float), 0.6, 12947475, null);
         return;
     };
         this.throwRockAtk.dynOnAttackAnim = () -> {
         this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).chain("atkCLoadIdle");
         this.throwRockAtk.playReleaseSfx(null, null);
-        this._level.fx.playEnmAnim("fxLaurelAtkC/fxLaurelAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, cast(inf2.execAnimSpd, Float) * this.throwRockAtk.getCastSpeed(), null);
-        this._level.fx.groundStones((this.cx + this.xr) * 24.0 - this.dir * 24, (this.cy + this.yr) * 24.0, null, 0.5);
+        this._level.fx.playEnmAnim("fxLaurelAtkC/fxLaurelAtkC", this.getFootX(), this.getFootY(), this.dir, 1.0, cast(inf2.execAnimSpd, Float) * this.throwRockAtk.getCastSpeed(), null);
+        this._level.fx.groundStones(this.getFootX() - this.dir * 24, this.getFootY(), null, 0.5);
         return;
     };
         this.throwRockAtk.dynOnChargeComplete = () -> {
@@ -637,7 +637,7 @@ class Pitcher extends en.Mob {
         var ang: Float = (dir == 1 ? -cast(inf2.props.ang, Float) : 3.14 + cast(inf2.props.ang, Float));
         var b: en.bu.ThrownRock = new en.bu.ThrownRock(this, atk, ang, cast(inf2.props.speed, Float));
         b.init();
-        b.setPosPixel((this.cx + this.xr) * 24.0 + this.dir * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        b.setPosPixel(this.getFootX() + this.dir * 24, this.getCenterY());
         var bSpr: HSprite = b.spr;
 
                 bSpr.set(null, this.rockSprite.group.id);
@@ -647,7 +647,7 @@ class Pitcher extends en.Mob {
         b.tail = en.BulletTail.Line(16758801, 0.4, null);
         b.isHeavy = true;
         b.onBulletHit = function(inf: Entity, atk: tool.atk.AttackData): Void {
-            this._level.fx.dirtExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0, 6507316, 6451334);
+            this._level.fx.dirtExplosion(b.getFootX(), b.getCenterY(), 24.0, 6507316, 6451334);
             if (atk.isSuccess()) {
                 inf.bump(this.dir * cast(inf2.props.bump, Float), 0.0, null);
                 inf.setAffectS(8, cast(inf2.props.duration, Float));
@@ -855,7 +855,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         super.enableRepelling();
         if (this.revealer != null) {
             var revealer: Entity = this.revealer;
-            var dir: Int = (revealer == null ? this.dir : ((revealer.cx + revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (revealer == null ? this.dir : (revealer.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
             super.addThreat(this.revealer, 100.0);
         }
@@ -867,8 +867,8 @@ class NunchuckPitcher extends en.mob.Pitcher {
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
         }
-        this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        this._level.fx.risingMob(this.getFootX(), this.getFootY(), this.revealDurationS, 14305573, 1501552);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, this.getFootX(), this.getCenterY(), null, null, "enm_rise");
     }
 
     public override function canBeRevealedBy(h: en.Hero): Bool {

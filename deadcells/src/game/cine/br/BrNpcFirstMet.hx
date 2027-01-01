@@ -15,7 +15,7 @@ class BrNpcFirstMet extends GameCinematic {
         this.cm.create({
             pr.Game.ME.curLevel.viewport.track(npc, null);
             hero.lookAt(npc);
-            this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 - npc.dir * 4 * 24, npc.dir, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, npc.getFootX() - npc.dir * 4 * 24, npc.dir, (null : (Void -> Void)));
             end;
             npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_MET_1 || Dialog boss rush NPC first encounter in Prison", null), null, null, null);
             end;

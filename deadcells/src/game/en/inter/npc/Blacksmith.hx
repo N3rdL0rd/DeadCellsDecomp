@@ -77,11 +77,9 @@ class Blacksmith extends en.inter.Npc {
     public function headLookAt(e: Entity, opposite: Null<Bool> = false): Void {
         var headFlip3: Bool;
         if (this.dir == 1) {
-            var gameHero: en.Hero = this._level.game.hero;
-            headFlip3 = (gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0;
+            headFlip3 = this._level.game.hero.getFootX() < this.getFootX();
         } else {
-            var gameHero2: en.Hero = this._level.game.hero;
-            headFlip3 = (gameHero2.cx + gameHero2.xr) * 24.0 > (this.cx + this.xr) * 24.0;
+            headFlip3 = this._level.game.hero.getFootX() > this.getFootX();
         }
         this.headFlip = headFlip3;
         if (cast(opposite, Bool)) {

@@ -74,15 +74,15 @@ class EnterThroneBossRush extends GameCinematic {
             pr.Game.ME.curLevel.fx.flashMask(5561314, 0.28, 1);
             pr.Game.ME.curLevel.fx.khStompCore(this.boss.getFootX() + this.boss.dir * 15, this.boss.getFootY(), 11446152, 3670010);
             200 >> @:step {
-                var arg0Boss: en.mob.boss.KingsHand = (this).boss;
-                var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
-                pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + (this).boss.dir * 50, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
+                var arg0Boss: en.mob.boss.KingsHand = this.boss;
+                var arg0Boss2: en.mob.boss.KingsHand = this.boss;
+                pr.Game.ME.curLevel.fx.khStompCore(arg0Boss.getFootX() + this.boss.dir * 50, arg0Boss2.getFootY(), 11446152, 3670010);
             };
             200 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
             @:step {
                 var arg0Boss: en.mob.boss.KingsHand = this.boss;
                 var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-                pr.Game.ME.curLevel.fx.khIntroJump((arg0Boss.cx + arg0Boss.xr) * 24.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - 10.0, this.boss.dir);
+                pr.Game.ME.curLevel.fx.khIntroJump(arg0Boss.getFootX(), arg0Boss2.getFootY() - 10.0, this.boss.dir);
             };
             pr.Game.ME.curLevel.viewport.shakeS(0.2, 2.5, 3.0);
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 3);
@@ -98,7 +98,7 @@ class EnterThroneBossRush extends GameCinematic {
             @:step {
                 var arg0Boss: en.mob.boss.KingsHand = this.boss;
                 var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-                pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 50.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 15.0, null);
+                pr.Game.ME.curLevel.viewport.goTo(arg0Boss.getFootX() - 50.0, arg0Boss2.getCenterY() - 15.0, null);
             };
             200;
             this.boss.lookAt(hero);

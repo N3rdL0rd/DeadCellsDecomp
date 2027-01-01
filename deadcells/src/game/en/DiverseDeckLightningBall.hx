@@ -46,7 +46,7 @@ class DiverseDeckLightningBall extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function fixedUpdate(): Void {
@@ -78,7 +78,7 @@ class DiverseDeckLightningBall extends Entity {
         if (parentHero.spr != null) {
             value = parentHero.spr.x;
         } else {
-            value = (parentHero.cx + parentHero.xr) * 24.0;
+            value = parentHero.getFootX();
         }
         var power5: pow.DiverseDeck.DiverseDeckBase = this.power;
         if (power5.item == null) {
@@ -92,7 +92,7 @@ class DiverseDeckLightningBall extends Entity {
         if (parentHero2.spr != null) {
             value2 = parentHero2.spr.y;
         } else {
-            value2 = (parentHero2.cy + parentHero2.yr) * 24.0;
+            value2 = parentHero2.getFootY();
         }
         var power6: pow.DiverseDeck.DiverseDeckBase = this.power;
         if (power6.item == null) {

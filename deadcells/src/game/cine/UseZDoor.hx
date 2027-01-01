@@ -9,7 +9,7 @@ class UseZDoor extends GameCinematic {
     public function new(hero: en.Hero, door: Entity, onComplete: (Void -> Void)) {
         super();
         this.cm.create({
-            this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0, hero.dir, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, door.getFootX(), hero.dir, (null : (Void -> Void)));
             end;
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
             hero.spr.get_anim().play("walkOut", null, null).setSpeed(1.5);

@@ -113,7 +113,7 @@ class Tick extends en.Mob {
         Boot.ME.slowMo(0.4, 0.2, null, null);
         var value: Float = ((this : Entity).sprScaleX + (this : Entity).sprScaleY) * 0.5;
         (this : Entity).sprScaleX = (this : Entity).sprScaleY = value + 0.05;
-        this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.eliteAnger(this.getFootX(), this.getCenterY());
         super.setAffectS(34, 99999.0);
         super.setAffectS(8, 1.0);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_elite_phase, null, null, null);
@@ -159,14 +159,14 @@ class Tick extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxTick, fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxTick, fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk.getCastSpeed());
         return;
     };
         atk.dynOnTouchEntity = (e) -> {
         if (tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e).hitResult != HitResult.Miss) {
             if (inf.props.bump != null) {
                 if (cast(inf.props.bump, Float) > 0.0) {
-                    e.bump(((e == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float) : Float), -0.1 * cast(inf.props.bump, Float), null);
+                    e.bump(((e == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > e.getFootX() ? -1 : 1)) * cast(inf.props.bump, Float) : Float), -0.1 * cast(inf.props.bump, Float), null);
                 }
             }
         }
@@ -260,7 +260,7 @@ class Tick extends en.Mob {
         var loadCache: hxd.res.Resource = hxd.Res.sfx.weapon.hit_blood;
         bullet.hitSound = bullet.blockSound = (cast loadCache : hxd.res.Sound);
         bullet.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
-        this._level.fx.playAnimOld("shot", (bullet.cx + bullet.xr) * 24.0, (bullet.cy + bullet.yr) * 24.0 - bullet.hei * 0.5, this.dir, null, null, null);
+        this._level.fx.playAnimOld("shot", bullet.getFootX(), bullet.getCenterY(), this.dir, null, null, null);
         this._level.fx.shoot(super.get_shootX(), super.get_shootY(), ang, 7819992);
     }
 
@@ -315,7 +315,7 @@ class Tick extends en.Mob {
             if (revealer == null) {
                 dir = this.dir;
             } else {
-                dir = ((revealer.cx + revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                dir = (revealer.getFootX() < this.getFootX() ? -1 : 1);
             }
             this.dir = dir;
             super.addThreat(this.revealer, 100.0);

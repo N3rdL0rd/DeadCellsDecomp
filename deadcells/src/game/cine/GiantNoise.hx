@@ -17,7 +17,7 @@ class GiantNoise extends GameCinematic {
             this.hero.dir = 1;
             pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
             pr.Game.ME.curLevel.fx.flashMask(15031087, 0.15, 2);
-            pr.Game.ME.curLevel.fx.monsterDoorSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 60.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 96.0, 13219221, -1);
+            pr.Game.ME.curLevel.fx.monsterDoorSmokeExplosion(h.getFootX() + pr.Game.ME.curLevel.viewport.wid * 0.5 + 60.0, h.getCenterY() + 30.0, 96.0, 13219221, -1);
             1500;
             this.hero.spr.get_anim().play("rise", null, null);
             1000;

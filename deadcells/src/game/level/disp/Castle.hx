@@ -459,8 +459,8 @@ class Castle extends BiomeDisp {
                 fxPivot2.usingFactor = true;
                 fxPivot2.isUndefined = false;
                 fx.updateTile();
-                fx.x = (e.cx + e.xr) * 24.0;
-                fx.y = (e.cy + e.yr) * 24.0;
+                fx.x = e.getFootX();
+                fx.y = e.getFootY();
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -474,7 +474,7 @@ class Castle extends BiomeDisp {
                 if (!animManager2.destroyed && animManager2.stack.length > 0) {
                     animManager2.stack[animManager2.stack.length - 1].speed = 0.25;
                 }
-                super.addDecoLight((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - 24.0, "CastleDoorLight");
+                super.addDecoLight(e.getFootX(), e.getFootY() - 24.0, "CastleDoorLight");
                 if (e.destColor == null) {
                     (cast e.spr.addShader(this.glowShader) : GlowKey);
                 }

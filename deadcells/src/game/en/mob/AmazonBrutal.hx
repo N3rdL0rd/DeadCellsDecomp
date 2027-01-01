@@ -175,8 +175,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             speedBump = cast(inf.props.bump, Float) + 0.4;
             this.cd.setS("onionSkin", 1., false);
         }
-        var gameHero: en.Hero = this._level.game.hero;
-        var dx: Float = (gameHero.cx + gameHero.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+        var dx: Float = this._level.game.hero.getFootX() - this.getFootX();
         var distWithHero: Float = (dx < 0.0 ? -dx : dx) * 0.041666666666666664;
         var distCoeff: Float = (distWithHero - cast(inf.props.triggerDelay, Float)) / (cast(inf.props.triggerDelay2, Float) - cast(inf.props.triggerDelay, Float));
         distCoeff = (distCoeff < 0.0 ? 0.0 : (distCoeff > 1.0 ? 1.0 : distCoeff));
@@ -204,7 +203,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a.fxStartFrame = 10;
         a.dynOnFxFrame = () -> {
-            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkC", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a.getCastSpeed());
+            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkC", (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), this.dir, 1.0, a.getCastSpeed());
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -253,7 +252,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a4.fxStartFrame = 12;
         a4.dynOnFxFrame = () -> {
-            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkB", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a4.getCastSpeed());
+            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkB", (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), this.dir, 1.0, a4.getCastSpeed());
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -293,7 +292,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a2.fxStartFrame = 12;
         a2.dynOnFxFrame = () -> {
-            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkA", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a2.getCastSpeed());
+            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkA", (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), this.dir, 1.0, a2.getCastSpeed());
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -339,7 +338,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this.spr.get_anim().play("wallJump", null, null).onEnd(startSpinFeedback);
         this.spr.get_anim().play(inf3.execAnim, 99999, true);
         a3.playChargeSfx(null, null);
-        var angleToTarget2: Float = 3.141592653589793 + Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.targetWallPos.y * 24, (this.cx + this.xr) * 24.0 - this.targetWallPos.x * 24);
+        var angleToTarget2: Float = 3.141592653589793 + Math.atan2(this.getCenterY() - this.targetWallPos.y * 24, this.getFootX() - this.targetWallPos.x * 24);
         angleToTarget = angleToTarget2;
         var cellX: Float = this.cx + this.xr;
         var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
@@ -347,13 +346,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var value6: Float = this.targetWallPos.y + 0.5;
         var dist: Float = Math.sqrt((cellX - value5) * (cellX - value5) + (centerY - value6) * (centerY - value6));
         distToTarget = dist;
-        fxStartY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        fxStartY = this.getCenterY();
         return;
     };
         a3.dynOnCharging = (inf) -> {
         var propsTriggerDelay: Float = cast(inf3.props.triggerDelay, Float);
         if (propsTriggerDelay < inf) {
-            this._level.fx.amazonBrutalDash((this.cx + this.xr) * 24.0, fxStartY, distToTarget * 24.0, angleToTarget, inf, 15637265);
+            this._level.fx.amazonBrutalDash(this.getFootX(), fxStartY, distToTarget * 24.0, angleToTarget, inf, 15637265);
         }
         return;
     };
@@ -406,7 +405,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         s.dynOnChargeStart = () -> {
         this.tpResistance(true);
         this.cd.setF("teleport", (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, this.getFootX(), this.getCenterY(), null, null, null);
         var cd3: tool.Cooldown = this.cd;
         cd3.unset("wantCcAttack");
         var cd4: tool.Cooldown = this.cd;
@@ -453,17 +452,17 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
             var dir = (this.teleportTo.cx > this.cx ? 1 : (this.teleportTo.cx < this.cx ? -1 : this.dir));
         this.dir = dir;
-        this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 9711313);
+        this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 9711313);
         if (this.inBossRoom()) {
             this.addAfterImage((this.teleportTo.cx + 4 * this.dir * -1) * 24, (this.teleportTo.cy - 4) * 24, this.dir);
         }
             var d = s.chargeF > 0.0 ? s.framesToSec(s.chargeF) : 0.0;
         this._level.fx.teleportArrival((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, d, 15286550);
-        this._level.fx.aggressiveTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
+        this._level.fx.aggressiveTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
         return;
     };
         s.dynOnChargeComplete = function(): Void {
-            this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
+            this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
             this.spr.get_anim().play(this.infTeleport.execAnim, null, null).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
             if (this.tpAwayFromHeroBool || this.fledChase) {
                     s.playReleaseSfx(null, null);
@@ -989,7 +988,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
                 this.dy = 0.0;
                 var aTarget2: Entity = this.aTarget;
-                var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
                 this.dir = dir;
                 if (Math.abs(this.aTarget.cx - this.cx) < 5.0 && super.hasSkillCharging() == false && this.queuedOldSkill == null) {
                     var oldSkill: OldSkill = super.getOldSkill("atkA");
@@ -1009,7 +1008,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         this.move.stop();
                     } else {
                         var aTarget3: Entity = this.aTarget;
-                        var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                        var dir3: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -1034,7 +1033,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                                 move = this.move;
                                 var pf2: Platform = super.get_pf();
                                 var aTarget4: Entity = this.aTarget;
-                                move.goto(((aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) == -1 ? pf2.left : pf2.left + pf2.wid - 1), super.get_pf().walkY);
+                                move.goto(((aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1)) == -1 ? pf2.left : pf2.left + pf2.wid - 1), super.get_pf().walkY);
                             }
                         }
                     }
@@ -1160,8 +1159,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         var value: Float = (this.targetWallPos.x + offsetX) * 24;
         var cyPx: Float = this.cy * 24;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         if (Math.sqrt((xPx - value) * (xPx - value) + (centerY - cyPx) * (centerY - cyPx)) <= 48.0) {
             super.cancelVelocities();
             super.setPosPixel((this.targetWallPos.x + offsetX) * 24, this.cy * 24);
@@ -1185,8 +1184,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         var cineTargetWallPosX: Float = this.cineTargetWallPos.x * 24;
         var cineTargetWallPosY: Float = this.cineTargetWallPos.y * 24;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         if (Math.sqrt((xPx - cineTargetWallPosX) * (xPx - cineTargetWallPosX) + (centerY - cineTargetWallPosY) * (centerY - cineTargetWallPosY)) <= 48.0) {
             if (this.cd.has("forceTelejump")) {
                 var cd2: tool.Cooldown = this.cd;
@@ -1350,13 +1349,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                 end("deathAnim");
                 1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
             } else {
                 this.checkForBossRushEnrage();
                 this.spr.get_anim().play("death", null, null).stopOnLastFrame();
                 1300;
                 1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
             }
             350;
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null);

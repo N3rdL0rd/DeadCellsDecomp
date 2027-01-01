@@ -43,7 +43,7 @@ class Boomerang extends Entity {
         this.dir = this.parent.dir;
         this.isAlwaysUpdated = true;
         super.setPosPixel(from.get_shootX(), from.get_shootY());
-        this.origin = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this.origin = new tool.FPoint(this.getFootX(), this.getCenterY());
         var dx: Float = Math.cos(ang);
         dx *= cast(this.inf.props.speed, Float);
         dx *= 3.0;
@@ -54,7 +54,7 @@ class Boomerang extends Entity {
         this.dy = dx;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("lifeLimit", cast(this.inf.props.duration, Float) * this.cd.baseFps, false);
-        var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_boomerang_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.4, null, null);
+        var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_boomerang_loop, this.getFootX(), this.getFootY(), 0.4, null, null);
         e.holdWhile(function(): Bool {
         if (this.life > 0) {
             return !this.destroyed;
@@ -118,7 +118,7 @@ class Boomerang extends Entity {
             this.updateSkin();
             var parent: Entity = this.parent;
             var value2: Float = this.backHits / cast(this.inf.props.count, Int);
-            var dir: Int = (parent == null ? this.dir : ((parent.cx + parent.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (parent == null ? this.dir : (parent.getFootX() < this.getFootX() ? -1 : 1));
             this.dx = -dir * cast(this.inf.props.bump, Float) * (1.0 - (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2))) * (0.8 + Math.random() * 0.19999999999999996);
             this.dy = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             if (this.comingBack) {
@@ -176,7 +176,7 @@ class Boomerang extends Entity {
             @:bypassAccessor item.ammo = maxAmmo3;
             HUD.ME.updateAmmo(this.item);
         }
-        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, 9742526);
+        this._level.fx.chargeStarFree(this.getFootX(), this.getCenterY(), 0.3, 9742526);
         super.destroy();
     }
 
@@ -185,7 +185,7 @@ class Boomerang extends Entity {
             this._level.fx.boomerangSparks(this, 16762368);
             this.onObstacle();
             this.dx = 0.0;
-            this._level.fx.sparkBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 8106444);
+            this._level.fx.sparkBomb(this.getFootX(), this.getCenterY(), 8106444);
             this.ang += 3.14 + (0.05 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
         }
         if (!this.comingBack) {
@@ -197,7 +197,7 @@ class Boomerang extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function postUpdate(): Void {
@@ -225,7 +225,7 @@ class Boomerang extends Entity {
         }
         if (this.comingBack) {
             var parent4: Entity = this.parent;
-            var ang3: Float = (parent4 == null ? 0.0 : Math.atan2((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent4.cx + parent4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang3: Float = (parent4 == null ? 0.0 : Math.atan2(parent4.getCenterY() - this.getCenterY(), parent4.getFootX() - this.getFootX()));
             var ang2: Float = this.ang;
             var ang4: Float = ang3;
             while (ang4 < -3.141592653589793) {
@@ -254,7 +254,7 @@ class Boomerang extends Entity {
             }
 this.ang += ({
             var parent2: Entity = this.parent;
-            var ang: Float = (parent2 == null ? 0.0 : Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang: Float = (parent2 == null ? 0.0 : Math.atan2(parent2.getCenterY() - this.getCenterY(), parent2.getFootX() - this.getFootX()));
             var ang4: Float = this.ang;
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
@@ -283,8 +283,8 @@ this.ang += ({
             var origin: tool.FPoint = this.origin;
             var x2: Float = origin.x;
             var y2: Float = origin.y;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             if (Math.sqrt((xPx - x2) * (xPx - x2) + (centerY - y2) * (centerY - y2)) / 24.0 >= this.maxDistCase) {
                 this.comeBack(false);
             }

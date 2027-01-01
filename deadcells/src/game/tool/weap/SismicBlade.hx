@@ -174,14 +174,14 @@ class SismicBlade extends tool.Weapon {
                     var e2: Entity = e.next();
                     var flag: Bool;
                     if (e2.life > 0 && !e2.destroyed) {
-                        var value: Float = (this.pt.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
+                        var value: Float = (this.pt.cx + 0.5) * 24.0 - e2.getFootX();
                         flag = (value < 0.0 ? -value : value) <= 36.0;
                     } else {
                         flag = false;
                     }
                     var flag2: Bool;
                     if (flag) {
-                        var value2: Float = (this.pt.cy + 0.5) * 24.0 - (e2.cy + e2.yr) * 24.0;
+                        var value2: Float = (this.pt.cy + 0.5) * 24.0 - e2.getFootY();
                         flag2 = (value2 < 0.0 ? -value2 : value2) <= 48.0;
                     } else {
                         flag2 = false;

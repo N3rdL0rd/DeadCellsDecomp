@@ -358,7 +358,7 @@ class PirateChief extends en.Mob {
         if (this.elite) {
             r *= 1.5;
         }
-        g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
+        g._level.fx.deflagration(g.getFootX(), g.getCenterY(), r, 16711680, 6041984);
         g._level.viewport.shakeS(1.0, 1.0, 0.5);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
@@ -373,10 +373,10 @@ class PirateChief extends en.Mob {
             if (e2 == null) {
                 dist = 99999.0;
             } else {
-                var gX: Float = (g.cx + g.xr) * 24.0;
-                var gCenterY: Float = ((g.cy + g.yr) * 24.0) - g.hei * 0.5;
-                var eX: Float = (e2.cx + e2.xr) * 24.0;
-                var eY: Float = (e2.cy + e2.yr) * 24.0;
+                var gX: Float = g.getFootX();
+                var gCenterY: Float = (g.getFootY()) - g.hei * 0.5;
+                var eX: Float = e2.getFootX();
+                var eY: Float = e2.getFootY();
                 var value6: Float = e2.hei * 0.5;
                 dist = Math.sqrt((gX - eX) * (gX - eX) + (gCenterY - (eY - value6)) * (gCenterY - (eY - value6)));
             }
@@ -391,7 +391,7 @@ class PirateChief extends en.Mob {
                 if (e2 == null) {
                     dir = g.dir;
                 } else {
-                    if ((g.cx + g.xr) * 24.0 > (e2.cx + e2.xr) * 24.0) {
+                    if (g.getFootX() > e2.getFootX()) {
                         dir = -1;
                     } else {
                         dir = 1;
@@ -473,7 +473,7 @@ class PirateChief extends en.Mob {
     public function doSlash(): Void {
         var pickLimit: Null<Int> = null;
         var inf: Data.Mob_skill = super.getOldSkillInfos("slash");
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 40, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1), null);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 40, this.getCenterY(), this.dir, 0.75, (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1), null);
         this.bashAtk.playReleaseSfx(null, null);
         var dir3: Int = this.dir;
         var absDiff: Float;
@@ -1014,7 +1014,7 @@ class PirateChief extends en.Mob {
                     }
                     if (cast(range, Float) < value) {
                         var aTarget5: Entity = this.aTarget;
-                        var dir: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (aTarget5 == null ? this.dir : (aTarget5.getFootX() < this.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -1038,7 +1038,7 @@ class PirateChief extends en.Mob {
                             move = this.move;
                             var pf3: Platform = super.get_pf();
                             var aTarget6: Entity = this.aTarget;
-                            move.goto(((aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) == -1 ? pf3.left : pf3.left + pf3.wid - 1), super.get_pf().walkY);
+                            move.goto(((aTarget6 == null ? this.dir : (aTarget6.getFootX() < this.getFootX() ? -1 : 1)) == -1 ? pf3.left : pf3.left + pf3.wid - 1), super.get_pf().walkY);
                         }
                     }
                 }
@@ -1064,18 +1064,18 @@ class PirateChief extends en.Mob {
                                 value11 = hitArea.x;
                             } else {
                                 var relativeTo2: Entity = hitArea.relativeTo;
-                                value11 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                value11 = relativeTo2.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var flag5: Bool;
-                            if (value11 >= (aTarget7.cx + aTarget7.xr) * 24.0 - aTarget7.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value11 >= aTarget7.getFootX() - aTarget7.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value12: Float;
                                 if (hitArea.relativeTo == null) {
                                     value12 = hitArea.x;
                                 } else {
                                     var relativeTo3: Entity = hitArea.relativeTo;
-                                    value12 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value12 = relativeTo3.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                flag5 = value12 < (aTarget7.cx + aTarget7.xr) * 24.0 + aTarget7.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag5 = value12 < aTarget7.getFootX() + aTarget7.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -1087,13 +1087,13 @@ class PirateChief extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = hitArea.relativeTo;
-                                        value13 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value13 = relativeTo4.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var relativeTo5: Entity = hitArea.relativeTo;
-                                        value13 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + hitArea.y;
+                                        value13 = relativeTo5.getCenterY() + hitArea.y;
                                     }
                                 }
-                                flag6 = value13 >= (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - aTarget7.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag6 = value13 >= aTarget7.getCenterY() - aTarget7.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -1104,13 +1104,13 @@ class PirateChief extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = hitArea.relativeTo;
-                                        value14 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value14 = relativeTo6.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var relativeTo7: Entity = hitArea.relativeTo;
-                                        value14 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + hitArea.y;
+                                        value14 = relativeTo7.getCenterY() + hitArea.y;
                                     }
                                 }
-                                flag4 = value14 < (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 + aTarget7.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag4 = value14 < aTarget7.getCenterY() + aTarget7.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -1120,18 +1120,18 @@ class PirateChief extends en.Mob {
                                 value15 = hitArea.x;
                             } else {
                                 var relativeTo8: Entity = hitArea.relativeTo;
-                                value15 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                value15 = relativeTo8.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var flag7: Bool;
-                            if (value15 >= (aTarget7.cx + aTarget7.xr) * 24.0 - aTarget7.radius - hitArea.widPx * 0.5) {
+                            if (value15 >= aTarget7.getFootX() - aTarget7.radius - hitArea.widPx * 0.5) {
                                 var value16: Float;
                                 if (hitArea.relativeTo == null) {
                                     value16 = hitArea.x;
                                 } else {
                                     var relativeTo9: Entity = hitArea.relativeTo;
-                                    value16 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value16 = relativeTo9.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                flag7 = value16 < (aTarget7.cx + aTarget7.xr) * 24.0 + aTarget7.radius + hitArea.widPx * 0.5;
+                                flag7 = value16 < aTarget7.getFootX() + aTarget7.radius + hitArea.widPx * 0.5;
                             } else {
                                 flag7 = false;
                             }
@@ -1143,13 +1143,13 @@ class PirateChief extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = hitArea.relativeTo;
-                                        value17 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value17 = relativeTo10.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var relativeTo11: Entity = hitArea.relativeTo;
-                                        value17 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + hitArea.y;
+                                        value17 = relativeTo11.getCenterY() + hitArea.y;
                                     }
                                 }
-                                flag8 = value17 >= (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - aTarget7.hei * 0.5 - hitArea.heiPx * 0.5;
+                                flag8 = value17 >= aTarget7.getCenterY() - aTarget7.hei * 0.5 - hitArea.heiPx * 0.5;
                             } else {
                                 flag8 = false;
                             }
@@ -1160,13 +1160,13 @@ class PirateChief extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = hitArea.relativeTo;
-                                        value18 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value18 = relativeTo12.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var relativeTo13: Entity = hitArea.relativeTo;
-                                        value18 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + hitArea.y;
+                                        value18 = relativeTo13.getCenterY() + hitArea.y;
                                     }
                                 }
-                                flag4 = value18 < (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 + aTarget7.hei * 0.5 + hitArea.heiPx * 0.5;
+                                flag4 = value18 < aTarget7.getCenterY() + aTarget7.hei * 0.5 + hitArea.heiPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -1178,7 +1178,7 @@ class PirateChief extends en.Mob {
                                 value19 = hitArea.x;
                             } else {
                                 var relativeTo14: Entity = hitArea.relativeTo;
-                                value19 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                value19 = relativeTo14.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var value20: Float;
                             if (hitArea.relativeTo == null) {
@@ -1186,14 +1186,14 @@ class PirateChief extends en.Mob {
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = hitArea.relativeTo;
-                                    value20 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                    value20 = relativeTo15.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
                                     var relativeTo16: Entity = hitArea.relativeTo;
-                                    value20 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea.y;
+                                    value20 = relativeTo16.getCenterY() + hitArea.y;
                                 }
                             }
-                            var aTargetX: Float = (aTarget7.cx + aTarget7.xr) * 24.0;
-                            var aTargetCenterY: Float = (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5;
+                            var aTargetX: Float = aTarget7.getFootX();
+                            var aTargetCenterY: Float = aTarget7.getCenterY();
                             flag4 = (value19 - aTargetX) * (value19 - aTargetX) + (value20 - aTargetCenterY) * (value20 - aTargetCenterY) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius);
                         } else {
                             var value23: Float;
@@ -1201,18 +1201,18 @@ class PirateChief extends en.Mob {
                                 value23 = hitArea.x;
                             } else {
                                 var relativeTo17: Entity = hitArea.relativeTo;
-                                value23 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                value23 = relativeTo17.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var flag9: Bool;
-                            if ((aTarget7.cx + aTarget7.xr) * 24.0 >= value23 - hitArea.widPx * 0.5 - aTarget7.radius * 0.75) {
+                            if (aTarget7.getFootX() >= value23 - hitArea.widPx * 0.5 - aTarget7.radius * 0.75) {
                                 var value24: Float;
                                 if (hitArea.relativeTo == null) {
                                     value24 = hitArea.x;
                                 } else {
                                     var relativeTo18: Entity = hitArea.relativeTo;
-                                    value24 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value24 = relativeTo18.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                flag9 = (aTarget7.cx + aTarget7.xr) * 24.0 < value24 + hitArea.widPx * 0.5 + aTarget7.radius * 0.75;
+                                flag9 = aTarget7.getFootX() < value24 + hitArea.widPx * 0.5 + aTarget7.radius * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -1224,13 +1224,13 @@ class PirateChief extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = hitArea.relativeTo;
-                                        value25 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value25 = relativeTo19.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var relativeTo20: Entity = hitArea.relativeTo;
-                                        value25 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + hitArea.y;
+                                        value25 = relativeTo20.getCenterY() + hitArea.y;
                                     }
                                 }
-                                flag10 = (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 >= value25 - hitArea.heiPx * 0.5 - aTarget7.radius * 0.75;
+                                flag10 = aTarget7.getCenterY() >= value25 - hitArea.heiPx * 0.5 - aTarget7.radius * 0.75;
                             } else {
                                 flag10 = false;
                             }
@@ -1241,13 +1241,13 @@ class PirateChief extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = hitArea.relativeTo;
-                                        value26 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value26 = relativeTo21.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var relativeTo22: Entity = hitArea.relativeTo;
-                                        value26 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + hitArea.y;
+                                        value26 = relativeTo22.getCenterY() + hitArea.y;
                                     }
                                 }
-                                flag4 = (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 < value26 + hitArea.heiPx * 0.5 + aTarget7.radius * 0.75;
+                                flag4 = aTarget7.getCenterY() < value26 + hitArea.heiPx * 0.5 + aTarget7.radius * 0.75;
                             } else {
                                 flag4 = false;
                             }

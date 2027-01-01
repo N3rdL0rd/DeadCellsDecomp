@@ -224,9 +224,9 @@ class BreakableTile extends en.Interactive {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         var aSource: Entity = a.source;
-        var dirTo: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dirTo: Int = (aSource == null ? this.dir : (aSource.getFootX() < this.getFootX() ? -1 : 1));
         this.shake = 1.5;
-        this._level.fx.hitLines((this.cx + this.xr) * 24.0 + 24.0 * (this.cwid * 0.5) * dirTo, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dirTo, 16777215, null, 5, 7);
+        this._level.fx.hitLines(this.getFootX() + 24.0 * (this.cwid * 0.5) * dirTo, this.getCenterY(), dirTo, 16777215, null, 5, 7);
         var fastDestroy: Null<Bool> = true;
         if (fastDestroy == null) {
             fastDestroy = false;
@@ -277,7 +277,7 @@ class BreakableTile extends en.Interactive {
         super.onDie();
         this.visible = false;
         this.removeSpotLogic(this.cx, this.cy);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, this.getFootX(), this.getCenterY(), null, null, null);
         var x: Int = Std.int(this.cx);
         var y: Int = Std.int(this.cy);
         var levelMap: LevelMap = this._level.map;
@@ -465,7 +465,7 @@ class BreakableTile extends en.Interactive {
         if (this.visible) {
             var h: en.Hero = this._level.game.hero;
             if (h.life > 0 && !h.destroyed && h.canBreakTiles()) {
-                if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1) && h.cy == this.cy) {
+                if (h.dir == (this.getFootX() < h.getFootX() ? -1 : 1) && h.cy == this.cy) {
                     var dx: Float = h.cx - this.cx;
                     if ((dx < 0.0 ? -dx : dx) <= 2.0 && !this.cd.hasSetF("rollHit", this.cd.baseFps, false)) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);

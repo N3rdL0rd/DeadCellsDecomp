@@ -40,7 +40,7 @@ class HomingSoul extends en.Bullet {
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
         var target: Entity = this.target;
-        var targetAng: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        var targetAng: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.getCenterY(), target.getFootX() - this.getFootX()));
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
         var value: Float = -2.0 * Math.PI / 3.0;
         var value2: Float = 2.0 * Math.PI / 3.0;
@@ -67,14 +67,14 @@ class HomingSoul extends en.Bullet {
     }
 
     public override function vanish(): Void {
-        this._level.fx.electricHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 44799);
+        this._level.fx.electricHit(this.getFootX(), this.getCenterY(), 44799);
         super.vanish();
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
+        var a: Float = Math.atan2(this.getCenterY() - e.getCenterY(), this.getFootX() - e.getFootX());
         var d: Float = 8.0 + Math.random() * 4.0;
-        this._level.fx.electricHit((e.cx + e.xr) * 24.0 + Math.cos(a) * d, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * d, 44799);
+        this._level.fx.electricHit(e.getFootX() + Math.cos(a) * d, e.getCenterY() + Math.sin(a) * d, 44799);
         super.onTouchValidTarget(e);
     }
 

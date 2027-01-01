@@ -8,7 +8,7 @@ class ExitLevelWalk extends GameCinematic {
         super();
         var nextMusic: String = Data.level.byId.get(to).props.musicLoop;
         var vpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = hero._level.map.viewportRect;
-        var dest: Float = (exit.dir > 0 ? Math.min((vpRect.xMax + 2) * 24, (exit.cx + exit.xr) * 24.0 + Viewport.NATIVE_WIDTH * 0.55) : Math.max((vpRect.xMin - 2) * 24, (exit.cx + exit.xr) * 24.0 - Viewport.NATIVE_WIDTH * 0.55));
+        var dest: Float = (exit.dir > 0 ? Math.min((vpRect.xMax + 2) * 24, exit.getFootX() + Viewport.NATIVE_WIDTH * 0.55) : Math.max((vpRect.xMin - 2) * 24, exit.getFootX() - Viewport.NATIVE_WIDTH * 0.55));
         this.cm.create({
             HUD.ME.hide(null);
             if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {

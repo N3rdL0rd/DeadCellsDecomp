@@ -177,7 +177,7 @@ class OldShopCategory extends en.Interactive {
         super.postUpdate();
         var icon: h2d.Bitmap = this.icon;
         var cellX: Float = this.cx + this.xr;
-        var y: Float = (this.cy + this.yr) * 24.0 - 55.0 + 2.0 * Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid);
+        var y: Float = this.getFootY() - 55.0 + 2.0 * Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid);
         icon.x = cellX * 24.0;
         icon.y = y;
     }

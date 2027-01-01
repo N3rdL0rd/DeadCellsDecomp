@@ -48,7 +48,7 @@ class BgDoor extends en.inter.Exit {
 
     public override function close(delayMs: Int = 1200, offsetMs: Int = 0): Void {
         this.lockFactor = 1.0;
-        this.tw.createMs(this.fxLockFactor, offsetMs|this.lockFactor, TType.TElasticEnd, delayMs).start(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_fence_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null); });
+        this.tw.createMs(this.fxLockFactor, offsetMs|this.lockFactor, TType.TElasticEnd, delayMs).start(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_fence_close, this.getFootX(), this.getCenterY(), 0.75, null, null); });
     }
 
     public override function initGfx(): Void {
@@ -180,8 +180,8 @@ class BgDoor extends en.inter.Exit {
                 var assetsFx: libs.heaps.slib.SpriteLib = Assets.fx;
                 var lDispSbAddProps: libs.heaps.slib.HSpriteBatch = this._level.lDisp.sbAddProps;
                 var r: libs.heaps.slib.HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, t, 0, 0.5, 0.5);
-                r.x = (this.cx + this.xr) * 24.0 + p[i << 1];
-                r.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + p[(i << 1) + 1];
+                r.x = this.getFootX() + p[i << 1];
+                r.y = this.getCenterY() + p[(i << 1) + 1];
                 this.runes.push(r);
             }
         }
@@ -335,8 +335,8 @@ class BgDoor extends en.inter.Exit {
             var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitDoorLight", 0, 0.5, 1.0);
             this.gadd = hSpriteBE;
             var gadd2: HSpriteBE = this.gadd;
-            gadd2.x = (this.cx + this.xr) * 24.0;
-            gadd2.y = (this.cy + this.yr) * 24.0;
+            gadd2.x = this.getFootX();
+            gadd2.y = this.getFootY();
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
             gadd3.colorize(destColor4);
@@ -426,7 +426,7 @@ class BgDoor extends en.inter.Exit {
             gadd.a = a2 + value;
         }
         if (this.destColor != null && !this.disableDust && !this.locked) {
-            this._level.fx.exitDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.destColor, Int));
+            this._level.fx.exitDust(this.getFootX(), this.getCenterY(), cast(this.destColor, Int));
         }
     }
 

@@ -67,7 +67,7 @@ class DeathArenaWall extends en.inter.ForceField {
 
     public function show(): Void {
         var gameHero: en.Hero = this._level.game.hero;
-        var dirToHero: Int = (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1));
+        var dirToHero: Int = (gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1));
         var posX: Int = (dirToHero == 1 ? this.cx * 24 : (this.cx + 1) * 24);
         var curY: Float = (this.cy + 0.5) * 24.0;
         var endY: Float = curY - this.cHei * 24;

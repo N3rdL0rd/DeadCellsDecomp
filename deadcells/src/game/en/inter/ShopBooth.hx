@@ -96,7 +96,7 @@ class ShopBooth extends en.Interactive {
             this._level.fx.itemTierAura(this.spr.x, this.spr.y - this.hei * 0.5, this.item);
         }
         if (this.item.getUpgradeLevel() > 0 && !this.cd.hasSetS("upgradeFx", 0.03, false)) {
-            this._level.fx.itemUpgradeAura(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 8.0, this.item);
+            this._level.fx.itemUpgradeAura(this, this.getFootX(), this.getFootY() - 8.0, this.item);
         }
     }
     if (this.price > 0 && !this.permanentLT.visible) {
@@ -150,7 +150,7 @@ class ShopBooth extends en.Interactive {
             } else {
                 if (!this.cd.hasSetF("tooExpensive", this.cd.baseFps, false)) {
                     super.popError(Lang.t._("Pas assez d'or !"), null);
-                    this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 2);
+                    this._level.fx.refusal(this.getFootX(), this.getCenterY(), cast 2);
                 }
             }
         }
@@ -160,7 +160,7 @@ class ShopBooth extends en.Interactive {
         h.substractMoney(this.price);
         h.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: this.price }), 16744448);
         if (showFx) {
-            this._level.fx.buyItem((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, this.item);
+            this._level.fx.buyItem(h.getFootX(), h.getCenterY(), this.item);
         }
         var la: Audio = Audio.ME;
         la.playUIEvent(hxd.Res.sfx.inter.pick_buy, null);
@@ -209,7 +209,7 @@ class ShopBooth extends en.Interactive {
         iconTile.dx = -Std.int(0.5 * iconTile.width);
         iconTile.dy = -Std.int(iconTile.height);
         if (this.isOnScreen) {
-            this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 12533951, null, null);
+            this._level.fx.smokeBomb(this.getFootX(), this.getCenterY(), 48.0, 12533951, null, null);
         }
     }
 

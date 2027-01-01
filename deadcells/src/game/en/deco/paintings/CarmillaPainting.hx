@@ -51,8 +51,8 @@ class CarmillaPainting extends en.deco.paintings.LoopPainting {
     }
 
     public function setEyesPos(): Void {
-        var eyeCenterX: Float = (this.cx + this.xr) * 24.0 - 1.0;
-        var eyeCenterY: Float = (this.cy + this.yr) * 24.0 + 9.5;
+        var eyeCenterX: Float = this.getFootX() - 1.0;
+        var eyeCenterY: Float = this.getFootY() + 9.5;
         if (this.eyeLeft != null) {
             this.eyeLeft.setPos(eyeCenterX, eyeCenterX - 8.0, eyeCenterY);
         }
@@ -100,14 +100,14 @@ class CarmillaEye {
         if (h.canBeDetected()) {
             var refX2: Float = this.refX;
             var posY2: Float = this.posY;
-            var hX: Float = (h.cx + h.xr) * 24.0;
-            var hCenterY: Float = (h.cy + h.yr) * 24.0 - h.hei * 0.5;
+            var hX: Float = h.getFootX();
+            var hCenterY: Float = h.getCenterY();
             flag = Math.sqrt((hX - refX2) * (hX - refX2) + (hCenterY - posY2) * (hCenterY - posY2)) <= 240.0;
         } else {
             flag = false;
         }
         if (flag) {
-            var ang: Float = Math.atan2(this.posY - ((h.cy + h.yr) * 24.0 - h.hei * 0.5), this.refX - (h.cx + h.xr) * 24.0) + Math.PI;
+            var ang: Float = Math.atan2(this.posY - h.getCenterY(), this.refX - h.getFootX()) + Math.PI;
             this.targetSprPosX += Math.cos(ang) * 3.0;
             this.targetSprPosY += Math.sin(ang) * 3.0;
         }

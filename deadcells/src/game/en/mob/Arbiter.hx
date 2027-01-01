@@ -123,8 +123,8 @@ class Arbiter extends en.Mob {
         if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
             distAngMax = null;
         } else {
-            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
-            var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
+            var dir: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
             var value8: Float = (dir == 1 ? 0.0 : 3.14);
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
@@ -150,7 +150,7 @@ class Arbiter extends en.Mob {
             if ((value11 < 0.0 ? -value11 : value11) < this.distAngMax) {
                 distAngMax = ang;
             } else {
-                if ((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+                if (aTarget2.getCenterY() < this.getCenterY()) {
                     dir2 = this.dir;
                     if (dir2 == 1) {
                         distAngMax = -this.distAngMax;
@@ -170,7 +170,7 @@ class Arbiter extends en.Mob {
         baseAng = distAngMax;
         var aTarget3: Entity = this.aTarget;
 
-        baseDir = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+        baseDir = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
         shootId = 0;
         atk.playChargeSfx(null, null);
         for (e in this._level.getEntities(en.mob.Arbiter)) {
@@ -284,8 +284,8 @@ class Arbiter extends en.Mob {
         if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
             newAng = null;
         } else {
-            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
-            var dir4: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
+            var dir4: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
             var value19: Float = (dir4 == 1 ? 0.0 : 3.14);
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
@@ -311,7 +311,7 @@ class Arbiter extends en.Mob {
             if ((dir < 0.0 ? -dir : dir) < this.distAngMax) {
                 newAng = ang;
             } else {
-                if ((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+                if (aTarget2.getCenterY() < this.getCenterY()) {
                     dir2 = this.dir;
                     if (dir2 == 1) {
                         newAng = -this.distAngMax;
@@ -332,7 +332,7 @@ class Arbiter extends en.Mob {
         if (newAng != null) {
             var aTarget3: Entity = this.aTarget;
             var baseDir2: Int = baseDir;
-            var dir5: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+            var dir5: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
             flag = baseDir2 == dir5;
         } else {
             flag = false;
@@ -368,8 +368,8 @@ class Arbiter extends en.Mob {
             }
         };
         atk.canUseOn = function(e: Entity): Bool {
-        var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX()));
-        var dir6: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX()));
+        var dir6: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         var value23: Float = (dir6 == 1 ? 0.0 : 3.14);
         var ang2: Float = ang;
         while (ang2 < -3.141592653589793) {
@@ -471,14 +471,14 @@ class Arbiter extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             return this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir + ((this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get(id) : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
         }
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public function getTrackY(id: String): Float {
         if (this.life > 0 && !this.destroyed) {
             return this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY + ((this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get(id) : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
         }
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public function shoot(inf: Data.Mob_skill, baseAng: Float, ang: Float): Void {
@@ -509,7 +509,7 @@ class Arbiter extends en.Mob {
         g.init();
         var t: Float = 0.3;
         if (inf.sfxRelease != null) {
-            this._level.lAudio.playEventAt(hxd.Res.load(inf.sfxRelease).toSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.load(inf.sfxRelease).toSound(), this.getFootX(), this.getCenterY(), null, null, null);
         }
         g.explodeSound = hxd.Res.sfx.enm.enm_arbiter_grenade;
         g.onFixedUpdate = () -> {
@@ -586,7 +586,7 @@ class Arbiter extends en.Mob {
         var b: en.bu.MagicBall;
         var bSpr: HSprite;
         var c: Int = 6840522;
-        this._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, 60.0, c, null);
+        this._level.fx.minorDeflagration(g.getFootX(), g.getCenterY(), 60.0, c, null);
         var n: Null<Int> = inf.props.count;
         for (i in 0...cast(n, Int)) {
             this2 = this;
@@ -758,7 +758,7 @@ class Arbiter extends en.Mob {
                     var pf2: Platform = super.get_pf();
                     var cx3: Int = this.cx;
                     var aTarget4: Entity = this.aTarget;
-                    var dir: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1));
                     var n: Int = (-dir == -1 ? cx3 - pf2.left : pf2.left + pf2.wid - 1 - cx3);
                     flag2 = n > 2;
                 } else {
@@ -767,7 +767,7 @@ class Arbiter extends en.Mob {
                 if (flag2) {
                     var aTarget5: Entity = this.aTarget;
                     var dodge2: OldSkill = this.dodge;
-                    dodge2.prepare(-(aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)));
+                    dodge2.prepare(-(aTarget5 == null ? this.dir : (this.getFootX() > aTarget5.getFootX() ? -1 : 1)));
                 }
                 this.move.stop();
                 var inf: Data.Mob_skill = super.getOldSkillInfos("dodge");
@@ -790,7 +790,7 @@ class Arbiter extends en.Mob {
                 var flag3: Bool;
                 if ((cast Const.value0("ShootRange")) - cast(inf.props.distance, Float) >= dist) {
                     var aTarget2: Entity = this.aTarget;
-                    var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+                    var dir2: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
@@ -813,13 +813,13 @@ class Arbiter extends en.Mob {
                 if (flag3) {
                     var aTarget7: Entity = this.aTarget;
                     var dodge3: OldSkill = this.dodge;
-                    dodge3.prepare(-(aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)));
+                    dodge3.prepare(-(aTarget7 == null ? this.dir : (this.getFootX() > aTarget7.getFootX() ? -1 : 1)));
                 } else {
                     super.lookAtDelayed(this.aTarget);
                 }
             } else {
                 var aTarget8: Entity = this.aTarget;
-                var dir3: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (aTarget8 == null ? this.dir : (this.getFootX() > aTarget8.getFootX() ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
@@ -843,7 +843,7 @@ class Arbiter extends en.Mob {
                     move = this.move;
                     var pf5: Platform = super.get_pf();
                     var aTarget9: Entity = this.aTarget;
-                    move.goto(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
+                    move.goto(((aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                 }
             }
         }

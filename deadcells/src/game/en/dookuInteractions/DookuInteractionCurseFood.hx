@@ -56,9 +56,7 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
         this.food.pickLocked = false;
         this.food.item.addAffix("CursedFood", true);
         this.food.updateAffixIcon();
-        var food3: en.inter.ItemDrop = this.food;
-        var food2: en.inter.ItemDrop = this.food;
-        this.parent._level.fx.shockwave((food3.cx + food3.xr) * 24.0, (food2.cy + food2.yr) * 24.0 - food2.hei * 0.5, cast(Data.dookuInteraction.byId.get(this.type).props.radius, Float));
+        this.parent._level.fx.shockwave(this.food.getFootX(), this.food.getCenterY(), cast(Data.dookuInteraction.byId.get(this.type).props.radius, Float));
     }
 
     public function getRandomFood(): en.inter.ItemDrop {
@@ -69,10 +67,10 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
             if (parentHero == null) {
                 dist = 99999.0;
             } else {
-                var elementX: Float = (element.cx + element.xr) * 24.0;
-                var elementCenterY: Float = (element.cy + element.yr) * 24.0 - element.hei * 0.5;
-                var parentHeroX: Float = (parentHero.cx + parentHero.xr) * 24.0;
-                var parentHeroCenterY: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
+                var elementX: Float = element.getFootX();
+                var elementCenterY: Float = element.getCenterY();
+                var parentHeroX: Float = parentHero.getFootX();
+                var parentHeroCenterY: Float = parentHero.getCenterY();
                 dist = Math.sqrt((elementX - parentHeroX) * (elementX - parentHeroX) + (elementCenterY - parentHeroCenterY) * (elementCenterY - parentHeroCenterY));
             }
             return -dist;
@@ -96,7 +94,7 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
         if (food == null) {
             return parent.dir;
         }
-        var dookuX = (parent.cx + parent.xr) * 24.0;
-        return (food.cx + food.xr) * 24.0 < dookuX ? -1 : 1;
+        var dookuX = parent.getFootX();
+        return food.getFootX() < dookuX ? -1 : 1;
     }
 }

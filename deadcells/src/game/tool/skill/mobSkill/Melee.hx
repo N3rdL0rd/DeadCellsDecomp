@@ -32,9 +32,7 @@ class Melee extends tool.skill.OldMobSkill {
 
     public override dynamic function dynOnChargeComplete(): Void {
         if (this.fxAnim != null) {
-            var owner2: Entity = this.owner;
-            var owner3: Entity = this.owner;
-            pr.Game.ME.curLevel.fx.playEnmAnim(this.fxAnim, (owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, this.owner.dir, null, null, null);
+            pr.Game.ME.curLevel.fx.playEnmAnim(this.fxAnim, this.owner.getFootX(), this.owner.getFootY(), this.owner.dir, null, null, null);
         }
     }
 }

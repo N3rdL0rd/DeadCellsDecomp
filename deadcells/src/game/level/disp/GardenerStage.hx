@@ -607,15 +607,15 @@ class GardenerStage extends Cliff {
         var cy: Int;
         if (hero.cy > 58 && !hero.cd.has("fatalFalling")) {
             hero.onFatalFallStart();
-            this.level.fx.waterHeavyHit((hero.cx + hero.xr) * 24.0, (this.water.yMin + 1.0) * 24.0);
+            this.level.fx.waterHeavyHit(hero.getFootX(), (this.water.yMin + 1.0) * 24.0);
             return;
         }
         var tileRoses: Array<HSpriteBE>;
         tileRoses = cast this.tileRoses;
         var i: Int;
         for (e in tileRoses) {
-            var heroX: Float = (hero.cx + hero.xr) * 24.0;
-            var heroY: Float = (hero.cy + hero.yr) * 24.0;
+            var heroX: Float = hero.getFootX();
+            var heroY: Float = hero.getFootY();
             var eX: Float = e.x;
             var value3: Float = e.y + 10.0;
             var dist: Float = Math.sqrt((heroX - eX) * (heroX - eX) + (heroY - value3) * (heroY - value3));
@@ -640,7 +640,7 @@ class GardenerStage extends Cliff {
                 var random2: Int = Std.random(2);
                 while (i < random2) {
                     i++;
-                    this.level.fx.swampRosesPetals((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 8661076, -2.5);
+                    this.level.fx.swampRosesPetals(hero.getFootX(), hero.getFootY(), 8661076, -2.5);
                 }
             }
         }

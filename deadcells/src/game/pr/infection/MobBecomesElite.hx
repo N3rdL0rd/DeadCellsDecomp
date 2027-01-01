@@ -94,7 +94,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         mobCd = mob.cd;
                         mobCd.setF("risingEliteFx", this.infectionDelay * mob.cd.baseFps, false);
                         this.cd.setS("spawnEliteCD", this.infectionDelay, this.onCompleteSpawnElite);
-                        super.get_game().curLevel.fx.malaiseEliteSpawn((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0, 13132599, this.infectionDelay, mob);
+                        super.get_game().curLevel.fx.malaiseEliteSpawn(mob.getFootX(), mob.getFootY(), 13132599, this.infectionDelay, mob);
                         break;
                     }
                 } else {

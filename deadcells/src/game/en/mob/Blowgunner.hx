@@ -51,7 +51,7 @@ class Blowgunner extends en.Mob {
             var frame: Int = this.spr.frame;
             return px + (this.get_blowgunTracks() : tool.AnimationTrack.AnimationTrack).x(frame) * this.dir;
         }
-        return (this.cx + this.xr) * 24.0 + 24 * this.dir * (this.shootOffsetX + this.shootOffsetDist);
+        return this.getFootX() + 24 * this.dir * (this.shootOffsetX + this.shootOffsetDist);
     }
 
     public override function get_shootY(): Float {
@@ -60,7 +60,7 @@ class Blowgunner extends en.Mob {
             var frame: Int = this.spr.frame;
             return py + (this.get_blowgunTracks() : tool.AnimationTrack.AnimationTrack).y(frame);
         }
-        return (this.cy + this.yr) * 24.0 + 24.0 * this.shootOffsetY;
+        return this.getFootY() + 24.0 * this.shootOffsetY;
     }
 
     public override function initGfx(): Void {
@@ -239,13 +239,13 @@ class Blowgunner extends en.Mob {
             }
             var aTarget2: Entity = this.aTarget;
             var ang: Null<Float>;
-            if ((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+            if (aTarget2.getCenterY() < this.getCenterY()) {
                 ang = null;
             } else {
                 var aTarget3: Entity = this.aTarget;
-                var ang2: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                var ang2: Float = (aTarget3 == null ? 0.0 : Math.atan2(aTarget3.getCenterY() - this.getCenterY(), aTarget3.getFootX() - this.getFootX()));
                 var aTarget4: Entity = this.aTarget;
-                var dir = aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
+                var dir = aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1);
                 var value2: Float = (dir == 1 ? 0.0 : 3.14);
                 var ang3: Float = ang2;
                 while (ang3 < -3.141592653589793) {
@@ -286,17 +286,17 @@ class Blowgunner extends en.Mob {
             var announced2: Bool = announced;
             if (!announced2) {
                 var aTarget2: Entity = this.aTarget;
-                var dir2 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+                var dir2 = aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1);
                 this.dir = dir2;
                 var aTarget5: Entity = this.aTarget;
                 var ang: Null<Float>;
-                if ((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+                if (aTarget5.getCenterY() < this.getCenterY()) {
                     ang = null;
                 } else {
                     var aTarget3: Entity = this.aTarget;
-                    var ang2: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                    var ang2: Float = (aTarget3 == null ? 0.0 : Math.atan2(aTarget3.getCenterY() - this.getCenterY(), aTarget3.getFootX() - this.getFootX()));
                     var aTarget4: Entity = this.aTarget;
-                    var dir4 = aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
+                    var dir4 = aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1);
                     var value7: Float = (dir4 == 1 ? 0.0 : 3.14);
                     var ang3: Float = ang2;
                     while (ang3 < -3.141592653589793) {
@@ -340,10 +340,10 @@ class Blowgunner extends en.Mob {
             var centerY: Float;
             announced = true;
             var aTarget2: Entity = this.aTarget;
-            var dir5 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            var dir5 = aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1);
             this.dir = dir5;
             var aTarget5: Entity = this.aTarget;
-            if ((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+            if (aTarget5.getCenterY() < this.getCenterY()) {
                 ang = null;
             } else {
                 var aTarget3: Entity = this.aTarget;
@@ -351,10 +351,10 @@ class Blowgunner extends en.Mob {
                 if (aTarget3 == null) {
                     ang2 = 0.0;
                 } else {
-                    ang2 = Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    ang2 = Math.atan2(aTarget3.getCenterY() - this.getCenterY(), aTarget3.getFootX() - this.getFootX());
                 }
                 var aTarget4: Entity = this.aTarget;
-                var dir7 = aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
+                var dir7 = aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1);
                 var value12: Float = (dir7 == 1 ? 0.0 : 3.14);
                 var ang3: Float = ang2;
                 while (ang3 < -3.141592653589793) {
@@ -422,7 +422,7 @@ class Blowgunner extends en.Mob {
             var bSpr2: HSprite = b.spr;
             bSpr2.scaleX *= 5.0;
             bSpr2.scaleY *= 5.0;
-            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
             b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             b.tail = en.BulletTail.Line(color, 1.0, null);
             b.createBulletLight(color, 2);
@@ -436,8 +436,7 @@ class Blowgunner extends en.Mob {
         };
         this.shoot.canUseOn = function(e: Entity): Bool {
             var shootAng3: Null<Float>;
-            var firstTarget = this.aTarget;
-            if ((firstTarget.cy + firstTarget.yr) * 24.0 - firstTarget.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+            if (this.aTarget.getCenterY() < this.getCenterY()) {
                 shootAng3 = null;
             } else {
                 var arg0ATarget: Entity = this.aTarget;
@@ -445,7 +444,7 @@ class Blowgunner extends en.Mob {
                 if (arg0ATarget == null) {
                     ang = 0.0;
                 } else {
-                    ang = Math.atan2((arg0ATarget.cy + arg0ATarget.yr) * 24.0 - arg0ATarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (arg0ATarget.cx + arg0ATarget.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    ang = Math.atan2(arg0ATarget.getCenterY() - this.getCenterY(), arg0ATarget.getFootX() - this.getFootX());
                 }
                 var arg0ATarget2: Entity = this.aTarget;
                 var dir8: Int;
@@ -717,7 +716,7 @@ class Blowgunner extends en.Mob {
             if (this.aTarget != null) {
                 var aTarget4: Entity = this.aTarget;
                 var aTargetDir: Int = this.aTarget.dir;
-                var dir: Int = (this == null ? aTarget4.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (this == null ? aTarget4.dir : (aTarget4.getFootX() > this.getFootX() ? -1 : 1));
                 flag = aTargetDir == dir;
             } else {
                 flag = false;
@@ -809,8 +808,7 @@ class Blowgunner extends en.Mob {
                 }
                 var flag3: Bool;
                 if (this.aTarget != null) {
-                    var aTarget4: Entity = this.aTarget;
-                    flag3 = this.aTarget.dir == ((aTarget4.cx + aTarget4.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    flag3 = this.aTarget.dir == (this.aTarget.getFootX() > this.getFootX() ? -1 : 1);
                 } else {
                     flag3 = false;
                 }
@@ -872,14 +870,13 @@ class Blowgunner extends en.Mob {
                 var hasAng: Bool;
                 if (flag5 && !(0.0 < this.shoot.coolDownF)) {
                     var ang3: Null<Float>;
-                    var trTarget = this.aTarget;
-                    if ((trTarget.cy + trTarget.yr) * 24.0 - trTarget.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+                    if (this.aTarget.getCenterY() < this.getCenterY()) {
                         ang3 = null;
                     } else {
                         var aTarget7: Entity = this.aTarget;
-                        var ang: Float = (aTarget7 == null ? 0.0 : Math.atan2((aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget7.cx + aTarget7.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                        var ang: Float = (aTarget7 == null ? 0.0 : Math.atan2(aTarget7.getCenterY() - this.getCenterY(), aTarget7.getFootX() - this.getFootX()));
                         var aTarget2: Entity = this.aTarget;
-                        var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
                         var value13: Float = (dir == 1 ? 0.0 : 3.14);
                         var ang2: Float = ang;
                         while (ang2 < -3.141592653589793) {

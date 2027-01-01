@@ -29,11 +29,11 @@ class Blobby extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 60;
+        return this.getFootX() + this.dir * 60;
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 45.0;
+        return this.getFootY() - 45.0;
     }
 
     public override function initGfx(): Void {
@@ -543,7 +543,7 @@ class Blobby extends en.Mob {
                 dir3 = this.dir;
             } else {
                 var cellX: Float = this.cx + this.xr;
-                dir3 = ((aTarget9.cx + aTarget9.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
+                dir3 = (aTarget9.getFootX() < cellX * 24.0 ? -1 : 1);
             }
             this.dir = dir3;
             var fx2: Fx = this._level.fx;
@@ -577,7 +577,7 @@ class Blobby extends en.Mob {
         };
         atk3.dynOnCharging = (inf) -> {
             var f=Const.value0("MobAttackAnnounce");var announce=1.0-f;
-            this._level.fx.chargeSemiCircle((this.cx + this.xr) * 24.0 + this.dir * offset, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf3.radius * 24.0, Math.min(1.0, inf / announce), 30952);
+            this._level.fx.chargeSemiCircle(this.getFootX() + this.dir * offset, this.getCenterY(), inf3.radius * 24.0, Math.min(1.0, inf / announce), 30952);
             return;
         };
         atk3.dynOnAttackAnim = () -> {
@@ -590,7 +590,7 @@ class Blobby extends en.Mob {
             var stop: Int = 6;
             var count: Int = 4;
             for (i in 0...count) {
-                var fx2:Fx=this._level.fx;        var x: Float = (this.cx + this.xr) * 24.0 + (i * (stop - start) / count + Math.random() * 0.35 * (Std.random(2) * 2 - 1) + start) * 24.0;var yPx=(this.cy+this.yr)*24.0;
+                var fx2:Fx=this._level.fx;        var x: Float = this.getFootX() + (i * (stop - start) / count + Math.random() * 0.35 * (Std.random(2) * 2 - 1) + start) * 24.0;var yPx=(this.cy+this.yr)*24.0;
                 if (this._infos == null) {
                     mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
@@ -605,7 +605,7 @@ class Blobby extends en.Mob {
             return;
         };
         atk3.dynOnChargeComplete = () -> {
-            var p: HParticle = this._level.fx.playEnmAnim("fxBlobbyAtkB/fxBlobbyAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 1.0, atk3.getCastSpeed(), null);
+            var p: HParticle = this._level.fx.playEnmAnim("fxBlobbyAtkB/fxBlobbyAtkB", this.getFootX(), this.getCenterY(), this.dir, 1.0, atk3.getCastSpeed(), null);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.55 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -684,7 +684,7 @@ class Blobby extends en.Mob {
             b.isHeavy = true;
             var fastSpot: ((Entity, tool.atk.AttackData) -> Void) = function(inf: Entity, a: tool.atk.AttackData): Void {
                 if (a.isSuccess()) {
-                    this._level.fx.dirtExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 5.0, 6507316, 6451334);
+                    this._level.fx.dirtExplosion(b.getFootX(), b.getCenterY(), 5.0, 6507316, 6451334);
                     inf.bump(this.dir * cast(inf2.props.bump, Float), 0.0, null);
                 }
             };
@@ -724,13 +724,13 @@ class Blobby extends en.Mob {
             chirp = false;
         }
         if (chirp) {
-            var rearX: Float = (this.cx + this.xr) * 24.0 + this.dir * (this.radius + 24.0 * (0.3 + Math.random() * 0.2));
-            var frontX: Float = (this.cx + this.xr) * 24.0 - this.dir * (this.radius * 1.5 + 24.0 * (0.3 + Math.random() * 1.5));
+            var rearX: Float = this.getFootX() + this.dir * (this.radius + 24.0 * (0.3 + Math.random() * 0.2));
+            var frontX: Float = this.getFootX() - this.dir * (this.radius * 1.5 + 24.0 * (0.3 + Math.random() * 1.5));
             var minX: Float = (rearX < frontX ? rearX : frontX);
             var maxX: Float = (frontX < rearX ? rearX : frontX);
             var x: Float = minX;
             while (maxX >= x) {
-                var y: Float = (this.cy + this.yr) * 24.0;
+                var y: Float = this.getFootY();
                 var caseX: Int = Std.int(x / 24.0);
                 var levelMap: LevelMap = this.getLevelMap();
                 var cy2: Int = this.cy;

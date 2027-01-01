@@ -39,8 +39,8 @@ class ChallengeGuy extends en.inter.Npc {
             a.genSpeed = 0.5;
         };
         var glowSpr: HSprite = this.glowSpr;
-        glowSpr.x = (this.cx + this.xr) * 24.0;
-        glowSpr.y = (this.cy + this.yr) * 24.0;
+        glowSpr.x = this.getFootX();
+        glowSpr.y = this.getFootY();
         this.glowSpr.blendMode = h2d.BlendMode.Add;
         super.set_sprAlpha(0.0);
         this.light = super.createConfLight("NpcGhost");

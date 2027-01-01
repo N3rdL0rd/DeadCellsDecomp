@@ -74,7 +74,7 @@ class TakeControlCultist extends GameCinematic {
         var body: en.UsableBody = hom.detachFromHero();
         body.set_targetable(false);
         this.cm.create({
-            this.walkUntil(hom, (deadCultist.cx + deadCultist.xr) * 24.0 + deadCultist.dir * 25, -deadCultist.dir, 0.21, false, () -> this.cm.signal("move"));
+            this.walkUntil(hom, deadCultist.getFootX() + deadCultist.dir * 25, -deadCultist.dir, 0.21, false, () -> this.cm.signal("move"));
             end("move");
             hom.cancelVelocities();
             hom.disableAllPhysics();

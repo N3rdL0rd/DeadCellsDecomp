@@ -13,8 +13,8 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         super();
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
-        var basePosX: Float = (npc.cx + npc.xr) * 24.0;
-        var basePosY: Float = (npc.cy + npc.yr) * 24.0;
+        var basePosX: Float = npc.getFootX();
+        var basePosY: Float = npc.getFootY();
         this.cm.create({
             this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
@@ -37,17 +37,17 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, null);
             @:step {
                 var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-                var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cx + npc.xr) * 24.0; }, function(basePosX_cap: Dynamic) {
+                var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.getFootX(); }, function(basePosX_cap: Dynamic) {
                     var curLevelTw: Float = cast(basePosX_cap, Float);
-                    npc.setPosPixel(curLevelTw, (npc.cy + npc.yr) * 24.0);
-                }, basePosX, (npc.cx + npc.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
+                    npc.setPosPixel(curLevelTw, npc.getFootY());
+                }, basePosX, npc.getFootX() + 700.0, TType.TBurnIn, 6500.0);
             };
             @:step {
                 var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-                var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cy + npc.yr) * 24.0; }, function(basePosY_cap: Dynamic) {
+                var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.getFootY(); }, function(basePosY_cap: Dynamic) {
                     var curLevelTw: Float = cast(basePosY_cap, Float);
-                    npc.setPosPixel((npc.cx + npc.xr) * 24.0, curLevelTw);
-                }, basePosY, (npc.cy + npc.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
+                    npc.setPosPixel(npc.getFootX(), curLevelTw);
+                }, basePosY, npc.getFootY() - 500.0, TType.TBurnIn, 6500.0);
             };
             npc.setDepth(Const.DP_FOREGROUND);
             this.closeAllSays();

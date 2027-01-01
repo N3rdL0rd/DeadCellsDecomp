@@ -215,7 +215,7 @@ class Scorpio extends en.Mob {
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + 22 * this.dir, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + 22 * this.dir, this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
         };
         atk.dynOnTouchEntity = (e) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
@@ -246,14 +246,14 @@ class Scorpio extends en.Mob {
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
         var b: en.bu.PoisonSpit = new en.bu.PoisonSpit(this, a, ang, 7503382, 3329342, 10662943, 9237234, 2583863, 6451747);
         b.init();
-        this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+        this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
         this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         return;
     };
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 37.2;
+        return this.getFootY() - 37.2;
     }
 
     public override function reveal(): Void {
@@ -263,14 +263,14 @@ class Scorpio extends en.Mob {
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
         }
-        this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        this._level.fx.risingMob(this.getFootX(), this.getFootY(), this.revealDurationS, 14305573, 1501552);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, this.getFootX(), this.getCenterY(), null, null, "enm_rise");
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("rising") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd.getRatio("rising"), null);
+            this._level.fx.riseFromGround(this.getFootX(), this.getFootY(), this.cd.getRatio("rising"), null);
         }
     }
 

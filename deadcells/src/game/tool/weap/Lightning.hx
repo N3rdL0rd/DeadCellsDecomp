@@ -36,9 +36,7 @@ class Lightning extends tool.Weapon {
         return;
     };
             s.dynOnInterrupt = (r) -> {
-        var owner2: en.Hero = this.owner;
-        var owner3: en.Hero = this.owner;
-        this.owner._level.fx.chargeCancel((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5);
+        this.owner._level.fx.chargeCancel(this.owner.getFootX(), this.owner.getCenterY());
         this.dynOnInterrupt(s, r);
         if (this.critFeedback) {
             this.stopCritFeedback();
@@ -57,13 +55,11 @@ class Lightning extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 24;
+        return this.owner.getFootX() + this.owner.dir * 24;
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - 36.0;
+        return this.owner.getFootY() - 36.0;
     }
 
     public function tick(): Void {
@@ -99,7 +95,7 @@ class Lightning extends tool.Weapon {
         th.closestTo(th.owner, area.widPx / 24.0, 1.0);
         var e: Entity = th.getBest();
         if (e != null) {
-            this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
+            this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             a.addTag(14);
             a.dmgType = DamageType.Electricity;
@@ -117,9 +113,9 @@ class Lightning extends tool.Weapon {
                 }
             }
             this.curveDir *= -1;
-            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
-            FlashLight.create(e._level, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast(c, Int), 144.0, 0.8, null, null);
-            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5);
+            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+            FlashLight.create(e._level, e.getFootX(), e.getCenterY(), cast(c, Int), 144.0, 0.8, null, null);
+            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY());
         } else {
             var d: Int = 0;
             while (true) {
@@ -169,81 +165,81 @@ class Lightning extends tool.Weapon {
                 if (this.owner.isOnGround()) {
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt0 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt0, 0.0);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt1 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt1, 0.1);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt2 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt2, 0.2);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt3 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt3, 0.30000000000000004);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt4 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt4, 0.4);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt5 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt5, 0.5);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt6 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt6, 0.6000000000000001);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt7 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt7, 0.7000000000000001);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt8 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt8, 0.8);
                     var f = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
-                    var x = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
+                    var x = rpOwnerX.getFootX();
                     var rpOwnerY = this.owner;
-                    var y = (rpOwnerY.cy + rpOwnerY.yr) * 24.0;
+                    var y = rpOwnerY.getFootY();
                     var col = cast(c, Int);
                     var rpBolt9 = function():Void {f(x, y, col);};
                     this.owner.delayer.addS(null, rpBolt9, 0.9);

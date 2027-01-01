@@ -63,8 +63,7 @@ class Tombstone extends tool.Weapon {
         }
         if (super.get_curSkillInf().props.offsetX != null) {
             var targetCX: Int = Std.int(this.owner.cx + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float));
-            var owner3: en.Hero = this.owner;
-            var targetPX: Float = (owner3.cx + owner3.xr) * 24.0 + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
+            var targetPX: Float = this.owner.getFootX() + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
             this.owner.breakBreakableGround(targetCX, this.owner.cy);
             var owner4: en.Hero = this.owner;
             var flag: Bool;
@@ -88,8 +87,7 @@ class Tombstone extends tool.Weapon {
                 flag = false;
             }
             if (flag && this.owner.sightCheckCase(targetCX, this.owner.cy, (null : Null<Int>))) {
-                var owner5: en.Hero = this.owner;
-                this.owner._level.fx.groundStones(targetPX, (owner5.cy + owner5.yr) * 24.0, null, super.get_curSkillInf().props.scale);
+                this.owner._level.fx.groundStones(targetPX, this.owner.getFootY(), null, super.get_curSkillInf().props.scale);
             }
         }
         var anyHit: Bool = false;
@@ -142,9 +140,7 @@ class Tombstone extends tool.Weapon {
             }
         }
         if (doomedOne) {
-            var owner4: en.Hero = this.owner;
-            var owner3: en.Hero = this.owner;
-            this.owner._level.lAudio.playEventAt(this.doomSfx, (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, null, null, null);
+            this.owner._level.lAudio.playEventAt(this.doomSfx, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
             Boot.ME.slowMo(0.15, 0.75, null, null);
         }
     }
@@ -239,7 +235,7 @@ class Tombstone extends tool.Weapon {
                 play.stack[play.stack.length - 1].speed = animSpd;
             }
             this.owner.spr.get_anim().setPlayRatio(ratio);
-            this.owner._level.fx.radiusExplosion((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast(super.get_curSkillInf().props.range, Float) - 0.5, 5587165);
+            this.owner._level.fx.radiusExplosion(e.getFootX(), e.getCenterY(), cast(super.get_curSkillInf().props.range, Float) - 0.5, 5587165);
             var targets: Array<en.Mob> = ([] : Array<en.Mob>);
             var owner: en.Hero = this.owner;
             if (owner._team == null) {
@@ -262,10 +258,10 @@ class Tombstone extends tool.Weapon {
                         if (e == null) {
                             dist = 99999.0;
                         } else {
-                            mobX = (mob.cx + mob.xr) * 24.0;
-                            mobCenterY = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
-                            eX = (e.cx + e.xr) * 24.0;
-                            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            mobX = mob.getFootX();
+                            mobCenterY = mob.getCenterY();
+                            eX = e.getFootX();
+                            eCenterY = e.getCenterY();
                             dist = Math.sqrt((mobX - eX) * (mobX - eX) + (mobCenterY - eCenterY) * (mobCenterY - eCenterY));
                         }
                         inRange = dist <= cast(super.get_curSkillInf().props.range, Float) * 24.0;

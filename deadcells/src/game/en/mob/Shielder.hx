@@ -61,7 +61,7 @@ class Shielder extends en.Mob {
             var p: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             var spr: HSprite = this.spr;
             var carrier2: Entity = (a.carrier != null ? a.carrier : a.source);
-            spr.rotation += -((this.cx + this.xr) * 24.0 < (carrier2.cx + carrier2.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
+            spr.rotation += -(this.getFootX() < carrier2.getFootX() ? -1 : 1) * (0.1 + 0.8 * p);
         }
     }
 
@@ -90,8 +90,8 @@ class Shielder extends en.Mob {
         spr3.rotation = (value < -1.57 ? -1.57 : (value > 1.57 ? 1.57 : value));
         this.da *= Math.pow(0.9, super.get_tmod());
         var addHS2:HSprite = this.addHS;
-        addHS2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        addHS2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        addHS2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        addHS2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var addHS3:HSprite = this.addHS;
         addHS3.rotation = this.spr.rotation;
         this.addHS.alpha = Math.cos(pr.Game.ME.ftime / 10.0) * 0.2 + 0.35;
@@ -113,7 +113,7 @@ class Shielder extends en.Mob {
         if (!super.isUnconscious()) {
             if (this.affects[23].length <= 0 && this.cd.has("active")) {
                 if (this.isOnScreen) {
-                    this._level.fx.emitShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14436179);
+                    this._level.fx.emitShield(this.getFootX(), this.getCenterY(), 14436179);
                 }
                 if (!this.cd.hasSetS("tick", 0.2, false)) {
                     this.shieldingSomeone = false;
@@ -159,7 +159,7 @@ class Shielder extends en.Mob {
                                     if (!this.isOnScreen && !e2.isOnScreen) {
                                         continue;
                                     }
-                                    this._level.fx.shielderLink(super.get_headX(), super.get_headY(), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, Math.random() * 10.0, 14436179);
+                                    this._level.fx.shielderLink(super.get_headX(), super.get_headY(), e2.getFootX(), e2.getCenterY(), Math.random() * 10.0, 14436179);
                                     this.shieldingSomeone = true;
                                 }
                             }

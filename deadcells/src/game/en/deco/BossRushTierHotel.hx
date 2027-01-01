@@ -218,8 +218,8 @@ class BossRushTierHotel extends Entity {
     }
 
     public function destroyFx(offsetX: Float): Void {
-        this._level.fx.dust((this.cx + this.xr) * 24.0 + offsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0, 36.0, 60, 1907990);
-        this._level.fx.groundExplosionCompact((this.cx + this.xr) * 24.0 + offsetX, (this.cy + this.yr) * 24.0 - 48.0, 1907990);
+        this._level.fx.dust(this.getFootX() + offsetX, this.getCenterY() - 72.0, 36.0, 60, 1907990);
+        this._level.fx.groundExplosionCompact(this.getFootX() + offsetX, this.getFootY() - 48.0, 1907990);
     }
 
     public function activationFx(tier: String): Void {

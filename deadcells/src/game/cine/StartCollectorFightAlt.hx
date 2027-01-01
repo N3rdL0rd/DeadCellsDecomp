@@ -62,7 +62,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.create({
                     this.heroWalkUntilEntity(hero, this.boss, cast 240, 2.0, null);
                     end("walk");
-                    pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
+                    pr.Game.ME.curLevel.viewport.goTo(hero.getFootX() + 120.0, hero.getCenterY() - 50.0, null);
                     this.boss.say(Lang.t._("Ah ah ah, te revoilà, comme je l'avais dit !"), null, null, null);
                     end;
                     this.closeAllSays();
@@ -83,19 +83,18 @@ class StartCollectorFightAlt extends GameCinematic {
                     500;
                     for (c in cells) {
                         @:step {
-                            var moved7056: Float = (hero.cx + hero.xr) * 24.0;
+                            var moved7056: Float = hero.getFootX();
                             var heroRadius: Float = hero.radius;
-                            var moved7127: Float = ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + Math.random() * heroRadius * (Std.random(2) * 2 - 1));
+                            var moved7127: Float = (hero.getCenterY() + Math.random() * heroRadius * (Std.random(2) * 2 - 1));
                             c.x = moved7056;
                             c.y = moved7127;
                         };
                         this.tw.createMs(c.cellScale, 1.0, 200.0).end(function(): Void {
                             pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.upgrade_invest, c.x, c.y, null, null, null);
                             var boss2: en.mob.boss.Collector = this.boss;
-                            this.tw.createS(c.x, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, 0.1 + Math.random() * 0.1);
-                            var boss3: en.mob.boss.Collector = this.boss;
+                            this.tw.createS(c.x, boss2.getFootX() + 25 * this.boss.dir, 0.1 + Math.random() * 0.1);
 
-                            this.tw.createS(c.y, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, 0.1 + Math.random() * 0.1).end(function(): Void {
+                            this.tw.createS(c.y, this.boss.getCenterY() - 25.0, 0.1 + Math.random() * 0.1).end(function(): Void {
                             });
                             this.tw.createMs(c.cellScale, 0.0, 200.0).end(function() {
                             if (c != null && c.parent != null) {
@@ -128,7 +127,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     300 >> hero.spr.get_anim().play("travolta", null, null);
                     600 >> @:step {
                         var cdInst: tool.Cooldown.ToolCdInst;
-                        ((this).boss.cd).setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
+                        (this.boss.cd).setF("flyTeleport", 99999.0 * this.boss.cd.baseFps, false);
                     };
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
@@ -188,7 +187,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     @:step {
                         var arg0Boss: en.mob.boss.Collector = this.boss;
                         var arg0Boss2: en.mob.boss.Collector = this.boss;
-                        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
+                        pr.Game.ME.curLevel.viewport.goTo(arg0Boss.getFootX() - 144.0, arg0Boss2.getCenterY(), null);
                     };
                     1000;
                     this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
@@ -211,7 +210,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 });
             } else {
                 this.cm.create({
-                    pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
+                    pr.Game.ME.curLevel.viewport.goTo(hero.getFootX() + 120.0, hero.getCenterY() - 50.0, null);
                     this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
@@ -220,7 +219,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     this.boss.spr.get_anim().play("teleport", null, null).loop(null);
                     200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
                     300 >> hero.spr.get_anim().play("travolta", null, null);
-                    600 >> ((this).boss.cd).setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
+                    600 >> (this.boss.cd).setF("flyTeleport", 99999.0 * this.boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
                     this.cd.unset("collectorElectric");
@@ -279,7 +278,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     @:step {
                         var arg0Boss: en.mob.boss.Collector = this.boss;
                         var arg0Boss2: en.mob.boss.Collector = this.boss;
-                        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
+                        pr.Game.ME.curLevel.viewport.goTo(arg0Boss.getFootX() - 144.0, arg0Boss2.getCenterY(), null);
                     };
                     1000;
                     this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);

@@ -254,7 +254,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             itemData3 = (item4._itemData);
             atk.breachBonus = cast(item4._itemData.props.bonus, Float);
             if (atk.isSuccess()) {
-                e.bump(0.1 * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * ratio, ratio * -0.05);
+                e.bump(0.1 * (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * ratio, ratio * -0.05);
             }
         }
         var item7: tool.InventItem = this.item;
@@ -415,8 +415,8 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             }
         }
         var level2: pr.Level = this._level;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var item9: tool.InventItem = this.item;
         if (item9._itemData == null) {
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -453,8 +453,8 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
         }
         FlashLight.create(level2, xPx, centerY, 7625956, cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var xPx2: Float = (this.cx + this.xr) * 24.0;
-        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = this.getFootX();
+        var centerY2: Float = this.getCenterY();
         var item10: tool.InventItem = this.item;
         if (item10._itemData == null) {
             var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

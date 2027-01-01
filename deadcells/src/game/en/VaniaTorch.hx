@@ -74,8 +74,8 @@ class VaniaTorch extends Entity {
     };
             this.fxEmitter = e;
             var fxEmitter: Emitter = this.fxEmitter;
-            var x = (this.cx + this.xr) * 24.0;
-            var varY = (this.cy + this.yr) * 24.0;
+            var x = this.getFootX();
+            var varY = this.getFootY();
             var spr = this.spr;
             var offset: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
@@ -139,8 +139,8 @@ class VaniaTorch extends Entity {
         lightSpr2.setCenterRatio(0.5, 0.5);
         {
         var lightSpr3: HSpriteBE = this.lightSpr;
-        var x = (this.cx + this.xr) * 24.0;
-        var varY = (this.cy + this.yr) * 24.0;
+        var x = this.getFootX();
+        var varY = this.getFootY();
         var spr = this.spr;
         var offset: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
@@ -210,8 +210,8 @@ class VaniaTorch extends Entity {
         this._level.scroller.addChildAt(this.light, Const.DP_ROOM_BACK_FX);
         {
         var light2: PointLight = this.light;
-        var x = (this.cx + this.xr) * 24.0;
-        var varY = (this.cy + this.yr) * 24.0;
+        var x = this.getFootX();
+        var varY = this.getFootY();
         var spr = this.spr;
         var offset: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {

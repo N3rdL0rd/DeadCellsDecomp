@@ -40,7 +40,7 @@ class PlagueDoctor extends en.inter.Npc {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
                 this._level.viewport.track(this, null);
-                gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 3, -this.dir, (null : (Void -> Void)));
+                gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 3, -this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.h.lookAt(this);
@@ -79,7 +79,7 @@ class PlagueDoctor extends en.inter.Npc {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             this._level.viewport.track(this, null);
-            gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
+            gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
             end;
             100;
             this.h.lookAt(this);

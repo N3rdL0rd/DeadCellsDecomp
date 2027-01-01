@@ -94,7 +94,7 @@ class Blueprint extends en.Loot {
 
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
-        this._level.fx.blueprintPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance ? 15967534 : 2462669);
+        this._level.fx.blueprintPop(this.getFootX(), this.getCenterY(), this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance ? 15967534 : 2462669);
         Audio.ME.playUIEvent(this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance ? hxd.Res.sfx.inter.drop_blueprint_rare : hxd.Res.sfx.inter.drop_blueprint, null);
     }
 
@@ -147,8 +147,8 @@ class Blueprint extends en.Loot {
         var bobY: Float = spr.y + (-4.0 + Math.cos(this.__uid + pr.Game.ME.ftime * 0.03) * 2.0);
         spr.y = bobY;
         var icon2: Icon = this.icon;
-        icon2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        icon2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 3.0;
+        icon2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        icon2.y = (this.spr != null ? this.spr.y : this.getFootY()) - 3.0;
         var flag: Bool;
         if (this.active) {
             flag = this.isOnGround();
@@ -156,7 +156,7 @@ class Blueprint extends en.Loot {
             flag = false;
         }
         if (flag && !this.cd.hasSetS("shine", 0.06, false)) {
-            this._level.fx.blueprintShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance) ? 15967534 : 2462669);
+            this._level.fx.blueprintShine(this.getFootX(), this.getCenterY(), (this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance) ? 15967534 : 2462669);
         }
     }
 

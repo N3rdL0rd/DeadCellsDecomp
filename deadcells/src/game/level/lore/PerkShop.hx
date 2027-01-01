@@ -62,7 +62,7 @@ class PerkShop extends LoreManager {
             var size: Int = this.size;
                         s.set(null, "shopPerk", size);
             s.setCenterRatio(0.5, 0.0);
-            s.x = (e.cx + e.xr) * 24.0;
+            s.x = e.getFootX();
         }
     }
 

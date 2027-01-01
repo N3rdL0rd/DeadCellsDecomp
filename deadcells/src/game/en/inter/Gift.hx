@@ -128,7 +128,7 @@ class Gift extends en.Interactive {
         this.dx = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
         this.dy = -(0.05 + Math.random() * 0.05);
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEventAt(hxd.Res.sfx.inter.door_knock, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5 + Math.random() * 0.09999999999999998, null, null);
+        la.playEventAt(hxd.Res.sfx.inter.door_knock, this.getFootX(), this.getCenterY(), 0.5 + Math.random() * 0.09999999999999998, null, null);
         this._level.viewport.bumpAng(-1.57, 0.4 + Math.random() * 0.29999999999999993);
     }
 
@@ -142,10 +142,10 @@ class Gift extends en.Interactive {
 		var dirSourceToTarget: Int = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
 		e.dx = dirSourceToTarget * (0.2 + Math.random() * 0.2);
 		var fx2: Fx = this._level.fx;
-		fx2.giftExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15523809, 13640757, (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0));
+		fx2.giftExplosion(this.getFootX(), this.getFootY() - (5.0 + Math.random() * 5.0), 15523809, 13640757, (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0));
 		this._level.fx.flashMask(5154541, 0.15, 0.3);
 		this._level.viewport.shakeS(0.1, 0.3, 0.4);
-		this._level.lAudio.playEventAt(hxd.Res.sfx.env.item_break4, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+		this._level.lAudio.playEventAt(hxd.Res.sfx.env.item_break4, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
 		super.onDie();
 	}
 

@@ -39,7 +39,7 @@ class CastleFly extends en.mob.Fly {
         }
         if (hasMaster) {
             var master: en.mob.Screamer = this.master;
-            this.attach = new tool.FPoint((master.cx + master.xr) * 24.0, (master.cy + master.yr) * 24.0 - master.hei * 0.5);
+            this.attach = new tool.FPoint(master.getFootX(), master.getCenterY());
             var cd3: tool.Cooldown = this.cd;
             cd3.unset("wander");
         }

@@ -179,11 +179,11 @@ class Eye extends en.Mob {
                 this.hasGravity = false;
             } else {
                 this.hasGravity = true;
-                var a: Float = Math.atan2(orig.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), orig.x - (this.cx + this.xr) * 24.0);
+                var a: Float = Math.atan2(orig.y - this.getCenterY(), orig.x - this.getFootX());
                 var origX: Float = orig.x;
                 var origY: Float = orig.y;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var d: Float = Math.sqrt((xPx - origX) * (xPx - origX) + (centerY - origY) * (centerY - origY));
                 var maxLength: Float = 48.0;
                 var q: Float = d / maxLength;
@@ -215,15 +215,15 @@ class Eye extends en.Mob {
     }
 
     public function smoothMove(px: Float, py: Float, time: Float): Bool {
-        var value: Float = px - (this.cx + this.xr) * 24.0;
-        var value2: Float = py - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        var value: Float = px - this.getFootX();
+        var value2: Float = py - this.getCenterY();
         var dist: Float = Math.sqrt(value * value + value2 * value2) / 24.0;
         if (dist < 0.1) {
             return true;
         }
         var dt: Float = 0.03333333333333333;
-        tool.SmoothDamp.update((this.cx + this.xr) * 24.0 / 24.0, px / 24.0, this.vx, time, Math.POSITIVE_INFINITY, dt);
-        tool.SmoothDamp.update(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0, py / 24.0, this.vy, time, Math.POSITIVE_INFINITY, dt);
+        tool.SmoothDamp.update(this.getFootX() / 24.0, px / 24.0, this.vx, time, Math.POSITIVE_INFINITY, dt);
+        tool.SmoothDamp.update(this.getCenterY() / 24.0, py / 24.0, this.vy, time, Math.POSITIVE_INFINITY, dt);
         this.dx = this.vx.value / 30.0;
         this.dy = this.vy.value / 30.0;
         return false;
@@ -263,8 +263,8 @@ class Eye extends en.Mob {
         }
         var origX: Float = orig2.x;
         var origY: Float = orig2.y;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var d: Float = Math.sqrt((xPx - origX) * (xPx - origX) + (centerY - origY) * (centerY - origY));
         nerve = this.nerve;
         var nerve2: HSprite = this.nerve;
@@ -311,7 +311,7 @@ class Eye extends en.Mob {
         nerve = this.nerve;
         nerve.scaleX = this.spr.scaleX;
         if (this.poppedOut && !this.poppingIn && !this.cd.hasSetS("fxEye", 0.03, false)) {
-            this.giant.fxEyeSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12847369);
+            this.giant.fxEyeSmoke(this.getFootX(), this.getCenterY(), 12847369);
         }
     }
 

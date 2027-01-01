@@ -21,7 +21,7 @@ class Stunning extends en.gr.GrenadeSkill {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir * 0.8, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei * 0.8, 16769471);
+        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir * 0.8, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei * 0.8, 16769471);
     }
 
     public override function getEntityCLIDS(): Array<Int> {
@@ -42,13 +42,13 @@ class Stunning extends en.gr.GrenadeSkill {
         th.filterByGrenadeDistance(cast(item3.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float), null);
         this._level.fx.flashMask(16773303, 0.1, 0.1);
         var level2: pr.Level = this._level;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var item5: tool.InventItem = this.item;
         FlashLight.create(level2, xPx, centerY, 16773303, cast(item5.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var xPx2: Float = (this.cx + this.xr) * 24.0;
-        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = this.getFootX();
+        var centerY2: Float = this.getCenterY();
         var item6: tool.InventItem = this.item;
         fx2.deflagration(xPx2, centerY2, cast(item6.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0, 16777215, 14869218);
         var entitys: Array<Entity> = ([] : Array<Entity>);

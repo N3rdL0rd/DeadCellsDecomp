@@ -182,8 +182,8 @@ class LavaGiant extends en.LevelTrap {
         spr6.x = this.cx * 24;
         spr6.y = (this.cy - this.overflowTarget * this.overflowCoeff) * 24.0;
         var surface2: HSprite = this.surface;
-        surface2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        surface2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        surface2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        surface2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var surface3: HSprite = this.surface;
         var cwidPx2: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
@@ -224,7 +224,7 @@ class LavaGiant extends en.LevelTrap {
         surface3.scaleX = cwidPx2 / surface4.rawTile.width;
         if (!this.cd.hasSetS("lavaFx", 0.06, false)) {
             var fx2: Fx = this._level.fx;
-            fx2.lavaGiant((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.cwid * 24, this.chei * 24);
+            fx2.lavaGiant((this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), this.cwid * 24, this.chei * 24);
         }
     }
 
@@ -233,8 +233,8 @@ class LavaGiant extends en.LevelTrap {
             if (this._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this._level.viewport;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var onScreenPadding: Int;
                 onScreenPadding = this.onScreenPadding;
                 if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < xPx) && !(xPx + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
@@ -258,7 +258,7 @@ class LavaGiant extends en.LevelTrap {
             for (e in this._level.getEntities(Entity)) {
                 if (e != this && e.life > 0 && !e.destroyed && (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower))) {
                     var overflowHei: Float = this.overflowTarget * this.overflowCoeff;
-                    if (e.cx >= this.cx && e.cx < this.cx + this.cwid && (e.cy + e.yr) * 24.0 >= (this.cy - overflowHei) * 24.0 && (e.cy + e.yr) * 24.0 < (this.cy + this.chei + overflowHei) * 24.0) {
+                    if (e.cx >= this.cx && e.cx < this.cx + this.cwid && e.getFootY() >= (this.cy - overflowHei) * 24.0 && e.getFootY() < (this.cy + this.chei + overflowHei) * 24.0) {
                         if (!e.cd.hasSetS("giantLava", 0.8, false)) {
                             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 8, null);
                             a.dmgType = DamageType.Fire;

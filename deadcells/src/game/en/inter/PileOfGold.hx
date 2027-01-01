@@ -63,7 +63,7 @@ class PileOfGold extends en.Interactive {
             switch (life) {
                 case 1, 2, 3:
                     this.dropLoot(90, 10);
-                    this._level.fx.hitLooseGold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, a.source.dir, 15, 25);
+                    this._level.fx.hitLooseGold(this.getFootX(), this.getCenterY(), a.source.dir, 15, 25);
                     lAudio = this._level.lAudio;
                     random = Std.random(2);
                     bankGoldpileHit = switch (random) {
@@ -71,17 +71,17 @@ class PileOfGold extends en.Interactive {
                         case 1: hxd.Res.sfx.inter.bank_goldpile_hit2;
                         default: hxd.Res.sfx.inter.bank_goldpile_hit1;
                     }
-                    lAudio.playEventAt(bankGoldpileHit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+                    lAudio.playEventAt(bankGoldpileHit, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
                 default:
                     this.dropLoot(230, 30);
-                    this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bank_goldpile_hit3, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
-                    this._level.fx.hitLooseGold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, a.source.dir, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bank_goldpile_hit3, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
+                    this._level.fx.hitLooseGold(this.getFootX(), this.getCenterY(), a.source.dir, null, null);
             }
         }
     }
 
     public override function onDie(): Void {
-        this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
+        this._level.fx.jarExplosion(this.getFootX(), this.getFootY() - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         var lAudio: LevelAudio = this._level.lAudio;
         var random: Int = Std.random(4);
         var itemBreak: hxd.res.Sound = switch (random) {
@@ -90,7 +90,7 @@ class PileOfGold extends en.Interactive {
             case 2: hxd.Res.sfx.env.item_break3;
             default: hxd.Res.sfx.env.item_break4;
         }
-        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, this.getFootX(), this.getCenterY(), 0.8 + Math.random() * 0.19999999999999996, null, null);
         super.onDie();
     }
 

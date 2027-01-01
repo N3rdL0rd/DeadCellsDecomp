@@ -119,9 +119,7 @@ class MvWalk extends tool.AutoMove {
             return false;
         }
         this.stop();
-        var parent4: Entity = this.parent;
-        var parent2: Entity = this.parent;
-        this.curJump = { fx: (parent4.cx + parent4.xr) * 24.0, tx: (this.parent.cx + 0.5 + dcx) * 24.0, y: (parent2.cy + parent2.yr) * 24.0, ratio: cast 0, spd: spd * 0.3 / (dcx < 0.0 ? -dcx : dcx), hei: cHei * 24.0 };
+        this.curJump = { fx: this.parent.getFootX(), tx: (this.parent.cx + 0.5 + dcx) * 24.0, y: this.parent.getFootY(), ratio: cast 0, spd: spd * 0.3 / (dcx < 0.0 ? -dcx : dcx), hei: cHei * 24.0 };
         return true;
     }
 
@@ -162,12 +160,10 @@ class MvWalk extends tool.AutoMove {
         this.stop();
         var parent4: Entity = this.parent;
         parent4.dir = dcx > 0 ? 1 : -1;
-        var parent5: Entity = this.parent;
-        var parent2: Entity = this.parent;
         this.curJump = {
-            fx: (parent5.cx + parent5.xr) * 24.0,
+            fx: this.parent.getFootX(),
             tx: (this.parent.cx + 0.5 + dcx) * 24.0,
-            y: (parent2.cy + parent2.yr) * 24.0,
+            y: this.parent.getFootY(),
             ratio: cast 0,
             spd: spd * 0.3 / (dcx < 0 ? -(dcx : Float) : (dcx : Float)),
             hei: cHei * 24.0
@@ -186,19 +182,14 @@ class MvWalk extends tool.AutoMove {
         if (flag) {
             return false;
         }
-        var parent6: Entity = this.parent;
-        if (targetX == (parent6.cx + parent6.xr) * 24.0) {
+        if (targetX == this.parent.getFootX()) {
             return false;
         }
-        var parent2: Entity = this.parent;
-        var value: Float = ((parent2.cx + parent2.xr) * 24.0 - targetX) * 0.041666666666666664;
+        var value: Float = (this.parent.getFootX() - targetX) * 0.041666666666666664;
         var dist: Float = (value < 0.0 ? -value : value);
         var parent3: Entity = this.parent;
-        var parent4: Entity = this.parent;
-        parent3.dir = (parent4.cx + parent4.xr) * 24.0 < targetX ? 1 : -1;
-        var parent7: Entity = this.parent;
-        var parent8: Entity = this.parent;
-        this.curJump = { fx: (parent7.cx + parent7.xr) * 24.0, tx: targetX, y: (parent8.cy + parent8.yr) * 24.0, ratio: (0 : Float), spd: spd * 0.3 / dist, hei: cHei * 24.0 };
+        parent3.dir = this.parent.getFootX() < targetX ? 1 : -1;
+        this.curJump = { fx: this.parent.getFootX(), tx: targetX, y: this.parent.getFootY(), ratio: (0 : Float), spd: spd * 0.3 / dist, hei: cHei * 24.0 };
         return true;
     }
 
@@ -370,10 +361,8 @@ class MvWalk extends tool.AutoMove {
                 var value2: Float = this.curJump.ratio * 2.0 - 1.0;
                 var value3: Float = this.curJump.ratio * 2.0 - 1.0;
                 var ty: Float = this.curJump.y - this.curJump.hei * (1.0 - (value < 0.0 ? -value : value) * ((value2 < 0.0 ? -value2 : value2) * (value3 < 0.0 ? -value3 : value3)));
-                var parent2: Entity = this.parent;
-                this.parent.dx = (tx - (parent2.cx + parent2.xr) * 24.0) / 24.0;
-                var parent3: Entity = this.parent;
-                this.parent.dy = (ty - (parent3.cy + parent3.yr) * 24.0) / 24.0;
+                this.parent.dx = (tx - this.parent.getFootX()) / 24.0;
+                this.parent.dy = (ty - this.parent.getFootY()) / 24.0;
             }
         }
         var i: Int = 0;

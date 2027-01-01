@@ -107,7 +107,7 @@ class TimedDoor extends en.inter.Door {
         super.onCooldownEnd(k, idx);
         if (k == "autoOpen") {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             super.openFast(-dir, null);
             super.applyPermanentlyOpen();
         }
@@ -198,7 +198,7 @@ class TimedDoor extends en.inter.Door {
                 }
                 if (dist <= 3.0 && (e.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || e.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>)))) {
                     this._level.fx.timedDoorReached(this);
-                    this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_speed, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_speed, this.getFootX(), this.getCenterY(), null, null, null);
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
                     var cd4: tool.Cooldown = this.cd;
                     cd4.setF("autoOpen", 0.8 * this.cd.baseFps, false);

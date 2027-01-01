@@ -327,14 +327,14 @@ class Medusa extends en.mob.Boss {
                 execAnim.setSpeed(cast(inf.execAnimSpd, Float));
                 execAnim.onEnd(function() {
                 if (this.cd.has("medusaLook")) {
-                    this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationLoop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, 90, 1.0, 1.0);
+                    this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationLoop", this.getFootX(), this.getFootY(), this.dir, true, 90, 1.0, 1.0);
                 }
             });
                 execAnim.play("PetrificationAtkLoop", 99999, true);
                 if (!execAnim.destroyed && execAnim.stack.length > 0) {
                     execAnim.stack[execAnim.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
-                this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
+                this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf.fxId, this.getFootX(), this.getFootY(), this.dir);
                 this._level.fx.medusaGorgonLook(this.get_headX(), this.get_headY(), 240.0, 0.5, 12231073);
         };
         atk.dynOnExecute = (r) -> {
@@ -372,7 +372,7 @@ class Medusa extends en.mob.Boss {
         this.frenzyMissed = 0;
         var gameHero: en.Hero = this._level.game.hero;
         var this3: en.mob.Medusa = this;
-        this3.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+        this3.frenzyDirToHero = gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1);
         atk4.playChargeSfx(null, null);
         var play: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
         var value4: Float = inf4.charge - inf4.hitFrame / 60.0;
@@ -393,7 +393,7 @@ class Medusa extends en.mob.Boss {
         atk4.dynOnAttackAnim = () -> {
         atk4.playReleaseSfx(null, null);
         this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).stopOnLastFrame();
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf4.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk4.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf4.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk4.getCastSpeed());
         return;
     };
         atk4.dynOnExecute = (inf) -> {
@@ -448,7 +448,7 @@ class Medusa extends en.mob.Boss {
         this.lookAt(this._level.game.hero);
         var gameHero: en.Hero = this._level.game.hero;
         var this4: en.mob.Medusa = this;
-        this4.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+        this4.frenzyDirToHero = gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1);
 
         this.frenzyFollowUpCurSuffix = this.frenzyFollowUpAnimSuffixes[this.frenzyFollowUpAnimId];
         var this5: en.mob.Medusa = this;
@@ -478,7 +478,7 @@ class Medusa extends en.mob.Boss {
         atk2.dynOnAttackAnim = () -> {
         atk2.playReleaseSfx(null, null);
         this.spr.get_anim().play(inf2.execAnim + this.frenzyFollowUpCurSuffix, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf2.fxId + this.frenzyFollowUpCurSuffix, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk2.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf2.fxId + this.frenzyFollowUpCurSuffix, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk2.getCastSpeed());
         return;
     };
         atk2.dynOnExecute = (inf) -> {
@@ -551,7 +551,7 @@ class Medusa extends en.mob.Boss {
         atk3.dynOnAttackAnim = () -> {
         atk3.playReleaseSfx(null, null);
         this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf3.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk3.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf3.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk3.getCastSpeed());
         return;
     };
         atk3.dynOnTouchEntity = function(inf): Void {
@@ -651,7 +651,7 @@ class Medusa extends en.mob.Boss {
         var flag: Bool;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             if (dir != this.dir) {
                 var frames: Float = this.cd.getF("medusaLook");
                 flag = frames / this.cd.baseFps > 0.3;
@@ -678,9 +678,9 @@ class Medusa extends en.mob.Boss {
         }
         while (e.hasNext()) {
             var e2: Entity = e.next();
-            var dir2: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir2: Int = (e2 == null ? this.dir : (e2.getFootX() < this.getFootX() ? -1 : 1));
             if (dir2 == this.dir) {
-                if (e2.dir == ((this.cx + this.xr) * 24.0 < (e2.cx + e2.xr) * 24.0 ? -1 : 1)) {
+                if (e2.dir == (this.getFootX() < e2.getFootX() ? -1 : 1)) {
                     e2.setAffectS(46, cast(inf.props.duration, Float));
                     if (Std.is(e2, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
@@ -732,7 +732,7 @@ class Medusa extends en.mob.Boss {
             this.lookAtkFx.kill();
             this.lookAtkFx = null;
         }
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationtoIdle", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationtoIdle", this.getFootX(), this.getFootY(), this.dir);
         super.lockAiS(inf.lockAiAfter);
     }
 
@@ -746,11 +746,11 @@ class Medusa extends en.mob.Boss {
         var headY: Float = this.get_headY();
         var sightConeHeight2: Float = this.sightConeHeight;
         var startYTop: Float = headY - (sightConeHeight2 < 5.0 ? sightConeHeight2 : 5.0);
-        var endYTop: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.sightConeHeight * 24.0;
+        var endYTop: Float = this.getCenterY() - this.sightConeHeight * 24.0;
         var headY2: Float = this.get_headY();
         var sightConeHeight3: Float = this.sightConeHeight;
         var startYBot: Float = headY2 + (sightConeHeight3 < 5.0 ? sightConeHeight3 : 5.0);
-        var endYBot: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.sightConeHeight * 24.0;
+        var endYBot: Float = this.getCenterY() + this.sightConeHeight * 24.0;
         var startFadeOutTop: Float = startYTop + (startYBot - startYTop) * 0.1;
         var startFadeOutBot: Float = startYTop + (startYBot - startYTop) * 0.9;
         var endFadeOutTop: Float = endYTop + (endYBot - endYTop) * 0.1;
@@ -781,7 +781,7 @@ class Medusa extends en.mob.Boss {
 
     public function tryStopFrenzyAttack(): Void {
         var gameHero = this._level.game.hero;
-        if (this.frenzyDirToHero != (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1))) {
+        if (this.frenzyDirToHero != (gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1))) {
             super.queueAttack(this.frenzyFollowUpAtk, false, null);
             return;
         }
@@ -850,15 +850,15 @@ class Medusa extends en.mob.Boss {
         if (dist <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            gameHero3.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
+            gameHero3.bump((gameHero2 == null ? this.dir : (this.getFootX() > gameHero2.getFootX() ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
         }
         this.isPlayingDeathAnim = true;
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             this.spr.get_anim().play("medusaDeath", null, null).stopOnLastFrame().onEnd(() -> gc.cm.persistantSignal("anim"));
-            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_medusa_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_medusa_die, this.getFootX(), this.getCenterY(), null, null, null);
             1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-            1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
             end("anim");
             500;
             this.isPlayingDeathAnim = false;
@@ -887,7 +887,7 @@ class Medusa extends en.mob.Boss {
         if (!this._level.game.isTraining()) {
             for (e in this._level.getEntities(en.inter.door.BossDoor)) {
                 if (e.getRoom() == this.getRoom()) {
-                    e.openAndUnlock(-(e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)));
+                    e.openAndUnlock(-(e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)));
                 }
             }
         }

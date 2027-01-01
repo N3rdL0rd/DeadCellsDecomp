@@ -106,8 +106,8 @@ class BossRushDoor extends en.Interactive {
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitDoorLight", 0, 0.5, 1.0);
         this.gadd = hSpriteBE;
         var gadd2: HSpriteBE = this.gadd;
-        gadd2.x = (this.cx + this.xr) * 24.0;
-        gadd2.y = (this.cy + this.yr) * 24.0;
+        gadd2.x = this.getFootX();
+        gadd2.y = this.getFootY();
         {
             var gadd3: HSpriteBE = this.gadd;
             var glowColor: Int = this.glowColor;
@@ -194,7 +194,7 @@ class BossRushDoor extends en.Interactive {
             }
         }
         if (!this.locked) {
-            this._level.fx.exitDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.glowColor);
+            this._level.fx.exitDust(this.getFootX(), this.getCenterY(), this.glowColor);
         }
     }
 
@@ -221,10 +221,10 @@ class BossRushDoor extends en.Interactive {
         }
         if (this.bossRushType == "custom") {
             this._level.viewport.tweenZoom(1.25, 250.0);
-            this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
+            this._level.viewport.showFocus(this.getFootX(), this.getCenterY() - 120.0);
             var viewport2: Viewport = this._level.viewport;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
+            var xPx: Float = this.getFootX();
+            var y: Float = this.getCenterY() - 120.0;
             viewport2.tw.createMs(viewport2.realX, xPx, 500.0);
             viewport2.tw.createMs(viewport2.realY, y, 500.0);
             viewport2.cd.setS("linearMovement", 0.5, true, null);
@@ -300,7 +300,7 @@ class BossRushDoor extends en.Interactive {
         this.locked = true;
         this.lockFactor = 1.0;
         this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TElasticEnd, (delayMs : Float));
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_fence_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_fence_close, this.getFootX(), this.getCenterY(), 0.75, null, null);
     }
 
     public override function minimapTracking(): Void {

@@ -60,8 +60,7 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSword.SnakeSwordBase {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
-        var owner3: en.Hero = this.owner;
-        var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
+        var ownerX: Float = this.owner.getFootX();
         var ownerDir: Float = this.owner.dir;
         var area: tool.Area;
         if (this.areas != null) {
@@ -70,8 +69,7 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSword.SnakeSwordBase {
             area = null;
         }
         var hitX: Float = ownerX + ownerDir * area.widPx;
-        var owner4: en.Hero = this.owner;
-        var hitY: Float = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5;
+        var hitY: Float = this.owner.getCenterY();
         return super.onExecute();
     }
 }
@@ -136,8 +134,7 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSword.SnakeSwordBase {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
-        var owner3: en.Hero = this.owner;
-        var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
+        var ownerX: Float = this.owner.getFootX();
         var ownerDir: Float = this.owner.dir;
         var area: tool.Area;
         if (this.areas != null) {
@@ -146,8 +143,7 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSword.SnakeSwordBase {
             area = null;
         }
         var hitX: Float = ownerX + ownerDir * area.widPx;
-        var owner4: en.Hero = this.owner;
-        var hitY: Float = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5;
+        var hitY: Float = this.owner.getCenterY();
         return super.onExecute();
     }
 }

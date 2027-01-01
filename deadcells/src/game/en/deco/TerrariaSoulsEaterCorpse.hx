@@ -34,7 +34,7 @@ class TerrariaSoulsEaterCorpse extends en.Deco {
                 spr.set(null, "terrariaEaterOfSoulsCorpse");
         this.spr.addOrUpdateNormalMapTexture(this.friendAtlas.getNormalMapFromSprite(this.spr));
         this.swordOut = true;
-        this._level.fx.gibExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 30.0);
+        this._level.fx.gibExplosion(this.getFootX(), this.getFootY() - 30.0);
     }
 
     public override function shouldSave(): Bool {

@@ -71,14 +71,14 @@ class Rat extends en.Mob {
         var pf2: Platform = super.get_pf();
         var aTarget4: Entity = this.aTarget;
         var aTarget2: Entity = this.aTarget;
-        var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (aTarget4 == null ? this.dir : (aTarget4.getFootX() < this.getFootX() ? -1 : 1));
         var left: Int = (dir == -1 ? pf2.left : pf2.left + pf2.wid - 1);
-        var dir2: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (aTarget2 == null ? this.dir : (aTarget2.getFootX() < this.getFootX() ? -1 : 1));
         var cxEnd: Int = left + dir2;
         var pf: Platform = super.get_pf();
         var cx2: Int = this.cx;
         var aTarget3: Entity = this.aTarget;
-        var dir3: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir3: Int = (aTarget3 == null ? this.dir : (aTarget3.getFootX() < this.getFootX() ? -1 : 1));
         var n: Int = (dir3 == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
         var levelMap: LevelMap;
         if (n <= 2) {
@@ -147,7 +147,7 @@ class Rat extends en.Mob {
         return;
     };
         atk.dynOnExecute = function(value4: Float): Void {
-        var p: HParticle = this._level.fx.playEnmAnim("ratAtk/fxRatAtk", (this.cx + this.xr) * 24.0 + this.dir * cast(inf.props.x, Float), (this.cy + this.yr) * 24.0 + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
+        var p: HParticle = this._level.fx.playEnmAnim("ratAtk/fxRatAtk", this.getFootX() + this.dir * cast(inf.props.x, Float), this.getFootY() + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
         p.rotation = Math.PI / 4.0 * -(this.dir);
         this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         if (!this.moveBlocked()) {
@@ -198,7 +198,7 @@ class Rat extends en.Mob {
                 var dirTo: Int;
                 if (this.aTarget != null && tooClose) {
                     var aTarget3: Entity = this.aTarget;
-                    var dir: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (aTarget3 == null ? this.dir : (aTarget3.getFootX() < this.getFootX() ? -1 : 1));
                     dirTo = -dir;
                 } else {
                     dirTo = -this.dir;
@@ -337,18 +337,18 @@ class Rat extends en.Mob {
                                 value = jumpHit.x;
                             } else {
                                 var relativeTo2: Entity = jumpHit.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                value = relativeTo2.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value >= (e.cx + e.xr) * 24.0 - e.radius - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= e.getFootX() - e.radius - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (jumpHit.relativeTo == null) {
                                     value2 = jumpHit.x;
                                 } else {
                                     var relativeTo3: Entity = jumpHit.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
-                                flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < e.getFootX() + e.radius + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -360,13 +360,13 @@ class Rat extends en.Mob {
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = jumpHit.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                        value3 = relativeTo4.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
                                         var relativeTo5: Entity = jumpHit.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + jumpHit.y;
+                                        value3 = relativeTo5.getCenterY() + jumpHit.y;
                                     }
                                 }
-                                flag3 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= e.getCenterY() - e.hei * 0.5 - jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -377,13 +377,13 @@ class Rat extends en.Mob {
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = jumpHit.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                        value4 = relativeTo6.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
                                         var relativeTo7: Entity = jumpHit.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + jumpHit.y;
+                                        value4 = relativeTo7.getCenterY() + jumpHit.y;
                                     }
                                 }
-                                flag = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < e.getCenterY() + e.hei * 0.5 + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -393,18 +393,18 @@ class Rat extends en.Mob {
                                 value5 = jumpHit.x;
                             } else {
                                 var relativeTo8: Entity = jumpHit.relativeTo;
-                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                value5 = relativeTo8.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - jumpHit.widPx * 0.5) {
+                            if (value5 >= e.getFootX() - e.radius - jumpHit.widPx * 0.5) {
                                 var value6: Float;
                                 if (jumpHit.relativeTo == null) {
                                     value6 = jumpHit.x;
                                 } else {
                                     var relativeTo9: Entity = jumpHit.relativeTo;
-                                    value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                    value6 = relativeTo9.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
-                                flag4 = value6 < (e.cx + e.xr) * 24.0 + e.radius + jumpHit.widPx * 0.5;
+                                flag4 = value6 < e.getFootX() + e.radius + jumpHit.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -416,13 +416,13 @@ class Rat extends en.Mob {
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = jumpHit.relativeTo;
-                                        value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                        value7 = relativeTo10.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
                                         var relativeTo11: Entity = jumpHit.relativeTo;
-                                        value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + jumpHit.y;
+                                        value7 = relativeTo11.getCenterY() + jumpHit.y;
                                     }
                                 }
-                                flag5 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - jumpHit.heiPx * 0.5;
+                                flag5 = value7 >= e.getCenterY() - e.hei * 0.5 - jumpHit.heiPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -433,13 +433,13 @@ class Rat extends en.Mob {
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = jumpHit.relativeTo;
-                                        value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                        value8 = relativeTo12.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
                                         var relativeTo13: Entity = jumpHit.relativeTo;
-                                        value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + jumpHit.y;
+                                        value8 = relativeTo13.getCenterY() + jumpHit.y;
                                     }
                                 }
-                                flag = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + jumpHit.heiPx * 0.5;
+                                flag = value8 < e.getCenterY() + e.hei * 0.5 + jumpHit.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -451,7 +451,7 @@ class Rat extends en.Mob {
                                 value9 = jumpHit.x;
                             } else {
                                 var relativeTo14: Entity = jumpHit.relativeTo;
-                                value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                value9 = relativeTo14.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                             }
                             var value10: Float;
                             if (jumpHit.relativeTo == null) {
@@ -459,14 +459,14 @@ class Rat extends en.Mob {
                             } else {
                                 if (jumpHit.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = jumpHit.relativeTo;
-                                    value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                    value10 = relativeTo15.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                 } else {
                                     var relativeTo16: Entity = jumpHit.relativeTo;
-                                    value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + jumpHit.y;
+                                    value10 = relativeTo16.getCenterY() + jumpHit.y;
                                 }
                             }
-                            var eX: Float = (e.cx + e.xr) * 24.0;
-                            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var eX: Float = e.getFootX();
+                            var eCenterY: Float = e.getCenterY();
                             flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
@@ -474,18 +474,18 @@ class Rat extends en.Mob {
                                 value13 = jumpHit.x;
                             } else {
                                 var relativeTo17: Entity = jumpHit.relativeTo;
-                                value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                value13 = relativeTo17.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                             }
                             var flag6: Bool;
-                            if ((e.cx + e.xr) * 24.0 >= value13 - jumpHit.widPx * 0.5 - e.radius * 0.75) {
+                            if (e.getFootX() >= value13 - jumpHit.widPx * 0.5 - e.radius * 0.75) {
                                 var value14: Float;
                                 if (jumpHit.relativeTo == null) {
                                     value14 = jumpHit.x;
                                 } else {
                                     var relativeTo18: Entity = jumpHit.relativeTo;
-                                    value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
+                                    value14 = relativeTo18.getFootX() + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
-                                flag6 = (e.cx + e.xr) * 24.0 < value14 + jumpHit.widPx * 0.5 + e.radius * 0.75;
+                                flag6 = e.getFootX() < value14 + jumpHit.widPx * 0.5 + e.radius * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -497,13 +497,13 @@ class Rat extends en.Mob {
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = jumpHit.relativeTo;
-                                        value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                        value15 = relativeTo19.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
                                         var relativeTo20: Entity = jumpHit.relativeTo;
-                                        value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + jumpHit.y;
+                                        value15 = relativeTo20.getCenterY() + jumpHit.y;
                                     }
                                 }
-                                flag7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - jumpHit.heiPx * 0.5 - e.radius * 0.75;
+                                flag7 = e.getCenterY() >= value15 - jumpHit.heiPx * 0.5 - e.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -514,13 +514,13 @@ class Rat extends en.Mob {
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = jumpHit.relativeTo;
-                                        value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
+                                        value16 = relativeTo21.getFootY() - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
                                         var relativeTo22: Entity = jumpHit.relativeTo;
-                                        value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + jumpHit.y;
+                                        value16 = relativeTo22.getCenterY() + jumpHit.y;
                                     }
                                 }
-                                flag = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + jumpHit.heiPx * 0.5 + e.radius * 0.75;
+                                flag = e.getCenterY() < value16 + jumpHit.heiPx * 0.5 + e.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -534,7 +534,7 @@ class Rat extends en.Mob {
             }
             if (flag && !this.cd.hasSetF("jumpAtk" + e.__uid, this.cd.baseFps, false) && !super.moveBlocked()) {
                 var dir: Int = this.dir;
-                var dir3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
                 if (dir == dir3) {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("nibble").power, null, e);
                     if (a.isSuccess()) {

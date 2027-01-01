@@ -152,8 +152,8 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         this.rescaleBootLeg();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("risingFx", 1.5 * this.cd.baseFps, false);
-        this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        this._level.fx.risingMob(this.getFootX(), this.getFootY(), this.revealDurationS, 14305573, 1501552);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, this.getFootX(), this.getCenterY(), null, null, "enm_rise");
         if (this.soulHead != null) {
             this.soulHead.setActive(true);
         }
@@ -179,8 +179,8 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         super.setAffectS(79, 99999.0);
         super.setAttackTarget(_necro.aTarget);
         var fx2: Fx = this._level.fx;
-        var _necroX: Float = (_necro.cx + _necro.xr) * 24.0;
-        var _necroCenterY: Float = (_necro.cy + _necro.yr) * 24.0 - _necro.hei * 0.5;
+        var _necroX: Float = _necro.getFootX();
+        var _necroCenterY: Float = _necro.getCenterY();
         var headX: Float = this.get_headX();
         var headY: Float = this.get_headY();
         var glowInnerColor: Null<Int> = _necro.infos.glowInnerColor;
@@ -246,7 +246,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
             this.soulHead.setPosPixel(this.get_headX() + this.dir * 2, this.get_headY() - 2.0);
         }
         if (this.cd.has("risingFx") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd.getRatio("risingFx"), null);
+            this._level.fx.riseFromGround(this.getFootX(), this.getFootY(), this.cd.getRatio("risingFx"), null);
         }
     }
 

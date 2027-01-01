@@ -11,13 +11,11 @@ class Freeze extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 30;
+        return this.owner.getFootX() + this.owner.dir * 30;
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - 32.400000000000006;
+        return this.owner.getFootY() - 32.400000000000006;
     }
 
     public override function prepare(attackSpeed: Float): Void {

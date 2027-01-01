@@ -60,8 +60,8 @@ class HomunculusFlush extends en.Deco {
         };
         this.emit = e;
         var emit: Emitter = this.emit;
-        var x: Float = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        var x: Float = this.getFootX();
+        var yPx: Float = this.getFootY();
         var spr: HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
@@ -147,8 +147,8 @@ class HomunculusFlush extends en.Deco {
     public override function postUpdate(): Void {
         super.postUpdate();
         var front: HSprite = this.front;
-        front.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        front.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        front.x = (this.spr != null ? this.spr.x : this.getFootX());
+        front.y = (this.spr != null ? this.spr.y : this.getFootY());
     }
 
     public override function fixedUpdate(): Void {

@@ -177,8 +177,8 @@ class DeathMage extends en.Mob {
         this.book = hSprite;
         this._level.scroller.addChildAt(this.book, Const.DP_ROOM_MAIN);
         var book: HSprite = this.book;
-        book.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        book.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        book.x = (this.spr != null ? this.spr.x : this.getFootX());
+        book.y = (this.spr != null ? this.spr.y : this.getFootY());
         var glowInnerColor: Int = cast(this.infos.glowInnerColor, Int);
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor, outer: this.infos.glowOuterColor }];
         var glowShader: GlowKey = new GlowKey(colorsData);
@@ -198,11 +198,11 @@ class DeathMage extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 72.0;
+        return this.getFootY() - 72.0;
     }
 
     public override function initSkills(): Void {
@@ -273,8 +273,8 @@ class DeathMage extends en.Mob {
         if (aTarget2 == null) {
             dir2 = this.dir;
         } else {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            dir2 = ((aTarget2.cx + aTarget2.xr) * 24.0 < xPx ? -1 : 1);
+            var xPx: Float = this.getFootX();
+            dir2 = (aTarget2.getFootX() < xPx ? -1 : 1);
         }
         var bdir: Int = -dir2;
         if (this.get_pf() == null) {
@@ -338,7 +338,7 @@ class DeathMage extends en.Mob {
         }
         var blinkTcx: Int = Std.int(cx2_2 + bdir2 * propsDistance2);
         this.blinkTcx = blinkTcx;
-        this._level.fx.chargeStarFree((this.blinkTcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 5.0, inf3.charge, 1282002);
+        this._level.fx.chargeStarFree((this.blinkTcx + 0.5) * 24.0, this.getFootY() - 5.0, inf3.charge, 1282002);
         s.playChargeSfx(null, null);
         return;
     };
@@ -378,13 +378,13 @@ class DeathMage extends en.Mob {
         if (aTarget2 == null) {
             dir = this.dir;
         } else {
-            var rtCenter = (this.cx + this.xr) * 24.0;
-            dir = ((aTarget2.cx + aTarget2.xr) * 24.0 < rtCenter ? -1 : 1);
+            var rtCenter = this.getFootX();
+            dir = (aTarget2.getFootX() < rtCenter ? -1 : 1);
         }
         this.dir = dir;
         {
             var aTarget3: Entity = this.aTarget;
-            var dx = cast(inf2.props.bump, Float) * -(aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dx = cast(inf2.props.bump, Float) * -(aTarget3 == null ? this.dir : (aTarget3.getFootX() < this.getFootX() ? -1 : 1));
             var life: Int = this.life;
             if (life > 0) {
                 var destroyed: Bool = this.destroyed;
@@ -431,7 +431,7 @@ class DeathMage extends en.Mob {
         e.dir = sdir;
         e.setPosPixel(this.book.x, this.book.y - 24.0);
         e.bump(sdir * 0.1, -(0.3 + Math.random() * 0.10000000000000003), null);
-        e.floatLineY = (this.cy + this.yr) * 24.0 - 24.0 * (1.1 + Math.random() * 0.19999999999999996);
+        e.floatLineY = this.getFootY() - 24.0 * (1.1 + Math.random() * 0.19999999999999996);
         e.unlockAi();
     }
 
@@ -484,11 +484,11 @@ class DeathMage extends en.Mob {
         }
         var book3: HSprite = this.book;
         var x2: Float = book3.x;
-        var targetX: Float = this.cd.has("bookLocked") ? this.book.x : (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.dir * 25 + Math.cos(pr.Game.ME.ftime * 0.11) * 7.0;
+        var targetX: Float = this.cd.has("bookLocked") ? this.book.x : (this.spr != null ? this.spr.x : this.getFootX()) + this.dir * 25 + Math.cos(pr.Game.ME.ftime * 0.11) * 7.0;
         book3.x = x2 + (targetX - this.book.x) * 0.07;
         var book4: HSprite = this.book;
         var y2: Float = book4.y;
-        var targetY: Float = this.cd.has("bookLocked") ? this.book.y : (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + Math.sin(pr.Game.ME.ftime * 0.17 + this.__uid) * 4.0;
+        var targetY: Float = this.cd.has("bookLocked") ? this.book.y : (this.spr != null ? this.spr.y : this.getFootY()) + Math.sin(pr.Game.ME.ftime * 0.17 + this.__uid) * 4.0;
         book4.y = y2 + (targetY - this.book.y) * 0.07;
         if (this.cd.has("bookShaking")) {
             var book5: HSprite = this.book;
@@ -571,7 +571,7 @@ class DeathMage extends en.Mob {
                             var tooFar: Bool;
                             if (flag3) {
                                 var aTarget6 = this.aTarget;
-                    var dir = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
+                    var dir = (aTarget6 == null ? this.dir : (this.getFootX() > aTarget6.getFootX() ? -1 : 1));
                                 if (super.get_pf() == null) {
                                     absDiff = 0.0;
                                 } else {
@@ -602,7 +602,7 @@ class DeathMage extends en.Mob {
                     var tooFar: Bool;
                     if ((dx < 0.0 ? -dx : dx) >= 6.0) {
                         var aTarget4: Entity = this.aTarget;
-                        var dir2: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
+                        var dir2: Int = (aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -625,7 +625,7 @@ class DeathMage extends en.Mob {
                     if (tooFar) {
                         var aTarget5: Entity = this.aTarget;
                         var move: tool.AutoMove = this.move;
-                        move.goto(this.cx + (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)), this.cy);
+                        move.goto(this.cx + (aTarget5 == null ? this.dir : (this.getFootX() > aTarget5.getFootX() ? -1 : 1)), this.cy);
                     } else {
                         this.move.stop();
                     }

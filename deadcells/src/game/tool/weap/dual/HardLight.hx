@@ -11,9 +11,7 @@ class HardLightSword extends tool.Weapon {
             this.owner._level.game.log.blueprint("HyperLightDrifter", "Enigma", true, false);
             this.owner._level.viewport.shakeS(0.4, 0.4, 0.6);
             Boot.ME.slowMo(1.5, 0.4, true, null);
-            var owner3: en.Hero = this.owner;
-            var owner2: en.Hero = this.owner;
-            this.owner._level.fx.dust((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 1769435);
+            this.owner._level.fx.dust(this.owner.getFootX(), this.owner.getCenterY(), 48.0, 60, 1769435);
             this.owner._level.fx.flashMask(1769435, 0.3, 1.5);
         }
     }

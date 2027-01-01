@@ -191,7 +191,7 @@ class LevelTransition extends GameCinematic {
                                 hero2.spr.get_anim().clearOverlapAnim();
                                 hero2.dir = -1;
                             }
-                            pr.Game.ME.curLevel.fx.landSmoke((hero2.cx + hero2.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0, 20);
+                            pr.Game.ME.curLevel.fx.landSmoke(hero2.getFootX(), hero2.getFootY(), 20);
                             hero2.spr.get_anim().play("land", null, null).stopOnLastFrame();
                             hero2.gravity = Const.value0("Gravity");
                             pr.Game.ME.curLevel.viewport.bumpAng(-Math.PI * 0.5, cast 1);

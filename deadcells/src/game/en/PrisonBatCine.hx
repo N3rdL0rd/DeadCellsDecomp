@@ -56,7 +56,7 @@ class PrisonBatCine extends Entity {
             && e._targetable
             && !this.cd.hasSetF("hitBatDlcp" + e.__uid, 0.2 * this.cd.baseFps, false)) {
             var gameHero: en.Hero = this._level.game.hero;
-            e.bump((e == null ? gameHero.dir : ((e.cx + e.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) * 0.11, 0.0, null);
+            e.bump((e == null ? gameHero.dir : (e.getFootX() < gameHero.getFootX() ? -1 : 1)) * 0.11, 0.0, null);
             e.setAffectS(8, 1.5);
         }
     }

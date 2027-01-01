@@ -21,7 +21,7 @@ class FlyingShooter extends en.Mob {
         this.hei = 36.0;
         this.frict = 0.8;
         this.radius = 24.0;
-        this.targetPt = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+        this.targetPt = new tool.FPoint(this.getFootX(), this.getFootY());
         this.wang = Math.random() * 6.28;
         var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
         var propsSpeed: Float = cast(this.infos.props.speed, Float);
@@ -45,11 +45,11 @@ class FlyingShooter extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return this.getCenterY();
     }
 
     public override function initSkills(): Void {
@@ -63,8 +63,8 @@ class FlyingShooter extends en.Mob {
         if (this != null) {
             var x2: Float = arg0TargetPt.x;
             var y2: Float = arg0TargetPt.y;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             dist = Math.sqrt((xPx - x2) * (xPx - x2) + (centerY - y2) * (centerY - y2));
         } else {
             var x3: Float = arg0TargetPt.x;
@@ -85,7 +85,7 @@ class FlyingShooter extends en.Mob {
         atk.dynOnAnnounce = () -> {};
         atk.dynOnExecute = function(value6: Float): Void {
                 var aTarget: Entity = this.aTarget;
-                var a: Float = (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - this.get_shootY(), (aTarget.cx + aTarget.xr) * 24.0 - this.get_shootX()));
+                var a: Float = (aTarget == null ? 0.0 : Math.atan2(aTarget.getCenterY() - this.get_shootY(), aTarget.getFootX() - this.get_shootX()));
                 var dist: Int = 15;
                 var propsCount: Null<Int> = inf.props.count;
                 for (i in 0...propsCount) {
@@ -166,8 +166,8 @@ class FlyingShooter extends en.Mob {
                 if (aTarget3 != null) {
                     var x2: Float = targetPt2.x;
                     var y2: Float = targetPt2.y;
-                    var aTargetX: Float = (aTarget3.cx + aTarget3.xr) * 24.0;
-                    var aTargetCenterY: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
+                    var aTargetX: Float = aTarget3.getFootX();
+                    var aTargetCenterY: Float = aTarget3.getCenterY();
                     dist = Math.sqrt((aTargetX - x2) * (aTargetX - x2) + (aTargetCenterY - y2) * (aTargetCenterY - y2));
                 } else {
                     var x4: Float = targetPt2.x;
@@ -186,8 +186,8 @@ class FlyingShooter extends en.Mob {
                     if (aTarget2 != null) {
                         var x5: Float = targetPt3.x;
                         var y4: Float = targetPt3.y;
-                        var aTargetX: Float = (aTarget2.cx + aTarget2.xr) * 24.0;
-                        var aTargetCenterY: Float = (aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5;
+                        var aTargetX: Float = aTarget2.getFootX();
+                        var aTargetCenterY: Float = aTarget2.getCenterY();
                         dist = Math.sqrt((aTargetX - x5) * (aTargetX - x5) + (aTargetCenterY - y4) * (aTargetCenterY - y4));
                     } else {
                         var x6: Float = targetPt3.x;
@@ -290,15 +290,15 @@ class FlyingShooter extends en.Mob {
             var ey: Null<Float> = null;
             var x8: Float = targetPt6.x;
             var y7: Float = targetPt6.y;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             flag5 = Math.sqrt((xPx - x8) * (xPx - x8) + (centerY - y7) * (centerY - y7)) / 24.0 >= 1.5;
         } else {
             flag5 = false;
         }
         if (flag5) {
             var targetPt7: tool.FPoint = this.targetPt;
-            var a: Float = Math.atan2(targetPt7.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), targetPt7.x - (this.cx + this.xr) * 24.0);
+            var a: Float = Math.atan2(targetPt7.y - this.getCenterY(), targetPt7.x - this.getFootX());
             this.dx += Math.cos(a) * this.speed;
             this.dy += Math.sin(a) * this.speed;
             var targetPt8: tool.FPoint = this.targetPt;
@@ -306,8 +306,8 @@ class FlyingShooter extends en.Mob {
             var ey2: Null<Float> = null;
             var x9: Float = targetPt8.x;
             var y8: Float = targetPt8.y;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             if (Math.sqrt((xPx - x9) * (xPx - x9) + (centerY - y8) * (centerY - y8)) / 24.0 <= 2.0) {
                 this.dx *= 0.8;
                 this.dy *= 0.8;

@@ -159,15 +159,15 @@ class Hand extends en.mob.boss.giant.HandBase {
             var giantCombatZoneCXMid: Int = this.giant.combatZoneCXMid;
             var leftHand: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             var otherTargetX: Int = (giantCombatZoneCXMid + (leftHand.right ? 2 : -2)) * 24;
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var yPx: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = this.getFootX();
+            var yPx: Float = this.getFootY();
             var value3: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
             var inRange: Bool;
             if (Math.sqrt((xPx - targetX) * (xPx - targetX) + (yPx - value3) * (yPx - value3)) < 2.0) {
                 var leftHand2: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-                var leftHandX: Float = (leftHand2.cx + leftHand2.xr) * 24.0;
+                var leftHandX: Float = leftHand2.getFootX();
                 var leftHand3: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-                var leftHandY: Float = (leftHand3.cy + leftHand3.yr) * 24.0;
+                var leftHandY: Float = leftHand3.getFootY();
                 var value6: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
                 inRange = Math.sqrt((leftHandX - otherTargetX) * (leftHandX - otherTargetX) + (leftHandY - value6) * (leftHandY - value6)) < 2.0;
             } else {
@@ -194,7 +194,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         if (this.cd.has("doubleStomping")) {
             var inf: Data.Mob_skill = super.getOldSkillInfos("doubleStomp");
             this.dy += cast(inf.props.speed, Float);
-            if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
+            if (this.getFootY() >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
                 var keepGoing: Bool = true;
                 var dir: Int = (this.right ? 1 : -1);
                 for (d in 0...this.giant.combatZoneCWid + 2) {
@@ -235,7 +235,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         if (this.cd.has("hellStomping")) {
             if (this.cd.has("stomping")) {
                 this.dy += cast(inf.props.speed, Float);
-                if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
+                if (this.getFootY() >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
                     var keepLeft = true;
                     var keepRight = true;
                     for (d in 0...this.giant.combatZoneCWid) {
@@ -279,8 +279,8 @@ class Hand extends en.mob.boss.giant.HandBase {
                     var dlen: Float = (this.giant.combatZoneCXMax - this.giant.combatZoneCXMin - 4) * 24 / (en.mob.boss.giant.Hand.N_CONSECUTIVE_STOMPS - 1);
                     var targetX: Float = (this.giant.combatZoneCXMin + 2) * 24 + dlen * (this.consecutiveStompCount - 1);
                     super.moveTo(targetX, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var yPx: Float = (this.cy + this.yr) * 24.0;
+                    var xPx: Float = this.getFootX();
+                    var yPx: Float = this.getFootY();
                     var value3: Float = (this.giant.combatZoneCYMax - 1 - 8) * 24;
                     if (Math.sqrt((xPx - targetX) * (xPx - targetX) + (yPx - value3) * (yPx - value3)) < 2.0) {
                         var cd3: tool.Cooldown = this.cd;
@@ -299,15 +299,15 @@ class Hand extends en.mob.boss.giant.HandBase {
     public override function doIdle(): Void {
         this.hasGravity = false;
         var minDist: Int = 144;
-        if ((this.giant.combatZoneCXMax - 2) * 24 < (this.cx + this.xr) * 24.0 || (this.cx + this.xr) * 24.0 < (this.giant.combatZoneCXMin + 2) * 24) {
+        if ((this.giant.combatZoneCXMax - 2) * 24 < this.getFootX() || this.getFootX() < (this.giant.combatZoneCXMin + 2) * 24) {
             minDist = 96;
         }
         var idleX: Float = this.get_idleX();
         var leftHand: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-        var dist: Float = (idleX - (leftHand.cx + leftHand.xr) * 24.0) * (this.right ? 1 : -1);
+        var dist: Float = (idleX - leftHand.getFootX()) * (this.right ? 1 : -1);
         if (dist < minDist) {
             var leftHand2: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-            super.moveTo((leftHand2.cx + leftHand2.xr) * 24.0 + minDist * (this.right ? 1 : -1), this.get_idleY(), 0.25, null);
+            super.moveTo(leftHand2.getFootX() + minDist * (this.right ? 1 : -1), this.get_idleY(), 0.25, null);
         } else {
             super.moveTo(this.get_idleX(), this.get_idleY(), 0.25, null);
         }

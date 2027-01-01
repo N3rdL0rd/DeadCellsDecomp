@@ -384,8 +384,8 @@ class WallEgg extends en.Interactive {
             @:bypassAccessor eColor2.y = (color >> 8 & 255) / 255.0;
             eColor2.z = (color & 255) / 255.0;
             eColor2.w = (color >>> 24) / 255.0;
-            var x2: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-            var y2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var x2: Float = this.getFootX() + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var y2: Float = this.getCenterY() + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             e.posChanged = true;
             @:bypassAccessor e.x = x2;
             e.posChanged = true;
@@ -422,8 +422,8 @@ class WallEgg extends en.Interactive {
             @:bypassAccessor e1Color.y = (width >> 8 & 255) / 255.0;
             e1Color.z = (width & 255) / 255.0;
             e1Color.w = (width >>> 24) / 255.0;
-            var x3: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-            var y3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var x3: Float = this.getFootX() + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var y3: Float = this.getCenterY() + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             e1.posChanged = true;
             @:bypassAccessor e1.x = x3;
             e1.posChanged = true;
@@ -451,8 +451,8 @@ class WallEgg extends en.Interactive {
             this.veins.push(e11);
             e11.setCenterRatio(0.5, 0.5);
             e11.colorize(14100572);
-            var x4: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-            var y4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var x4: Float = this.getFootX() + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var y4: Float = this.getCenterY() + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             e11.posChanged = true;
             @:bypassAccessor e11.x = x4;
             e11.posChanged = true;
@@ -482,10 +482,10 @@ class WallEgg extends en.Interactive {
             e.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
             e.setCenterRatio(0.5, 0.1);
-            var x5: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 0.0 / (n - 1);
+            var x5: Float = this.getFootX() - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 0.0 / (n - 1);
             e.posChanged = true;
             @:bypassAccessor e.x = x5;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var value12: Float = Math.random() * 6.0;
             e.posChanged = true;
             @:bypassAccessor e.y = centerY + value12;
@@ -517,10 +517,10 @@ class WallEgg extends en.Interactive {
             e1.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
             e1.setCenterRatio(0.5, 0.1);
-            var x6: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 12.0 / (n - 1);
+            var x6: Float = this.getFootX() - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 12.0 / (n - 1);
             e1.posChanged = true;
             @:bypassAccessor e1.x = x6;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var value15: Float = Math.random() * 6.0;
             e1.posChanged = true;
             @:bypassAccessor e1.y = centerY + value15;
@@ -552,10 +552,10 @@ class WallEgg extends en.Interactive {
             e11.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e11, "MainFrontWalls");
             e11.setCenterRatio(0.5, 0.1);
-            var x7: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 24.0 / (n - 1);
+            var x7: Float = this.getFootX() - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 24.0 / (n - 1);
             e11.posChanged = true;
             @:bypassAccessor e11.x = x7;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = this.getCenterY();
             var value18: Float = Math.random() * 6.0;
             e11.posChanged = true;
             @:bypassAccessor e11.y = centerY + value18;
@@ -641,8 +641,8 @@ class WallEgg extends en.Interactive {
         var spr6: HSprite = this.spr;
         spr6.y -= this.hei * 0.5;
         var core24: HSprite = this.core2;
-        core24.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        core24.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        core24.x = (this.spr != null ? this.spr.x : this.getFootX());
+        core24.y = (this.spr != null ? this.spr.y : this.getFootY());
         var e: HSprite;
         for (e2 in this.veins) {
             e = e2;
@@ -675,11 +675,11 @@ class WallEgg extends en.Interactive {
         }
         var rate1: tool.Cooldown = this.cd;
         if (this.mobData == null && !this.cd.hasSetF("gibDrop", (0.3 + Math.random() * 2.7) * rate1.baseFps, false)) {
-            this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            this._level.fx.gibDrop(this.getFootX(), this.getCenterY(), null);
         }
         var rate2: tool.Cooldown = this.cd;
         if (this.mobData != null && !this.cd.hasSetF("gibDrop", (2.0 + Math.random() * 3.0) * rate2.baseFps, false)) {
-            this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            this._level.fx.gibDrop(this.getFootX(), this.getCenterY(), null);
         }
     }
 
@@ -712,9 +712,9 @@ class WallEgg extends en.Interactive {
             }
         }
         this.setDepth(Const.DP_ROOM_BACK);
-        this._level.fx.gibExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this._level.fx.gibExplosion(this.getFootX(), this.getCenterY());
         var rtPaired28934Obj = this._level.lAudio;
-        rtPaired28934Obj.playEventAt(hxd.Res.sfx.enm.egg_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        rtPaired28934Obj.playEventAt(hxd.Res.sfx.enm.egg_break, this.getFootX(), this.getCenterY(), null, null, null);
         var e: en.Mob = this._level.attachMob(this.mobData);
         e.setPosCase(this.cx, this.cy, null, null);
         e.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);

@@ -35,7 +35,7 @@ class MagicBall extends en.Bullet {
     }
 
     public override function vanish(): Void {
-        this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+        this._level.fx.magicBallVanish(this.getFootX(), this.getCenterY(), this.color);
         super.destroy();
     }
 
@@ -51,6 +51,6 @@ class MagicBall extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
+        this._level.fx.dotsExplosion(this.getFootX(), this.getCenterY(), 24.0, this.color);
     }
 }

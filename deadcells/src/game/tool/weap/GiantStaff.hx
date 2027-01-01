@@ -50,9 +50,7 @@ class GiantStaff extends tool.Weapon {
                 }
             }
             this.owner._level.fx.frontShieldHit(this.owner, 6921449);
-            var owner3: en.Hero = this.owner;
-            var owner2: en.Hero = this.owner;
-            this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
+            this.owner._level.fx.hitLines(this.owner.getFootX(), this.owner.getCenterY(), this.owner.dir, 16777215, null);
             super.playHitSfx(null, null);
             this.owner.recoil(a.dirSourceToTarget() * 7);
             this.shouldCrit = true;
@@ -114,9 +112,7 @@ class GiantStaff extends tool.Weapon {
         }
         if (super.get_cycle() == 2) {
             if (this.owner.isOnGround() && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
-                var owner4: en.Hero = this.owner;
-                var owner5: en.Hero = this.owner;
-                this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 5, (owner5.cy + owner5.yr) * 24.0, null, 0.7);
+                this.owner._level.fx.groundStones(this.owner.getFootX() + this.owner.dir * 24 * 5, this.owner.getFootY(), null, 0.7);
             }
         }
         var anyHit: Bool = false;

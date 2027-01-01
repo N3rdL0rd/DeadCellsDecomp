@@ -54,7 +54,7 @@ class EnemyGrenadeHardy extends en.Grenade {
                 tHardy2 = this.tHardy;
                 tHardy2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(item.getItemData().props.power2, tier) * (1.0 + item.getDamageBonus()), null);
                 tHardy3 = this.tHardy;
-                this.tHardy.bump((tHardy3 == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (tHardy3.cx + tHardy3.xr) * 24.0 ? -1 : 1)) * 1.0, -0.2, null);
+                this.tHardy.bump((tHardy3 == null ? hero.dir : (hero.getFootX() > tHardy3.getFootX() ? -1 : 1)) * 1.0, -0.2, null);
             } else {
                 if (item.getKindId() == "BubbleShieldPower") {
                     atk = tool.atk.AttackUtils.createFromHeroItem(hero, item, Data.item.byId.get("BubbleShieldPower").props.power);

@@ -42,7 +42,7 @@ class Banker extends en.inter.Npc {
         this.radius = 24.0;
         this.hei = 60.0;
         this.dir = 1;
-        super.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 3.0);
+        super.setPosPixel(this.getFootX(), this.getFootY() + 3.0);
     }
 
     public override function initSpeechDeck(): Void {
@@ -132,7 +132,7 @@ class Banker extends en.inter.Npc {
             key.init();
             key.dx = 0.56;
             key.dy = -0.6;
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, key.getFootX(), key.getCenterY(), null, null, null);
         }
     }
 

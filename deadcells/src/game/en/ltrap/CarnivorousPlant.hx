@@ -589,18 +589,18 @@ class CarnivorousPlant extends en.LevelTrap {
                         value78 = hitArea3.x;
                     } else {
                         var relativeTo44: Entity = hitArea3.relativeTo;
-                        value78 = (relativeTo44.cx + relativeTo44.xr) * 24.0 + hitArea3.x * hitArea3.relativeTo.dir;
+                        value78 = relativeTo44.getFootX() + hitArea3.x * hitArea3.relativeTo.dir;
                     }
                     var flag9: Bool;
-                    if (value78 >= (hero.cx + hero.xr) * 24.0 - hero.radius - hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                    if (value78 >= hero.getFootX() - hero.radius - hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                         var value79: Float;
                         if (hitArea3.relativeTo == null) {
                             value79 = hitArea3.x;
                         } else {
                             var relativeTo45: Entity = hitArea3.relativeTo;
-                            value79 = (relativeTo45.cx + relativeTo45.xr) * 24.0 + hitArea3.x * hitArea3.relativeTo.dir;
+                            value79 = relativeTo45.getFootX() + hitArea3.x * hitArea3.relativeTo.dir;
                         }
-                        flag9 = value79 < (hero.cx + hero.xr) * 24.0 + hero.radius + hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag9 = value79 < hero.getFootX() + hero.radius + hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag9 = false;
                     }
@@ -612,13 +612,13 @@ class CarnivorousPlant extends en.LevelTrap {
                         } else {
                             if (hitArea3.relativeTo.affects[0].length > 0) {
                                 var relativeTo46: Entity = hitArea3.relativeTo;
-                                value80 = (relativeTo46.cy + relativeTo46.yr) * 24.0 - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
+                                value80 = relativeTo46.getFootY() - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
                             } else {
                                 var relativeTo47: Entity = hitArea3.relativeTo;
-                                value80 = (relativeTo47.cy + relativeTo47.yr) * 24.0 - relativeTo47.hei * 0.5 + hitArea3.y;
+                                value80 = relativeTo47.getCenterY() + hitArea3.y;
                             }
                         }
-                        flag10 = value80 >= (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - hero.hei * 0.5 - hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag10 = value80 >= hero.getCenterY() - hero.hei * 0.5 - hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag10 = false;
                     }
@@ -629,13 +629,13 @@ class CarnivorousPlant extends en.LevelTrap {
                         } else {
                             if (hitArea3.relativeTo.affects[0].length > 0) {
                                 var relativeTo48: Entity = hitArea3.relativeTo;
-                                value81 = (relativeTo48.cy + relativeTo48.yr) * 24.0 - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
+                                value81 = relativeTo48.getFootY() - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
                             } else {
                                 var relativeTo49: Entity = hitArea3.relativeTo;
-                                value81 = (relativeTo49.cy + relativeTo49.yr) * 24.0 - relativeTo49.hei * 0.5 + hitArea3.y;
+                                value81 = relativeTo49.getCenterY() + hitArea3.y;
                             }
                         }
-                        flag8 = value81 < (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + hero.hei * 0.5 + hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag8 = value81 < hero.getCenterY() + hero.hei * 0.5 + hitArea3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag8 = false;
                     }
@@ -645,18 +645,18 @@ class CarnivorousPlant extends en.LevelTrap {
                         value82 = hitArea3.x;
                     } else {
                         var relativeTo50: Entity = hitArea3.relativeTo;
-                        value82 = (relativeTo50.cx + relativeTo50.xr) * 24.0 + hitArea3.x * hitArea3.relativeTo.dir;
+                        value82 = relativeTo50.getFootX() + hitArea3.x * hitArea3.relativeTo.dir;
                     }
                     var flag11: Bool;
-                    if (value82 >= (hero.cx + hero.xr) * 24.0 - hero.radius - hitArea3.widPx * 0.5) {
+                    if (value82 >= hero.getFootX() - hero.radius - hitArea3.widPx * 0.5) {
                         var value83: Float;
                         if (hitArea3.relativeTo == null) {
                             value83 = hitArea3.x;
                         } else {
                             var relativeTo51: Entity = hitArea3.relativeTo;
-                            value83 = (relativeTo51.cx + relativeTo51.xr) * 24.0 + hitArea3.x * hitArea3.relativeTo.dir;
+                            value83 = relativeTo51.getFootX() + hitArea3.x * hitArea3.relativeTo.dir;
                         }
-                        flag11 = value83 < (hero.cx + hero.xr) * 24.0 + hero.radius + hitArea3.widPx * 0.5;
+                        flag11 = value83 < hero.getFootX() + hero.radius + hitArea3.widPx * 0.5;
                     } else {
                         flag11 = false;
                     }
@@ -668,13 +668,13 @@ class CarnivorousPlant extends en.LevelTrap {
                         } else {
                             if (hitArea3.relativeTo.affects[0].length > 0) {
                                 var relativeTo52: Entity = hitArea3.relativeTo;
-                                value84 = (relativeTo52.cy + relativeTo52.yr) * 24.0 - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
+                                value84 = relativeTo52.getFootY() - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
                             } else {
                                 var relativeTo53: Entity = hitArea3.relativeTo;
-                                value84 = (relativeTo53.cy + relativeTo53.yr) * 24.0 - relativeTo53.hei * 0.5 + hitArea3.y;
+                                value84 = relativeTo53.getCenterY() + hitArea3.y;
                             }
                         }
-                        flag12 = value84 >= (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - hero.hei * 0.5 - hitArea3.heiPx * 0.5;
+                        flag12 = value84 >= hero.getCenterY() - hero.hei * 0.5 - hitArea3.heiPx * 0.5;
                     } else {
                         flag12 = false;
                     }
@@ -685,13 +685,13 @@ class CarnivorousPlant extends en.LevelTrap {
                         } else {
                             if (hitArea3.relativeTo.affects[0].length > 0) {
                                 var relativeTo54: Entity = hitArea3.relativeTo;
-                                value85 = (relativeTo54.cy + relativeTo54.yr) * 24.0 - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
+                                value85 = relativeTo54.getFootY() - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
                             } else {
                                 var relativeTo55: Entity = hitArea3.relativeTo;
-                                value85 = (relativeTo55.cy + relativeTo55.yr) * 24.0 - relativeTo55.hei * 0.5 + hitArea3.y;
+                                value85 = relativeTo55.getCenterY() + hitArea3.y;
                             }
                         }
-                        flag8 = value85 < (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + hero.hei * 0.5 + hitArea3.heiPx * 0.5;
+                        flag8 = value85 < hero.getCenterY() + hero.hei * 0.5 + hitArea3.heiPx * 0.5;
                     } else {
                         flag8 = false;
                     }
@@ -703,7 +703,7 @@ class CarnivorousPlant extends en.LevelTrap {
                         value86 = hitArea3.x;
                     } else {
                         var relativeTo56: Entity = hitArea3.relativeTo;
-                        value86 = (relativeTo56.cx + relativeTo56.xr) * 24.0 + hitArea3.x * hitArea3.relativeTo.dir;
+                        value86 = relativeTo56.getFootX() + hitArea3.x * hitArea3.relativeTo.dir;
                     }
                     var value87: Float;
                     if (hitArea3.relativeTo == null) {
@@ -711,14 +711,14 @@ class CarnivorousPlant extends en.LevelTrap {
                     } else {
                         if (hitArea3.relativeTo.affects[0].length > 0) {
                             var relativeTo57: Entity = hitArea3.relativeTo;
-                            value87 = (relativeTo57.cy + relativeTo57.yr) * 24.0 - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
+                            value87 = relativeTo57.getFootY() - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
                         } else {
                             var relativeTo58: Entity = hitArea3.relativeTo;
-                            value87 = (relativeTo58.cy + relativeTo58.yr) * 24.0 - relativeTo58.hei * 0.5 + hitArea3.y;
+                            value87 = relativeTo58.getCenterY() + hitArea3.y;
                         }
                     }
-                    var heroX: Float = (hero.cx + hero.xr) * 24.0;
-                    var heroCenterY: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
+                    var heroX: Float = hero.getFootX();
+                    var heroCenterY: Float = hero.getCenterY();
                     flag8 = (value86 - heroX) * (value86 - heroX) + (value87 - heroCenterY) * (value87 - heroCenterY) <= (hitArea3.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (hitArea3.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
                 } else {
                     var value90: Float;
@@ -726,18 +726,18 @@ class CarnivorousPlant extends en.LevelTrap {
                         value90 = hitArea3.x;
                     } else {
                         var relativeTo59: Entity = hitArea3.relativeTo;
-                        value90 = (relativeTo59.cx + relativeTo59.xr) * 24.0 + hitArea3.x * hitArea3.relativeTo.dir;
+                        value90 = relativeTo59.getFootX() + hitArea3.x * hitArea3.relativeTo.dir;
                     }
                     var flag13: Bool;
-                    if ((hero.cx + hero.xr) * 24.0 >= value90 - hitArea3.widPx * 0.5 - hero.radius * 0.75) {
+                    if (hero.getFootX() >= value90 - hitArea3.widPx * 0.5 - hero.radius * 0.75) {
                         var value91: Float;
                         if (hitArea3.relativeTo == null) {
                             value91 = hitArea3.x;
                         } else {
                             var relativeTo60: Entity = hitArea3.relativeTo;
-                            value91 = (relativeTo60.cx + relativeTo60.xr) * 24.0 + hitArea3.x * hitArea3.relativeTo.dir;
+                            value91 = relativeTo60.getFootX() + hitArea3.x * hitArea3.relativeTo.dir;
                         }
-                        flag13 = (hero.cx + hero.xr) * 24.0 < value91 + hitArea3.widPx * 0.5 + hero.radius * 0.75;
+                        flag13 = hero.getFootX() < value91 + hitArea3.widPx * 0.5 + hero.radius * 0.75;
                     } else {
                         flag13 = false;
                     }
@@ -749,13 +749,13 @@ class CarnivorousPlant extends en.LevelTrap {
                         } else {
                             if (hitArea3.relativeTo.affects[0].length > 0) {
                                 var relativeTo61: Entity = hitArea3.relativeTo;
-                                value92 = (relativeTo61.cy + relativeTo61.yr) * 24.0 - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
+                                value92 = relativeTo61.getFootY() - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
                             } else {
                                 var relativeTo62: Entity = hitArea3.relativeTo;
-                                value92 = (relativeTo62.cy + relativeTo62.yr) * 24.0 - relativeTo62.hei * 0.5 + hitArea3.y;
+                                value92 = relativeTo62.getCenterY() + hitArea3.y;
                             }
                         }
-                        flag14 = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 >= value92 - hitArea3.heiPx * 0.5 - hero.radius * 0.75;
+                        flag14 = hero.getCenterY() >= value92 - hitArea3.heiPx * 0.5 - hero.radius * 0.75;
                     } else {
                         flag14 = false;
                     }
@@ -766,13 +766,13 @@ class CarnivorousPlant extends en.LevelTrap {
                         } else {
                             if (hitArea3.relativeTo.affects[0].length > 0) {
                                 var relativeTo63: Entity = hitArea3.relativeTo;
-                                value93 = (relativeTo63.cy + relativeTo63.yr) * 24.0 - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
+                                value93 = relativeTo63.getFootY() - hitArea3.relativeTo.hei * 0.5 + hitArea3.y;
                             } else {
                                 var relativeTo64: Entity = hitArea3.relativeTo;
-                                value93 = (relativeTo64.cy + relativeTo64.yr) * 24.0 - relativeTo64.hei * 0.5 + hitArea3.y;
+                                value93 = relativeTo64.getCenterY() + hitArea3.y;
                             }
                         }
-                        flag8 = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 < value93 + hitArea3.heiPx * 0.5 + hero.radius * 0.75;
+                        flag8 = hero.getCenterY() < value93 + hitArea3.heiPx * 0.5 + hero.radius * 0.75;
                     } else {
                         flag8 = false;
                     }
@@ -799,7 +799,7 @@ class CarnivorousPlant extends en.LevelTrap {
         this.cd.setS("open", 1.25, false);
         this._level.lAudio.playEventOn(hxd.Res.sfx.inter.garden_plant_bite, this, 1.0, null, null);
         var previousStretch: Float = this.plantStretch;
-        var p: HParticle = this._level.fx.playEnmAnim("fxPlanteCarnivore", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.33, null, null);
+        var p: HParticle = this._level.fx.playEnmAnim("fxPlanteCarnivore", this.getFootX(), this.getCenterY(), this.dir, 0.33, null, null);
         this.plantStretch = 1.5;
         var _tween: Tween = this.tw.createMs(this.plantStretch, 1.0, TType.TElasticEnd, 100.0);
         var fn3: (Void -> Tween) = function(): Tween {
@@ -998,7 +998,7 @@ class CarnivorousPlant extends en.LevelTrap {
             flag = false;
         }
         if (flag) {
-            this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 48.0, null);
+            this._level.fx.attackAnnounceFree(this.getFootX(), this.getFootY() - 48.0, null);
             this.announced = true;
         }
         if (this.bumpAnimRatio > 0.0) {

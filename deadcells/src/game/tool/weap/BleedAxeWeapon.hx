@@ -9,8 +9,7 @@ class BleedAxeWeapon extends tool.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        return this.owner.getFootY() - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onExecute(): Bool {
@@ -39,7 +38,7 @@ class BleedAxeWeapon extends tool.Weapon {
             if (a.isSuccess()) {
                 var fx2: Fx = this.owner._level.fx;
                 var eCellX: Float = e.cx + e.xr;
-                var scaleHeroValueToTier: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5;
+                var scaleHeroValueToTier: Float = b.getCenterY();
                 fx2.bloodHitFree(eCellX * 24.0, scaleHeroValueToTier, b.dir);
                 e.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
                 e.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(23, 1, 5, null));

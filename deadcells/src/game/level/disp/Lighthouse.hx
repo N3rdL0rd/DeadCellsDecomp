@@ -2020,8 +2020,8 @@ class Lighthouse extends DynamicBiomeDisp {
         this.ratio = super.getViewportBlendRatio();
         var hero: en.Hero = pr.Game.ME.hero;
         for (e in this.tileRoses) {
-            var heroX: Float = (hero.cx + hero.xr) * 24.0;
-            var heroY: Float = (hero.cy + hero.yr) * 24.0;
+            var heroX: Float = hero.getFootX();
+            var heroY: Float = hero.getFootY();
             var eX: Float = e.x;
             var value3: Float = e.y + 10.0;
             var dist: Float = Math.sqrt((heroX - eX) * (heroX - eX) + (heroY - value3) * (heroY - value3));
@@ -2047,7 +2047,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 random = Std.random(2);
                 while (i < random) {
                     i++;
-                    this.level.fx.swampRosesPetals((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 8661076, -2.5);
+                    this.level.fx.swampRosesPetals(hero.getFootX(), hero.getFootY(), 8661076, -2.5);
                 }
             }
         }
@@ -2140,7 +2140,7 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         if (this.manager.fireStarted) {
             for (e in this.level.entities) {
-                if (!e.destroyed && e.isOutOfGame && this.canBeDestroy(e) && this.manager.fireTargetY < (e.cy + e.yr) * 24.0 - e.hei * 0.5) {
+                if (!e.destroyed && e.isOutOfGame && this.canBeDestroy(e) && this.manager.fireTargetY < e.getCenterY()) {
                     e.destroy();
                 }
             }

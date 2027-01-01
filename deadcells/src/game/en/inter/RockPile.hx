@@ -25,7 +25,7 @@ class RockPile extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.hole = new tool.FPoint((this.cx + this.xr) * 24.0 - 16.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 9.0);
+        this.hole = new tool.FPoint(this.getFootX() - 16.0, this.getCenterY() - 9.0);
         super.initSprite(this._level.slib, "gravats", 0.5, 1.0, Const.DP_ROOM_BACK, null, null, null);
         var e: HSprite;
         this.blocks = ([] : Array<{ var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; }>);

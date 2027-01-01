@@ -136,8 +136,8 @@ class MonsterDoor extends en.inter.ZDoor {
             w3.y = (roomAt6.y + 14) * 24;
             if (this.isExit) {
                 var fx2: Fx = this._level.fx;
-                var x5: Null<Float> = (this.cx + this.xr) * 24.0 - 48.0;
-                var y: Null<Float> = (this.cy + this.yr) * 24.0;
+                var x5: Null<Float> = this.getFootX() - 48.0;
+                var y: Null<Float> = this.getFootY();
                 var e: Emitter = new Emitter("monsterDoorSmoke0", 60);
                 if (x5 != null) {
                     e.x = cast(x5, Float);
@@ -159,8 +159,8 @@ class MonsterDoor extends en.inter.ZDoor {
                 };
                 e.onUpdate = function(): Void { this._level.fx.dustSmoke(e.x + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1); };
                 var fx3: Fx = this._level.fx;
-                var x6: Null<Float> = (this.cx + this.xr) * 24.0 - 48.0;
-                var y3: Null<Float> = (this.cy + this.yr) * 24.0;
+                var x6: Null<Float> = this.getFootX() - 48.0;
+                var y3: Null<Float> = this.getFootY();
                 var e2 = new Emitter("monsterDoorFire0", 60);
                 if (x6 != null) {
                     e2.x = cast(x6, Float);
@@ -185,8 +185,8 @@ class MonsterDoor extends en.inter.ZDoor {
                 };
             } else {
                 var fx4: Fx = this._level.fx;
-                var x7: Null<Float> = (this.cx + this.xr) * 24.0;
-                var y4: Null<Float> = (this.cy + this.yr) * 24.0;
+                var x7: Null<Float> = this.getFootX();
+                var y4: Null<Float> = this.getFootY();
                 var e2 = new Emitter("monsterDoorSmoke0", 60);
                 if (x7 != null) {
                     e2.x = cast(x7, Float);
@@ -211,8 +211,8 @@ class MonsterDoor extends en.inter.ZDoor {
                     this._level.fx.dustSmoke(e2.x + 120.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e2.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
                 };
                 var fx5: Fx = this._level.fx;
-                var x8: Null<Float> = (this.cx + this.xr) * 24.0;
-                var y5: Null<Float> = (this.cy + this.yr) * 24.0;
+                var x8: Null<Float> = this.getFootX();
+                var y5: Null<Float> = this.getFootY();
                 var e: Emitter = new Emitter("monsterDoorFire0", 60);
                 if (x8 != null) {
                     e.x = cast(x8, Float);

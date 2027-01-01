@@ -84,7 +84,7 @@ class Shocker extends en.Mob {
     };
         atk.dynOnCharging = (r) -> {
         if (r >= 0.4) {
-            this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, (r - 0.4) / 0.6, 16711680);
+            this._level.fx.chargeCircle(this.getFootX(), this.getCenterY(), cast(inf.props.distance, Float) * 24.0, (r - 0.4) / 0.6, 16711680);
         }
         var fx2: Fx = this._level.fx;
         if (this._infos == null) {
@@ -134,7 +134,7 @@ class Shocker extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("shocking") && !this.cd.hasSetS("sflash", 0.1 + Math.random() * 0.1, false)) {
-            FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 11742535, 24.0 * (8.0 + Math.random() * 3.0), 1.0 + Math.random(), 0.1 + Math.random() * 0.19999999999999998, null);
+            FlashLight.create(this._level, this.getFootX() + Math.random() * 20.0 * (Std.random(2) * 2 - 1), this.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 11742535, 24.0 * (8.0 + Math.random() * 3.0), 1.0 + Math.random(), 0.1 + Math.random() * 0.19999999999999998, null);
         }
         if (!this.cd.has("shocking") && !super.hasSkillCharging() && this.cd.has("glowChanged")) {
             var cd3: tool.Cooldown = this.cd;
@@ -182,18 +182,18 @@ class Shocker extends en.Mob {
                                     rpHit0Var17 = hitArea.x;
                                 } else {
                                     var rpHit0Relativeto2: Entity = hitArea.relativeTo;
-                                    rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    rpHit0Var17 = rpHit0Relativeto2.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var22: Bool;
-                                if (rpHit0Var17 >= (e.cx + e.xr) * 24.0 - e.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (rpHit0Var17 >= e.getFootX() - e.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var rpHit0Var64: Float;
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var64 = hitArea.x;
                                     } else {
                                         var rpHit0Relativeto3: Entity = hitArea.relativeTo;
-                                        rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                        rpHit0Var64 = rpHit0Relativeto3.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var22 = rpHit0Var64 < e.getFootX() + e.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var22 = false;
                                 }
@@ -205,13 +205,13 @@ class Shocker extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto4: Entity = hitArea.relativeTo;
-                                            rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            rpHit0Var95 = rpHit0Relativeto4.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var rpHit0Relativeto5: Entity = hitArea.relativeTo;
-                                            rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + hitArea.y;
+                                            rpHit0Var95 = rpHit0Relativeto5.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    rpHit0Var26 = rpHit0Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var26 = rpHit0Var95 >= e.getCenterY() - e.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var26 = false;
                                 }
@@ -222,13 +222,13 @@ class Shocker extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto6: Entity = hitArea.relativeTo;
-                                            rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            rpHit0Var153 = rpHit0Relativeto6.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var rpHit0Relativeto7: Entity = hitArea.relativeTo;
-                                            rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + hitArea.y;
+                                            rpHit0Var153 = rpHit0Relativeto7.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag2 = rpHit0Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag2 = rpHit0Var153 < e.getCenterY() + e.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -238,18 +238,18 @@ class Shocker extends en.Mob {
                                     rpHit0Var215 = hitArea.x;
                                 } else {
                                     var rpHit0Relativeto8: Entity = hitArea.relativeTo;
-                                    rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    rpHit0Var215 = rpHit0Relativeto8.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var266: Bool;
-                                if (rpHit0Var215 >= (e.cx + e.xr) * 24.0 - e.radius - hitArea.widPx * 0.5) {
+                                if (rpHit0Var215 >= e.getFootX() - e.radius - hitArea.widPx * 0.5) {
                                     var rpHit0Var241: Float;
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var241 = hitArea.x;
                                     } else {
                                         var rpHit0Relativeto9: Entity = hitArea.relativeTo;
-                                        rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                        rpHit0Var241 = rpHit0Relativeto9.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + hitArea.widPx * 0.5;
+                                    rpHit0Var266 = rpHit0Var241 < e.getFootX() + e.radius + hitArea.widPx * 0.5;
                                 } else {
                                     rpHit0Var266 = false;
                                 }
@@ -261,13 +261,13 @@ class Shocker extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto10: Entity = hitArea.relativeTo;
-                                            rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            rpHit0Var268 = rpHit0Relativeto10.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var rpHit0Relativeto11: Entity = hitArea.relativeTo;
-                                            rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + hitArea.y;
+                                            rpHit0Var268 = rpHit0Relativeto11.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    rpHit0Var321 = rpHit0Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - hitArea.heiPx * 0.5;
+                                    rpHit0Var321 = rpHit0Var268 >= e.getCenterY() - e.hei * 0.5 - hitArea.heiPx * 0.5;
                                 } else {
                                     rpHit0Var321 = false;
                                 }
@@ -278,13 +278,13 @@ class Shocker extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto12: Entity = hitArea.relativeTo;
-                                            rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            rpHit0Var323 = rpHit0Relativeto12.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var rpHit0Relativeto13: Entity = hitArea.relativeTo;
-                                            rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + hitArea.y;
+                                            rpHit0Var323 = rpHit0Relativeto13.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag2 = rpHit0Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + hitArea.heiPx * 0.5;
+                                    flag2 = rpHit0Var323 < e.getCenterY() + e.hei * 0.5 + hitArea.heiPx * 0.5;
                                 } else {
                                     flag2 = false;
                                 }
@@ -296,7 +296,7 @@ class Shocker extends en.Mob {
                                     rpHit0Var16 = hitArea.x;
                                 } else {
                                     var rpHit0Relativeto14: Entity = hitArea.relativeTo;
-                                    rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    rpHit0Var16 = rpHit0Relativeto14.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var396: Float;
                                 if (hitArea.relativeTo == null) {
@@ -304,14 +304,14 @@ class Shocker extends en.Mob {
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
                                         var rpHit0Relativeto15: Entity = hitArea.relativeTo;
-                                        rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        rpHit0Var396 = rpHit0Relativeto15.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var rpHit0Relativeto16: Entity = hitArea.relativeTo;
-                                        rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + hitArea.y;
+                                        rpHit0Var396 = rpHit0Relativeto16.getCenterY() + hitArea.y;
                                     }
                                 }
-                                var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
-                                var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                var rpHit0Var438: Float = e.getFootX();
+                                var rpHit0Var448: Float = e.getCenterY();
                                 flag2 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit0Var476: Float;
@@ -319,18 +319,18 @@ class Shocker extends en.Mob {
                                     rpHit0Var476 = hitArea.x;
                                 } else {
                                     var rpHit0Relativeto17: Entity = hitArea.relativeTo;
-                                    rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    rpHit0Var476 = rpHit0Relativeto17.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var534: Bool;
-                                if ((e.cx + e.xr) * 24.0 >= rpHit0Var476 - hitArea.widPx * 0.5 - e.radius * 0.75) {
+                                if (e.getFootX() >= rpHit0Var476 - hitArea.widPx * 0.5 - e.radius * 0.75) {
                                     var rpHit0Var506: Float;
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var506 = hitArea.x;
                                     } else {
                                         var rpHit0Relativeto18: Entity = hitArea.relativeTo;
-                                        rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                        rpHit0Var506 = rpHit0Relativeto18.getFootX() + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + hitArea.widPx * 0.5 + e.radius * 0.75;
+                                    rpHit0Var534 = e.getFootX() < rpHit0Var506 + hitArea.widPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     rpHit0Var534 = false;
                                 }
@@ -342,13 +342,13 @@ class Shocker extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto19: Entity = hitArea.relativeTo;
-                                            rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            rpHit0Var537 = rpHit0Relativeto19.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var rpHit0Relativeto20: Entity = hitArea.relativeTo;
-                                            rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + hitArea.y;
+                                            rpHit0Var537 = rpHit0Relativeto20.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    rpHit0Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit0Var537 - hitArea.heiPx * 0.5 - e.radius * 0.75;
+                                    rpHit0Var592 = e.getCenterY() >= rpHit0Var537 - hitArea.heiPx * 0.5 - e.radius * 0.75;
                                 } else {
                                     rpHit0Var592 = false;
                                 }
@@ -359,13 +359,13 @@ class Shocker extends en.Mob {
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
                                             var rpHit0Relativeto21: Entity = hitArea.relativeTo;
-                                            rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            rpHit0Var595 = rpHit0Relativeto21.getFootY() - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var rpHit0Relativeto22: Entity = hitArea.relativeTo;
-                                            rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + hitArea.y;
+                                            rpHit0Var595 = rpHit0Relativeto22.getCenterY() + hitArea.y;
                                         }
                                     }
-                                    flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit0Var595 + hitArea.heiPx * 0.5 + e.radius * 0.75;
+                                    flag2 = e.getCenterY() < rpHit0Var595 + hitArea.heiPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -411,7 +411,7 @@ class Shocker extends en.Mob {
                 }
             }
             if (!this.cd.hasSetS("fxShock", 0.2, false)) {
-                this._level.fx.shocker((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 15536702, 6770608);
+                this._level.fx.shocker(this.getFootX(), this.getCenterY(), cast(inf.props.distance, Float) * 24.0, 15536702, 6770608);
             }
             if (!this.cd.has("ark")) {
                 var cd4: tool.Cooldown = this.cd;

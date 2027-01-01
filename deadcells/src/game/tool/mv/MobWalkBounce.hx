@@ -37,9 +37,7 @@ class MobWalkBounce extends tool.mv.MobWalk {
                     parentCd3.setF("walkBounceJumping", 99999.0 * this.parent.cd.baseFps, false);
                     this.parent.delayer.addS(null, () -> {
         this.hJumpTo(targetCx * 24.0, cast(this.inf.props.height, Float), cast(this.inf.props.speed, Float));
-        var parent2: Entity = this.parent;
-        var parent3: Entity = this.parent;
-        pr.Game.ME.curLevel.lAudio.playEventAt(this.sfxJump, (parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5, 1.0, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventAt(this.sfxJump, this.parent.getFootX(), this.parent.getCenterY(), 1.0, null, null);
         return;
     }, cast(this.inf.props.delay, Float));
                 }

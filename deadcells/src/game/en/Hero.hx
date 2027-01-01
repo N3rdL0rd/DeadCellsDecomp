@@ -1913,7 +1913,7 @@ class Hero extends Entity {
             var e2: en.inter.LegendaryAltar = (cast e : en.inter.LegendaryAltar);
             return new tool.FPoint(e2.icon.x, e2.icon.y + e2.icon.tile.height * 0.5);
         }
-        return new tool.FPoint((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5);
+        return new tool.FPoint(e.getFootX(), e.getCenterY());
     }
 
     public function removeTemporaryItems(): Void {
@@ -1958,7 +1958,7 @@ class Hero extends Entity {
                                 var gameLog: LogManager = this._level.game.log;
                                 gameLog.blueprint("SlayTheSpire", "Enigma", true, false);
                                 this._level.viewport.shakeS(0.4, 0.4, 0.4);
-                                this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
+                                this._level.fx.dust(this.getCenterY(), this.getCenterY(), 48.0, 60, 16777215);
                                 this._level.fx.flashMask(16777215, 0.3, 1);
                                 this.inventory.removeAll("STSMerchantKey");
                                 this.inventory.removeAll("STSEliteKey");
@@ -2823,7 +2823,7 @@ class Hero extends Entity {
                                 user2.itemMeta.unlockItem("SlayTheSpire");
                                 this._level.game.log.blueprint("SlayTheSpire", "Enigma", true, false);
                                 this._level.viewport.shakeS(0.4, 0.4, 0.4);
-                                this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
+                                this._level.fx.dust(this.getCenterY(), this.getCenterY(), 48.0, 60, 16777215);
                                 this._level.fx.flashMask(16777215, 0.3, 1);
                                 this.inventory.removeAll("STSMerchantKey");
                                 this.inventory.removeAll("STSEliteKey");
@@ -4268,7 +4268,7 @@ class Hero extends Entity {
                         this.curse(cast(i._itemData.props.count, Int), Lang.t._("Vous avez ramassé un artefact maudit !"));
                     }
                 }
-                this._level.fx.pickUpMoney((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
+                this._level.fx.pickUpMoney(from.getFootX(), from.getCenterY());
                 Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_precious, null);
             case Meta(_):
                 var user4: User = this.getUser();
@@ -4675,7 +4675,7 @@ class Hero extends Entity {
 
     public override function setPosCase(x: Int, y: Int, xr: Null<Float>, yr: Null<Float>): Void {
         super.setPosCase(x, y, xr, yr);
-        this.fallStartY = (this.cy + this.yr) * 24.0;
+        this.fallStartY = this.getFootY();
         if (this.lastHeadPos != null) {
             var lastHeadPos: tool.FPoint = this.lastHeadPos;
             lastHeadPos.x = 0.0;
@@ -4686,7 +4686,7 @@ class Hero extends Entity {
 
     public override function setPosPixel(x: Float, y: Float): Void {
         super.setPosPixel(x, y);
-        this.fallStartY = (this.cy + this.yr) * 24.0;
+        this.fallStartY = this.getFootY();
         if (this.lastHeadPos != null) {
             var lastHeadPos: tool.FPoint = this.lastHeadPos;
             lastHeadPos.x = 0.0;
@@ -4747,7 +4747,7 @@ class Hero extends Entity {
                 this.setAffectS(28, cast(inf.props.duration, Float));
                 this.setPerkCooldownS(null, "P_Disengage", 99999.0);
                 this._level.game.log.text(Lang.t.get(inf.name, null), null, Assets.getItem(inf.id.toString()), null);
-                this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 11548106);
+                this._level.fx.dust(this.getFootX(), this.getCenterY(), 48.0, 60, 11548106);
                 this._level.fx.flashMask(3972804, 0.2, 1);
                 Boot.ME.slowMo(1.0, 0.4, true, null);
                 this.hudUpdatePerkStock();
@@ -4813,7 +4813,7 @@ class Hero extends Entity {
             if ((a.carrier != null ? a.carrier : a.source) != null && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !a.hasTag(4)) {
                 var f: Float = (a.isSuccess() ? 1.0 : 0.3);
                 var carrier: Entity = (a.carrier != null ? a.carrier : a.source);
-                this.bump(((carrier.cx + carrier.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1) * (0.1 + (Math.random() * 0.1 : Float)) * f, -(0.1 + Math.random() * 0.1) * f, null);
+                this.bump((carrier.getFootX() > this.getFootX() ? -1 : 1) * (0.1 + (Math.random() * 0.1 : Float)) * f, -(0.1 + Math.random() * 0.1) * f, null);
             }
         }
         this.onInvisibilityBreakingAction();
@@ -5207,7 +5207,7 @@ class Hero extends Entity {
                 dist = Math.sqrt(distSq);
             }
             if (dist <= 9.0) {
-                e2.bump((e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (0.6 + Math.random() * 0.20000000000000007), -(0.2 + Math.random() * 0.09999999999999998), null);
+                e2.bump((e2 == null ? this.dir : (e2.getFootX() < this.getFootX() ? -1 : 1)) * (0.6 + Math.random() * 0.20000000000000007), -(0.2 + Math.random() * 0.09999999999999998), null);
                 e2.setAffectS(8, 0.5 + Math.random() * 0.5);
             }
         }
@@ -5657,8 +5657,8 @@ class Hero extends Entity {
                         str2 = (onlyName12 : LocaleString).add(rpSpace11);
                 }
                 gameLog.textWithTitle(str2, Lang.t._("Mort évitée !"), null, Assets.gameElements.getTile("affectCurse"));
-                this._level.fx.yolo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 11548106);
+                this._level.fx.yolo(this.getFootX(), this.getCenterY());
+                this._level.fx.dust(this.getFootX(), this.getCenterY(), 48.0, 60, 11548106);
                 this._level.fx.flashMask(8925391, 0.3, 2);
                 Boot.ME.slowMo(1.0, 0.4, true, null);
                 var total: Int = this.cells;
@@ -5891,7 +5891,7 @@ class Hero extends Entity {
                     ig.finalizeLegendary(offhand);
                 }
                 this._level.fx.flashMask(15843890, 0.3, 2);
-                this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 15843890);
+                this._level.fx.dust(this.getFootX(), this.getCenterY(), 48.0, 60, 15843890);
                 Audio.ME.playJingle(hxd.Res.sfx.inter.epic_mutation);
                 var gameLog: LogManager = this._level.game.log;
                 var rtNeutral: Bool = false;
@@ -6057,7 +6057,7 @@ class Hero extends Entity {
         if (a.hitResult == HitResult.Block) {
             if (this.affects[28].length > 0 && a.source != null) {
                 var dir: Int = a.dirSourceToTarget();
-                this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -dir, 16777215, null);
+                this._level.fx.hitLines(this.getFootX(), this.getCenterY(), -dir, 16777215, null);
                 if (a.carrier == null && !a.hasTag(14)) {
                     a.source.bump(-a.source.dir * 0.3, 0.0, null);
                 }
@@ -6083,7 +6083,7 @@ class Hero extends Entity {
         if (against == null) {
             dir = this.dir;
         } else {
-            dir = ((this.cx + this.xr) * 24.0 > (against.cx + against.xr) * 24.0 ? -1 : 1);
+            dir = (this.getFootX() > against.getFootX() ? -1 : 1);
         }
         var flag: Bool;
         if (dir == -1) {
@@ -6113,7 +6113,7 @@ class Hero extends Entity {
         if (against == null) {
             dir2 = this.dir;
         } else {
-            dir2 = ((this.cx + this.xr) * 24.0 > (against.cx + against.xr) * 24.0 ? -1 : 1);
+            dir2 = (this.getFootX() > against.getFootX() ? -1 : 1);
         }
         var flag3: Bool;
         if (dir2 == 1) {
@@ -6261,7 +6261,7 @@ class Hero extends Entity {
             height *= 0.65;
         }
         if (height >= 0.4 && height <= 0.6) {
-            this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20);
+            this._level.fx.landSmoke(this.getFootX(), this.getFootY(), 20);
         }
         if (height >= 0.3) {
             this._level.lAudio.playEvent(hxd.Res.sfx.hero.land, 0.25, null, null);
@@ -6271,24 +6271,24 @@ class Hero extends Entity {
             if (this.affects[62].length <= 0) {
                 if (this.affects[67].length <= 0) {
                     if (height <= 1.3) {
-                        this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20);
+                        this._level.fx.landSmoke(this.getFootX(), this.getFootY(), 20);
                         this.landStun(0.01, false);
                     } else {
                         if (height <= 2.0) {
-                            this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 48);
+                            this._level.fx.landSmoke(this.getFootX(), this.getFootY(), 48);
                             this.landStun(0.1, false);
                         } else {
                             if (height <= 3.0) {
                                 this.landStun(1.0, true);
                                 this.interruptHeroSkills();
-                                this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 48);
-                                this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+                                this._level.fx.landSmoke(this.getFootX(), this.getFootY(), 48);
+                                this._level.fx.landDirt(this.getFootX(), this.getFootY());
                                 this._level.viewport.shakeS(0.2, 0.5, 0.5);
                             } else {
                                 this.landStun(2.0, true);
                                 this.interruptHeroSkills();
                                 this._level.viewport.shakeS(0.2, 0.5, 1.3);
-                                this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
+                                this._level.fx.landHeavy(this.getFootX(), this.getFootY(), null, null);
                             }
                         }
                     }
@@ -6918,7 +6918,7 @@ class Hero extends Entity {
                 } else {
                     flag2 = true;
                 }
-                if (flag2 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei && (this.cy + this.yr) * 24.0 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 && (this.dir == -1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 30.0 && (this.cx + this.xr) * 24.0 + 10.0 >= (e.cx + e.xr) * 24.0 || this.dir == 1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 10.0 && (this.cx + this.xr) * 24.0 + 30.0 >= (e.cx + e.xr) * 24.0)) {
+                if (flag2 && e.getCenterY() >= this.getFootY() - this.hei && this.getFootY() >= e.getCenterY() && (this.dir == -1 && e.getFootX() >= this.getFootX() - 30.0 && this.getFootX() + 10.0 >= e.getFootX() || this.dir == 1 && e.getFootX() >= this.getFootX() - 10.0 && this.getFootX() + 30.0 >= e.getFootX())) {
                     if (!this.cd.hasSetS("gRepel", 0.2, false)) {
                         if (Std.is(e.parent, en.Mob)) {
                             this.weaponsManager.tryToCounterGrenade(e);
@@ -6944,18 +6944,18 @@ class Hero extends Entity {
                                 value = a.x;
                             } else {
                                 var aRelativeTo: Entity = a.relativeTo;
-                                value = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value = aRelativeTo.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var flag3: Bool;
-                            if (value >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= e.getFootX() - e.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (a.relativeTo == null) {
                                     value2 = a.x;
                                 } else {
                                     var aRelativeTo2: Entity = a.relativeTo;
-                                    value2 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value2 = aRelativeTo2.getFootX() + a.x * a.relativeTo.dir;
                                 }
-                                flag3 = value2 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value2 < e.getFootX() + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -6967,13 +6967,13 @@ class Hero extends Entity {
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo3: Entity = a.relativeTo;
-                                        value3 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value3 = aRelativeTo3.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo4: Entity = a.relativeTo;
-                                        value3 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
+                                        value3 = aRelativeTo4.getCenterY() + a.y;
                                     }
                                 }
-                                flag4 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag4 = value3 >= e.getCenterY() - e.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -6984,13 +6984,13 @@ class Hero extends Entity {
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo5: Entity = a.relativeTo;
-                                        value4 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value4 = aRelativeTo5.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo6: Entity = a.relativeTo;
-                                        value4 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
+                                        value4 = aRelativeTo6.getCenterY() + a.y;
                                     }
                                 }
-                                flag2 = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value4 < e.getCenterY() + e.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -7000,18 +7000,18 @@ class Hero extends Entity {
                                 value5 = a.x;
                             } else {
                                 var aRelativeTo7: Entity = a.relativeTo;
-                                value5 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value5 = aRelativeTo7.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var flag5: Bool;
-                            if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx * 0.5) {
+                            if (value5 >= e.getFootX() - e.radius - a.widPx * 0.5) {
                                 var value7: Float;
                                 if (a.relativeTo == null) {
                                     value7 = a.x;
                                 } else {
                                     var aRelativeTo8: Entity = a.relativeTo;
-                                    value7 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value7 = aRelativeTo8.getFootX() + a.x * a.relativeTo.dir;
                                 }
-                                flag5 = value7 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
+                                flag5 = value7 < e.getFootX() + e.radius + a.widPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -7023,13 +7023,13 @@ class Hero extends Entity {
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo9: Entity = a.relativeTo;
-                                        value8 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value8 = aRelativeTo9.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo10: Entity = a.relativeTo;
-                                        value8 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
+                                        value8 = aRelativeTo10.getCenterY() + a.y;
                                     }
                                 }
-                                flag6 = value8 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.heiPx * 0.5;
+                                flag6 = value8 >= e.getCenterY() - e.hei * 0.5 - a.heiPx * 0.5;
                             } else {
                                 flag6 = false;
                             }
@@ -7040,13 +7040,13 @@ class Hero extends Entity {
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo11: Entity = a.relativeTo;
-                                        value9 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value9 = aRelativeTo11.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo12: Entity = a.relativeTo;
-                                        value9 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
+                                        value9 = aRelativeTo12.getCenterY() + a.y;
                                     }
                                 }
-                                flag2 = value9 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.heiPx * 0.5;
+                                flag2 = value9 < e.getCenterY() + e.hei * 0.5 + a.heiPx * 0.5;
                             } else {
                                 flag2 = false;
                             }
@@ -7058,7 +7058,7 @@ class Hero extends Entity {
                                 value6 = a.x;
                             } else {
                                 var aRelativeTo13: Entity = a.relativeTo;
-                                value6 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value6 = aRelativeTo13.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var value10: Float;
                             if (a.relativeTo == null) {
@@ -7066,14 +7066,14 @@ class Hero extends Entity {
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo14: Entity = a.relativeTo;
-                                    value10 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value10 = aRelativeTo14.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo15: Entity = a.relativeTo;
-                                    value10 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
+                                    value10 = aRelativeTo15.getCenterY() + a.y;
                                 }
                             }
-                            var eX: Float = (e.cx + e.xr) * 24.0;
-                            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var eX: Float = e.getFootX();
+                            var eCenterY: Float = e.getCenterY();
                             flag2 = (value6 - eX) * (value6 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
@@ -7081,18 +7081,18 @@ class Hero extends Entity {
                                 value13 = a.x;
                             } else {
                                 var aRelativeTo16: Entity = a.relativeTo;
-                                value13 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value13 = aRelativeTo16.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var flag7: Bool;
-                            if ((e.cx + e.xr) * 24.0 >= value13 - a.widPx * 0.5 - e.radius * 0.75) {
+                            if (e.getFootX() >= value13 - a.widPx * 0.5 - e.radius * 0.75) {
                                 var value14: Float;
                                 if (a.relativeTo == null) {
                                     value14 = a.x;
                                 } else {
                                     var aRelativeTo17: Entity = a.relativeTo;
-                                    value14 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value14 = aRelativeTo17.getFootX() + a.x * a.relativeTo.dir;
                                 }
-                                flag7 = (e.cx + e.xr) * 24.0 < value14 + a.widPx * 0.5 + e.radius * 0.75;
+                                flag7 = e.getFootX() < value14 + a.widPx * 0.5 + e.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -7104,13 +7104,13 @@ class Hero extends Entity {
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo18: Entity = a.relativeTo;
-                                        value15 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value15 = aRelativeTo18.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo19: Entity = a.relativeTo;
-                                        value15 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
+                                        value15 = aRelativeTo19.getCenterY() + a.y;
                                     }
                                 }
-                                flag8 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - a.heiPx * 0.5 - e.radius * 0.75;
+                                flag8 = e.getCenterY() >= value15 - a.heiPx * 0.5 - e.radius * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -7121,13 +7121,13 @@ class Hero extends Entity {
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo20: Entity = a.relativeTo;
-                                        value16 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value16 = aRelativeTo20.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo21: Entity = a.relativeTo;
-                                        value16 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
+                                        value16 = aRelativeTo21.getCenterY() + a.y;
                                     }
                                 }
-                                flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + a.heiPx * 0.5 + e.radius * 0.75;
+                                flag2 = e.getCenterY() < value16 + a.heiPx * 0.5 + e.radius * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -7227,8 +7227,8 @@ class Hero extends Entity {
             if (flag2) {
                 continue;
             }
-            var xPx = (this.cx + this.xr) * 24.0;
-            var centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx = this.getFootX();
+            var centerY = this.getCenterY();
             var interactX: Float = e.get_interactX();
             var interactY: Float = e.get_interactY();
             var dist: Float = Math.sqrt((xPx - interactX) * (xPx - interactX) + (centerY - interactY) * (centerY - interactY));
@@ -7239,9 +7239,9 @@ class Hero extends Entity {
                     if (e.cx == owner.cx && e.cy == owner.cy) {
                         value4 = 20.0 + e.activationPriority * 0.001;
                     } else {
-                        var dx = (owner.cx + owner.xr) * 24.0 - e.get_interactX();
+                        var dx = owner.getFootX() - e.get_interactX();
                         var sc = (maxDist - (dx < 0.0 ? -dx : dx)) / 24.0 + e.activationPriority;
-                        value4 = sc + (owner.dir == (e == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) ? 0.3 : 0.0);
+                        value4 = sc + (owner.dir == (e == null ? owner.dir : (owner.getFootX() > e.getFootX() ? -1 : 1)) ? 0.3 : 0.0);
                     }
                     flag3 = value4 > bestScore;
                 } else {
@@ -7254,9 +7254,9 @@ class Hero extends Entity {
                 if (e.cx == owner.cx && e.cy == owner.cy) {
                     bestScore = 20.0 + e.activationPriority * 0.001;
                 } else {
-                    var dx = (owner.cx + owner.xr) * 24.0 - e.get_interactX();
+                    var dx = owner.getFootX() - e.get_interactX();
                     var sc = (maxDist - (dx < 0.0 ? -dx : dx)) / 24.0 + e.activationPriority;
-                    bestScore = sc + (owner.dir == (e == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) ? 0.3 : 0.0);
+                    bestScore = sc + (owner.dir == (e == null ? owner.dir : (owner.getFootX() > e.getFootX() ? -1 : 1)) ? 0.3 : 0.0);
                 }
                 best = e;
             }
@@ -7929,7 +7929,7 @@ class Hero extends Entity {
             case "Entrance":
                 if (this._level.game.isScoring() && !this._level.game.scoring.started) {
                     this._level.game.scoring.started = true;
-                    this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, null, null);
+                    this._level.fx.dispShockWave(this.getFootX(), this.getCenterY(), 10.0, null, null);
                     this._level.game.log.text(Lang.t._("C'est parti !"), 12898011, null, null);
                     Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.daily_start1);
                 }
@@ -8004,7 +8004,7 @@ class Hero extends Entity {
         var e1: Entity;
         if (i.hasAffix("IceOnStop")) {
             inf = Data.affix.byId.get("IceOnStop");
-            this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, null);
+            this._level.fx.frostNova(this.getFootX(), this.getCenterY(), cast(inf.props.radius, Float) * 24.0, null);
             if (this._team == null) {
                 e = null;
             } else {
@@ -8089,8 +8089,8 @@ class Hero extends Entity {
         if (i.hasAffix("PushOnStop")) {
             var inf = Data.affix.byId.get("PushOnStop");
             this._level.fx.flashMask(5417449);
-            this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, null, null);
-            this._level.fx.shockwave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0);
+            this._level.fx.dispShockWave(this.getFootX(), this.getCenterY(), cast(inf.props.radius, Float) * 24.0, null, null);
+            this._level.fx.shockwave(this.getFootX(), this.getCenterY(), cast(inf.props.radius, Float) * 24.0);
             if (this._team == null) {
                 e = null;
             } else {
@@ -8432,7 +8432,7 @@ class Hero extends Entity {
                 var f: Float = super.getDiminishingFactor(0, 5, 10, null);
                 this.setAffectS(4, 0.25 * f);
                 if (f > 0.5) {
-                    this.fallStartY = (this.cy + this.yr) * 24.0;
+                    this.fallStartY = this.getFootY();
                 }
                 if (this.dy > 0.0) {
                     this.dy *= 0.03;
@@ -8576,7 +8576,7 @@ class Hero extends Entity {
     public function onInvisibilityBreakingAction(): Void {
         this.invisibilityTimer = 0.0;
         if (this.affects[48].length > 0 && !this.cd.has("forcedInvisibility")) {
-            this._level.fx.invisiblityEnd((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12175323);
+            this._level.fx.invisiblityEnd(this.getFootX(), this.getCenterY(), 12175323);
             super.removeAllAffects(48);
             super.removeAllAffects(123);
             var cd2: tool.Cooldown = this.cd;
@@ -8738,7 +8738,7 @@ class Hero extends Entity {
                             this.setPosCase(x, y, xr, cast 1);
                             this.dx += this.dir * 0.2;
                             this.dy = this.bdy = 0.0;
-                            this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
+                            this._level.fx.grabJump(this.getFootX(), this.getFootY(), this.dir);
                             this.setAffectS(1, 0.24);
                             if (this.affects[3].length <= 0) {
                                 this.spr.get_anim().stopWithStateAnims();
@@ -8751,7 +8751,7 @@ class Hero extends Entity {
                             if (!this.cd.hasSetS("hopUp", 0.3, false)) {
                                 this.dx = this.dir * 0.2;
                                 this.dy = -0.4;
-                                this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
+                                this._level.fx.grabJump(this.getFootX(), this.getFootY(), this.dir);
                                 this.setAffectS(1, 0.24);
                                 if (this.affects[3].length <= 0) {
                                     this.spr.get_anim().stopWithStateAnims();
@@ -8780,7 +8780,7 @@ class Hero extends Entity {
                             var x: Int = this.cx + this.dir;
                             var xr: Null<Float> = (this.dir == 1 ? 0.05 : 0.95);
                             this.setPosCase(x, y, xr, cast 1);
-                            this._level.fx.grabClimb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
+                            this._level.fx.grabClimb(this.getFootX(), this.getFootY(), this.dir);
                             this.bdx = this.bdy = this.dx = this.dy = 0.0;
                             this.setAffectS(1, 0.4);
                             this.spr.get_anim().play("endClimb", null, null).setSpeed(0.7);
@@ -10584,7 +10584,7 @@ class Hero extends Entity {
             if (frame != this.lastFootStepFrame) {
                 if (stepFrames.indexOf(frame, null) >= 0 || this.lastFootStepFrame == -1) {
                     this.playStepSound();
-                    this.get_fxRunSmoke()((this.cx + this.xr) * 24.0 + this.dir * 5, (this.cy + this.yr) * 24.0, this.dir, 12629667);
+                    this.get_fxRunSmoke()(this.getFootX() + this.dir * 5, this.getFootY(), this.dir, 12629667);
                 }
                 this.lastFootStepFrame = frame;
             }
@@ -10597,8 +10597,8 @@ class Hero extends Entity {
         if (this.cd.has("newSubscriber")) {
             if (!this.cd.has("subscriberFx")) {
                 var fx3: Fx = this._level.fx;
-                var xPx: Float = (this.cx + this.xr) * 24.0;
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = this.getFootX();
+                var centerY: Float = this.getCenterY();
                 var random: Float = Math.random();
                 var rand: Null<Float> = 0.4 + Math.random() * 0.19999999999999996;
                 var value17: Null<Float> = 1.0;
@@ -10698,7 +10698,7 @@ class Hero extends Entity {
     public override function onEnterWater(): Void {
         super.onEnterWater();
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEventAt(hxd.Res.sfx.hero.step_water_splash, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        la.playEventAt(hxd.Res.sfx.hero.step_water_splash, this.getFootX(), this.getFootY(), 0.5, null, null);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -10714,14 +10714,14 @@ class Hero extends Entity {
             }
             var flag3: Bool;
             if (flag) {
-                var dx: Float = (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0;
+                var dx: Float = this.getFootX() - e.getFootX();
                 flag3 = (dx < 0.0 ? -dx : dx) <= this.radius * 0.75 + e.radius;
             } else {
                 flag3 = false;
             }
             var flag4: Bool;
             if (flag3) {
-                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var centerY: Float = this.getCenterY();
                 if (e.get_headY() + 5.0 >= centerY) {
                     var eCd: tool.Cooldown = e.cd;
                     var frames: Float = 0.3 * e.cd.baseFps;
@@ -10925,7 +10925,7 @@ class Hero extends Entity {
         this.invisibilityTimer++;
         if (!this._level.game.hasCinematic() && this.inventory.hasEquipedAffix("Invisibility") && this.invisibilityTimer >= cast(Data.affix.byId.get("Invisibility").props.duration, Float) * 30.0) {
             if (this.affects[48].length <= 0) {
-                this._level.fx.invisiblityStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12175323);
+                this._level.fx.invisiblityStart(this.getFootX(), this.getCenterY(), 12175323);
             }
             this.setAffectS(48, 1.5);
             this.setAffectS(123, 1.5, Data.affix.byId.get("Invisibility").props.prct, null);
@@ -11344,7 +11344,7 @@ class Hero extends Entity {
             if (this.cd.has("inWater")) {
                 var levelMap21: LevelMap = this.getLevelMap();
                 if (levelMap21.infos.id == Data.LevelKind.SwampHeart) {
-                    this._level.fx.waterWaveSurface((cast this._level.lDisp : SwampHeart).sbWaterFx, (this.cx + this.xr) * 24.0, this.lastWaterY, 0.0, null);
+                    this._level.fx.waterWaveSurface((cast this._level.lDisp : SwampHeart).sbWaterFx, this.getFootX(), this.lastWaterY, 0.0, null);
                 }
             }
         } else {
@@ -11409,7 +11409,7 @@ class Hero extends Entity {
                 this.dx += this.dir * 0.7;
             }
             this.dy -= 0.33;
-            this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
+            this._level.fx.grabJump(this.getFootX(), this.getFootY(), this.dir);
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("rise", null, null).setSpeed(1.5);
             var cd15: tool.Cooldown = this.cd;
@@ -11913,9 +11913,9 @@ class Hero extends Entity {
             }}
         if (super.getLifeRatio() <= 0.33 && !({var c=this.cd; var rate=this.cd; c.hasSetF("bloodDrop", ((0.1 + Math.random() * 0.19999999999999998))*rate.baseFps, false);}) && this.visible) {
             if (this.inventory.hasItem("P_U28_PerkGoldPerDamage")) {
-                this._level.fx.bloodDrop(this, (this.cx + this.xr) * 24.0 + Math.random() * 9.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-20.0 + Math.random() * 30.0), 15843890, 12554240);
+                this._level.fx.bloodDrop(this, this.getFootX() + Math.random() * 9.0 * (Std.random(2) * 2 - 1), this.getCenterY() + (-20.0 + Math.random() * 30.0), 15843890, 12554240);
             } else {
-                this._level.fx.bloodDrop(this, (this.cx + this.xr) * 24.0 + Math.random() * 9.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-20.0 + Math.random() * 30.0));
+                this._level.fx.bloodDrop(this, this.getFootX() + Math.random() * 9.0 * (Std.random(2) * 2 - 1), this.getCenterY() + (-20.0 + Math.random() * 30.0));
             }
         }
         if (!this.cd.has("ignoreVignette")) {
@@ -12683,7 +12683,7 @@ var parent: Entity;
 if (this.destroyed) {
     return;
 }
-this._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, cast(inf.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
+this._level.fx.minorDeflagration(g.getFootX(), g.getCenterY(), cast(inf.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
 if (this._team == null) {
     e = null;
 } else {

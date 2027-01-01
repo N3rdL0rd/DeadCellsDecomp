@@ -73,7 +73,7 @@ class BatDasher extends en.mob.Bat {
         } else {
             if (((atk.chargeF : Float) > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0) > Const.value0("AngDecisionDelay")) {
                 aTarget = this.aTarget;
-                dir = ((aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
+                dir = ((aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1)) >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != dir) {
                     this.onDirChange(dir);
                 }
@@ -89,7 +89,7 @@ class BatDasher extends en.mob.Bat {
         var cd3: tool.Cooldown = this.cd;
         cd2.setF("switchDecide", (2.0 + Math.random()) * cd3.baseFps, false);
         var aTarget: Entity = this.aTarget;
-        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
+        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1));
         this.move.stop();
         this.cancelVelocities();
         atk.playReleaseSfx(null, null);
@@ -130,7 +130,7 @@ class BatDasher extends en.mob.Bat {
         var cd3: tool.Cooldown = this.cd;
         cd2.setF("switchDecide", (2.0 + Math.random()) * cd3.baseFps, false);
         var aTarget: Entity = this.aTarget;
-        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
+        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1));
         this.move.stop();
         this.cancelVelocities();
         atk2.playReleaseSfx(null, null);
@@ -156,7 +156,7 @@ class BatDasher extends en.mob.Bat {
         this.charging = true;
         this.remainingDist = 24.0 * cast(inf2.props.distance, Float);
         var aTarget: Entity = this.aTarget;
-        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
+        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1));
         s.playReleaseSfx(null, null);
         this.cd.setF("allowCharge3", 1.5 * this.cd.baseFps, false);
         return;
@@ -177,7 +177,7 @@ class BatDasher extends en.mob.Bat {
         this.charging = true;
         this.remainingDist = 24.0 * cast(inf3.props.distance, Float);
         var aTarget: Entity = this.aTarget;
-        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
+        this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1));
         s2.playReleaseSfx(null, null);
         return;
     };
@@ -197,10 +197,10 @@ class BatDasher extends en.mob.Bat {
         }
         var angRange: Float = (this.diffLayer == 0 ? 0.4 : 1.2);
         var aTarget4: Entity = this.aTarget;
-        var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (aTarget4 == null ? this.dir : (aTarget4.getFootX() < this.getFootX() ? -1 : 1));
         if (dir == 1) {
             var aTarget2: Entity = this.aTarget;
-            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.getCenterY(), aTarget2.getFootX() - this.getFootX()));
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
                 ang2 += 6.283185307179586;
@@ -237,7 +237,7 @@ class BatDasher extends en.mob.Bat {
             this.chargeAng = value7;
         } else {
             var aTarget5: Entity = this.aTarget;
-            var ang: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang: Float = (aTarget5 == null ? 0.0 : Math.atan2(aTarget5.getCenterY() - this.getCenterY(), aTarget5.getFootX() - this.getFootX()));
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
                 ang2 += 6.283185307179586;
@@ -274,9 +274,9 @@ class BatDasher extends en.mob.Bat {
             this.chargeAng = 3.14 + value14;
         }
         var aTarget6: Entity = this.aTarget;
-        var dir2: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (aTarget6 == null ? this.dir : (aTarget6.getFootX() < this.getFootX() ? -1 : 1));
         this.dir = dir2;
-        this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.chargeAng, 240.0, 0.3, 12877850, null);
+        this._level.fx.linePreview(this.getFootX(), this.getCenterY(), this.chargeAng, 240.0, 0.3, 12877850, null);
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
@@ -289,7 +289,7 @@ class BatDasher extends en.mob.Bat {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("turbo", 1.6 * this.cd.baseFps, false);
         var aTarget: Entity = this.aTarget;
-        var dir: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (aTarget == null ? this.dir : (aTarget.getFootX() < this.getFootX() ? -1 : 1));
         this.side = -dir;
         for (e in this._level.getEntities(en.mob.BatDasher)) {
             if (e != this && !e.awake) {
@@ -327,11 +327,10 @@ class BatDasher extends en.mob.Bat {
                 var aTarget2: Entity = this.aTarget;
                 var side: Int;
                 side = this.side;
-                var dir: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (aTarget2 == null ? this.dir : (aTarget2.getFootX() < this.getFootX() ? -1 : 1));
                 var tooFar: Bool;
                 if (side != -dir) {
-                    var aTarget3: Entity = this.aTarget;
-                    var dx: Float = (this.cx + this.xr) * 24.0 - (aTarget3.cx + aTarget3.xr) * 24.0;
+                    var dx: Float = this.getFootX() - this.aTarget.getFootX();
                     tooFar = (dx < 0.0 ? -dx : dx) > 24.0;
                 } else {
                     tooFar = false;
@@ -345,14 +344,12 @@ class BatDasher extends en.mob.Bat {
             } else {
                 if (!this.charging) {
                     var aTarget6: Entity = this.aTarget;
-                    var dir2: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir2: Int = (aTarget6 == null ? this.dir : (aTarget6.getFootX() < this.getFootX() ? -1 : 1));
                     this.side = -dir2;
-                    var aTarget7: Entity = this.aTarget;
-                    var tx: Float = (aTarget7.cx + aTarget7.xr) * 24.0 + this.side * 24 * 7 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
-                    var aTarget4: Entity = this.aTarget;
-                    var ty: Float = (aTarget4.cy + aTarget4.yr) * 24.0 - 24.0 - Math.random() * 15.0;
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var tx: Float = this.aTarget.getFootX() + this.side * 24 * 7 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+                    var ty: Float = this.aTarget.getFootY() - 24.0 - Math.random() * 15.0;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
                     if (Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 2.0) {
                         var slow: Float;
                         slow = this.slow;
@@ -410,10 +407,10 @@ class BatDasher extends en.mob.Bat {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e2.getFootX();
+                    var eCenterY: Float = e2.getCenterY();
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 flag = distSq <= (this.radius + e2.radius) * (this.radius + e2.radius);
@@ -438,8 +435,8 @@ class BatDasher extends en.mob.Bat {
     }
 
     public override function fixedUpdate(): Void {
-        var oldX: Float = (this.cx + this.xr) * 24.0;
-        var oldY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var oldX: Float = this.getFootX();
+        var oldY: Float = this.getCenterY();
         super.fixedUpdate();
         if (!this.cd.has("postCharge")) {
             if (!this.charging && !super.isUnconscious()) {
@@ -463,8 +460,8 @@ class BatDasher extends en.mob.Bat {
             this.stopCharge();
         }
         if (this.charging) {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             this.remainingDist -= Math.sqrt((xPx - oldX) * (xPx - oldX) + (centerY - oldY) * (centerY - oldY));
             if (this.remainingDist <= 0.0) {
                 this.stopCharge();

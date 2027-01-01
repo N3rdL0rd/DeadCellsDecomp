@@ -56,8 +56,8 @@ class DeathScythe extends Entity {
         this.scytheFx.setCenterRatio(0.5, 0.55);
         this.scytheFx.get_anim().play("FXAtkCharge_Faux", null, null).loop(null);
         var scytheFx: HSprite = this.scytheFx;
-        scytheFx.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        scytheFx.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        scytheFx.x = (this.spr != null ? this.spr.x : this.getFootX());
+        scytheFx.y = (this.spr != null ? this.spr.y : this.getFootY());
         var deathInf = Data.mob.byId.get("Death");
         super.setGlowColor(cast(deathInf.glowInnerColor, Int), deathInf.glowOuterColor, null, null);
     }
@@ -93,8 +93,8 @@ class DeathScythe extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var scytheFx2: HSprite = this.scytheFx;
-        scytheFx2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        scytheFx2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        scytheFx2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        scytheFx2.y = (this.spr != null ? this.spr.y : this.getFootY());
         var scytheFx3: HSprite = this.scytheFx;
         scytheFx3.scaleX = this.spr.scaleX;
         var scytheFx4: HSprite = this.scytheFx;
@@ -133,18 +133,18 @@ class DeathScythe extends Entity {
                             value = dmgArea.x;
                         } else {
                             var relativeTo2: Entity = dmgArea.relativeTo;
-                            value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + dmgArea.x * dmgArea.relativeTo.dir;
+                            value = relativeTo2.getFootX() + dmgArea.x * dmgArea.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value >= (e.cx + e.xr) * 24.0 - e.radius - dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= e.getFootX() - e.radius - dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (dmgArea.relativeTo == null) {
                                 value2 = dmgArea.x;
                             } else {
                                 var relativeTo3: Entity = dmgArea.relativeTo;
-                                value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + dmgArea.x * dmgArea.relativeTo.dir;
+                                value2 = relativeTo3.getFootX() + dmgArea.x * dmgArea.relativeTo.dir;
                             }
-                            flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value2 < e.getFootX() + e.radius + dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -156,13 +156,13 @@ class DeathScythe extends Entity {
                             } else {
                                 if (dmgArea.relativeTo.affects[0].length > 0) {
                                     var relativeTo4: Entity = dmgArea.relativeTo;
-                                    value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
+                                    value3 = relativeTo4.getFootY() - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
                                 } else {
                                     var relativeTo5: Entity = dmgArea.relativeTo;
-                                    value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + dmgArea.y;
+                                    value3 = relativeTo5.getCenterY() + dmgArea.y;
                                 }
                             }
-                            flag3 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value3 >= e.getCenterY() - e.hei * 0.5 - dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -173,34 +173,34 @@ class DeathScythe extends Entity {
                             } else {
                                 if (dmgArea.relativeTo.affects[0].length > 0) {
                                     var relativeTo6: Entity = dmgArea.relativeTo;
-                                    value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
+                                    value4 = relativeTo6.getFootY() - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
                                 } else {
                                     var relativeTo7: Entity = dmgArea.relativeTo;
-                                    value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + dmgArea.y;
+                                    value4 = relativeTo7.getCenterY() + dmgArea.y;
                                 }
                             }
                         } else {
                             return false;
                         }
-                        return value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        return value4 < e.getCenterY() + e.hei * 0.5 + dmgArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     }
                     var value5: Float;
                     if (dmgArea.relativeTo == null) {
                         value5 = dmgArea.x;
                     } else {
                         var relativeTo8: Entity = dmgArea.relativeTo;
-                        value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + dmgArea.x * dmgArea.relativeTo.dir;
+                        value5 = relativeTo8.getFootX() + dmgArea.x * dmgArea.relativeTo.dir;
                     }
                     var flag4: Bool;
-                    if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - dmgArea.widPx * 0.5) {
+                    if (value5 >= e.getFootX() - e.radius - dmgArea.widPx * 0.5) {
                         var value6: Float;
                         if (dmgArea.relativeTo == null) {
                             value6 = dmgArea.x;
                         } else {
                             var relativeTo9: Entity = dmgArea.relativeTo;
-                            value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + dmgArea.x * dmgArea.relativeTo.dir;
+                            value6 = relativeTo9.getFootX() + dmgArea.x * dmgArea.relativeTo.dir;
                         }
-                        flag4 = value6 < (e.cx + e.xr) * 24.0 + e.radius + dmgArea.widPx * 0.5;
+                        flag4 = value6 < e.getFootX() + e.radius + dmgArea.widPx * 0.5;
                     } else {
                         flag4 = false;
                     }
@@ -212,13 +212,13 @@ class DeathScythe extends Entity {
                         } else {
                             if (dmgArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo10: Entity = dmgArea.relativeTo;
-                                value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
+                                value7 = relativeTo10.getFootY() - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
                             } else {
                                 var relativeTo11: Entity = dmgArea.relativeTo;
-                                value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + dmgArea.y;
+                                value7 = relativeTo11.getCenterY() + dmgArea.y;
                             }
                         }
-                        flag5 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - dmgArea.heiPx * 0.5;
+                        flag5 = value7 >= e.getCenterY() - e.hei * 0.5 - dmgArea.heiPx * 0.5;
                     } else {
                         flag5 = false;
                     }
@@ -229,16 +229,16 @@ class DeathScythe extends Entity {
                         } else {
                             if (dmgArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo12: Entity = dmgArea.relativeTo;
-                                value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
+                                value8 = relativeTo12.getFootY() - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
                             } else {
                                 var relativeTo13: Entity = dmgArea.relativeTo;
-                                value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + dmgArea.y;
+                                value8 = relativeTo13.getCenterY() + dmgArea.y;
                             }
                         }
                     } else {
                         return false;
                     }
-                    return value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + dmgArea.heiPx * 0.5;
+                    return value8 < e.getCenterY() + e.hei * 0.5 + dmgArea.heiPx * 0.5;
                 }
                 if (dmgArea.isCircle) {
                     var value9: Float;
@@ -246,7 +246,7 @@ class DeathScythe extends Entity {
                         value9 = dmgArea.x;
                     } else {
                         var relativeTo14: Entity = dmgArea.relativeTo;
-                        value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + dmgArea.x * dmgArea.relativeTo.dir;
+                        value9 = relativeTo14.getFootX() + dmgArea.x * dmgArea.relativeTo.dir;
                     }
                     var value10: Float;
                     if (dmgArea.relativeTo == null) {
@@ -254,14 +254,14 @@ class DeathScythe extends Entity {
                     } else {
                         if (dmgArea.relativeTo.affects[0].length > 0) {
                             var relativeTo15: Entity = dmgArea.relativeTo;
-                            value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
+                            value10 = relativeTo15.getFootY() - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
                         } else {
                             var relativeTo16: Entity = dmgArea.relativeTo;
-                            value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + dmgArea.y;
+                            value10 = relativeTo16.getCenterY() + dmgArea.y;
                         }
                     }
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     return (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (dmgArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (dmgArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 }
                 var value13: Float;
@@ -269,18 +269,18 @@ class DeathScythe extends Entity {
                     value13 = dmgArea.x;
                 } else {
                     var relativeTo17: Entity = dmgArea.relativeTo;
-                    value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + dmgArea.x * dmgArea.relativeTo.dir;
+                    value13 = relativeTo17.getFootX() + dmgArea.x * dmgArea.relativeTo.dir;
                 }
                 var flag6: Bool;
-                if ((e.cx + e.xr) * 24.0 >= value13 - dmgArea.widPx * 0.5 - e.radius * 0.75) {
+                if (e.getFootX() >= value13 - dmgArea.widPx * 0.5 - e.radius * 0.75) {
                     var value14: Float;
                     if (dmgArea.relativeTo == null) {
                         value14 = dmgArea.x;
                     } else {
                         var relativeTo18: Entity = dmgArea.relativeTo;
-                        value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + dmgArea.x * dmgArea.relativeTo.dir;
+                        value14 = relativeTo18.getFootX() + dmgArea.x * dmgArea.relativeTo.dir;
                     }
-                    flag6 = (e.cx + e.xr) * 24.0 < value14 + dmgArea.widPx * 0.5 + e.radius * 0.75;
+                    flag6 = e.getFootX() < value14 + dmgArea.widPx * 0.5 + e.radius * 0.75;
                 } else {
                     flag6 = false;
                 }
@@ -292,13 +292,13 @@ class DeathScythe extends Entity {
                     } else {
                         if (dmgArea.relativeTo.affects[0].length > 0) {
                             var relativeTo19: Entity = dmgArea.relativeTo;
-                            value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
+                            value15 = relativeTo19.getFootY() - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
                         } else {
                             var relativeTo20: Entity = dmgArea.relativeTo;
-                            value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + dmgArea.y;
+                            value15 = relativeTo20.getCenterY() + dmgArea.y;
                         }
                     }
-                    flag7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - dmgArea.heiPx * 0.5 - e.radius * 0.75;
+                    flag7 = e.getCenterY() >= value15 - dmgArea.heiPx * 0.5 - e.radius * 0.75;
                 } else {
                     flag7 = false;
                 }
@@ -309,16 +309,16 @@ class DeathScythe extends Entity {
                     } else {
                         if (dmgArea.relativeTo.affects[0].length > 0) {
                             var relativeTo21: Entity = dmgArea.relativeTo;
-                            value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
+                            value16 = relativeTo21.getFootY() - dmgArea.relativeTo.hei * 0.5 + dmgArea.y;
                         } else {
                             var relativeTo22: Entity = dmgArea.relativeTo;
-                            value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + dmgArea.y;
+                            value16 = relativeTo22.getCenterY() + dmgArea.y;
                         }
                     }
                 } else {
                     return false;
                 }
-                return (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + dmgArea.heiPx * 0.5 + e.radius * 0.75;
+                return e.getCenterY() < value16 + dmgArea.heiPx * 0.5 + e.radius * 0.75;
             }
             return false;
         } else {

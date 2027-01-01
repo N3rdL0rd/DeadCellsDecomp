@@ -34,11 +34,11 @@ class FireTurret extends en.active.Turret {
     }
 
     public override function get_shootX(): Float {
-        return (this.cx + this.xr) * 24.0;
+        return this.getFootX();
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 27.0;
+        return this.getFootY() - 27.0;
     }
 
     public override function initStats(): Void {

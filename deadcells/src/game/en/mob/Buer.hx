@@ -186,7 +186,7 @@ class Buer extends en.Mob {
             this._level.fx.frontShield(this, this.radius, 10522555);
             if (this.isOnGround()) {
                 var inf: Data.Mob_skill = super.getOldSkillInfos("superRush");
-                this._level.fx.buerFireTrail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast(inf.props.duration2, Float), true);
+                this._level.fx.buerFireTrail(this.getFootX(), this.getFootY(), this.dir, cast(inf.props.duration2, Float), true);
             }
         }
     }
@@ -223,7 +223,7 @@ class Buer extends en.Mob {
         if (!super.moveBlocked() && !super.isUnconscious() && this.aTarget != null) {
             var aTarget3: Entity = this.aTarget;
             var dir2: Int = this.dir;
-            var dir: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (aTarget3 == null ? this.dir : (aTarget3.getFootX() < this.getFootX() ? -1 : 1));
             if (dir2 != dir) {
                 var aTarget2: Entity = this.aTarget;
                 var dx: Float = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
@@ -327,10 +327,10 @@ class Buer extends en.Mob {
                     if (e2 == null) {
                         dist = 99999.0;
                     } else {
-                        var xPx: Float = (this.cx + this.xr) * 24.0;
-                        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var eX: Float = (e2.cx + e2.xr) * 24.0;
-                        var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        var xPx: Float = this.getFootX();
+                        var centerY: Float = this.getCenterY();
+                        var eX: Float = e2.getFootX();
+                        var eCenterY: Float = e2.getCenterY();
                         dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                     }
                     flag5 = dist <= this.radius + e2.radius;
@@ -341,7 +341,7 @@ class Buer extends en.Mob {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
-                        var dir4: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var dir4: Int = (e2 == null ? this.dir : (e2.getFootX() < this.getFootX() ? -1 : 1));
                         e2.bump(dir4 * cast(inf.props.bump, Float), 0.0, null);
                     }
                     if (a.hitResult != HitResult.Miss && !Std.is(e2, en.PerfectDodgeCollision)) {

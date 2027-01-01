@@ -85,8 +85,8 @@ class FlyZombie extends en.Mob {
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
         }
-        this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        this._level.fx.risingMob(this.getFootX(), this.getFootY(), this.revealDurationS, 14305573, 1501552);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, this.getFootX(), this.getCenterY(), null, null, "enm_rise");
     }
 
     public override function initSkills(): Void {
@@ -105,7 +105,7 @@ class FlyZombie extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
         };
         atk.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
@@ -190,7 +190,7 @@ class FlyZombie extends en.Mob {
         var dx: Int = this.cx - this.aTarget.cx;
         var distToTarget: Int = (dx < 0 ? -dx : dx);
         toX = (distMax < distToTarget ? distMax : distToTarget);
-        this._level.fx.linePreviewFaded((this.cx + this.xr) * 24.0 + this.dir * 0.3 * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, this.dir * toX * 24, 0.3, 14540253, null);
+        this._level.fx.linePreviewFaded(this.getFootX() + this.dir * 0.3 * 24.0, this.getCenterY(), 0.0, this.dir * toX * 24, 0.3, 14540253, null);
         return;
     };
         atk2.dynOnExecute = (inf) -> {

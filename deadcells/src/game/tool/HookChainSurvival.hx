@@ -174,9 +174,7 @@ class HookChainSurvival extends Process {
     public function retract(): Void {
         var lAudio: LevelAudio = this.owner._level.lAudio;
         var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookpull;
-        var owner3: en.mob.AmazonSurvival = this.owner;
-        var owner2: en.mob.AmazonSurvival = this.owner;
-        var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+        var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
         e.holdWhile(this.isRetracting, false, 0.1, null);
         this.onRetractStart();
     }
@@ -230,9 +228,7 @@ class HookChainSurvival extends Process {
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
             var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
-            var owner3: en.mob.AmazonSurvival = this.owner;
-            var owner2: en.mob.AmazonSurvival = this.owner;
-            var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+            var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
             e.holdWhile(this.isExtending, false, 0.1, null);
         }
     }
@@ -434,8 +430,8 @@ class HookChainSurvival extends Process {
             if (flag) {
                 continue;
             }
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             var dist: Float = Math.sqrt((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y));
             if (this.hookRadius + e.radius >= dist) {
                 tool.atk.AttackUtils.hit(this.atkData, e);
@@ -455,8 +451,8 @@ class HookChainSurvival extends Process {
             }
         }
         for (entity in this.owner._level.listCurrentQuadElements) {
-            var entityX: Float = (entity.cx + entity.xr) * 24.0;
-            var entityCenterY: Float = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+            var entityX: Float = entity.getFootX();
+            var entityCenterY: Float = entity.getCenterY();
             if (Math.sqrt((x - entityX) * (x - entityX) + (y - entityCenterY) * (y - entityCenterY)) < 24.0) {
                 tool.atk.AttackUtils.hit(this.atkData, entity);
             }
@@ -586,8 +582,8 @@ class HookChainSurvival extends Process {
                     var owner3: en.mob.AmazonSurvival = this.owner;
                     var wx6: Float = this.wx;
                     var wy5: Float = this.wy;
-                    var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
-                    var ownerCenterY: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
+                    var ownerX: Float = owner3.getFootX();
+                    var ownerCenterY: Float = owner3.getCenterY();
                     tooFar = Math.sqrt((ownerX - wx6) * (ownerX - wx6) + (ownerCenterY - wy5) * (ownerCenterY - wy5)) > this.grapplingWid;
                 } else {
                     tooFar = false;

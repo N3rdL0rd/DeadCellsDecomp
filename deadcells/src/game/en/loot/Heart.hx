@@ -80,9 +80,9 @@ class Heart extends en.Loot {
             var value2: Float = cx2 + h.xr;
             var hRadius: Float = h.radius;
             var collideWithHero: Bool = value >= value2 * 24.0 - h.radius
-                && (h.cx + h.xr) * 24.0 + h.radius >= this.spr.x - this.radius
-                && this.spr.y + this.radius >= (h.cy + h.yr) * 24.0 - h.hei * 0.5 - h.hei * 0.5
-                && this.spr.y - this.radius < (h.cy + h.yr) * 24.0 - h.hei * 0.5 + h.hei * 0.5;
+                && h.getFootX() + h.radius >= this.spr.x - this.radius
+                && this.spr.y + this.radius >= h.getCenterY() - h.hei * 0.5
+                && this.spr.y - this.radius < h.getCenterY() + h.hei * 0.5;
             var hActiveSkillsManager: tool.hero.HeroActiveSkillsManager = h.activeSkillsManager;
             var rSkillManager: tool.hero.activeSkills.RichterActiveSkillsManager = (cast h.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
             var tr0_var361_2: Bool;

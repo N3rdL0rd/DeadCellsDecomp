@@ -117,8 +117,8 @@ class WeakHomunculusHead extends Entity {
         eye2.rotation = 1.57;
         this.eye.colorize(54783);
         var eye3: HSprite = this.eye;
-        eye3.x = (this.cx + this.xr) * 24.0;
-        eye3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        eye3.x = this.getFootX();
+        eye3.y = this.getCenterY();
         this._level.scroller.addChildAt(this.eye, layer);
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -265,7 +265,7 @@ class WeakHomunculusHead extends Entity {
 
     public override function onDie(): Void {
         super.onDie();
-        this._level.fx.headDotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16208154);
+        this._level.fx.headDotsExplosion(this.getFootX(), this.getCenterY(), 16208154);
         if (this.body != null) {
             this._level.fx.dirtExplosion(this.body.get_headX(), this.body.get_headY(), 24.0, this.color, 4026967);
         }
@@ -286,7 +286,7 @@ class WeakHomunculusHead extends Entity {
         this.collisionMode = CollisionMode.None;
         super.cancelVelocities();
         var body2: en.mob.BootlegHomunculus = this.body;
-        var dir: Int = (body2 == null ? this.dir : ((body2.cx + body2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (body2 == null ? this.dir : (body2.getFootX() < this.getFootX() ? -1 : 1));
         this.comeBackDir = dir;
         this.victim = null;
         var cd2: tool.Cooldown = this.cd;
@@ -294,7 +294,7 @@ class WeakHomunculusHead extends Entity {
         var cd3: tool.Cooldown = this.cd;
         cd3.unset("dashing");
         var body3: en.mob.BootlegHomunculus = this.body;
-        var a: Float = (body3 == null ? 0.0 : Math.atan2(body3.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body3.get_headX() - (this.cx + this.xr) * 24.0));
+        var a: Float = (body3 == null ? 0.0 : Math.atan2(body3.get_headY() - 4.0 - this.getCenterY(), body3.get_headX() - this.getFootX()));
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
         cd4.setF("reincarnateComeBack", 0.3 * this.cd.baseFps, false);
@@ -325,13 +325,13 @@ class WeakHomunculusHead extends Entity {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
             this._level.viewport.shakeS(0.3, 0.5, 0.4);
-            this._level.fx.homunculusLand((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
-            this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
+            this._level.fx.homunculusLand(this.getFootX(), this.getFootY(), this.color);
+            this._level.fx.landDirt(this.getFootX(), this.getFootY());
         } else {
             if (floors >= 0.5) {
                 this._level.viewport.shakeS(0.3, 0.5, 0.15);
-                this._level.fx.homunculusLand((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
-                this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
+                this._level.fx.homunculusLand(this.getFootX(), this.getFootY(), this.color);
+                this._level.fx.landSmoke(this.getFootX(), this.getFootY(), null);
             }
         }
     }
@@ -874,7 +874,7 @@ class WeakHomunculusHead extends Entity {
         }
         if (this.cd.has("comingBack")) {
             var body2: en.mob.BootlegHomunculus = this.body;
-            var a: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body2.get_headX() - (this.cx + this.xr) * 24.0));
+            var a: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - this.getCenterY(), body2.get_headX() - this.getFootX()));
             this.dx += Math.cos(a) * 0.45;
             this.dy += Math.sin(a) * 0.45;
             var ang: Float = Math.atan2(this.dy, this.dx);
@@ -915,8 +915,8 @@ class WeakHomunculusHead extends Entity {
         }
         var inRange: Bool;
         if (this.cd.has("comingBack")) {
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = this.getFootX();
+            var centerY: Float = this.getCenterY();
             var headX: Float = this.body.get_headX();
             var headY: Float = this.body.get_headY();
             inRange = Math.sqrt((xPx - headX) * (xPx - headX) + (centerY - headY) * (centerY - headY)) <= 36.0;
@@ -1025,8 +1025,8 @@ class WeakHomunculusHead extends Entity {
                         } else {
                             var cx: Int = Std.int(((this : WeakHomunculusHead).cx + (this : WeakHomunculusHead).xr) * 24.0 / 24.0);
                             var centerCy: Int = Std.int((((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5) / 24.0);
-                            var targetCx: Int = Std.int((item3.cx + item3.xr) * 24.0 / 24.0);
-                            var targetCenterCy: Int = Std.int(((item3.cy + item3.yr) * 24.0 - item3.hei * 0.5) / 24.0);
+                            var targetCx: Int = Std.int(item3.getFootX() / 24.0);
+                            var targetCenterCy: Int = Std.int(item3.getCenterY() / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = cx;
                                 var tr0_var29: Int = centerCy;
@@ -1352,7 +1352,7 @@ class WeakHomunculusHead extends Entity {
                     var cx15: Float = item5.cx;
                     var xr7: Float = item5.xr;
                     var value15: Float = value14 - (cx15 + item5.xr) * 24.0;
-                    flag5 = (value15 < 0.0 ? -value15 : value15) > 48.0 || ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5 < item5.get_headY() - 36.0 - (this : WeakHomunculusHead).radius || (item5.cy + item5.yr) * 24.0 + 15.0 < ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5;
+                    flag5 = (value15 < 0.0 ? -value15 : value15) > 48.0 || ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5 < item5.get_headY() - 36.0 - (this : WeakHomunculusHead).radius || item5.getFootY() + 15.0 < ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5;
                 } else {
                     flag5 = false;
                 }
@@ -1372,7 +1372,7 @@ class WeakHomunculusHead extends Entity {
                     var cd3: tool.Cooldown = (this : WeakHomunculusHead).cd;
                     if ((this : WeakHomunculusHead).cd.fastCheck.exists(1166016512)) {
                         var body3: en.mob.BootlegHomunculus = (this : WeakHomunculusHead).body;
-                        var dir: Int = (item7 == null ? body3.dir : ((body3.cx + body3.xr) * 24.0 > (item7.cx + item7.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (item7 == null ? body3.dir : (body3.getFootX() > item7.getFootX() ? -1 : 1));
                         flag6 = dir == (this : WeakHomunculusHead).comeBackDir;
                     } else {
                         flag6 = false;

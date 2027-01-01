@@ -100,7 +100,7 @@ class CureMachine extends en.Interactive {
         if (this.spr != null) {
             value3 = this.spr.x;
         } else {
-            value3 = (this.cx + this.xr) * 24.0;
+            value3 = this.getFootX();
         }
         @:bypassAccessor hole.x = value3 + 85.0 - (this.wid >> 1);
         hole.posChanged = true;
@@ -108,7 +108,7 @@ class CureMachine extends en.Interactive {
         if (this.spr != null) {
             value4 = this.spr.y;
         } else {
-            value4 = (this.cy + this.yr) * 24.0;
+            value4 = this.getFootY();
         }
         @:bypassAccessor hole.y = value4 + 295.0 - this.hei;
         this._level.scroller.addChildAt(this.hole, Const.DP_ROOM_MAIN_BACK);
@@ -174,33 +174,33 @@ class CureMachine extends en.Interactive {
         super.cancelVelocities();
         super.fixedUpdate();
         var back: HSprite = this.back;
-        back.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        back.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        back.x = (this.spr != null ? this.spr.x : this.getFootX());
+        back.y = (this.spr != null ? this.spr.y : this.getFootY());
         var cellsContainer: h2d.Mask = this.cellsContainer;
-        cellsContainer.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 144.0 - (this.wid >> 1);
-        cellsContainer.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 34.0 - this.hei;
+        cellsContainer.x = (this.spr != null ? this.spr.x : this.getFootX()) + 144.0 - (this.wid >> 1);
+        cellsContainer.y = (this.spr != null ? this.spr.y : this.getFootY()) + 34.0 - this.hei;
         var potion: HSprite = this.potion;
-        potion.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 28.0 - (this.wid >> 1);
-        potion.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 435.0 - this.hei;
+        potion.x = (this.spr != null ? this.spr.x : this.getFootX()) + 28.0 - (this.wid >> 1);
+        potion.y = (this.spr != null ? this.spr.y : this.getFootY()) + 435.0 - this.hei;
         var smallTankFill: HSprite = this.smallTankFill;
-        smallTankFill.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 29.0 - (this.wid >> 1);
-        smallTankFill.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 367.0 - this.hei;
+        smallTankFill.x = (this.spr != null ? this.spr.x : this.getFootX()) + 29.0 - (this.wid >> 1);
+        smallTankFill.y = (this.spr != null ? this.spr.y : this.getFootY()) + 367.0 - this.hei;
         var frontSmallBlue: HSprite = this.frontSmallBlue;
-        frontSmallBlue.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        frontSmallBlue.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        frontSmallBlue.x = (this.spr != null ? this.spr.x : this.getFootX());
+        frontSmallBlue.y = (this.spr != null ? this.spr.y : this.getFootY());
         var frontBlue: HSprite = this.frontBlue;
-        frontBlue.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        frontBlue.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        frontBlue.x = (this.spr != null ? this.spr.x : this.getFootX());
+        frontBlue.y = (this.spr != null ? this.spr.y : this.getFootY());
         var hole: HSprite = this.hole;
-        hole.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 85.0 - (this.wid >> 1);
-        hole.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 295.0 - this.hei;
+        hole.x = (this.spr != null ? this.spr.x : this.getFootX()) + 85.0 - (this.wid >> 1);
+        hole.y = (this.spr != null ? this.spr.y : this.getFootY()) + 295.0 - this.hei;
         if (this.curGC != null && this.state == en.inter.CMState.EmptyBigTank && this.cells.length == 0) {
             this.curGC.cm.signal("endCellsTransfert");
         }
     }
 
     public function dropFall(): Void {
-        this._level.fx.collectorNeedleDrop((this.cx + this.xr) * 24.0 - 141.0, (this.cy + this.yr) * 24.0 - 58.0, (this.cy + this.yr) * 24.0 - 32.0);
+        this._level.fx.collectorNeedleDrop(this.getFootX() - 141.0, this.getFootY() - 58.0, this.getFootY() - 32.0);
     }
 
     public override function postUpdate(): Void {
@@ -234,12 +234,12 @@ class CureMachine extends en.Interactive {
         }
         if (this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank) {
             if (!this.cd.hasSetS("groundShockFxBig", 0.3, false)) {
-                this._level.fx.lightningBolt((this.cx + this.xr) * 24.0 + (-10.0 + Math.random() * 90.0), (this.cy + this.yr) * 24.0, super.get_headX() + (-10.0 + Math.random() * 90.0), super.get_headY() + 10.0, 10.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
+                this._level.fx.lightningBolt(this.getFootX() + (-10.0 + Math.random() * 90.0), this.getFootY(), super.get_headX() + (-10.0 + Math.random() * 90.0), super.get_headY() + 10.0, 10.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
             }
         }
         if (this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1) {
             if (!this.cd.hasSetS("groundShockFxSmall", 0.4, false)) {
-                this._level.fx.lightningBolt((this.cx + this.xr) * 24.0 + (-155.0 + Math.random() * 30.0), (this.cy + this.yr) * 24.0 - 90.0, (this.cx + this.xr) * 24.0 + (-155.0 + Math.random() * 30.0), (this.cy + this.yr) * 24.0 - 90.0 - 65.0 * (this.smallTankFill.scaleY / 61.0), 5.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
+                this._level.fx.lightningBolt(this.getFootX() + (-155.0 + Math.random() * 30.0), this.getFootY() - 90.0, this.getFootX() + (-155.0 + Math.random() * 30.0), this.getFootY() - 90.0 - 65.0 * (this.smallTankFill.scaleY / 61.0), 5.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
             }
         }
         if (this.state == en.inter.CMState.EmptyBigTank) {

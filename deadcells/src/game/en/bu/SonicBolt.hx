@@ -54,7 +54,7 @@ class SonicBolt extends en.Bullet {
 
     public override function playBlockSound(): Void {
         var lAudio: LevelAudio = this._level.lAudio;
-        lAudio.playEventAt(hxd.Res.sfx.env.magic_arrow_hit, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.env.magic_arrow_hit, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {
@@ -62,7 +62,7 @@ class SonicBolt extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.bulletHitWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+        this._level.fx.bulletHitWall(this.getFootX(), this.getCenterY(), this.color);
     }
 
     public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {

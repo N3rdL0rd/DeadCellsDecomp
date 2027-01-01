@@ -383,10 +383,10 @@ class TimedItem extends en.Interactive {
         if (hasColl) {
             flag3 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
         } else {
-            var byCx: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
-            var byCenterCy: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
-            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var byCx: Int = Std.int(by.getFootX() / 24.0);
+            var byCenterCy: Int = Std.int(by.getCenterY() / 24.0);
+            var cx: Int = Std.int(this.getFootX() / 24.0);
+            var centerCy: Int = Std.int(this.getCenterY() / 24.0);
             if (n != null) {
                 var n6: Int = byCx;
                 var n7: Int = byCenterCy;
@@ -768,7 +768,7 @@ class TimedItem extends en.Interactive {
     if (lp) {
         if (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring()) {
             this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
-            this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            this._level.fx.itemSold(this.getFootX(), this.getCenterY());
             var _createMoney: ((Int) -> Void) = (v) -> {
                 var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
                 e.allocateTo(by);

@@ -44,7 +44,7 @@ class WallFragment extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.hasSetF("tailFx", 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.wallFragmentTail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+            this._level.fx.wallFragmentTail(this.getFootX(), this.getCenterY(), this.color);
         }
         this.bulletRotation += this.dr * super.get_tmod();
     }
@@ -54,6 +54,6 @@ class WallFragment extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.wallFragmentExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 15.0, this.color);
+        this._level.fx.wallFragmentExplosion(this.getFootX(), this.getCenterY(), this.getCenterY() + 15.0, this.color);
     }
 }

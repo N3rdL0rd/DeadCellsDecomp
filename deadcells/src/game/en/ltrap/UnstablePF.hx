@@ -103,14 +103,14 @@ class UnstablePF extends en.LevelTrap {
         switch (enumIndex) {
             case 0:
                 this.spr.get_anim().play(this.tDown, null, null);
-                this._level.lAudio.playEventAt(hxd.Res.sfx.hero.step_trap, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.hero.step_trap, this.getFootX(), this.getCenterY(), null, null, null);
             case 1:
                 this._level.fx.breakGround(this.cx, this.cy, 1, 1);
                 this.visible = false;
-                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, this.getFootX(), this.getCenterY(), null, null, null);
             case 2:
                 this._level.fx.breakGround(this.cx, this.cy, 1, 1);
-                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.unstable_platform_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.unstable_platform_break, this.getFootX(), this.getCenterY(), null, null, null);
                 this._level.needReparsePlatforms(null);
         }
     }
@@ -126,7 +126,7 @@ class UnstablePF extends en.LevelTrap {
                 this.tw.createMs(this.sprOffsetY, 0.0, TType.TElasticEnd, 300.0);
                 this.tw.createMs(this.spr.alpha, 0>1.0, 200.0);
                 this.visible = true;
-                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crystal_trap_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crystal_trap_close, this.getFootX(), this.getCenterY(), null, null, null);
             case 2:
         }
     }

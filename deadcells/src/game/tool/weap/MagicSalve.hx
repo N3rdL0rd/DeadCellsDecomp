@@ -13,8 +13,7 @@ class MagicSalve extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner: en.Hero = this.owner;
-        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 15;
+        return this.owner.getFootX() + this.owner.dir * 15;
     }
 
     public override function get_shootY(): Float {
@@ -55,7 +54,7 @@ class MagicSalve extends tool.Weapon {
         var e: Entity = th.getBest();
         if (e != null) {
             var owner3: en.Hero = this.owner;
-            ang = e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0);
+            ang = e == null ? 0.0 : Math.atan2(e.getCenterY() - owner3.getCenterY(), e.getFootX() - owner3.getFootX());
         } else {
             ang = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.4, null);
         }

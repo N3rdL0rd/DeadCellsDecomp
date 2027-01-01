@@ -46,7 +46,7 @@ class PipeFall extends en.Deco {
         var color: Int = levelMap.biome.water;
         this.cont = new h2d.Object(null);
         var cont2: h2d.Object = this.cont;
-        cont2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        cont2.x = (this.spr != null ? this.spr.x : this.getFootX());
         cont2.y = this.waterSurfaceY - this.heiWater;
         var cont3: h2d.Object = this.cont;
         var scaleX: Float = 0.6 + Math.random() * 0.20000000000000007;
@@ -113,9 +113,9 @@ class PipeFall extends en.Deco {
         spr.y = this.cont.y + 31.0;
         this.water.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
         if (!this.cd.hasSetF("wfx", 0.15 * this.cd.baseFps, false)) {
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.35 + 0.0 * (this.widWater / 3.0), this.waterSurfaceY);
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.35 + this.widWater / 3.0, this.waterSurfaceY);
-            this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.35 + 2.0 * (this.widWater / 3.0), this.waterSurfaceY);
+            this._level.fx.waterSmallHit(this.getFootX() - this.widWater * 0.35 + 0.0 * (this.widWater / 3.0), this.waterSurfaceY);
+            this._level.fx.waterSmallHit(this.getFootX() - this.widWater * 0.35 + this.widWater / 3.0, this.waterSurfaceY);
+            this._level.fx.waterSmallHit(this.getFootX() - this.widWater * 0.35 + 2.0 * (this.widWater / 3.0), this.waterSurfaceY);
         }
     }
 

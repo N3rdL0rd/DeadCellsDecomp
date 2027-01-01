@@ -321,8 +321,8 @@ class Bullet extends Entity {
     }
 
     public function getCoveredDistSqr(): Float {
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = this.getFootX();
+        var centerY: Float = this.getCenterY();
         var ox2: Float = this.ox;
         var oy2: Float = this.oy;
         return (xPx - ox2) * (xPx - ox2) + (centerY - oy2) * (centerY - oy2);
@@ -556,9 +556,9 @@ class Bullet extends Entity {
             value3 -= 6.283185307179586;
         }
         if ((value3 < 0.0 ? -value3 : value3) <= 1.57) {
-            this._level.fx.bulletHit(this.cx * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, a, this.getTailColor(), this.hitLightIntensity * 0.5);
+            this._level.fx.bulletHit(this.cx * 24, this.getCenterY(), a, this.getTailColor(), this.hitLightIntensity * 0.5);
         } else {
-            this._level.fx.bulletHit((this.cx + 1) * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, a, this.getTailColor(), this.hitLightIntensity * 0.5);
+            this._level.fx.bulletHit((this.cx + 1) * 24, this.getCenterY(), a, this.getTailColor(), this.hitLightIntensity * 0.5);
         }
         this.onHitWall();
         this.onReachSomething();
@@ -831,17 +831,17 @@ if (t <= 0.0) {
 
     public function playHitSound(): Void {
         if (this.hitSound != null) {
-            this._level.lAudio.playEventAt(this.hitSound, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(this.hitSound, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
         } else {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
         }
     }
 
     public function playBlockSound(): Void {
         if (this.blockSound != null) {
-            this._level.lAudio.playEventAt(this.blockSound, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(this.blockSound, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
         } else {
-            this._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
         }
     }
 
@@ -881,7 +881,7 @@ if (t <= 0.0) {
             tool.atk.AttackUtils.hit(this.atk, e);
         }
         this.onBulletHit(e, this.atk);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getTailColor(), 96.0, this.hitLightIntensity, null, null);
+        FlashLight.create(this._level, this.getFootX(), this.getCenterY(), this.getTailColor(), 96.0, this.hitLightIntensity, null, null);
         if (this.atk != null && this.atk.hitResult == HitResult.Block) {
             this.block(true);
         } else {
@@ -1477,16 +1477,16 @@ if (t <= 0.0) {
     public function getElapsedDistCase(): Float {
         var ox2: Float = this.ox;
         var oy2: Float = this.oy;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = this.getFootX();
+        var yPx: Float = this.getFootY();
         return Math.sqrt((ox2 - xPx) * (ox2 - xPx) + (oy2 - yPx) * (oy2 - yPx)) / 24.0;
     }
 
     public function getElapsedDistRatio(): Float {
         var ox2: Float = this.ox;
         var oy2: Float = this.oy;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = this.getFootX();
+        var yPx: Float = this.getFootY();
         var distRatio: Float = Math.sqrt((ox2 - xPx) * (ox2 - xPx) + (oy2 - yPx) * (oy2 - yPx)) / this.maxDist;
         if (distRatio < 0.0) {
             return 0.0;
@@ -1514,7 +1514,7 @@ if (t <= 0.0) {
 
     public function vanish(): Void {
         if (this.tail != en.BulletTail.None) {
-            this._level.fx.bulletVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.atan2(this.dy, this.dx), this.getTailColor());
+            this._level.fx.bulletVanish(this.getFootX(), this.getCenterY(), Math.atan2(this.dy, this.dx), this.getTailColor());
         }
         if (this.hasAmmoToRetrieve()) {
             var e: en.loot.Ammo = this.createAmmoDrop();

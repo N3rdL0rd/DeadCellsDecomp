@@ -31,11 +31,11 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }
 
     public override function get_interactX(): Float {
-        return (this.cx + this.xr) * 24.0 + 408.0;
+        return this.getFootX() + 408.0;
     }
 
     public override function get_interactY(): Float {
-        return (this.cy + this.yr) * 24.0 + (cast -24) - 1.0;
+        return this.getFootY() + (cast -24) - 1.0;
     }
 
     public override function get_globalUiX(): Float {
@@ -51,30 +51,30 @@ class SlayTheSpireNeow extends en.inter.Npc {
         super.initSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBody", 0.0, 1.0, Const.DP_ROOM_MAIN, null, null, null);
         this.mouth = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleMouth");
         var mouth: HSprite = this.mouth;
-        mouth.x = (this.cx + this.xr) * 24.0 + 216.0;
-        mouth.y = (this.cy + this.yr) * 24.0 + (cast -24) - 1.0;
+        mouth.x = this.getFootX() + 216.0;
+        mouth.y = this.getFootY() + (cast -24) - 1.0;
         this.mouth.setCenterRatio(0.0, 1.0);
         (cast this.mouth.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.mouth, Const.DP_ROOM_MAIN);
         this.back = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBack");
         var back: HSprite = this.back;
-        back.x = (this.cx + this.xr) * 24.0;
-        back.y = (this.cy + this.yr) * 24.0 + (cast -264);
+        back.x = this.getFootX();
+        back.y = this.getFootY() + (cast -264);
         this.back.get_anim().registerStateAnim("whaleBack", 0, 0.05, () -> true);
         this.back.setCenterRatio(0.0, 1.0);
         (cast this.back.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_MAIN);
         var holeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeA");
-        holeA.x = (this.cx + this.xr) * 24.0 + 360.0;
-        holeA.y = (this.cy + this.yr) * 24.0 + -187.2;
+        holeA.x = this.getFootX() + 360.0;
+        holeA.y = this.getFootY() + -187.2;
         this.noses.push(holeA);
         var holeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeB");
-        holeB.x = (this.cx + this.xr) * 24.0 + 324.0;
-        holeB.y = (this.cy + this.yr) * 24.0 + (cast -216);
+        holeB.x = this.getFootX() + 324.0;
+        holeB.y = this.getFootY() + (cast -216);
         this.noses.push(holeB);
         var holeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeC");
-        holeC.x = (this.cx + this.xr) * 24.0 + 360.0;
-        holeC.y = (this.cy + this.yr) * 24.0 + -204.0;
+        holeC.x = this.getFootX() + 360.0;
+        holeC.y = this.getFootY() + -204.0;
         this.noses.push(holeC);
         for (n in this.noses) {
             n.setCenterRatio(0.0, 1.0);
@@ -83,16 +83,16 @@ class SlayTheSpireNeow extends en.inter.Npc {
         }
         this.breath();
         var eyeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeA");
-        eyeA.x = (this.cx + this.xr) * 24.0 + 264.0;
-        eyeA.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
+        eyeA.x = this.getFootX() + 264.0;
+        eyeA.y = this.getFootY() + (cast -48) - 1.0;
         this.eyes.push(eyeA);
         var eyeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeB");
-        eyeB.x = (this.cx + this.xr) * 24.0 + 288.0;
-        eyeB.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
+        eyeB.x = this.getFootX() + 288.0;
+        eyeB.y = this.getFootY() + (cast -48) - 1.0;
         this.eyes.push(eyeB);
         var eyeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeC");
-        eyeC.x = (this.cx + this.xr) * 24.0 + 336.0;
-        eyeC.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
+        eyeC.x = this.getFootX() + 336.0;
+        eyeC.y = this.getFootY() + (cast -48) - 1.0;
         this.eyes.push(eyeC);
         for (e in this.eyes) {
             e.setCenterRatio(0.0, 1.0);
@@ -134,10 +134,8 @@ class SlayTheSpireNeow extends en.inter.Npc {
     public override function checkCanGreet(): Void {
         var flag: Bool;
         if (!this._level.game.hasCinematic()) {
-            var gameHero: en.Hero = this._level.game.hero;
-            var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
-            var gameHero2: en.Hero = this._level.game.hero;
-            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            var gameHeroX: Float = this._level.game.hero.getFootX();
+            var gameHeroCenterY: Float = this._level.game.hero.getCenterY();
             var interactX: Float = this.get_interactX();
             var interactY: Float = this.get_interactY();
             flag = Math.sqrt((gameHeroX - interactX) * (gameHeroX - interactX) + (gameHeroCenterY - interactY) * (gameHeroCenterY - interactY)) <= this.greetDistance * 24;

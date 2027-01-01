@@ -79,7 +79,7 @@ class Duelist extends en.Mob {
         this.backDash.dynOnExecute = function(_arg: Float) {
         var fn: ((Float) -> Void);
         this.stopEverything();
-        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 2654423);
+        this._level.fx.chargeStarFree(this.getFootX(), this.getCenterY(), 0.5, 2654423);
         if (!this.moveBlocked()) {
             var dx: Float = -this.dir * cast(this.backDashInf.props.distance, Float) * 24.0;
             while (true) {
@@ -92,12 +92,12 @@ class Duelist extends en.Mob {
                 return;
             }
             this.cancelVelocities();
-            this.backDashX = (this.cx + this.xr) * 24.0;
+            this.backDashX = this.getFootX();
 
             this.tw.createS(this.backDashX, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float));
             this.disableRepellingForS(cast(this.backDashInf.props.duration, Float), true);
             this.setAffectS(5, cast(this.backDashInf.props.duration, Float));
-            this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + dx, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 2654423);
+            this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), this.getFootX() + dx, this.getCenterY(), 2654423);
             this.backDash.playReleaseSfx(null, null);
             var anim: AnimManager = this.spr.get_anim();
             var playDuration: Float = 30.0 * (cast(this.backDashInf.props.duration, Float) + this.backDashInf.lockAiAfter);
@@ -131,11 +131,11 @@ class Duelist extends en.Mob {
         if (this.aTarget == null || this.get_pf() == null) return false;
         {
             var aTarget2: Entity = this.aTarget;
-            var dirTo: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+            var dirTo: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1));
             var flag: Bool;
             if (!this.moveBlocked() && this.aTarget.get_pf() == this.get_pf()) {
                 var aTarget3: Entity = this.aTarget;
-                flag = this.aTarget.dir == (this == null ? aTarget3.dir : ((aTarget3.cx + aTarget3.xr : Float) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1));
+                flag = this.aTarget.dir == (this == null ? aTarget3.dir : ((aTarget3.cx + aTarget3.xr : Float) * 24.0 > this.getFootX() ? -1 : 1));
             } else {
                 flag = false;
             }
@@ -197,18 +197,18 @@ class Duelist extends en.Mob {
     };
         this.dashBehindAtk.dynOnExecute = function(value5: Float): Void {
             this.stopEverything();
-            this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 14123048);
+            this._level.fx.chargeStarFree(this.getFootX(), this.getCenterY(), 0.5, 14123048);
             if (!this.moveBlocked()) {
-                var startX: Float = (this.cx + this.xr) * 24.0;
-                var startY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var startX: Float = this.getFootX();
+                var startY: Float = this.getCenterY();
                 var aTarget2: Entity = this.aTarget;
-                var targetCX: Int = this.aTarget.cx + (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * distBehind;
+                var targetCX: Int = this.aTarget.cx + (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1)) * distBehind;
                 var targetCY: Int = this.get_pf().walkY;
                 var aTarget4: Entity = this.aTarget;
-                this.setPosCase(targetCX, targetCY, 0.5 + 0.4 * (aTarget4 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)), 1.0);
+                this.setPosCase(targetCX, targetCY, 0.5 + 0.4 * (aTarget4 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget4.getFootX() ? -1 : 1)), 1.0);
                 var aTarget3: Entity = this.aTarget;
-                this.dir = aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1);
-                this._level.fx.entityHorizontalTeleport(this, startX, startY, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14123048);
+                this.dir = aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1);
+                this._level.fx.entityHorizontalTeleport(this, startX, startY, this.getFootX(), this.getCenterY(), 14123048);
                 this.dashBehindAtk.playReleaseSfx(null, null);
                 var oldSkill: OldSkill = this.getOldSkill("thrust1");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -237,7 +237,7 @@ class Duelist extends en.Mob {
                     this.spr.get_anim().stopOnLastFrame();
                 }
                 atk.playReleaseSfx(null, null);
-                var p: HParticle = this._level.fx.playEnmAnim(fxs.get(value5), (this.cx + this.xr) * 24.0 + this.dir * cast(inf.props.x, Float), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
+                var p: HParticle = this._level.fx.playEnmAnim(fxs.get(value5), this.getFootX() + this.dir * cast(inf.props.x, Float), this.getCenterY() + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
                 if (this._infos == null) {
                     var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
@@ -365,7 +365,7 @@ class Duelist extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cd.has("dashing")) {
-            super.setPosPixel(this.backDashX, (this.cy + this.yr) * 24.0 - 1e-06);
+            super.setPosPixel(this.backDashX, this.getFootY() - 1e-06);
         } else {
             var flag: Bool;
             if (this._level != null && this.getLevelMap() != null) {
@@ -399,7 +399,7 @@ class Duelist extends en.Mob {
                 var aTarget3: Entity = this.aTarget;
                 var dir: Int;
                 dir = this.dir;
-                var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                 flag3 = dir == dir3;
             } else {
                 flag3 = false;

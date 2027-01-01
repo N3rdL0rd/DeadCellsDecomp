@@ -253,8 +253,7 @@ class AmazonManager extends Entity {
     public function initFireStartingPoint(): Void {
         if (!this.fireInitDone) {
             this.fireInitDone = true;
-            var hero: en.Hero = this.hero;
-            this.fireTargetY = (hero.cy + hero.yr) * 24.0 + 250.0;
+            this.fireTargetY = this.hero.getFootY() + 250.0;
         }
         this.amazonSurvival.removeAllAffects(27);
         this.amazonSurvival.removeAllAffects(25);
@@ -423,18 +422,18 @@ class AmazonManager extends Entity {
                             rpHit0Var17 = hitAreaFire3.x;
                         } else {
                             var rpHit0Relativeto2: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            rpHit0Var17 = rpHit0Relativeto2.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
                         var rpHit0Var22: Bool;
-                        if (rpHit0Var17 >= (hero6.cx + hero6.xr) * 24.0 - hero6.radius - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (rpHit0Var17 >= hero6.getFootX() - hero6.radius - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var rpHit0Var64: Float;
                             if (hitAreaFire3.relativeTo == null) {
                                 rpHit0Var64 = hitAreaFire3.x;
                             } else {
                                 var rpHit0Relativeto3: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                                rpHit0Var64 = rpHit0Relativeto3.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                             }
-                            rpHit0Var22 = rpHit0Var64 < (hero6.cx + hero6.xr) * 24.0 + hero6.radius + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            rpHit0Var22 = rpHit0Var64 < hero6.getFootX() + hero6.radius + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             rpHit0Var22 = false;
                         }
@@ -446,13 +445,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto4: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var95 = rpHit0Relativeto4.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
                                     var rpHit0Relativeto5: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var95 = rpHit0Relativeto5.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            rpHit0Var26 = rpHit0Var95 >= (hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5 - hero6.hei * 0.5 - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            rpHit0Var26 = rpHit0Var95 >= hero6.getCenterY() - hero6.hei * 0.5 - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             rpHit0Var26 = false;
                         }
@@ -463,13 +462,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto6: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var153 = rpHit0Relativeto6.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
                                     var rpHit0Relativeto7: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var153 = rpHit0Relativeto7.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            touch = rpHit0Var153 < (hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5 + hero6.hei * 0.5 + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            touch = rpHit0Var153 < hero6.getCenterY() + hero6.hei * 0.5 + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             touch = false;
                         }
@@ -479,18 +478,18 @@ class AmazonManager extends Entity {
                             rpHit0Var215 = hitAreaFire3.x;
                         } else {
                             var rpHit0Relativeto8: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            rpHit0Var215 = rpHit0Relativeto8.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
                         var rpHit0Var266: Bool;
-                        if (rpHit0Var215 >= (hero6.cx + hero6.xr) * 24.0 - hero6.radius - hitAreaFire3.widPx * 0.5) {
+                        if (rpHit0Var215 >= hero6.getFootX() - hero6.radius - hitAreaFire3.widPx * 0.5) {
                             var rpHit0Var241: Float;
                             if (hitAreaFire3.relativeTo == null) {
                                 rpHit0Var241 = hitAreaFire3.x;
                             } else {
                                 var rpHit0Relativeto9: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                                rpHit0Var241 = rpHit0Relativeto9.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                             }
-                            rpHit0Var266 = rpHit0Var241 < (hero6.cx + hero6.xr) * 24.0 + hero6.radius + hitAreaFire3.widPx * 0.5;
+                            rpHit0Var266 = rpHit0Var241 < hero6.getFootX() + hero6.radius + hitAreaFire3.widPx * 0.5;
                         } else {
                             rpHit0Var266 = false;
                         }
@@ -502,13 +501,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto10: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var268 = rpHit0Relativeto10.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
                                     var rpHit0Relativeto11: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var268 = rpHit0Relativeto11.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            rpHit0Var321 = rpHit0Var268 >= (hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5 - hero6.hei * 0.5 - hitAreaFire3.heiPx * 0.5;
+                            rpHit0Var321 = rpHit0Var268 >= hero6.getCenterY() - hero6.hei * 0.5 - hitAreaFire3.heiPx * 0.5;
                         } else {
                             rpHit0Var321 = false;
                         }
@@ -519,13 +518,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto12: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var323 = rpHit0Relativeto12.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
                                     var rpHit0Relativeto13: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var323 = rpHit0Relativeto13.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            touch = rpHit0Var323 < (hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5 + hero6.hei * 0.5 + hitAreaFire3.heiPx * 0.5;
+                            touch = rpHit0Var323 < hero6.getCenterY() + hero6.hei * 0.5 + hitAreaFire3.heiPx * 0.5;
                         } else {
                             touch = false;
                         }
@@ -537,7 +536,7 @@ class AmazonManager extends Entity {
                             rpHit0Var16 = hitAreaFire3.x;
                         } else {
                             var rpHit0Relativeto14: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            rpHit0Var16 = rpHit0Relativeto14.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
                         var rpHit0Var396: Float;
                         if (hitAreaFire3.relativeTo == null) {
@@ -545,14 +544,14 @@ class AmazonManager extends Entity {
                         } else {
                             if (hitAreaFire3.relativeTo.affects[0].length > 0) {
                                 var rpHit0Relativeto15: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                rpHit0Var396 = rpHit0Relativeto15.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                             } else {
                                 var rpHit0Relativeto16: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + hitAreaFire3.y;
+                                rpHit0Var396 = rpHit0Relativeto16.getCenterY() + hitAreaFire3.y;
                             }
                         }
-                        var rpHit0Var438: Float = (hero6.cx + hero6.xr) * 24.0;
-                        var rpHit0Var448: Float = (hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5;
+                        var rpHit0Var438: Float = hero6.getFootX();
+                        var rpHit0Var448: Float = hero6.getCenterY();
                         touch = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 + hero6.radius) * (hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 + hero6.radius);
                     } else {
                         var rpHit0Var476: Float;
@@ -560,18 +559,18 @@ class AmazonManager extends Entity {
                             rpHit0Var476 = hitAreaFire3.x;
                         } else {
                             var rpHit0Relativeto17: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            rpHit0Var476 = rpHit0Relativeto17.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
                         var rpHit0Var534: Bool;
-                        if ((hero6.cx + hero6.xr) * 24.0 >= rpHit0Var476 - hitAreaFire3.widPx * 0.5 - hero6.radius * 0.75) {
+                        if (hero6.getFootX() >= rpHit0Var476 - hitAreaFire3.widPx * 0.5 - hero6.radius * 0.75) {
                             var rpHit0Var506: Float;
                             if (hitAreaFire3.relativeTo == null) {
                                 rpHit0Var506 = hitAreaFire3.x;
                             } else {
                                 var rpHit0Relativeto18: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                                rpHit0Var506 = rpHit0Relativeto18.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                             }
-                            rpHit0Var534 = (hero6.cx + hero6.xr) * 24.0 < rpHit0Var506 + hitAreaFire3.widPx * 0.5 + hero6.radius * 0.75;
+                            rpHit0Var534 = hero6.getFootX() < rpHit0Var506 + hitAreaFire3.widPx * 0.5 + hero6.radius * 0.75;
                         } else {
                             rpHit0Var534 = false;
                         }
@@ -583,13 +582,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto19: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var537 = rpHit0Relativeto19.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
                                     var rpHit0Relativeto20: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var537 = rpHit0Relativeto20.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            rpHit0Var592 = (hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5 >= rpHit0Var537 - hitAreaFire3.heiPx * 0.5 - hero6.radius * 0.75;
+                            rpHit0Var592 = hero6.getCenterY() >= rpHit0Var537 - hitAreaFire3.heiPx * 0.5 - hero6.radius * 0.75;
                         } else {
                             rpHit0Var592 = false;
                         }
@@ -600,13 +599,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
                                     var rpHit0Relativeto21: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var595 = rpHit0Relativeto21.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
                                     var rpHit0Relativeto22: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + hitAreaFire3.y;
+                                    rpHit0Var595 = rpHit0Relativeto22.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            touch = (hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5 < rpHit0Var595 + hitAreaFire3.heiPx * 0.5 + hero6.radius * 0.75;
+                            touch = hero6.getCenterY() < rpHit0Var595 + hitAreaFire3.heiPx * 0.5 + hero6.radius * 0.75;
                         } else {
                             touch = false;
                         }
@@ -624,18 +623,18 @@ class AmazonManager extends Entity {
                             rpHit1Var17 = hitAreaFire2.x;
                         } else {
                             var rpHit1Relativeto2: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            rpHit1Var17 = rpHit1Relativeto2.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
                         var rpHit1Var22: Bool;
-                        if (rpHit1Var17 >= (hero7.cx + hero7.xr) * 24.0 - hero7.radius - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (rpHit1Var17 >= hero7.getFootX() - hero7.radius - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var rpHit1Var64: Float;
                             if (hitAreaFire2.relativeTo == null) {
                                 rpHit1Var64 = hitAreaFire2.x;
                             } else {
                                 var rpHit1Relativeto3: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                                rpHit1Var64 = rpHit1Relativeto3.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                             }
-                            rpHit1Var22 = rpHit1Var64 < (hero7.cx + hero7.xr) * 24.0 + hero7.radius + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            rpHit1Var22 = rpHit1Var64 < hero7.getFootX() + hero7.radius + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             rpHit1Var22 = false;
                         }
@@ -647,13 +646,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
                                     var rpHit1Relativeto4: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var95 = rpHit1Relativeto4.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
                                     var rpHit1Relativeto5: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var95 = rpHit1Relativeto5.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            rpHit1Var26 = rpHit1Var95 >= (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5 - hero7.hei * 0.5 - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            rpHit1Var26 = rpHit1Var95 >= hero7.getCenterY() - hero7.hei * 0.5 - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             rpHit1Var26 = false;
                         }
@@ -664,13 +663,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
                                     var rpHit1Relativeto6: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var153 = rpHit1Relativeto6.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
                                     var rpHit1Relativeto7: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var153 = rpHit1Relativeto7.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            flag5 = rpHit1Var153 < (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5 + hero7.hei * 0.5 + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag5 = rpHit1Var153 < hero7.getCenterY() + hero7.hei * 0.5 + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag5 = false;
                         }
@@ -680,18 +679,18 @@ class AmazonManager extends Entity {
                             rpHit1Var215 = hitAreaFire2.x;
                         } else {
                             var rpHit1Relativeto8: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            rpHit1Var215 = rpHit1Relativeto8.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
                         var rpHit1Var266: Bool;
-                        if (rpHit1Var215 >= (hero7.cx + hero7.xr) * 24.0 - hero7.radius - hitAreaFire2.widPx * 0.5) {
+                        if (rpHit1Var215 >= hero7.getFootX() - hero7.radius - hitAreaFire2.widPx * 0.5) {
                             var rpHit1Var241: Float;
                             if (hitAreaFire2.relativeTo == null) {
                                 rpHit1Var241 = hitAreaFire2.x;
                             } else {
                                 var rpHit1Relativeto9: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                                rpHit1Var241 = rpHit1Relativeto9.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                             }
-                            rpHit1Var266 = rpHit1Var241 < (hero7.cx + hero7.xr) * 24.0 + hero7.radius + hitAreaFire2.widPx * 0.5;
+                            rpHit1Var266 = rpHit1Var241 < hero7.getFootX() + hero7.radius + hitAreaFire2.widPx * 0.5;
                         } else {
                             rpHit1Var266 = false;
                         }
@@ -703,13 +702,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
                                     var rpHit1Relativeto10: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var268 = rpHit1Relativeto10.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
                                     var rpHit1Relativeto11: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var268 = rpHit1Relativeto11.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            rpHit1Var321 = rpHit1Var268 >= (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5 - hero7.hei * 0.5 - hitAreaFire2.heiPx * 0.5;
+                            rpHit1Var321 = rpHit1Var268 >= hero7.getCenterY() - hero7.hei * 0.5 - hitAreaFire2.heiPx * 0.5;
                         } else {
                             rpHit1Var321 = false;
                         }
@@ -720,13 +719,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
                                     var rpHit1Relativeto12: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var323 = rpHit1Relativeto12.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
                                     var rpHit1Relativeto13: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var323 = rpHit1Relativeto13.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            flag5 = rpHit1Var323 < (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5 + hero7.hei * 0.5 + hitAreaFire2.heiPx * 0.5;
+                            flag5 = rpHit1Var323 < hero7.getCenterY() + hero7.hei * 0.5 + hitAreaFire2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -738,7 +737,7 @@ class AmazonManager extends Entity {
                             rpHit1Var16 = hitAreaFire2.x;
                         } else {
                             var rpHit1Relativeto14: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            rpHit1Var16 = rpHit1Relativeto14.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
                         var rpHit1Var396: Float;
                         if (hitAreaFire2.relativeTo == null) {
@@ -746,14 +745,14 @@ class AmazonManager extends Entity {
                         } else {
                             if (hitAreaFire2.relativeTo.affects[0].length > 0) {
                                 var rpHit1Relativeto15: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                rpHit1Var396 = rpHit1Relativeto15.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                             } else {
                                 var rpHit1Relativeto16: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + hitAreaFire2.y;
+                                rpHit1Var396 = rpHit1Relativeto16.getCenterY() + hitAreaFire2.y;
                             }
                         }
-                        var rpHit1Var438: Float = (hero7.cx + hero7.xr) * 24.0;
-                        var rpHit1Var448: Float = (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5;
+                        var rpHit1Var438: Float = hero7.getFootX();
+                        var rpHit1Var448: Float = hero7.getCenterY();
                         flag5 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 + hero7.radius) * (hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 + hero7.radius);
                     } else {
                         var rpHit1Var476: Float;
@@ -761,18 +760,18 @@ class AmazonManager extends Entity {
                             rpHit1Var476 = hitAreaFire2.x;
                         } else {
                             var rpHit1Relativeto17: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            rpHit1Var476 = rpHit1Relativeto17.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
                         var rpHit1Var534: Bool;
-                        if ((hero7.cx + hero7.xr) * 24.0 >= rpHit1Var476 - hitAreaFire2.widPx * 0.5 - hero7.radius * 0.75) {
+                        if (hero7.getFootX() >= rpHit1Var476 - hitAreaFire2.widPx * 0.5 - hero7.radius * 0.75) {
                             var rpHit1Var506: Float;
                             if (hitAreaFire2.relativeTo == null) {
                                 rpHit1Var506 = hitAreaFire2.x;
                             } else {
                                 var rpHit1Relativeto18: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                                rpHit1Var506 = rpHit1Relativeto18.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                             }
-                            rpHit1Var534 = (hero7.cx + hero7.xr) * 24.0 < rpHit1Var506 + hitAreaFire2.widPx * 0.5 + hero7.radius * 0.75;
+                            rpHit1Var534 = hero7.getFootX() < rpHit1Var506 + hitAreaFire2.widPx * 0.5 + hero7.radius * 0.75;
                         } else {
                             rpHit1Var534 = false;
                         }
@@ -784,13 +783,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
                                     var rpHit1Relativeto19: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var537 = rpHit1Relativeto19.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
                                     var rpHit1Relativeto20: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var537 = rpHit1Relativeto20.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            rpHit1Var592 = (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5 >= rpHit1Var537 - hitAreaFire2.heiPx * 0.5 - hero7.radius * 0.75;
+                            rpHit1Var592 = hero7.getCenterY() >= rpHit1Var537 - hitAreaFire2.heiPx * 0.5 - hero7.radius * 0.75;
                         } else {
                             rpHit1Var592 = false;
                         }
@@ -801,13 +800,13 @@ class AmazonManager extends Entity {
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
                                     var rpHit1Relativeto21: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var595 = rpHit1Relativeto21.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
                                     var rpHit1Relativeto22: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + hitAreaFire2.y;
+                                    rpHit1Var595 = rpHit1Relativeto22.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            flag5 = (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5 < rpHit1Var595 + hitAreaFire2.heiPx * 0.5 + hero7.radius * 0.75;
+                            flag5 = hero7.getCenterY() < rpHit1Var595 + hitAreaFire2.heiPx * 0.5 + hero7.radius * 0.75;
                         } else {
                             flag5 = false;
                         }
@@ -825,8 +824,7 @@ class AmazonManager extends Entity {
                     flag4 = false;
                 }
                 if (!flag4) {
-                    var hero8: en.Hero = this.hero;
-                    var heroDiffWithFlames: Float = (hero8.cy + hero8.yr) * 24.0 - this.fireTargetY;
+                    var heroDiffWithFlames: Float = this.hero.getFootY() - this.fireTargetY;
                     var value3: Float = (heroDiffWithFlames - this.fireHitMinDamageDist * 24.0) / (this.fireHitMaxDamageDist * 24.0 - this.fireHitMinDamageDist * 24.0);
                     var distanceCoeff: Float = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
                     var value4: Float = Const.rollRange([5.0]);
@@ -843,8 +841,7 @@ class AmazonManager extends Entity {
             this.currentFireSpeed = 0.0;
             if (this.fireScroll && this.currentHeroRoom != null && !this.get_allAmazonsDefeated()) {
                 if (!this.playerQuitedLastBossFight && this.currentHeroRoom.rType != "Boss") {
-                    var gameHero: en.Hero = this._level.game.hero;
-                    flag4 = (gameHero.cy + gameHero.yr) * 24.0 < this.heroYOnBossRoomStart;
+                    flag4 = this._level.game.hero.getFootY() < this.heroYOnBossRoomStart;
                 } else {
                     flag4 = false;
                 }
@@ -860,8 +857,7 @@ class AmazonManager extends Entity {
                         var minFireSpeedDistance = 120;
                         var maxFireSpeedDistance = 288;
                         var slowScrollMultiplier = 0.5;
-                        var hero9 = this.hero;
-                        var distWithFire = this.fireTargetY - ((hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5);
+                        var distWithFire = this.fireTargetY - this.hero.getCenterY();
                         var targetSpeedCoefficient = (distWithFire - minFireSpeedDistance) / (maxFireSpeedDistance - minFireSpeedDistance);
                         if (targetSpeedCoefficient < 0.0) {
                             targetSpeedCoefficient = 0.0;
@@ -1108,8 +1104,7 @@ class AmazonManager extends Entity {
             this.amazonBrutal.resetFledDuringChase();
         }
         this.playerQuitedLastBossFight = false;
-        var gameHero: en.Hero = this._level.game.hero;
-        this.heroYOnBossRoomStart = (gameHero.cy + gameHero.yr) * 24.0;
+        this.heroYOnBossRoomStart = this._level.game.hero.getFootY();
     }
 
     public function brutalDashAttackManagement(): Void {
@@ -1372,9 +1367,7 @@ class AmazonManager extends Entity {
                 var c: Int = 17663;
                 this._level.game.hero.setHeadMode(tool.HeadMode.Electric(c, c), 3.0, null);
                 this._level.fx.flashMask(c);
-                var gameHero9: en.Hero = this._level.game.hero;
-                var gameHero4: en.Hero = this._level.game.hero;
-                FlashLight.create(this._level, (gameHero9.cx + gameHero9.xr) * 24.0, (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5, c, 192.0, cast 2, cast 2, null);
+                FlashLight.create(this._level, this._level.game.hero.getFootX(), this._level.game.hero.getCenterY(), c, 192.0, cast 2, cast 2, null);
                 this._level.fx.heroHeadPopFinal(this._level.game.hero, c, null, null);
                 this._level.viewport.shakeS(0.2, 0.8, 1.0);
                 this._level.lAudio.playEvent(hxd.Res.sfx.inter.portal_use1, null, null, null);

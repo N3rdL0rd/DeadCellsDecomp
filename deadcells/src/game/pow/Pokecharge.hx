@@ -379,7 +379,7 @@ class Pokecharge extends Power {
             }
             var owner2: en.Hero = (cast this.owner : en.Hero);
                         owner2.lockControlsS(this.cd.getF("duration") / this.cd.baseFps + 0.06);
-            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_extractor, (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
+            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_extractor, owner.getFootX(), owner.getCenterY(), 0.8, null, null);
         }
     }
 
@@ -517,10 +517,8 @@ class Pokecharge extends Power {
         if (flag3) {
             var shootX: Float = this.owner.get_shootX();
             var shootY: Float = this.owner.get_shootY();
-            var target8: en.Mob = this.target;
-            var targetX: Float = (target8.cx + target8.xr) * 24.0;
-            var target2: en.Mob = this.target;
-            var targetCenterY: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
+            var targetX: Float = this.target.getFootX();
+            var targetCenterY: Float = this.target.getCenterY();
             var d: Float = Math.sqrt((shootX - targetX) * (shootX - targetX) + (shootY - targetCenterY) * (shootY - targetCenterY));
             if (this.isTooFar()) {
                 var itemData: Data.Item;
@@ -537,16 +535,14 @@ class Pokecharge extends Power {
                     d -= 36.0;
                 }
             }
-            var target3: en.Mob = this.target;
-            var dy: Float = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5 - this.owner.get_shootY();
-            var target4: en.Mob = this.target;
-            var a: Float = Math.atan2(dy, (target4.cx + target4.xr) * 24.0 - this.owner.get_shootX());
+            var dy: Float = this.target.getCenterY() - this.owner.get_shootY();
+            var a: Float = Math.atan2(dy, this.target.getFootX() - this.owner.get_shootX());
             var c: Int = (this.ok ? 8443688 : 14182761);
             this.owner._level.fx.lightningBolt(this.owner.get_shootX(), this.owner.get_shootY(), this.owner.get_shootX() + Math.cos(a) * d, this.owner.get_shootY() + Math.sin(a) * d, Math.random() * 3.0 * (Std.random(2) * 2 - 1), c, c, 0.8, true, false);
             if (this.ok) {
                 var target5: en.Mob = this.target;
                 var target6: en.Mob = this.target;
-                this.owner._level.fx.pokeCharge((target5.spr != null ? target5.spr.x : (target5.cx + target5.xr) * 24.0), (target6.spr != null ? target6.spr.y : (target6.cy + target6.yr) * 24.0) - this.target.hei * 0.5, 48.0, 1.0 - this.cd.getRatio("duration"), 9684253, 14784512);
+                this.owner._level.fx.pokeCharge((target5.spr != null ? target5.spr.x : target5.getFootX()), (target6.spr != null ? target6.spr.y : target6.getFootY()) - this.target.hei * 0.5, 48.0, 1.0 - this.cd.getRatio("duration"), 9684253, 14784512);
             }
         }
     }

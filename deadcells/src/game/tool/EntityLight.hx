@@ -63,8 +63,8 @@ class EntityLight {
             this.l.shader.intensity = this.intensity;
         }
         var l2: PointLight = this.l;
-        l2.x = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
-        l2.y = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0) - e.hei * 0.5;
+        l2.x = (e.spr != null ? e.spr.x : e.getFootX());
+        l2.y = (e.spr != null ? e.spr.y : e.getFootY()) - e.hei * 0.5;
         this.level.scroller.addChildAt(this.l, Const.DP_ROOM_MAIN_FX);
         this.level.entityLights.push(this);
         e.registerLight(this);
@@ -119,7 +119,7 @@ class EntityLight {
         if (e4.spr != null) {
             value = e4.spr.x;
         } else {
-            value = (e4.cx + e4.xr) * 24.0;
+            value = e4.getFootX();
         }
         var tx: Float = value + this.offX;
         var e2: Entity = this.e;
@@ -127,7 +127,7 @@ class EntityLight {
         if (e2.spr != null) {
             value2 = e2.spr.y;
         } else {
-            value2 = (e2.cy + e2.yr) * 24.0;
+            value2 = e2.getFootY();
         }
         var ty: Float = value2 - this.e.hei * 0.5 + this.offY;
         var oldAng: Float = Math.atan2(ty - this.l.y, tx - this.l.x);

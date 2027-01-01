@@ -33,7 +33,7 @@ class BossCell extends en.Loot {
         this.frict = 0.92 + Math.random() * 0.039999999999999925;
         this.needSightToMagnet = true;
         var gameHero: en.Hero = this._level.game.hero;
-        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
         this.dx = -dir * 0.2;
         this.dy = -0.4;
         super.lockFor(99999.0);
@@ -92,9 +92,9 @@ class BossCell extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cRoot: h2d.Layers = this.c.root;
-        cRoot.x = (this.cx + this.xr) * 24.0;
+        cRoot.x = this.getFootX();
         var cRoot2: h2d.Layers = this.c.root;
-        var y: Float = (this.cy + this.yr) * 24.0 - 16.0 + 3.0 * Math.cos(pr.Game.ME.ftime * 0.03);
+        var y: Float = this.getFootY() - 16.0 + 3.0 * Math.cos(pr.Game.ME.ftime * 0.03);
         cRoot2.y = y;
         this.c.root.set_visible(this.visible);
         var cRoot3: h2d.Layers = this.c.root;

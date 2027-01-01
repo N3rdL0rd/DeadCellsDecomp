@@ -389,8 +389,8 @@ class WiggleWhip extends tool.Weapon {
         if (!flag) {
             return false;
         }
-        var diffX: Float = chainX - (e.cx + e.xr) * 24.0;
-        var diffY: Float = chainY - ((e.cy + e.yr) * 24.0 - e.hei * 0.5);
+        var diffX: Float = chainX - e.getFootX();
+        var diffY: Float = chainY - e.getCenterY();
         var dist: Float = Math.sqrt(diffX * diffX + diffY * diffY);
         if (chainRadius + e.radius >= dist) {
             return true;

@@ -252,9 +252,7 @@ class Trident extends tool.Weapon {
             flag = false;
         }
         if (flag) {
-            var owner4: en.Hero = this.owner;
-            var owner2: en.Hero = this.owner;
-            var p: HParticle = this.owner._level.fx.playAnimOld("fxAirDash", (owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 + 15.0, 1, 0.5, cast 1, true);
+            var p: HParticle = this.owner._level.fx.playAnimOld("fxAirDash", this.owner.getFootX(), this.owner.getFootY() + 15.0, 1, 0.5, cast 1, true);
             p.a = 0.4;
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
@@ -280,18 +278,18 @@ class Trident extends tool.Weapon {
                             value = area.x;
                         } else {
                             var relativeTo2: Entity = area.relativeTo;
-                            value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value = relativeTo2.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value >= (stabbedEntity.cx + stabbedEntity.xr) * 24.0 - stabbedEntity.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= stabbedEntity.getFootX() - stabbedEntity.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
                                 var relativeTo3: Entity = area.relativeTo;
-                                value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value2 = relativeTo3.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag4 = value2 < (stabbedEntity.cx + stabbedEntity.xr) * 24.0 + stabbedEntity.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag4 = value2 < stabbedEntity.getFootX() + stabbedEntity.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag4 = false;
                         }
@@ -303,13 +301,13 @@ class Trident extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo4: Entity = area.relativeTo;
-                                    value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value3 = relativeTo4.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo5: Entity = area.relativeTo;
-                                    value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
+                                    value3 = relativeTo5.getCenterY() + area.y;
                                 }
                             }
-                            flag5 = value3 >= (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5 - stabbedEntity.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag5 = value3 >= stabbedEntity.getCenterY() - stabbedEntity.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag5 = false;
                         }
@@ -320,13 +318,13 @@ class Trident extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo6: Entity = area.relativeTo;
-                                    value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value4 = relativeTo6.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo7: Entity = area.relativeTo;
-                                    value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
+                                    value4 = relativeTo7.getCenterY() + area.y;
                                 }
                             }
-                            flag3 = value4 < (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5 + stabbedEntity.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value4 < stabbedEntity.getCenterY() + stabbedEntity.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -336,18 +334,18 @@ class Trident extends tool.Weapon {
                             value5 = area.x;
                         } else {
                             var relativeTo8: Entity = area.relativeTo;
-                            value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value5 = relativeTo8.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if (value5 >= (stabbedEntity.cx + stabbedEntity.xr) * 24.0 - stabbedEntity.radius - area.widPx * 0.5) {
+                        if (value5 >= stabbedEntity.getFootX() - stabbedEntity.radius - area.widPx * 0.5) {
                             var value6: Float;
                             if (area.relativeTo == null) {
                                 value6 = area.x;
                             } else {
                                 var relativeTo9: Entity = area.relativeTo;
-                                value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value6 = relativeTo9.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag6 = value6 < (stabbedEntity.cx + stabbedEntity.xr) * 24.0 + stabbedEntity.radius + area.widPx * 0.5;
+                            flag6 = value6 < stabbedEntity.getFootX() + stabbedEntity.radius + area.widPx * 0.5;
                         } else {
                             flag6 = false;
                         }
@@ -359,13 +357,13 @@ class Trident extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo10: Entity = area.relativeTo;
-                                    value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value7 = relativeTo10.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo11: Entity = area.relativeTo;
-                                    value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
+                                    value7 = relativeTo11.getCenterY() + area.y;
                                 }
                             }
-                            flag7 = value7 >= (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5 - stabbedEntity.hei * 0.5 - area.heiPx * 0.5;
+                            flag7 = value7 >= stabbedEntity.getCenterY() - stabbedEntity.hei * 0.5 - area.heiPx * 0.5;
                         } else {
                             flag7 = false;
                         }
@@ -376,13 +374,13 @@ class Trident extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo12: Entity = area.relativeTo;
-                                    value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value8 = relativeTo12.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo13: Entity = area.relativeTo;
-                                    value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
+                                    value8 = relativeTo13.getCenterY() + area.y;
                                 }
                             }
-                            flag3 = value8 < (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5 + stabbedEntity.hei * 0.5 + area.heiPx * 0.5;
+                            flag3 = value8 < stabbedEntity.getCenterY() + stabbedEntity.hei * 0.5 + area.heiPx * 0.5;
                         } else {
                             flag3 = false;
                         }
@@ -394,7 +392,7 @@ class Trident extends tool.Weapon {
                             value9 = area.x;
                         } else {
                             var relativeTo14: Entity = area.relativeTo;
-                            value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value9 = relativeTo14.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
                         if (area.relativeTo == null) {
@@ -402,14 +400,14 @@ class Trident extends tool.Weapon {
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
                                 var relativeTo15: Entity = area.relativeTo;
-                                value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                value10 = relativeTo15.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
                                 var relativeTo16: Entity = area.relativeTo;
-                                value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
+                                value10 = relativeTo16.getCenterY() + area.y;
                             }
                         }
-                        var stabbedEntityX: Float = (stabbedEntity.cx + stabbedEntity.xr) * 24.0;
-                        var stabbedEntityCenterY: Float = (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5;
+                        var stabbedEntityX: Float = stabbedEntity.getFootX();
+                        var stabbedEntityCenterY: Float = stabbedEntity.getCenterY();
                         flag3 = (value9 - stabbedEntityX) * (value9 - stabbedEntityX) + (value10 - stabbedEntityCenterY) * (value10 - stabbedEntityCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity.radius);
                     } else {
                         var value13: Float;
@@ -417,18 +415,18 @@ class Trident extends tool.Weapon {
                             value13 = area.x;
                         } else {
                             var relativeTo17: Entity = area.relativeTo;
-                            value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                            value13 = relativeTo17.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag8: Bool;
-                        if ((stabbedEntity.cx + stabbedEntity.xr) * 24.0 >= value13 - area.widPx * 0.5 - stabbedEntity.radius * 0.75) {
+                        if (stabbedEntity.getFootX() >= value13 - area.widPx * 0.5 - stabbedEntity.radius * 0.75) {
                             var value14: Float;
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
                                 var relativeTo18: Entity = area.relativeTo;
-                                value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value14 = relativeTo18.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            flag8 = (stabbedEntity.cx + stabbedEntity.xr) * 24.0 < value14 + area.widPx * 0.5 + stabbedEntity.radius * 0.75;
+                            flag8 = stabbedEntity.getFootX() < value14 + area.widPx * 0.5 + stabbedEntity.radius * 0.75;
                         } else {
                             flag8 = false;
                         }
@@ -440,13 +438,13 @@ class Trident extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo19: Entity = area.relativeTo;
-                                    value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value15 = relativeTo19.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo20: Entity = area.relativeTo;
-                                    value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
+                                    value15 = relativeTo20.getCenterY() + area.y;
                                 }
                             }
-                            flag9 = (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5 >= value15 - area.heiPx * 0.5 - stabbedEntity.radius * 0.75;
+                            flag9 = stabbedEntity.getCenterY() >= value15 - area.heiPx * 0.5 - stabbedEntity.radius * 0.75;
                         } else {
                             flag9 = false;
                         }
@@ -457,13 +455,13 @@ class Trident extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo21: Entity = area.relativeTo;
-                                    value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value16 = relativeTo21.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo22: Entity = area.relativeTo;
-                                    value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
+                                    value16 = relativeTo22.getCenterY() + area.y;
                                 }
                             }
-                            flag3 = (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5 < value16 + area.heiPx * 0.5 + stabbedEntity.radius * 0.75;
+                            flag3 = stabbedEntity.getCenterY() < value16 + area.heiPx * 0.5 + stabbedEntity.radius * 0.75;
                         } else {
                             flag3 = false;
                         }

@@ -49,9 +49,9 @@ class CannonBullet extends en.Bullet {
     }
 
     public function explode(bomb: Entity, a: tool.atk.AttackData): Void {
-        this._level.fx.deflagration((bomb.cx + bomb.xr) * 24.0, (bomb.cy + bomb.yr) * 24.0 - bomb.hei * 0.5, 24.0 * cast(this.weaponProps.distance, Float), 16701503, 9717936);
+        this._level.fx.deflagration(bomb.getFootX(), bomb.getCenterY(), 24.0 * cast(this.weaponProps.distance, Float), 16701503, 9717936);
         this._level.viewport.shakeS(0.6, 0.2, 0.5);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.explosive_crossbow_hit, (bomb.cx + bomb.xr) * 24.0, (bomb.cy + bomb.yr) * 24.0 - bomb.hei * 0.5, 0.5, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.explosive_crossbow_hit, bomb.getFootX(), bomb.getCenterY(), 0.5, null, null);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -94,7 +94,7 @@ class CannonBullet extends en.Bullet {
                 a.carrier = bomb;
                 a.overrideBaseDamage(this.weaponProps.dps2);
                 tool.atk.AttackUtils.hit(a, e2);
-                e2.bump((e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.weaponProps.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.weaponProps.bump, Float), null);
+                e2.bump((e2 == null ? this.dir : (e2.getFootX() < this.getFootX() ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.weaponProps.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.weaponProps.bump, Float), null);
                 if (a.isSuccess()) {
                     e2.setAffectS(8, cast(this.weaponProps.duration, Float) * e2.getDiminishingFactor(14, 1, 3, null));
                 }

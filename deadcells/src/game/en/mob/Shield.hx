@@ -149,7 +149,7 @@ class Shield extends en.Mob {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd.hasSetS("blockedFx", 0.2, false)) {
-                this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
+                this._level.fx.hitLines(this.getFootX(), this.getCenterY(), this.dir, 16777215, null);
             }
             if (!a.hasTag(18) && (a.source == null || !Std.is(a.source, en.Hero) || a.carrier != null || a.hasTag(14) || a.hasTag(29)) || a.hasTag(22)) {
                 if (!this.elite) {
@@ -193,7 +193,7 @@ class Shield extends en.Mob {
                             var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
-                        if (distSq <= 4.0 && (this.dir == 1 && (this.cx + this.xr) * 24.0 + this.dir * 5 < (e.cx + e.xr) * 24.0 || this.dir == -1 && (e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 + this.dir * 5)) {
+                        if (distSq <= 4.0 && (this.dir == 1 && this.getFootX() + this.dir * 5 < e.getFootX() || this.dir == -1 && e.getFootX() < this.getFootX() + this.dir * 5)) {
                             var atk: tool.atk.AttackData;
                             atk = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("dash").power, null);
                             tool.atk.AttackUtils.hit(atk, e);
@@ -266,7 +266,7 @@ class Shield extends en.Mob {
                     } else {
                         var minDist: Int = 3;
                         var aTarget3: Entity = this.aTarget;
-                        var dir: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                        var dir: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -286,7 +286,7 @@ class Shield extends en.Mob {
                         if (d < minDist && !this.cd.hasSetF("backDash", 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
                             var mvWalk: tool.mv.MobWalk = super.get_mvWalk();
                             var aTarget2: Entity = this.aTarget;
-                            mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * (minDist - d), 0.2, 0.8, false);
+                            mvWalk.hJump(-(aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
                                 var move: tool.AutoMove;
@@ -297,7 +297,7 @@ class Shield extends en.Mob {
                                 if (minDist2 == null) {
                                     minDist2 = 0;
                                 }
-                                move.goto(((aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) == -1 ? pf2.left + cast(minDist2, Int) : pf2.left + pf2.wid - 1 - cast(minDist2, Int)), super.get_pf().walkY);
+                                move.goto(((aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1)) == -1 ? pf2.left + cast(minDist2, Int) : pf2.left + pf2.wid - 1 - cast(minDist2, Int)), super.get_pf().walkY);
                             }
                         }
                     }

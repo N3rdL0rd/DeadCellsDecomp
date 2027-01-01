@@ -103,7 +103,7 @@ class TrainingKnight extends en.inter.Npc {
                 this.h.lookAt(this);
                 this._level.viewport.track(this, null);
                 400;
-                gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
+                gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.say(Lang.t._("Pick which monsters you want to fight and press the button. || TutoKnight Training room tuto"), null, null, null);
@@ -126,7 +126,7 @@ class TrainingKnight extends en.inter.Npc {
                 this.h.lookAt(this);
                 this._level.viewport.track(this, null);
                 400;
-                gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
+                gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
                 end;
                 100;
                 this.say(Lang.t._("In case you forgot how my training room works... || TutoKnight training room speech repeat"), null, null, null);
@@ -155,7 +155,7 @@ class TrainingKnight extends en.inter.Npc {
                     h.lookAt(this);
                     this._level.viewport.track(this, null);
                     400;
-                    gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
+                    gc.heroWalkUntil(h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
                     end;
                     100;
                     this.say(Lang.t._("Hello there! Welcome to the Combat Room! || Ghost training room tuto first time"), null, null, null);
@@ -186,7 +186,7 @@ class TrainingKnight extends en.inter.Npc {
                         h.lookAt(this);
                         this._level.viewport.track(this, null);
                         400;
-                        gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
+                        gc.heroWalkUntil(h, this.getFootX() + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
                         end;
                         100;
                         this.say(Lang.t._("Oh hi there. I'm not dead anymore! || TutoKnight training room tuto first time"), null, null, null);
@@ -241,7 +241,7 @@ class TrainingKnight extends en.inter.Npc {
         var h: en.Hero = this._level.game.hero;
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
-            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             var tooFar: Bool;
             if (dir != this.dir) {
                 var dx: Float = this._level.game.hero.cx - this.cx;

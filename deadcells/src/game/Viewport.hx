@@ -553,20 +553,16 @@ class Viewport extends Process implements hxbit.Serializable {
         if (this.tracked != null && !ui.Console.ME.flags.exists(ui.Console.VP)) {
             var tx: Float;
             if(this.tracked.spr==null||this.tracked.spr.x==0.0){
-                var tracked3: Entity = this.tracked;
-                tx = (tracked3.cx + tracked3.xr) * 24.0;
+                tx = this.tracked.getFootX();
             } else {
                 tx = this.tracked.spr.x;
             }
             this.tx = tx;
             var ty: Float;
             if(this.tracked.spr==null||this.tracked.spr.y==0.0){
-                var tracked4: Entity = this.tracked;
-                ty = (tracked4.cy + tracked4.yr) * 24.0 - tracked4.hei * 0.5;
+                ty = this.tracked.getCenterY();
             } else {
-                var tracked5: Entity = this.tracked;
-                var tracked2: Entity = this.tracked;
-                ty = this.tracked.spr.y + ((tracked5.cy + tracked5.yr) * 24.0 - tracked5.hei * 0.5 - (tracked2.cy + tracked2.yr) * 24.0);
+                ty = this.tracked.spr.y + (this.tracked.getCenterY() - this.tracked.getFootY());
             }
             this.ty = ty;
             var targetDampRate: Float = 8.0 * Main.ME.options.playerCameraSpeed;
@@ -1236,8 +1232,8 @@ class Viewport extends Process implements hxbit.Serializable {
                 if (targetEntity != null) {
                     var x2: Float = combat3.x;
                     var y2: Float = combat3.y;
-                    var targetEntityX: Float = (targetEntity.cx + targetEntity.xr) * 24.0;
-                    var targetEntityCenterY: Float = (targetEntity.cy + targetEntity.yr) * 24.0 - targetEntity.hei * 0.5;
+                    var targetEntityX: Float = targetEntity.getFootX();
+                    var targetEntityCenterY: Float = targetEntity.getCenterY();
                     distSq = (targetEntityX - x2) * (targetEntityX - x2) + (targetEntityCenterY - y2) * (targetEntityCenterY - y2);
                 } else {
                     var x3: Float = combat3.x;

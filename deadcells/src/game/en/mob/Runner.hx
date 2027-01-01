@@ -256,9 +256,9 @@ class Runner extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", this.getFootX(), this.getFootY(), this.dir, cast 1, atk.getCastSpeed(), null);
         this.delayer.addS(null, () -> {
-        this._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, 0.66 * atk.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", this.getFootX(), this.getFootY(), this.dir, cast 1, 0.66 * atk.getCastSpeed(), null);
         return;
     }, 0.03);
         return;
@@ -274,7 +274,7 @@ class Runner extends en.Mob {
         atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
         atk2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk2.dynOnChargeComplete = () -> {
-        this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
+        this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
         this.dir = this.cx < this.tcx ? 1 : (this.tcx < this.cx ? -1 : this.dir);
         this.setPosCase(this.tcx, this.tcy, null, null);
         this.interruptRunningEliteSkills();
@@ -491,7 +491,7 @@ class Runner extends en.Mob {
         if (super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
             var dir: Int = this.dir;
-            var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
             if (dir != dir3) {
                 super.lookAtDelayed(this.aTarget);
             } else {
@@ -513,7 +513,7 @@ class Runner extends en.Mob {
                 }
                 if (dist > 2.0) {
                     var aTarget4: Entity = this.aTarget;
-                    this.move.goto(this.aTarget.cx - (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) * 2, super.get_pf().walkY);
+                    this.move.goto(this.aTarget.cx - (aTarget4 == null ? this.dir : (this.getFootX() > aTarget4.getFootX() ? -1 : 1)) * 2, super.get_pf().walkY);
                 } else {
                     this.move.stop();
                 }

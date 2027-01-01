@@ -292,9 +292,7 @@ class RhythmicBlade extends tool.Weapon {
             }
         }
         if (this.shouldCrit) {
-            var owner4: en.Hero = this.owner;
-            var owner5: en.Hero = this.owner;
-                        this.owner._level.fx.dispShockWave((owner4.cx + owner4.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, 0.2, 0.3, null);
+                        this.owner._level.fx.dispShockWave(this.owner.getFootX(), this.owner.getCenterY(), 0.2, 0.3, null);
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;

@@ -125,9 +125,7 @@ class DookuInteraction {
         }
         if (Data.dookuInteraction.byId.get(this.type).startup.sfx != null) {
             var sfx: hxd.res.Sound = hxd.Res.load(Data.dookuInteraction.byId.get(this.type).startup.sfx).toSound();
-            var parent3: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            this.parent._level.lAudio.playEventAt(sfx, (parent3.cx + parent3.xr) * 24.0, (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5, null, null, null);
+            this.parent._level.lAudio.playEventAt(sfx, this.parent.getFootX(), this.parent.getCenterY(), null, null, null);
         }
         this.onStartup();
     }
@@ -154,9 +152,7 @@ class DookuInteraction {
         var execute3: Data.DookuInteraction_startup = Data.dookuInteraction.byId.get(this.type).execute;
         if (execute3.sfx != null) {
             var sfx: hxd.res.Sound = hxd.Res.load(Data.dookuInteraction.byId.get(this.type).execute.sfx).toSound();
-            var parent3: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            this.parent._level.lAudio.playEventAt(sfx, (parent3.cx + parent3.xr) * 24.0, (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5, null, null, null);
+            this.parent._level.lAudio.playEventAt(sfx, this.parent.getFootX(), this.parent.getCenterY(), null, null, null);
         }
         Lib.shuffleArray((cast this.textsToSay : Array<Dynamic>), Std.random);
         var toSay: String = this.textsToSay[0];
@@ -190,9 +186,7 @@ class DookuInteraction {
         var recovery3: Data.DookuInteraction_startup = Data.dookuInteraction.byId.get(this.type).recovery;
         if (recovery3.sfx != null) {
             var sfx: hxd.res.Sound = hxd.Res.load(Data.dookuInteraction.byId.get(this.type).recovery.sfx).toSound();
-            var parent3: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            this.parent._level.lAudio.playEventAt(sfx, (parent3.cx + parent3.xr) * 24.0, (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5, null, null, null);
+            this.parent._level.lAudio.playEventAt(sfx, this.parent.getFootX(), this.parent.getCenterY(), null, null, null);
         }
         this.onRecovery();
     }
@@ -252,6 +246,6 @@ class DookuInteraction {
         if (parentHero == null) {
             return parent.dir;
         }
-        return ((parentHero.cx + parentHero.xr) * 24.0 < (parent.cx + parent.xr) * 24.0 ? -1 : 1);
+        return (parentHero.getFootX() < parent.getFootX() ? -1 : 1);
     }
 }

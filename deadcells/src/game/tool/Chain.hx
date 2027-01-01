@@ -233,10 +233,8 @@ class Chain {
         if (this.mode == tool.ChainMode.ForwardKinematic && this.attachedEntity != null) {
             var posChainX: Float = this.chainSegments[0].endX;
             var posChainY: Float = this.chainSegments[0].endY - this.offsetY;
-            var attachedEntity2: Entity = this.attachedEntity;
-            this.attachedEntity.dx = (posChainX - (attachedEntity2.cx + attachedEntity2.xr) * 24.0) * 0.041666666666666664;
-            var attachedEntity3: Entity = this.attachedEntity;
-            this.attachedEntity.dy = (posChainY - (attachedEntity3.cy + attachedEntity3.yr) * 24.0) * 0.041666666666666664;
+            this.attachedEntity.dx = (posChainX - this.attachedEntity.getFootX()) * 0.041666666666666664;
+            this.attachedEntity.dy = (posChainY - this.attachedEntity.getFootY()) * 0.041666666666666664;
             var newRotation: Float = this.chainSegments[0].angle;
             if (Math.PI / 2.0 < newRotation) {
                 newRotation -= Math.PI;

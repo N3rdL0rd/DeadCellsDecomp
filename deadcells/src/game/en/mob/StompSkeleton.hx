@@ -112,9 +112,9 @@ class StompSkeleton extends en.Mob {
             a.playReleaseSfx(null, null);
             var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
             var aTarget: Entity = this.aTarget;
-            mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf.props.distance, Float), 0.5, 1.2, false);
+            mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1)) * cast(inf.props.distance, Float), 0.5, 1.2, false);
             this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
-            this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
+            this._level.fx.landSmoke(this.getFootX(), this.getFootY(), null);
         };
     }
 
@@ -137,7 +137,7 @@ class StompSkeleton extends en.Mob {
         if (this.cd.has("hellStomping")) {
             if (this.cd.has("stomping")) {
                 this.dy += cast(this.hellStompInf.props.speed, Float);
-                if ((this.cy + this.yr) * 24.0 >= this.stompGroundY * 24) {
+                if (this.getFootY() >= this.stompGroundY * 24) {
                     var keepLeft: Bool = true;
                     var keepRight: Bool = true;
                     for (d in 0...(this.stompGroundXMax - this.stompGroundXMin)) {
@@ -204,8 +204,8 @@ class StompSkeleton extends en.Mob {
                         this.stopHellStomp();
                     } else {
                         this.moveTo(targetX, chargeY, 0.15);
-                        var px: Float = (this.cx + this.xr) * 24.0;
-                        var py: Float = (this.cy + this.yr) * 24.0;
+                        var px: Float = this.getFootX();
+                        var py: Float = this.getFootY();
                         if (Math.sqrt((px - targetX) * (px - targetX) + (py - chargeY) * (py - chargeY)) < 2.0) {
                             this.stopMove();
                             this.cd.setS("stomping", 99999.0, false);
@@ -266,8 +266,8 @@ class StompSkeleton extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var eX: Float = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float = e.getFootX();
+            var eCenterY: Float = e.getCenterY();
             var flag: Bool;
             if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
@@ -297,15 +297,15 @@ class StompSkeleton extends en.Mob {
         if (this.moveTargetReached) {
             return;
         }
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = this.getFootX();
+        var yPx: Float = this.getFootY();
         var moveTargetX2: Float = this.moveTargetX;
         if (Math.sqrt((xPx - moveTargetX2) * (xPx - moveTargetX2) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < 2.0) {
             this.moveTargetReached = true;
             return;
         }
-        tool.SmoothDamp.update((this.cx + this.xr) * 24.0 / 24.0, this.moveTargetX / 24.0, this.vx, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
-        tool.SmoothDamp.update((this.cy + this.yr) * 24.0 / 24.0, this.moveTargetY / 24.0, this.vy, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
+        tool.SmoothDamp.update(this.getFootX() / 24.0, this.moveTargetX / 24.0, this.vx, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
+        tool.SmoothDamp.update(this.getFootY() / 24.0, this.moveTargetY / 24.0, this.vy, this.moveTargetTime, Math.POSITIVE_INFINITY, dt);
         this.dx = this.vx.value / 30.0;
         this.dy = this.vy.value / 30.0;
     }

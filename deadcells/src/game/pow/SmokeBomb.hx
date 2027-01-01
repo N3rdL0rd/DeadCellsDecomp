@@ -49,17 +49,11 @@ class SmokeBomb extends Power {
 
     public function finishCast(): Void {
         var pickLimit: Null<Int> = null;
-        var owner2: Entity = this.owner;
-        var owner3: Entity = this.owner;
-        this.owner._level.fx.smokeBombGrenade((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 48.0, 15132390);
-        var owner7: Entity = this.owner;
-        var owner4: Entity = this.owner;
-        this.owner._level.fx.invisiblityStart((owner7.cx + owner7.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, 12175323);
+        this.owner._level.fx.smokeBombGrenade(this.owner.getFootX(), this.owner.getFootY(), 48.0, 15132390);
+        this.owner._level.fx.invisiblityStart(this.owner.getFootX(), this.owner.getCenterY(), 12175323);
         var lAudio: LevelAudio = this.owner._level.lAudio;
         var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_tkb_smoke;
-        var owner8: Entity = this.owner;
-        var owner5: Entity = this.owner;
-        lAudio.playEventAt(loadCache, (owner8.cx + owner8.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, null, null, null);
+        lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
         var itemData: Data.Item;
         var kindId: String;
         if (this.item == null) {

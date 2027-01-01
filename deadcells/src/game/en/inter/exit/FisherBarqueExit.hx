@@ -30,15 +30,15 @@ class FisherBarqueExit extends en.inter.Exit {
     }
 
     public function get_frontX(): Float {
-        return (this.cx + this.xr) * 24.0 + this.dir * 103;
+        return this.getFootX() + this.dir * 103;
     }
 
     public function get_frontY(): Float {
-        return (this.cy + this.yr) * 24.0 + this.yBounce + 50.0;
+        return this.getFootY() + this.yBounce + 50.0;
     }
 
     public function get_backX(): Float {
-        return (this.cx + this.xr) * 24.0 - this.dir * 206;
+        return this.getFootX() - this.dir * 206;
     }
 
     public function get_backY(): Float {
@@ -63,7 +63,7 @@ class FisherBarqueExit extends en.inter.Exit {
         super.initSprite(Assets.lib.get("atlas/fisherman.atlas"), "fishermanBoat/fishermanBoatIdle", 0.5, 0.8074, Const.DP_FOREGROUND, null, null, null);
         this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatIdle", 0, 0.2, null);
         this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatTalk", 1, 0.2, () -> this.cd.has("keepSaying"));
-        this.baseY = (this.cy + this.yr) * 24.0;
+        this.baseY = this.getFootY();
         super.set_easeSpritePos(true);
         this.isAlwaysUpdated = true;
         var s: TopFx = new TopFx(null);
@@ -151,7 +151,7 @@ class FisherBarqueExit extends en.inter.Exit {
                 h.lookAt(this);
                 this._level.viewport.track(this, null);
                 400;
-                gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.5, -this.dir, (null : (Void -> Void)));
+                gc.heroWalkUntil(h, this.getFootX() + this.dir * 24 * 1.5, -this.dir, (null : (Void -> Void)));
                 end;
                 h.lookAt(this);
                 100;
@@ -215,7 +215,7 @@ class FisherBarqueExit extends en.inter.Exit {
         var backX: Float = this.get_backX();
         var frontX: Float = this.get_frontX();
         fx2.waterWaveSurface(sbWaterFx, backX + Math.random() * (frontX - backX), this.get_frontY(), 0.0, 16777215);
-        this._level.fx.waterPoolSurface((this.cx + this.xr) * 24.0, this.get_frontY());
+        this._level.fx.waterPoolSurface(this.getFootX(), this.get_frontY());
         if (!this.isMoving) {
             this.yBounce = 3.0 * Math.cos(pr.Game.ME.ftime * 0.04);
             super.setPosPixel(this.spr.x, this.baseY - this.yBounce);

@@ -387,7 +387,7 @@ class BeholderTtcl extends en.Mob {
         var inf: Data.Mob_skill = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
-        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
+        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_charge, this.getFootX(), this.getCenterY(), null, null, null); };
         this.strokeAtk.dynOnExecute = function(value: Float): Void {
             @:bypassAccessor this._isInGround = false;
             if (this._isInGround) {
@@ -409,7 +409,7 @@ class BeholderTtcl extends en.Mob {
             this.lockAiS(lockAiAfter2 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) + 0.5);
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
-            this._level.fx.tentacleOut((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20.0);
+            this._level.fx.tentacleOut(this.getFootX(), this.getFootY(), 20.0);
             var anim: AnimManager = this.spr.get_anim();
             anim.play("groundTentacleAtk" + this.idLevel, null, null).loop(null);
             if (!anim.destroyed && anim.stack.length > 0) {
@@ -735,7 +735,7 @@ class BeholderTtcl extends en.Mob {
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (distSq <= 9.0) {
-                    var dir2: Int = (next == null ? this.dir : ((next.cx + next.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var dir2: Int = (next == null ? this.dir : (next.getFootX() < this.getFootX() ? -1 : 1));
                     if (dir2 == this.dir) {
                         this.hitSweep(next);
                     }
@@ -749,7 +749,7 @@ class BeholderTtcl extends en.Mob {
     }
 
     public function hitSweep(e: Entity): Void {
-        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         if (dir != this.dir) {
             return;
         }
@@ -766,18 +766,18 @@ class BeholderTtcl extends en.Mob {
                         value = sweepArea.x;
                     } else {
                         var relativeTo2: Entity = sweepArea.relativeTo;
-                        value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
+                        value = relativeTo2.getFootX() + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var flag2: Bool;
-                    if (value >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                    if (value >= e.getFootX() - e.radius - sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                         var value2: Float;
                         if (sweepArea.relativeTo == null) {
                             value2 = sweepArea.x;
                         } else {
                             var relativeTo3: Entity = sweepArea.relativeTo;
-                            value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
+                            value2 = relativeTo3.getFootX() + sweepArea.x * sweepArea.relativeTo.dir;
                         }
-                        flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag2 = value2 < e.getFootX() + e.radius + sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag2 = false;
                     }
@@ -789,13 +789,13 @@ class BeholderTtcl extends en.Mob {
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo4: Entity = sweepArea.relativeTo;
-                                value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
+                                value3 = relativeTo4.getFootY() - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo5: Entity = sweepArea.relativeTo;
-                                value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + sweepArea.y;
+                                value3 = relativeTo5.getCenterY() + sweepArea.y;
                             }
                         }
-                        flag3 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag3 = value3 >= e.getCenterY() - e.hei * 0.5 - sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag3 = false;
                     }
@@ -806,13 +806,13 @@ class BeholderTtcl extends en.Mob {
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo6: Entity = sweepArea.relativeTo;
-                                value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
+                                value4 = relativeTo6.getFootY() - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo7: Entity = sweepArea.relativeTo;
-                                value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + sweepArea.y;
+                                value4 = relativeTo7.getCenterY() + sweepArea.y;
                             }
                         }
-                        flag = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag = value4 < e.getCenterY() + e.hei * 0.5 + sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
                         flag = false;
                     }
@@ -822,18 +822,18 @@ class BeholderTtcl extends en.Mob {
                         value5 = sweepArea.x;
                     } else {
                         var relativeTo8: Entity = sweepArea.relativeTo;
-                        value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
+                        value5 = relativeTo8.getFootX() + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var flag4: Bool;
-                    if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea.widPx * 0.5) {
+                    if (value5 >= e.getFootX() - e.radius - sweepArea.widPx * 0.5) {
                         var value6: Float;
                         if (sweepArea.relativeTo == null) {
                             value6 = sweepArea.x;
                         } else {
                             var relativeTo9: Entity = sweepArea.relativeTo;
-                            value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
+                            value6 = relativeTo9.getFootX() + sweepArea.x * sweepArea.relativeTo.dir;
                         }
-                        flag4 = value6 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea.widPx * 0.5;
+                        flag4 = value6 < e.getFootX() + e.radius + sweepArea.widPx * 0.5;
                     } else {
                         flag4 = false;
                     }
@@ -845,13 +845,13 @@ class BeholderTtcl extends en.Mob {
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo10: Entity = sweepArea.relativeTo;
-                                value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
+                                value7 = relativeTo10.getFootY() - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo11: Entity = sweepArea.relativeTo;
-                                value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + sweepArea.y;
+                                value7 = relativeTo11.getCenterY() + sweepArea.y;
                             }
                         }
-                        flag5 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - sweepArea.heiPx * 0.5;
+                        flag5 = value7 >= e.getCenterY() - e.hei * 0.5 - sweepArea.heiPx * 0.5;
                     } else {
                         flag5 = false;
                     }
@@ -862,13 +862,13 @@ class BeholderTtcl extends en.Mob {
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo12: Entity = sweepArea.relativeTo;
-                                value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
+                                value8 = relativeTo12.getFootY() - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo13: Entity = sweepArea.relativeTo;
-                                value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + sweepArea.y;
+                                value8 = relativeTo13.getCenterY() + sweepArea.y;
                             }
                         }
-                        flag = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + sweepArea.heiPx * 0.5;
+                        flag = value8 < e.getCenterY() + e.hei * 0.5 + sweepArea.heiPx * 0.5;
                     } else {
                         flag = false;
                     }
@@ -880,7 +880,7 @@ class BeholderTtcl extends en.Mob {
                         value9 = sweepArea.x;
                     } else {
                         var relativeTo14: Entity = sweepArea.relativeTo;
-                        value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
+                        value9 = relativeTo14.getFootX() + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var value10: Float;
                     if (sweepArea.relativeTo == null) {
@@ -888,14 +888,14 @@ class BeholderTtcl extends en.Mob {
                     } else {
                         if (sweepArea.relativeTo.affects[0].length > 0) {
                             var relativeTo15: Entity = sweepArea.relativeTo;
-                            value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
+                            value10 = relativeTo15.getFootY() - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                         } else {
                             var relativeTo16: Entity = sweepArea.relativeTo;
-                            value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sweepArea.y;
+                            value10 = relativeTo16.getCenterY() + sweepArea.y;
                         }
                     }
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
@@ -903,18 +903,18 @@ class BeholderTtcl extends en.Mob {
                         value13 = sweepArea.x;
                     } else {
                         var relativeTo17: Entity = sweepArea.relativeTo;
-                        value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
+                        value13 = relativeTo17.getFootX() + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var flag6: Bool;
-                    if ((e.cx + e.xr) * 24.0 >= value13 - sweepArea.widPx * 0.5 - e.radius * 0.75) {
+                    if (e.getFootX() >= value13 - sweepArea.widPx * 0.5 - e.radius * 0.75) {
                         var value14: Float;
                         if (sweepArea.relativeTo == null) {
                             value14 = sweepArea.x;
                         } else {
                             var relativeTo18: Entity = sweepArea.relativeTo;
-                            value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
+                            value14 = relativeTo18.getFootX() + sweepArea.x * sweepArea.relativeTo.dir;
                         }
-                        flag6 = (e.cx + e.xr) * 24.0 < value14 + sweepArea.widPx * 0.5 + e.radius * 0.75;
+                        flag6 = e.getFootX() < value14 + sweepArea.widPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag6 = false;
                     }
@@ -926,13 +926,13 @@ class BeholderTtcl extends en.Mob {
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo19: Entity = sweepArea.relativeTo;
-                                value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
+                                value15 = relativeTo19.getFootY() - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo20: Entity = sweepArea.relativeTo;
-                                value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + sweepArea.y;
+                                value15 = relativeTo20.getCenterY() + sweepArea.y;
                             }
                         }
-                        flag7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - sweepArea.heiPx * 0.5 - e.radius * 0.75;
+                        flag7 = e.getCenterY() >= value15 - sweepArea.heiPx * 0.5 - e.radius * 0.75;
                     } else {
                         flag7 = false;
                     }
@@ -943,13 +943,13 @@ class BeholderTtcl extends en.Mob {
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo21: Entity = sweepArea.relativeTo;
-                                value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
+                                value16 = relativeTo21.getFootY() - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo22: Entity = sweepArea.relativeTo;
-                                value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + sweepArea.y;
+                                value16 = relativeTo22.getCenterY() + sweepArea.y;
                             }
                         }
-                        flag = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + sweepArea.heiPx * 0.5 + e.radius * 0.75;
+                        flag = e.getCenterY() < value16 + sweepArea.heiPx * 0.5 + e.radius * 0.75;
                     } else {
                         flag = false;
                     }
@@ -965,7 +965,7 @@ class BeholderTtcl extends en.Mob {
             eCd.setF("recentContact", 0.3 * e.cd.baseFps, false);
             var adjustedWeightFactor: Float = super.getAdjustedWeightFactor(e);
             var pow: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
-            var rand: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow;
+            var rand: Float = (0.3 + Math.random() * 0.04999999999999999) * (e.getFootX() < this.getFootX() ? -1 : 1) * pow;
             e.bump(rand, 0.0, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, true, null);
@@ -978,9 +978,7 @@ class BeholderTtcl extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.bldr != null && this.bldr.life > 0 && this.cd.has("levelUp") && !this.cd.hasSetS("tickLightning", 0.2, false)) {
-            var bldr3: en.mob.boss.Beholder = this.bldr;
-            var bldr2: en.mob.boss.Beholder = this.bldr;
-            this._level.fx.lightningBolt((bldr3.cx + bldr3.xr) * 24.0, (bldr2.cy + bldr2.yr) * 24.0 - bldr2.hei * 0.5, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
+            this._level.fx.lightningBolt(this.bldr.getFootX(), this.bldr.getCenterY(), this.getFootX(), this.getFootY(), 0.0, 2739096, 12536545, null, true, null);
         }
         if (this.lifeBar != null) {
             var lifeBar: LifeBar = this.lifeBar;
@@ -991,7 +989,7 @@ class BeholderTtcl extends en.Mob {
             }
         }
         if (this._isInGround && !this.cd.hasSetS("tickDirtSpout", 0.0025, false)) {
-            this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
+            this._level.fx.dirtSpout(this.getFootX(), this.getFootY(), (this.dx != 0.0 ? 20.0 : 10.0));
         }
         var fxSweep2: HSprite = this.fxSweep;
         fxSweep2.x = this.spr.x;

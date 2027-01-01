@@ -18,8 +18,8 @@ class SpeedRunner extends en.Pet {
         var itemData: Data.Item;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
-        this.tx = (this.cx + this.xr) * 24.0;
-        this.ty = (this.cy + this.yr) * 24.0;
+        this.tx = this.getFootX();
+        this.ty = this.getFootY();
         if (this._baseInfCache == null) {
             var item: tool.InventItem = this.item;
             itemData = (item.getItemData());
@@ -49,9 +49,9 @@ class SpeedRunner extends en.Pet {
         super.depop();
         var parent = this.parent;
         this._level.fx.frostExplosion(
-            (this.cx + this.xr) * 24.0,
-            (this.cy + this.yr) * 24.0 - this.hei * 0.5,
-            -(parent == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent.cx + parent.xr) * 24.0 ? -1 : 1)),
+            this.getFootX(),
+            this.getCenterY(),
+            -(parent == null ? this.dir : (this.getFootX() > parent.getFootX() ? -1 : 1)),
             24.0, this.color);
     }
 
@@ -68,7 +68,7 @@ class SpeedRunner extends en.Pet {
         var c: Int = (this.cd != null && this.cd.has("buffed") ? 16728064 : this.color);
         this._level.fx.tailLine(this, c, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
         if (this.isBuffingHero() && !this.cd.hasSetS("linkFx", 0.03, false)) {
-            this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.35);
+            this._level.fx.powerLink(this.getFootX(), this.getCenterY(), (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.35);
         }
     }
 
@@ -79,7 +79,7 @@ class SpeedRunner extends en.Pet {
 
     public override function onHeroTeleport(): Void {
         super.onHeroTeleport();
-        this.goto((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        this.goto(this.getFootX(), this.getCenterY());
     }
 
     public function onMobDeath(): Void {
@@ -94,8 +94,8 @@ class SpeedRunner extends en.Pet {
         var item7: Data.Item;
         var item8: tool.InventItem;
         var itemData4: Data.Item;
-        this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 6895050);
-        this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.8);
+        this._level.fx.smallIceExplosion(this.getFootX(), this.getCenterY(), 6895050);
+        this._level.fx.powerLink(this.getFootX(), this.getCenterY(), (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.8);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var buffedInfCache: Data.Item;
@@ -220,7 +220,7 @@ class SpeedRunner extends en.Pet {
         if (!super.aiLocked()) {
             if (!this.cd.hasSetS("trackParent", 0.2, false)) {
                 parent2 = this.parent;
-                x = (parent2.cx + parent2.xr) * 24.0 - this.parent.dir * 25;
+                x = parent2.getFootX() - this.parent.dir * 25;
                 parent3 = this.parent;
                 parentCellY = parent3.cy + parent3.yr;
                 if (this._baseInfCache == null) {
@@ -232,13 +232,13 @@ class SpeedRunner extends en.Pet {
                 }
                 this.goto(x, parentCellY * 24.0 - cast(itemData.props.distance, Float) * 24.0);
             }
-            var xPx: Float = (this.cx + this.xr) * 24.0;
-            var yPx: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = this.getFootX();
+            var yPx: Float = this.getFootY();
             var tx2: Float = this.tx;
             var ty2: Float = this.ty;
             var d: Float = Math.sqrt((xPx - tx2) * (xPx - tx2) + (yPx - ty2) * (yPx - ty2));
             if (d > 5.0) {
-                a = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
+                a = Math.atan2(this.ty - this.getFootY(), this.tx - this.getFootX());
                 var rtBody = this;
                 dx2 = rtBody.dx;
                 cosVal = Math.cos(a);

@@ -26,7 +26,7 @@ class Teleportation extends GameCinematic {
         var heroCd: tool.Cooldown = hero.cd;
         heroCd.setF("teleporting", (ds + 1.2) * hero.cd.baseFps, false);
         hero.cancelVelocities();
-        hero.dx = ((from.cx + from.xr) * 24.0 - (hero.cx + hero.xr) * 24.0) * 0.03;
+        hero.dx = (from.getFootX() - hero.getFootX()) * 0.03;
         pr.Game.ME.curLevel.fx.teleporterStart(from, 16022016, 53492);
         var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
         if (ds == 0.0) {
@@ -41,7 +41,7 @@ class Teleportation extends GameCinematic {
         cd3.setF("preMove", df, true, () -> {
             hero.visible = false;
             pr.Game.ME.curLevel.viewport.tweenZoom(1.7, 400.0);
-            pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
+            pr.Game.ME.curLevel.fx.teleportLightBeam(from.getFootX(), 200, 0.4);
             pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
             this.cd.setS("move", 0.2, true, this.move);
         });

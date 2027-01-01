@@ -244,10 +244,10 @@ class GameCinematic extends Process {
         }
         var bytes: hl.Bytes = new hl.Bytes(24);
         var input = 0 << 3;
-        bytes.setF64(input, (e.cx + e.xr) * 24.0 - distPx);
+        bytes.setF64(input, e.getFootX() - distPx);
         var n: Int = 0 + 1;
-        bytes.setF64(n << 3, (e.cx + e.xr) * 24.0 + distPx);
-        bytes.setF64(n + 1 << 3, (e.cx + e.xr) * 24.0);
+        bytes.setF64(n << 3, e.getFootX() + distPx);
+        bytes.setF64(n + 1 << 3, e.getFootX());
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper(cast hl.types.ArrayBase.allocF64(bytes, 3));
         var lMap: LevelMap = h._level.map;
         var cy: Int = h.cy;
@@ -281,7 +281,7 @@ class GameCinematic extends Process {
                 var score: Float;
                 score = all.score;
                 item3 = cast(dh.all[i2].item, Float);
-                all.score = score + (Math.abs(Math.abs(item3 - (e.cx + e.xr) * 24.0) - distPx) * -1.0 + Math.abs((h.cx + h.xr) * 24.0 - item3) * -0.5);
+                all.score = score + (Math.abs(Math.abs(item3 - e.getFootX()) - distPx) * -1.0 + Math.abs(h.getFootX() - item3) * -0.5);
             }
         }
         var v: Null<Float> = (cast dh : tool.DecisionHelper<Null<Float>>).getBest();
@@ -290,11 +290,11 @@ class GameCinematic extends Process {
             return;
         }
         var dir: Null<Int> = null;
-        item3 = (e.cx + e.xr) * 24.0;
+        item3 = e.getFootX();
         if (item3 < cast(v, Float)) {
             dir = -1;
         } else {
-            if (cast(v, Float) < (e.cx + e.xr) * 24.0) {
+            if (cast(v, Float) < e.getFootX()) {
                 dir = 1;
             }
         }
@@ -305,19 +305,19 @@ class GameCinematic extends Process {
         if (h.collisionMode == CollisionMode.Ladder || h.collisionMode == CollisionMode.WallGrab) {
             throw "game cinematic cannot be launch when the hero is climbing";
         }
-        var value: Float = (h.cx + h.xr) * 24.0 - px;
+        var value: Float = h.getFootX() - px;
         var spdMul: Float = ((value < 0.0 ? -value : value) >= 36.0 ? 1.5 : 1.0);
         this.walkUntil(h, px, dir, h.runSpd * spdMul, spdMul <= 1.0, timeLimitS, onEnd);
     }
 
     public function walkUntil(e: Entity, px: Float, dir: Null<Int>, spd: Float, walking: Bool, timeLimitS: Float = 2.0, onEnd: (Void -> Void)): Void {
         var px2: Int = Std.int(px);
-        e.dir = px2 > (e.cx + e.xr) * 24.0 ? 1 : -1;
+        e.dir = px2 > e.getFootX() ? 1 : -1;
         var bytes: hl.Bytes = new hl.Bytes(8);
         bytes.setF64(0 << 3, 0.0);
         var frames: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
         super.createChildProcess(function(p: Process): Void {
-            if ((e.dir > 0 && (e.cx + e.xr) * 24.0 >= px2) || (e.dir < 0 && px2 >= (e.cx + e.xr) * 24.0)) {
+            if ((e.dir > 0 && e.getFootX() >= px2) || (e.dir < 0 && px2 >= e.getFootX())) {
                 p.destroyed = true;
                 return;
             }

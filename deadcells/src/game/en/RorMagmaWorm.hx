@@ -22,11 +22,11 @@ class RorMagmaWorm extends Entity {
     }
 
     public override function get_targetSprPosX(): Float {
-        return (this.cx + this.xr) * 24.0 + Math.cos(pr.Game.ME.ftime * 0.4) * this.dy * 6.0;
+        return this.getFootX() + Math.cos(pr.Game.ME.ftime * 0.4) * this.dy * 6.0;
     }
 
     public override function get_targetSprPosY(): Float {
-        return (this.cy + this.yr) * 24.0 + Math.cos(pr.Game.ME.ftime * 0.4) * this.dx * 6.0;
+        return this.getFootY() + Math.cos(pr.Game.ME.ftime * 0.4) * this.dx * 6.0;
     }
 
     public override function init(): Void {
@@ -212,8 +212,8 @@ class RorMagmaWorm extends Entity {
                 var dNorm:Float = Math.sqrt(this.dx * this.dx + this.dy * this.dy);
                 var dirX:Float = this.dx / dNorm;
                 var dirY:Float = this.dy / dNorm;
-                var posX:Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - dirX * bodyHeight;
-                var posY:Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - dirY * bodyHeight;
+                var posX:Float = (this.spr != null ? this.spr.x : this.getFootX()) - dirX * bodyHeight;
+                var posY:Float = (this.spr != null ? this.spr.y : this.getFootY()) - dirY * bodyHeight;
                 var sBatch:HSpriteBatch = this.dy > 0.0 ? this._level.fx.midAddSb : this.fxBgBatch;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
                     var bodySprFrameData2:FrameData = bodySpr.frameData;

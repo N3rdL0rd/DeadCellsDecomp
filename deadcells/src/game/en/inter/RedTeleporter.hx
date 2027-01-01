@@ -115,8 +115,8 @@ class RedTeleporter extends en.Interactive {
         if (!by.inventory.hasItem("TeleportKey")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("used", 0.7 * this.cd.baseFps, false);
-            this._level.fx.electricPillar((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 24.0, 60.0, 2071776);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.rune_tp_rub, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.fx.electricPillar(this.getFootX(), this.getFootY(), 24.0, 60.0, 2071776);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.rune_tp_rub, this.getFootX(), this.getFootY(), null, null, null);
             return;
         }
         for (m in this.getRoom().getMarkersOfType("RedTeleporter")) {
@@ -143,7 +143,7 @@ class RedTeleporter extends en.Interactive {
             spr3.y = value;
             var rate: tool.Cooldown = this.cd;
             if (!this.cd.hasSetF("shine", (0.06 + Math.random() * 0.09) * rate.baseFps, false)) {
-                FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * Math.random(), 2071776, 72.0, 1.0 + Math.random() * 2.0, null, null);
+                FlashLight.create(this._level, this.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), this.getFootY() - this.hei * Math.random(), 2071776, 72.0, 1.0 + Math.random() * 2.0, null, null);
             }
         }
     }

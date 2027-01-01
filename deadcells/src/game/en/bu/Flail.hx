@@ -55,9 +55,7 @@ class Flail extends Entity {
         this.dir = this.owner.dir;
         this.hitPower = 1.25;
         this.dx = this.baseDx * this.dir * this.hitPower;
-        var owner3: en.mob.OrbLauncher = this.owner;
-        var owner2: en.mob.OrbLauncher = this.owner;
-        super.setPosPixel((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + 5.0);
+        super.setPosPixel(this.owner.getFootX() + this.owner.dir * 24, this.owner.getCenterY() + 5.0);
     }
 
     public override function shouldSave(): Bool {
@@ -99,10 +97,10 @@ class Flail extends Entity {
                     if (e == null) {
                         dist = 99999.0;
                     } else {
-                        var xPx: Float = (this.cx + this.xr) * 24.0;
-                        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var eX: Float = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var xPx: Float = this.getFootX();
+                        var centerY: Float = this.getCenterY();
+                        var eX: Float = e.getFootX();
+                        var eCenterY: Float = e.getCenterY();
                         dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                     }
                     flag2 = dist <= this.radiusForHero + e.radius;
@@ -151,7 +149,7 @@ class Flail extends Entity {
 
     public override function onDie(): Void {
         super.onDie();
-        this._level.fx.radiusExplosion((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), 72.0, (this._team == this._level.teamHero ? 1145548 : 15481361));
+        this._level.fx.radiusExplosion((this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), 72.0, (this._team == this._level.teamHero ? 1145548 : 15481361));
     }
 
     public override function dispose(): Void {
@@ -169,9 +167,7 @@ class Flail extends Entity {
 
     public override function fixedUpdate(): Void {
         if (this.owner.launchAtk.chargeF > 0.0 && !this.isLaunched) {
-            var owner3: en.mob.OrbLauncher = this.owner;
-            var owner2: en.mob.OrbLauncher = this.owner;
-            super.setPosPixel((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + 5.0);
+            super.setPosPixel(this.owner.getFootX() + this.owner.dir * 24, this.owner.getCenterY() + 5.0);
         } else {
             var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
@@ -190,8 +186,8 @@ class Flail extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var glow2: HSprite = this.glow;
-        glow2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        glow2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        glow2.x = (this.spr != null ? this.spr.x : this.getFootX());
+        glow2.y = (this.spr != null ? this.spr.y : this.getFootY());
         if (this.isLaunched && !this.cd.hasSetF("ot", 0.1 * (this._team == this._level.teamHero ? 2 : 1) * this.cd.baseFps, false)) {
             var color:Int = (this._team == this._level.teamHero ? 1145548 : 15481361);
             tool.OnionSkin.fromEntity(this, null, color, 0.2, 0.5);
@@ -211,7 +207,7 @@ class Flail extends Entity {
         }
         if (this.isLaunched && !this.cd.hasSetF("spark", 0.01 * this.cd.baseFps, false)) {
             var ang: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
-            this._level.fx.orbLauncherOrbSpark((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + Math.cos(ang) * this.radiusForHero, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + Math.sin(ang) * this.radiusForHero, this.dir, (this._team == this._level.teamHero ? 1145548 : 15481361));
+            this._level.fx.orbLauncherOrbSpark((this.spr != null ? this.spr.x : this.getFootX()) + Math.cos(ang) * this.radiusForHero, (this.spr != null ? this.spr.y : this.getFootY()) + Math.sin(ang) * this.radiusForHero, this.dir, (this._team == this._level.teamHero ? 1145548 : 15481361));
         }
         var glow3: HSprite = this.glow;
         var sprScaleX: Float = this.spr.scaleX;

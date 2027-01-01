@@ -11,7 +11,7 @@ class UseBRDoor extends GameCinematic {
     public function new(hero: en.Hero, door: Entity, onComplete: (Void -> Void)) {
         super();
         this.cm.create({
-            this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 10.0, 1, (null : (Void -> Void)));
+            this.heroWalkUntil(hero, door.getFootX() - 10.0, 1, (null : (Void -> Void)));
             end;
             HUD.ME.hide(null);
             hero.hasGravity = false;

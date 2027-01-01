@@ -21,7 +21,7 @@ class GreenhouseFountainBig extends en.Deco {
         this.waterfalls = ([] : Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>);
         this.onScreenPadding = 480;
         var la: level.LevelAudio = this._level.lAudio;
-        la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.4);
+        la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, this.getFootX(), this.getCenterY(), 0.4);
     }
 
     public override function initGfx(): Void {
@@ -48,7 +48,7 @@ class GreenhouseFountainBig extends en.Deco {
         if (this.spr != null) {
             value3 = this.spr.x;
         } else {
-            value3 = (this.cx + this.xr) * 24.0;
+            value3 = this.getFootX();
         }
         var spr2: libs.heaps.slib.HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
@@ -97,7 +97,7 @@ class GreenhouseFountainBig extends en.Deco {
         if (this.spr != null) {
             value4 = this.spr.y;
         } else {
-            value4 = (this.cy + this.yr) * 24.0;
+            value4 = this.getFootY();
         }
         var pivotCenterFactorY: Float = this.spr.pivot.centerFactorY;
         var spr3: libs.heaps.slib.HSprite = this.spr;
@@ -238,7 +238,7 @@ class GreenhouseFountainBig extends en.Deco {
     public override function postUpdate(): Void {
         super.postUpdate();
         var x: Float;
-        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var value: Float = (this.spr != null ? this.spr.x : this.getFootX());
         var pivotCenterFactorX: Float = this.spr.pivot.centerFactorX;
         var spr2: HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
@@ -281,7 +281,7 @@ class GreenhouseFountainBig extends en.Deco {
         spr2.rawTile.dx = iPoint.x;
         spr2.rawTile.dy = iPoint.y;
         var baseX: Float = value - pivotCenterFactorX * spr2.rawTile.width;
-        var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value2: Float = (this.spr != null ? this.spr.y : this.getFootY());
         var pivotCenterFactorY: Float = this.spr.pivot.centerFactorY;
         var spr3: HSprite = this.spr;
         var iPoint2: h2d.col.IPoint;

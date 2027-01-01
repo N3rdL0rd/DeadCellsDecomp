@@ -60,10 +60,8 @@ class TentacleWhip extends tool.Weapon {
             spr2.scaleX = this.owner.dir;
             this.owner.spr.get_anim().pauseCurrentAnim();
             var spr3: HSprite = this.spr;
-            var owner2: en.Hero = this.owner;
-            var x: Float = (owner2.cx + owner2.xr) * 24.0 + cast(cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
-            var owner3: en.Hero = this.owner;
-            var y: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + cast(cinf.fxProps.fxOffset[1], Float);
+            var x: Float = this.owner.getFootX() + cast(cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
+            var y: Float = this.owner.getCenterY() + cast(cinf.fxProps.fxOffset[1], Float);
             spr3.x = x;
             spr3.y = y;
             var play: AnimManager = this.spr.get_anim().play("TentacleOut", null, null);
@@ -130,13 +128,13 @@ class TentacleWhip extends tool.Weapon {
                 var arg0Chain: tool.HookChain = this.chain;
                 var value3: Float = arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
                 var shootY: Float = this.chain.owner.get_shootY();
-                var eX: Float = (e.cx + e.xr) * 24.0;
-                var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var eX: Float = e.getFootX();
+                var eCenterY: Float = e.getCenterY();
                 if (!(Math.sqrt((eX - value3) * (eX - value3) + (eCenterY - shootY) * (eCenterY - shootY)) <= e.radius + this.chain.hookRadius)) {
                     var arg0Chain2: tool.HookChain = this.chain;
-                    var value5: Float = (e.cx + e.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
-                    var dx: Float = (e.cx + e.xr) * 24.0 - this.lastGrapX;
-                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.chain.owner.get_shootY() <= (e.cy + e.yr) * 24.0;
+                    var value5: Float = e.getFootX() - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
+                    var dx: Float = e.getFootX() - this.lastGrapX;
+                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= e.getFootY() - e.hei && this.chain.owner.get_shootY() <= e.getFootY();
                 } else {
                     flag3 = true;
                 }
@@ -384,18 +382,18 @@ class TentacleWhip extends tool.Weapon {
                                 value = area.x;
                             } else {
                                 var relativeTo2: Entity = area.relativeTo;
-                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value = relativeTo2.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var flag3: Bool;
-                            if (value >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= e.getFootX() - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (area.relativeTo == null) {
                                     value2 = area.x;
                                 } else {
                                     var relativeTo3: Entity = area.relativeTo;
-                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                    value2 = relativeTo3.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                flag3 = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value2 < e.getFootX() + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -407,13 +405,13 @@ class TentacleWhip extends tool.Weapon {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity = area.relativeTo;
-                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value3 = relativeTo4.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var relativeTo5: Entity = area.relativeTo;
-                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
+                                        value3 = relativeTo5.getCenterY() + area.y;
                                     }
                                 }
-                                flag4 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag4 = value3 >= e.getCenterY() - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag4 = false;
                             }
@@ -424,13 +422,13 @@ class TentacleWhip extends tool.Weapon {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity = area.relativeTo;
-                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value4 = relativeTo6.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var relativeTo7: Entity = area.relativeTo;
-                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
+                                        value4 = relativeTo7.getCenterY() + area.y;
                                     }
                                 }
-                                flag2 = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value4 < e.getCenterY() + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -440,18 +438,18 @@ class TentacleWhip extends tool.Weapon {
                                 value5 = area.x;
                             } else {
                                 var relativeTo8: Entity = area.relativeTo;
-                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value5 = relativeTo8.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var flag5: Bool;
-                            if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
+                            if (value5 >= e.getFootX() - e.radius - area.widPx * 0.5) {
                                 var value6: Float;
                                 if (area.relativeTo == null) {
                                     value6 = area.x;
                                 } else {
                                     var relativeTo9: Entity = area.relativeTo;
-                                    value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                    value6 = relativeTo9.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                flag5 = value6 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
+                                flag5 = value6 < e.getFootX() + e.radius + area.widPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -463,13 +461,13 @@ class TentacleWhip extends tool.Weapon {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity = area.relativeTo;
-                                        value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value7 = relativeTo10.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var relativeTo11: Entity = area.relativeTo;
-                                        value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
+                                        value7 = relativeTo11.getCenterY() + area.y;
                                     }
                                 }
-                                flag6 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
+                                flag6 = value7 >= e.getCenterY() - e.hei * 0.5 - area.heiPx * 0.5;
                             } else {
                                 flag6 = false;
                             }
@@ -480,13 +478,13 @@ class TentacleWhip extends tool.Weapon {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity = area.relativeTo;
-                                        value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value8 = relativeTo12.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var relativeTo13: Entity = area.relativeTo;
-                                        value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
+                                        value8 = relativeTo13.getCenterY() + area.y;
                                     }
                                 }
-                                flag2 = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
+                                flag2 = value8 < e.getCenterY() + e.hei * 0.5 + area.heiPx * 0.5;
                             } else {
                                 flag2 = false;
                             }
@@ -498,7 +496,7 @@ class TentacleWhip extends tool.Weapon {
                                 value9 = area.x;
                             } else {
                                 var relativeTo14: Entity = area.relativeTo;
-                                value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value9 = relativeTo14.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var value10: Float;
                             if (area.relativeTo == null) {
@@ -506,14 +504,14 @@ class TentacleWhip extends tool.Weapon {
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity = area.relativeTo;
-                                    value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                    value10 = relativeTo15.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
                                     var relativeTo16: Entity = area.relativeTo;
-                                    value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
+                                    value10 = relativeTo16.getCenterY() + area.y;
                                 }
                             }
-                            var eX: Float = (e.cx + e.xr) * 24.0;
-                            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var eX: Float = e.getFootX();
+                            var eCenterY: Float = e.getCenterY();
                             flag2 = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
@@ -521,18 +519,18 @@ class TentacleWhip extends tool.Weapon {
                                 value13 = area.x;
                             } else {
                                 var relativeTo17: Entity = area.relativeTo;
-                                value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                value13 = relativeTo17.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var flag7: Bool;
-                            if ((e.cx + e.xr) * 24.0 >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
+                            if (e.getFootX() >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
                                 var value14: Float;
                                 if (area.relativeTo == null) {
                                     value14 = area.x;
                                 } else {
                                     var relativeTo18: Entity = area.relativeTo;
-                                    value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                    value14 = relativeTo18.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                flag7 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
+                                flag7 = e.getFootX() < value14 + area.widPx * 0.5 + e.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -544,13 +542,13 @@ class TentacleWhip extends tool.Weapon {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity = area.relativeTo;
-                                        value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value15 = relativeTo19.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var relativeTo20: Entity = area.relativeTo;
-                                        value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
+                                        value15 = relativeTo20.getCenterY() + area.y;
                                     }
                                 }
-                                flag8 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
+                                flag8 = e.getCenterY() >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -561,13 +559,13 @@ class TentacleWhip extends tool.Weapon {
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity = area.relativeTo;
-                                        value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                        value16 = relativeTo21.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
                                         var relativeTo22: Entity = area.relativeTo;
-                                        value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
+                                        value16 = relativeTo22.getCenterY() + area.y;
                                     }
                                 }
-                                flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + area.heiPx * 0.5 + e.radius * 0.75;
+                                flag2 = e.getCenterY() < value16 + area.heiPx * 0.5 + e.radius * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -675,10 +673,8 @@ class TentacleWhip extends tool.Weapon {
                     var spr2: HSprite = this.spr;
                     spr2.scaleX = this.owner.dir;
                     var spr3: HSprite = this.spr;
-                    var owner2: en.Hero = this.owner;
-                    var x: Float = (owner2.cx + owner2.xr) * 24.0 + cast(this.cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
-                    var owner3: en.Hero = this.owner;
-                    var y: Float = (owner3.cy + owner3.yr) * 24.0 + cast(this.cinf.fxProps.fxOffset[1], Float);
+                    var x: Float = this.owner.getFootX() + cast(this.cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
+                    var y: Float = this.owner.getFootY() + cast(this.cinf.fxProps.fxOffset[1], Float);
                     spr3.x = x;
                     spr3.y = y;
                 }
@@ -690,15 +686,13 @@ class TentacleWhip extends tool.Weapon {
         if (this.owner.cd.has("tentacleWhipPulling" + this.item.permanentId)) {
             var tooFar: Bool;
             if (this.hookX != null && Math.abs(this.owner.cx - cast(this.hookX, Float)) > 1.0) {
-                var owner3: en.Hero = this.owner;
-                tooFar = Math.abs((owner3.cx + owner3.xr) * 24.0 - this.lastX) > 5.0;
+                tooFar = Math.abs(this.owner.getFootX() - this.lastX) > 5.0;
             } else {
                 tooFar = false;
             }
             if (tooFar) {
                 var dir: Int = (cast(this.hookX, Float) < this.owner.cx ? -1 : 1);
-                var owner4: en.Hero = this.owner;
-                this.lastX = (owner4.cx + owner4.xr) * 24.0;
+                this.lastX = this.owner.getFootX();
                 var owner2: en.Hero = this.owner;
                 owner2.dir = dir;
                 this.owner.dx = dir * cast(this.itemInf.props.speed, Float);
@@ -736,8 +730,7 @@ class TentacleWhip extends tool.Weapon {
 
     public function pullOwnerTo(hookX: Int, canChainWithCrit: Bool): Void {
         var dir: Int = (hookX < this.owner.cx ? -1 : 1);
-        var owner3: en.Hero = this.owner;
-        this.lastX = (owner3.cx + owner3.xr) * 24.0 - 6 * dir;
+        this.lastX = this.owner.getFootX() - 6 * dir;
         this.hookX = (hookX : Float);
         var t: Float = 1.0 / cast(this.itemInf.props.speed, Float);
         if (!this.owner.isOnGround()) {

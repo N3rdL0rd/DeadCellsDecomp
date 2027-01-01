@@ -88,9 +88,9 @@ class HiddenGroundBlock extends en.Interactive {
         super.onDamage(a);
         this.hitDistort = 1.0;
         if (this.life <= 0) {
-            this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], this.getFootX(), this.getCenterY(), null, null, null);
         } else {
-            this._level.lAudio.playEventAt(this.dmgSounds[Std.random(this.dmgSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(this.dmgSounds[Std.random(this.dmgSounds.length)], this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -113,7 +113,7 @@ class HiddenGroundBlock extends en.Interactive {
         if (flag) {
             this.levelUpLoot();
         }
-        this._level.fx.hiddenGroundBlockExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4940167);
+        this._level.fx.hiddenGroundBlockExplosion(this.getFootX(), this.getCenterY(), 4940167);
         var gameLog: LogManager = this._level.game.log;
         var text: String = Lang.t._("Secret découvert");
         var itemKind: tool.InventItemKind = this.item.kind;
@@ -294,8 +294,8 @@ class HiddenGroundBlock extends en.Interactive {
         rune.x = this.spr.x;
         rune.y = this.spr.y;
         var back2: HSprite = this.back;
-        back2.x = (this.cx + this.xr) * 24.0;
-        back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        back2.x = this.getFootX();
+        back2.y = this.getCenterY();
         var back3: HSprite = this.back;
         back3.scaleX = this.spr.scaleX;
         if (this.item != null && !this.cd.hasSetS("runeUpdate", 0.1, false)) {

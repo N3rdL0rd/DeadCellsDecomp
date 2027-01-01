@@ -156,7 +156,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                     this.cm.chain({
                         @:step {
                             var arg0Queen: en.mob.boss.Queen = this.queen;
-                            pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
+                            pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, arg0Queen.getFootX(), (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
                         };
                         12;
                     });
@@ -217,7 +217,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 this.cm.chain({
                     @:step {
                         var arg0Queen: en.mob.boss.Queen = this.queen;
-                        pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
+                        pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, arg0Queen.getFootX(), (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
                     };
                     12;
                 });

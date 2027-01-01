@@ -57,9 +57,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
         new pow.Heal(this.hero, this.hero.maxLife - this.hero.life, cast 1, null);
         HUD.ME.setHealings(super.get_healings(), super.get_maxHealings());
         var c: Null<Int> = this.skillInfos.props.color2;
-        var hero2: en.Hero = this.hero;
-        var hero3: en.Hero = this.hero;
-        FlashLight.create(this.hero._level, (hero2.cx + hero2.xr) * 24.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, cast(c, Int), 288.0, cast 2, 0.5, null);
+        FlashLight.create(this.hero._level, this.hero.getFootX(), this.hero.getCenterY(), cast(c, Int), 288.0, cast 2, 0.5, null);
         this.hero.setHeadMode(tool.HeadMode.Electric(cast(c, Int), cast(c, Int)), 99999.0, null);
         this.hero._level.fx.multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
         this.hero._level.fx.flaskHeal(this.hero, cast(c, Int));
@@ -70,9 +68,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
     public override function onCancel(): Void {
         super.onCancel();
         var f: Int = (this.hero.spr.groupName == "drink" ? this.hero.spr.frame : 13);
-        var hero3: en.Hero = this.hero;
-        var hero2: en.Hero = this.hero;
-        this.hero._level.fx.chargeCancel((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5);
+        this.hero._level.fx.chargeCancel(this.hero.getFootX(), this.hero.getCenterY());
         this.hero.lockControlsS(0.5);
         this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null).setSpeed(2.0).playCustomSequence("drink", 14, 0, true);
         if (!this.cd.hasSetS("healTip", 3.0, false)) {

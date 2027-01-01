@@ -82,8 +82,8 @@ class Merchant extends en.Interactive {
                     desk = Assets.common.h_get("secretShopDesk");
             }
             super.setPosCase(this.cx - this.dir * 2, this.cy, null, null);
-            desk.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 4 * this.dir * 24;
-            desk.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 72.0 + 3.0;
+            desk.x = (this.spr != null ? this.spr.x : this.getFootX()) + 4 * this.dir * 24;
+            desk.y = (this.spr != null ? this.spr.y : this.getFootY()) - 72.0 + 3.0;
             desk.scaleX = -this.dir;
             this._level.scroller.addChildAt(desk, Const.DP_ROOM_BACK_DECO);
         } else {
@@ -223,11 +223,9 @@ class Merchant extends en.Interactive {
         if (flag) {
             var headFlip: Bool;
             if (this.dir == 1) {
-                var gameHero3: en.Hero = this._level.game.hero;
-                headFlip = (gameHero3.cx + gameHero3.xr) * 24.0 < (this.cx + this.xr) * 24.0;
+                headFlip = this._level.game.hero.getFootX() < this.getFootX();
             } else {
-                var gameHero4: en.Hero = this._level.game.hero;
-                headFlip = (gameHero4.cx + gameHero4.xr) * 24.0 > (this.cx + this.xr) * 24.0;
+                headFlip = this._level.game.hero.getFootX() > this.getFootX();
             }
             this.headFlip = headFlip;
         }

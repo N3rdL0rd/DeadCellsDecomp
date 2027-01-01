@@ -28,7 +28,7 @@ class FlyingSwordDoor extends Entity {
         super.setAffectS(73, 99999.0);
         this.animDir = animDirection;
         var offset: Int = 78;
-        super.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - offset);
+        super.setPosPixel(this.getFootX(), this.getFootY() - offset);
     }
 
     public override function initGfx(): Void {
@@ -42,8 +42,8 @@ class FlyingSwordDoor extends Entity {
     }
 
     public function openDoor(offset: Null<Float> = 148.8): Void {
-        this.startingPosX = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        this.startingPosX = this.getFootX();
+        var yPx: Float = this.getFootY();
         var spr: HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
@@ -86,8 +86,8 @@ class FlyingSwordDoor extends Entity {
         spr.rawTile.dy = iPoint.y;
         this.startingPosY = yPx + spr.rawTile.height * 0.5;
         this.moveState = true;
-        this.cachedPosition = (this.cx + this.xr) * 24.0;
-        this.baseGround = (this.cy + this.yr) * 24.0;
+        this.cachedPosition = this.getFootX();
+        this.baseGround = this.getFootY();
         if (this.animDir == -1) {
             var offset2: Float = cast(offset, Float);
             offset = -offset2;

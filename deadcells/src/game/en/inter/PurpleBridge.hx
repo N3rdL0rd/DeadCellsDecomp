@@ -358,7 +358,7 @@ class PurpleBridge extends en.Interactive {
             _tween.onEnd = function() {
                 this._level.viewport.shakeS(0.0, 3.0, 0.6);
                 var endPosX: Float = this.bridgeSpr.x + this.dir * this.gapLength * 24;
-                this._level.fx.bridgeSmoke(endPosX, (this.cy + this.yr) * 24.0 - 2.4000000000000004, 48.0, 12434877, this.dir, null);
+                this._level.fx.bridgeSmoke(endPosX, this.getFootY() - 2.4000000000000004, 48.0, 12434877, this.dir, null);
                 this.cd.setF("chainWobble", this.cd.baseFps, false);
             };
             _tween.onUpdateT = function(t: Float): Void {

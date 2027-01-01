@@ -669,13 +669,13 @@ class Game extends Process implements hxbit.Serializable {
                                 }
                             }
                             var warnCircle: (Void -> Void);
-                            warnCircle = () -> this.curLevel.fx.warnCircle((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24, 0.5, 16711680);
+                            warnCircle = () -> this.curLevel.fx.warnCircle(g.getFootX(), g.getCenterY(), r * 24, 0.5, 16711680);
                             g.onAboutToExplode = warnCircle;
                             g.onTrigger = () -> {
                                 var e: tool.Team.TeamIterator;
                                 var dist:Float;
                                 var tr0_var361_2:Bool;var flag3:Bool;var dist2:Float;var distSq:Float;var intensityFromDist:Float;var value13:Float;var is2:Bool;
-                                this.curLevel.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24, 16711680, 2154421);
+                                this.curLevel.fx.deflagration(g.getFootX(), g.getCenterY(), r * 24, 16711680, 2154421);
                                 if (boss._team == null) {
                                     e = null;
                                 } else {
@@ -772,7 +772,7 @@ class Game extends Process implements hxbit.Serializable {
                             var ang: Float = 1.37;
                             var b: en.bu.MagicBall = new en.bu.MagicBall(boss, a, ang, 0.15 + Math.random() * 0.15, 8408543);
                             b.init();
-                            b.initOrigin((boss.cx + boss.xr) * 24.0 - 120.0 - wid * 0.5 + i / (n - 1) * wid + Math.random() * 12.0 * (Std.random(2) * 2 - 1), (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5 - 360.0);
+                            b.initOrigin(boss.getFootX() - 120.0 - wid * 0.5 + i / (n - 1) * wid + Math.random() * 12.0 * (Std.random(2) * 2 - 1), boss.getCenterY() - 360.0);
                             b.ignoreWalls = true;
                             b.maxDist = (cast Const.value0("ShootRange")) * 4.0 * 24.0;
                             var rand: Float;
@@ -2888,8 +2888,8 @@ class Game extends Process implements hxbit.Serializable {
             var listenerPosition: h3d.Vector = listener.position;
             var hero4: en.Hero = this.hero;
             var hero3: en.Hero = this.hero;
-            listenerPosition.x = (hero4.spr != null ? hero4.spr.x : (hero4.cx + hero4.xr) * 24.0) / 24.0;
-            var value5: Float = (hero3.spr != null ? hero3.spr.y : (hero3.cy + hero3.yr) * 24.0);
+            listenerPosition.x = (hero4.spr != null ? hero4.spr.x : hero4.getFootX()) / 24.0;
+            var value5: Float = (hero3.spr != null ? hero3.spr.y : hero3.getFootY());
             listenerPosition.y = (value5 - this.hero.hei) / 24.0;
             listenerPosition.z = 16.0;
             listenerPosition.w = 1.0;

@@ -23,7 +23,7 @@ class GuacameleeChicken extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var rand: Float = (cast(hasItem, Bool) ? 99999.0 : 1.0 + Math.random());
         cd2.setF("chickenJumpOffScreen", rand * cd3.baseFps, false);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_jump, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_jump, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function initGfx(): Void {
@@ -62,7 +62,7 @@ class GuacameleeChicken extends Entity {
                 speed = 0.3 + Math.random() * 0.7;
             }
             this.speed = speed;
-            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_land, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_land, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
 
@@ -70,9 +70,9 @@ class GuacameleeChicken extends Entity {
         if (this.shouldCollide && Std.is(e, en.Hero) && !this.hasTouched) {
             this._level.fx.attackAnnounce(e);
             e.lookAt(this);
-            var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
             e.bump(dir * 0.4, -0.25, null);
-            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_kick_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_kick_hit, this.getFootX(), this.getCenterY(), null, null, null);
             e.spr.get_anim().stopWithStateAnims();
             this.jumpOffScreen();
             this.dropItem("PolloPower");
@@ -106,7 +106,7 @@ class GuacameleeChicken extends Entity {
         this.collisionMode = CollisionMode.None;
         super.disableRepellingForS(99999.0, true);
         super.setDepth(Const.DP_FOREGROUND);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_land, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_land, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public function dropItem(k: String): Void {

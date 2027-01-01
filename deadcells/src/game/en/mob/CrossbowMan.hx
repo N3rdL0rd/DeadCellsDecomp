@@ -70,7 +70,7 @@ class CrossbowMan extends en.Mob {
     }
 
     public override function get_shootY(): Float {
-        return (this.cy + this.yr) * 24.0 - 48.0;
+        return this.getFootY() - 48.0;
     }
 
     public override function getSkillSpeedMul(): Float {
@@ -92,7 +92,7 @@ class CrossbowMan extends en.Mob {
             if (aTarget == null) {
                 dir3 = this.dir;
             } else {
-                if ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0) {
+                if (aTarget.getFootX() < (this.cx + this.xr : Float) * 24.0) {
                     dir3 = -1;
                 } else {
                     dir3 = 1;
@@ -132,7 +132,7 @@ class CrossbowMan extends en.Mob {
         var flag: Bool;
         if (this.moveBlocked()) {
             var aTarget: Entity = this.aTarget;
-            flag = this.dir != (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0 ? -1 : 1));
+            flag = this.dir != (aTarget == null ? this.dir : (aTarget.getFootX() < (this.cx + this.xr : Float) * 24.0 ? -1 : 1));
         } else {
             flag = false;
         }
@@ -160,7 +160,7 @@ class CrossbowMan extends en.Mob {
         var flag: Bool;
         if (this.moveBlocked()) {
             var aTarget: Entity = this.aTarget;
-            flag = this.dir != (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0 ? -1 : 1));
+            flag = this.dir != (aTarget == null ? this.dir : (aTarget.getFootX() < (this.cx + this.xr : Float) * 24.0 ? -1 : 1));
         } else {
             flag = false;
         }
@@ -178,23 +178,23 @@ class CrossbowMan extends en.Mob {
         return;
     };
         atk2.dynOnExecute = (atk) -> {
-        var p: HParticle = this._level.fx.playEnmAnimTop("FXCrossbowManAtkMelee", ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) : Float), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) : Float), this.dir, 1.0, atk2.getCastSpeed(), null);
-        this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0 + this.dir * 2 * 24, (this.cy + this.yr) * 24.0, 19.200000000000003, 4940167, null, null);
-        this._level.fx.meleeAtkBlow((this.cx + this.xr) * 24.0 + this.dir * 2 * 24, (this.cy + this.yr) * 24.0, 72.0, 16701503, 9717936);
+        var p: HParticle = this._level.fx.playEnmAnimTop("FXCrossbowManAtkMelee", ((this.spr != null ? this.spr.x : this.getFootX()) : Float), ((this.spr != null ? this.spr.y : this.getFootY()) : Float), this.dir, 1.0, atk2.getCastSpeed(), null);
+        this._level.fx.stoneExplosion(this.getFootX() + this.dir * 2 * 24, this.getFootY(), 19.200000000000003, 4940167, null, null);
+        this._level.fx.meleeAtkBlow(this.getFootX() + this.dir * 2 * 24, this.getFootY(), 72.0, 16701503, 9717936);
         this._level.viewport.shakeS(0.3, 0.5, 0.3);
         atk2.playReleaseSfx(null, null);
         return;
     };
         atk2.dynOnTouchEntity = (inf) -> {
         if (tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf).isSuccess()) {
-            inf.bump((inf == null ? this.dir : ((inf.cx + inf.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0 ? -1 : 1)) * (0.4 + (Math.random() * 0.19999999999999996 : Float)) * cast(inf2.props.bump, Float), -(0.1 + Math.random() * 0.1 : Float) * cast(inf2.props.bump, Float), null);
+            inf.bump((inf == null ? this.dir : (inf.getFootX() < (this.cx + this.xr : Float) * 24.0 ? -1 : 1)) * (0.4 + (Math.random() * 0.19999999999999996 : Float)) * cast(inf2.props.bump, Float), -(0.1 + Math.random() * 0.1 : Float) * cast(inf2.props.bump, Float), null);
         }
         return;
     };
         var inf3: Data.Mob_skill = super.getOldSkillInfos("swap");
         this.swap = new OldSkill(inf3.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swap.data, Int), 7628951);
-        this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
+        this._level.fx.smokeBomb(this.getFootX(), this.getCenterY(), 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swap.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swap.data, Int) * 0.4, 0.0, null);
         this.swap.playReleaseSfx(null, null);
@@ -225,16 +225,16 @@ class CrossbowMan extends en.Mob {
             }
             b = en.Bullet.shoot(this, a, ang, speed);
             diffHeight = i * 22 - (nbArrows == 2 ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
-            b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
+            b.setPosPixel(b.getFootX(), b.getCenterY() + diffHeight);
             b.noCounterBullet = true;
-            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
             b.enableHeroFalling(null);
             b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
             b.tail = en.BulletTail.Line(16711680, 1.0, null);
             b.spr.set(null, "explosiveArrow");
             b.ammoSkin = "brokenExplosiveArrow";
             b.createBulletLight(16711680, 2);
-            b.onFixedUpdate = () -> this._level.fx.candleFire(b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0, b.spr != null ? b.spr.y : (b.cy + b.yr) * 24.0);
+            b.onFixedUpdate = () -> this._level.fx.candleFire(b.spr != null ? b.spr.x : b.getFootX(), b.spr != null ? b.spr.y : b.getFootY());
             b.beforeHit = function(e: Entity, a: tool.atk.AttackData) {
                 if (e.life > 0 && !e.destroyed && Std.is(e, en.Hero) && e.affects[124].length > 0 && this.life > 0 && !this.destroyed && this.cd != null) {
                     this.cd.setF("noDamageFromOtherArrow", 0.3 * this.cd.baseFps, false);
@@ -258,7 +258,7 @@ class CrossbowMan extends en.Mob {
     public function explode(b: en.Bullet, ta: tool.atk.AttackData, te: Entity, isCritical: Null<Bool> = false): Void {
         var pickLimit: Null<Int> = null;
         var range: Null<Int>;
-        this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24 * (cast(super.getOldSkillInfos("shoot").props.range, Int) : Int), 16701503, 9717936);
+        this._level.fx.deflagration(b.getFootX(), b.getCenterY(), 24 * (cast(super.getOldSkillInfos("shoot").props.range, Int) : Int), 16701503, 9717936);
         this._level.viewport.shakeS(0.6, 0.2, 0.5);
         if (this.life > 0 && !this.destroyed && this.cd != null && this.cd.has("noDamageFromOtherArrow")) {
             return;
@@ -445,7 +445,7 @@ class CrossbowMan extends en.Mob {
                 var aTarget3: Entity = this.aTarget;
                 var dir: Int;
                 dir = this.dir;
-                var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                 flag2 = dir != dir3;
             } else {
                 flag2 = false;
@@ -499,7 +499,7 @@ class CrossbowMan extends en.Mob {
                 if ((cast Const.value0("ShootRange")) * 0.75 >= dist && !super.hasSkillCharging()) {
                     if (super.lookAtDelayed(this.aTarget) && !super.moveBlocked()) {
                         var aTarget6: Entity = this.aTarget;
-                        var dir4: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
+                        var dir4: Int = (aTarget6 == null ? this.dir : (this.getFootX() > aTarget6.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -519,12 +519,12 @@ class CrossbowMan extends en.Mob {
                             var aTarget2: Entity = this.aTarget;
                             var dodge: OldSkill;
                             dodge = this.dodge;
-                            dodge.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)));
+                            dodge.prepare(-(aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)));
                         } else {
                             var inRange: Bool;
                             if (this.swap.isReady() && super.get_pf() != null && super.get_pf().wid >= 6) {
                                 var aTarget7: Entity = this.aTarget;
-                                var dir5: Int = (aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1));
+                                var dir5: Int = (aTarget7 == null ? this.dir : (this.getFootX() > aTarget7.getFootX() ? -1 : 1));
                                 var absDiff: Float;
                                 if (super.get_pf() == null) {
                                     absDiff = 0.0;
@@ -570,7 +570,7 @@ class CrossbowMan extends en.Mob {
                                 var aTarget9: Entity = this.aTarget;
                                 var swap: OldSkill;
                                 swap = this.swap;
-                                swap.prepare(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) : Int));
+                                swap.prepare(((aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1)) : Int));
                             } else {
                                 this.move.stop();
                             }
@@ -595,7 +595,7 @@ class CrossbowMan extends en.Mob {
                     }
                     if ((cast Const.value0("ShootRange")) < dist && !super.hasSkillCharging()) {
                         var aTarget11: Entity = this.aTarget;
-                        var dir6: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
+                        var dir6: Int = (aTarget11 == null ? this.dir : (this.getFootX() > aTarget11.getFootX() ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
@@ -621,7 +621,7 @@ class CrossbowMan extends en.Mob {
                             move = this.move;
                             var pf4: Platform = super.get_pf();
                             var aTarget12: Entity = this.aTarget;
-                            move.goto(((aTarget12 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget12.cx + aTarget12.xr) * 24.0 ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
+                            move.goto(((aTarget12 == null ? this.dir : (this.getFootX() > aTarget12.getFootX() ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                         }
                     }
                 }

@@ -183,7 +183,7 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         var aSource: Entity = a.source;
-        var dir: Int = (aSource == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource.cx + aSource.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (aSource == null ? this.dir : (this.getFootX() > aSource.getFootX() ? -1 : 1));
         this.dir = -dir;
         var flag: Bool;
         if (this._level != null && this.getLevelMap() != null) {
@@ -360,13 +360,13 @@ class ExplosiveBarrel extends en.Interactive {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float = (this.cx + this.xr) * 24.0;
-                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = this.getFootX();
+                    var centerY: Float = this.getCenterY();
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
-                e.bump((ratio * cast(this.explosionInf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist), (ratio * cast(this.explosionInf.props.bump, Float) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / dist), null);
+                e.bump((ratio * cast(this.explosionInf.props.bump, Float) * (e.getFootX() - this.getFootX()) / dist), (ratio * cast(this.explosionInf.props.bump, Float) * (e.getCenterY() - this.getCenterY()) / dist), null);
                 if (Std.is(e, en.Hero) && e.collisionMode == CollisionMode.Ladder) {
                     (cast e : en.Hero).stopClimbing();
                 }
@@ -395,13 +395,13 @@ class ExplosiveBarrel extends en.Interactive {
                 tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int((gameHero.brutalityTier + gameHero.survivalTier + gameHero.tacticTier) / 3.0), entity);
             }
         }
-        this._level.lAudio.playEventAt(this.sfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(this.sfx, this.getFootX(), this.getCenterY(), null, null, null);
         var viewport: Viewport = this._level.viewport;
         var padding: Int = 100;
-        var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var dx: Float = this.getFootX() - viewport.x;
         var flag: Bool;
         if ((dx < 0.0 ? -dx : dx) <= ((viewport.wid >> 1) + padding : Float)) {
-            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            var dy: Float = this.getCenterY() - viewport.y;
             flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + padding : Float);
         } else {
             flag = false;
@@ -411,8 +411,8 @@ class ExplosiveBarrel extends en.Interactive {
             this._level.viewport.shakeS(shakeForce, shakeForce, 1.0);
             this._level.fx.flashMask(7625956, (this.lessBright ? 0.05 : 0.3), 0.05);
             Boot.ME.slowMo(0.05, 0.0, true, null);
-            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), 7625956, 600.0, ((this.lessBright ? 0.5 : 2.5)), 1.5, null);
-            this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097, true, 0.3);
+            FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 7625956, 600.0, ((this.lessBright ? 0.5 : 2.5)), 1.5, null);
+            this._level.fx.deflagration(this.getFootX(), this.getCenterY(), this.range * 24.0, 300543, 4871097, true, 0.3);
         }
     }
 
@@ -445,7 +445,7 @@ class ExplosiveBarrel extends en.Interactive {
         this.bdx = this.bdy = 0.0;
         super.bump(this.dir * this.forceX, -(isWall ? 0.5 : 1.0) * this.forceY, null);
         var fx2: Fx = this._level.fx;
-        fx2.wood((this.cx + this.xr) * 24.0, (isWall ? (this.cx + this.xr) * 24.0 - this.dir * this.radius : (this.cy + this.yr) * 24.0), 3, (isWall ? this.dir : null));
+        fx2.wood(this.getFootX(), (isWall ? this.getFootX() - this.dir * this.radius : this.getFootY()), 3, (isWall ? this.dir : null));
         if (isWall && triggerDelay) {
             this.addDelayIfNeeded(super.getDiminishingFactor(61, 1, 5, null) * this.minTimeAfterWallBounce);
         }

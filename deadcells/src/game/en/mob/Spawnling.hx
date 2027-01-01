@@ -53,7 +53,7 @@ class Spawnling extends en.Mob {
             atk.playReleaseSfx(null, null, (null : Null<Bool>), (null : Null<Float>), null);
         };
         atk.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
         };
         atk.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
@@ -160,7 +160,7 @@ class Spawnling extends en.Mob {
         if (tooFar && this.aTarget == null) {
             var source3: en.mob.Spawner = this.source;
             var dir: Int = this.dir;
-            var dir3: Int = (source3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source3.cx + source3.xr) * 24.0 ? -1 : 1));
+            var dir3: Int = (source3 == null ? this.dir : (this.getFootX() > source3.getFootX() ? -1 : 1));
             flag5 = dir != dir3;
         } else {
             flag5 = false;
@@ -168,7 +168,7 @@ class Spawnling extends en.Mob {
         if (flag5) {
             this.move.stop();
             var source4: en.mob.Spawner = this.source;
-            var dir4: Int = (source4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source4.cx + source4.xr) * 24.0 ? -1 : 1));
+            var dir4: Int = (source4 == null ? this.dir : (this.getFootX() > source4.getFootX() ? -1 : 1));
             super.setDirDelayed(dir4);
         }
     }

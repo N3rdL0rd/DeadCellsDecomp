@@ -61,12 +61,12 @@ class Card extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
     }
 
     public override function onTouch(e: Entity): Void {
         if (this.isGoingBackToHero && Std.is(e, en.Hero)) {
-            this._level.fx.pickUpAmmo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            this._level.fx.pickUpAmmo(this.getFootX(), this.getCenterY());
             super.destroy();
         }
         super.onTouch(e);
@@ -83,8 +83,8 @@ class Card extends en.Bullet {
         super.fixedUpdate();
         var ox2: Float = this.ox;
         var oy2: Float = this.oy;
-        var xPx: Float = (this.cx + this.xr) * 24.0;
-        var yPx: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = this.getFootX();
+        var yPx: Float = this.getFootY();
         if ((ox2 - xPx) * (ox2 - xPx) + (oy2 - yPx) * (oy2 - yPx) < this.maxDist * this.maxDist && !this.cd.has("capturedByQueen")) {
             this.t += super.get_tmod();
             this.dx = Math.cos(this.shootAng) * 0.9 * this.spd;

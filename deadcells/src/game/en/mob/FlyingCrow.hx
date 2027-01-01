@@ -105,15 +105,15 @@ class FlyingCrow extends en.Mob {
                     eCd.setF("FlyingCrowHit", cd * e.cd.baseFps, false);
                     e.setAffectS(8, 0.3);
                     e.bump(this.dir, 0.0, null);
-                    this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 6955315);
-                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_fly_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.fx.featherExplosion(this.getFootX(), this.getCenterY(), -this.dir, 6955315);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_fly_charge, this.getFootX(), this.getCenterY(), null, null, null);
                     super.destroy();
                 }
                 return;
             }
         }
-        this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 6955315);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_crow_dead, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.fx.featherExplosion(this.getFootX(), this.getCenterY(), -this.dir, 6955315);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_crow_dead, this.getFootX(), this.getCenterY(), null, null, null);
         super.destroy();
     }
 
@@ -150,8 +150,8 @@ class FlyingCrow extends en.Mob {
     }
 
     public override function onDie(): Void {
-        this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0, 6955315);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_crow_death, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.fx.featherExplosion(this.getFootX(), this.getCenterY(), 0, 6955315);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_crow_death, this.getFootX(), this.getCenterY(), null, null, null);
         super.onDie();
     }
 

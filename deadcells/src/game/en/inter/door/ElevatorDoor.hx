@@ -32,8 +32,8 @@ class ElevatorDoor extends en.inter.Door {
         super.onFocus();
         var gameHero: en.Hero = this._level.game.hero;
         var elevator: en.inter.Elevator = this.elevator;
-        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (elevator == null ? this.dir : ((elevator.cx + elevator.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
+        var dir2: Int = (elevator == null ? this.dir : (elevator.getFootX() < this.getFootX() ? -1 : 1));
         if (dir != dir2) {
             var e: LightTip = super.createLightTip(null);
             e.addActivate(Lang.t._("U28_CALL_ELEVATOR"), null, null);
@@ -42,8 +42,8 @@ class ElevatorDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var elevator2: en.inter.Elevator = this.elevator;
-        var dir: Int = (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (elevator2 == null ? this.dir : ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (by == null ? this.dir : (by.getFootX() < this.getFootX() ? -1 : 1));
+        var dir2: Int = (elevator2 == null ? this.dir : (elevator2.getFootX() < this.getFootX() ? -1 : 1));
         if (dir != dir2) {
             var elevator3: en.inter.Elevator = this.elevator;
             var enumIndex: Int = Type.enumIndex(elevator3.triggerability);
@@ -62,16 +62,15 @@ class ElevatorDoor extends en.inter.Door {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
         var elevator2: en.inter.Elevator = this.elevator;
-        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (elevator2 == null ? this.dir : ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
+        var dir2: Int = (elevator2 == null ? this.dir : (elevator2.getFootX() < this.getFootX() ? -1 : 1));
         if (dir == dir2 && this.elevator.cy < this._level.game.hero.cy && this._level.game.hero.cx >= this.elevator.cx - this.elevator.cWid / 2.0 && this.elevator.cx + this.elevator.cWid / 2.0 >= this._level.game.hero.cx && Math.abs(this.cy - this._level.game.hero.cy) < 5.0) {
-            var elevator3: en.inter.Elevator = this.elevator;
-            super.open(((this.cx + this.xr) * 24.0 < (elevator3.cx + elevator3.xr) * 24.0 ? -1 : 1), 400, 0.8);
+            super.open((this.getFootX() < this.elevator.getFootX() ? -1 : 1), 400, 0.8);
         } else {
             var flag: Bool;
             if (!this._closed) {
                 var elevator4: en.inter.Elevator = this.elevator;
-                flag = (elevator4.cy + elevator4.yr) * 24.0 != elevator4.ty || this.cy != this.elevator.cy;
+                flag = elevator4.getFootY() != elevator4.ty || this.cy != this.elevator.cy;
             } else {
                 flag = false;
             }

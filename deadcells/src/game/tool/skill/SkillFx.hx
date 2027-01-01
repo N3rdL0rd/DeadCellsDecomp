@@ -32,13 +32,11 @@ class SkillFx extends tool.skill.SkillEvent {
     }
 
     public function get_x(): Float {
-        var skillOwner: Entity = this.skill.owner;
-        return (skillOwner.cx + skillOwner.xr) * 24.0 + this.offsetX * this.dir;
+        return this.skill.owner.getFootX() + this.offsetX * this.dir;
     }
 
     public function get_y(): Float {
-        var skillOwner: Entity = this.skill.owner;
-        return (skillOwner.cy + skillOwner.yr) * 24.0 + this.offsetY;
+        return this.skill.owner.getFootY() + this.offsetY;
     }
 
     public function setVisual(allocMode: Data.FxAllocMode, innerColor: Null<Int>, outerColor: Null<Int>, alpha: Float = 1.0): Void {

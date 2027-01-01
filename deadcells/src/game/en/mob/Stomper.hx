@@ -344,7 +344,7 @@ class Stomper extends en.Mob {
             var tooFar2: Bool;
             if (flag2) {
                 var aTarget3: Entity = this.aTarget;
-                var dir: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                var dir: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
@@ -517,7 +517,7 @@ class Stomper extends en.Mob {
                     var e2: Entity = e.next();
                     var flag2: Bool;
                     if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this)) {
-                        var value: Float = (this.stomp.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
+                        var value: Float = (this.stomp.cx + 0.5) * 24.0 - e2.getFootX();
                         flag2 = (value < 0.0 ? -value : value) <= 36.0;
                     } else {
                         flag2 = false;

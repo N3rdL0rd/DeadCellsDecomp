@@ -65,15 +65,15 @@ class KingsHandBomb extends en.Interactive {
         this.hitDistort = 1.0;
         super.bump(a.dirSourceToTarget() * 0.05, 0.0, null);
         if (a.source != null) {
-            this._level.fx.stoneHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, a.dirSourceToTarget(), 4940167);
+            this._level.fx.stoneHit(this.getFootX(), this.getCenterY(), a.dirSourceToTarget(), 4940167);
         }
     }
 
     public override function onDie(): Void {
         super.onDie();
         var fx2: Fx = this._level.fx;
-        fx2.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 30, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : null);
-        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        fx2.wood(this.getFootX(), this.getCenterY(), 30, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public override function onFocus(): Void {
@@ -150,7 +150,7 @@ class KingsHandBomb extends en.Interactive {
         }
         if (this.cd.has("announce") && !this.cd.hasSetS("waitFx", 0.03, false)) {
             var cy2: Int = this.cy;
-            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), ((this.getLevelMap()).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd.getRatio("wait"));
+            this._level.fx.khBombFallAnnounce(this.getFootX(), this.getCenterY(), ((this.getLevelMap()).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd.getRatio("wait"));
         }
         if ((this.cd.getF("alive")) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;
@@ -158,11 +158,11 @@ class KingsHandBomb extends en.Interactive {
             var bob: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
             spr3.y = y3 - (bob < 0.0 ? -bob : bob);
             if (!this.cd.hasSetS("warn", 0.5, false)) {
-                this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
+                this._level.fx.grenadeWarning(this.getFootX(), this.getCenterY(), 1.0, 16711680);
             }
             var hasSetF: Bool = this.cd.hasSetS("warnCircle", 0.03, false);
             if (!hasSetF && this._level.fx != null && this.inf != null) {
-                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({  this.cd.getF("alive"); }) / this.cd.baseFps / 3.0), (({  this.cd.getF("alive"); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
+                this._level.fx.khBombRadiusAnnounce(this.getFootX(), this.getCenterY(), (this.inf.radius * 24.0), (1.0 - ({  this.cd.getF("alive"); }) / this.cd.baseFps / 3.0), (({  this.cd.getF("alive"); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
             }
         }
     }
