@@ -39,16 +39,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         var p: HParticle = this.hero._level.fx.playAnimOld("fxAirDash", (hero4.cx + hero4.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0, 1, 0.5, cast 1, true);
         if (super.get_airJumps() >= 2) {
             {
-                var rtRgbMix: Float = 1.0;
-                var rFrom: Float = (((16777215 : UInt) >>> 16) : UInt);
-                var rMix: Float = rFrom + ((((65535 : UInt) >>> 16) : UInt) - rFrom) * rtRgbMix;
-                p.r = Std.int((rMix > 0.0 ? rMix + 0.5 : (rMix < 0.0 ? rMix - 0.5 : 0.0))) / 255.0;
-                var gFrom: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                var gMix: Float = gFrom + ((((65535 : UInt) >>> 8 & 255) : UInt) - gFrom) * rtRgbMix;
-                p.g = Std.int((gMix > 0.0 ? gMix + 0.5 : (gMix < 0.0 ? gMix - 0.5 : 0.0))) / 255.0;
-                var bFrom: Float = (((16777215 : UInt) & 255) : UInt);
-                var bMix: Float = bFrom + ((((65535 : UInt) & 255) : UInt) - bFrom) * rtRgbMix;
-                p.b = Std.int((bMix > 0.0 ? bMix + 0.5 : (bMix < 0.0 ? bMix - 0.5 : 0.0))) / 255.0;
+                p.colorize(65535);
             }
         }
         p.a = 0.4;

@@ -107,16 +107,7 @@ class NecromantForceField extends en.Interactive {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         inline function colorizeWhite(p: HParticle, c: Int): Void {
-            var ratio: Float = 1.0;
-            var r: Float = ((16777215 : UInt) >>> 16 : UInt);
-            var r2: Float = r + ((c >>> 16 : UInt) - r) * ratio;
-            p.r = Std.int((r2 > 0.0 ? r2 + 0.5 : (r2 < 0.0 ? r2 - 0.5 : 0.0))) / 255.0;
-            var g: Float = ((16777215 : UInt) >>> 8 & 255 : UInt);
-            var g2: Float = g + ((c >>> 8 & 255 : UInt) - g) * ratio;
-            p.g = Std.int((g2 > 0.0 ? g2 + 0.5 : (g2 < 0.0 ? g2 - 0.5 : 0.0))) / 255.0;
-            var b: Float = ((16777215 : UInt) & 255 : UInt);
-            var b2: Float = b + ((c & 255 : UInt) - b) * ratio;
-            p.b = Std.int((b2 > 0.0 ? b2 + 0.5 : (b2 < 0.0 ? b2 - 0.5 : 0.0))) / 255.0;
+            p.colorize(c);
         }
         if (a.isSuccess() && !this.cd.has("invulnerability")) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -327,16 +318,7 @@ class NecromantForceField extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         inline function colorizeWhite(p: HParticle, c: Int): Void {
-            var ratio: Float = 1.0;
-            var r: Float = ((16777215 : UInt) >>> 16 : UInt);
-            var r2: Float = r + ((c >>> 16 : UInt) - r) * ratio;
-            p.r = Std.int((r2 > 0.0 ? r2 + 0.5 : (r2 < 0.0 ? r2 - 0.5 : 0.0))) / 255.0;
-            var g: Float = ((16777215 : UInt) >>> 8 & 255 : UInt);
-            var g2: Float = g + ((c >>> 8 & 255 : UInt) - g) * ratio;
-            p.g = Std.int((g2 > 0.0 ? g2 + 0.5 : (g2 < 0.0 ? g2 - 0.5 : 0.0))) / 255.0;
-            var b: Float = ((16777215 : UInt) & 255 : UInt);
-            var b2: Float = b + ((c & 255 : UInt) - b) * ratio;
-            p.b = Std.int((b2 > 0.0 ? b2 + 0.5 : (b2 < 0.0 ? b2 - 0.5 : 0.0))) / 255.0;
+            p.colorize(c);
         }
         super.fixedUpdate();
         var flag: Bool;

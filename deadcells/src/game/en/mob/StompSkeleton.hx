@@ -59,16 +59,8 @@ class StompSkeleton extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/StompSkeleton.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.StompSkeleton0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var arg0Yr: Float;
-        var levelMap2: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
@@ -77,13 +69,6 @@ class StompSkeleton extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var arg0Yr: Float;
-        var levelMap2: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -118,7 +103,7 @@ class StompSkeleton extends en.Mob {
         this.stopMove();
         this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
         this.cd.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
-        this.spr.get_anim().play("atkLoad", null, null).setSpeed(0.5).play("atk", 1, true);
+        this.spr.get_anim().play("atkLoad", null, null).setSpeed(0.5).chain("atk");
         this.lockAiS(99999.0);
         this.hasGravity = false;
         this.setDepth(Const.DP_FOREGROUND);
@@ -210,7 +195,7 @@ class StompSkeleton extends en.Mob {
                     this.spr.get_anim().play("atkLand", null, null).setSpeed(this.consecutiveStompCount == 0 ? 1.0 : 3.0);
                     if (this.consecutiveStompCount > 0) {
                         var anim: AnimManager = this.spr.get_anim();
-                        anim.play("atkLoad", 1, true);
+                        anim.chain("atkLoad");
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = 0.5;
                         }

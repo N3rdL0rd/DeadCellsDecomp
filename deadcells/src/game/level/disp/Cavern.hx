@@ -64,7 +64,6 @@ class Cavern extends BiomeDisp {
                     }
                 } else {
                     if (k2 == "rockRuby") {
-                        var framesLength3: Int;
                         for (i in 0...frames.length) {
                             if (frames[i] != null) {
                                 rubyRocks.push(this.level.slib.getTile(k2, i, 0.0, 1.0, null));
@@ -72,7 +71,6 @@ class Cavern extends BiomeDisp {
                         }
                     } else {
                         if (k2 == "rock") {
-                            var framesLength4: Int;
                             for (i in 0...frames.length) {
                                 if (frames[i] != null) {
                                     blueRocks.push(this.level.slib.getTile(k2, i, 0.0, 1.0, null));
@@ -160,7 +158,6 @@ class Cavern extends BiomeDisp {
                 if (flag) {
                     var lmap7: LevelMap = this.lmap;
                     var rightCx = cx + 1;
-                    var flag3: Bool;
                     flag2 = !(rightCx >= 0 && rightCx < lmap7.wid && cy >= 0 && cy < lmap7.hei && lmap7.collisions[rightCx + cy * lmap7.wid] & 64 != 0);
                 } else {
                     flag2 = false;
@@ -178,7 +175,6 @@ class Cavern extends BiomeDisp {
                 if (flag4) {
                     var lmap9: LevelMap = this.lmap;
                     var belowCy = cy + 1;
-                    var flag6: Bool;
                     flag5 = !(cx >= 0 && cx < lmap9.wid && belowCy >= 0 && belowCy < lmap9.hei && lmap9.collisions[cx + belowCy * lmap9.wid] & 64 != 0);
                 } else {
                     flag5 = false;
@@ -198,7 +194,6 @@ class Cavern extends BiomeDisp {
                     var lmap11: LevelMap = this.lmap;
                     var rightCx = cx + 1;
                     var belowCy = cy + 1;
-                    var flag9: Bool;
                     flag8 = !(rightCx >= 0 && rightCx < lmap11.wid && belowCy >= 0 && belowCy < lmap11.hei && lmap11.collisions[rightCx + belowCy * lmap11.wid] & 64 != 0);
                 } else {
                     flag8 = false;
@@ -218,7 +213,6 @@ class Cavern extends BiomeDisp {
             rng3.seed = seed;
             if (((Std.int(seed) & 1073741823) : Int) % 100 < 75) {
                 var tName: String;
-                var n: Int;
                 switch (Type.enumIndex(c.type)) {
                     case 2:
                         tName = (c.wid > 2 && c.hei > 2 ? "rockRightBig" : (c.wid > 1 && c.hei > 1 ? "rockRightMedium" : "rockRightSmall"));
@@ -712,10 +706,7 @@ class Cavern extends BiomeDisp {
         e2.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
         e2.scaleY *= 0.42;
         var e1Color: h3d.Vector = e2.color;
-        e1Color.x = 0.12156862745098039;
-        e1Color.y = 0.4588235294117647;
-        e1Color.z = 0.49411764705882355;
-        e1Color.w = 1.0;
+        e1Color.set(0.12156862745098039, 0.4588235294117647, 0.49411764705882355);
         e2.alpha = 1.0;
         p = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;
@@ -734,10 +725,7 @@ class Cavern extends BiomeDisp {
         e3.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei3) * p.scrollY + pVhei3) / e3.tile.height;
         e3.scaleY *= 0.45;
         var e11Color: h3d.Vector = e3.color;
-        e11Color.x = 0.24705882352941178;
-        e11Color.y = 0.047058823529411764;
-        e11Color.z = 0.16470588235294117;
-        e11Color.w = 1.0;
+        e11Color.set(0.24705882352941178, 0.047058823529411764, 0.16470588235294117);
         e3.alpha = 0.7;
     }
 
@@ -759,10 +747,7 @@ class Cavern extends BiomeDisp {
         e.scaleY = ((pBounds3.yMax - pBounds3.yMin - pVhei) * p.scrollY + pVhei) / e.tile.height;
         e.scaleY *= 0.5;
         var eColor: h3d.Vector = e.color;
-        eColor.x = 0.9411764705882353;
-        eColor.y = 0.06666666666666667;
-        eColor.z = 0.5411764705882353;
-        eColor.w = 1.0;
+        eColor.set(0.9411764705882353, 0.06666666666666667, 0.5411764705882353);
         e.alpha = 0.5;
         e.blendMode = h2d.BlendMode.Add;
     }

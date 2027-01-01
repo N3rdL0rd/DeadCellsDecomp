@@ -32,14 +32,6 @@ class BridgeLever extends en.Interactive {
     }
 
     public function getBridge(): Void {
-        var pivot: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var libGroup: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         if (this.bridge != null) {
             return;
         }
@@ -140,7 +132,7 @@ class BridgeLever extends en.Interactive {
         });
         gc.cm.__add(function() {
         var play: AnimManager = this.spr.get_anim().play("Activation", null, null);
-        play.play("End", 1, true);
+        play.chain("End");
         play.stopOnLastFrame();
     }, 0, null);
         gc.cm.__add(function() {}, 3000, null);

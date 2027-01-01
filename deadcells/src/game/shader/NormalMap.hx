@@ -19,7 +19,7 @@ class NormalMap extends hxsl.Shader {
     public function new(texture: h3d.mat.Texture) {
         super();
         this.texture = texture;
-        this.scale.set(1.0, 1.0, 1.0, 1.0);
+        this.scale.set(1.0, 1.0, 1.0);
         this.priority = 10;
     }
 }

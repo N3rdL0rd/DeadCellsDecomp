@@ -460,10 +460,7 @@ class Active extends Entity {
         this.spr.alpha = 1.0;
         this.spr.set_visible(true);
         var sprColor: h3d.Vector = this.spr.color;
-        sprColor.x = 1.0;
-        sprColor.y = 1.0;
-        sprColor.z = 1.0;
-        sprColor.w = 1.0;
+        sprColor.set(1.0, 1.0, 1.0);
     }
 
     public override function dispose(): Void {

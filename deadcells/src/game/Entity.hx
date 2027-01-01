@@ -3636,10 +3636,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         if (this.nrmShader != null) {
             var nrmShaderScale__: h3d.Vector = this.nrmShader.scale;
-            nrmShaderScale__.x = (this.dir < 0 ? -1.0 : 1.0);
-            nrmShaderScale__.y = 1.0;
-            nrmShaderScale__.z = 1.0;
-            nrmShaderScale__.w = 1.0;
+            nrmShaderScale__.set((this.dir < 0 ? -1.0 : 1.0), 1.0, 1.0);
         }
         if (this.outlineShader != null) {
             if (this.outlineDummy != null) {

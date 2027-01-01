@@ -68,7 +68,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         var play: AnimManager = by.spr.get_anim().play("what", null, null);
-        play.play("idleThink", 1, true);
+        play.chain("idleThink");
         play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U26_BLASPHEMOUS_SKINUNLOCK_REACT"), null, null, null), 0, null);
@@ -79,7 +79,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         var play: AnimManager = by.spr.get_anim().play("yes", null, null);
-        play.play("idleThink", 1, true);
+        play.chain("idleThink");
         play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U26_HLD_SKINUNLOCK_REACT"), null, null, null), 0, null);
@@ -90,8 +90,8 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         var play: AnimManager = by.spr.get_anim().play("travolta", null, null);
-        play.play("travoltaIdle", 1, true);
-        play.play("idleThink", 1, true);
+        play.chain("travoltaIdle");
+        play.chain("idleThink");
         play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U26_HK_SKINUNLOCK_REACT"), null, null, null), 0, null);
@@ -105,7 +105,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         var play: AnimManager = by.spr.get_anim().play("fightIdle", null, null);
-        play.play("idleThink", 1, true);
+        play.chain("idleThink");
         play.play("think", 99999, true);
     }, 0, null);
         }
@@ -114,7 +114,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         var play: AnimManager = by.spr.get_anim().play("AtkBlasphemousFlask", null, null);
-        play.play("idleThink", 1, true);
+        play.chain("idleThink");
         play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U26_COTDG_SKINUNLOCK_REACT"), null, null, null), 0, null);
@@ -150,7 +150,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK"), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).play("yes", 1, true); }, 0, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).chain("yes"); }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK_REACT"), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
         }
@@ -158,7 +158,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK"), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).play("determined", 1, true); }, 0, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).chain("determined"); }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK_REACT"), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
         }
@@ -166,7 +166,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK"), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).play("no", 1, true); }, 0, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).chain("no"); }, 0, null);
             gc.cm.__add(() -> by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK_REACT"), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
         }

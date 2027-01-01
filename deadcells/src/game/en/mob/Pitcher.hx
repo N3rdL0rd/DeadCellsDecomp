@@ -52,17 +52,8 @@ class Pitcher extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Laurel0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
@@ -71,14 +62,6 @@ class Pitcher extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -128,7 +111,6 @@ class Pitcher extends en.Mob {
     public function chooseThrowingSpot(): tool.CPoint {
         var inf: Data.Mob_skill = super.getOldSkillInfos("throw");
         var hasSpikes: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
-        var n: Int;
         for (underY in pt.cy...this.getLevelMap().getGroundY(pt.cx, pt.cy)) {
             var levelMap: LevelMap = this.getLevelMap();
             var spotK: Int = 17;
@@ -376,7 +358,7 @@ class Pitcher extends en.Mob {
     };
         atk.dynOnAttackAnim = () -> {
         this._level.fx.playEnmAnim("fxLaurelAtk/fxLaurelAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, cast(inf.execAnimSpd, Float) * atk.getCastSpeed(), null);
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).play("atkIdle", 1, true);
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).chain("atkIdle");
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -567,11 +549,6 @@ class Pitcher extends en.Mob {
         this.throwHardyAtk.addSurroundingCircle(inf4.radius);
         this.throwHardyAtk.interruptIfCannotUseAnymore = true;
         this.throwHardyAtk.canUse = function(): Bool {
-        var levelMap3: LevelMap;
-        var dir5: Int;
-        var rpY2: LevelMap;
-        var dir4: Int;
-        var flag: Int;
         var list2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (list2 && this.aTarget != null) {
             return !this.aTarget.inSanctuaryRoom(this);
@@ -605,7 +582,7 @@ class Pitcher extends en.Mob {
         return;
     };
         this.throwHardyAtk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).play("throwIdle", 1, true);
+        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).chain("throwIdle");
         this.throwHardyAtk.playReleaseSfx(null, null);
         return;
     };
@@ -639,20 +616,10 @@ class Pitcher extends en.Mob {
         this.throwRockAtk.addFrontRect(inf2.radius, 3.0, inf2.props.triggerDistance, null, null);
         this.throwRockAtk.canUse = function(): Bool {
         var levelMap: LevelMap;
-        var levelMap: LevelMap;
-        var rpY3: LevelMap;
         var arg0Cx: Int;
-        var arg0Cx: Int;
-        var n2: Int;
-        var arg0Yr: Float;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
-        var levelMap2: LevelMap;
         var groundYr: Float;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
-        var flag: Int;
-        var n3: Int;
         var list2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         return list2 && this.aTarget != null;
     };
@@ -667,17 +634,13 @@ class Pitcher extends en.Mob {
         return;
     };
         this.throwRockAtk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).play("atkCLoadIdle", 1, true);
+        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).chain("atkCLoadIdle");
         this.throwRockAtk.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("fxLaurelAtkC/fxLaurelAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, cast(inf2.execAnimSpd, Float) * this.throwRockAtk.getCastSpeed(), null);
         this._level.fx.groundStones((this.cx + this.xr) * 24.0 - this.dir * 24, (this.cy + this.yr) * 24.0, null, 0.5);
         return;
     };
         this.throwRockAtk.dynOnChargeComplete = () -> {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
         var dir: Int = this.dir;
         var ang: Float = (dir == 1 ? -cast(inf2.props.ang, Float) : 3.14 + cast(inf2.props.ang, Float));

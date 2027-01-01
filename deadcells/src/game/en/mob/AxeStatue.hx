@@ -210,7 +210,7 @@ class AxeStatue extends en.Mob {
         stomp.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         play.setSpeed(cast(inf.execAnimSpd, Float));
-        play.play("atkALoadIdle", 1, true);
+        play.chain("atkALoadIdle");
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float) * 2.0;
         }

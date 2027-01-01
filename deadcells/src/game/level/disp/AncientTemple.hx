@@ -567,10 +567,7 @@ class AncientTemple extends BiomeDisp {
         e.scaleY = ((pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei) / e.tile.height;
         e.scaleY *= 0.4;
         var eColor: h3d.Vector = e.color;
-        eColor.x = 0.3254901960784314;
-        eColor.y = 0.06274509803921569;
-        eColor.z = 0.4;
-        eColor.w = 1.0;
+        eColor.set(0.3254901960784314, 0.06274509803921569, 0.4);
         e.alpha = 0.55;
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds3: h2d.col.Bounds = p.bounds;
@@ -589,10 +586,7 @@ class AncientTemple extends BiomeDisp {
         e2.scaleY = ((pBounds5.yMax - pBounds5.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
         e2.scaleY *= 0.33;
         var e1Color: h3d.Vector = e2.color;
-        e1Color.x = 0.9568627450980393;
-        e1Color.y = 0.054901960784313725;
-        e1Color.z = 0.30980392156862746;
-        e1Color.w = 1.0;
+        e1Color.set(0.9568627450980393, 0.054901960784313725, 0.30980392156862746);
         e2.alpha = 0.0;
     }
 
@@ -610,10 +604,7 @@ class AncientTemple extends BiomeDisp {
         var lightColor: Int = 1149674;
         this.biomeFxColor = 1149674;
         var scrollerShadowColor: h3d.Vector = this.level.scroller.shadowColor;
-        scrollerShadowColor.x = 0.06666666666666667;
-        scrollerShadowColor.y = 0.5411764705882353;
-        scrollerShadowColor.z = 0.9176470588235294;
-        scrollerShadowColor.w = 1.0;
+        scrollerShadowColor.set(0.06666666666666667, 0.5411764705882353, 0.9176470588235294);
         if (this.altColors) {
             glowColor = 15352081;
             camFogTop = 15352081;
@@ -623,10 +614,7 @@ class AncientTemple extends BiomeDisp {
             lightColor = 15352081;
             this.biomeFxColor = 15352081;
             var scrollerShadowColor2: h3d.Vector = this.level.scroller.shadowColor;
-            scrollerShadowColor2.x = 0.9176470588235294;
-            scrollerShadowColor2.y = 0.2549019607843137;
-            scrollerShadowColor2.z = 0.06666666666666667;
-            scrollerShadowColor2.w = 1.0;
+            scrollerShadowColor2.set(0.9176470588235294, 0.2549019607843137, 0.06666666666666667);
         }
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.perlinNoise.toTexture();
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowColor, animationTextureMask: glowAnimationMask }];

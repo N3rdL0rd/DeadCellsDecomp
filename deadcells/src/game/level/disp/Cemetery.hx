@@ -618,10 +618,7 @@ class Cemetery extends BiomeDisp {
             e2.scaleY = ((pBounds4.yMax - pBounds4.yMin - vwid) * p.scrollY + vwid) / e2.tile.height;
             e2.scaleY *= 0.4;
             var e1Color: h3d.Vector = e2.color;
-            e1Color.x = 0.0392156862745098;
-            e1Color.y = 0.050980392156862744;
-            e1Color.z = 0.1450980392156863;
-            e1Color.w = 1.0;
+            e1Color.set(0.0392156862745098, 0.050980392156862744, 0.1450980392156863);
             e2.alpha = 0.65;
         }
         }
@@ -682,10 +679,7 @@ class Cemetery extends BiomeDisp {
             e2.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
             e2.scaleY *= 0.3;
             var e1Color2: h3d.Vector = e2.color;
-            e1Color2.x = 0.9176470588235294;
-            e1Color2.y = 0.07058823529411765;
-            e1Color2.z = 0.30980392156862746;
-            e1Color2.w = 1.0;
+            e1Color2.set(0.9176470588235294, 0.07058823529411765, 0.30980392156862746);
             e2.alpha = 0.12;
         }
     }

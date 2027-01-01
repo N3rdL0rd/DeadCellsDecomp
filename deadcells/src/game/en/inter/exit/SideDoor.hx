@@ -44,10 +44,7 @@ class SideDoor extends en.inter.Exit {
         (cast this.front.addShader(new DefLighted(0.85)) : DefLighted);
         var nrmShader: NormalMap = new NormalMap(this._level.norm);
         var nrmShaderScale__: h3d.Vector = nrmShader.scale;
-        nrmShaderScale__.x = (this.dir < 0 ? -1.0 : 1.0);
-        nrmShaderScale__.y = 1.0;
-        nrmShaderScale__.z = 1.0;
-        nrmShaderScale__.w = 1.0;
+        nrmShaderScale__.set((this.dir < 0 ? -1.0 : 1.0), 1.0, 1.0);
         (cast this.front.addShader(nrmShader) : NormalMap);
         this._level.scroller.addChildAt(this.front, Const.DP_ROOM_FRONT_HERO);
         this.front.blendMode = h2d.BlendMode.None;
@@ -56,10 +53,7 @@ class SideDoor extends en.inter.Exit {
         this.grid = hSprite2;
         nrmShader = new NormalMap(this._level.norm);
         var nrmShaderScale__2: h3d.Vector = nrmShader.scale;
-        nrmShaderScale__2.x = (this.dir < 0 ? -1.0 : 1.0);
-        nrmShaderScale__2.y = 1.0;
-        nrmShaderScale__2.z = 1.0;
-        nrmShaderScale__2.w = 1.0;
+        nrmShaderScale__2.set((this.dir < 0 ? -1.0 : 1.0), 1.0, 1.0);
         (cast this.grid.addShader(nrmShader) : NormalMap);
         this._level.scroller.addChildAt(this.grid, Const.DP_ROOM_WALLS);
         this.grid.blendMode = h2d.BlendMode.None;

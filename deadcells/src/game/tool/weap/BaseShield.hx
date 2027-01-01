@@ -123,7 +123,7 @@ class BaseShield extends tool.Weapon {
             }
         }
         var reverse: AnimManager = this.owner.spr.get_anim().playCustomSequence(this.parryAnimId, 0, 4, null).reverse();
-        reverse.play(this.holdAnimId, 1, true);
+        reverse.chain(this.holdAnimId);
         reverse.stopOnLastFrame();
         this.onShieldChargeStart();
         return;

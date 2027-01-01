@@ -596,7 +596,7 @@ class Door extends en.Interactive {
         by.lockControlsS(0.3);
         var play: AnimManager = by.spr.get_anim().play("rollStart", null, null);
         play.setSpeed(0.5);
-        play.play("rollEnd", 1, true);
+        play.chain("rollEnd");
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.75;
         }

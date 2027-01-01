@@ -21,7 +21,7 @@ class Intengible extends hxsl.Shader {
     public function new(noise: h3d.mat.Texture) {
         super();
         this.noiseTexture = noise;
-        this.noiseScale.set(1.0 / noise.width, 1.0 / noise.height, 0.0, 1.0);
+        this.noiseScale.set(1.0 / noise.width, 1.0 / noise.height);
         this.priority = 90;
     }
 }

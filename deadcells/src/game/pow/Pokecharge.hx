@@ -345,7 +345,7 @@ class Pokecharge extends Power {
                         if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = speed;
             }
-            play.play("castA", 1, true);
+            play.chain("castA");
             play.loop(null);
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("charging", cast(ct, Float) * this.cd.baseFps, false);

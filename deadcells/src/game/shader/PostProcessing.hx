@@ -156,9 +156,9 @@ class PostProcessing extends h3d.shader.ScreenShader {
         var v45: h3d.Vector = new h3d.Vector();
         v45.set(1.0, 1.0);
         v45.normalize();
-        this.caRdir.set(0.0, -1.0, 0.0, 1.0);
-        this.caGdir.set(v45.x, v45.y, 0.0, 1.0);
-        this.caBdir.set(-v45.x, v45.y, 0.0, 1.0);
+        this.caRdir.set(0.0, -1.0);
+        this.caGdir.set(v45.x, v45.y);
+        this.caBdir.set(-v45.x, v45.y);
         this.caAmount = 0.0;
         this.desatAmount = 0.0;
         this.vignetteAmount = 0.0;

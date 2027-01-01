@@ -205,9 +205,6 @@ class Collector extends en.mob.Boss {
         var levelMap2: LevelMap;
         var arg0Cx: Int;
         var belowCy: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
         var cx: LevelMap;
         var cx2: Int;
         var cy: Int;
@@ -250,9 +247,6 @@ class Collector extends en.mob.Boss {
         var levelMap3: LevelMap;
         var arg0Cx: Int;
         var levelMap2: Int;
-        var arg0Yr: Float;
-        var levelMap5: LevelMap;
-        var groundYr: Float;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy2: Int;
@@ -291,9 +285,6 @@ class Collector extends en.mob.Boss {
         var levelMap3: LevelMap;
         var arg0Cx: Int;
         var levelMap2: Int;
-        var arg0Yr: Float;
-        var levelMap5: LevelMap;
-        var groundYr: Float;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy2: Int;
@@ -332,9 +323,6 @@ class Collector extends en.mob.Boss {
         var levelMap5: LevelMap;
         var arg0Cx: Int;
         var belowCy: Int;
-        var arg0Yr: Float;
-        var levelMap2: LevelMap;
-        var groundYr: Float;
         var levelMap6: LevelMap;
         var cx3: Int;
         var cx: Int;
@@ -664,33 +652,17 @@ class Collector extends en.mob.Boss {
         this.bigStompSkill.dynOnExecute = (r) -> {
         var levelMap: LevelMap;
         var this2: en.mob.boss.Collector;
-        var cx2: Int;
         var this3: en.mob.boss.Collector;
-        var cy2: Int;
         var levelMap8: LevelMap;
         var levelMap2: LevelMap;
         var this4: en.mob.boss.Collector;
-        var cx3: Int;
         var this5: en.mob.boss.Collector;
-        var cy4: Int;
         var levelMap3: LevelMap;
         var o: tool.Team.TeamIterator;
         var o2: Entity;
-        var levelMap4: LevelMap;
         var levelMap5: LevelMap;
-        var o1Yr: Float;
-        var levelMap6: LevelMap;
-        var value3: Float;
         var levelMap7: LevelMap;
         var delayer: Delayer;
-        var cdInst3: tool.Cooldown.ToolCdInst;
-        var value4: Float;
-        var cdInst4: tool.Cooldown.ToolCdInst;
-        var value5: Float;
-        var cdInst5: tool.Cooldown.ToolCdInst;
-        var value6: Float;
-        var toolCdInst4: tool.Cooldown.ToolCdInst;
-        var cdInst6: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var this9: en.mob.boss.Collector;
         var randomSay: Array<Dynamic>;
@@ -844,21 +816,7 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.bigStompSkill.dynOnInterrupt = function(_arg: Float) {
-        var value9: Float;
-        var cdInst3: tool.Cooldown.ToolCdInst;
-        var cdInst4: tool.Cooldown.ToolCdInst;
-        var arg0Cd4: tool.Cooldown;
-        var levelMap2: Float;
-        var cdInst5: tool.Cooldown.ToolCdInst;
-        var arg0Cd5: tool.Cooldown;
-        var value10: Float;
-        var toolCdInst4: tool.Cooldown.ToolCdInst;
-        var cdInst6: tool.Cooldown.ToolCdInst;
-        var arg0Cd6: tool.Cooldown;
-        var levelMap4: Float;
-        var cdInst7: tool.Cooldown.ToolCdInst;
         var frames2: Float;
-        var toolCdInst7: tool.Cooldown.ToolCdInst;
         var value7: Null<Float> = cast 1;
         if (value7 == null) {
             value7 = cast -1;
@@ -1008,21 +966,7 @@ class Collector extends en.mob.Boss {
             this.spr.get_anim().stopWithStateAnims();
         };
         this.spinSkill.dynOnInterrupt = function(_arg: Float) {
-        var value9: Float;
-        var cdInst3: tool.Cooldown.ToolCdInst;
-        var cdInst4: tool.Cooldown.ToolCdInst;
-        var arg0Cd4: tool.Cooldown;
-        var levelMap2: Float;
-        var cdInst5: tool.Cooldown.ToolCdInst;
-        var arg0Cd5: tool.Cooldown;
-        var value10: Float;
-        var toolCdInst4: tool.Cooldown.ToolCdInst;
-        var cdInst6: tool.Cooldown.ToolCdInst;
-        var arg0Cd6: tool.Cooldown;
-        var levelMap4: Float;
-        var cdInst7: tool.Cooldown.ToolCdInst;
         var frames2: Float;
-        var toolCdInst7: tool.Cooldown.ToolCdInst;
         var value7: Null<Float> = cast 1;
         if (value7 == null) {
             value7 = cast -1;
@@ -1590,21 +1534,10 @@ class Collector extends en.mob.Boss {
         var levelMap9: LevelMap;
         var roomAt2: Room;
         var levelMap10: LevelMap;
-        var room3: Room;
-        var levelMap11: LevelMap;
-        var room: Room;
-        var levelMap12: LevelMap;
         var roomAt3: Room;
         var levelMap: LevelMap;
         var roomAt4: Room;
         var levelMap13: LevelMap;
-        var room2: Room;
-        var levelMap14: LevelMap;
-        var n11: Int;
-        var levelMap5: Room;
-        var levelMap15: LevelMap;
-        var value8: Float;
-        var cdInst3: tool.Cooldown.ToolCdInst;
         var roomAt5: Room;
         var levelMap2: LevelMap;
         var roomAt6: Room;
@@ -2552,7 +2485,7 @@ class Collector extends en.mob.Boss {
         var distSq: Float;
         this.cd.setS("drink", 99999.0, false);
         var play: AnimManager = this.spr.get_anim().play("idleDrink", null, null);
-        play.play("drink", 1, true);
+        play.chain("drink");
         play.loop(null);
         this.move.stop();
         super.cleanDOT();

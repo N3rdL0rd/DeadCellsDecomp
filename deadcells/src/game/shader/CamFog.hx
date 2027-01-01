@@ -14,7 +14,6 @@ class CamFog extends hxsl.Shader {
         @param var lContribs : Vec3;
         @param var speed : Float;
         @param var cameraPos : Vec2;
-        var calculatedUV : Vec2;
         var pixelColor : Vec4;
         var absolutePosition : Vec4;
         var screenUV : Vec2;
@@ -34,13 +33,13 @@ class CamFog extends hxsl.Shader {
             throw "texture wrap whould be set on Repeat";
         }
         this.texture = texture;
-        this.uvScale.set(1.0 / texture.width, 1.0 / texture.height, 1.0, 1.0);
+        this.uvScale.set(1.0 / texture.width, 1.0 / texture.height, 1.0);
         this.speed = 48.0;
         this.topColor.set(1.0, 1.0, 1.0, 0.0);
         this.botColor.set(1.0, 1.0, 1.0, 1.0);
         this.lnParams.set(1.0, 0.0, 1.0, 0.66);
         this.lmParams.set(0.5, 1.0, 0.875, 0.33);
         this.lfParams.set(-0.5, -1.0, 0.75, 0.05);
-        this.lContribs.set(0.33, 0.33, 0.33, 1.0);
+        this.lContribs.set(0.33, 0.33, 0.33);
     }
 }

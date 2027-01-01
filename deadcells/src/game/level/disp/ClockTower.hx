@@ -238,7 +238,6 @@ class ClockTower extends BiomeDisp {
 
     public override function decorateRoom(r: Room): Void {
         var e: HSprite;
-        var ePivot: SpritePivot;
         var self = this;
         super.decorateRoom(r);
         var normalShader: NormalMap = new NormalMap(this.level.norm);
@@ -405,10 +404,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky26, 0.5, 0.5, rpOwner.rng.random, null), scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         var sunColor: h3d.Vector = sun.color;
-        sunColor.x = 1.0;
-        sunColor.y = 0.9176470588235294;
-        sunColor.z = 0.7098039215686275;
-        sunColor.w = 1.0;
+        sunColor.set(1.0, 0.9176470588235294, 0.7098039215686275);
         sun.blendMode = h2d.BlendMode.None;
         var p2: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
         p2.blendMode = h2d.BlendMode.None;
@@ -494,10 +490,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         e2.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei) * p.scrollY + pVhei) / e2.tile.height;
         e2.scaleY *= 0.33;
         var e1Color: h3d.Vector = e2.color;
-        e1Color.x = 0.7843137254901961;
-        e1Color.y = 0.00784313725490196;
-        e1Color.z = 0.15294117647058825;
-        e1Color.w = 1.0;
+        e1Color.set(0.7843137254901961, 0.00784313725490196, 0.15294117647058825);
         e2.alpha = 0.5;
         {
         var lmapBounds11: h2d.col.Bounds = this.lmap.bounds;
@@ -533,10 +526,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         e2.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
         e2.scaleY *= 0.33;
         var e1Color2: h3d.Vector = e2.color;
-        e1Color2.x = 0.0;
-        e1Color2.y = 0.011764705882352941;
-        e1Color2.z = 0.43137254901960786;
-        e1Color2.w = 1.0;
+        e1Color2.set(0.0, 0.011764705882352941, 0.43137254901960786);
         e2.alpha = 0.66;
         }
         this.gears = ([] : Array<Gear>);

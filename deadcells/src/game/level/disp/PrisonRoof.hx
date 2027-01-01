@@ -476,10 +476,7 @@ class PrisonRoof extends BiomeDisp {
             sun = new h2d.Bitmap(atlas.getTile(rpKey43, 0, 0.5, 0.5, null), scat);
             super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor: h3d.Vector = sun.color;
-            sunColor.x = 0.12549019607843137;
-            sunColor.y = 1.0;
-            sunColor.z = 0.807843137254902;
-            sunColor.w = 1.0;
+            sunColor.set(0.12549019607843137, 1.0, 0.807843137254902);
             sun.blendMode = h2d.BlendMode.None;
         } else {
             scat = new Scatterer(p);
@@ -487,10 +484,7 @@ class PrisonRoof extends BiomeDisp {
             sun = new h2d.Bitmap(atlas.getTile(rpKey53, 0, 0.5, 0.5, null), scat);
             super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor2: h3d.Vector = sun.color;
-            sunColor2.x = 1.0;
-            sunColor2.y = 0.9176470588235294;
-            sunColor2.z = 0.7098039215686275;
-            sunColor2.w = 1.0;
+            sunColor2.set(1.0, 0.9176470588235294, 0.7098039215686275);
             sun.blendMode = h2d.BlendMode.None;
         }
         }
@@ -682,10 +676,7 @@ class PrisonRoof extends BiomeDisp {
         }
             e.scaleY *= 0.4;
             var e1Color: h3d.Vector = e.color;
-            e1Color.x = 0.06666666666666667;
-            e1Color.y = 0.12549019607843137;
-            e1Color.z = 0.23137254901960785;
-            e1Color.w = 1.0;
+            e1Color.set(0.06666666666666667, 0.12549019607843137, 0.23137254901960785);
             e.alpha = 0.65;
         } else {
             var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
@@ -704,10 +695,7 @@ class PrisonRoof extends BiomeDisp {
         }
             e.scaleY *= 0.33;
             var e1Color2: h3d.Vector = e.color;
-            e1Color2.x = 0.7843137254901961;
-            e1Color2.y = 0.00784313725490196;
-            e1Color2.z = 0.15294117647058825;
-            e1Color2.w = 1.0;
+            e1Color2.set(0.7843137254901961, 0.00784313725490196, 0.15294117647058825);
             e.alpha = 0.5;
         }
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.6, 0.6);
@@ -813,10 +801,7 @@ class PrisonRoof extends BiomeDisp {
             e2.scaleY = ((pBounds9.yMax - pBounds9.yMin - pVhei) * p.scrollY + pVhei) / e2.tile.height;
             e2.scaleY *= 0.45;
             var e11Color: h3d.Vector = e2.color;
-            e11Color.x = 0.6901960784313725;
-            e11Color.y = 0.16862745098039217;
-            e11Color.z = 0.8;
-            e11Color.w = 1.0;
+            e11Color.set(0.6901960784313725, 0.16862745098039217, 0.8);
             e2.alpha = 0.3;
         } else {
             var e2 = new h2d.Bitmap(t, p);
@@ -828,10 +813,7 @@ class PrisonRoof extends BiomeDisp {
             e2.scaleY = ((pBounds11.yMax - pBounds11.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
             e2.scaleY *= 0.33;
             var e11Color2: h3d.Vector = e2.color;
-            e11Color2.x = 0.0;
-            e11Color2.y = 0.011764705882352941;
-            e11Color2.z = 0.43137254901960786;
-            e11Color2.w = 1.0;
+            e11Color2.set(0.0, 0.011764705882352941, 0.43137254901960786);
             e2.alpha = 0.66;
         }
     }

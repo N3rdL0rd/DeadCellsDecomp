@@ -222,30 +222,25 @@ class Crow extends Critter {
             if (this.fixed || this.cd.has("idle")) {
                 if (!this.cd.has("lookBackLock")) {
                     var cd2: Cooldown = this.cd;
-                    var value2: Float;
                     var rpFpscd2 = this.cd;
                     cd2.setF("lookingBack", (0.3 + Math.random() * 0.3) * rpFpscd2.baseFps, true, null);
                     var cd3: Cooldown = this.cd;
                     var cd4: Cooldown = this.cd;
                     var frames: Float = this.cd.getF("lookingBack");
-                    var value3: Float;
                     cd3.setF("lookBackLock", (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps, true, null);
                 }
                 if (!this.cd.has("lookingBack") && !this.cd.has("pickLock")) {
                     var cd5: Cooldown = this.cd;
-                    var value4: Float;
                     var rpFpscd5 = this.cd;
                     cd5.setF("picking", (0.15 + Math.random() * 0.25) * rpFpscd5.baseFps, true, null);
                     if (Std.random(100) < 15) {
                         var cd6: Cooldown = this.cd;
-                        var value5: Float;
                         var rpFpscd6 = this.cd;
                         cd6.setF("pickLock", (3.0 + Math.random() * 3.0) * rpFpscd6.baseFps, true, null);
                     } else {
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("picking");
-                        var value6: Float;
                         cd7.setF("pickLock", (frames2 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps, true, null);
                     }
                 }
@@ -266,13 +261,11 @@ class Crow extends Critter {
                     rpCrow356.dir = n2 > 0 ? 1 : n2 < 0 ? -1 : rpCrow356.dir;
                     }
                     var cd9: Cooldown = this.cd;
-                    var value7: Float;
                     var rpFpscd9 = this.cd;
                     cd9.setF("switchDir", (3.0 + Math.random() * 5.0) * rpFpscd9.baseFps, true, null);
                 }
                 if (!this.cd.has("switchDir")) {
                     var cd10: Cooldown = this.cd;
-                    var value8: Float;
                     var rpFpscd10 = this.cd;
                     cd10.setF("switchDir", (3.0 + Math.random() * 5.0) * rpFpscd10.baseFps, true, null);
                     var rpCrow474 = this;
@@ -299,7 +292,6 @@ class Crow extends Critter {
                     this.dx = (0.1 + Math.random() * 0.1) * this.dir * this.spd;
                     this.dy = -(0.1 + Math.random() * 0.06);
                     var cd11: Cooldown = this.cd;
-                    var value9: Float;
                     var rpFpscd11 = this.cd;
                     cd11.setF("step", (0.3 + Math.random() * 0.3) * rpFpscd11.baseFps, true, null);
                 }
@@ -315,7 +307,6 @@ class Crow extends Critter {
                 if (hasColl2 && this.dy == 0.0 && this.jumps <= 0) {
                     this.jumps = 1 + Std.random(4);
                     var cd12: Cooldown = this.cd;
-                    var value10: Float;
                     var rpFpscd12 = this.cd;
                     cd12.setF("idle", (1.0 + Math.random() * 2.0) * rpFpscd12.baseFps, true, null);
                 }
@@ -336,7 +327,6 @@ class Crow extends Critter {
             }
             if (!this.cd.has("proxCheck")) {
                 var cd13: Cooldown = this.cd;
-                var value11: Float;
 
                 cd13.setF("proxCheck", 0.3 * this.cd.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
@@ -354,10 +344,7 @@ class Crow extends Critter {
             }
             if (this.sndSpace != null) {
                 var sndSpacePosition: h3d.Vector = this.sndSpace.position;
-                sndSpacePosition.x = (this.cx + this.xr) * 24.0 / 24.0;
-                sndSpacePosition.y = ((this.cy + this.yr) * 24.0 - this.radius) / 24.0;
-                sndSpacePosition.z = 8.0;
-                sndSpacePosition.w = 1.0;
+                sndSpacePosition.set((this.cx + this.xr) * 24.0 / 24.0, ((this.cy + this.yr) * 24.0 - this.radius) / 24.0, 8.0);
             }
         }
     }

@@ -37,6 +37,6 @@ class Scatter extends h3d.shader.ScreenShader {
         this.decay = 0.95;
         this.density = 0.9;
         this.weight = 1.0;
-        this.lightPos.set(0.5, 0.5, 0.0, 1.0);
+        this.lightPos.set(0.5, 0.5);
     }
 }

@@ -1024,7 +1024,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 announced = false;
                 var play: AnimManager = this.spr.get_anim().play(this.idleToAnim(inf.chargeAnim), null, null);
                 play.setSpeed(cast(inf.chargeAnimSpd, Float));
-                play.play(inf.chargeAnim, 1, true);
+                play.chain(inf.chargeAnim);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
                 }
@@ -1359,7 +1359,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         this.tauntAtk.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).play("idleIdleDefense", 1, true);
+            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).chain("idleIdleDefense");
             return;
         };
         this.tauntAtk.dynOnChargeComplete = () -> {};
@@ -1869,7 +1869,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.repelBulletSkill.dynOnAttackAnim = function(): AnimManager {
                 var play: AnimManager = this.spr.get_anim().play("loadThrowBullets", null, null);
                 play.setSpeed(cast(inf.execAnimSpd, Float));
-                play.play(inf.execAnim, 1, true);
+                play.chain(inf.execAnim);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
@@ -2123,7 +2123,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var frames: Float = cast(inf.execAnimSpd, Float) * this.disableGrenadeSkill.getCastSpeed();
                 this.playFx(fxId, frames, this.disableGrenadeSkill);
                 var play: AnimManager = this.spr.get_anim().play(this.loadToAnim(inf.execAnim), null, null);
-                play.play(inf.execAnim, 1, true);
+                play.chain(inf.execAnim);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
@@ -3045,7 +3045,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var play3: AnimManager = this.spr.get_anim().play(this.idleToAnim(inf.chargeAnim), null, null);
                 play3.setSpeed(cast(inf.chargeAnimSpd, Float));
-                play3.play(inf.chargeAnim, 1, true);
+                play3.chain(inf.chargeAnim);
                 if (!play3.destroyed && play3.stack.length > 0) {
                     play3.stack[play3.stack.length - 1].speed = 0.75;
                 }
@@ -3081,7 +3081,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 currentGroup = sprLib.groups.get(toIdleAnim);
             }
             if (currentGroup != null) {
-                this.spr.get_anim().play(toIdleAnim, 1, true);
+                this.spr.get_anim().chain(toIdleAnim);
             }
         }
         return;
@@ -5859,29 +5859,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var color: Int = 2050862;
         var host=this;
         var p: HParticle = host.headPool.alloc(host.headNormalSb, fxDirt, this.get_headDir() * ((rnd(-1.0, 1.0)) : Float), rnd(-1.0, 2.0), (null : { var __alloc: Int; }), null);
-        var mixAmount=1.0;var white=16777215;    var red: Float = (white >>> 16:UInt);
-        var mixedRed: Float = red + ((((color >>> 16 : UInt))) - red) * mixAmount;
-        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-        var white=16777215;    var green: Float = (white >>> 8 & 255:UInt);
-        var mixedGreen: Float = green + ((((color >>> 8 & 255 : UInt))) - green) * mixAmount;
-        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-        var white=16777215;    var value12: Float = (white & 255:UInt);
-        var mixedBlue: Float = value12 + (((color & 255 : UInt)) - value12) * mixAmount;
-        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.setFadeS(1.0, 0.1, 0.3);
         p.scaleX = p.scaleY = rnd(0.8, 1.0);
         p.rotation = rnd(0.0, 6.28);
         p.set_lifeS(rnd(0.4, 0.6));
         p = host.headPool.alloc(host.headNormalSb, fxDirt, this.get_headDir() * ((rnd(-1.0, 1.0)) : Float), rnd(-1.0, 2.0), (null : { var __alloc: Int; }), null);
-        var mixAmount=1.0;var white=16777215;    var red2: Float = (white >>> 16:UInt);
-        var mixedRed2: Float = red2 + ((((color >>> 16 : UInt))) - red2) * mixAmount;
-        p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
-        var white=16777215;    var green2: Float = (white >>> 8 & 255:UInt);
-        var mixedGreen2: Float = green2 + ((((color >>> 8 & 255 : UInt))) - green2) * mixAmount;
-        p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
-        var white=16777215;    var value18: Float = (white & 255:UInt);
-        var mixedBlue2: Float = value18 + (((color & 255 : UInt)) - value18) * mixAmount;
-        p.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.setFadeS(1.0, 0.1, 0.3);
         p.scaleX = p.scaleY = rnd(0.8, 1.0);
         p.rotation = rnd(0.0, 6.28);
@@ -5960,18 +5944,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         i++;
                         p = queen.headPool.alloc(queen.headNormalSb, fxDotWhite, queen.get_headDir()*rnd(3.0,4.0), ((rnd(2.0, 4.0, true)) : Float), (null : { var __alloc: Int; }), null);
                         var queenHeadBlack: Int = queen.headBlack;
-                        var mixAmount=1.0;var white=16777215;            var red: Float = (white >>> 16:UInt);
-                        var red2: Float = (queenHeadBlack >>> 16:UInt);
-                        var mixedRed: Float = red + (red2 - red) * mixAmount;
-                        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                        var white=16777215;            var green: Float = (white >>> 8 & 255:UInt);
-                        var green2: Float = (queenHeadBlack >>> 8 & 255:UInt);
-                        var mixedGreen: Float = green + (green2 - green) * mixAmount;
-                        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                        var white=16777215;            var value27: Float = (white & 255:UInt);
-                        var value28: Float = (queenHeadBlack & 255 : UInt);
-                        var value29: Float = value27 + (value28 - value27) * mixAmount;
-                        p.b = Std.int((value29 > 0.0 ? value29 + 0.5 : (value29 < 0.0 ? value29 - 0.5 : 0.0))) / 255.0;
+                        p.colorize(queenHeadBlack);
                         var rnd2: Float = rnd(0.4, 0.7);
                         p.setFadeS(rnd2 * queen.spr.alpha, 0.1, 0.5);
                         p.scaleX = p.scaleY = rnd(1.5, 4.0);
@@ -6035,18 +6008,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     while (i < 3) {
                         i++;
                         p = queen.headPool.alloc(queen.headAddSb, fxDotWhite, rnd(0.0,1.7,true)+queen.eyeDir*4.0, 1.0 + ((rnd(0.0, 1.7, true)) : Float), (null : { var __alloc: Int; }), null);
-                        var mixAmount=1.0;var white=16777215;                var red: Float = (white >>> 16:UInt);
-                        var red2: Float = (eyeColor >>> 16:UInt);
-                        var mixedRed: Float = red + (red2 - red) * mixAmount;
-                        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                        var white=16777215;                var green: Float = (white >>> 8 & 255:UInt);
-                        var green2: Float = (eyeColor >>> 8 & 255:UInt);
-                        var mixedGreen: Float = green + (green2 - green) * mixAmount;
-                        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                        var white=16777215;                var value38: Float = (white & 255:UInt);
-                        var blue: Float = (eyeColor & 255 : UInt);
-                        var value40: Float = value38 + (blue - value38) * mixAmount;
-                        p.b = Std.int((value40 > 0.0 ? value40 + 0.5 : (value40 < 0.0 ? value40 - 0.5 : 0.0))) / 255.0;
+                        p.colorize(eyeColor);
                         var rnd4: Float = rnd(0.3, 0.5);
                         p.setFadeS(rnd4 * queen.spr.alpha, 0.1, 0.5);
                         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -6105,15 +6067,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             GRID = 24;
             p = host.headPool.alloc(host.headNormalSb, fxDotWhite, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
             var headBlack2: Int = host.headBlack;
-            var mixAmount=1.0;var white=16777215;        var red: Float = (white >>> 16:UInt);
-            var mixedRed: Float = red + ((((headBlack2 >>> 16 : UInt))) - red) * mixAmount;
-            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var white=16777215;        var green: Float = (white >>> 8 & 255:UInt);
-            var mixedGreen: Float = green + ((((headBlack2 >>> 8 & 255 : UInt))) - green) * mixAmount;
-            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var white=16777215;        var value45: Float = (white & 255:UInt);
-            var value46: Float = value45 + (((headBlack2 & 255 : UInt)) - value45) * mixAmount;
-            p.b = Std.int((value46 > 0.0 ? value46 + 0.5 : (value46 < 0.0 ? value46 - 0.5 : 0.0))) / 255.0;
+            p.colorize(headBlack2);
             p.setFadeS(rnd(0.3, 0.5) * host.spr.alpha, 0.1, 0.5);
             p.scaleX = p.scaleY = 2.5;
             var rnd5: Float = rnd(0.0, 0.4);
@@ -6129,15 +6083,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.onUpdate = this._headPartUpdate;
             p = host.headPool.alloc(host.headNormalSb, fxDotWhite, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
             var headBlack3: Int = host.headBlack;
-            var mixAmount=1.0;var white=16777215;        var red2: Float = (white >>> 16:UInt);
-            var mixedRed2: Float = red2 + ((((headBlack3 >>> 16 : UInt))) - red2) * mixAmount;
-            p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
-            var white=16777215;        var green2: Float = (white >>> 8 & 255:UInt);
-            var mixedGreen2: Float = green2 + ((((headBlack3 >>> 8 & 255 : UInt))) - green2) * mixAmount;
-            p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
-            var white=16777215;        var value52: Float = (white & 255:UInt);
-            var value53: Float = value52 + (((headBlack3 & 255 : UInt)) - value52) * mixAmount;
-            p.b = Std.int((value53 > 0.0 ? value53 + 0.5 : (value53 < 0.0 ? value53 - 0.5 : 0.0))) / 255.0;
+            p.colorize(headBlack3);
             p.setFadeS(rnd(0.3, 0.5) * host.spr.alpha, 0.1, 0.5);
             p.scaleX = p.scaleY = 2.5;
             var rnd6: Float = rnd(0.0, 0.4);
@@ -6238,15 +6184,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         pT.dy = -Std.int(0.5 * pT.height);
                         p.animXr = 0.0;
                         p.animYr = 0.5;
-                        var mixAmount=1.0;var white=16777215;                    var red: Float = (white >>> 16:UInt);
-                        var mixedRed: Float = red + (((c >>> 16:UInt)) - red) * mixAmount;
-                        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                        var white=16777215;                    var green: Float = (white >>> 8 & 255:UInt);
-                        var mixedGreen: Float = green + (((c >>> 8 & 255:UInt)) - green) * mixAmount;
-                        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                        var white=16777215;                    var value60: Float = (white & 255:UInt);
-                        var mixedBlue: Float = value60 + (((c & 255 : UInt)) - value60) * mixAmount;
-                        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                        p.colorize(c);
                         p.rotation = ang;
                         p.setFadeS(0.35, 0.0, 0.1);
                         p.scaleX = 1.8 * d / p.t.width;
@@ -6316,15 +6254,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     pT2.dy = -Std.int(0.5 * pT2.height);
                     p.animXr = 0.0;
                     p.animYr = 0.5;
-                    var mixAmount=1.0;var white=16777215;                var red: Float = (white >>> 16:UInt);
-                    var mixedRed: Float = red + ((c >>> 16:UInt) - red) * mixAmount;
-                    p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                    var white=16777215;                var green: Float = (white >>> 8 & 255:UInt);
-                    var mixedGreen: Float = green + ((c >>> 8 & 255:UInt) - green) * mixAmount;
-                    p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                    var white=16777215;                var value66: Float = (white & 255:UInt);
-                    var mixedBlue: Float = value66 + ((c & 255:UInt) - value66) * mixAmount;
-                    p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                    p.colorize(c);
                     p.rotation = ang;
                     p.setFadeS(0.6 * host.spr.alpha, 0.0, 0.3);
                     p.scaleX = 1.5 * d / p.t.width;
@@ -6336,18 +6266,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 for (i in 0...n) {
                     var d: Float = d * i / n;
                     p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang)*d + rnd(0.0,2.0,true), fy + sin(ang)*d - 3.0 + ((rnd(0.0, 2.0, true)) : Float), (null : { var __alloc: Int; }));
-                    var mixAmount=1.0;var white=16777215;                var red: Float = (white >>> 16:UInt);
-                    var red2: Float = (c >>> 16:UInt);
-                    var mixedRed: Float = red + (red2 - red) * mixAmount;
-                    p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                    var white=16777215;                var green: Float = (white >>> 8 & 255:UInt);
-                    var green2: Float = (c >>> 8 & 255:UInt);
-                    var mixedGreen: Float = green + (green2 - green) * mixAmount;
-                    p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                    var white=16777215;                var value74: Float = (white & 255:UInt);
-                    var blue: Float = (c & 255 : UInt);
-                    var value76: Float = value74 + (blue - value74) * mixAmount;
-                    p.b = Std.int((value76 > 0.0 ? value76 + 0.5 : (value76 < 0.0 ? value76 - 0.5 : 0.0))) / 255.0;
+                    p.colorize(c);
                     var value77: Float = min(3.0, d * 0.7);
                     p.dx = ((Math.cos(ang)) : Float) * value77;
                     p.dy = ((Math.sin(ang)) : Float) * value77;
@@ -6410,19 +6329,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var GRID: Int = 24;
         var queen = this;
         var p: HParticle = queen.headPool.alloc(queen.headAddSb, fxSmallStar, queen.eye.x - queen.headAddSb.x, queen.eye.y - queen.headAddSb.y, (null:{var __alloc:Int;}), null);
-        var rtMix = 1.0;
-        var rtWhitevar77 = 16777215;
-        var red: Float = (rtWhitevar77 >>> 16 : UInt);
-        var mixedRed: Float = red + ((((color >>> 16 : UInt))) - red) * rtMix;
-        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar96 = 16777215;
-        var green: Float = (rtWhitevar96 >>> 8 & 255 : UInt);
-        var mixedGreen: Float = green + ((((color >>> 8 & 255 : UInt))) - green) * rtMix;
-        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar115 = 16777215;
-        var value5: Float = (rtWhitevar115 & 255 : UInt);
-        var mixedBlue: Float = value5 + (((color & 255 : UInt)) - value5) * rtMix;
-        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = 0.3;
         p.ds = 0.5;
@@ -6430,19 +6337,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         p.scaleMul = 0.9;
         p.set_lifeS(1.0);
         p = queen.headPool.alloc(queen.headAddSb, fxSmallStar, queen.eye.x - queen.headAddSb.x, queen.eye.y - queen.headAddSb.y, (null:{var __alloc:Int;}), null);
-        var rtMix = 1.0;
-        var rtWhitevar157 = 16777215;
-        var red2: Float = (rtWhitevar157 >>> 16 : UInt);
-        var mixedRed2: Float = red2 + ((((color >>> 16 : UInt))) - red2) * rtMix;
-        p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar178 = 16777215;
-        var green2: Float = (rtWhitevar178 >>> 8 & 255 : UInt);
-        var mixedGreen2: Float = green2 + ((((color >>> 8 & 255 : UInt))) - green2) * rtMix;
-        p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar199 = 16777215;
-        var value11: Float = (rtWhitevar199 & 255 : UInt);
-        var mixedBlue2: Float = value11 + (((color & 255 : UInt)) - value11) * rtMix;
-        p.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = -0.1;
         p.ds = 0.4;

@@ -31,7 +31,7 @@ class Outline extends hxsl.Shader {
         this.texture = texture;
         this.color = h3d.Vector.fromColor(color);
         this.threshold = 0.05;
-        this.uvScale.set(1.0 / texture.width, 1.0 / texture.height, 0.0, 1.0);
+        this.uvScale.set(1.0 / texture.width, 1.0 / texture.height);
         this.sprScaleX = 1.0;
         this.sprScaleY = 1.0;
         this.priority = -1;

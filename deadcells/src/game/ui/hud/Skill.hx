@@ -602,61 +602,6 @@ class Skill extends h2d.Layers {
     public function setBgColors(i: tool.InventItem, isInit: Bool = true): Void {
         var enumParam: String;
         var item: Data.Item;
-        var item2: Data.Item;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var libGroup: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var libGroup3: LibGroup;
-        var lib5: SpriteLib;
-        var libGroup4: LibGroup;
-        var frameData2: FrameData;
-        var pivot4: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName5: String;
-        var libGroup5: LibGroup;
-        var lib7: SpriteLib;
-        var groupName6: String;
-        var libGroup6: LibGroup;
-        var frameData3: FrameData;
-        var pivot5: SpritePivot;
-        var lib8: SpriteLib;
-        var groupName7: String;
-        var libGroup7: LibGroup;
-        var lib9: SpriteLib;
-        var libGroup8: LibGroup;
-        var frameData4: FrameData;
-        var pivot6: SpritePivot;
-        var lib10: SpriteLib;
-        var groupName8: String;
-        var libGroup9: LibGroup;
-        var lib11: SpriteLib;
-        var groupName9: String;
-        var libGroup10: LibGroup;
-        var frameData5: FrameData;
-        var pivot7: SpritePivot;
-        var lib12: SpriteLib;
-        var groupName10: String;
-        var libGroup11: LibGroup;
-        var lib13: SpriteLib;
-        var groupName11: String;
-        var libGroup12: LibGroup;
-        var frameData6: FrameData;
-        var pivot8: SpritePivot;
-        var lib14: SpriteLib;
-        var groupName12: String;
-        var libGroup13: LibGroup;
-        var lib15: SpriteLib;
-        var groupName13: String;
-        var libGroup14: LibGroup;
-        var frameData7: FrameData;
         var newActiveTiers: Array<Data.Tier> = ([] : Array<Data.Tier>);
         var rtIterator8916Rows = Data.tier.all;
         var rtIterator8916Index: Int = 0;
@@ -856,13 +801,13 @@ class Skill extends h2d.Layers {
                                     if (newActiveTiers.length == 2) {
                                         this.iconBg.get_anim().play("skillSlotAnimeBot", null, null).reverse();
                                     } else {
-                                        this.iconBg.get_anim().play("skillSlotAnimeBot", null, null).reverse().play("skillSlotAnimeTop", 1, true);
+                                        this.iconBg.get_anim().play("skillSlotAnimeBot", null, null).reverse().chain("skillSlotAnimeTop");
                                     }
                                 } else {
                                     if (newActiveTiers.length == 2) {
                                         this.iconBg.get_anim().play("skillSlotAnimeTop", null, null).reverse();
                                     } else {
-                                        this.iconBg.get_anim().play("skillSlotAnimeTop", null, null).reverse().play("skillSlotAnimeBot", 1, true);
+                                        this.iconBg.get_anim().play("skillSlotAnimeTop", null, null).reverse().chain("skillSlotAnimeBot");
                                     }
                                 }
                             }
@@ -1273,7 +1218,6 @@ class Skill extends h2d.Layers {
         } else {
                 var kindId:String; var enumParam:String;
             kindId = i.getKindId();
-                var enumParam:String;
             if (kindId == this.ii.getKindId()) {
                 this.setBgColors(i, false);
                 this.setUpgradeLevel(i.getUpgradeLevel());

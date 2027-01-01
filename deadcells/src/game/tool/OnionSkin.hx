@@ -120,10 +120,7 @@ class OnionSkin extends h2d.Bitmap {
         if (hasC) {
             if (useColorAdjust) {
                 var oColor: h3d.Vector = o.color;
-                oColor.x = 1.0;
-                oColor.y = 1.0;
-                oColor.z = 1.0;
-                oColor.w = 1.0;
+                oColor.set(1.0, 1.0, 1.0);
                 o.blendMode = h2d.BlendMode.Alpha;
                 o.maxAlpha = alpha;
                 var n: Int = cast(c, Int);

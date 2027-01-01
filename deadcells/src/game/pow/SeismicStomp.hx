@@ -87,16 +87,7 @@ class SeismicStomp extends Power {
                 var owner4: Entity = this.owner;
                 var owner3: Entity = this.owner;
                 var p: HParticle = this.owner._level.fx.playAnimOld("fxAirDash", (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 1, 0.5, cast 1, true);
-                var colorWeight: Float = 1.0;
-                var value: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 16; } : UInt);
-                var value2: Float = value + (({ var rgb2: UInt = 16776960; rgb2 >>> 16; } : UInt) - value) * colorWeight;
-                p.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
-                var value3: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 8 & 255; } : UInt);
-                var value4: Float = value3 + (({ var rgb2: UInt = 16776960; rgb2 >>> 8 & 255; } : UInt) - value3) * colorWeight;
-                p.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-                var value5: Float = ({ var rgb1: UInt = 16777215; rgb1 & 255; } : UInt);
-                var value6: Float = value5 + (({ var rgb2: UInt = 16776960; rgb2 & 255; } : UInt) - value5) * colorWeight;
-                p.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+                p.colorize(16776960);
                 p.a = 0.4;
                 var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.5 * pT.width);
@@ -463,7 +454,6 @@ class SeismicStomp extends Power {
                     if (e1Cd.fastCheck.exists(n)) {
                         flag2 = true;
                     } else {
-                        var value4: Float;
                         e1Cd._setF(n, frames, false);
                         flag2 = false;
                     }
@@ -523,9 +513,6 @@ class SeismicStomp extends Power {
     }
 
     public override function postUpdate(): Void {
-        var value: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         super.postUpdate();
         var flag2: Bool;
         if (this.cd.has("SeismicDiveAttack")) {

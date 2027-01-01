@@ -667,7 +667,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }, delay);
             }
             this.delayer.addS("shootBall", function(){
-                var value3: Float;
                 this.lockAiS(inf.lockAiAfter);
                 this.spr.get_anim().play("atkCoatEnd", null, null);
                 this.resetAndWait(inf.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
@@ -822,7 +821,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }, delay);
             }
             this.delayer.addS("shootBat", function() {
-                var value3: Float;
                 this.lockAiS(inf2.lockAiAfter);
                 this.spr.get_anim().play("atkBatVolleyEnd", null, null);
                 this.resetAndWait(inf2.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
@@ -867,7 +865,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk4.canUse = () -> this.cd.has("onGroundRecent");
         atk4.dynOnChargeStart = function(): Void {
             atk4.playChargeSfx(null, null);
-            this.spr.get_anim().play("tpLoad", null, null).play("tpLoop", 1, true);
+            this.spr.get_anim().play("tpLoad", null, null).chain("tpLoop");
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, inf4.charge, null);
             this.tw.createS(this.spr.alpha, 1>0.0, inf4.charge);
             this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuTp", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk4.getCastSpeed());
@@ -992,7 +990,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk7.dynOnExecute = (inf) -> {
-            var value10: Float;
             var dir9: Int;
             atk7.playReleaseSfx(null, null);
             if(this.nemesisTarget==null || !Std.is(this.nemesisTarget,en.Hero))return;
@@ -1030,7 +1027,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk7.dynOnInterrupt = (inf) -> {
-            var value15: Float;
             if (this.grabbedHero != null) {
                 this.grabbedHero.removeAllAffects(80);
                 this.grabbedHero.unlockControls();
@@ -1060,9 +1056,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return 0;
         };
         atk8.dynOnCharging = (inf) -> {
-            var dir5: String;
-            var value14: Float;
-            var value4: Float;
             if (this.grabbedHero == null) {
                 atk8.interrupt();
                 return;
@@ -1277,8 +1270,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null); };
         atk.dynOnExecute = function(value: Float): Void {
-            var value2: Float;
-            var value3: Float;
             if (inf.props.bump != null) {
                 this.bump(cast(inf.props.bump, Float) * this.dir, 0.0, true);
             }

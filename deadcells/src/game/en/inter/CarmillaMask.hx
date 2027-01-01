@@ -93,7 +93,7 @@ class CarmillaMask extends en.Interactive {
                 plays = 1;
             }
             play.play("houlala", plays, true);
-            play.play("houlalaIdle", 1, true);
+            play.chain("houlalaIdle");
             play.onEnd(() -> gc.cm.signal("anim"));
         }, 0, null);
         gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);

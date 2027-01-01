@@ -12,7 +12,6 @@ class Foggy extends hxsl.Shader {
         @param var speed : Float;
         @param var scale : Float;
         @param var power : Float;
-        var calculatedUV : Vec2;
         var pixelColor : Vec4;
         var absolutePosition : Vec4;
 
@@ -41,7 +40,7 @@ class Foggy extends hxsl.Shader {
             throw "texture wrap whould be set on Repeat";
         }
         this.texture = texture;
-        this.uvScale.set(1.0 / texture.width, 1.0 / texture.height, 1.0, 1.0);
+        this.uvScale.set(1.0 / texture.width, 1.0 / texture.height, 1.0);
         this.speed = 0.04;
         this.mode = 1;
         this.power = 2.0;

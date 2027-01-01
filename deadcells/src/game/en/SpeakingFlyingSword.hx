@@ -69,7 +69,7 @@ class SpeakingFlyingSword extends Entity {
         _tween.onEnd = function(): Void { this.moveState = false; };
         var play: AnimManager = this.spr.get_anim().play("atkC", null, null);
         play.setSpeed(0.8);
-        play.play("idle", 1, true);
+        play.chain("idle");
         play.loop(null);
         this._level.lAudio.playEvent(hxd.Res.sfx.active.active_sword_pop, cast 1, null, null);
     }

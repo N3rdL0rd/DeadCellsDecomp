@@ -58,7 +58,7 @@ class Anathema extends tool.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var play: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
-            play.play("SacrificeB", 1, true);
+            play.chain("SacrificeB");
             var a: AnimManager = play.stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {

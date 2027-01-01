@@ -132,10 +132,7 @@ class Section extends h2d.Flow {
         this.texts.push(t);
         t.set_text(str == null ? validateStr : str);
         var tColor: h3d.Vector = t.color;
-        tColor.x = 0.7333333333333333;
-        tColor.y = 0.7333333333333333;
-        tColor.z = 0.7333333333333333;
-        tColor.w = 1.0;
+        tColor.set(0.7333333333333333, 0.7333333333333333, 0.7333333333333333);
         if (this.lastNameFlow == null) {
             var flow: h2d.Flow = new h2d.Flow(null);
             flow.set_isVertical(true);

@@ -28,7 +28,7 @@ class LaserGlaive extends tool.Weapon {
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = speed;
             }
-            play.play(cinf.animId + "_endNoGlaive", 1, true);
+            play.chain(cinf.animId + "_endNoGlaive");
             var cinfAnimSpd4: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd2: Float = cast(cinf.animSpd, Float);

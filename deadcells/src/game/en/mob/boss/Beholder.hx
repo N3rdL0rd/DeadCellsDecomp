@@ -135,7 +135,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             spike = spike2;
             spike.onOut = function() {
         var sCd: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         for (s in (cast leftSpikes : Array<en.ltrap.RetractableSpikes>)) {
             if (s.inGround) {
                 s.goOut(false, true);
@@ -155,7 +154,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (spike in rightSpikes) {
             spike.onOut = function() {
         var sCd: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         for (s in (cast rightSpikes : Array<en.ltrap.RetractableSpikes>)) {
             if (s.inGround) {
                 s.goOut(false, true);
@@ -224,10 +222,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             play.stack[play.stack.length - 1].speed = speed;
         }
         play.onEnd(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         var arg0Eyelid: HSprite = this.eyelid;
                 arg0Eyelid.set(null, "peaupiere");
     });
@@ -460,10 +454,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var scaleX: Float = -mandible4.scaleX;
         mandible4.scaleX = scaleX;
         var scale__2: h3d.Vector = normalMap.scale;
-        scale__2.x = -1.0;
-        scale__2.y = 1.0;
-        scale__2.z = 1.0;
-        scale__2.w = 1.0;
+        scale__2.set(-1.0, 1.0, 1.0);
         mandible4.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
         var anim: AnimManager = mandible4.get_anim();
         var rseed: Rand = rpOwner.rseed;
@@ -492,10 +483,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var scaleX2: Float = -hSprite5.scaleX;
         hSprite5.scaleX = scaleX2;
         var scale__3: h3d.Vector = normalMap2.scale;
-        scale__3.x = -1.0;
-        scale__3.y = 1.0;
-        scale__3.z = 1.0;
-        scale__3.w = 1.0;
+        scale__3.set(-1.0, 1.0, 1.0);
         hSprite5.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
         var anim: AnimManager = hSprite5.get_anim();
         var rseed: Rand = rpOwner.rseed;
@@ -524,10 +512,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var scaleX3: Float = -hSprite6.scaleX;
         hSprite6.scaleX = scaleX3;
         var scale__4: h3d.Vector = normalMap3.scale;
-        scale__4.x = -1.0;
-        scale__4.y = 1.0;
-        scale__4.z = 1.0;
-        scale__4.w = 1.0;
+        scale__4.set(-1.0, 1.0, 1.0);
         hSprite6.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
         var anim: AnimManager = hSprite6.get_anim();
         var rseed: Rand = rpOwner.rseed;
@@ -670,10 +655,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashAtk.setTimers(inf.charge, inf.coolDown, null);
         this.dashAtk.useSoundsFromMob(inf);
         this.dashAtk.dynOnChargeStart = () -> {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         this.move.stop();
         this.lastSkillUsed = this.dashAtk;
         var heroCx: Int = this._level.game.hero.cx;
@@ -1314,10 +1295,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 play.stack[play.stack.length - 1].speed = speed;
             }
             play.onEnd(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         var arg0Eyelid: HSprite = this.eyelid;
                 arg0Eyelid.set(null, "peaupiere");
     });
@@ -1814,10 +1791,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     (cast hSprite.addShader(new DirLighted()) : DirLighted);
                     var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__2: h3d.Vector = normalMap.scale;
-                    scale__2.x = -1.0;
-                    scale__2.y = 1.0;
-                    scale__2.z = 1.0;
-                    scale__2.w = 1.0;
+                    scale__2.set(-1.0, 1.0, 1.0);
                     (cast hSprite.addShader(normalMap) : NormalMap);
                     hSprite.posChanged = true;
                     @:bypassAccessor hSprite.y = i * this.heiChain;
@@ -1876,10 +1850,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     (cast hSprite2.addShader(new DirLighted()) : DirLighted);
                     var normalMap2: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__3: h3d.Vector = normalMap2.scale;
-                    scale__3.x = 1.0;
-                    scale__3.y = -1.0;
-                    scale__3.z = 1.0;
-                    scale__3.w = 1.0;
+                    scale__3.set(1.0, -1.0, 1.0);
                     (cast hSprite2.addShader(normalMap2) : NormalMap);
                     hSprite2.posChanged = true;
                     @:bypassAccessor hSprite2.y = i3 * this.heiChain;
@@ -1937,10 +1908,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     (cast hSprite3.addShader(new DirLighted()) : DirLighted);
                     var normalMap3: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__4: h3d.Vector = normalMap3.scale;
-                    scale__4.x = -1.0;
-                    scale__4.y = -1.0;
-                    scale__4.z = 1.0;
-                    scale__4.w = 1.0;
+                    scale__4.set(-1.0, -1.0, 1.0);
                     (cast hSprite3.addShader(normalMap3) : NormalMap);
                     hSprite3.posChanged = true;
                     var heiChain: Int = this.heiChain;
@@ -2023,10 +1991,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 play.stack[play.stack.length - 1].speed = speed;
             }
             play.onEnd((function(rpOwner:en.mob.boss.Beholder) return function() {
-        var pivot2: SpritePivot;
-        var eyeReflect2: LibGroup;
-        var libGroup: LibGroup;
-        var frameData: FrameData;
         var arg0Eyelid: HSprite = rpOwner.eyelid;
                 arg0Eyelid.set(null, "peaupiere");
     })(this));

@@ -45,7 +45,7 @@ class KingScepter extends tool.Weapon {
         this.owner.dy = 0.0;
         this.owner.bdy = 0.0;
         var play: AnimManager = this.owner.spr.get_anim().play("AtkKingScepterLoad", null, null);
-        play.play("AtkKingScepterImpact", 1, true);
+        play.chain("AtkKingScepterImpact");
         play.onEnd(function() { this.owner.spr.get_anim().play("AtkKingScepterLoop", null, null).loop(null); });
         this.owner.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float) * 0.6), 0.0, null);
         var ownerCd: tool.Cooldown = this.owner.cd;

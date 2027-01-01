@@ -241,7 +241,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.scytheCombo.playChargeSfx(null, null);
             var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.scytheCombo.getCastSpeed());
             var play: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
-            play.play(inf.chargeAnim, 1, true);
+            play.chain(inf.chargeAnim);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
             }
@@ -325,7 +325,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.scythePreshotFx_loop(duration, preshotFxOffsetX, preshotFxOffsetY, this.bigScytheAtkDown);
             });
             var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.bigScytheAtkDown.getCastSpeed());
-            invocationAnim.play(inf1.chargeAnim, 1, true);
+            invocationAnim.chain(inf1.chargeAnim);
             if (!invocationAnim.destroyed && invocationAnim.stack.length > 0) {
                 invocationAnim.stack[invocationAnim.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
             }
@@ -468,7 +468,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if(currentAction==en.mob.boss.death.DeathAction.ScytheThrow && !this.bossRushModifiers.enabled) {
                 var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr)*24.0, (this.cy + this.yr)*24.0, this.dir, 90, cast 1, this.scytheThrow.getCastSpeed());
                 var play: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
-                play.play(inf3.chargeAnim, 1, true);
+                play.chain(inf3.chargeAnim);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
                 }
@@ -495,7 +495,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         this.scytheThrow.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).play("lanceFaux_endNoSythe", 1, true);
+            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).chain("lanceFaux_endNoSythe");
             this.resistAllAffects();
             return;
         };
@@ -642,11 +642,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulUltimate.setTimers(inf6.charge, this.adaptCDDuration(inf6.coolDown), null);
         this.soulUltimate.ignoreInterrupt = true;
         this.soulUltimate.dynOnChargeStart = () -> {
-            var mobSkill: Data.Mob_skill;
             var fn: ((Float) -> Void);
             this.soulUltimate.playChargeSfx(null, null);
             this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null).setSpeed(cast(inf6.chargeAnimSpd, Float));
-            var value10: Float;
             for (orb in this.soulOrbs) {
                 orb.speed = 0.2;
                 orb.startSpiral(inf6.charge-inf6.hitFrame/60.0-0.7);

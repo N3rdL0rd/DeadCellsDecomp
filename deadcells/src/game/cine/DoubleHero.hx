@@ -222,7 +222,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        this.king.spr.get_anim().play("wineThrow", null, null).play("wineThrowIdle", 1, true);
+        this.king.spr.get_anim().play("wineThrow", null, null).chain("wineThrowIdle");
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
@@ -238,8 +238,8 @@ class DoubleHero extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var play: AnimManager = this.hero.spr.get_anim().play("idleThink", null, null);
-        play.play("think", 1, true);
-        play.play("idleThink", 1, true);
+        play.chain("think");
+        play.chain("idleThink");
         play.reverse();
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -369,7 +369,6 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeReversedS(0.75, 0.75, 4.0);
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst2: CdInst;
         this.cd.setS("charge", 3.8, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {

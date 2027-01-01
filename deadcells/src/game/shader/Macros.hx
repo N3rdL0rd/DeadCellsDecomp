@@ -44,7 +44,7 @@ class FowApply extends hxsl.Shader {
 
     public function new(texture: h3d.mat.Texture) {
         super();
-        this.uvScale.set(1.0, 1.0, 0.0, 1.0);
+        this.uvScale.set(1.0, 1.0);
         this.texture = texture;
     }
 }

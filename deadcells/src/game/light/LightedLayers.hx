@@ -792,7 +792,6 @@ class LightedLayers extends h2d.Layers {
                 var tmp2: h3d.mat.Texture = ctx18.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
                 tex.set_filter(lscatocc.set_filter(tmp1.set_filter(tmp2.set_filter(h3d.mat.Data.Filter.Linear)))); var s2:Scatterer=Std.downcast(s,Scatterer);
                 this.ctx.pushTarget(tex, xmin, ymin, width, height);
-                var value:Float;
                 owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
                 var ctx19: h2d.RenderContext = this.ctx;
                 var ctxEngine: h3d.Engine = ctx19.engine;
@@ -822,9 +821,7 @@ class LightedLayers extends h2d.Layers {
                 var tmpPoint: h2d.col.Point = this.tmpPoint;
                 tmpPoint.x=s2.absX+s2.offsetX;tmpPoint.y=s2.absY+s2.offsetY;this.calcFilterPos(this.tmpPoint);
                 var shader_LightPos__: h3d.Vector = shader.lightPos;
-                shader_LightPos__.x=(this.tmpPoint.x-xmin)/width;shader_LightPos__.y=(this.tmpPoint.y-ymin)/height;
-                shader_LightPos__.z = 0.0;
-                shader_LightPos__.w = 1.0;
+                shader_LightPos__.set((this.tmpPoint.x-xmin)/width, (this.tmpPoint.y-ymin)/height);
                 var ctx23: h2d.RenderContext = this.ctx;
                 ctx23.pushTarget(tmp2, xmin, ymin, width, height);
                 owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
@@ -1112,15 +1109,9 @@ class LightedLayers extends h2d.Layers {
         var invX: Float = -(this.absX * invA + this.absY * invC);
         var invY: Float = -(this.absX * invB + this.absY * invD);
         var shader_FilterMatrixA__2: h3d.Vector = shader.filterMatrixA__;
-        shader_FilterMatrixA__2.x = invA;
-        shader_FilterMatrixA__2.y = invC;
-        shader_FilterMatrixA__2.z = invX;
-        shader_FilterMatrixA__2.w = 1.0;
+        shader_FilterMatrixA__2.set(invA, invC, invX);
         var shader_FilterMatrixB__2: h3d.Vector = shader.filterMatrixB__;
-        shader_FilterMatrixB__2.x = invB;
-        shader_FilterMatrixB__2.y = invD;
-        shader_FilterMatrixB__2.z = invY;
-        shader_FilterMatrixB__2.w = 1.0;
+        shader_FilterMatrixB__2.set(invB, invD, invY);
         ctx.globalAlpha = 1.0;
         ctx.onBeginDraw = this.onBeginDraw;
         ctx.inFilter = this;

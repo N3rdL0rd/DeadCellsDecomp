@@ -69,7 +69,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         });
         this.cm.__add(function() {
         var reverse: AnimManager = this.boss.spr.get_anim().play("castIdle", null, null).reverse();
-        reverse.play("cast", 1, true);
+        reverse.chain("cast");
         reverse.loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -133,7 +133,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         }, 200, null);
         this.cm.__add(function() {
         var play: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
-        play.play("lethalFall", 1, true);
+        play.chain("lethalFall");
         play.loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {

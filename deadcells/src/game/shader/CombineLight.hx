@@ -95,7 +95,7 @@ class CombineLight extends h3d.shader.ScreenShader {
         this.enableFog = fogTex != null;
         if (this.enableFog) {
             this.fogTex = fogTex;
-            this.fogUVSscale.set(1.0 / fogTex.width, 1.0 / fogTex.height, 0.0, 1.0);
+            this.fogUVSscale.set(1.0 / fogTex.width, 1.0 / fogTex.height);
         }
     }
 }

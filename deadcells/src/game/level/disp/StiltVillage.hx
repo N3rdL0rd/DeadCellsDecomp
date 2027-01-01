@@ -681,10 +681,7 @@ class StiltVillage extends BiomeDisp {
         e.scaleY = ((pBounds4.yMax - pBounds4.yMin - vwid2) * p.scrollY + vwid2) / e.tile.height;
         e.scaleY *= 0.38;
         var eColor: h3d.Vector = e.color;
-        eColor.x = 0.0196078431372549;
-        eColor.y = 0.11764705882352941;
-        eColor.z = 0.11764705882352941;
-        eColor.w = 1.0;
+        eColor.set(0.0196078431372549, 0.11764705882352941, 0.11764705882352941);
         e.alpha = 0.7;
         var p3 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
         p3.blendMode = h2d.BlendMode.None;

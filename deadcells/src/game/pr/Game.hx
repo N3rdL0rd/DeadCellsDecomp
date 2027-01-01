@@ -2760,10 +2760,7 @@ class Game extends Process implements hxbit.Serializable {
             var outlineColorW: Float = this.outlineColor.w;
             var ta: Float = outlineColorW * (0.5 + 0.5 * Math.cos(this.ftime * 0.08 + 6.28 * i / this.outlines.length));
             var eColor: h3d.Vector = e.color;
-            eColor.x = this.outlineColor.x;
-            eColor.y = this.outlineColor.y;
-            eColor.z = this.outlineColor.z;
-            eColor.w = 1.0;
+            eColor.set(this.outlineColor.x, this.outlineColor.y, this.outlineColor.z);
             var eAlpha: Float = e.alpha;
             var diff: Float = ta - e.alpha;
             e.alpha = eAlpha + diff * 0.15;
@@ -2905,10 +2902,7 @@ class Game extends Process implements hxbit.Serializable {
         if (this.hero != null && this.hero.spr != null) {
             var listener: hxd.snd.Listener = hxd.snd.Manager.get().listener;
             var listenerDirection: h3d.Vector = listener.direction;
-            listenerDirection.x = 0.0;
-            listenerDirection.y = 0.0;
-            listenerDirection.z = -1.0;
-            listenerDirection.w = 1.0;
+            listenerDirection.set(0.0, 0.0, -1.0);
             var listenerUp: h3d.Vector = listener.up;
             listenerUp.set(0.0, -1.0);
             var listenerPosition: h3d.Vector = listener.position;

@@ -42,7 +42,7 @@ class Darkness extends h3d.shader.ScreenShader {
         this.smokeTex = smokeTex;
         this.smokeScale = 0.5;
         this.smokeSpeed = 0.16;
-        this.smokeUVSscale.set(1.0 / smokeTex.width, 1.0 / smokeTex.height, 0.0, 1.0);
+        this.smokeUVSscale.set(1.0 / smokeTex.width, 1.0 / smokeTex.height);
         this.smokeColor.set(0.9058823529411765, 0.06666666666666667, 0.5490196078431373, 0.0);
         this.baseColor.set(0.7803921568627451, 0.09019607843137255, 0.1803921568627451, 0.0);
     }

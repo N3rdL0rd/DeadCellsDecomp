@@ -27,7 +27,7 @@ class BehemothHammer extends tool.Weapon {
             skill.dynOnChargeStart = function() {
         this.playChargeSfx(null, null, (null : Null<Bool>), null, null);
         if (this.animIndex == 1) {
-            this.owner.spr.get_anim().play("atkALoadAtkBMinimothHammerB", null, null).play(this.animations[this.animIndex].loadAnim, 1, true);
+            this.owner.spr.get_anim().play("atkALoadAtkBMinimothHammerB", null, null).chain(this.animations[this.animIndex].loadAnim);
         } else {
             this.owner.spr.get_anim().play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
         }
@@ -254,7 +254,6 @@ class BehemothHammer extends tool.Weapon {
         var area: tool.LevelAreaAffect;
         var e: tool.Team.TeamIterator;
         var e2: Entity;
-        var left: Bool;
         this.owner._level.fx.behemothAttack(x2, y);
         var cx: Int = Math.floor(x2 / 24.0);
         var cy: Int = Math.floor(y / 24.0) - 1;

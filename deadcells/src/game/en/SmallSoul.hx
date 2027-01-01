@@ -191,16 +191,7 @@ class SmallSoul extends Entity {
             if (updateCore) {
                 p = fx2.allocExternal(customSbAdd, fxShieldBubble, 0.0, 0.0, (null : { var __alloc: Int; }));
                 {
-                    var tintRatio: Float = 1.0;
-                    var fromR: Float = (cast(16777215, UInt)) >>> 16;
-                    var mixR: Float = fromR + ((cast(mainColor, UInt) >>> 16) - fromR) * tintRatio;
-                    p.r = Std.int((mixR > 0.0 ? mixR + 0.5 : (mixR < 0.0 ? mixR - 0.5 : 0.0))) / 255.0;
-                    var fromG: Float = (cast(16777215, UInt)) >>> 8 & 255;
-                    var mixG: Float = fromG + ((cast(mainColor, UInt) >>> 8 & 255) - fromG) * tintRatio;
-                    p.g = Std.int((mixG > 0.0 ? mixG + 0.5 : (mixG < 0.0 ? mixG - 0.5 : 0.0))) / 255.0;
-                    var fromB: Float = (cast(16777215, UInt)) & 255;
-                    var mixB: Float = fromB + ((cast(mainColor, UInt) & 255) - fromB) * tintRatio;
-                    p.b = Std.int((mixB > 0.0 ? mixB + 0.5 : (mixB < 0.0 ? mixB - 0.5 : 0.0))) / 255.0;
+                    p.colorize(mainColor);
                 }
                 p.dx = 0.0;
                 p.dy = 0.0;
@@ -227,16 +218,7 @@ class SmallSoul extends Entity {
                 if (charged) {
                     p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, (null : { var __alloc: Int; }));
                     {
-                        var tintRatio: Float = 1.0;
-                        var fromR: Float = (cast(16777215, UInt)) >>> 16;
-                        var mixR: Float = fromR + ((cast(16777215, UInt) >>> 16) - fromR) * tintRatio;
-                        p.r = Std.int((mixR > 0.0 ? mixR + 0.5 : (mixR < 0.0 ? mixR - 0.5 : 0.0))) / 255.0;
-                        var fromG: Float = (cast(16777215, UInt)) >>> 8 & 255;
-                        var mixG: Float = fromG + ((cast(16777215, UInt) >>> 8 & 255) - fromG) * tintRatio;
-                        p.g = Std.int((mixG > 0.0 ? mixG + 0.5 : (mixG < 0.0 ? mixG - 0.5 : 0.0))) / 255.0;
-                        var fromB: Float = (cast(16777215, UInt)) & 255;
-                        var mixB: Float = fromB + ((cast(16777215, UInt) & 255) - fromB) * tintRatio;
-                        p.b = Std.int((mixB > 0.0 ? mixB + 0.5 : (mixB < 0.0 ? mixB - 0.5 : 0.0))) / 255.0;
+                        p.colorize(0xFFFFFF);
                     }
                     p.setFadeS(rnd(0.8, 0.9), 0.1, 0.5);
                     p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -248,16 +230,7 @@ class SmallSoul extends Entity {
             if (eyeVisible) {
                 p = fx.allocExternal(spriteBatch, assetSmallStar, 4.0, 1.0, (null : { var __alloc: Int; }));
                 {
-                    var tintRatio: Float = 1.0;
-                    var fromR: Float = (cast(16777215, UInt)) >>> 16;
-                    var mixR: Float = fromR + ((cast(eyeColor, UInt) >>> 16) - fromR) * tintRatio;
-                    p.r = Std.int((mixR > 0.0 ? mixR + 0.5 : (mixR < 0.0 ? mixR - 0.5 : 0.0))) / 255.0;
-                    var fromG: Float = (cast(16777215, UInt)) >>> 8 & 255;
-                    var mixG: Float = fromG + ((cast(eyeColor, UInt) >>> 8 & 255) - fromG) * tintRatio;
-                    p.g = Std.int((mixG > 0.0 ? mixG + 0.5 : (mixG < 0.0 ? mixG - 0.5 : 0.0))) / 255.0;
-                    var fromB: Float = (cast(16777215, UInt)) & 255;
-                    var mixB: Float = fromB + ((cast(eyeColor, UInt) & 255) - fromB) * tintRatio;
-                    p.b = Std.int((mixB > 0.0 ? mixB + 0.5 : (mixB < 0.0 ? mixB - 0.5 : 0.0))) / 255.0;
+                    p.colorize(eyeColor);
                 }
                 p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
                 p.scaleX = p.scaleY = rnd(2.0, 3.0);

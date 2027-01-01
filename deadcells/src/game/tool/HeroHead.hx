@@ -335,7 +335,6 @@ class HeroHead implements hxbit.Serializable {
         var heroHeadInfo3: Data.CustomHead;
         var heroHeadInfo4: Data.CustomHead;
         var heroHeadInfo5: Data.CustomHead;
-        var centerFactorY: Null<Float>;
         var spr: HSprite;
         var add: h2d.BlendMode;
         var getStateAnimCond: ((Int, Int) -> (Void -> Bool)) = function(mode: Int, state: Int): (Void -> Bool) {
@@ -406,9 +405,6 @@ class HeroHead implements hxbit.Serializable {
         return false;
         };
             case 1: function(): Bool {
-        var levelMap5: LevelMap;
-        var levelMap6: LevelMap;
-        var heroHeadInfo2: LevelMap;
         var levelMap7: LevelMap;
         var cx: Int;
         var cy: Int;
@@ -1006,19 +1002,7 @@ class HeroHead implements hxbit.Serializable {
         var GRID: Int = 24;
         var heroHead = this;
         var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:{var __alloc:Int;}), null);
-        var rtMix = 1.0;
-        var rtWhitevar79 = 16777215;
-        var red: Float = (rtWhitevar79 >>> 16 : UInt);
-        var mixedRed: Float = red + ((((color >>> 16 : UInt))) - red) * rtMix;
-        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar98 = 16777215;
-        var green: Float = (rtWhitevar98 >>> 8 & 255 : UInt);
-        var mixedGreen: Float = green + ((((color >>> 8 & 255 : UInt))) - green) * rtMix;
-        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar117 = 16777215;
-        var value5: Float = (rtWhitevar117 & 255 : UInt);
-        var mixedBlue: Float = value5 + (((color & 255 : UInt)) - value5) * rtMix;
-        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = 0.3;
         p.ds = 0.5;
@@ -1026,19 +1010,7 @@ class HeroHead implements hxbit.Serializable {
         p.scaleMul = 0.9;
         p.set_lifeS(1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:{var __alloc:Int;}), null);
-        var rtMix = 1.0;
-        var rtWhitevar159 = 16777215;
-        var red2: Float = (rtWhitevar159 >>> 16 : UInt);
-        var mixedRed2: Float = red2 + ((((color >>> 16 : UInt))) - red2) * rtMix;
-        p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar180 = 16777215;
-        var green2: Float = (rtWhitevar180 >>> 8 & 255 : UInt);
-        var mixedGreen2: Float = green2 + ((((color >>> 8 & 255 : UInt))) - green2) * rtMix;
-        p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
-        var rtWhitevar201 = 16777215;
-        var value11: Float = (rtWhitevar201 & 255 : UInt);
-        var mixedBlue2: Float = value11 + (((color & 255 : UInt)) - value11) * rtMix;
-        p.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = -0.1;
         p.ds = 0.4;
@@ -1121,16 +1093,7 @@ class HeroHead implements hxbit.Serializable {
                     if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.UseHeadBlackColor)) {
                         var headBlack: Int = this.headBlack;
                         {
-                        var ratio: Float = 1.0;
-                        var rBase: Float = (cast(16777215, UInt)) >>> 16;
-                        var r: Float = rBase + ((cast(headBlack, UInt) >>> 16) - rBase) * ratio;
-                        p.r = Std.int((r > 0.0 ? r + 0.5 : (r < 0.0 ? r - 0.5 : 0.0))) / 255.0;
-                        var gBase: Float = (cast(16777215, UInt)) >>> 8 & 255;
-                        var g: Float = gBase + ((cast(headBlack, UInt) >>> 8 & 255) - gBase) * ratio;
-                        p.g = Std.int((g > 0.0 ? g + 0.5 : (g < 0.0 ? g - 0.5 : 0.0))) / 255.0;
-                        var bBase: Float = (cast(16777215, UInt)) & 255;
-                        var b: Float = bBase + ((cast(headBlack, UInt) & 255) - bBase) * ratio;
-                        p.b = Std.int((b > 0.0 ? b + 0.5 : (b < 0.0 ? b - 0.5 : 0.0))) / 255.0;
+                        p.colorize(headBlack);
                         }
                     }
                     if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.HeadSmokePhysics)) {

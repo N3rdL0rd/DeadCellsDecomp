@@ -62,10 +62,7 @@ class BreakableOneWay extends en.Interactive {
                 var shader: NormalMap = new NormalMap(this._level.lDisp.level.norm);
                 (cast this.spr.addShader(shader) : NormalMap);
                 var shader_Scale__: h3d.Vector = shader.scale;
-                shader_Scale__.x = (this.spr.scaleX < 0.0 ? -1.0 : 1.0);
-                shader_Scale__.y = 1.0;
-                shader_Scale__.z = 1.0;
-                shader_Scale__.w = 1.0;
+                shader_Scale__.set((this.spr.scaleX < 0.0 ? -1.0 : 1.0), 1.0, 1.0);
             }
             if (this.cornerSprite != null) {
                 this._level.scroller.addChildAt(this.cornerSprite, Const.DP_ROOM_BACK);
@@ -76,10 +73,7 @@ class BreakableOneWay extends en.Interactive {
                     var shader: NormalMap = new NormalMap(this._level.lDisp.level.norm);
                     (cast this.cornerSprite.addShader(shader) : NormalMap);
                     var shader_1Scale__: h3d.Vector = shader.scale;
-                    shader_1Scale__.x = (this.cornerSprite.scaleX < 0.0 ? -1.0 : 1.0);
-                    shader_1Scale__.y = 1.0;
-                    shader_1Scale__.z = 1.0;
-                    shader_1Scale__.w = 1.0;
+                    shader_1Scale__.set((this.cornerSprite.scaleX < 0.0 ? -1.0 : 1.0), 1.0, 1.0);
                 }
             }
         }

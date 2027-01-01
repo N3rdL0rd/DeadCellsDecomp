@@ -219,17 +219,7 @@ class ForgeLegendary extends Process {
                             var randY = Math.random() * height;
                             var p = this.fxPool.alloc(this.fxSb, tile, px + randX, py + randY, (null : { var __alloc: Int; }), null);
                             var col = cast(Text.COLORS.get("CE"),Int);
-                            var ratio=1.0;
-                            {
-                                var ar:Float = ((16777215:UInt) >>> 16:UInt);
-                                var cr = ar + (((col >>> 16:UInt):Float)-ar)*ratio;
-                                p.r = Std.int(cr > 0.0 ? cr+0.5 : (cr<0.0 ? cr-0.5 : 0.0)) / 255.0;
-                                var ag:Float = (((16777215:UInt) >>> 8) & 255:UInt);
-                                var cg = ag + ((((col >>> 8) & 255:UInt):Float)-ag)*ratio;
-                                p.g = Std.int(cg > 0.0 ? cg+0.5 : (cg<0.0 ? cg-0.5 : 0.0)) / 255.0;
-                                var ab:Float = ((16777215:UInt) & 255:UInt);
-                                var cb = ab + (((col & 255:UInt):Float)-ab)*ratio;
-                                p.b = Std.int(cb > 0.0 ? cb+0.5 : (cb<0.0 ? cb-0.5 : 0.0)) / 255.0; }
+                            p.colorize(col);
                             p.dx=(0.1+Math.random()*2.9)*(Std.random(2)*2-1);
                             p.dy=(0.1+Math.random()*2.9)*(Std.random(2)*2-1);
                             p.setScale((1.0+Math.random())*this.get_pixelScale());

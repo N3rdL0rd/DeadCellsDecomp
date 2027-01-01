@@ -22,9 +22,6 @@ class Light extends DeferredSprite {
 
     public function setColor(c: Int): Void {
         var color: h3d.Vector = this.color;
-        color.x = (c >>> 16 & 255) / 255.0;
-        color.y = (c >>> 8 & 255) / 255.0;
-        color.z = (c & 255) / 255.0;
-        color.w = 1.0;
+        color.set((c >>> 16 & 255) / 255.0, (c >>> 8 & 255) / 255.0, (c & 255) / 255.0);
     }
 }

@@ -59,10 +59,7 @@ class TrainingTierChooser extends en.Interactive {
         var survivalColor: Int = Main.ME.options.getTierColor("Survival");
         var activatedColor: Int = 2500647;
         var brutalityGlowHiColor__: h3d.Vector = this.brutalityGlow.hiColor;
-        brutalityGlowHiColor__.x = 1.0;
-        brutalityGlowHiColor__.y = 1.0;
-        brutalityGlowHiColor__.z = 1.0;
-        brutalityGlowHiColor__.w = 1.0;
+        brutalityGlowHiColor__.set(1.0, 1.0, 1.0);
         var brutalityGlowLoColor__: h3d.Vector = this.brutalityGlow.loColor;
         brutalityGlowLoColor__.x = (brutalityColor >>> 16 & 255) / 255.0;
         brutalityGlowLoColor__.y = (brutalityColor >>> 8 & 255) / 255.0;

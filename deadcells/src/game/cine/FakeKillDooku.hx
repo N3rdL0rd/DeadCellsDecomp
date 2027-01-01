@@ -137,8 +137,8 @@ class SpawnTheBeast extends Entity {
     }, 0, null);
         gc.cm.__add(function() {
         var play: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);
-        play.play("houlala", 1, true);
-        play.play("houlalaIdle", 1, true);
+        play.chain("houlala");
+        play.chain("houlalaIdle");
         play.play("crouch", 99999, true);
     }, 0, null);
         gc.cm.__add(function(): Void {

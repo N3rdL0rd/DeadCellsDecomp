@@ -37,16 +37,16 @@ class Glitch extends hxsl.Shader {
     public function new(tex: h3d.mat.Texture, noise: h3d.mat.Texture) {
         super();
         this.inputTexture = tex;
-        this.inputScale.set(1.0 / tex.width, 1.0 / tex.height, 0.0, 1.0);
+        this.inputScale.set(1.0 / tex.width, 1.0 / tex.height);
         this.noiseTexture = noise;
-        this.noiseScale.set(1.0 / noise.width, 1.0 / noise.height, 0.0, 1.0);
+        this.noiseScale.set(1.0 / noise.width, 1.0 / noise.height);
         this.blockSize = 8.0;
-        this.offsetSize.set(3.0, 6.0, 4.0, 1.0);
+        this.offsetSize.set(3.0, 6.0, 4.0);
         this.priority = 90;
     }
 
     public function updateSpriteTexture(tex: h3d.mat.Texture): Void {
         this.inputTexture = tex;
-        this.inputScale.set(1.0 / tex.width, 1.0 / tex.height, 0.0, 1.0);
+        this.inputScale.set(1.0 / tex.width, 1.0 / tex.height);
     }
 }

@@ -428,10 +428,7 @@ class PrisonCourtyard extends BiomeDisp {
         e.scaleY = ((pBounds4.yMax - pBounds4.yMin - vwid) * p.scrollY + vwid) / e.tile.height;
         e.scaleY *= 0.4;
         var eColor: h3d.Vector = e.color;
-        eColor.x = 0.9686274509803922;
-        eColor.y = 0.47058823529411764;
-        eColor.z = 0.06666666666666667;
-        eColor.w = 1.0;
+        eColor.set(0.9686274509803922, 0.47058823529411764, 0.06666666666666667);
         e.alpha = 0.3;
         e.blendMode = h2d.BlendMode.Add;
         {
@@ -471,10 +468,7 @@ class PrisonCourtyard extends BiomeDisp {
         e2.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
         e2.scaleY *= 0.5;
         var e1Color: h3d.Vector = e2.color;
-        e1Color.x = 0.0;
-        e1Color.y = 0.011764705882352941;
-        e1Color.z = 0.43137254901960786;
-        e1Color.w = 1.0;
+        e1Color.set(0.0, 0.011764705882352941, 0.43137254901960786);
         e2.alpha = 0.6;
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var rpKey263 = "bg/" + "sun";

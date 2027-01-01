@@ -149,7 +149,6 @@ class Bat extends Critter {
         if (this.fleeing) {
             if (!this.cd.has("emitFlee") && !this.cd.has("emitFleeLock")) {
                 var cd2: Cooldown = this.cd;
-                var value: Float;
                 cd2.setF("emitFleeLock", 99999.0 * this.cd.baseFps, true, null);
                 for (e in this.level.critters) {
                     var flag: Bool;
@@ -208,7 +207,6 @@ class Bat extends Critter {
             if (!this.cd.has("proxCheck")) {
                 var d2: Int = 49;
                 var cd3: Cooldown = this.cd;
-                var value8: Float;
                 var owner: Cooldown = this.cd;
                 cd3.setF("proxCheck", (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
@@ -225,10 +223,7 @@ class Bat extends Critter {
         }
         if (this.sndSpace != null) {
             var sndSpacePosition: h3d.Vector = this.sndSpace.position;
-            sndSpacePosition.x = (this.cx + this.xr) * 24.0 / 24.0;
-            sndSpacePosition.y = ((this.cy + this.yr) * 24.0 - this.radius) / 24.0;
-            sndSpacePosition.z = 8.0;
-            sndSpacePosition.w = 1.0;
+            sndSpacePosition.set((this.cx + this.xr) * 24.0 / 24.0, ((this.cy + this.yr) * 24.0 - this.radius) / 24.0, 8.0);
         }
     }
 }

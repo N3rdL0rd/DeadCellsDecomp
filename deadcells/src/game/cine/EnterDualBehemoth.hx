@@ -75,8 +75,6 @@ class EnterDualBehemoth extends GameCinematic {
         return;
     }, 0, null);
                 this.cm.__add(function() {
-        var room: Room;
-        var levelMap: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
         arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy, null, null);
@@ -86,7 +84,6 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
             } else {
                 this.cm.__add(function(): Void {
-        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
@@ -121,8 +118,6 @@ class EnterDualBehemoth extends GameCinematic {
         pr.Game.ME.curLevel.viewport.tweenZoom(0.8, 300.0);
         }, 0, null);
                 this.cm.__add(function() {
-        var room: Room;
-        var levelMap: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
         arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy - 9, null, null);
@@ -170,7 +165,7 @@ class EnterDualBehemoth extends GameCinematic {
         pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
-        this.secondBoss.spr.get_anim().play("behemothRise", null, null).play("behemothWalkIdleB", 1, true);
+        this.secondBoss.spr.get_anim().play("behemothRise", null, null).chain("behemothWalkIdleB");
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1000, null);
