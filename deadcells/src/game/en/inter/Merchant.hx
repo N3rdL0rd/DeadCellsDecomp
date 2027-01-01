@@ -206,7 +206,7 @@ class Merchant extends en.Interactive {
                 }
             }
         } else {
-            if (this._level != null && ((this._level.entitiesByClass.get(65409) : Array<Entity>).length > 0 || (this._level.entitiesByClass.get(26073) : Array<Entity>).length > 0 || (this._level.entitiesByClass.get(56343) : Array<Entity>).length > 0)) {
+            if (this._level != null && ((cast this._level.getEntities(en.inter.ShopBooth) : Array<Entity>).length > 0 || (cast this._level.getEntities(en.inter.ShopCategory) : Array<Entity>).length > 0 || (cast this._level.getEntities(en.inter.OldShopCategory) : Array<Entity>).length > 0)) {
                 var t: String;
                 if (!this.hasSaidEasterEgg && this._level.game.hero.inventory.countItemKind("Pan") > 0 && this._level.game.hero.inventory.countItemKind("TentacleWhip") > 0) {
                     this.hasSaidEasterEgg = true;

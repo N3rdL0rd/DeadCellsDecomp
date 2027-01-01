@@ -1364,7 +1364,7 @@ class DiveAttack extends tool.HeroMainSkill {
         this.hero.breakBreakableGround(this.hero.cx, this.hero.cy);
         this.hero.pushFloatingPlatform(this.hero.cx, this.hero.cy, height);
         var flag:Bool;
-        for (e in (cast this.hero._level.entitiesByClass.get(56837) : Array<en.inter.HiddenGroundBlock>)) {
+        for (e in (cast this.hero._level.getEntities(en.inter.HiddenGroundBlock) : Array<en.inter.HiddenGroundBlock>)) {
             if (e.cy == this.hero.cy + 1) {
                 var hero66: en.Hero = this.hero;
                 var heroCx: Int = hero66.cx;

@@ -6051,7 +6051,7 @@ class Mob extends Entity {
         }
         if (notCannotBeNecromanced) {
             if (this.affects[79].length <= 0) {
-                return (cast this._level.entitiesByClass.get(47958) : Array<Entity>).length > 0;
+                return (cast this._level.getEntities(en.mob.Necromant) : Array<Entity>).length > 0;
             }
         }
         return false;

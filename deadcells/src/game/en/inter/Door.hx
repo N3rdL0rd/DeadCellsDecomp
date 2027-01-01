@@ -580,13 +580,13 @@ class Door extends en.Interactive {
         this.openFactor = 0.0;
         this.tw.createMs(this.fxOpenFactor, this.openFactor, TType.TLinear, (delayMs : Float));
         this.set_closed(true);
-        var entitys: Array<Entity> = cast this._level.entitiesByClass.get(30318);
+        var entitys: Array<Entity> = cast this._level.getEntities(en.Active);
         this.bumpOutOfTheDoor(entitys);
-        var entitys2: Array<Entity> = cast this._level.entitiesByClass.get(60929);
+        var entitys2: Array<Entity> = cast this._level.getEntities(en.Hero);
         this.bumpOutOfTheDoor(entitys2);
-        var entitys3: Array<Entity> = cast this._level.entitiesByClass.get(32068);
+        var entitys3: Array<Entity> = cast this._level.getEntities(en.Mob);
         this.bumpOutOfTheDoor(entitys3);
-        var entitys4: Array<Entity> = cast this._level.entitiesByClass.get(27931);
+        var entitys4: Array<Entity> = cast this._level.getEntities(en.Grenade);
         this.bumpOutOfTheDoor(entitys4);
     }
 

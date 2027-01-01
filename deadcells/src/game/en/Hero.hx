@@ -4612,7 +4612,7 @@ class Hero extends Entity {
                         var kindId2: String;
                         if (kindId == "TeleportKey") {
                             var n8: Int = 0;
-                            var redTeleporters: Array<en.inter.RedTeleporter> = cast this._level.entitiesByClass.get(23651);
+                            var redTeleporters: Array<en.inter.RedTeleporter> = cast this._level.getEntities(en.inter.RedTeleporter);
                             while (true) {
                                 if (n8 >= redTeleporters.length) {
                                     break;

@@ -34,7 +34,7 @@ class Homunculus extends tool.HeroMainSkill {
         } else {
             flag = false;
         }
-        if (!(flag && (cast this.hero._level.entitiesByClass.get(17969) : Array<Entity>).length > 0)) {
+        if (!(flag && (cast this.hero._level.getEntities(en.Homunculus) : Array<Entity>).length > 0)) {
             if (this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
                 return false;
             }

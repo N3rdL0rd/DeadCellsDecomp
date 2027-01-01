@@ -841,14 +841,14 @@ class Options extends OptionsBase {
         super.addHSVColorWidget(Lang.t._("U29_MOBS_OUTLINE"), Lang.t._("U29_MOBS_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineMobs = !Main.ME.options.outlineMobs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(32068));
+            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.Mob));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineMobs, pr.Game.ME.curLevel.teamMob); }
         }
         return Main.ME.options.outlineMobs;
     }, Main.ME.options.outlineMobs, function(v: Int) {
         Main.ME.options.outlineMobsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(32068));
+            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.Mob));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineMobsColor, pr.Game.ME.curLevel.teamMob); }
         }
     }, Main.ME.options.outlineMobsColor, this.scrollerFlow).needResize = true;
@@ -856,9 +856,9 @@ class Options extends OptionsBase {
         Main.ME.options.outlineNPCs = !Main.ME.options.outlineNPCs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.entitiesByClass.get(151));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.Npc));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(43886));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.Merchant));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
         }
         return Main.ME.options.outlineNPCs;
@@ -866,9 +866,9 @@ class Options extends OptionsBase {
         Main.ME.options.outlineNPCsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.entitiesByClass.get(151));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.Npc));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(43886));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.Merchant));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
         }
     }, Main.ME.options.outlineNPCsColor, this.scrollerFlow).needResize = true;
@@ -876,11 +876,11 @@ class Options extends OptionsBase {
         Main.ME.options.outlineActives = !Main.ME.options.outlineActives;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.entitiesByClass.get(30318));
+            { var rpEntities = (cast curLevel.getEntities(en.Active));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(48197));
+            { var rpEntities = (cast curLevel.getEntities(en.Pet));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(32068));
+            { var rpEntities = (cast curLevel.getEntities(en.Mob));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, pr.Game.ME.curLevel.teamHero); }
         }
         return Main.ME.options.outlineActives;
@@ -888,11 +888,11 @@ class Options extends OptionsBase {
         Main.ME.options.outlineActivesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.entitiesByClass.get(30318));
+            { var rpEntities = (cast curLevel.getEntities(en.Active));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(48197));
+            { var rpEntities = (cast curLevel.getEntities(en.Pet));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(32068));
+            { var rpEntities = (cast curLevel.getEntities(en.Mob));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero); }
         }
     }, Main.ME.options.outlineActivesColor, this.scrollerFlow).needResize = true;
@@ -906,13 +906,13 @@ class Options extends OptionsBase {
         Main.ME.options.outlineSecrets = !Main.ME.options.outlineSecrets;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.entitiesByClass.get(9440));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenBlock));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(56837));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenGroundBlock));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(48324));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.SecretLever));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(32866));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.BreakableGround));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
         }
         return Main.ME.options.outlineSecrets;
@@ -920,27 +920,27 @@ class Options extends OptionsBase {
         Main.ME.options.outlineSecretsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.entitiesByClass.get(9440));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenBlock));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(56837));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenGroundBlock));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(48324));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.SecretLever));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = (cast curLevel.entitiesByClass.get(32866));
+            { var rpEntities = (cast curLevel.getEntities(en.inter.BreakableGround));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
         }
     }, Main.ME.options.outlineSecretsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(Lang.t._("U35_SPIKES_OUTLINE"), Lang.t._("U35_SPIKES_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineSpikes = !Main.ME.options.outlineSpikes;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(22462));
+            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.ltrap.Spikes));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSpikes, null); }
         }
         return Main.ME.options.outlineSpikes;
     }, Main.ME.options.outlineSpikes, function(v: Int) {
         Main.ME.options.outlineSpikesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(22462));
+            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.ltrap.Spikes));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSpikesColor, null); }
         }
     }, Main.ME.options.outlineSpikesColor, this.scrollerFlow).needResize = true;

@@ -614,7 +614,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                 w.prepare(speed);
             }
         } else {
-            var length: Int = (cast this.hero._level.entitiesByClass.get(17969) : Array<Entity>).length;
+            var length: Int = (cast this.hero._level.getEntities(en.Homunculus) : Array<Entity>).length;
             if (length == 0 && (w.get_curSkillInf().dynamicCharge == 0 || w.get_curSkillInf().dynamicCharge == 2 || w.get_curSkillInf().dynamicCharge == 3) && ctrlOk && (w.isReady() || !w.isLastCycle()) && w.wInfos.item != "ParryShield") {
                 w.anticipateNext = true;
                 w.onAnticipate();

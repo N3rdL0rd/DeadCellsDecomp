@@ -146,9 +146,9 @@ class Magnet extends en.Interactive {
             super.destroy();
         }
         var magnetPower: Dynamic = this.infos.props.power;
-        this.magnetAll((cast this._level.entitiesByClass.get(27931)), cast(magnetPower, Float));
-        this.magnetAll((cast this._level.entitiesByClass.get(32068)), 0.33 * cast(magnetPower, Float));
-        this.magnetAll((cast this._level.entitiesByClass.get(35645)), cast(magnetPower, Float));
+        this.magnetAll((cast this._level.getEntities(en.Grenade)), cast(magnetPower, Float));
+        this.magnetAll((cast this._level.getEntities(en.Mob)), 0.33 * cast(magnetPower, Float));
+        this.magnetAll((cast this._level.getEntities(en.Loot)), cast(magnetPower, Float));
     }
 
     public function explode(): Void {

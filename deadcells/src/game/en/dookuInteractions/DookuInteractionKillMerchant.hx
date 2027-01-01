@@ -37,7 +37,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
         var canTrigger: Bool = super.canTrigger();
         if (canTrigger) {
             if (this.merchants == null) {
-                this.merchants = (cast this.parent._level.entitiesByClass.get(43886));
+                this.merchants = (cast this.parent._level.getEntities(en.inter.Merchant));
             }
             var merchantOnScreen: Bool = false;
             for (merchant in this.merchants) {

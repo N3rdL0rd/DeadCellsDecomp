@@ -76,9 +76,9 @@ class EtheralDoor extends en.inter.Door {
         var mobs: Array<en.Mob> = this._level.getEntities(en.Mob);
         this.cancelMobsPlannedMove(mobs);
         this.bumpOutOfTheDoor(cast mobs);
-        this.bumpOutOfTheDoor((cast this._level.entitiesByClass.get(30318)));
-        this.bumpOutOfTheDoor((cast this._level.entitiesByClass.get(60929)));
-        this.bumpOutOfTheDoor((cast this._level.entitiesByClass.get(27931)));
+        this.bumpOutOfTheDoor((cast this._level.getEntities(en.Active)));
+        this.bumpOutOfTheDoor((cast this._level.getEntities(en.Hero)));
+        this.bumpOutOfTheDoor((cast this._level.getEntities(en.Grenade)));
         for (queen in this._level.getEntities(en.mob.boss.Queen)) {
             var cd2: tool.Cooldown;
             cd2 = this.cd;

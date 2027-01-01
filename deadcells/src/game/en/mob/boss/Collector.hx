@@ -2844,7 +2844,7 @@ class Collector extends en.mob.Boss {
     }
 
     public function canSwitchPhase(): Bool {
-        var length: Int = (cast this._level.entitiesByClass.get(17578) : Array<Entity>).length;
+        var length: Int = (cast this._level.getEntities(en.mob.boss.collector.CollectorBomb) : Array<Entity>).length;
         if (length > 0) {
             return false;
         }

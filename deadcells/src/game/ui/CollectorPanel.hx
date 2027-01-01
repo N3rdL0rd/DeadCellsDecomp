@@ -2366,8 +2366,8 @@ class CellCount extends h2d.Flow {
 
     public function update(): Void {
         this.text.set_text(pr.Game.ME.hero.cells > 1
-            ? Lang.t.get("::n:: cellules restantes",{ _n: pr.Game.ME.hero.cells })
-            : Lang.t.get("::n:: cellule restante",{ _n: pr.Game.ME.hero.cells }));
+            ? Lang.t._("::n:: cellules restantes", { n: pr.Game.ME.hero.cells })
+            : Lang.t._("::n:: cellule restante", { n: pr.Game.ME.hero.cells }));
     }
 
     public function onResize(): Void {

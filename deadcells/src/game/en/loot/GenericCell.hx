@@ -27,7 +27,7 @@ class GenericCell extends en.Loot {
 
     public function new(lvl: pr.Level, x: Int, y: Int, hasLight: Bool = true, scale: Float = 1.0, colorOverride: Null<Int>) {
         super(lvl, x, y);
-        if (hasLight && (cast this._level.entitiesByClass.get(58390) : Array<Entity>).length > 3) {
+        if (hasLight && (cast this._level.getEntities(en.loot.GenericCell) : Array<Entity>).length > 3) {
             hasLight = false;
         }
         this.colorOverride = colorOverride;
@@ -56,7 +56,7 @@ class GenericCell extends en.Loot {
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx2, cy2)) {
-            var th: tool.TargetHelper = new tool.TargetHelper((cast this._level.entitiesByClass.get(60929)));
+            var th: tool.TargetHelper = new tool.TargetHelper((cast this._level.getEntities(en.Hero)));
             th.init(this);
             th.closestTo(th.owner, 100.0, 1.0);
             if (th.hasRemaining()) {
@@ -199,7 +199,7 @@ class GenericCell extends en.Loot {
         super.pickUp(h);
         h.addCells(this.value, this.disableStats);
         (cast this.magnetedTo : en.Hero).setHeadMode(tool.HeadMode.Electric(this.cell.coreColor, this.cell.outColor), 0.5, null);
-        this._level.fx.pickUpUpgrade(h, this.cell.outColor, (cast this._level.entitiesByClass.get(58390) : Array<Entity>).length >= 4 ? 7 : 50);
+        this._level.fx.pickUpUpgrade(h, this.cell.outColor, (cast this._level.getEntities(en.loot.GenericCell) : Array<Entity>).length >= 4 ? 7 : 50);
         super.destroy();
         if (!this._level.cd.has("pickCellSound")) {
             this._level.cd.setS("pickCellSound", 0.1, true, null);
@@ -263,7 +263,7 @@ class GenericCell extends en.Loot {
         if (!this.cd.hasSetS("smoke", 0.06, false)) {
             var value: Float = this.dx + this.bdx;
             var value2: Float = this.dy + this.bdy;
-            this._level.fx.cell(this.cell.x, this.cell.y, (value < 0.0 ? -value : value) + (value2 < 0.0 ? -value2 : value2), this.smokeColor, (cast this._level.entitiesByClass.get(58390) : Array<Entity>).length >= 4);
+            this._level.fx.cell(this.cell.x, this.cell.y, (value < 0.0 ? -value : value) + (value2 < 0.0 ? -value2 : value2), this.smokeColor, (cast this._level.getEntities(en.loot.GenericCell) : Array<Entity>).length >= 4);
         }
     }
 

@@ -996,7 +996,7 @@ class HiddenTrigger extends en.Interactive {
                                         new EnterRoomBoss((cast by : en.Hero));
                                     }
                                     i6 = 0;
-                                    hiddenTriggers = (cast this._level.entitiesByClass.get(60264));
+                                    hiddenTriggers = (cast this._level.getEntities(en.inter.HiddenTrigger));
                                     while (i6 < hiddenTriggers.length) {
                                         ht = hiddenTriggers[i6];
                                         i6++;

@@ -92,7 +92,7 @@ class Hooker extends en.Mob {
         }
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
         this.spr.get_anim().registerTransition("idle", "kickLoad", "idleKickLoad", null, null, null);
-        this.chain = new tool.HookChain(this, "smallChain", "hookArrow", (cast(super.getOldSkillInfos("hook").props.distance, Float) + 1.0) * 24.0, () -> (cast this._level.entitiesByClass.get(60929)));
+        this.chain = new tool.HookChain(this, "smallChain", "hookArrow", (cast(super.getOldSkillInfos("hook").props.distance, Float) + 1.0) * 24.0, () -> (cast this._level.getEntities(en.Hero)));
         this.chain.colorize(12160165);
         this.chain.hookRadius = (this.diffLayer >= 1 ? 20.0 : 5.0);
         this.chain.enableOnionTrail = true;

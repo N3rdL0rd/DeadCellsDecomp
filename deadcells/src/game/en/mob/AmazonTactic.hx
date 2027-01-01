@@ -1010,7 +1010,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
             a.addTag(14);
             a.addTag(19);
-            var arBarrel: Array<en.inter.ExplosiveBarrel> = cast (cast this._level.entitiesByClass.get(51275));
+            var arBarrel: Array<en.inter.ExplosiveBarrel> = cast (cast this._level.getEntities(en.inter.ExplosiveBarrel));
             for (barrel in arBarrel) {
                 if (barrel != null && barrel.isOnScreen) {
                     var barrelX: Float = (barrel.cx + barrel.xr) * 24.0;
@@ -1025,7 +1025,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     }
                 }
             }
-            var arPulley: Array<en.ltrap.Pulley> = cast (cast this._level.entitiesByClass.get(29422));
+            var arPulley: Array<en.ltrap.Pulley> = cast (cast this._level.getEntities(en.ltrap.Pulley));
             for (pulley in arPulley) {
                 if (this.inBossRoom()) {
                     break;

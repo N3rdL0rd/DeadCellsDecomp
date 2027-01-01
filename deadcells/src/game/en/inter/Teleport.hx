@@ -289,7 +289,7 @@ class Teleport extends en.Interactive {
         var teleports: Array<en.inter.Teleport>;
         if (this._level.nbTeleportOpened >= 2 && !this.broken) {
             targets = ([] : Array<Entity>);
-            teleports = (cast this._level.entitiesByClass.get(1386));
+            teleports = (cast this._level.getEntities(en.inter.Teleport));
         } else {
             this._level.fx.refusal(this.pentagram.x, this.pentagram.y, null);
             var e: Tooltip = super.createLargeTip(cast 20);

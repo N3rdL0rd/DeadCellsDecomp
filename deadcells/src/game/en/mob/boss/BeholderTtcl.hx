@@ -118,7 +118,7 @@ class BeholderTtcl extends en.Mob {
                     var n: Int;
                     n = 0;
                     var beholderTtcls: Array<en.mob.boss.BeholderTtcl>;
-                    beholderTtcls = cast this._level.entitiesByClass.get(31357);
+                    beholderTtcls = cast this._level.getEntities(en.mob.boss.BeholderTtcl);
                     while (true) {
                         if (n >= beholderTtcls.length) {
                             break;

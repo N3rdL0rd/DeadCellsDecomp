@@ -91,7 +91,7 @@ class EnterDookuBossRoom {
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             var skipCine: Bool = false;
-            bossDoors = (cast this.h._level.entitiesByClass.get(30847));
+            bossDoors = (cast this.h._level.getEntities(en.inter.door.BossDoor));
             HUD.ME.hide(null);
             if (bossDoors.length > 0) {
                 for (e in bossDoors) {

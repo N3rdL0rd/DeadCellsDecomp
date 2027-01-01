@@ -791,7 +791,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rightEyePoint: h2d.col.Point = this.rightEyePoint;
         rightEyePoint.x = this.spr.x + 24.0;
         rightEyePoint.y = this.spr.y - 24.0;
-        if (((cast this._level.entitiesByClass.get(23388) : Array<Entity>).length) > 0 && this.cd.has("stalactitePopped")) {
+        if (((cast this._level.getEntities(en.bu.Stalactite) : Array<Entity>).length) > 0 && this.cd.has("stalactitePopped")) {
             this._level.fx.giantRumble(this._level.lDisp.biomeFxColor);
         }
         this.particlePool.update(super.get_tmod() * 0.5, null);

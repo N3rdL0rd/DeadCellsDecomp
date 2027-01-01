@@ -24,7 +24,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     public var explosion: OldSkill;
     public var chargingDir: Int;
     public var chargingTarget: en.Mob;
-    public var explosionTexts: Array<String> = [Lang.t.get("Pourquoi ?", null), Lang.t.get("Bien maman !", null), Lang.t.get("Je voulais pas...", null), Lang.t.get("Aaah !", null)];
+    public var explosionTexts: Array<String> = [Lang.t._("Pourquoi ?"), Lang.t._("Bien maman !"), Lang.t._("Je voulais pas..."), Lang.t._("Aaah !")];
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem) {
         super(lvl, x, y, "S_ProtectorMushroom", dmgTier, lifeTier, parent, item);
