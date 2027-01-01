@@ -528,8 +528,7 @@ class Runner extends en.Mob {
         if (!super.aiLocked() && !super.hasSkillCharging() && this.spr.groupName == "atkLoad") {
             this.spr.get_anim().stopWithStateAnims();
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
+        this.cd.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

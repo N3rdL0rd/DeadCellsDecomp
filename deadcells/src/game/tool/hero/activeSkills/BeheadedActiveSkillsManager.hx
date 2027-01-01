@@ -46,11 +46,9 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
 
     public override function initSkills(): Void {
         this.activeSkills[0].key = 4;
-        var loadCache2: hxd.res.Sound = hxd.Res.sfx.active.active_error_l;
-        this.activeSkills[0].uiSnd = loadCache2;
+        this.activeSkills[0].uiSnd = hxd.Res.sfx.active.active_error_l;
         this.activeSkills[1].key = 5;
-        var loadCache3: hxd.res.Sound = hxd.Res.sfx.active.active_error_r;
-        this.activeSkills[1].uiSnd = loadCache3;
+        this.activeSkills[1].uiSnd = hxd.Res.sfx.active.active_error_r;
     }
 
     public override function fixedUpdate(): Void {
@@ -820,8 +818,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             if (passivePower.item == null) {
                 itemData = null;
             } else {
-                var passivePowerItem: tool.InventItem = passivePower.item;
-                itemData = passivePowerItem.getItemData();
+                itemData = passivePower.item.getItemData();
             }
             flag = itemData.id.toString() == k;
         } else {

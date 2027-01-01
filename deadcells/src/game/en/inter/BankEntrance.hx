@@ -334,8 +334,7 @@ class BankEntrance extends en.Interactive {
         this.dx = -popDir * 0.25;
         this.dy = -0.1;
         this._level.fx.flashMask(8936388, 0.3, 0.6);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
+        this.cd.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
             FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);

@@ -117,8 +117,7 @@ class EnterThroneBossRush extends GameCinematic {
             this.boss._level.viewport.tweenZoom(1.0, 500.0);
             this.boss.setReady();
             @:step {
-                var bossCd: tool.Cooldown = this.boss.cd;
-                bossCd.unset("introWait");
+                this.boss.cd.unset("introWait");
             };
             this.destroyed = true;
         });

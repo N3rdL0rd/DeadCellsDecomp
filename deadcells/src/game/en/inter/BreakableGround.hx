@@ -253,16 +253,14 @@ class BreakableGround extends en.Interactive {
         if (rune != null && rune.parent != null) {
             rune.parent.removeChild(rune);
         }
-        var outlineDummy: HSprite = this.outlineDummy;
-        if (outlineDummy != null && outlineDummy.parent != null) {
-            outlineDummy.parent.removeChild(outlineDummy);
+        if (this.outlineDummy != null && this.outlineDummy.parent != null) {
+            this.outlineDummy.parent.removeChild(this.outlineDummy);
         }
         super.disposeGfx();
     }
 
     public function refuse(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("refusal", 1.5 * this.cd.baseFps, false);
+        this.cd.setF("refusal", 1.5 * this.cd.baseFps, false);
         var cwid: Int = this.cwid;
         for (x in 0...cwid) {
             this.shakes.set(x, 0.5 + Math.random() * 0.5);

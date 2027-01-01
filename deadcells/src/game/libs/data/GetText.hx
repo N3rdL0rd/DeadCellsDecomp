@@ -553,7 +553,6 @@ class MOWriter {
 	public static function generate( arr : Array<{id: String, str: String}> ){
 		var arr = arr.filter(function(o) return o.id != null && o.str != null && o.str != "" && o.id != "");
 
-		var N = arr.length;
 		var O = 28;
 		var T = 28 + arr.length * 8;
 		var S = 0;
@@ -563,7 +562,7 @@ class MOWriter {
 		var b = haxe.io.Bytes.alloc(H);
 		b.setInt32( 0, 0x950412DE);
 		b.setInt32( 4, 0x0);
-		b.setInt32( 8, N);
+		b.setInt32( 8, arr.length);
 		b.setInt32(12, O); // original_offset
 		b.setInt32(16, T); // translation_ofsset
 		b.setInt32(20, S); // hash_size

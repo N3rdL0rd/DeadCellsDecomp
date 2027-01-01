@@ -283,8 +283,7 @@ class WiggleWhip extends tool.Weapon {
                 anyHit = true;
             }
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("resetChain", 0.3 * this.cd.baseFps, false);
+        this.cd.setF("resetChain", 0.3 * this.cd.baseFps, false);
         return anyHit;
     }
 

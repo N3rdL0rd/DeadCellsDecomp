@@ -36,12 +36,10 @@ class RichterCastleMapBuilder extends MapBuilder {
         rd.exitName = rn.exitName;
         rd.exitColor = rn.exitColor;
         if (rn.template.flip) {
-            var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
-            rdFlags.set(RoomFlag.TemplateFlip);
+            rd.flags.set(RoomFlag.TemplateFlip);
         }
         if (rn.template.dat.flags.has(Data.Room_flags.Holes)) {
-            var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
-            rdFlags2.set(RoomFlag.Holes);
+            rd.flags.set(RoomFlag.Holes);
         }
         rd.spawnDistance = rn.spawnDistance;
         rd.npcs = rn.npcs;
@@ -81,11 +79,10 @@ class RichterCastleMapBuilder extends MapBuilder {
                 peerNode = rn.children[idx];
             }
             var flag: Bool = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
-            var lnkVert: Bool = lnk.vert;
             var dir: Direction;
             switch (t) {
                 case Enter:
-                    if (lnkVert) {
+                    if (lnk.vert) {
                         if (flag) {
                             dir = Direction.Down;
                         } else {
@@ -99,7 +96,7 @@ class RichterCastleMapBuilder extends MapBuilder {
                         }
                     }
                 case Exit:
-                    if (lnkVert) {
+                    if (lnk.vert) {
                         if (flag) {
                             dir = Direction.Up;
                         } else {

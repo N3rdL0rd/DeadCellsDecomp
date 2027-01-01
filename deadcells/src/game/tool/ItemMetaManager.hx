@@ -223,8 +223,7 @@ class ItemMetaManager implements hxbit.Serializable {
             return true;
         }
         var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
-        var infTags: Array<Data.Item_tags> = inf.tags;
-        for (infTag in infTags) {
+        for (infTag in inf.tags) {
             if (infTag.tagId == Data.ItemTagKind.DualWeaponOffhand) {
                 list.push(infTag);
             }
@@ -688,8 +687,7 @@ class ItemMetaManager implements hxbit.Serializable {
                 uniqueItemProgress.push(item);
             }
         }
-        var itemProgressLength: Int = this.itemProgress.length;
-        if (itemProgressLength != uniqueItemProgress.length) {
+        if (this.itemProgress.length != uniqueItemProgress.length) {
             this.itemProgress = uniqueItemProgress.copy();
         }
     }

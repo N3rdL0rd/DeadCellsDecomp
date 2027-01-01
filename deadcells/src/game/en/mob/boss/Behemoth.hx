@@ -283,8 +283,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.heavyMobDeath(this, 6785688);
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
-        var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
+        this._level.game.hero.cd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         if (this._level.game.isScoring()) {
             this._level.game.scoring.endScoring();
         } else {
@@ -605,8 +604,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.behemothScream(this.get_headX() + 20 * this.dir, this.get_headY() + 35.0, this.dir, 0.5);
             this.spr.get_anim().play("behemothShout", null, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_behemoth_shout, null, null, null);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("screamBump", 0.5 * this.cd.baseFps, false);
+            this.cd.setF("screamBump", 0.5 * this.cd.baseFps, false);
         }
     }
 
@@ -833,8 +831,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (blazeArea.relativeTo == null) {
                                     value = blazeArea.x;
                                 } else {
-                                    var relativeTo2: Entity = blazeArea.relativeTo;
-                                    value = relativeTo2.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
+                                    value = blazeArea.relativeTo.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
                                 var flag3: Bool;
                                 if (value >= e2.getFootX() - e2.radius - blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
@@ -842,8 +839,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (blazeArea.relativeTo == null) {
                                         value2 = blazeArea.x;
                                     } else {
-                                        var relativeTo3: Entity = blazeArea.relativeTo;
-                                        value2 = relativeTo3.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
+                                        value2 = blazeArea.relativeTo.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
                                     }
                                     flag3 = value2 < e2.getFootX() + e2.radius + blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
@@ -856,11 +852,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value3 = blazeArea.y;
                                     } else {
                                         if (blazeArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo4: Entity = blazeArea.relativeTo;
-                                            value3 = relativeTo4.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
+                                            value3 = blazeArea.relativeTo.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
-                                            var relativeTo5: Entity = blazeArea.relativeTo;
-                                            value3 = relativeTo5.getCenterY() + blazeArea.y;
+                                            value3 = blazeArea.relativeTo.getCenterY() + blazeArea.y;
                                         }
                                     }
                                     flag4 = value3 >= e2.getCenterY() - e2.hei * 0.5 - blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -873,11 +867,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value4 = blazeArea.y;
                                     } else {
                                         if (blazeArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo6: Entity = blazeArea.relativeTo;
-                                            value4 = relativeTo6.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
+                                            value4 = blazeArea.relativeTo.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
-                                            var relativeTo7: Entity = blazeArea.relativeTo;
-                                            value4 = relativeTo7.getCenterY() + blazeArea.y;
+                                            value4 = blazeArea.relativeTo.getCenterY() + blazeArea.y;
                                         }
                                     }
                                     flag2 = value4 < e2.getCenterY() + e2.hei * 0.5 + blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -889,8 +881,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (blazeArea.relativeTo == null) {
                                     value5 = blazeArea.x;
                                 } else {
-                                    var relativeTo8: Entity = blazeArea.relativeTo;
-                                    value5 = relativeTo8.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
+                                    value5 = blazeArea.relativeTo.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
                                 var flag5: Bool;
                                 if (value5 >= e2.getFootX() - e2.radius - blazeArea.widPx * 0.5) {
@@ -898,8 +889,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (blazeArea.relativeTo == null) {
                                         value6 = blazeArea.x;
                                     } else {
-                                        var relativeTo9: Entity = blazeArea.relativeTo;
-                                        value6 = relativeTo9.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
+                                        value6 = blazeArea.relativeTo.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
                                     }
                                     flag5 = value6 < e2.getFootX() + e2.radius + blazeArea.widPx * 0.5;
                                 } else {
@@ -912,11 +902,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value7 = blazeArea.y;
                                     } else {
                                         if (blazeArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo10: Entity = blazeArea.relativeTo;
-                                            value7 = relativeTo10.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
+                                            value7 = blazeArea.relativeTo.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
-                                            var relativeTo11: Entity = blazeArea.relativeTo;
-                                            value7 = relativeTo11.getCenterY() + blazeArea.y;
+                                            value7 = blazeArea.relativeTo.getCenterY() + blazeArea.y;
                                         }
                                     }
                                     flag6 = value7 >= e2.getCenterY() - e2.hei * 0.5 - blazeArea.heiPx * 0.5;
@@ -929,11 +917,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value8 = blazeArea.y;
                                     } else {
                                         if (blazeArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo12: Entity = blazeArea.relativeTo;
-                                            value8 = relativeTo12.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
+                                            value8 = blazeArea.relativeTo.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
-                                            var relativeTo13: Entity = blazeArea.relativeTo;
-                                            value8 = relativeTo13.getCenterY() + blazeArea.y;
+                                            value8 = blazeArea.relativeTo.getCenterY() + blazeArea.y;
                                         }
                                     }
                                     flag2 = value8 < e2.getCenterY() + e2.hei * 0.5 + blazeArea.heiPx * 0.5;
@@ -947,19 +933,16 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (blazeArea.relativeTo == null) {
                                     value9 = blazeArea.x;
                                 } else {
-                                    var relativeTo14: Entity = blazeArea.relativeTo;
-                                    value9 = relativeTo14.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
+                                    value9 = blazeArea.relativeTo.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
                                 var value10: Float;
                                 if (blazeArea.relativeTo == null) {
                                     value10 = blazeArea.y;
                                 } else {
                                     if (blazeArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo15: Entity = blazeArea.relativeTo;
-                                        value10 = relativeTo15.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
+                                        value10 = blazeArea.relativeTo.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                     } else {
-                                        var relativeTo16: Entity = blazeArea.relativeTo;
-                                        value10 = relativeTo16.getCenterY() + blazeArea.y;
+                                        value10 = blazeArea.relativeTo.getCenterY() + blazeArea.y;
                                     }
                                 }
                                 var eX: Float = e2.getFootX();
@@ -970,8 +953,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (blazeArea.relativeTo == null) {
                                     value13 = blazeArea.x;
                                 } else {
-                                    var relativeTo17: Entity = blazeArea.relativeTo;
-                                    value13 = relativeTo17.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
+                                    value13 = blazeArea.relativeTo.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
                                 var flag7: Bool;
                                 if (e2.getFootX() >= value13 - blazeArea.widPx * 0.5 - e2.radius * 0.75) {
@@ -979,8 +961,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (blazeArea.relativeTo == null) {
                                         value14 = blazeArea.x;
                                     } else {
-                                        var relativeTo18: Entity = blazeArea.relativeTo;
-                                        value14 = relativeTo18.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
+                                        value14 = blazeArea.relativeTo.getFootX() + blazeArea.x * blazeArea.relativeTo.dir;
                                     }
                                     flag7 = e2.getFootX() < value14 + blazeArea.widPx * 0.5 + e2.radius * 0.75;
                                 } else {
@@ -993,11 +974,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value15 = blazeArea.y;
                                     } else {
                                         if (blazeArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo19: Entity = blazeArea.relativeTo;
-                                            value15 = relativeTo19.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
+                                            value15 = blazeArea.relativeTo.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
-                                            var relativeTo20: Entity = blazeArea.relativeTo;
-                                            value15 = relativeTo20.getCenterY() + blazeArea.y;
+                                            value15 = blazeArea.relativeTo.getCenterY() + blazeArea.y;
                                         }
                                     }
                                     flag8 = e2.getCenterY() >= value15 - blazeArea.heiPx * 0.5 - e2.radius * 0.75;
@@ -1010,11 +989,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value16 = blazeArea.y;
                                     } else {
                                         if (blazeArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo21: Entity = blazeArea.relativeTo;
-                                            value16 = relativeTo21.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
+                                            value16 = blazeArea.relativeTo.getFootY() - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
-                                            var relativeTo22: Entity = blazeArea.relativeTo;
-                                            value16 = relativeTo22.getCenterY() + blazeArea.y;
+                                            value16 = blazeArea.relativeTo.getCenterY() + blazeArea.y;
                                         }
                                     }
                                     flag2 = e2.getCenterY() < value16 + blazeArea.heiPx * 0.5 + e2.radius * 0.75;

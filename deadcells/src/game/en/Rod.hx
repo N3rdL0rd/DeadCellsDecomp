@@ -18,8 +18,7 @@ class Rod extends Entity {
         this.power = power;
         this.isLastRod = isLastRod;
         if (this.isOnGround() && isLastRod) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("detonate", 0.1 * this.cd.baseFps, false);
+            this.cd.setF("detonate", 0.1 * this.cd.baseFps, false);
         }
     }
 
@@ -36,8 +35,7 @@ class Rod extends Entity {
         spr.rotation = rotation;
         this._level.fx.dirtExplosion(this.getFootX(), this.getFootY(), 72.0, 6507316, 6451334);
         if (this.isLastRod) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("detonate", 0.1 * this.cd.baseFps, false);
+            this.cd.setF("detonate", 0.1 * this.cd.baseFps, false);
         }
     }
 

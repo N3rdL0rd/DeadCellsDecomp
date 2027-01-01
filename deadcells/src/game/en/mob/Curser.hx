@@ -193,9 +193,7 @@ class Curser extends en.Mob {
                     cellToRoom = -1;
                 } else {
                     var levelMap4: LevelMap = e.getLevelMap();
-                    var eCx: Int = e.cx;
-                    var eCy: Int = e.cy;
-                    var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
+                    var cellToRoom2: Int = (e.cx >= 0 && e.cx < levelMap4.wid && e.cy >= 0 && e.cy < levelMap4.hei ? levelMap4.cellToRoom[e.cx + e.cy * levelMap4.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
                 flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());

@@ -39,8 +39,7 @@ class BossRushNPC extends en.inter.Npc {
 
     public override function init(): Void {
         super.init();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("greet");
+        this.cd.unset("greet");
         this.rseed = new Rand(this._level.game.data.gameSeed);
         this.radius = 24.0;
         this.hei = 84.0;

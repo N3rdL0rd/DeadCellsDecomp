@@ -164,17 +164,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
     public override function init(): Void {
         this.chainLeft = new en.mob.AmazonSurvival.AmazonSurvivalChain();
-        var chainLeft: en.mob.AmazonSurvival.AmazonSurvivalChain = this.chainLeft;
-        var level2: pr.Level = this._level;
-        chainLeft.init(level2, this.infos.props.chainSegmentCount, this, null);
+        this.chainLeft.init(this._level, this.infos.props.chainSegmentCount, this, null);
         this.chainLeft.getEndX = () -> this.get_ballLeftX();
         this.chainLeft.getEndY = () -> this.get_ballLeftY();
         this.chainLeft.getStartX = () -> this.get_handLeftX();
         this.chainLeft.getStartY = () -> this.get_handLeftY();
         this.chainRight = new en.mob.AmazonSurvival.AmazonSurvivalChain();
-        var chainRight: en.mob.AmazonSurvival.AmazonSurvivalChain = this.chainRight;
-        var level3: pr.Level = this._level;
-        chainRight.init(level3, this.infos.props.chainSegmentCount, this, null);
+        this.chainRight.init(this._level, this.infos.props.chainSegmentCount, this, null);
         this.chainRight.getEndX = () -> this.get_ballRightX();
         this.chainRight.getEndY = () -> this.get_ballRightY();
         this.chainRight.getStartX = () -> this.get_handRightX();
@@ -1453,8 +1449,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         } else {
             this.needResetFromPos = true;
             if (super.inBossRoom()) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("teleJumping");
+                this.cd.unset("teleJumping");
             }
         }
         if (this.chainLeft != null) {
@@ -1721,8 +1716,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         Boot.ME.slowMo(1.5, 0.35, true, false);
         if (this._level.game.hero != null) {
-            var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
+            this._level.game.hero.cd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         }
     }
 

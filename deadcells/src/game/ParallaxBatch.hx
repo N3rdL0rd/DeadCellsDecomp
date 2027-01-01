@@ -103,19 +103,15 @@ class ParallaxElement extends h2d.SpriteBatch.BatchElement {
         this.px = x;
         this.py = y;
         var parent: ParallaxBatch = this.layer.parent;
-        var parentBounds: h2d.col.Bounds = parent.bounds;
-        this.px0 = this.px / (parentBounds.xMax - parentBounds.xMin) * parent.vwid - parent.vwid * 0.5;
-        var parentBounds2: h2d.col.Bounds = parent.bounds;
-        this.py0 = this.py / (parentBounds2.yMax - parentBounds2.yMin) * parent.vhei - parent.vhei * 0.5;
+        this.px0 = this.px / (parent.bounds.xMax - parent.bounds.xMin) * parent.vwid - parent.vwid * 0.5;
+        this.py0 = this.py / (parent.bounds.yMax - parent.bounds.yMin) * parent.vhei - parent.vhei * 0.5;
     }
 
     public function scaleTo(w: Float, h: Float): Void {
         var sxWorld: Float = w / this.t.width;
         var syWorld: Float = h / this.t.height;
-        var parentBounds: h2d.col.Bounds = this.layer.parent.bounds;
-        var sxView: Float = w * this.layer.parent.vwid / (parentBounds.xMax - parentBounds.xMin) / this.t.width;
-        var parentBounds2: h2d.col.Bounds = this.layer.parent.bounds;
-        var syView: Float = h * this.layer.parent.vhei / (parentBounds2.yMax - parentBounds2.yMin) / this.t.height;
+        var sxView: Float = w * this.layer.parent.vwid / (this.layer.parent.bounds.xMax - this.layer.parent.bounds.xMin) / this.t.width;
+        var syView: Float = h * this.layer.parent.vhei / (this.layer.parent.bounds.yMax - this.layer.parent.bounds.yMin) / this.t.height;
         this.scaleX = (sxWorld - sxView) * this.layer.scrollX + sxView;
         this.scaleY = (syWorld - syView) * this.layer.scrollY + syView;
         this.cullX = this.t.dx * this.scaleX;
@@ -189,8 +185,7 @@ class ParallaxLayer {
         if (to == null) {
             to = bounds.xMax;
         }
-        var parentBounds: h2d.col.Bounds = this.parent.bounds;
-        var value: Float = this.parent.vwid / (parentBounds.xMax - parentBounds.xMin);
+        var value: Float = this.parent.vwid / (this.parent.bounds.xMax - this.parent.bounds.xMin);
         var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var targetWid: Float = totalWid * cast(density, Float);
@@ -241,8 +236,7 @@ class ParallaxLayer {
         if (to == null) {
             to = bounds.yMax;
         }
-        var parentBounds: h2d.col.Bounds = this.parent.bounds;
-        var value: Float = this.parent.vhei / (parentBounds.yMax - parentBounds.yMin);
+        var value: Float = this.parent.vhei / (this.parent.bounds.yMax - this.parent.bounds.yMin);
         var scale: Float = (1.0 - value) * this.scrollY + value;
         var totalHei: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var targetHei: Float = totalHei * cast(density, Float);
@@ -293,8 +287,7 @@ class ParallaxLayer {
         if (to == null) {
             to = bounds.xMax;
         }
-        var parentBounds: h2d.col.Bounds = this.parent.bounds;
-        var value: Float = this.parent.vwid / (parentBounds.xMax - parentBounds.xMin);
+        var value: Float = this.parent.vwid / (this.parent.bounds.xMax - this.parent.bounds.xMin);
         var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var ideck: RandDeck<Int> = new RandDeck(rnd);
@@ -336,12 +329,11 @@ class ParallaxLayer {
             var y0: Float = e.py0 + pvy;
             e.x = Math.round(x0 + sx * (x1 - x0) + ox);
             e.y = Math.round(y0 + sy * (y1 - y0) + oy);
-            var parentView: Viewport = this.parent.view;
             var eCullX: Float = e.cullX;
             var value: Float = e.x + e.cullX;
             var eCullY: Float = e.cullY;
             var value2: Float = e.y + e.cullY;
-            e.visible = parentView.isRectOnScreen(value, value2, e.cullW, e.cullH);
+            e.visible = this.parent.view.isRectOnScreen(value, value2, e.cullW, e.cullH);
             var eNext: h2d.SpriteBatch.BatchElement = e.next;
             e = Std.downcast(eNext, ParallaxElement);
         }

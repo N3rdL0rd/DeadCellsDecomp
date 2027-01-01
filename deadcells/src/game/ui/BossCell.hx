@@ -66,12 +66,11 @@ class BossCell extends Pkg_libs_Process {
         for (i in 0...this.cores.length) {
             e = Assets.gameElements.h_get("nucleus", 0, 0.5, 0.5, this.root);
             this.cores[i] = e;
-            var eColor2: h3d.Vector = e.color;
             var value2: Null<Float> = 1.0;
             if (value2 == null) {
                 value2 = 1.0;
             }
-            setColor(eColor2, Std.int(cast(value2, Float) * 255.0) << 24 | coreColor);
+            setColor(e.color, Std.int(cast(value2, Float) * 255.0) << 24 | coreColor);
             e.alpha = 0.5;
         }
         var assetsFx3: SpriteLib = Assets.fx;
@@ -90,12 +89,11 @@ class BossCell extends Pkg_libs_Process {
         var hSprite: HSprite = Assets.gameElements.h_get("nucleusCore", 0, 0.5, 0.5, this.root);
         this.coreLight = hSprite;
         this.coreLight.blendMode = h2d.BlendMode.Add;
-        var coreLightColor: h3d.Vector = this.coreLight.color;
         var value3: Null<Float> = 1.0;
         if (value3 == null) {
             value3 = 1.0;
         }
-        setColor(coreLightColor, Std.int(cast(value3, Float) * 255.0) << 24 | coreColor);
+        setColor(this.coreLight.color, Std.int(cast(value3, Float) * 255.0) << 24 | coreColor);
         var hSprite2: HSprite = Assets.gameElements.h_get("nucleusPhong", 0, 0.5, 0.5, this.root);
         this.phong = hSprite2;
         this.isVisible = true;

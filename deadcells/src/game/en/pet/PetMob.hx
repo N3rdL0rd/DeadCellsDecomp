@@ -401,9 +401,7 @@ class PetMob extends en.Mob {
         } else {
             return false;
         }
-        var eCx2: Int = e.cx;
-        var eCy2: Int = e.cy;
-        return !(levelMap14.hasColl(eCx2, eCy2));
+        return !(levelMap14.hasColl(e.cx, e.cy));
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -500,8 +498,7 @@ class PetMob extends en.Mob {
     public function tpTo(target: Entity): Void {
         if (target != null && this._level != null && !this.cd.hasSetF("tpToHero", 0.5 * this.cd.baseFps, false)) {
             this.teleJump.interrupt();
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("teleJumping");
+            this.cd.unset("teleJumping");
             super.setPosCase(target.cx, target.cy, null, null);
             this._level.fx.petSpawn(this, 14504226);
             this._level.lAudio.playEventOn(this.getUseSound(), this, null, null, null);

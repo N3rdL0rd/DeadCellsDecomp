@@ -29,10 +29,8 @@ class Anathema extends tool.Weapon {
 
     public override function postUpdate(): Void {
         if (this.lastFx != null) {
-            var lastFx2: HSprite = this.lastFx;
-            lastFx2.x = this.owner.getFootX();
-            var lastFx3: HSprite = this.lastFx;
-            lastFx3.y = this.owner.getFootY();
+            this.lastFx.x = this.owner.getFootX();
+            this.lastFx.y = this.owner.getFootY();
         }
     }
 

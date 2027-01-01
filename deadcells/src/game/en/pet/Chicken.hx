@@ -22,8 +22,7 @@ class Chicken extends en.Pet {
         super.disableAllPhysics();
         this.tx = this.getFootX();
         this.ty = this.getFootY();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
+        this.cd.setF("atkLock", 0.5 * this.cd.baseFps, false);
         this.stopFlight();
     }
 
@@ -825,8 +824,7 @@ class Chicken extends en.Pet {
 
     public function startFlight(): Void {
         var itemData: Data.Item;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("flying", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("flying", 99999.0 * this.cd.baseFps, false);
         this.hasGravity = false;
         this.collisionMode = CollisionMode.None;
         if (this._baseInfCache == null) {
@@ -836,16 +834,14 @@ class Chicken extends en.Pet {
         } else {
             itemData = this._baseInfCache;
         }
-        var propsFrict: Null<Float> = itemData.props.frict;
-        this.frict = cast(propsFrict, Float);
+        this.frict = cast(itemData.props.frict, Float);
         this.dx *= 0.3;
         this.dy *= 0.3;
         super.setDepth(Const.DP_FOREGROUND);
     }
 
     public function stopFlight(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("flying");
+        this.cd.unset("flying");
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
         this.frict = Const.value0("EntityFriction");
@@ -873,8 +869,7 @@ class Chicken extends en.Pet {
             return;
         }
         this.delayedDirVal = d;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("delayedDir", 0.1 * this.cd.baseFps, false);
+        this.cd.setF("delayedDir", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

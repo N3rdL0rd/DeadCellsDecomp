@@ -25,10 +25,8 @@ class PopDamageHotline extends PopDamage {
             this.flow.addChildAt(nText, 0);
         }
         (cast this.text.addShader(new HotlineText()) : HotlineText);
-        var text3: Text = this.text;
-        text3.x = 0.0;
-        var text4: Text = this.text;
-        text4.y = 0.0;
+        this.text.x = 0.0;
+        this.text.y = 0.0;
         this.flow.set_needReflow(false);
     }
 

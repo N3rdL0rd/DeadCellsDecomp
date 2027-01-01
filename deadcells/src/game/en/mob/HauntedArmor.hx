@@ -280,9 +280,7 @@ class HauntedArmor extends en.Mob {
         var noColl: Bool;
         if (flag) {
             levelMap14 = this.getLevelMap();
-            var eCx2: Int = e.cx;
-            var eCy2: Int = e.cy;
-            noColl = !(levelMap14.hasColl(eCx2, eCy2));
+            noColl = !(levelMap14.hasColl(e.cx, e.cy));
         } else {
             noColl = false;
         }
@@ -411,8 +409,7 @@ class HauntedArmor extends en.Mob {
         }
         var dist: Float = dist2 + cast(this.throwInf.props.distance, Float);
         var speed: Float = Math.sqrt(this.gravity * dist / (2.0 * Math.cos(angle) * Math.sin(angle)));
-        var throwInfPower: Dynamic = this.throwInf.power;
-        var throwInfPower2: Float = Const.toFloat(throwInfPower);
+        var throwInfPower2: Float = Const.toFloat(this.throwInf.power);
         (new en.mob.HauntedArmor.HauntedArmorAxe(this, angle, speed, throwInfPower2, cast(this.throwInf.props.tick, Float), cast(this.throwInf.props.power2, Float))).init();
     }
 

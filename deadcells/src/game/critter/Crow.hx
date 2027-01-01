@@ -193,8 +193,7 @@ class Crow extends Critter {
             c.set_volume(0.0);
             c.fadeTo(0.5, 0.25, null);
             (cast c.addEffect(this.sndSpace) : hxd.snd.effect.Spatialization);
-            var levelCd: Cooldown = this.level.cd;
-            levelCd.setF("fleeSoundCrow", 0.66 * this.level.cd.baseFps, true, null);
+            this.level.cd.setF("fleeSoundCrow", 0.66 * this.level.cd.baseFps, true, null);
         }
     }
 

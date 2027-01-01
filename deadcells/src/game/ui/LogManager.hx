@@ -165,8 +165,7 @@ class LogManager extends Process {
         }
         box.rawTile.dx = iPoint2.x;
         box.rawTile.dy = iPoint2.y;
-        var rawTileWidth: Int = box.rawTile.width;
-        var scaleX: Float = n2 / rawTileWidth;
+        var scaleX: Float = n2 / box.rawTile.width;
         box.scaleX = scaleX;
         var tw4: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -207,8 +206,7 @@ class LogManager extends Process {
         }
         box.rawTile.dx = iPoint.x;
         box.rawTile.dy = iPoint.y;
-        var rawTileHeight: Int = box.rawTile.height;
-        var scaleY: Float = tw4 / rawTileHeight;
+        var scaleY: Float = tw4 / box.rawTile.height;
         box.scaleY = scaleY;
         var x: Float = fb.get_outerWidth() >> 1;
         var n4: Int = fb.get_outerHeight() >> 1;
@@ -472,8 +470,7 @@ class LogManager extends Process {
         u.y = y3;
 
         this.tw.createMs(f.scaleX, 3.0 + Math.random() * -1.0>1.0, TType.TElasticEnd, 200.0).update(function() {
-        var fScaleX: Float = f.scaleX;
-        f.scaleY = fScaleX;
+        f.scaleY = f.scaleX;
     });
 
         this.tw.createS(f.rotation, f.rotation + Math.random() * 0.05 * (Std.random(2) * 2 - 1), TType.TEaseOut, 1.5 + Math.random() * 0.5);
@@ -1199,8 +1196,7 @@ class LogManager extends Process {
         }
         box.rawTile.dx = iPoint.x;
         box.rawTile.dy = iPoint.y;
-        var rawTileWidth: Int = box.rawTile.width;
-        var scaleX: Float = n3 / rawTileWidth;
+        var scaleX: Float = n3 / box.rawTile.width;
         box.scaleX = scaleX;
         var n4: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -1241,8 +1237,7 @@ class LogManager extends Process {
         }
         box.rawTile.dx = iPoint2.x;
         box.rawTile.dy = iPoint2.y;
-        var rawTileHeight: Int = box.rawTile.height;
-        var scaleY: Float = n4 / rawTileHeight;
+        var scaleY: Float = n4 / box.rawTile.height;
         box.scaleY = scaleY;
         var x: Float = fb.get_outerWidth() >> 1;
         var n5: Int = fb.get_outerHeight() >> 1;

@@ -65,8 +65,7 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
         var cy: Int = Std.int(this.parent.cy + cast(Data.dookuInteraction.byId.get(this.type).props.offsetCy, Float));
         var propsCount: Null<Int> = Data.dookuInteraction.byId.get(this.type).props.count;
         for (i in 0...cast(propsCount, Int)) {
-            var parentDelayer: Delayer = this.parent.delayer;
-            parentDelayer.addS(null, () -> {
+            this.parent.delayer.addS(null, () -> {
         var bat: en.Mob = en.Mob.create("BatDasherPurple", this.parent._level, cx, cy, dmgTier, lifeTier);
         bat.setPosCase(cx, cy, null, null);
         var value: Float = cast(Data.dookuInteraction.byId.get(this.type).props.bumpX, Float) * this.parent.dir;

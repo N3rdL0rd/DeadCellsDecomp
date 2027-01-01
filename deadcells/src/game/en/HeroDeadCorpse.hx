@@ -59,10 +59,8 @@ class HeroDeadCorpse extends Entity {
         var spriteLib: SpriteLib = Assets.getHeroLib(inf);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(animGroup);
         super.initSprite(spriteLib, animGroup, 0.5, 0.5, Const.DP_FOREGROUND, true, null, normalTexture);
-        var spr2: HSprite = this.spr;
-        spr2.x = this.from.spr.x;
-        var spr3: HSprite = this.spr;
-        spr3.y = this.from.spr.y;
+        this.spr.x = this.from.spr.x;
+        this.spr.y = this.from.spr.y;
         var map: h3d.mat.Texture = Assets.getHeroColorMap(inf);
         if (map != null) {
             (cast this.spr.addShader(new ColorMap(map)) : ColorMap);
@@ -197,8 +195,7 @@ class HeroDeadCorpse extends Entity {
         }
         this.consumeFx = new Consume(this.spr, true);
         this.consumeFx.consume(tool.ConsumeDir.Left, 12, 0.8, 1.5);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("consummation", 0.8 * this.cd.baseFps, false);
+        this.cd.setF("consummation", 0.8 * this.cd.baseFps, false);
         super.disableAllPhysics();
         super.cancelVelocities();
     }

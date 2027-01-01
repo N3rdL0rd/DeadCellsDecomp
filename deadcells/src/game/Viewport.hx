@@ -260,8 +260,7 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         this.bAng = ang + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow, Float) * 15.0;
-        var cd2: Cooldown = this.cd;
-        cd2.setF("bumpFrict", 0.1 * this.cd.baseFps, true, null);
+        this.cd.setF("bumpFrict", 0.1 * this.cd.baseFps, true, null);
     }
 
     public function bumpDir(dir: Int, pow: Null<Float> = 1.0): Void {
@@ -270,8 +269,7 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         this.bAng = (dir == 1 ? 0.0 : 3.14) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow, Float) * 15.0;
-        var cd2: Cooldown = this.cd;
-        cd2.setF("bumpFrict", 0.1 * this.cd.baseFps, true, null);
+        this.cd.setF("bumpFrict", 0.1 * this.cd.baseFps, true, null);
     }
 
     public function shakeS(xPow: Float, yPow: Float, d: Float): Void {

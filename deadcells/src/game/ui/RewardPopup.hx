@@ -298,18 +298,16 @@ var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
 
     public override function onDispose(): Void {
         super.onDispose();
-        var blackBG2: HSprite = this.blackBG;
-        if (blackBG2 != null && blackBG2.parent != null) {
-            blackBG2.parent.removeChild(blackBG2);
+        if (this.blackBG != null && this.blackBG.parent != null) {
+            this.blackBG.parent.removeChild(this.blackBG);
         }
         this.wrapper.removeChildren();
         var wrapper: h2d.Object = this.wrapper;
         if (wrapper != null && wrapper.parent != null) {
             wrapper.parent.removeChild(wrapper);
         }
-        var clYes: ControlLabel = this.clYes;
-        if (clYes != null && clYes.parent != null) {
-            clYes.parent.removeChild(clYes);
+        if (this.clYes != null && this.clYes.parent != null) {
+            this.clYes.parent.removeChild(this.clYes);
         }
         this.controller.dispose();
         this.controller = null;

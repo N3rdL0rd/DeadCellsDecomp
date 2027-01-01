@@ -452,12 +452,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         if (this.hero.affects[3].length <= 0) {
             return;
         }
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("tail");
+        this.hero.cd.unset("tail");
         var hero: en.Hero = this.hero;
         hero.dx *= 0.5;
-        var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2.unset("BackPack_Shield_Active");
+        this.hero.cd.unset("BackPack_Shield_Active");
     }
 
     public override function onCancelOtherSkill(heroSkill: tool.HeroMainSkill): Void {
@@ -515,8 +513,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     public function applyEndDodgeMovement(): Void {
         var levelMap: LevelMap = this.hero._level.map;
         var cx: Int = this.hero.cx + this.hero.dir;
-        var heroCy: Int = this.hero.cy;
-        if (!(levelMap.hasColl(cx, heroCy))) {
+        if (!(levelMap.hasColl(cx, this.hero.cy))) {
             var hero: en.Hero = this.hero;
             hero.dx *= 0.75;
         } else {
@@ -526,16 +523,13 @@ class DodgeRoll extends tool.mainSkills.Dodge {
 
     public function extendDodgeRoll(sec: Float): Void {
         this.hero.setAffectS(3, sec);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("active", sec * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("mainSkillLock", sec * this.cd.baseFps, false);
+        this.cd.setF("active", sec * this.cd.baseFps, false);
+        this.cd.setF("mainSkillLock", sec * this.cd.baseFps, false);
         this.hero.disableRepellingForS(sec, null);
     }
 
     public function onBackpackWeaponHit(weapon: tool.Weapon, target: Entity): Void {
-        var targetCd: tool.Cooldown = target.cd;
-        targetCd.setF("backpackHitCD", this.cooldown * target.cd.baseFps, false);
+        target.cd.setF("backpackHitCD", this.cooldown * target.cd.baseFps, false);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {

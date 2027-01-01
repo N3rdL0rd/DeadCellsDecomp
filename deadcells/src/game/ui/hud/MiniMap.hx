@@ -921,8 +921,7 @@ class MiniMap extends Process {
         }
         this.revealRoom(roomAt);
         this.currentFocusPoint++;
-        var cd2: Cooldown = this.cd;
-        cd2.setF("lockControl", 0.8 * this.cd.baseFps, true, null);
+        this.cd.setF("lockControl", 0.8 * this.cd.baseFps, true, null);
         this.delayer.addS(null, this.scrollThroughFocusPoints, 0.8);
     }
 
@@ -956,10 +955,8 @@ class MiniMap extends Process {
         if (this.cells != null) {
             this.cells.alpha = 1.0;
         }
-        var root2: h2d.Layers = this.root;
-        root2.x = 0.0;
-        var root3: h2d.Layers = this.root;
-        root3.y = 0.0;
+        this.root.x = 0.0;
+        this.root.y = 0.0;
         this.bgSb.set_visible(false);
         if (this.level.game.hero.isExplorersInstinctActive()) {
             this.fgContainer.removeChild(this.sbIcon);
@@ -1039,13 +1036,11 @@ class MiniMap extends Process {
         this.target.targets = null;
         this.target.onChoose = null;
         for (tpSonar in this.tpSonars) {
-            var tpSonarSonar: HSprite = tpSonar.sonar;
-            if (tpSonarSonar != null && tpSonarSonar.parent != null) {
-                tpSonarSonar.parent.removeChild(tpSonarSonar);
+            if (tpSonar.sonar != null && tpSonar.sonar.parent != null) {
+                tpSonar.sonar.parent.removeChild(tpSonar.sonar);
             }
-            var tpSonarGlow: HSprite = tpSonar.glow;
-            if (tpSonarGlow != null && tpSonarGlow.parent != null) {
-                tpSonarGlow.parent.removeChild(tpSonarGlow);
+            if (tpSonar.glow != null && tpSonar.glow.parent != null) {
+                tpSonar.glow.parent.removeChild(tpSonar.glow);
             }
         }
         this.tpSonars = ([] : Array<{ var glow: HSprite; var sonar: HSprite; }>);
@@ -1055,8 +1050,7 @@ class MiniMap extends Process {
     }
 
     public function swapTarget(ta: Float): Void {
-        var cd2: Cooldown = this.cd;
-        cd2.setF("swap", 0.2 * this.cd.baseFps, true, null);
+        this.cd.setF("swap", 0.2 * this.cd.baseFps, true, null);
         var ref: Entity = this.target.current;
         if (ref == null) {
             ref = this.target.origin;

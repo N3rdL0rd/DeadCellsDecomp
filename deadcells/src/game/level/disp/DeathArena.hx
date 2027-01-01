@@ -44,9 +44,8 @@ class DeathArena extends BiomeDisp {
         this.parallaxFx.push(this.phantomFx);
         this.parallaxFx.push(this.spectreLoopFx);
         this.parallaxFx.push(this.spectreFx);
-        var tgSmoke: h2d.TileGroup = this.tgSmoke;
-        if (tgSmoke != null && tgSmoke.parent != null) {
-            tgSmoke.parent.removeChild(tgSmoke);
+        if (this.tgSmoke != null && this.tgSmoke.parent != null) {
+            this.tgSmoke.parent.removeChild(this.tgSmoke);
         }
         this.level.scroller.addChildAt(this.tgSmoke, Const.DP_ROOM_BACK_FX);
         this.level.lAudio.setSpatializationParams(-16.0, 32.0, 36.0, 8.0, 32.0);

@@ -110,8 +110,7 @@ class Stomper extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("recentShieldHit", 0.1 * this.cd.baseFps, false);
+            this.cd.setF("recentShieldHit", 0.1 * this.cd.baseFps, false);
         }
     }
 
@@ -259,12 +258,10 @@ class Stomper extends en.Mob {
         if (this.cd.has("jumping")) {
             this._level.viewport.bumpAng(1.57, cast 2);
             this._level.viewport.shakeS(0.0, 0.3, 1.0);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("jumping");
+            this.cd.unset("jumping");
             super.getOldSkill("jump").playHitSfx(null, null);
             var t: Float = this.jumpInf.lockAiAfter;
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("landed", t * this.cd.baseFps, false);
+            this.cd.setF("landed", t * this.cd.baseFps, false);
             super.lockAiS(t);
         }
     }
@@ -295,8 +292,7 @@ class Stomper extends en.Mob {
         super.onTouch(e);
         if (e.canBeHitBy(this) && super.isOpponent(e) && this.cd.has("jumping") && !e.cd.has("heavyJumpHit")) {
             if (e.affects[3].length <= 0 && !Std.is(e, en.Interactive)) {
-                var eCd: tool.Cooldown = e.cd;
-                eCd.setF("heavyJumpHit", cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps, false);
+                e.cd.setF("heavyJumpHit", cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps, false);
                 e.setAffectS(8, cast(this.jumpInf.props.stunTime, Float));
                 e.bump(this.dir * cast(this.jumpInf.props.bump, Float), -0.1, null);
             }

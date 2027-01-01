@@ -96,8 +96,7 @@ class S_Fly extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setS("fleeing", (1.2 + Math.random() * 1.0000000000000002), false);
+        this.cd.setS("fleeing", (1.2 + Math.random() * 1.0000000000000002), false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
         var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2(aTarget.getCenterY() - this.getCenterY(), aTarget.getFootX() - this.getFootX())) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);

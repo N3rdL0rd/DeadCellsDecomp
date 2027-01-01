@@ -83,8 +83,7 @@ class MobSkill extends tool.skill.Skill {
         var mobById: haxe.ds.StringMap<Dynamic>;
         var flag: Bool;
         if (this.owner != null) {
-            var owner3: Entity = this.owner;
-            flag = !(owner3.life > 0 && !owner3.destroyed);
+            flag = !(this.owner.life > 0 && !this.owner.destroyed);
         } else {
             flag = true;
         }
@@ -209,8 +208,7 @@ class MobSkill extends tool.skill.Skill {
         super.execute(ratio);
         this.announced = false;
         if (!this.ignoreGlobalCD) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("globalSkillCD", (cast Const.value0("GlobalMobAttackCD")) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("globalSkillCD", (cast Const.value0("GlobalMobAttackCD")) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
         }
     }
 

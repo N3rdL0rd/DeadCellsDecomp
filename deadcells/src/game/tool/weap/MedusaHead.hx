@@ -22,8 +22,7 @@ class MedusaHead extends tool.Weapon {
 
     public override function get_shootX(): Float {
         var curX: Float = this.owner.getFootX() + cast(this.itemInf.props.offsetX, Float) * this.owner.dir;
-        var owner4: en.Hero = this.owner;
-        var levelMap: LevelMap = owner4.getLevelMap();
+        var levelMap: LevelMap = this.owner.getLevelMap();
         var cx: Int = Std.int(curX * 0.041666666666666664);
         var cy: Int = Std.int(this.get_shootY() * 0.041666666666666664);
         if (levelMap.hasColl(cx, cy)) {
@@ -67,8 +66,7 @@ class MedusaHead extends tool.Weapon {
         if (!setFrame.destroyed && setFrame.stack.length > 0) {
             setFrame.stack[setFrame.stack.length - 1].speed = animSpd;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waitTrigger", cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("waitTrigger", cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps, false);
         return false;
     }
 

@@ -342,13 +342,11 @@ class PurpleBridge extends en.Interactive {
                 value2 = Math.PI / 2.0;
             }
             var rotFactor: Float = value * value2 * (this.isBridgeUp ? -1.0 : 1.0);
-            var tw2: Tweenie = this.tw;
 
-            tw2.createMs(spr.rotation, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
+            this.tw.createMs(spr.rotation, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
             i++;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("bridgeMoveStart", this.cd.baseFps, false);
+        this.cd.setF("bridgeMoveStart", this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

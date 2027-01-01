@@ -563,9 +563,8 @@ class GridSelector extends Process {
         }
         var isPressed2: Bool;
         if (this.controller != null) {
-            var controller3: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction: Int = 16;
-            isPressed2 = controller3.isPressed(16);
+            isPressed2 = this.controller.isPressed(16);
         } else {
             isPressed2 = false;
         }

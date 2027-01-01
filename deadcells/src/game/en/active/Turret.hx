@@ -69,12 +69,10 @@ class Turret extends en.Active {
         if (!this.cd.has("shoot")) {
             var e: Entity = this.getAttackTarget();
             if (e != null && !this.cd.has("disableShoot")) {
-                var cd3: tool.Cooldown = this.cd;
-                cd3.setF("shoot", this.shootCdS * this.cd.baseFps, false);
+                this.cd.setF("shoot", this.shootCdS * this.cd.baseFps, false);
                 this.shoot(e);
             } else {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("shoot", 0.15 * this.cd.baseFps, false);
+                this.cd.setF("shoot", 0.15 * this.cd.baseFps, false);
             }
         }
     }

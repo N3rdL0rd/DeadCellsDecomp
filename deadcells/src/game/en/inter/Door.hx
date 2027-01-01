@@ -522,17 +522,14 @@ class Door extends en.Interactive {
         if (side != null && side.parent != null) {
             side.parent.removeChild(side);
         }
-        var gradient: HSprite = this.gradient;
-        if (gradient != null && gradient.parent != null) {
-            gradient.parent.removeChild(gradient);
+        if (this.gradient != null && this.gradient.parent != null) {
+            this.gradient.parent.removeChild(this.gradient);
         }
-        var occlusion: HSprite = this.occlusion;
-        if (occlusion != null && occlusion.parent != null) {
-            occlusion.parent.removeChild(occlusion);
+        if (this.occlusion != null && this.occlusion.parent != null) {
+            this.occlusion.parent.removeChild(this.occlusion);
         }
-        var hinge: HSprite = this.hinge;
-        if (hinge != null && hinge.parent != null) {
-            hinge.parent.removeChild(hinge);
+        if (this.hinge != null && this.hinge.parent != null) {
+            this.hinge.parent.removeChild(this.hinge);
         }
     }
 
@@ -579,8 +576,7 @@ class Door extends en.Interactive {
 
     public function openWithAKick(by: en.Hero): Void {
         this.dir = this.getFootX() < by.getFootX() ? -1 : 1;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
+        this.cd.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
         var play: AnimManager = by.spr.get_anim().play("rollStart", null, null);
         play.setSpeed(0.5);
@@ -601,8 +597,7 @@ class Door extends en.Interactive {
 
     public function openFast(dir: Int, finalFactor: Null<Float> = 0.7): Void {
         this.dir = dir;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
+        this.cd.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         this._level.fx.flashMask(16777215, 0.04, 0.5);
         this._level.fx.hitLines(this.getFootX(), this.getCenterY(), dir, 14332798, null);
         this.set_closed(false);

@@ -43,8 +43,7 @@ class Card extends en.Bullet {
             ammo = new en.bu.CardAmmo(this._level, this.cx, this.cy, this.itemAmmoRef, this.fromWeapon);
             ammo.init();
             this.ammoDropped = true;
-            var ammoCd: tool.Cooldown = ammo.cd;
-            ammoCd.setF("pickLock", 99999.0 * ammo.cd.baseFps, false);
+            ammo.cd.setF("pickLock", 99999.0 * ammo.cd.baseFps, false);
         } else {
             return null;
         }
@@ -110,8 +109,7 @@ class Card extends en.Bullet {
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
         if (Std.is(e, en.mob.boss.Queen) && e.cd.has("queenDying")) {
-            var eCd: tool.Cooldown = e.cd;
-            eCd.setF("throwingCardsDeath", 99999.0 * e.cd.baseFps, false);
+            e.cd.setF("throwingCardsDeath", 99999.0 * e.cd.baseFps, false);
         }
     }
 }

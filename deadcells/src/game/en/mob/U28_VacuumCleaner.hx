@@ -808,8 +808,7 @@ class U28_VacuumCleaner extends en.Mob {
         this.haveSeenHero = true;
         this.updateVisual(value);
         if (!this._level.cd.has("pickSound")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("pickSound", 0.05 * this.cd.baseFps, false);
+            this.cd.setF("pickSound", 0.05 * this.cd.baseFps, false);
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_absorb, this.getFootX(), this.getCenterY(), null, null, null);
         }
     }
@@ -823,8 +822,7 @@ class U28_VacuumCleaner extends en.Mob {
         super.setAffectResist(46, 1.0);
         super.setAffectResist(15, 1.0);
         if (!instantEvolve) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("evolving", this.cd.baseFps, false);
+            this.cd.setF("evolving", this.cd.baseFps, false);
         }
         super.lockAiS(1.6);
         super.setAffectS(16, 1.6);
@@ -1324,25 +1322,18 @@ class U28_VacuumCleaner extends en.Mob {
             e.e.set_visible(e.t >= 0.0);
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
-                var eE: HSprite = e.e;
-                eE.scaleX += ((e.s - e.e.scaleX) * 0.15);
-                var eE2: HSprite = e.e;
-                eE2.scaleY += ((e.s - e.e.scaleY) * 0.15);
+                e.e.scaleX += ((e.s - e.e.scaleX) * 0.15);
+                e.e.scaleY += ((e.s - e.e.scaleY) * 0.15);
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
-                    var eE3: HSprite = e.e;
-                    eE3.scaleX += (e.s * 1.5 - e.e.scaleX) * 0.1;
-                    var eE4: HSprite = e.e;
-                    eE4.scaleY += (e.s * 1.5 - e.e.scaleY) * 0.1;
+                    e.e.scaleX += (e.s * 1.5 - e.e.scaleX) * 0.1;
+                    e.e.scaleY += (e.s * 1.5 - e.e.scaleY) * 0.1;
                 } else {
-                    var eE5: HSprite = e.e;
-                    eE5.scaleX += ((0.0 - e.e.scaleX) * 0.25);
-                    var eE6: HSprite = e.e;
-                    eE6.scaleY += ((0.0 - e.e.scaleY) * 0.25);
+                    e.e.scaleX += ((0.0 - e.e.scaleX) * 0.25);
+                    e.e.scaleY += ((0.0 - e.e.scaleY) * 0.25);
                     if (e.e.scaleY <= 0.05) {
-                        var eE7: HSprite = e.e;
-                        if (eE7 != null && eE7.parent != null) {
-                            eE7.parent.removeChild(eE7);
+                        if (e.e != null && e.e.parent != null) {
+                            e.e.parent.removeChild(e.e);
                         }
                         this.spikes.remove(e);
                     }

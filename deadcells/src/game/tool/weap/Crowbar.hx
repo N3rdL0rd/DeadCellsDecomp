@@ -70,8 +70,7 @@ class Crowbar extends tool.Weapon {
     public function onOwnerAttackResultDealt(a: tool.atk.AttackData, target: Entity): Void {
         if (Std.is(target, en.inter.Door) || Std.is(target, en.inter.door.EtheralDoor)) {
             var duration: Null<Float> = this.itemInf.props.duration;
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("crowbarCrit", cast(duration, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("crowbarCrit", cast(duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(duration);
         }
     }

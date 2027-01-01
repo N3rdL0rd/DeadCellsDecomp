@@ -509,21 +509,20 @@ class Skill extends Process {
 
     public function onTouchQuadElements(skillArea: tool.skill.SkillArea, quadElements: Array<Entity>): Void {
         var n: Null<Int> = 5;
-        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
+            hasFlag = this.owner._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
+                hasFlag = this.owner._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
+                    hasFlag = this.owner._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
+                        hasFlag = this.owner._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || this.owner._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }

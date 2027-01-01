@@ -92,13 +92,11 @@ class Npc extends en.Interactive {
     }
 
     public function stopTalking(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("talking");
+        this.cd.unset("talking");
     }
 
     public function talkFor(s: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("talking", s * this.cd.baseFps, false);
+        this.cd.setF("talking", s * this.cd.baseFps, false);
     }
 
     public override function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
@@ -161,8 +159,7 @@ class Npc extends en.Interactive {
         }
         var flag2: Bool;
         if (flag) {
-            var gameHero2: en.Hero = this._level.game.hero;
-            flag2 = this.sightCheck(gameHero2);
+            flag2 = this.sightCheck(this._level.game.hero);
         } else {
             flag2 = false;
         }
@@ -205,8 +202,7 @@ class Npc extends en.Interactive {
         }
         var flag2: Bool;
         if (flag) {
-            var gameHero2: en.Hero = this._level.game.hero;
-            flag2 = this.sightCheck(gameHero2);
+            flag2 = this.sightCheck(this._level.game.hero);
         } else {
             flag2 = false;
         }

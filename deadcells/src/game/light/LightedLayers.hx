@@ -1183,10 +1183,8 @@ class LightedLayers extends h2d.Layers {
         this.ctx.front2back = state.front2back;
         this.ctx.killAlpha = state.killAlpha;
         this.ctx.pass.depth(state.depthWrite, state.depthTest);
-        var ctxBaseShader: h3d.shader.Base2d = this.ctx.baseShader;
-        ctxBaseShader.isRelative = true;
-        var ctxBaseShader2: h3d.shader.Base2d = this.ctx.baseShader;
-        ctxBaseShader2.killAlpha = state.killAlpha;
+        this.ctx.baseShader.isRelative = true;
+        this.ctx.baseShader.killAlpha = state.killAlpha;
         this.ctx.baseShaderList.next = null;
         this.ctx.initShaders(this.ctx.baseShaderList);
     }
@@ -1206,8 +1204,7 @@ class LightedLayers extends h2d.Layers {
         if (!res) {
             return false;
         }
-        var ctxBaseShader: h3d.shader.Base2d = this.ctx.baseShader;
-        var baseShader: Base2d = Std.downcast(ctxBaseShader, Base2d);
+        var baseShader: Base2d = Std.downcast(this.ctx.baseShader, Base2d);
         baseShader.displaceOcc = (obj.blendMode == h2d.BlendMode.Alpha ? 1.0 : 0.0);
         baseShader.depthValue = this.depthMap.getLayerDepth(obj);
         baseShader.zValue__ = this.depthMap.getObjectDepth(obj);

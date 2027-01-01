@@ -217,8 +217,7 @@ class Grenader extends en.Mob {
         var cdInst: tool.Cooldown.ToolCdInst;
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
         g.init();
-        var gCd: tool.Cooldown = g.cd;
-        gCd.setF("gTimer", cast(inf.props.triggerDelay, Float) * (this.elite ? 0.7 : 1.0) * g.cd.baseFps, false);
+        g.cd.setF("gTimer", cast(inf.props.triggerDelay, Float) * (this.elite ? 0.7 : 1.0) * g.cd.baseFps, false);
         g.throwUsingFakePhysics(tPoint_cx[0], tPoint_cy[0]);
         g.onTrigger = () -> this.explosion(inf, g, 1.0);
         return;

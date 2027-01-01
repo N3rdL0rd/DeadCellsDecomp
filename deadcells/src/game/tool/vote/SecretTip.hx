@@ -49,11 +49,9 @@ class SecretTip extends tool.TwitchVote {
         if (!this.cd.has("recent")) {
             this.recentCount = 0;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("recent", 30.0 * this.cd.baseFps, false);
+        this.cd.setF("recent", 30.0 * this.cd.baseFps, false);
         this.recentCount++;
-        var recentCount: Int = this.recentCount;
-        switch (recentCount) {
+        switch (this.recentCount) {
             case 1, 2:
                 pr.Game.ME.log.twitchTaunt(m.displayName, Lang.t._("..secret ?"), 7629272);
             case 3, 4, 5:

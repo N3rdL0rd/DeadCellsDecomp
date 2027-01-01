@@ -829,8 +829,7 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function onExaminableActivation(eid: String, e: en.inter.Examinable, by: en.Hero): Void {
-        var userStory: tool.StoryManager = pr.Game.ME.user.story;
-        userStory.markLoreRoomAsVisited(e.getRoom().rTemplate);
+        pr.Game.ME.user.story.markLoreRoomAsVisited(e.getRoom().rTemplate);
         this.hero = by;
         var xs: Array<Int> = [e.cx];
         var gy: Int = this.get_lMap().getGroundY(e.cx, e.cy);

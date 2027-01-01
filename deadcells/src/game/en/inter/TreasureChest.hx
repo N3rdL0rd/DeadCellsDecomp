@@ -60,9 +60,8 @@ class TreasureChest extends en.Interactive {
         this.isFocused = false;
         var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
-        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || levelMap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             en.inter.DarknessRemover.spawn(this._level, this.cx + 4, this.cy, cast 7, true);
         }
@@ -171,17 +170,14 @@ class TreasureChest extends en.Interactive {
         if (rune != null && rune.parent != null) {
             rune.parent.removeChild(rune);
         }
-        var runeGlow: HSprite = this.runeGlow;
-        if (runeGlow != null && runeGlow.parent != null) {
-            runeGlow.parent.removeChild(runeGlow);
+        if (this.runeGlow != null && this.runeGlow.parent != null) {
+            this.runeGlow.parent.removeChild(this.runeGlow);
         }
-        var rockFront: HSprite = this.rockFront;
-        if (rockFront != null && rockFront.parent != null) {
-            rockFront.parent.removeChild(rockFront);
+        if (this.rockFront != null && this.rockFront.parent != null) {
+            this.rockFront.parent.removeChild(this.rockFront);
         }
-        var rockBack: HSprite = this.rockBack;
-        if (rockBack != null && rockBack.parent != null) {
-            rockBack.parent.removeChild(rockBack);
+        if (this.rockBack != null && this.rockBack.parent != null) {
+            this.rockBack.parent.removeChild(this.rockBack);
         }
         this.godRays.remove();
     }
@@ -301,27 +297,22 @@ class TreasureChest extends en.Interactive {
         this.dy = -0.1;
         this.minimapTracking();
         this._level.fx.flashMask(8936388, 0.3, 0.6);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
+        this.cd.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
             FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
         this.popIdx = 0;
         if (this.blueprint != null) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("dropBlueprint", (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
+            this.cd.setF("dropBlueprint", (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
         } else {
-            var cd4: tool.Cooldown = this.cd;
-            cd4.setF("dropContent", (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
+            this.cd.setF("dropContent", (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
         }
-        var cd5: tool.Cooldown = this.cd;
-        cd5.setF("dropMob", 0.06 * this.cd.baseFps, false);
+        this.cd.setF("dropMob", 0.06 * this.cd.baseFps, false);
         Lib.shuffleArray((cast this.contents : Array<Dynamic>), Std.random);
         Lib.shuffleArray((cast this.mobContent : Array<Dynamic>), Std.random);
         this._level.viewport.tweenZoom(1.0, 500.0);
         this.isFocused = false;
-        var userUserStats: UserStats = this._level.game.user.userStats;
-        userUserStats.normalChestOpened++;
+        this._level.game.user.userStats.normalChestOpened++;
         var spr: HSprite = this.spr;
         spr.set(null, "chestBasicOpen");
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, this.getFootX(), this.getFootY(), null, null, null);

@@ -209,9 +209,8 @@ class CrossBowOffHand extends tool.Weapon {
             }
         }
         if (crossBowWeapon != null) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
             var hasSetF: Bool;
-            hasSetF = ownerCd.hasSetF("crossBowCrit", 99999.0 * this.owner.cd.baseFps, false);
+            hasSetF = this.owner.cd.hasSetF("crossBowCrit", 99999.0 * this.owner.cd.baseFps, false);
             if (!hasSetF) {
                 crossBowWeapon.setCritFeedback(null);
             }

@@ -362,13 +362,12 @@ class OldSkill extends Process {
                         this.attackAnimDone = true;
                         this.dynOnAttackAnim();
                         var diff: Float = this.chargeMaxF - this.chargeF;
-                        var chargeMaxF2: Float = this.chargeMaxF;
                         var chargeMaxF2_2: Float;
                         if (diff < 0.0) {
                             chargeMaxF2_2 = 0.0;
                         } else {
-                            if (chargeMaxF2 < diff) {
-                                chargeMaxF2_2 = chargeMaxF2;
+                            if (this.chargeMaxF < diff) {
+                                chargeMaxF2_2 = this.chargeMaxF;
                             } else {
                                 chargeMaxF2_2 = diff;
                             }

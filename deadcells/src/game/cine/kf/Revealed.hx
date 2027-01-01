@@ -19,8 +19,7 @@ class Revealed extends GameCinematic {
         this.hero.setPosCase(throne.cx, throne.cy - 5, null, null);
         var hero: en.Hero = this.hero;
         hero.dir = 1;
-        var tw2: Tweenie = this.tw;
-        tw2.terminateWithoutCallbacks(this.bars);
+        this.tw.terminateWithoutCallbacks(this.bars);
         this.bars = 1.0;
         pr.Game.ME.curLevel.viewport.setZoom(1.3);
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -38,7 +37,7 @@ class Revealed extends GameCinematic {
             this.closeAllSays();
             this.hero.spr.get_anim().play("dragonPunchLoad", null, null).play("dragonPunchLoop", 99999, true);
             270 >> this.doHeroJump();
-            300 >> (this).cd.setF("waitForFall", 99999.0 * (this).cd.baseFps, true, null);
+            300 >> this.cd.setF("waitForFall", 99999.0 * this.cd.baseFps, true, null);
             end("startFall");
             this.cd.setS("waitForGround", 99999.0, true, null);
             200 >> this.hero.spr.get_anim().stopWithStateAnims();

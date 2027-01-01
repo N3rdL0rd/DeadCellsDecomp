@@ -319,8 +319,7 @@ class HeroHead implements hxbit.Serializable {
         } else {
             var hSprite: HSprite = Assets.fx.h_get("fxSmallStar", 0, 0.5, 0.5, this.parent);
             this.eye = hSprite;
-            var eye2: HSprite = this.eye;
-            eye2.rotation = 1.57;
+            this.eye.rotation = 1.57;
             this.customHead = false;
             this.eye.blendMode = h2d.BlendMode.Add;
         }
@@ -630,8 +629,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var flag: Bool;
         if (this.hero != null) {
-            var hero2: en.Hero = this.hero;
-            flag = hero2.life > 0 && !hero2.destroyed;
+            flag = this.hero.life > 0 && !this.hero.destroyed;
         } else {
             flag = false;
         }
@@ -642,16 +640,14 @@ class HeroHead implements hxbit.Serializable {
         }
         for (hm in this.headModes) {
             var hmDuration: Float = hm.duration;
-            var lastModeDuration2: Float = lastMode.duration;
-            hm.duration = hmDuration - lastModeDuration2;
+            hm.duration = hmDuration - lastMode.duration;
         }
         while (this.headModes.length > 0 && this.headModes[this.headModes.length - 1].duration <= 0.0) {
             this.headModes.pop();
         }
         var flag2: Bool;
         if (this.hero != null) {
-            var hero3: en.Hero = this.hero;
-            flag2 = hero3.life > 0 && !hero3.destroyed;
+            flag2 = this.hero.life > 0 && !this.hero.destroyed;
         } else {
             flag2 = false;
         }
@@ -1017,11 +1013,9 @@ class HeroHead implements hxbit.Serializable {
 
     public function _headPartUpdate(p: HParticle): Void {
         var pDx: Float = p.dx;
-        var heroDx: Float = this.hero.dx;
-        p.dx = pDx + -heroDx * 0.4 * pr.Game.ME.tmod;
+        p.dx = pDx + -this.hero.dx * 0.4 * pr.Game.ME.tmod;
         var pDy: Float = p.dy;
-        var heroDy: Float = this.hero.dy;
-        p.dy = pDy + -heroDy * 0.4 * pr.Game.ME.tmod;
+        p.dy = pDy + -this.hero.dy * 0.4 * pr.Game.ME.tmod;
     }
 
     public function killAllParticles(): Void {
@@ -1071,8 +1065,7 @@ class HeroHead implements hxbit.Serializable {
             }
             customHeadInfoCache2 = (this.forcedCustomHead == null ? this._customHeadInfoCache : this.forcedCustomHead);
         }
-        var effects = customHeadInfoCache2.particleEffects;
-        for (particleEffect in effects.castArray()) {
+        for (particleEffect in customHeadInfoCache2.particleEffects.castArray()) {
             if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.NeedEye) && (this.eye == null || !this.eye.visible)) {
                 continue;
             }
@@ -1080,16 +1073,14 @@ class HeroHead implements hxbit.Serializable {
             if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.NeedHomunculus) && homuncSkill != null && homuncSkill.isEnabled() && !homuncSkill.canUse()) {
                 continue;
             }
-            var cd2: tool.Cooldown = this.cd;
-            if (!cd2.hasSetF("particleTick" + i, particleEffect.tickRate * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("particleTick" + i, particleEffect.tickRate * this.cd.baseFps, false)) {
                 var sb: HSpriteBatch = (particleEffect.blendMode == Data.CustomHead_particleEffects_blendMode.Add ? this.headAddSb : this.headNormalSb);
                 for (j in 0...(this.isMoving ? particleEffect.movingCount : particleEffect.staticCount)) {
                     var dirMul: Int = (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.UseHeadDir) ? (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1)) : 1);
                     var p: HParticle = this.level.fx.generateParticleFromConf((particleEffect.particleConf), this.pool, sb, 0.0, 0.0, dirMul, this.hero.spr.alpha);
                     if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.UseHeadBlackColor)) {
-                        var headBlack: Int = this.headBlack;
                         {
-                        p.colorize(headBlack);
+                        p.colorize(this.headBlack);
                         }
                     }
                     if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.HeadSmokePhysics)) {

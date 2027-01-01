@@ -176,20 +176,16 @@ class BossRushTierHotel extends Entity {
             spr.groupName = "scrollerHotelActive";
         }
         if (!spr.destroyed && spr.lib != null && spr.groupName != null) {
-            var lib3: SpriteLib = spr.lib;
-            var groupName2: String = spr.groupName;
-            if (groupName2 == null) {
-                currentGroup = lib3.currentGroup;
+            if (spr.groupName == null) {
+                currentGroup = spr.lib.currentGroup;
             } else {
-                currentGroup = lib3.groups.get(groupName2);
+                currentGroup = spr.lib.groups.get(spr.groupName);
             }
             spr.group = currentGroup;
-            var lib2: SpriteLib = spr.lib;
-            var groupName3: String = spr.groupName;
-            if (groupName3 == null) {
-                currentGroup2 = lib2.currentGroup;
+            if (spr.groupName == null) {
+                currentGroup2 = spr.lib.currentGroup;
             } else {
-                currentGroup2 = lib2.groups.get(groupName3);
+                currentGroup2 = spr.lib.groups.get(spr.groupName);
             }
             if (currentGroup2 == null) {
                 frame = null;

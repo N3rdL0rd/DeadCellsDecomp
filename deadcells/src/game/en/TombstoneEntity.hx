@@ -189,12 +189,10 @@ class TombstoneEntity extends Entity {
         var rand: Float = 0.15 + Math.random() * 0.05000000000000002;
         spr.rotation = negDir * rand;
         this.groundSprite.set_visible(true);
-        var groundSprite: HSprite = this.groundSprite;
-        groundSprite.rotation = -this.spr.rotation;
+        this.groundSprite.rotation = -this.spr.rotation;
         if (this.cd.has("glasDamage")) {
             this.glasDamage();
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("glasDamage");
+            this.cd.unset("glasDamage");
         }
         this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_tombstone_hit3, this.getFootX(), this.getFootY(), null, null, null);
         var parent: Entity = this.parent;
@@ -254,10 +252,8 @@ class TombstoneEntity extends Entity {
         } else {
             if (k == "hover") {
                 tool.OnionSkin.fromEntity(this, null, 4456635, 0.5, 0.2);
-                var cd2 = this.cd;
-                cd2.setS("glasDamage", cast(this.get_itemInf().props.duration2, Float), false);
-                var cd3 = this.cd;
-                cd3.setF("kill", cd3.baseFps, false);
+                this.cd.setS("glasDamage", cast(this.get_itemInf().props.duration2, Float), false);
+                this.cd.setF("kill", this.cd.baseFps, false);
                 this.hasGravity = true;
                 this.collisionMode = CollisionMode.Normal;
                 this.ignoreGround = { cx: this.doomedMob.cx, untilY: this.doomedMob.cy };

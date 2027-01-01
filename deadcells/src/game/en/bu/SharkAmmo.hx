@@ -28,8 +28,7 @@ class SharkAmmo extends en.loot.Ammo {
         }
         this.hasSnapped = false;
         var itemProps: Data.Item_props = i.getItemData().props;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("pickLock", cast(itemProps.duration2, Float) * this.cd.baseFps, false);
+        this.cd.setF("pickLock", cast(itemProps.duration2, Float) * this.cd.baseFps, false);
         this.radius *= cast(itemProps.size, Float);
         this.hei *= cast(itemProps.size, Float);
     }
@@ -142,10 +141,8 @@ class SharkAmmo extends en.loot.Ammo {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.victim != null && this.cd.has("snapMaintain")) {
-            var victim2: Entity = this.victim;
-            victim2.dx *= 0.5;
-            var victim3: Entity = this.victim;
-            victim3.dy *= 0.5;
+            this.victim.dx *= 0.5;
+            this.victim.dy *= 0.5;
         }
     }
 

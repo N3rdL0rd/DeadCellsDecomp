@@ -49,9 +49,8 @@ class CellShrine extends en.Interactive {
     public function initCellIcons(): Void {
         if (this.cellIcons != null) {
             for (e in this.cellIcons) {
-                var eE: HSprite = e.e;
-                if (eE != null && eE.parent != null) {
-                    eE.parent.removeChild(eE);
+                if (e.e != null && e.e.parent != null) {
+                    e.e.parent.removeChild(e.e);
                 }
             }
         }
@@ -188,9 +187,8 @@ class CellShrine extends en.Interactive {
         var levelMap: LevelMap;
         if (flag2 && by.cy == this.cy) {
             levelMap = this.getLevelMap();
-            var cx3: Int = this.cx;
             var cy2: Int = this.cy;
-            if (!(levelMap.hasColl(cx3, cy2))) {
+            if (!(levelMap.hasColl(this.cx, cy2))) {
                 return by.sightCheck(this);
             }
             return true;
@@ -202,8 +200,7 @@ class CellShrine extends en.Interactive {
         super.onActivate(by, lp);
         this._level.fx.brokenGlass(this.getFootX(), this.getCenterY());
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_scroll_breakglass, null, null, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("spout", 0.4 * this.cd.baseFps, false);
+        this.cd.setF("spout", 0.4 * this.cd.baseFps, false);
         var spr: HSprite = this.spr;
                 spr.set(null, "steleCellBroken");
         this.spouting = true;
@@ -276,8 +273,7 @@ class CellShrine extends en.Interactive {
         var e1E: HSprite;
         super.fixedUpdate();
         if (!this.cd.has("spout") && this.spouting && this.cells > 0) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("spout", 0.1 * this.cd.baseFps, false);
+            this.cd.setF("spout", 0.1 * this.cd.baseFps, false);
             var cells: Int = this.cells;
             var n2: Int = (this.cells >= 10 ? 3 : (this.cells >= 5 ? 2 : 1));
             if (cells < n2) {

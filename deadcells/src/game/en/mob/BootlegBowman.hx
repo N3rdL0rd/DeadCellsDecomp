@@ -697,8 +697,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             flag = false;
         }
         if (flag) {
-            var fleeDestinationJumpOrigin: tool.CPoint = this.fleeDestination.jumpOrigin;
-            if (this.cx == fleeDestinationJumpOrigin.cx && this.cy == this.fleeDestination.jumpOrigin.cy && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
+            if (this.cx == this.fleeDestination.jumpOrigin.cx && this.cy == this.fleeDestination.jumpOrigin.cy && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
                 this.teleJump.prepare(null);
             } else {
                 var moveGoto: Bool = this.move.goto(this.fleeDestination.jumpOrigin.cx, this.fleeDestination.jumpOrigin.cy);

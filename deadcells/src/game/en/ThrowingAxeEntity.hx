@@ -28,8 +28,7 @@ class ThrowingAxeEntity extends Entity {
         this.parent = from;
         this.weapon = w;
         this.onScreenPadding = 400;
-        var weaponItem: tool.InventItem = this.weapon.item;
-        this.infos = (weaponItem.getItemData());
+        this.infos = (this.weapon.item.getItemData());
         this.radius = 0.5 * cast(this.infos.props.range, Float) * 24.0;
         this.hei = cast(this.infos.props.range, Float) * 24.0;
         super.setPosPixel(w.get_shootX(), w.get_shootY());

@@ -379,10 +379,9 @@ class Indulgence extends Power {
         dh.remove(function(item) {
             var flag: Bool;
             if (item.life > 0 && !item.destroyed && item._targetable && this.owner.isOpponent(item)) {
-                var owner2: Entity = this.owner;
 
                 var tr0_var361_2: Bool;
-                tr0_var361_2 = owner2.sightCheck(item, true);
+                tr0_var361_2 = this.owner.sightCheck(item, true);
                 flag = !tr0_var361_2;
             } else {
                 flag = true;
@@ -393,9 +392,8 @@ class Indulgence extends Power {
                 var viewport: Viewport;
                 viewport = this.owner._level.viewport;
                 var cx8: Int = item.cx;
-                var cx9: Float = item.cx;
                 var xr5: Float = item.xr;
-                var value: Float = (cx9 + item.xr) * 24.0;
+                var value: Float = (item.cx + item.xr) * 24.0;
                 var x2: Float = viewport.x;
                 var diff: Float = value - viewport.x;
                 var absDiff: Float = (diff < 0.0 ? -diff : diff);
@@ -404,9 +402,8 @@ class Indulgence extends Power {
                 var flag3: Bool;
                 if (viewport.wid >> 1 >= absDiff) {
                     var cy8: Int = item.cy;
-                    var cy9: Float = item.cy;
                     var yr4: Float = item.yr;
-                    var value4: Float = (cy9 + item.yr) * 24.0;
+                    var value4: Float = (item.cy + item.yr) * 24.0;
                     var hei6: Float = item.hei;
                     var value5: Float = value4 - item.hei * 0.5;
                     var y2: Float = viewport.y;
@@ -445,23 +442,19 @@ class Indulgence extends Power {
                     distSq = 99999.0;
                 } else {
                     var cx18: Int = element6.cx;
-                    var cx19: Float = element6.cx;
                     var xr10: Float = element6.xr;
-                    var value10: Float = cx19 + element6.xr;
+                    var value10: Float = element6.cx + element6.xr;
                     var cx20: Int = owner6.cx;
-                    var cx21: Float = owner6.cx;
                     var xr3: Float = owner6.xr;
-                    var value11: Float = value10 - (cx21 + owner6.xr);
+                    var value11: Float = value10 - (owner6.cx + owner6.xr);
                     var cy10: Int = element6.cy;
-                    var cy11: Float = element6.cy;
                     var yr5: Float = element6.yr;
-                    var value12: Float = cy11 + element6.yr;
+                    var value12: Float = element6.cy + element6.yr;
                     var hei2: Float = element6.hei;
                     var value13: Float = value12 - 0.020833333333333332 * element6.hei;
                     var cy12: Int = owner6.cy;
-                    var cy13: Float = owner6.cy;
                     var yr6: Float = owner6.yr;
-                    var value14: Float = cy13 + owner6.yr;
+                    var value14: Float = owner6.cy + owner6.yr;
                     var hei3: Float = owner6.hei;
                     var value15: Float = value14 - 0.020833333333333332 * owner6.hei;
                     distSq = value11 * value11 + (value13 - value15) * (value13 - value15);

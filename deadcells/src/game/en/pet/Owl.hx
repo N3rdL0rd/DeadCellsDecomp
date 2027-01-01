@@ -33,10 +33,8 @@ class Owl extends en.Pet {
         } else {
             itemData = this._baseInfCache;
         }
-        var propsFrict: Null<Float> = itemData.props.frict;
-        this.frict = cast(propsFrict, Float);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
+        this.frict = cast(itemData.props.frict, Float);
+        this.cd.setF("atkLock", 0.5 * this.cd.baseFps, false);
     }
 
     public override function get_shootX(): Float {

@@ -298,9 +298,8 @@ class Homunculus extends Entity {
     public override function dispose(): Void {
         super.dispose();
         this.pool.dispose();
-        var fxSb: HSpriteBatch = this.fxSb;
-        if (fxSb != null && fxSb.parent != null) {
-            fxSb.parent.removeChild(fxSb);
+        if (this.fxSb != null && this.fxSb.parent != null) {
+            this.fxSb.parent.removeChild(this.fxSb);
         }
         var eye: HSprite = this.eye;
         if (eye != null && eye.parent != null) {
@@ -347,8 +346,7 @@ class Homunculus extends Entity {
 
     public function dash(dir: Int): Void {
         this.dir = dir;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("dashing", 0.2 * this.cd.baseFps, false);
+        this.cd.setF("dashing", 0.2 * this.cd.baseFps, false);
     }
 
     public function comeBack(): Void {
@@ -403,14 +401,12 @@ class Homunculus extends Entity {
     public function controlsToHero(): Void {
         this.controller.manualLock = true;
         this._level.game.hero.controller.manualLock = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("isInControl");
+        this.cd.unset("isInControl");
         this._level.viewport.track(this._level.game.hero, null);
     }
 
     public function controlsToMe(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("isInControl", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("isInControl", 99999.0 * this.cd.baseFps, false);
         this.controller.manualLock = false;
         this._level.game.hero.controller.manualLock = true;
         this._level.viewport.track(this, null);
@@ -420,8 +416,7 @@ class Homunculus extends Entity {
         super.onLand(floors);
         this.updateFocus();
         if (this.cd.has("firstLock")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("firstLock");
+            this.cd.unset("firstLock");
         }
         if (this.hasMoveSounds) {
             if (this.forCinematic) {
@@ -433,8 +428,7 @@ class Homunculus extends Entity {
             }
         }
         if (floors >= 1.0) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
+            this.cd.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
             this._level.viewport.shakeS(0.3, 0.5, 0.4);
             this._level.fx.homunculusLand(this.getFootX(), this.getFootY(), this.color);
             this._level.fx.landDirt(this.getFootX(), this.getFootY());
@@ -452,8 +446,7 @@ class Homunculus extends Entity {
             return;
         }
         this.wallClimbing = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("dashing");
+        this.cd.unset("dashing");
         this.xr = 0.5;
         this.bdx = this.bdy = 0.0;
         this.dx = 0.0;
@@ -466,8 +459,7 @@ class Homunculus extends Entity {
             return;
         }
         this.wallClimbing = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("climbLock", 0.25 * this.cd.baseFps, false);
+        this.cd.setF("climbLock", 0.25 * this.cd.baseFps, false);
     }
 
     public function releaseItem(autoPick: Bool): Void {
@@ -475,8 +467,7 @@ class Homunculus extends Entity {
             return;
         }
         this.ignoredItem = this.item;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("itemChk");
+        this.cd.unset("itemChk");
         this.item.hasGravity = true;
         this.item.collisionMode = CollisionMode.Normal;
         if (autoPick) {
@@ -1725,8 +1716,7 @@ class Homunculus extends Entity {
         this.item = e;
         this.item.hasGravity = false;
         this.item.collisionMode = CollisionMode.None;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("itemChk", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("itemChk", 99999.0 * this.cd.baseFps, false);
         return true;
     }
 

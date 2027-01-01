@@ -450,16 +450,13 @@ class ReplaceItemWithDual extends Process {
         if (this.curDesc == null) {
             return;
         }
-        var cd2: Cooldown = this.cd;
-        cd2.setF("arrow", ReplaceItemWithDual.tArrow * this.cd.baseFps, true, null);
+        this.cd.setF("arrow", ReplaceItemWithDual.tArrow * this.cd.baseFps, true, null);
         var m: Int = 15;
-        var arrowDown: HSprite = this.arrowDown;
-        arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
+        this.arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
         this.tw.createS(this.arrowDown.y, (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m)>(this.fb.get_innerHeight() >> 1) + Std.int(this.get_pixelScale() * m), TType.TLinear, ReplaceItemWithDual.tArrow);
         this.tw.createS(this.arrowDown.alpha, 0>1.0, TType.TLinear, ReplaceItemWithDual.tArrow);
         var offDesc: NewItemDesc = (this.curDesc == this.liDesc ? this.riDesc : this.liDesc);
-        var arrowDownBis: HSprite = this.arrowDownBis;
-        arrowDownBis.x = offDesc.x + offDesc.wid * 0.5;
+        this.arrowDownBis.x = offDesc.x + offDesc.wid * 0.5;
         this.tw.createS(this.arrowDownBis.y, (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m)>(this.fb.get_innerHeight() >> 1) + Std.int(this.get_pixelScale() * m), TType.TLinear, ReplaceItemWithDual.tArrow);
         this.tw.createS(this.arrowDownBis.alpha, 0>1.0, TType.TLinear, ReplaceItemWithDual.tArrow);
     }

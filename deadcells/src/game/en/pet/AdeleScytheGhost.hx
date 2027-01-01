@@ -116,8 +116,7 @@ class AdeleScytheGhost extends en.Mob {
         }
         if (!this.isFlying && copiedStateAnim.group.indexOf("walk", null) != -1 || copiedStateAnim.group.indexOf("Walk", null) != -1) {
             this.walkAnim = copiedStateAnim.group;
-            var copiedStateAnimSpd: Float = copiedStateAnim.spd;
-            this.walkAnimSpd = copiedStateAnimSpd * cast(this.infos.props.moveSpeedMul, Float);
+            this.walkAnimSpd = copiedStateAnim.spd * cast(this.infos.props.moveSpeedMul, Float);
         }
     }
     if (!this.isFlying && this.walkAnim == null) {
@@ -126,8 +125,7 @@ class AdeleScytheGhost extends en.Mob {
                 continue;
             }
             this.walkAnim = copiedStateAnim.group;
-            var copiedStateAnimSpd2: Float = copiedStateAnim.spd;
-            this.walkAnimSpd = copiedStateAnimSpd2 * cast(this.infos.props.moveSpeedMul, Float);
+            this.walkAnimSpd = copiedStateAnim.spd * cast(this.infos.props.moveSpeedMul, Float);
         }
     }
     this.copiedNrmShader = this.sprData.mob.nrmShader;
@@ -411,8 +409,7 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
+        this.cd.setF("leavePf", 10.0 * this.cd.baseFps, false);
         super.fixedUpdate();
     }
 

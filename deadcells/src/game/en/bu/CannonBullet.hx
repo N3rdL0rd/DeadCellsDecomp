@@ -69,15 +69,11 @@ class CannonBullet extends en.Bullet {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var bombCx2: Float = bomb.cx;
-                    var value2: Float = bombCx2 + bomb.xr;
-                    var e1Cx2: Float = e2.cx;
-                    var value3: Float = value2 - (e1Cx2 + e2.xr);
-                    var bombCy2: Float = bomb.cy;
-                    var value4: Float = bombCy2 + bomb.yr;
+                    var value2: Float = bomb.cx + bomb.xr;
+                    var value3: Float = value2 - (e2.cx + e2.xr);
+                    var value4: Float = bomb.cy + bomb.yr;
                     var value5: Float = value4 - 0.020833333333333332 * bomb.hei;
-                    var e1Cy2: Float = e2.cy;
-                    var value6: Float = e1Cy2 + e2.yr;
+                    var value6: Float = e2.cy + e2.yr;
                     var value7: Float = value6 - 0.020833333333333332 * e2.hei;
                     distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
                 }
@@ -107,8 +103,7 @@ class CannonBullet extends en.Bullet {
             var n52: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
-            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-            flag15 = genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : n52 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n52, Int) != 0 : metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true);
+            flag15 = genBit != null ? this._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : lootBit != null ? this._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : n52 != null ? this._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n52, Int) != 0 : metaBit != null ? this._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? this._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true);
         } else {
             flag15 = false;
         }
@@ -123,12 +118,10 @@ class CannonBullet extends en.Bullet {
                         distSq = 99999.0;
                     } else {
                         var cellX: Float = this.cx + this.xr;
-                        var entityCx: Float = entity.cx;
-                        var value13: Float = cellX - (entityCx + entity.xr);
+                        var value13: Float = cellX - (entity.cx + entity.xr);
                         var cellY: Float = this.cy + this.yr;
                         var value15: Float = cellY - 0.020833333333333332 * this.hei;
-                        var entityCy: Float = entity.cy;
-                        var value16: Float = entityCy + entity.yr;
+                        var value16: Float = entity.cy + entity.yr;
                         var value17: Float = value16 - 0.020833333333333332 * entity.hei;
                         distSq = value13 * value13 + (value15 - value17) * (value15 - value17);
                     }
@@ -159,10 +152,8 @@ class CannonBullet extends en.Bullet {
         g.dir = this.dir;
         g.spr.pivot.copyFrom(this.spr.pivot);
         g.setPosPixel(this.spr.x, this.spr.y + 12.0);
-        var gSpr: HSprite = g.spr;
-        gSpr.rotation = this.spr.rotation;
-        var gCd: tool.Cooldown = g.cd;
-        gCd.unset("tailLock");
+        g.spr.rotation = this.spr.rotation;
+        g.cd.unset("tailLock");
         g.onTrigger = () -> this.explode(g, this.atk);
         g.color = 11567312;
         g.updatePositionXY();

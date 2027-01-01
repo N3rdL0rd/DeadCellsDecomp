@@ -31,9 +31,8 @@ class EliteShrine extends en.Interactive {
         this.lMob = m;
         var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
-        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || levelMap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             en.inter.DarknessRemover.spawn(this._level, this.cx + 3, this.cy, cast 7, true);
         }
@@ -115,8 +114,7 @@ class EliteShrine extends en.Interactive {
             }
         }
         this._level.fx.eliteShrineSpawn(this.getFootX(), this.getFootY(), 13132599, 1.6);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("spawn", 1.6 * this.cd.baseFps, false);
+        this.cd.setF("spawn", 1.6 * this.cd.baseFps, false);
         super.removeAllLights(false);
         this._level.viewport.shakeS(0.3, 0.3, 1.6);
         FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 16711680, 360.0, cast 4, cast 3, null);
@@ -188,24 +186,20 @@ class EliteShrine extends en.Interactive {
                         distSq = 99999.0;
                     } else {
                         var cx2: Int = this.cx;
-                        var cx3: Float = this.cx;
                         var xr2: Float = this.xr;
-                        var value3: Float = cx3 + this.xr;
+                        var value3: Float = this.cx + this.xr;
                         var eCx: Int = e.cx;
-                        var eCx2: Float = e.cx;
                         var eXr: Float = e.xr;
-                        var value4: Float = value3 - (eCx2 + e.xr);
+                        var value4: Float = value3 - (e.cx + e.xr);
                         var cy2: Int = this.cy;
-                        var cy3: Float = this.cy;
                         var yr2: Float = this.yr;
-                        var value5: Float = cy3 + this.yr;
+                        var value5: Float = this.cy + this.yr;
                         var hei: Float;
                         hei = this.hei;
                         var value6: Float = value5 - 0.020833333333333332 * this.hei;
                         var eCy: Int = e.cy;
-                        var eCy2: Float = e.cy;
                         var eYr: Float = e.yr;
-                        var value7: Float = eCy2 + e.yr;
+                        var value7: Float = e.cy + e.yr;
                         var eHei: Float = e.hei;
                         var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                         distSq = value4 * value4 + value8 * value8;
@@ -245,24 +239,20 @@ class EliteShrine extends en.Interactive {
                         distSq = 99999.0;
                     } else {
                         var cx4: Int = this.cx;
-                        var cx5: Float = this.cx;
                         var xr3: Float = this.xr;
-                        var value3: Float = cx5 + this.xr;
+                        var value3: Float = this.cx + this.xr;
                         var eCx5: Int = e.cx;
-                        var eCx6: Float = e.cx;
                         var eXr: Float = e.xr;
-                        var value4: Float = value3 - (eCx6 + e.xr);
+                        var value4: Float = value3 - (e.cx + e.xr);
                         var cy4: Int = this.cy;
-                        var cy5: Float = this.cy;
                         var yr3: Float = this.yr;
-                        var value5: Float = cy5 + this.yr;
+                        var value5: Float = this.cy + this.yr;
                         var hei: Float;
                         hei = this.hei;
                         var value6: Float = value5 - 0.020833333333333332 * this.hei;
                         var eCy5: Int = e.cy;
-                        var eCy6: Float = e.cy;
                         var eYr: Float = e.yr;
-                        var value7: Float = eCy6 + e.yr;
+                        var value7: Float = e.cy + e.yr;
                         var eHei: Float = e.hei;
                         var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                         distSq = value4 * value4 + value8 * value8;

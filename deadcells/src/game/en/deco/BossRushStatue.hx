@@ -100,46 +100,26 @@ class BossRushStatue extends Entity {
 }
 
     public function setPositions(): Void {
-        var basement: HSprite = this.basement;
-        basement.y = 192.0;
-        var basementFireLeft: HSprite = this.basementFireLeft;
-        basementFireLeft.y = 144.0;
-        var basementFireRight2: HSprite = this.basementFireRight;
-        basementFireRight2.y = 144.0;
-        var basementFireRight3: HSprite = this.basementFireRight;
-        basementFireRight3.x = 158.39999999999998;
-        var cap2: HSprite = this.cap;
-        cap2.x = 24.0;
-        var cap3: HSprite = this.cap;
-        cap3.y = 48.0;
-        var capTop2: HSprite = this.capTop;
-        capTop2.x = 96.0;
-        var capTop3: HSprite = this.capTop;
-        capTop3.y = 48.0;
-        var pant2: HSprite = this.pant;
-        pant2.x = 96.0;
-        var pant3: HSprite = this.pant;
-        pant3.y = 96.0;
-        var skirt2: HSprite = this.skirt;
-        skirt2.x = 72.0;
-        var skirt3: HSprite = this.skirt;
-        skirt3.y = 120.0;
-        var skull: HSprite = this.skull;
-        skull.x = 96.0;
-        var skullBack: HSprite = this.skullBack;
-        skullBack.x = 96.0;
-        var skullFire2: HSprite = this.skullFire;
-        skullFire2.x = 99.60000000000001;
-        var skullFire3: HSprite = this.skullFire;
-        skullFire3.y = 0.0;
-        var top2: HSprite = this.top;
-        top2.x = 96.0;
-        var top3: HSprite = this.top;
-        top3.y = 48.0;
-        var weapon2: HSprite = this.weapon;
-        weapon2.x = 144.0;
-        var weapon3: HSprite = this.weapon;
-        weapon3.y = 48.0;
+        this.basement.y = 192.0;
+        this.basementFireLeft.y = 144.0;
+        this.basementFireRight.y = 144.0;
+        this.basementFireRight.x = 158.39999999999998;
+        this.cap.x = 24.0;
+        this.cap.y = 48.0;
+        this.capTop.x = 96.0;
+        this.capTop.y = 48.0;
+        this.pant.x = 96.0;
+        this.pant.y = 96.0;
+        this.skirt.x = 72.0;
+        this.skirt.y = 120.0;
+        this.skull.x = 96.0;
+        this.skullBack.x = 96.0;
+        this.skullFire.x = 99.60000000000001;
+        this.skullFire.y = 0.0;
+        this.top.x = 96.0;
+        this.top.y = 48.0;
+        this.weapon.x = 144.0;
+        this.weapon.y = 48.0;
     }
 
     public function updateSprites(): Void {

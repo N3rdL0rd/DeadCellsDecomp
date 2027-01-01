@@ -40,9 +40,8 @@ class Exit extends en.Interactive {
         this.activationPriority = 1.0;
         var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
-        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || levelMap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var flag2: Bool;
             if (super.get_pf() != null) {
@@ -191,9 +190,8 @@ class Exit extends en.Interactive {
             return Lang.t.untranslated(this.destName);
         }
         var n: Null<Int> = 0;
-        var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? this._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? this._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
+            || this._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         var flag2: Bool;
         if (hasFlag) {
             var rooms: Array<Room> = ([] : Array<Room>);
@@ -430,11 +428,9 @@ class Exit extends en.Interactive {
             }
             if (this.twitchIcon != null) {
                 if (tool.vote.NextLevel.isBestLevelId(this.destLevel)) {
-                    var twitchIcon3: HSprite = this.twitchIcon;
-                                        twitchIcon3.set(null, "ok");
+                                        this.twitchIcon.set(null, "ok");
                 } else {
-                    var twitchIcon4: HSprite = this.twitchIcon;
-                                        twitchIcon4.set(null, "affectNoPower");
+                                        this.twitchIcon.set(null, "affectNoPower");
                 }
             }
         }

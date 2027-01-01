@@ -59,10 +59,8 @@ class WeakHomunculusHead extends Entity {
         super.setBrutalityTier(n);
         super.setSurvivalTier(n);
         super.setTacticTier(n);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("firstLock", 0.28 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("reincarnate", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("firstLock", 0.28 * this.cd.baseFps, false);
+        this.cd.setF("reincarnate", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function shouldSave(): Bool {
@@ -231,9 +229,8 @@ class WeakHomunculusHead extends Entity {
     public override function dispose(): Void {
         super.dispose();
         this.pool.dispose();
-        var fxSb: HSpriteBatch = this.fxSb;
-        if (fxSb != null && fxSb.parent != null) {
-            fxSb.parent.removeChild(fxSb);
+        if (this.fxSb != null && this.fxSb.parent != null) {
+            this.fxSb.parent.removeChild(this.fxSb);
         }
         var eye: HSprite = this.eye;
         if (eye != null && eye.parent != null) {
@@ -274,8 +271,7 @@ class WeakHomunculusHead extends Entity {
     public function dash(dir: Int): Void {
         this.dir = dir;
         this.collisionMode = CollisionMode.Normal;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("dashing", 0.2 * this.cd.baseFps, false);
+        this.cd.setF("dashing", 0.2 * this.cd.baseFps, false);
     }
 
     public function comeBack(): Void {
@@ -314,16 +310,14 @@ class WeakHomunculusHead extends Entity {
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
         if (this.cd.has("firstLock")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("firstLock");
+            this.cd.unset("firstLock");
         }
         if (this.hasMoveSounds) {
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_move1, 0.25, null, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_land, 0.33, null, null);
         }
         if (floors >= 1.0) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
+            this.cd.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
             this._level.viewport.shakeS(0.3, 0.5, 0.4);
             this._level.fx.homunculusLand(this.getFootX(), this.getFootY(), this.color);
             this._level.fx.landDirt(this.getFootX(), this.getFootY());
@@ -855,14 +849,12 @@ class WeakHomunculusHead extends Entity {
 
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("finishedDash", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("finishedDash", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onTouchGround(): Void {
         super.onTouchGround();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("finishedDash", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("finishedDash", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {

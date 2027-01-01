@@ -172,13 +172,10 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     }
 
     public function onEndJump(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("jumping");
+        this.cd.unset("jumping");
         this.hero.tempFrict = -1.0;
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("dirLocked");
-        var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2.unset("moveLock");
+        this.hero.cd.unset("dirLocked");
+        this.hero.cd.unset("moveLock");
         if (this.hero.spr != null) {
             var anim: AnimManager = this.hero.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {

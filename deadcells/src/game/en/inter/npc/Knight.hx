@@ -330,8 +330,7 @@ class Knight extends en.inter.Npc {
     }
 
     public function shake(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("shaking", 0.6 * this.cd.baseFps, false);
+        this.cd.setF("shaking", 0.6 * this.cd.baseFps, false);
     }
 
     public function setHeadFlip(v: Bool): Void {

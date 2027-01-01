@@ -110,30 +110,18 @@ class Controller {
             this.needRelease[idx] = false;
         }
         for (idx in 0...38) {
-            var normalBindingsThird: Array<Int> = this.normalBindings.third;
-            normalBindingsThird[idx] = -1;
-            var normalBindingsSecondary: Array<Int> = this.normalBindings.secondary;
-            normalBindingsSecondary[idx] = -1;
-            var normalBindingsPrimary: Array<Int> = this.normalBindings.primary;
-            normalBindingsPrimary[idx] = -1;
-            var normalBindingsPadC: Array<Int> = this.normalBindings.padC;
-            normalBindingsPadC[idx] = -1;
-            var normalBindingsPadB: Array<Int> = this.normalBindings.padB;
-            normalBindingsPadB[idx] = -1;
-            var normalBindingsPadA: Array<Int> = this.normalBindings.padA;
-            normalBindingsPadA[idx] = -1;
-            var customBindingsThird: Array<Int> = this.customBindings.third;
-            customBindingsThird[idx] = -1;
-            var customBindingsSecondary: Array<Int> = this.customBindings.secondary;
-            customBindingsSecondary[idx] = -1;
-            var customBindingsPrimary: Array<Int> = this.customBindings.primary;
-            customBindingsPrimary[idx] = -1;
-            var normalBindingsPadC2: Array<Int> = this.normalBindings.padC;
-            normalBindingsPadC2[idx] = -1;
-            var customBindingsPadB: Array<Int> = this.customBindings.padB;
-            customBindingsPadB[idx] = -1;
-            var customBindingsPadA: Array<Int> = this.customBindings.padA;
-            customBindingsPadA[idx] = -1;
+            this.normalBindings.third[idx] = -1;
+            this.normalBindings.secondary[idx] = -1;
+            this.normalBindings.primary[idx] = -1;
+            this.normalBindings.padC[idx] = -1;
+            this.normalBindings.padB[idx] = -1;
+            this.normalBindings.padA[idx] = -1;
+            this.customBindings.third[idx] = -1;
+            this.customBindings.secondary[idx] = -1;
+            this.customBindings.primary[idx] = -1;
+            this.normalBindings.padC[idx] = -1;
+            this.customBindings.padB[idx] = -1;
+            this.customBindings.padA[idx] = -1;
         }
     }
 
@@ -238,10 +226,9 @@ class Controller {
         if (this.mode & tool.Controller.ENABLE_PAD != 0 && key >= 0) {
             var padKeyA: Int = key;
             if (this.gc != null) {
-                var gc2: GamePad = this.gc;
                 var toggle: Int;
-                if (gc2.device != null) {
-                    toggle = gc2.toggles[key];
+                if (this.gc.device != null) {
+                    toggle = this.gc.toggles[key];
                 } else {
                     return false;
                 }

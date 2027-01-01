@@ -211,37 +211,31 @@ class Cliff extends DynamicBiomeDisp {
         super.onDispose();
         this.groupAlpha.dispose();
         this.groupAdd.dispose();
-        var sbFxBack: HSpriteBatch = this.sbFxBack;
-        if (sbFxBack != null && sbFxBack.parent != null) {
-            sbFxBack.parent.removeChild(sbFxBack);
+        if (this.sbFxBack != null && this.sbFxBack.parent != null) {
+            this.sbFxBack.parent.removeChild(this.sbFxBack);
         }
-        var sbDisplaceBack: HSpriteBatch = this.sbDisplaceBack;
-        if (sbDisplaceBack != null && sbDisplaceBack.parent != null) {
-            sbDisplaceBack.parent.removeChild(sbDisplaceBack);
+        if (this.sbDisplaceBack != null && this.sbDisplaceBack.parent != null) {
+            this.sbDisplaceBack.parent.removeChild(this.sbDisplaceBack);
         }
-        var sbAddWalls: HSpriteBatch = this.sbAddWalls;
-        if (sbAddWalls != null && sbAddWalls.parent != null) {
-            sbAddWalls.parent.removeChild(sbAddWalls);
+        if (this.sbAddWalls != null && this.sbAddWalls.parent != null) {
+            this.sbAddWalls.parent.removeChild(this.sbAddWalls);
         }
         var rainLayer: h2d.Object = this.rainLayer;
         if (rainLayer != null && rainLayer.parent != null) {
             rainLayer.parent.removeChild(rainLayer);
         }
-        var rainLayerSb: HSpriteBatch = this.rainLayerSb;
-        if (rainLayerSb != null && rainLayerSb.parent != null) {
-            rainLayerSb.parent.removeChild(rainLayerSb);
+        if (this.rainLayerSb != null && this.rainLayerSb.parent != null) {
+            this.rainLayerSb.parent.removeChild(this.rainLayerSb);
         }
         if (this.frontLightningFxInf != null) {
-            var frontLightningFxInfSpriteBatch: HSpriteBatch = this.frontLightningFxInf.spriteBatch;
-            if (frontLightningFxInfSpriteBatch != null && frontLightningFxInfSpriteBatch.parent != null) {
-                frontLightningFxInfSpriteBatch.parent.removeChild(frontLightningFxInfSpriteBatch);
+            if (this.frontLightningFxInf.spriteBatch != null && this.frontLightningFxInf.spriteBatch.parent != null) {
+                this.frontLightningFxInf.spriteBatch.parent.removeChild(this.frontLightningFxInf.spriteBatch);
             }
         }
         for (i in this.lightningFxInf) {
             if (i != null && i.spriteBatch != null) {
-                var iSpriteBatch: HSpriteBatch = i.spriteBatch;
-                if (iSpriteBatch != null && iSpriteBatch.parent != null) {
-                    iSpriteBatch.parent.removeChild(iSpriteBatch);
+                if (i.spriteBatch != null && i.spriteBatch.parent != null) {
+                    i.spriteBatch.parent.removeChild(i.spriteBatch);
                 }
             }
         }

@@ -175,8 +175,7 @@ class DookuHead extends Entity {
         if (lastSpr != this.spr.groupName) {
             this.onChangeSpr();
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waitForSprChange", 0.2 * this.cd.baseFps, false);
+        this.cd.setF("waitForSprChange", 0.2 * this.cd.baseFps, false);
     }
 
     public function getFxSpr(): String {
@@ -197,13 +196,11 @@ class DookuHead extends Entity {
 
     public function waitSprFor(time: Float): Void {
         this.updateSpr();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waitForSprChange", time * this.cd.baseFps, false);
+        this.cd.setF("waitForSprChange", time * this.cd.baseFps, false);
     }
 
     public function onChangeSpr(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("justChangeSpr", 0.7 * this.cd.baseFps, false);
+        this.cd.setF("justChangeSpr", 0.7 * this.cd.baseFps, false);
         if (this.get_shouldOpen()) {
             if (this.lastHeadFx != null) {
                 this.lastHeadFx.kill();
@@ -226,8 +223,7 @@ class DookuHead extends Entity {
     }
 
     public function lock(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("lock", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("lock", 99999.0 * this.cd.baseFps, false);
     }
 
     public function setAndlockSpr(newSpr: String, cond: (Void -> Bool), forcedTargetAngle: Null<Float>): Void {
@@ -242,12 +238,10 @@ class DookuHead extends Entity {
 
     public function unlockHead(): Void {
         if (this.cd.has("lock")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("lock");
+            this.cd.unset("lock");
         }
         if (this.cd.has("waitForSprChange")) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("waitForSprChange");
+            this.cd.unset("waitForSprChange");
         }
     }
 

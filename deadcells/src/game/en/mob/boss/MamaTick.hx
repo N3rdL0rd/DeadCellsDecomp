@@ -581,8 +581,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var levelMap: LevelMap = this.getLevelMap();
         this.lastWaterY = levelMap.getWaterSurfaceY(this.cx, this.cy);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("craycrayEyes", 2.0 * this.cd.baseFps, false);
+        this.cd.setF("craycrayEyes", 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.load(this.changePosInf.sfxRelease).toSound(), null, null, null);
         this.delayer.addS(null, function(): Tween {
             return this.tw.createMs(this.sprOffsetY, 410.0, TType.TElasticEnd, 400.0);
@@ -668,10 +667,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             g.destroy();
         }
         var out: Bool = this.isOnSide;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("hitSocket");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("blinkSocket");
+        this.cd.unset("hitSocket");
+        this.cd.unset("blinkSocket");
         this._level.fx.heavyMobDeath(this, 6785688);
         var colors: Array<Int> = [5063016];
         var movePower: Null<Float> = (out ? cast 2 : cast 1);
@@ -688,8 +685,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             en.BodyPart.fromEntity(this, colors2, 2.0, movePower2, null, null, null, null, null);
         }
         Boot.ME.slowMo(1.5, 0.35, true, null);
-        var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
+        this._level.game.hero.cd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {
             for (e in this._level.getEntities(en.inter.ForceField)) {
                 e.open();
@@ -1165,13 +1161,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onBossLevelUp(): Void {
         super.onBossLevelUp();
         this.furryDone = false;
-        var bossLevel: Int = this.bossLevel;
-        switch (bossLevel) {
+        switch (this.bossLevel) {
             case 2:
                 this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
                 this.submerge(this.changePosInf.charge);
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("fury", 99999.0 * this.cd.baseFps, false);
+                this.cd.setF("fury", 99999.0 * this.cd.baseFps, false);
             case 3:
                 this.dir = -this.dir;
                 this.goToSide();
@@ -1179,8 +1173,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case 4:
                 this._level.lAudio.playEvent(this.changeSideSfx, null, null, null);
                 this.submerge(this.changeSideInf.charge);
-                var cd3: tool.Cooldown = this.cd;
-                cd3.setF("fury", 99999.0 * this.cd.baseFps, false);
+                this.cd.setF("fury", 99999.0 * this.cd.baseFps, false);
             case 5:
                 this.dir = -this.dir;
                 this.goToSide();
@@ -1229,8 +1222,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onInterrupt();
             this.mouthSpr.set_visible(false);
             if (this.cd.has("harvest")) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("harvest");
+                this.cd.unset("harvest");
                 this.cancelDelayers();
             }
         }
@@ -1354,9 +1346,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.furies = [this.initPyramidFury, this.initReversePyramidFury, this.initLeftWaveFury, this.initRightWaveFury];
         }
         this.furiesAtk = ([] : Array<tool.skill.OldMobSkill>);
-        var bossLevel: Int = this.bossLevel;
         var initFury: (Void -> Void);
-        switch (bossLevel) {
+        switch (this.bossLevel) {
             case 1:
                 this.initChangePosition();
                 this.initImpale();
@@ -1688,9 +1679,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.impale(this.leftArm, x[0]);
                 if (this.bossLevel >= 5) {
                     this.delayer.addS(null, function() {
-                var leftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
                 var heroDx: Float = this._level.game.hero.dx;
-                this.impale(leftArm, (x[0] + (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) * Std.int(cast(this.impaleInf.props.x, Float)) * 24));
+                this.impale(this.leftArm, (x[0] + (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) * Std.int(cast(this.impaleInf.props.x, Float)) * 24));
             }, 0.5);
                 }
         };
@@ -2060,10 +2050,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.addFrontRect(wid, 20.0, wid, null, null);
         atk.dynOnChargeStart = function(): Void {
                 this.mouthSpr.set_visible(true);
-                var mouthSpr3: HSprite = this.mouthSpr;
-                mouthSpr3.x = 100.80000000000001;
-                var mouthSpr4: HSprite = this.mouthSpr;
-                mouthSpr4.y = 200.0;
+                this.mouthSpr.x = 100.80000000000001;
+                this.mouthSpr.y = 200.0;
 
                 this.tw.createS(this.mouthSpr.y, 24.0, TType.TElasticEnd, this.spitInf.charge);
                 atk.playChargeSfx(null, null);
@@ -2100,8 +2088,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var originalY2: Array<Float> = originalY;
             originalY2[0] = this.leftArm.ry;
             move[0]=true;
-            var leftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
-            leftArm.ry += cast(this.diagoSlashInf.props.height, Float) * 24.0;
+            this.leftArm.ry += cast(this.diagoSlashInf.props.height, Float) * 24.0;
             this.leftArm.anim.state.setAnimationByName(0, "idleLoadAtk3", false);
             atk.playChargeSfx(null, null);
             return;
@@ -2191,8 +2178,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.harvestInf);
         atk.addFrontRect(this.harvestInf.radius, 20.0, cast -2, null, null);
         atk.dynOnChargeStart = function(): Void {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("craycrayEyes", (this.harvestInf.charge + cast(this.harvestInf.props.duration, Float)) * this.cd.baseFps, false);
+                this.cd.setF("craycrayEyes", (this.harvestInf.charge + cast(this.harvestInf.props.duration, Float)) * this.cd.baseFps, false);
                 this.leftArm.anim.state.setAnimationByName(0, "idleLoadAtk4", false);
                 this.delayer.addS(null, function() {
                 this.rightArm.anim.state.setAnimationByName(0, "loadAtk4", false);
@@ -2204,8 +2190,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.rightArm.announce();
     };
         atk.dynOnChargeComplete = function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.setF("harvest", cast(this.harvestInf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("harvest", cast(this.harvestInf.props.duration, Float) * this.cd.baseFps, false);
         this.lockAiS(cast(this.harvestInf.props.duration, Float));
         this.leftArm.anim.state.setAnimationByName(0, "atk4", true);
         this.delayer.addS(null, function() {
@@ -2249,10 +2234,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         Achievements.setAchievement(EAchievement.FEAT_SACRIFICE_MUSHROOM_BOI);
     });
         this._level.fx.waterHeavyHit(this.getFootX(), this.lastWaterY);
-        var delayer: Delayer = this.delayer;
         var playEvent: (Void -> Event) = () -> this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
         var playEvent2: (Void -> Void) = playEvent;
-        delayer.addS(null, playEvent2, 0.2);
+        this.delayer.addS(null, playEvent2, 0.2);
     }
 
     public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {

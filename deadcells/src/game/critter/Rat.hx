@@ -138,15 +138,13 @@ class Rat extends Critter {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.dx != 0.0) {
-            var spr2: HSpriteBE = this.spr;
-            spr2.y -= 1.0 + Math.random();
+            this.spr.y -= 1.0 + Math.random();
         }
         var levelMap: LevelMap = this.level.map;
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx2, cy2)) {
-            var spr3: HSpriteBE = this.spr;
-            spr3.y += 1.0;
+            this.spr.y += 1.0;
         }
     }
 

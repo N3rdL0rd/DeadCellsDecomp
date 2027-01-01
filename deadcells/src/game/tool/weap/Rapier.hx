@@ -73,8 +73,7 @@ class Rapier extends tool.Weapon {
 
     public function onOwnerAttackResultDealt(a: tool.atk.AttackData, target: Entity): Void {
         if (a.isSuccess() && a.hasTag(13)) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("rapierParryCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("rapierParryCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
         }
     }
@@ -82,8 +81,7 @@ class Rapier extends tool.Weapon {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.owner.affects[3].length > 0) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("rapierRollCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("rapierRollCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
         }
     }

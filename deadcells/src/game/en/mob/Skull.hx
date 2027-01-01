@@ -65,8 +65,7 @@ class Skull extends en.Mob {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         if (a.dmgType == DamageType.Physical) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("recentHit", 0.12 * this.cd.baseFps, false);
+            this.cd.setF("recentHit", 0.12 * this.cd.baseFps, false);
         }
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
             var r: Float = super.getDiminishingFactor(56, 1, 4, null);

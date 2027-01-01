@@ -61,8 +61,7 @@ class LightningWall extends en.LevelTrap {
                 } else {
                     var levelMap3: LevelMap = this.getLevelMap();
                     var rightCx: Int = this.cx + 1;
-                    var cy3: Int = this.cy;
-                    if (levelMap3.hasColl(rightCx, cy3)) {
+                    if (levelMap3.hasColl(rightCx, this.cy)) {
                         this.rot = 3;
                     }
                 }
@@ -100,8 +99,7 @@ class LightningWall extends en.LevelTrap {
             if (levelMap.hasColl(x, y)) {
                 break;
             }
-            var rot: Int = this.rot;
-            switch (rot) {
+            switch (this.rot) {
                 case 0:
                     y--;
                 case 1:
@@ -138,8 +136,7 @@ class LightningWall extends en.LevelTrap {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var invert: Bool = this.rot == 0 || this.rot == 3;
-        var rot: Int = this.rot;
-        var ang: Float = switch (rot) {
+        var ang: Float = switch (this.rot) {
             case 0, 2: Math.PI * 0.5;
             default: 0.0;
         }
@@ -151,8 +148,7 @@ class LightningWall extends en.LevelTrap {
         spr.rotation = ang;
         var hSprite: HSprite = Assets.gameElements.h_get((invert ? "trapWall_Left" : "trapWall_Right"), 0, (invert ? 1.0 : 0.0), 0.5, __dcNs, __dcNp);
         this.endBall = hSprite;
-        var endBall: HSprite = this.endBall;
-        endBall.rotation = ang;
+        this.endBall.rotation = ang;
         this._level.scroller.addChildAt(this.endBall, this.curLayer);
         var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray[0] = cast { inner: -7540481 };
@@ -218,8 +214,7 @@ class LightningWall extends en.LevelTrap {
 
     public function getEndX(): Float {
         var cellX: Float = this.cx + this.xr;
-        var rot: Int = this.rot;
-        var n: Int = switch (rot) {
+        var n: Int = switch (this.rot) {
             case 1: (this.len - 1) * 24;
             case 3: -(this.len - 1) * 24;
             default: 0;
@@ -229,8 +224,7 @@ class LightningWall extends en.LevelTrap {
 
     public function getEndY(): Float {
         var centerY: Float = this.getCenterY();
-        var rot: Int = this.rot;
-        var n: Int = switch (rot) {
+        var n: Int = switch (this.rot) {
             case 0: -(this.len - 1) * 24;
             case 2: (this.len - 1) * 24;
             default: 0;
@@ -239,8 +233,7 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function getWallAng(): Float {
-        var rot: Int = this.rot;
-        switch (rot) {
+        switch (this.rot) {
             case 0:
                 return -1.57;
             case 1:
@@ -324,8 +317,7 @@ class LightningWall extends en.LevelTrap {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "charging") {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("active", (cast Const.value0("LightningWallTiming")) * this.cd.baseFps, false);
+            this.cd.setF("active", (cast Const.value0("LightningWallTiming")) * this.cd.baseFps, false);
         }
     }
 
@@ -360,8 +352,7 @@ class LightningWall extends en.LevelTrap {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.cd.has("active") && !this.cd.has("charging")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("charging", (cast Const.value1("LightningWallTiming")) * this.cd.baseFps, false);
+            this.cd.setF("charging", (cast Const.value1("LightningWallTiming")) * this.cd.baseFps, false);
         }
         if (this.cd.has("active") && !this.isOutOfGame) {
             for (e in this._level.getEntities(Entity)) {
@@ -393,8 +384,7 @@ class LightningWall extends en.LevelTrap {
                     var pLen: Int = this.len * 24;
                     var flag3: Bool;
                     if (this.canBeActive()) {
-                        var rot2: Int = this.rot;
-                        switch (rot2) {
+                        switch (this.rot) {
                             case 0:
                                 var dx: Float = e.getFootX() - this.getFootX();
                                 flag3 = (dx < 0.0 ? -dx : dx) <= this.radius + e.radius && e.getCenterY() > this.endBallY && e.getCenterY() <= this.getCenterY();
@@ -426,13 +416,12 @@ class LightningWall extends en.LevelTrap {
                             }
                         }
                         e.cancelVelocities();
-                        var rot3: Int = this.rot;
                         var cd: tool.Cooldown;
                         var cd3: tool.Cooldown;
                         var rot: Int;
                         var hero: en.Hero;
                         var from: tool.FPoint;
-                        switch (rot3) {
+                        switch (this.rot) {
                             case 0, 2:
                                 e.bump(Const.value0("LightningWallBump") * (e.getFootX() > this.getFootX() ? 1 : -1), 0.0, null);
                             default:

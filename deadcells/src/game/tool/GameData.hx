@@ -138,8 +138,7 @@ class GameData implements hxbit.Serializable {
         this.mainLevel = lvl;
         var heroBlueprints: Array<String> = cast game.hero.blueprints;
         this.blueprints = heroBlueprints.copy();
-        var heroInventory: tool.Inventory = game.hero.inventory;
-        this.inventory = heroInventory.clone();
+        this.inventory = game.hero.inventory.clone();
         this.cells = game.hero.cells;
         var healBB: tool.mainSkills.blackboards.HealBlackBoard = (cast game.hero.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.HealBlackBoard) : tool.mainSkills.blackboards.HealBlackBoard);
         this.healings = healBB.healings;

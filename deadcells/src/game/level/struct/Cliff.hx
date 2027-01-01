@@ -90,12 +90,11 @@ class Cliff extends level.LevelStruct {
 	}
 
     public function createCliffEnigma(): Void {
-        var self = this;
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.zDoorHost : Array<RoomNode>));
         dh.remove(function(element1) return element1.parent == null || element1.parent.rType == "GenericZDoor");
         dh.score(function(element2) {
             element2;
-            return self.rng.rand();
+            return this.rng.rand();
         });
         var parent: RoomNode = dh.getBest();
         var entrance: RoomNode = this.createNode(null, "CL_Enigma", null, null).addBefore(parent, null).addGenData({ zDoorType: ZDoorType.CliffEnigma });

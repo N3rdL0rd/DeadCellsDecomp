@@ -462,9 +462,7 @@ class PurpleGarden extends BiomeDisp {
                 hSpriteBE.y = pixelPosY - hei + 18;
             }
         } else {
-            var levelSlib: SpriteLib = this.level.slib;
-            var arg0SbGodRays: HSpriteBatch = this.sbGodRays;
-            var godRay: HSpriteBE = levelSlib.hbe_get(arg0SbGodRays, "castleWindowGlow", 0, 1, 0);
+            var godRay: HSpriteBE = this.level.slib.hbe_get(this.sbGodRays, "castleWindowGlow", 0, 1, 0);
             godRay.x = pixelPosX + wid;
             godRay.y = pixelPosY - hei + 33;
         }
@@ -906,11 +904,10 @@ class PurpleGarden extends BiomeDisp {
         for (m in r.getMarkersOfType("CustomDeco")) {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
-            var mCustomId: String = m.customId;
             var t: h2d.Tile;
             var centerX: Float;
             var centerY: Float;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "arche":
                     super.addTile(this.groupBackWalls, m.customId, mcx, mcy, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(BgWallHole), null, null, null, null, null);
                 case "rosace":

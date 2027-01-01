@@ -34,8 +34,7 @@ class PiggyBankKid extends en.inter.Npc {
 
     public override function initGfx(): Void {
         this.piggy = this._level.getEntities(en.inter.PiggyBank)[0];
-        var piggy: en.inter.PiggyBank = this.piggy;
-        var dir: Int = (piggy == null ? this.dir : (piggy.getFootX() < this.getFootX() ? -1 : 1));
+        var dir: Int = (this.piggy == null ? this.dir : (this.piggy.getFootX() < this.getFootX() ? -1 : 1));
         this.dir = dir;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainKidIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);

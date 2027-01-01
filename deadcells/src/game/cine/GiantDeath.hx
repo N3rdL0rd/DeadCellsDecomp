@@ -19,8 +19,7 @@ class GiantDeath extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
         this.hero = hero;
-        var boss3: en.mob.Boss = hero._level.boss;
-        this.boss = Std.downcast(boss3, en.mob.boss.Giant);
+        this.boss = Std.downcast(hero._level.boss, en.mob.boss.Giant);
         this.heroLanded = true;
         var heroTarget: Float = (this.boss.combatZoneCXMin + 4.25) * 24.0;
         var groundY: Float = (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24;

@@ -103,8 +103,7 @@ class DebugHud extends Pkg_libs_Process {
             this.logsFlow.reflow();
             posX += this.logsFlow.get_outerWidth();
         }
-        var shaderCacheErrorFlow: h2d.Flow = this.shaderCacheErrorFlow;
-        shaderCacheErrorFlow.x = posX;
+        this.shaderCacheErrorFlow.x = posX;
     }
 
     public override function onDispose(): Void {

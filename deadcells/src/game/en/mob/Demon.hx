@@ -1235,11 +1235,10 @@ class Demon extends en.Mob {
                 if (this.aTarget == null) {
                     dir = (this.getFootX() < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
                 } else {
-                    var aTarget2: Entity = this.aTarget;
-                    if (aTarget2 == null) {
+                    if (this.aTarget == null) {
                         dir = this.dir;
                     } else {
-                        dir = (aTarget2.getFootX() < this.getFootX() ? -1 : 1);
+                        dir = (this.aTarget.getFootX() < this.getFootX() ? -1 : 1);
                     }
                 }
                 super.setDirDelayed(dir);
@@ -1278,8 +1277,7 @@ class Demon extends en.Mob {
                 this.stopFlight(false);
             }
         }
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("leavePf", 10.0 * this.cd.baseFps, false);
+        this.cd.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

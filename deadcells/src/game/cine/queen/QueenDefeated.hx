@@ -19,10 +19,9 @@ class QueenDefeated extends GameCinematic {
         } else {
             dialogEnd = Lang.t._("I guess... the die is cast then... || Queen last words");
         }
-        var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var cx: Int = queen.cx + 2 * queen.dir;
         var belowQueenCy: Int = queen.cy + 1;
-        var validPos: Bool = curLevelMap.hasColl(cx, belowQueenCy);
+        var validPos: Bool = pr.Game.ME.curLevel.map.hasColl(cx, belowQueenCy);
         if (!validPos) {
             queen.dir = -queen.dir;
         }

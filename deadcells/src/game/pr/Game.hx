@@ -150,8 +150,7 @@ class Game extends Process implements hxbit.Serializable {
             return;
         }
         var mapMod: haxe.ds.StringMap<tool.mod.ModManager.ModState> = new haxe.ds.StringMap<tool.mod.ModManager.ModState>();
-        var userActiveMods: Array<haxe.Int64> = this.user.activeMods;
-        for (activeMod in userActiveMods) {
+        for (activeMod in this.user.activeMods) {
             var modState: tool.mod.ModManager.ModState = tool.mod.ModManager.instance.findMod(activeMod);
             if (modState == null) {
                 continue;
@@ -1683,18 +1682,17 @@ class Game extends Process implements hxbit.Serializable {
                     var aP: Null<Int> = null;
                     var aM: Null<Int> = null;
                     var aV: Null<Int> = null;
-                    var flagsProps2: Data.Level_flagsProps = nextLevel.level.flagsProps;
                     var hasFlag: Bool;
                     if (aG != null) {
-                        hasFlag = flagsProps2.genFlags.toInt() & 1 << cast(aG, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.genFlags.toInt() & 1 << cast(aG, Int) != 0;
                     } else if (aL != null) {
-                        hasFlag = flagsProps2.lootFlags.toInt() & 1 << cast(aL, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.lootFlags.toInt() & 1 << cast(aL, Int) != 0;
                     } else if (aP != null) {
-                        hasFlag = flagsProps2.gameplayFlags.toInt() & 1 << cast(aP, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.gameplayFlags.toInt() & 1 << cast(aP, Int) != 0;
                     } else if (aM != null) {
-                        hasFlag = flagsProps2.metaFlags.toInt() & 1 << cast(aM, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.metaFlags.toInt() & 1 << cast(aM, Int) != 0;
                     } else {
-                        hasFlag = aV == null || flagsProps2.visualFlags.toInt() & 1 << cast(aV, Int) != 0;
+                        hasFlag = aV == null || nextLevel.level.flagsProps.visualFlags.toInt() & 1 << cast(aV, Int) != 0;
                     }
                     var noFlag: Bool;
                     if (!hasFlag) {
@@ -1703,18 +1701,17 @@ class Game extends Process implements hxbit.Serializable {
                     var bP: Null<Int> = null;
                     var bM: Null<Int> = 0;
                     var bV: Null<Int> = null;
-                    var flagsProps3: Data.Level_flagsProps = nextLevel.level.flagsProps;
                     var hasFlag: Bool;
                     if (bG != null) {
-                        hasFlag = flagsProps3.genFlags.toInt() & 1 << cast(bG, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.genFlags.toInt() & 1 << cast(bG, Int) != 0;
                     } else if (bL != null) {
-                        hasFlag = flagsProps3.lootFlags.toInt() & 1 << cast(bL, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.lootFlags.toInt() & 1 << cast(bL, Int) != 0;
                     } else if (bP != null) {
-                        hasFlag = flagsProps3.gameplayFlags.toInt() & 1 << cast(bP, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.gameplayFlags.toInt() & 1 << cast(bP, Int) != 0;
                     } else if (bM != null) {
-                        hasFlag = flagsProps3.metaFlags.toInt() & 1 << cast(bM, Int) != 0;
+                        hasFlag = nextLevel.level.flagsProps.metaFlags.toInt() & 1 << cast(bM, Int) != 0;
                     } else {
-                        hasFlag = bV == null || flagsProps3.visualFlags.toInt() & 1 << cast(bV, Int) != 0;
+                        hasFlag = bV == null || nextLevel.level.flagsProps.visualFlags.toInt() & 1 << cast(bV, Int) != 0;
                     }
                         noFlag = !hasFlag;
                     } else {
@@ -1737,8 +1734,7 @@ class Game extends Process implements hxbit.Serializable {
         var maxReached: Int = 0;
         var maxDelta: Float = 0.0;
         for (lvl in nextLevels) {
-            var userUserStats: UserStats = this.user.userStats;
-            var delta: Float = Math.abs((cast userUserStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(lvl) - 0.5);
+            var delta: Float = Math.abs((cast this.user.userStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(lvl) - 0.5);
             if (maxDelta < delta) {
                 maxDelta = delta;
             }
@@ -1775,8 +1771,7 @@ class Game extends Process implements hxbit.Serializable {
             }
             this.nextCursedLevels = ([] : Array<String>);
             var nextPossibleLevels: Array<String> = ([] : Array<String>);
-            var nextLevelsList: Array<Data.Level_nextLevels> = lInfos.nextLevels;
-            for (nextLevel in nextLevelsList) {
+            for (nextLevel in lInfos.nextLevels) {
                 var nextLevelData: Data.Level = nextLevel.level;
                 if (!this.areGatesUnlocked(nextLevel)) {
                     continue;
@@ -1789,24 +1784,21 @@ class Game extends Process implements hxbit.Serializable {
                     nextLevelData = levelAfterTransition.level;
                 }
                 var n: Null<Int> = 16;
-                var nextLevelDataFlagsProps: Data.Level_flagsProps = nextLevelData.flagsProps;
-                var hasFlag: Bool = n != null ? nextLevelDataFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? nextLevelDataFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelDataFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelDataFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                    || nextLevelDataFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+                var hasFlag: Bool = n != null ? nextLevelData.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? nextLevelData.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelData.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelData.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                    || nextLevelData.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 var hasFlag2: Bool;
                 if (!hasFlag) {
                     var n2: Null<Int> = 0;
-                    var nextLevelDataFlagsProps2: Data.Level_flagsProps = nextLevelData.flagsProps;
-                    hasFlag2 = null != null ? nextLevelDataFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelDataFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelDataFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? nextLevelDataFlagsProps2.metaFlags.toInt() & 1 << cast(n2, Int) != 0 : null == null
-                        || nextLevelDataFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+                    hasFlag2 = null != null ? nextLevelData.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelData.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelData.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? nextLevelData.flagsProps.metaFlags.toInt() & 1 << cast(n2, Int) != 0 : null == null
+                        || nextLevelData.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     hasFlag2 = true;
                 }
                 var flag3: Bool;
                 if (!hasFlag2) {
                     var n3: Null<Int> = 17;
-                    var nextLevelDataFlagsProps3: Data.Level_flagsProps = nextLevelData.flagsProps;
-                    flag3 = n3 != null ? nextLevelDataFlagsProps3.genFlags.toInt() & 1 << cast(n3, Int) != 0 : null != null ? nextLevelDataFlagsProps3.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelDataFlagsProps3.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelDataFlagsProps3.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                        || nextLevelDataFlagsProps3.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+                    flag3 = n3 != null ? nextLevelData.flagsProps.genFlags.toInt() & 1 << cast(n3, Int) != 0 : null != null ? nextLevelData.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelData.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? nextLevelData.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                        || nextLevelData.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     flag3 = true;
                 }
@@ -1960,12 +1952,10 @@ class Game extends Process implements hxbit.Serializable {
                 if (pet == null) {
                     var petMob: en.pet.PetMob = en.pet.PetMob.find(this.hero, savedState.item);
                     petMob.buff();
-                    var petMobCd: tool.Cooldown = petMob.cd;
-                    petMobCd.setF("buffed", savedState.buffed * petMob.cd.baseFps, false);
+                    petMob.cd.setF("buffed", savedState.buffed * petMob.cd.baseFps, false);
                 } else {
                     pet.buff(null);
-                    var petCd: tool.Cooldown = pet.cd;
-                    petCd.setF("buffed", savedState.buffed * pet.cd.baseFps, false);
+                    pet.cd.setF("buffed", savedState.buffed * pet.cd.baseFps, false);
                 }
             }
             this.hero.startCooldownForItem(savedState.item, savedState.oldCd);
@@ -2131,8 +2121,7 @@ class Game extends Process implements hxbit.Serializable {
             installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var purple: tool.DLCId = tool.DLCId.Purple;
-        switch (purple) {
+        switch (tool.DLCId.Purple) {
             case RiseOfTheGiant:
                 installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
@@ -2545,8 +2534,7 @@ class Game extends Process implements hxbit.Serializable {
     public function decreasingSlowMo(durationS: Float, spd: Float): Void {
         var value: Float = 1.0 - this.recentSlowMos / 4.0;
         Boot.ME.slowMo(durationS * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)), spd, false, false);
-        var cd2: Cooldown = this.cd;
-        cd2.setF("recentSlowMo", 3.0 * this.cd.baseFps, true, null);
+        this.cd.setF("recentSlowMo", 3.0 * this.cd.baseFps, true, null);
         if (this.recentSlowMos < 4) {
             this.recentSlowMos++;
         }
@@ -2587,9 +2575,8 @@ class Game extends Process implements hxbit.Serializable {
         var thereIsBoss: Bool;
         if (flag) {
             var n: Null<Int> = 0;
-            var infosFlagsProps: Data.Level_flagsProps = this.curLevel.map.infos.flagsProps;
-            thereIsBoss = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
-                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+            thereIsBoss = null != null ? this.curLevel.map.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.curLevel.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.curLevel.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? this.curLevel.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
+                || this.curLevel.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             thereIsBoss = false;
         }

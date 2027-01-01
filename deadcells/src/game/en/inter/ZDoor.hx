@@ -43,8 +43,7 @@ class ZDoor extends en.Interactive {
         if (!(levelMap.hasColl(cx, cy2))) {
             var levelMap2: LevelMap = this.getLevelMap();
             var cx: Int = this.cx + 4;
-            var cy3: Int = this.cy;
-            hasColl = levelMap2.hasColl(cx, cy3);
+            hasColl = levelMap2.hasColl(cx, this.cy);
         } else {
             hasColl = true;
         }

@@ -56,8 +56,7 @@ class Shielder extends en.Mob {
         super.onDamage(a);
         var carrier: Entity = (a.carrier != null ? a.carrier : a.source);
         if (carrier != null) {
-            var aRawFinalDmg: Float = a.rawFinalDmg;
-            var value: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
+            var value: Float = Std.int((a.rawFinalDmg > 0.0 ? a.rawFinalDmg + 0.5 : (a.rawFinalDmg < 0.0 ? a.rawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             var spr: HSprite = this.spr;
             var carrier2: Entity = (a.carrier != null ? a.carrier : a.source);

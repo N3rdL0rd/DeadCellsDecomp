@@ -104,12 +104,10 @@ class HeavyAxe extends tool.Weapon {
         this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
         var frameShake: Int = Std.int(cast(cinf.props.threshold, Float));
         var frameBump: Int = Std.int(cast(cinf.props.fullCharge, Float));
-        var sprGroupName: String = this.owner.spr.groupName;
-        if (sprGroupName == cinf.animId && indexFrame == frameShake) {
+        if (this.owner.spr.groupName == cinf.animId && indexFrame == frameShake) {
             this.doGroundShake(cinf);
         }
-        var sprGroupName2: String = this.owner.spr.groupName;
-        if (sprGroupName2 == cinf.animId && indexFrame == frameBump) {
+        if (this.owner.spr.groupName == cinf.animId && indexFrame == frameBump) {
             this.owner.bump(cast(this.get_curSkillInf().props.speed, Float) * this.owner.dir, 0.0, null);
         }
         return;

@@ -47,8 +47,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         if (jumpKeyDown && this.jumpExtra > 0) {
             this.jumpExtra--;
-            var hero2: en.Hero = this.hero;
-            hero2.dy -= cast(this.skillInfos.props.buff, Float);
+            this.hero.dy -= cast(this.skillInfos.props.buff, Float);
         }
         var flag: Bool;
         if (this.jumpExtra > 0) {

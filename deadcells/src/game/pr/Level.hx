@@ -221,8 +221,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             this.atManager = new pr.AncientTempleManager(this);
         } else {
             if (map.id == "S_AncientTempleAlt") {
-                var lDisp2: LevelDisp = this.lDisp;
-                var disp: AncientTemple = Std.instance(lDisp2, AncientTemple);
+                var disp: AncientTemple = Std.instance(this.lDisp, AncientTemple);
                 if (disp == null) {
                     throw "nope, should be disp.AncientTemple";
                 }
@@ -297,16 +296,12 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             var dist: Float;
                             if (target != null) {
                                 var cx2: Float = element3.cx;
-                                var cy3: Float = element3.cy;
-                                var cx3: Float = target.cx;
                                 var cy2: Float = target.cy;
-                                dist = Math.sqrt((cx2 - cx3) * (cx2 - cx3) + (cy3 - cy2) * (cy3 - cy2));
+                                dist = Math.sqrt((cx2 - target.cx) * (cx2 - target.cx) + (element3.cy - cy2) * (element3.cy - cy2));
                             } else {
-                                var cx4: Float = element3.cx;
-                                var cy4: Float = element3.cy;
                                 var eCx2: Float = cast(eCx, Float);
                                 var eCy2: Float = cast(eCy, Float);
-                                dist = Math.sqrt((cx4 - eCx2) * (cx4 - eCx2) + (cy4 - eCy2) * (cy4 - eCy2));
+                                dist = Math.sqrt((element3.cx - eCx2) * (element3.cx - eCx2) + (element3.cy - eCy2) * (element3.cy - eCy2));
                             }
                             return dist >= 1600.0 ? 10.0 : 0.0;
                         });
@@ -347,8 +342,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         for (s in trapSpots) {
             var cx: Int = s.r.x + s.m.cx;
             cy = s.r.y + s.m.cy;
-            var infosProps: Data.Level_props = map.infos.props;
-            var levelSpecificTrap: Int = cast(infosProps.levelSpecificTrap, Int);
+            var levelSpecificTrap: Int = cast(map.infos.props.levelSpecificTrap, Int);
             switch (levelSpecificTrap) {
                 case 0:
                     (new en.ltrap.PullBomb(this, cx, cy)).init();
@@ -359,8 +353,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             }
         }
         this.reparsePlatforms();
-        var lDisp3: LevelDisp = this.lDisp;
-        if (Std.downcast(lDisp3, Lighthouse) != null) {
+        if (Std.downcast(this.lDisp, Lighthouse) != null) {
             map.initSpots(true);
         }
         this.watchTmxHotReload();
@@ -417,11 +410,10 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     }
 
     public function configureLoreRoomSpecialEquipment(room: Room): Void {
-        var roomRTemplate: String = room.rTemplate;
         var marker: Marker;
         var cx: Int;
         var cy: Int;
-        switch (roomRTemplate) {
+        switch (room.rTemplate) {
             case "DookuCastleMedusaTreasure":
                 var n: Int = 0;
                 var roomMarkers: Array<Marker> = cast room.markers;
@@ -1373,19 +1365,15 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 musicLoop.getData();
             }
             if (this.boss != null && this.boss.infos.props.combatMusic != null) {
-                var boss4: en.mob.Boss = this.boss;
-                tool.MusicManager.preload(boss4.infos.props.combatMusic);
-                var boss2: en.mob.Boss = this.boss;
-                tool.MusicManager.preload(boss2.infos.props.combatMusicIntro);
+                tool.MusicManager.preload(this.boss.infos.props.combatMusic);
+                tool.MusicManager.preload(this.boss.infos.props.combatMusicIntro);
             }
             Audio.ME.playMusic(musicLoop, musicIntro);
             var hasCombatMusic: Bool = this.alreadyInBossCombat() && this.boss.infos.props.combatMusic != null;
             if (hasCombatMusic) {
                 var me: Audio = Audio.ME;
-                var boss6: en.mob.Boss = this.boss;
-                var loop: hxd.res.Sound = tool.MusicManager.get(boss6.infos.props.combatMusic, null);
-                var boss7: en.mob.Boss = this.boss;
-                me.overrideMusic(loop, tool.MusicManager.get(boss7.infos.props.combatMusicIntro, null), null);
+                var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
+                me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
             }
         }
         this.onMusicInitialized();
@@ -1849,8 +1837,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public function afterBossRuneReload(): Void {
         this.viewport.track(this.game.hero, true);
         this.viewport.shakeS(0.0, 1.0, 2.0);
-        var gameHero: en.Hero = this.game.hero;
-        gameHero.sayAside(Lang.t._("On dirait que quelque chose a changé..."));
+        this.game.hero.sayAside(Lang.t._("On dirait que quelque chose a changé..."));
     }
 
     public function quitBossRush(failed: Bool): Void {
@@ -2813,10 +2800,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var scaleX: Float = Main.ME.pixelScale * this.viewport.zoom;
         scroller2.scaleX = scaleX;
         scroller2.scaleY = scaleX;
-        var scroller3: LightedLayers = this.scroller;
-        scroller3.x = -(this.viewport.realX - this.viewport.wid * 0.5) * this.scroller.scaleX;
-        var scroller4: LightedLayers = this.scroller;
-        scroller4.y = -(this.viewport.realY - this.viewport.hei * 0.5) * this.scroller.scaleY;
+        this.scroller.x = -(this.viewport.realX - this.viewport.wid * 0.5) * this.scroller.scaleX;
+        this.scroller.y = -(this.viewport.realY - this.viewport.hei * 0.5) * this.scroller.scaleY;
     }
 
     public function updateBgDarkenerVisibility(): Void {
@@ -3139,10 +3124,9 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 continue;
             }
             this.newLoots.remove(l);
-            var lK: LootType = l.k;
             var e: Entity;
             var iKind: tool.InventItemKind;
-            switch (lK) {
+            switch (l.k) {
                 case InvItem(i):
                     iKind = i.kind;
                     switch (iKind) {
@@ -3682,10 +3666,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var scaleX: Float = Main.ME.pixelScale * this.viewport.zoom;
         scroller2.scaleX = scaleX;
         scroller2.scaleY = scaleX;
-        var scroller3: LightedLayers = this.scroller;
-        scroller3.x = -(this.viewport.realX - this.viewport.wid * 0.5) * this.scroller.scaleX;
-        var scroller4: LightedLayers = this.scroller;
-        scroller4.y = -(this.viewport.realY - this.viewport.hei * 0.5) * this.scroller.scaleY;
+        this.scroller.x = -(this.viewport.realX - this.viewport.wid * 0.5) * this.scroller.scaleX;
+        this.scroller.y = -(this.viewport.realY - this.viewport.hei * 0.5) * this.scroller.scaleY;
         this.needMapFow = true;
         var e: Entity = null;
         for (e2 in this.entities) {
@@ -3744,24 +3726,16 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             }
         }
         if (this.mask.visible) {
-            var mask2: h2d.Bitmap = this.mask;
-            mask2.scaleX = this.viewport.wid + 10;
-            var mask3: h2d.Bitmap = this.mask;
-            mask3.scaleY = this.viewport.hei + 10;
-            var mask4: h2d.Bitmap = this.mask;
-            mask4.x = this.viewport.x - this.mask.scaleX * 0.5;
-            var mask5: h2d.Bitmap = this.mask;
-            mask5.y = this.viewport.y - this.mask.scaleY * 0.5;
+            this.mask.scaleX = this.viewport.wid + 10;
+            this.mask.scaleY = this.viewport.hei + 10;
+            this.mask.x = this.viewport.x - this.mask.scaleX * 0.5;
+            this.mask.y = this.viewport.y - this.mask.scaleY * 0.5;
         }
         if (this.bgDarkener.visible) {
-            var bgDarkener2: h2d.Bitmap = this.bgDarkener;
-            bgDarkener2.scaleX = this.viewport.wid + 10;
-            var bgDarkener3: h2d.Bitmap = this.bgDarkener;
-            bgDarkener3.scaleY = this.viewport.hei + 10;
-            var bgDarkener4: h2d.Bitmap = this.bgDarkener;
-            bgDarkener4.x = this.viewport.x - this.bgDarkener.scaleX * 0.5;
-            var bgDarkener5: h2d.Bitmap = this.bgDarkener;
-            bgDarkener5.y = this.viewport.y - this.bgDarkener.scaleY * 0.5;
+            this.bgDarkener.scaleX = this.viewport.wid + 10;
+            this.bgDarkener.scaleY = this.viewport.hei + 10;
+            this.bgDarkener.x = this.viewport.x - this.bgDarkener.scaleX * 0.5;
+            this.bgDarkener.y = this.viewport.y - this.bgDarkener.scaleY * 0.5;
         }
     }
 
@@ -3878,8 +3852,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     }
 
     public function spawnCustomEntity(r: Room, m: Marker, cx: Int, cy: Int): Void {
-        var mCustomId: String = m.customId;
-        if (mCustomId == null) {
+        if (m.customId == null) {
             tool.log.LogUtils.logWarning('Unknown custom entity ${m.customId} in room ${r.tplName}', cast { fileName: "src/pr/Level.hx", lineNumber: 2950, className: "pr.Level", methodName: "spawnCustomEntity" });
         } else {
             var cm: en.inter.CureMachine;
@@ -3900,7 +3873,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             var mCustomId2: String;
             var tier: String;
             var weaponSpawner: en.inter.TrainingWeaponSpawner;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "FriendsSkinUnlockNote":
                     if (this.game.canSpawnEvents() && !this.game.hasRevealedAllFriendsSkin()) {
                         (new en.inter.FriendsSkinUnlockNote(this, cx, cy)).init();
@@ -4188,20 +4161,19 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
 
     public function spawnTrainingBossDoor(m: Marker, cx: Int, cy: Int): Void {
         var customBossName: Bool = false;
-        var mCustomId: String = m.customId;
         var destLevel: String;
         var color: Int;
         var bossKind: String;
         var bossName: String;
         var doorName: String;
-        if (mCustomId == null) {
+        if (m.customId == null) {
             destLevel = Data.level.byId.get("Bridge").id.toString();
             color = cast(Data.level.byId.get("Bridge").props.doorColor, Int);
             bossKind = Data.mob.byId.get("Behemoth").id.toString();
             bossName = Data.mob.byId.get("Behemoth").name;
             doorName = "exitDoorBridge";
         } else {
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "behemoth":
                     destLevel = Data.level.byId.get("Bridge").id.toString();
                     color = cast(Data.level.byId.get("Bridge").props.doorColor, Int);
@@ -4350,7 +4322,6 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
         for (i in 0...m.width) {
             for (j in 0...m.height) {
-                var mKind: String = m.kind;
                 var natural2: Null<Bool>;
                 var natural3: Null<Bool>;
                 var natural4: Null<Bool>;
@@ -4359,7 +4330,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var natural6: Null<Bool>;
                 var inGround2: Null<Bool>;
                 var triggeredSpike: en.ltrap.TriggeredSpikes;
-                switch (mKind) {
+                switch (m.kind) {
                     case "AutoRetractableSpikes":
                         natural2 = natural;
                         if (natural2 == null) {
@@ -4993,8 +4964,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             }
             return;
         }
-        var genDataZDoorType: ZDoorType = r.genData.zDoorType;
-        switch (genDataZDoorType) {
+        switch (r.genData.zDoorType) {
             case BossRune(req):
                 var n: Int = 0;
                 var markersOfType: Array<Marker> = r.getMarkersOfType("ZDoor");
@@ -5649,9 +5619,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public function attachFreeDarknessRemovers(r: Room, rseed: Rand): Void {
         var levelMap: LevelMap = this.map;
         var n2: Null<Int> = 3;
-        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || levelMap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == Data.Level_group.Challenge || levelMap.infos.group == Data.Level_group.Transition) || r.rType != "Combat" && r.rType != "Trap_1" && r.rType != "Trap_2" && r.rType != "Trap_3") {
             return;
         }

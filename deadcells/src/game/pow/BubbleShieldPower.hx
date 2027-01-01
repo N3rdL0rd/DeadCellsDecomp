@@ -60,8 +60,7 @@ class BubbleShieldPower extends Power {
         if (this.item == null) {
             itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
         }
         var duration: Null<Float> = itemData.props.duration;
         (cast this.owner : en.Hero).cancelMainSkills(null);
@@ -77,8 +76,7 @@ class BubbleShieldPower extends Power {
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData2 = (item4.getItemData());
+            itemData2 = (this.item.getItemData());
         }
         var color: Null<Int> = itemData2.props.color;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -114,8 +112,7 @@ class BubbleShieldPower extends Power {
         if (this.item == null) {
             itemData3 = null;
         } else {
-            var item5: tool.InventItem = this.item;
-            itemData3 = (item5.getItemData());
+            itemData3 = (this.item.getItemData());
         }
         this.repelGrenadeArea = new tool.Area(cast(itemData3.props.width, Float) * 24.0, null);
         this.repelGrenadeArea.setRelativePos(this.owner, 0.0, 0.0);

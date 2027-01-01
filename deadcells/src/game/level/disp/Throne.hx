@@ -55,8 +55,7 @@ class Throne extends BiomeDisp {
         for (m in r.getMarkersOfType("CustomDeco")) {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
-            var mCustomId: String = m.customId;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "boucheTrou":
                     super.addTile(this.groupBackWallProps, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
                 case "tree":

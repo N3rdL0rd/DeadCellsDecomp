@@ -22,8 +22,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
         hero.resetTpItems();
         var flag: Bool;
         if (this.boss != null) {
-            var boss2: en.mob.Boss = this.boss;
-            flag = boss2.life > 0 && !boss2.destroyed;
+            flag = this.boss.life > 0 && !this.boss.destroyed;
         } else {
             flag = false;
         }

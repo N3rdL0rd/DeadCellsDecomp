@@ -141,8 +141,7 @@ class ForceField extends en.Interactive {
             inRange = false;
         }
         if (inRange && !this.cd.hasSetS("greet", 99999.0, false)) {
-            var gameHero2: en.Hero = this._level.game.hero;
-            gameHero2.sayAside(Lang.t._("Il y a sûrement quelque part un moyen d'ouvrir cette barrière..."));
+            this._level.game.hero.sayAside(Lang.t._("Il y a sûrement quelque part un moyen d'ouvrir cette barrière..."));
         } else {
             var gameHero3: en.Hero = this._level.game.hero;
             var dist: Float;
@@ -160,8 +159,7 @@ class ForceField extends en.Interactive {
                 dist = Math.sqrt(distSq);
             }
             if (dist > 4.0) {
-                var cd6: tool.Cooldown = this.cd;
-                cd6.unset("greet");
+                this.cd.unset("greet");
             }
         }
     }

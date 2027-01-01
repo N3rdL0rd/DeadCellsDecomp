@@ -120,8 +120,7 @@ class Active extends Entity {
         if (this.item == null) {
             itemData5 = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData5 = (item3.getItemData());
+            itemData5 = (this.item.getItemData());
         }
         var targetable: Bool;
         if (itemData5 != null) {
@@ -139,8 +138,7 @@ class Active extends Entity {
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item5: tool.InventItem = this.item;
-            itemData2 = (item5.getItemData());
+            itemData2 = (this.item.getItemData());
         }
         var flag: Bool;
         if (itemData2 != null) {
@@ -408,8 +406,7 @@ class Active extends Entity {
         this.deployPoint = new tool.CPoint(this.cx, this.cy);
         this.spr.alpha = 1.0;
         this.spr.set_visible(true);
-        var sprColor: h3d.Vector = this.spr.color;
-        sprColor.set(1.0, 1.0, 1.0);
+        this.spr.color.set(1.0, 1.0, 1.0);
     }
 
     public override function dispose(): Void {

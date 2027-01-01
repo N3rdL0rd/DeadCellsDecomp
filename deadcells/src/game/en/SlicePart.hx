@@ -41,8 +41,7 @@ class SlicePart extends Entity {
         this.baseDepth = depth2;
         this.isUnderSliceLine = sliceFunc;
         var aliveDuration: Float = 5.0 + Math.random() * 3.0;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("alive", aliveDuration * this.cd.baseFps, false);
+        this.cd.setF("alive", aliveDuration * this.cd.baseFps, false);
         this.colLayer = 0;
     }
 

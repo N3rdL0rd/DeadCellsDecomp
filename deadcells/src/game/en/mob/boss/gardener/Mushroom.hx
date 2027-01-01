@@ -53,10 +53,8 @@ class Mushroom extends en.Interactive {
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, this.getFootX(), this.getCenterY(), null, null, null);
         this.spr.get_anim().resumeCurrentAnim();
         this.spr.get_anim().unsuspend();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("noBounce", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("noCollide", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
+        this.cd.setF("noBounce", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
+        this.cd.setF("noCollide", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
         this.spr.get_anim().play("appear", null, null);
         this.spr.get_anim().setSpeed(this.coll.currentSpeed);
         this.updateColorTeam();
@@ -79,11 +77,9 @@ class Mushroom extends en.Interactive {
             this.life = Std.int(value);
             this.maxLife = Std.int(cast(this.inf.props.life, Float) * 9999.0);
             this.duration = cast(this.inf.props.duration, Float);
-            var infPower: Dynamic = this.inf.power;
-            var infPower3: Float = Const.toFloat(infPower);
+            var infPower3: Float = Const.toFloat(this.inf.power);
             this.damage = infPower3;
-            var infPower2: Dynamic = this.inf.power;
-            var infPower9: Float = Const.toFloat(infPower2);
+            var infPower9: Float = Const.toFloat(this.inf.power);
             this.mobDamage = infPower9;
             this.range = this.inf.radius / 2.0;
             this.breachBonus = this.inf.breachResistance;
@@ -113,10 +109,8 @@ class Mushroom extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("noBounce", this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("noCollide", this.cd.baseFps, false);
+        this.cd.setF("noBounce", this.cd.baseFps, false);
+        this.cd.setF("noCollide", this.cd.baseFps, false);
         if (this.sideOfTheRoom == 0) {
             var lib: SpriteLib = Assets.lib.get("atlas/GardenerMushroom.atlas");
             super.initSprite(lib, null, 0.5, 0.38, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GardenerMushroom0_n));
@@ -128,8 +122,7 @@ class Mushroom extends en.Interactive {
             this.spr.get_anim().play("mushroomSide_bounce", null, null);
         }
         if (this.coll != null && this.sideOfTheRoom == 0) {
-            var cd4: tool.Cooldown = this.cd;
-            cd4.setF("createMushroom", 0.3 * this.cd.baseFps, false);
+            this.cd.setF("createMushroom", 0.3 * this.cd.baseFps, false);
             this.spr.get_anim().suspend();
             this.spr.get_anim().pauseCurrentAnim();
         }

@@ -96,8 +96,7 @@ class DeadCultist extends en.Interactive {
         if (!this.cd.hasSetS("fxBlood", 0.3, false)) {
             var offsetX: Int = 0;
             var offsetY: Int = 0;
-            var deadCultistID2: Int = this.deadCultistID;
-            switch (deadCultistID2) {
+            switch (this.deadCultistID) {
                 case 1:
                     offsetX = 0;
                     offsetY = 0;

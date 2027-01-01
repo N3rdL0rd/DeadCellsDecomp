@@ -46,13 +46,11 @@ class ToolTipBossRune extends Pkg_ui_Process {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var iconLeft: ControlIcon = this.iconLeft;
-        if (iconLeft != null && iconLeft.parent != null) {
-            iconLeft.parent.removeChild(iconLeft);
+        if (this.iconLeft != null && this.iconLeft.parent != null) {
+            this.iconLeft.parent.removeChild(this.iconLeft);
         }
-        var iconRight: ControlIcon = this.iconRight;
-        if (iconRight != null && iconRight.parent != null) {
-            iconRight.parent.removeChild(iconRight);
+        if (this.iconRight != null && this.iconRight.parent != null) {
+            this.iconRight.parent.removeChild(this.iconRight);
         }
         if (this.oldFb != null) {
             this.oldFb.removeChildren();
@@ -524,8 +522,7 @@ class SwitchBossRune extends en.Interactive {
         HUD.ME.hide(null);
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("lockControl", 0.2 * this.cd.baseFps, false);
+        this.cd.setF("lockControl", 0.2 * this.cd.baseFps, false);
         this.delayer.addS(null, function(): Void { this.ttbr = new en.inter.SwitchBossRune.ToolTipBossRune(this); }, 0.2);
     }
 

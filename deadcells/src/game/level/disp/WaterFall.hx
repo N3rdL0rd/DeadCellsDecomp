@@ -48,20 +48,16 @@ class WaterFall extends Process {
         if (_scaleX > 0.0) {
             this.wid *= _scaleX;
         }
-        var water2: h2d.Bitmap = this.water;
-        water2.scaleX = this.wid / this.water.tile.width;
-        var water3: h2d.Bitmap = this.water;
-        water3.scaleY = sY;
+        this.water.scaleX = this.wid / this.water.tile.width;
+        this.water.scaleY = sY;
         var waterColor: h3d.Vector = this.water.color;
         var color: Int = Std.int(255.0) << 24 | this.color;
         waterColor.x = (color >> 16 & 255) / 255.0;
         waterColor.y = (color >> 8 & 255) / 255.0;
         waterColor.z = (color & 255) / 255.0;
         waterColor.w = (color >>> 24) / 255.0;
-        var water4: h2d.Bitmap = this.water;
-        water4.x = this.x;
-        var water5: h2d.Bitmap = this.water;
-        water5.y = this.ymin;
+        this.water.x = this.x;
+        this.water.y = this.ymin;
         this.lDisp.level.scroller.addChildAt(this.water, waterTileLayer);
         this.speedWater = 5.0 + Math.random() * 5.0;
         this.speedDisp = 5.0 + Math.random() * 5.0;

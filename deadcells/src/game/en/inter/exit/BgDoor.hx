@@ -36,8 +36,7 @@ class BgDoor extends en.inter.Exit {
         this.hei = 96.0;
         this.shouldServeAsTp = cast(shouldServeAsTp, Bool);
         if (cast(shouldServeAsTp, Bool)) {
-            var level2: pr.Level = this._level;
-            level2.nbTeleportOpened++;
+            this._level.nbTeleportOpened++;
         }
     }
 
@@ -379,8 +378,7 @@ class BgDoor extends en.inter.Exit {
             inRange = false;
         }
         if (inRange && this.cd.has("closeOnce")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("closeOnce");
+            this.cd.unset("closeOnce");
             this.open();
         }
     }

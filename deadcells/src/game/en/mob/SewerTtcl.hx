@@ -378,8 +378,7 @@ class SewerTtcl extends en.Mob {
             if (isActive) {
                 var frames: Float = this.cd.getF("endStroke");
                 this.timeLeftOffGround = frames / this.cd.baseFps;
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("endStroke");
+                this.cd.unset("endStroke");
                 if (this.fxSweep != null) {
                     this.setGenSpeed(this.fxSweep.get_anim(), 0.0);
                 }
@@ -615,8 +614,7 @@ class SewerTtcl extends en.Mob {
             }
         }
         this.iceClones = null;
-        var bLevel: Int = this.bLevel;
-        var idLevel: String = switch (bLevel) {
+        var idLevel: String = switch (this.bLevel) {
             case 1: "A";
             case 2: "B";
             case 3: "C";
@@ -636,8 +634,7 @@ class SewerTtcl extends en.Mob {
     }
 
     public function getSpeedAnim(): Float {
-        var bLevel: Int = this.bLevel;
-        switch (bLevel) {
+        switch (this.bLevel) {
             case 1:
                 return 1.0;
             case 2:

@@ -76,8 +76,7 @@ class RockPile extends en.Interactive {
     }
 
     public function shakeForS(t: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("pileShake", t * this.cd.baseFps, false);
+        this.cd.setF("pileShake", t * this.cd.baseFps, false);
     }
 
     public function explode(): Void {

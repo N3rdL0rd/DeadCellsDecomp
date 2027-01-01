@@ -75,13 +75,12 @@ class SkulBone extends tool.Weapon {
         }
         var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
         var diff: Float = curSkill.chargeMaxF - curSkill.chargeF;
-        var chargeMaxF2: Float = curSkill.chargeMaxF;
         var chargeMaxF2_2: Float;
         if (diff < 0.0) {
             chargeMaxF2_2 = 0.0;
         } else {
-            if (chargeMaxF2 < diff) {
-                chargeMaxF2_2 = chargeMaxF2;
+            if (curSkill.chargeMaxF < diff) {
+                chargeMaxF2_2 = curSkill.chargeMaxF;
             } else {
                 chargeMaxF2_2 = diff;
             }

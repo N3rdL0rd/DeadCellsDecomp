@@ -66,8 +66,7 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        var lAudio: LevelAudio = this._level.lAudio;
-        lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
     }
 
     public override function init(): Void {
@@ -254,10 +253,8 @@ class GardenerSickleBullet extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.rotation = 0.0;
-        var spr3: HSprite = this.spr;
-        spr3.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);
+        this.spr.rotation = 0.0;
+        this.spr.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);
         for (retina in this.retinas) {
             retina.x = this.spr != null ? this.spr.x : this.getFootX();
             retina.y = this.spr != null ? this.spr.y : this.getFootY();
@@ -334,8 +331,7 @@ class GardenerSickleBullet extends en.Bullet {
     public function checkTouchParent(): Void {
         var flag: Bool;
         if (this.parent != null) {
-            var parent5: Entity = this.parent;
-            flag = !(parent5.life > 0 && !parent5.destroyed);
+            flag = !(this.parent.life > 0 && !this.parent.destroyed);
         } else {
             flag = true;
         }
@@ -349,8 +345,7 @@ class GardenerSickleBullet extends en.Bullet {
                 this._level.fx.shieldParryStart(this.parent, this.getAppropriateGlowColor(), (this.dx > 0.0 ? -1 : 1));
                 var lAudio: LevelAudio;
                 lAudio = this._level.lAudio;
-                var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_sickle_grab;
-                lAudio.playEventAt(loadCache, this.parent.getFootX() + (this.getFootX() < this.parent.getFootX() ? -1 : 1) * 10, this.parent.getCenterY(), null, null, null);
+                lAudio.playEventAt(hxd.Res.sfx.active.active_sickle_grab, this.parent.getFootX() + (this.getFootX() < this.parent.getFootX() ? -1 : 1) * 10, this.parent.getCenterY(), null, null, null);
                 super.destroy();
             }
         }

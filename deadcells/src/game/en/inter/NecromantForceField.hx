@@ -78,10 +78,8 @@ class NecromantForceField extends en.Interactive {
         super.set_team(necromant._team);
         super.disableAllPhysics();
         this.applyCollisions();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("autoDestroy", lifeDuration * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("invulnerability", invulnerabilityDuration * this.cd.baseFps, false);
+        this.cd.setF("autoDestroy", lifeDuration * this.cd.baseFps, false);
+        this.cd.setF("invulnerability", invulnerabilityDuration * this.cd.baseFps, false);
         super.initLife(99999.0, null);
         super.setAffectS(25, 99999.0);
         super.setAffectS(26, 99999.0);
@@ -193,9 +191,7 @@ class NecromantForceField extends en.Interactive {
                 p.setFadeS(0.6, 0.0, 0.5);
                 p.set_lifeS(rnd(0.25, 0.5));
             }
-            var lAudio: LevelAudio = this._level.lAudio;
-            var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_necromant_break_barrier;
-            lAudio.playEventAt(loadCache, this.hitbox.getFootX(), this.hitbox.getCenterY(), null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_necromant_break_barrier, this.hitbox.getFootX(), this.hitbox.getCenterY(), null, null, null);
             this.open();
             this.destroy();
         }

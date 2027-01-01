@@ -361,8 +361,7 @@ class EndScoreMode extends Process {
                             return new TitleScreen(null);
                         }, (null : Null<Float>), null);
                     } else {
-                        var cd2: Cooldown = this.cd;
-                        cd2.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
+                        this.cd.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
                         this.cm.skip();
                     }
                 } else {
@@ -407,8 +406,7 @@ class EndScoreMode extends Process {
                                 }
                             }
                         } else {
-                            var cd3: Cooldown = this.cd;
-                            cd3.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
+                            this.cd.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
                             this.cm.skip();
                         }
                     }

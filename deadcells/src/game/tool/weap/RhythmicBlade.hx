@@ -187,8 +187,7 @@ class RhythmicBlade extends tool.Weapon {
         }
         this.beatFxActivated = true;
         this.beatFx.set_visible(true);
-        var beatFx: HSprite = this.beatFx;
-        beatFx.set(null, correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
+        this.beatFx.set(null, correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
         if (correct) {
             this.owner._level.fx.wakeUpFree(this.beatFx.x, this.beatFx.y, 7864216, 2.0);
         }
@@ -202,8 +201,7 @@ class RhythmicBlade extends tool.Weapon {
     public function resetBeatFx(): Void {
         this.beatFx.set_visible(false);
         this.beatFx.alpha = 1.0;
-        var beatFx: HSprite = this.beatFx;
-                beatFx.set(null, "fxOudeNoteWhite");
+                this.beatFx.set(null, "fxOudeNoteWhite");
         this.beatFxActivated = false;
     }
 

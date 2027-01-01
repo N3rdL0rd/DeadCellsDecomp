@@ -226,12 +226,10 @@ class BodyPart extends Entity {
                             var cellX: Float;
                             var k: Float = 0.020833333333333332;
                             cellX = this.cx + this.xr;
-                            var eCx2: Float = e.cx;
-                            var value4: Float = cellX - (eCx2 + e.xr);
+                            var value4: Float = cellX - (e.cx + e.xr);
                             var cellY: Float = this.cy + this.yr;
                             var value6: Float = cellY - k * this.hei;
-                            var eCy2: Float = e.cy;
-                            var value7: Float = eCy2 + e.yr;
+                            var value7: Float = e.cy + e.yr;
                             var value8: Float = value7 - k * e.hei;
                             distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                         }
@@ -248,11 +246,9 @@ class BodyPart extends Entity {
                         flag3 = false;
                     } else {
                         var levelMap: LevelMap = this.getLevelMap();
-                        var eCx3: Int = e.cx;
-                        var eCy3: Int = e.cy;
-                        if (eCx3 >= 0 && eCx3 < levelMap.wid && eCy3 >= 0 && eCy3 < levelMap.hei) {
+                        if (e.cx >= 0 && e.cx < levelMap.wid && e.cy >= 0 && e.cy < levelMap.hei) {
                             var wid2: Int;
-                            flag3 = levelMap.collisions[eCx3 + eCy3 * levelMap.wid] & 1 != 0;
+                            flag3 = levelMap.collisions[e.cx + e.cy * levelMap.wid] & 1 != 0;
                         } else {
                             flag3 = true;
                         }
@@ -265,10 +261,8 @@ class BodyPart extends Entity {
                         cx = Std.int(this.getFootX() / 24.0);
                         var yPx: Float = this.getFootY();
                         var n3: Int = Std.int((yPx - this.hei * 0.5) / 24.0);
-                        var eCx6: Float = e.cx;
-                        var n4: Int = Std.int((eCx6 + e.xr) * 24.0 / 24.0);
-                        var eCy6: Float = e.cy;
-                        var value10: Float = (eCy6 + e.yr) * 24.0;
+                        var n4: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var value10: Float = (e.cy + e.yr) * 24.0;
                         var n5: Int = Std.int((value10 - e.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n6: Int = cx;
@@ -497,8 +491,7 @@ class BodyPart extends Entity {
                     flag2 = false;
                 }
                 if (flag2) {
-                    var propsPower: Dynamic = inf.props.power;
-        var dmg: Float = Const.toFloat(propsPower);
+        var dmg: Float = Const.toFloat(inf.props.power);
                     var n48: Int = this.brutalityTier + this.survivalTier;
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHero(this, dmg, Std.int((n48 + this.tacticTier) / 3.0));

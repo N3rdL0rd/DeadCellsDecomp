@@ -46,8 +46,7 @@ class QueenArena extends BiomeDisp {
         this.fireDarkColor = 60047;
         super(p, map, Data.level.byId.get("QueenArena").parallax);
         this.biome = biome;
-        var cd2: Cooldown = this.cd;
-        cd2.setF("flamesLighted", 99999.0 * this.cd.baseFps, true, null);
+        this.cd.setF("flamesLighted", 99999.0 * this.cd.baseFps, true, null);
         Assets.loadAtlas(DynamicLoadAtlas.FxQueen);
     }
 

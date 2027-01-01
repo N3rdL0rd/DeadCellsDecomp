@@ -80,13 +80,12 @@ class WorldMap {
         if (level.group == Data.Level_group.MainLevels) {
             var levelData = Data.level.byId.get(level.id.toString());
             var n: Null<Int> = 2;
-            var flagsProps: Data.Level_flagsProps = levelData.flagsProps;
             var zzShiftGen: Null<Int> = null;
             var zzShiftLoot: Null<Int> = null;
             var zzShiftGameplay: Null<Int> = null;
             var zzShiftVisual: Null<Int> = null;
-            hasFlag = zzShiftGen != null ? flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : n != null ? flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : zzShiftVisual == null
-                || flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
+            hasFlag = zzShiftGen != null ? levelData.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? levelData.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? levelData.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : n != null ? levelData.flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : zzShiftVisual == null
+                || levelData.flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
         } else {
             return false;
         }
@@ -297,13 +296,12 @@ class WorldMap {
         }
         var levelData = Data.level.byId.get(id);
         var n: Null<Int> = 2;
-        var flagsProps: Data.Level_flagsProps = levelData.flagsProps;
         var zzShiftGen: Null<Int> = null;
         var zzShiftLoot: Null<Int> = null;
         var zzShiftGameplay: Null<Int> = null;
         var zzShiftVisual: Null<Int> = null;
-        var hasFlag: Bool = zzShiftGen != null ? flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : n != null ? flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : zzShiftVisual == null
-            || flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
+        var hasFlag: Bool = zzShiftGen != null ? levelData.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? levelData.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? levelData.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : n != null ? levelData.flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : zzShiftVisual == null
+            || levelData.flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
         return !hasFlag;
     }
 
@@ -622,13 +620,12 @@ class WorldMap {
                 var flag: Bool;
                 if (!visible) {
                     var n: Null<Int> = 1;
-                    var levelFlagsProps: Data.Level_flagsProps = level.level.flagsProps;
                     var zzShiftGen1: Null<Int> = null;
                     var zzShiftLoot1: Null<Int> = null;
                     var zzShiftGameplay1: Null<Int> = null;
                     var zzShiftVisual1: Null<Int> = null;
-                    var hasFlag: Bool = zzShiftGen1 != null ? levelFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen1, Int) != 0 : zzShiftLoot1 != null ? levelFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0 : zzShiftGameplay1 != null ? levelFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0 : n != null ? levelFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : zzShiftVisual1 == null
-                        || levelFlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual1, Int) != 0;
+                    var hasFlag: Bool = zzShiftGen1 != null ? level.level.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen1, Int) != 0 : zzShiftLoot1 != null ? level.level.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0 : zzShiftGameplay1 != null ? level.level.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0 : n != null ? level.level.flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : zzShiftVisual1 == null
+                        || level.level.flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual1, Int) != 0;
                     flag = !hasFlag;
                 } else {
                     flag = false;
@@ -685,13 +682,12 @@ class WorldMap {
                 }
                 var levelCard: h2d.Object = this.drawLevel(level, colX, rowY, visible);
                 var n2: Null<Int> = 3;
-                var levelFlagsProps3: Data.Level_flagsProps = level.level.flagsProps;
                 var zzShiftGen2: Null<Int> = null;
                 var zzShiftLoot2: Null<Int> = null;
                 var zzShiftGameplay2: Null<Int> = null;
                 var zzShiftVisual2: Null<Int> = null;
-                var hasFlag: Bool = zzShiftGen2 != null ? levelFlagsProps3.genFlags.toInt() & 1 << cast(zzShiftGen2, Int) != 0 : zzShiftLoot2 != null ? levelFlagsProps3.lootFlags.toInt() & 1 << cast(zzShiftLoot2, Int) != 0 : zzShiftGameplay2 != null ? levelFlagsProps3.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay2, Int) != 0 : n2 != null ? levelFlagsProps3.metaFlags.toInt() & 1 << cast(n2, Int) != 0 : zzShiftVisual2 == null
-                    || levelFlagsProps3.visualFlags.toInt() & 1 << cast(zzShiftVisual2, Int) != 0;
+                var hasFlag: Bool = zzShiftGen2 != null ? level.level.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen2, Int) != 0 : zzShiftLoot2 != null ? level.level.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot2, Int) != 0 : zzShiftGameplay2 != null ? level.level.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay2, Int) != 0 : n2 != null ? level.level.flagsProps.metaFlags.toInt() & 1 << cast(n2, Int) != 0 : zzShiftVisual2 == null
+                    || level.level.flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual2, Int) != 0;
                 if (hasFlag) {
                     this.specialLevelObjects.push(levelCard);
                 } else {
@@ -703,13 +699,12 @@ class WorldMap {
                     this.curSelect.column = this.levelObjects.length;
                     this.curSelect.row = objects.length - 1;
                     var n3: Null<Int> = 3;
-                    var levelFlagsProps2: Data.Level_flagsProps = level.level.flagsProps;
                     var zzShiftGen3: Null<Int> = null;
                     var zzShiftLoot3: Null<Int> = null;
                     var zzShiftGameplay3: Null<Int> = null;
                     var zzShiftVisual3: Null<Int> = null;
-                    var hasFlag: Bool = zzShiftGen3 != null ? levelFlagsProps2.genFlags.toInt() & 1 << cast(zzShiftGen3, Int) != 0 : zzShiftLoot3 != null ? levelFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot3, Int) != 0 : zzShiftGameplay3 != null ? levelFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay3, Int) != 0 : n3 != null ? levelFlagsProps2.metaFlags.toInt() & 1 << cast(n3, Int) != 0 : zzShiftVisual3 == null
-                        || levelFlagsProps2.visualFlags.toInt() & 1 << cast(zzShiftVisual3, Int) != 0;
+                    var hasFlag: Bool = zzShiftGen3 != null ? level.level.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen3, Int) != 0 : zzShiftLoot3 != null ? level.level.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot3, Int) != 0 : zzShiftGameplay3 != null ? level.level.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay3, Int) != 0 : n3 != null ? level.level.flagsProps.metaFlags.toInt() & 1 << cast(n3, Int) != 0 : zzShiftVisual3 == null
+                        || level.level.flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual3, Int) != 0;
                     if (hasFlag) {
                         this.curSelect.special = this.specialLevelObjects.length - 1;
                     }

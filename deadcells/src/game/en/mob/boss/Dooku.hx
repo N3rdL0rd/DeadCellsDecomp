@@ -161,8 +161,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var battleZone: Marker = roomAt2.getMarker("CustomSpot", "battleZone", false);
         if (battleZone != null) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("waitTime", 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("waitTime", 99999.0 * this.cd.baseFps, false);
             this.battleZoneWid = battleZone.width;
             var roomAt3: Room;
             if (this._level == null) {
@@ -304,8 +303,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onBossLevelUp(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waitTime", 2.0 * this.cd.baseFps, false);
+        this.cd.setF("waitTime", 2.0 * this.cd.baseFps, false);
         this.interruptSkills();
         this.levelUptaunt();
         this.delayer.addS("onLevelUp", function() {
@@ -438,10 +436,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 e.openAndUnlock(-(e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)));
             }
         } else {
-            var managerCd: tool.Cooldown = this.manager.cd;
-            managerCd.setF("dookuNextPhase", 14.5 * this.manager.cd.baseFps, false);
-            var managerCd2: tool.Cooldown = this.manager.cd;
-            managerCd2.setF("startShake", 9.3 * this.manager.cd.baseFps, false);
+            this.manager.cd.setF("dookuNextPhase", 14.5 * this.manager.cd.baseFps, false);
+            this.manager.cd.setF("startShake", 9.3 * this.manager.cd.baseFps, false);
         }
         super.onDie();
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
@@ -579,8 +575,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function sayTaunt(str: String, minWaitTime: Int = 8, maxWaitTime: Int = 16): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setS("taunt", (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)), false);
+        this.cd.setS("taunt", (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)), false);
         super.closeSay();
         super.say(str, 0, 0, 0);
     }
@@ -1397,8 +1392,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         super.onAffectChange(x, isActive);
         if (x == 8 || x == 15 || x == 23) {
-            var propsCount: Null<Int> = this.shootAngInf.props.count;
-            for (i in 0...cast(propsCount, Int)) {
+            for (i in 0...cast(this.shootAngInf.props.count, Int)) {
                 this.delayer.cancelById("shootExploBall" + i);
             }
             this.spr.get_anim().stopWithStateAnims();
@@ -1436,8 +1430,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.interruptSkills();
         super.unlockAi();
         super.checkForLevelUp();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waitTime", waitTime * this.cd.baseFps, false);
+        this.cd.setF("waitTime", waitTime * this.cd.baseFps, false);
     }
 
     public function resetAction(): Void {
@@ -1502,8 +1495,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setAction(newAction: en.mob.boss.DookuAction): Void {
         this.curAction = newAction;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("waitTime");
+        this.cd.unset("waitTime");
         if (!this.startAction(newAction)) {
             this.resetAndWait(cast 1);
         }
@@ -1812,8 +1804,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var inf: Data.Mob_skill = super.getOldSkillInfos("grab");
             var offsetX: Float = cast(inf.props.x, Float) * 24.0;
             var offsetY: Float = cast(inf.props.y, Float) * 24.0;
-            var grabbedHero: en.Hero = this.grabbedHero;
-            grabbedHero.dir = -(this.get_handX() < this.getFootX() ? -1 : 1);
+            this.grabbedHero.dir = -(this.get_handX() < this.getFootX() ? -1 : 1);
             var newPosX: Float = this.get_handX() + this.grabbedHero.dir * offsetX;
             var newPosY: Float = this.get_handY() + offsetY;
             var newCx: Int = Std.int(newPosX / 24.0);

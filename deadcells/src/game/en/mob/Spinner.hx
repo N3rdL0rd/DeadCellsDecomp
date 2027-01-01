@@ -237,8 +237,7 @@ class Spinner extends en.Mob {
 
     public function stopSpin(): Void {
         this.spinning = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("attacking");
+        this.cd.unset("attacking");
         super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float));
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);

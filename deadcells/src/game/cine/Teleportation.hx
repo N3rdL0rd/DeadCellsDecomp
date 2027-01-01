@@ -55,8 +55,7 @@ class Teleportation extends GameCinematic {
         for (e in this.hero._level.getEntities(en.TwitchPet)) {
             e.onHeroTeleport();
         }
-        var userUserStats: UserStats = this.hero._level.game.user.userStats;
-        userUserStats.teleportation++;
+        this.hero._level.game.user.userStats.teleportation++;
     }
 
     public function end(): Void {
@@ -67,8 +66,7 @@ class Teleportation extends GameCinematic {
         }
         this.cd.setS("destroy", 0.2, this.destroy);
         pr.Game.ME.curLevel.viewport.zoomFromTo(1.7, 1.0, 0.6, TType.TEaseOut);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        curLevelTw.terminateWithoutCallbacks(pr.Game.ME.curLevel.scroller.chromaticAberration);
+        pr.Game.ME.curLevel.tw.terminateWithoutCallbacks(pr.Game.ME.curLevel.scroller.chromaticAberration);
         pr.Game.ME.curLevel.tw.createMs(pr.Game.ME.curLevel.scroller.chromaticAberration, 4>0.0, 600.0);
         HUD.ME.show(null);
     }

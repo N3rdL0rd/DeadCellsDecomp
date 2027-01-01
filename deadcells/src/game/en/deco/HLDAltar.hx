@@ -67,8 +67,7 @@ class HLDAltar extends en.Deco {
         this.offTime = offTime;
         this.onTime = onTime;
         this.volume = cast(volume, Float);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("startOffToOn", 1.0, false);
+        this.cd.setF("startOffToOn", 1.0, false);
         this.playSound = true;
         if (snd != null) {
             var loop: Event = this._level.lAudio.playEventOn(snd, this, volume == null ? 1.0 : this.volume, 1.0, null);

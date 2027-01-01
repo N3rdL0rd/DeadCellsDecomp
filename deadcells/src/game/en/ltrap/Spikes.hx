@@ -324,8 +324,7 @@ class Spikes extends en.LevelTrap {
                 this.onHitHero();
                 e.setAffectS(8, 0.5);
             }
-            var eCd: tool.Cooldown = e.cd;
-            eCd.setF("spikeHit", (cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps, false);
+            e.cd.setF("spikeHit", (cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps, false);
             this.blood = true;
             if (Main.ME != null && Main.ME.options.noBlood == false) {
                 var spr: HSprite = this.spr;

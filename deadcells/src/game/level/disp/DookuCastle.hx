@@ -1066,8 +1066,7 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function roomIsPartOfBigRoom(room: Room): Bool {
-        var roomRGroup: Int = room.rGroup;
-        switch (roomRGroup) {
+        switch (room.rGroup) {
             case 122, 123, 124:
             default:
                 return false;
@@ -1340,11 +1339,9 @@ class DookuCastle extends BiomeDisp {
             var alcovePositionsLength: Int = this.alcovePositions.length;
             for (i in 0...alcovePositionsLength) {
                 var alcovePos: { var x: Float; var y: Float; } = this.alcovePositions[i];
-                var alcovePosX: Float = alcovePos.x;
-                var alcovePosY: Float = alcovePos.y;
                 var eX: Float = e.getFootX();
                 var eCenterY: Float = e.getCenterY();
-                var dist: Float = Math.sqrt((eX - alcovePosX) * (eX - alcovePosX) + (eCenterY - alcovePosY) * (eCenterY - alcovePosY));
+                var dist: Float = Math.sqrt((eX - alcovePos.x) * (eX - alcovePos.x) + (eCenterY - alcovePos.y) * (eCenterY - alcovePos.y));
                 if (dist < smallestDist) {
                     smallestDist = dist;
                     closestX = alcovePos.x;

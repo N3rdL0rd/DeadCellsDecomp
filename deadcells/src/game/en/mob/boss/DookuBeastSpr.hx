@@ -37,10 +37,8 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
             this.anim.state.setAnimationByName(0, "idle", true);
         }
         this.anim.set_visible(true);
-        var anim2: spine.SpineAnimation = this.anim;
-        anim2.x = rx;
-        var anim3: spine.SpineAnimation = this.anim;
-        anim3.y = ry;
+        this.anim.x = rx;
+        this.anim.y = ry;
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: this.baseColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.25, animationScale: new h3d.Vector(1.0 / glowAnimationMask.width, 1.0 / glowAnimationMask.height) }];
         this.glowShader = new GlowKey(colorsData);
@@ -83,8 +81,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         this.targetOuterColor = this.baseColor;
         this.colorLerpSpeed = 3.0;
         this.glowPower = 1.0;
-        var dookuCd: tool.Cooldown = this.dooku.cd;
-        dookuCd.setF("lerpingGlowColor", 3.0 * this.dooku.cd.baseFps, false);
+        this.dooku.cd.setF("lerpingGlowColor", 3.0 * this.dooku.cd.baseFps, false);
     }
 
     public function lerpGlowColorTo(innerColor: Int, outerColor: Int, lerpSpeed: Float = 3.0, power: Float = 2.0): Void {
@@ -92,8 +89,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         this.targetOuterColor = outerColor;
         this.colorLerpSpeed = lerpSpeed;
         this.glowPower = power;
-        var dookuCd: tool.Cooldown = this.dooku.cd;
-        dookuCd.setF("lerpingGlowColor", 3.0 * this.dooku.cd.baseFps, false);
+        this.dooku.cd.setF("lerpingGlowColor", 3.0 * this.dooku.cd.baseFps, false);
     }
 
     public function getSpecificBone(name: String): spine.Bone {

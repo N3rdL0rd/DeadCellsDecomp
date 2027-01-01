@@ -127,8 +127,7 @@ class User implements hxbit.Serializable {
                 uniqueLocalAchievement.push(achievement);
             }
         }
-        var localAchievementsLength: Int = this.localAchievements.length;
-        if (localAchievementsLength != uniqueLocalAchievement.length) {
+        if (this.localAchievements.length != uniqueLocalAchievement.length) {
             this.localAchievements = uniqueLocalAchievement.copy();
         }
         if (this.userStats != null && this.userStats.bossRushData == null) {

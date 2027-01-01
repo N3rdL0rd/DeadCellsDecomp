@@ -261,16 +261,12 @@ class LootGen {
     public function canPlaceHiddenWallBlock(pf: Platform, dir: Int): Bool {
         var hasColl: Bool;
         if (dir == -1) {
-            var pfLMap: LevelMap = pf.lMap;
             var prevLeft: Int = pf.left - 1;
-            var pfWalkY: Int = pf.walkY;
-            hasColl = (pfLMap.hasColl(prevLeft, pfWalkY));
+            hasColl = (pf.lMap.hasColl(prevLeft, pf.walkY));
             hasColl = !hasColl;
         } else {
-            var pfLMap2: LevelMap = pf.lMap;
             var cx: Int = pf.left + pf.wid - 1 + 1;
-            var pfWalkY2: Int = pf.walkY;
-            hasColl = (pfLMap2.hasColl(cx, pfWalkY2));
+            hasColl = (pf.lMap.hasColl(cx, pf.walkY));
             hasColl = !hasColl;
         }
         if (hasColl) {
@@ -285,8 +281,7 @@ class LootGen {
             var hasSpot: ((Int, Int) -> Bool) = (spot, cy) -> {
                 var high: Int;
                 var cellIdx: Int = cx + cy * map.wid;
-                var fastSpots = map.fastSpots;
-                if (cellIdx >= fastSpots.length) {
+                if (cellIdx >= map.fastSpots.length) {
                     return false;
                 }
                 var fastSpot: SpotFlags = map.fastSpots[cellIdx];
@@ -626,9 +621,8 @@ class LootGen {
         var gameplayFlag: Null<Int> = null;
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
-        var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-        var hasFlag: Bool = n2 != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : lootFlag != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
-            || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
+        var hasFlag: Bool = n2 != null ? this.lInfos.flagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : lootFlag != null ? this.lInfos.flagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? this.lInfos.flagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? this.lInfos.flagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
+            || this.lInfos.flagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
         if (hasFlag) {
             return concat;
         }
@@ -663,9 +657,8 @@ class LootGen {
             var noFlag: Bool;
             if (this.lInfos.group != Data.Level_group.Scoring) {
                 var n: Null<Int> = 3;
-                var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-                var hasFlag: Bool = null != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                    || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+                var hasFlag: Bool = null != null ? this.lInfos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? this.lInfos.flagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? this.lInfos.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lInfos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                    || this.lInfos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 noFlag = !hasFlag;
             } else {
                 noFlag = false;
@@ -1237,8 +1230,7 @@ class LootGen {
                             this.pushBlueprintInLists(mobEntry, blueprint.itemId.toString());
                         }
                     }
-                    var chance2: Float = blueprint.rarity.chance;
-                    if (chance2 >= 1.0) {
+                    if (blueprint.rarity.chance >= 1.0) {
                         if (!hasAlways) {
                             bpRandList.clear();
                         }
@@ -2847,8 +2839,7 @@ class LootGen {
         var item: tool.InventItem;
         var cellIdx: Float;
         var prevItemCount: Float;
-        var roomRTemplate: String = room.rTemplate;
-        switch (roomRTemplate) {
+        switch (room.rTemplate) {
             case "TumulusSalleTresor":
                 this.fillRoomLootsWithTreasureChestContent(room, null);
             case "TumulusSalleTresorLoot":
@@ -3696,8 +3687,7 @@ class LootGen {
         var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.LootGen.LAST_LOG;
         var item: h2d.Tile;
         if (i != null) {
-            var iKind5: tool.InventItemKind = i.kind;
-            switch (iKind5) {
+            switch (i.kind) {
                 case Weapon(id):
                     item = Assets.getItem(id);
                 case Active(id):
@@ -4344,8 +4334,7 @@ class LootGen {
             if (i == null) {
                 break;
             }
-            var iKind: tool.InventItemKind = i.kind;
-            switch (iKind) {
+            switch (i.kind) {
                 case PreciousLoot(_):
                     v = Const.prettifyPrice(cast(i.getItemData().props.power, Float));
                 default:
@@ -4375,9 +4364,8 @@ class LootGen {
         }
         var gems: Array<tool.InventItem> = inventItems;
         for (i in gems) {
-            var iKind: tool.InventItemKind = i.kind;
             var prettifyPrice4: Int;
-            switch (iKind) {
+            switch (i.kind) {
                 case PreciousLoot(_):
                     prettifyPrice4 = Const.prettifyPrice(cast(i.getItemData().props.power, Float));
                 default:
@@ -4702,11 +4690,10 @@ class LootGen {
     public function generateMoneyDoor(): Float {
         var moneyDoorCosts: Float = 0.0;
         for (room in this.rooms) {
-            var roomRType: String = room.rType;
             var kindId: String;
             var compensate: Float;
             var i: tool.InventItem;
-            switch (roomRType) {
+            switch (room.rType) {
                 case "BuyableCellBonus":
                     moneyDoorCosts += this.initMoneyDoor(room, null, Std.int(cast Const.value0("CellBonusDoor")), Std.int(cast Const.value0("CellBonusDoorCurse")), null);
                 case "BuyableTreasure":
@@ -4760,8 +4747,7 @@ class LootGen {
                 case "ImmortalityShrine":
                     moneyDoorCosts += this.initMoneyDoor(room, null, Std.int(cast Const.value0("YoloDoor")), Std.int(cast Const.value1("YoloDoor")), null);
             }
-            var roomRTemplate: String = room.rTemplate;
-            switch (roomRTemplate) {
+            switch (room.rTemplate) {
                 case "BankMoneyDoor_Floor4":
                     var value2: Float = Std.int(cast Const.value0("U28_BankGoldDoor")) + (cast(100,Int):Float) * (this.lootLevel - 1);
                     var rounded:Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));                moneyDoorCosts += this.initMoneyDoor(room, null, rounded, Std.int(cast Const.value0("U28_BankGoldDoorCurse")), null);
@@ -4778,8 +4764,7 @@ class LootGen {
                         if (i != null) {
                             if (i._itemData == null) {
                                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var iKind: tool.InventItemKind = i.kind;
-                                switch (iKind) {
+                                switch (i.kind) {
                                     case Weapon(id):
                                         kindId = id;
                                     case Active(id):

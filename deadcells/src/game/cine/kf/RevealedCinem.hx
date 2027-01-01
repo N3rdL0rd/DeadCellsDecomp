@@ -54,8 +54,7 @@ class RevealedCinem extends KeyframesCinematic {
             this.risingRocksFar();
             this.delayer.addS(null, function() {
         var cdInst: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("stopRocks", 0.2 * this.cd.baseFps, true, null);
+        this.cd.setF("stopRocks", 0.2 * this.cd.baseFps, true, null);
         this.shake = 0.0;
     }, 3.55);
         }

@@ -251,11 +251,9 @@ class LegendaryAltar extends en.Interactive {
         } else {
             return true;
         }
-        var cx3: Int = this.cx;
-        var cy3: Int = this.cy;
         var collision: Int;
-        if (cx3 >= 0 && cx3 < levelMap17.wid && cy3 >= 0 && cy3 < levelMap17.hei) {
-            collision = levelMap17.collisions[cx3 + cy3 * levelMap17.wid];
+        if (this.cx >= 0 && this.cx < levelMap17.wid && this.cy >= 0 && this.cy < levelMap17.hei) {
+            collision = levelMap17.collisions[this.cx + this.cy * levelMap17.wid];
         } else {
             return true;
         }
@@ -338,9 +336,7 @@ class LegendaryAltar extends en.Interactive {
                 cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = is.getLevelMap();
-                var isCx: Int = is.cx;
-                var isCy: Int = is.cy;
-                var cellToRoom2: Int = (isCx >= 0 && isCx < levelMap2.wid && isCy >= 0 && isCy < levelMap2.hei ? levelMap2.cellToRoom[isCx + isCy * levelMap2.wid] : -1);
+                var cellToRoom2: Int = (is.cx >= 0 && is.cx < levelMap2.wid && is.cy >= 0 && is.cy < levelMap2.hei ? levelMap2.cellToRoom[is.cx + is.cy * levelMap2.wid] : -1);
                 cellToRoom = cellToRoom2;
             }
             if (cellToRoom2 == cellToRoom) {

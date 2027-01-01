@@ -196,14 +196,10 @@ class Buer extends en.Mob {
         if (this.backFx == null) {
             return;
         }
-        var backFx2: HSprite = this.backFx;
-        backFx2.x = this.spr.x;
-        var backFx3: HSprite = this.backFx;
-        backFx3.y = this.spr.y;
-        var backFx4: HSprite = this.backFx;
-        backFx4.scaleX = this.spr.scaleX;
-        var backFx5: HSprite = this.backFx;
-        backFx5.scaleY = this.spr.scaleY;
+        this.backFx.x = this.spr.x;
+        this.backFx.y = this.spr.y;
+        this.backFx.scaleX = this.spr.scaleX;
+        this.backFx.scaleY = this.spr.scaleY;
         this.backFx.set_visible(this.spr.visible);
     }
 

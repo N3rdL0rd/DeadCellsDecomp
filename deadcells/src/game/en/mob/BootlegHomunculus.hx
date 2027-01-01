@@ -171,7 +171,6 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         var onReattach: (Void -> Void);
         this.recallHead.playReleaseSfx(null, null);
         this.homunculus.comeBack();
-        var arg0Homunculus: en.mob.WeakHomunculusHead = this.homunculus;
         var fn: (Void -> Float) = function(): Float {
         this.homunculusOut = false;
         this.homunculus.onHead = true;
@@ -179,7 +178,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         return 0.5;
         };
         onReattach = fn;
-        arg0Homunculus.onReattach = onReattach;
+        this.homunculus.onReattach = onReattach;
     };
     }
 
@@ -199,8 +198,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         if (!this.homunculusOut) {
             this.homunculus.setPosPixel(super.get_headX(), super.get_headY());
             this.homunculus.bodyScale = 0.5;
-            var homunculus: en.mob.WeakHomunculusHead = this.homunculus;
-            homunculus.dir = this.dir;
+            this.homunculus.dir = this.dir;
             this.homunculus.rotation = Math.cos(pr.Game.ME.ftime * 0.09);
         }
     }

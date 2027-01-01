@@ -152,30 +152,22 @@ class HeroMainSkill implements hxbit.Serializable {
         if (!this.isActive()) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("active");
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("mainSkillLock");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("cooldown", this.cooldown * this.cd.baseFps, false);
+        this.cd.unset("active");
+        this.hero.cd.unset("mainSkillLock");
+        this.cd.setF("cooldown", this.cooldown * this.cd.baseFps, false);
         this.onCancel();
     }
 
     public function start(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("active", this.duration * this.cd.baseFps, false);
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.setF("mainSkillLock", this.duration * this.hero.cd.baseFps, false);
+        this.cd.setF("active", this.duration * this.cd.baseFps, false);
+        this.hero.cd.setF("mainSkillLock", this.duration * this.hero.cd.baseFps, false);
         this.onStart();
     }
 
     public function end(): Void {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("mainSkillLock");
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("active");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("cooldown", this.cooldown * this.cd.baseFps, false);
+        this.hero.cd.unset("mainSkillLock");
+        this.cd.unset("active");
+        this.cd.setF("cooldown", this.cooldown * this.cd.baseFps, false);
         this.onEnd();
     }
 

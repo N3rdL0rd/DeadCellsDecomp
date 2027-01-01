@@ -24,8 +24,7 @@ class BatVolley extends Power {
         }
         super.setDurationS(d + cast(itemData.props.duration, Float));
         (cast this.owner : en.Hero).lockControlsS(d + 0.05);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("casting", 14.0, false);
+        this.cd.setF("casting", 14.0, false);
         var p: HSprite = this.owner._level.fx.playWeaponFx(o, "fxBatVolley", spd, null, null, null);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_BatFlock, null, null, null);
     }

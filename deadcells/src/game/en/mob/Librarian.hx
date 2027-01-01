@@ -489,9 +489,7 @@ class Librarian extends en.Mob {
         var noColl: Bool;
         if (tr0_var361_2) {
             levelMap14 = this.getLevelMap();
-            var eCx2: Int = e.cx;
-            var eCy2: Int = e.cy;
-            noColl = !(levelMap14.hasColl(eCx2, eCy2));
+            noColl = !(levelMap14.hasColl(e.cx, e.cy));
         } else {
             noColl = false;
         }

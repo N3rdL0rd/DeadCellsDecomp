@@ -153,13 +153,10 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
     }
 
     public function onEndJump(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("jumping");
+        this.cd.unset("jumping");
         this.hero.tempFrict = -1.0;
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("dirLocked");
-        var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2.unset("moveLock");
+        this.hero.cd.unset("dirLocked");
+        this.hero.cd.unset("moveLock");
         if (this.hero.spr != null) {
             var flag: Bool = this.hero.isOnGround();
             var flag2: Bool;
@@ -171,8 +168,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
             }
             if (flag2) {
                 this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
-                var heroCd3: tool.Cooldown = this.hero.cd;
-                heroCd3.setF("moveLock", 0.2 * this.hero.cd.baseFps, false);
+                this.hero.cd.setF("moveLock", 0.2 * this.hero.cd.baseFps, false);
             }
         }
     }

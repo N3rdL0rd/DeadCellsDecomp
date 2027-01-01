@@ -65,8 +65,7 @@ class AnchorGuy extends en.Mob {
         this.chain = new tool.Chain(null, null, (null : Null<h3d.mat.Texture>));
         this.chain.canCollide = true;
         var chain: tool.Chain = this.chain;
-        var level2: pr.Level = this._level;
-        chain.init(level2, this.infos.props.chainSegmentCount, this, null);
+        chain.init(this._level, this.infos.props.chainSegmentCount, this, null);
         this.chain.getEndX = () -> this.get_anchorPointX();
         this.chain.getEndY = () -> this.get_anchorPointY();
         this.chain.getStartX = () -> this.get_headX();
@@ -197,8 +196,7 @@ class AnchorGuy extends en.Mob {
                 var anchor: en.bu.Anchor = new en.bu.Anchor(this, a, propsSpeed, anchorTargetCX2, anchorTargetCY2, glowInnerColor, cast(this._infos.glowOuterColor, Int), inf.sfxHit);
                 anchor.init();
                 this.anchorBullet = anchor;
-                var anchorBullet: en.bu.Anchor = this.anchorBullet;
-                anchorBullet.createBulletLight(16758801, 2.0);
+                this.anchorBullet.createBulletLight(16758801, 2.0);
                 this.anchorBullet.maxDist = cast(inf.props.distance, Float) * 24.0;
                 if (this._infos == null) {
                     var mobData = Data.mob.byId.get(this.type);
@@ -343,9 +341,7 @@ class AnchorGuy extends en.Mob {
                     cellToRoom = -1;
                 } else {
                     var levelMap5: LevelMap = e.getLevelMap();
-                    var eCx: Int = e.cx;
-                    var eCy: Int = e.cy;
-                    var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap5.wid && eCy >= 0 && eCy < levelMap5.hei ? levelMap5.cellToRoom[eCx + eCy * levelMap5.wid] : -1);
+                    var cellToRoom2: Int = (e.cx >= 0 && e.cx < levelMap5.wid && e.cy >= 0 && e.cy < levelMap5.hei ? levelMap5.cellToRoom[e.cx + e.cy * levelMap5.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
                 flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());
@@ -445,8 +441,7 @@ class AnchorGuy extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
+        this.cd.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }
 
     public override function onOutOfGameChange(): Void {
@@ -467,22 +462,19 @@ class AnchorGuy extends en.Mob {
             if (this.chain.mode == tool.ChainMode.InverseKinematic) {
                 if (this.anchorBullet != null && this.tenseChainLength < chainLength) {
                     this.chain.setMode(tool.ChainMode.ForwardKinematic);
-                    var cd2: tool.Cooldown = this.cd;
-                    cd2.setF("draggedByAnchor", 5.0 * this.cd.baseFps, false);
+                    this.cd.setF("draggedByAnchor", 5.0 * this.cd.baseFps, false);
                 }
             } else {
                 if (chainLength < this.tenseChainLength * 0.8) {
                     this.chain.setMode(tool.ChainMode.InverseKinematic);
                     if (this.spr != null) {
-                        var spr2: HSprite = this.spr;
-                        spr2.rotation = 0.0;
+                        this.spr.rotation = 0.0;
                     }
                 } else {
                     if (!this.cd.has("draggedByAnchor")) {
                         this.chain.setMode(tool.ChainMode.InverseKinematic);
                         if (this.spr != null) {
-                            var spr3: HSprite = this.spr;
-                            spr3.rotation = 0.0;
+                            this.spr.rotation = 0.0;
                         }
                         if (this.anchorAmmo != null) {
                             this.anchorAmmo.destroy();
@@ -530,18 +522,15 @@ class AnchorGuy extends en.Mob {
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx2, cy2)) {
             if (!this.cd.has("inWall")) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("inWall", 99999.0 * this.cd.baseFps, false);
-                var cd3: tool.Cooldown = this.cd;
-                cd3.setF("inWallTolerance", this.cd.baseFps, false);
+                this.cd.setF("inWall", 99999.0 * this.cd.baseFps, false);
+                this.cd.setF("inWallTolerance", this.cd.baseFps, false);
             }
             if (!this.cd.has("inWallTolerance")) {
                 super.kill();
             }
         } else {
             if (this.cd.has("inWall")) {
-                var cd4: tool.Cooldown = this.cd;
-                cd4.unset("inWall");
+                this.cd.unset("inWall");
             }
         }
     }

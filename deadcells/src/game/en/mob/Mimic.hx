@@ -731,14 +731,12 @@ class Mimic extends en.Mob {
             var aTarget: Entity = this.aTarget;
             if (aTarget._level != null && aTarget.getLevelMap() != null) {
                 var levelMap3: LevelMap = aTarget.getLevelMap();
-                var cx3: Int = aTarget.cx;
                 var belowATargetCy: Int = aTarget.cy + 1;
-                if (!(levelMap3.hasColl(cx3, belowATargetCy) && aTarget.yr >= aTarget.getLevelMap().getGroundYr(aTarget.cx, aTarget.cy, aTarget.xr, aTarget.yr) && aTarget.dy == 0.0)) {
+                if (!(levelMap3.hasColl(aTarget.cx, belowATargetCy) && aTarget.yr >= aTarget.getLevelMap().getGroundYr(aTarget.cx, aTarget.cy, aTarget.xr, aTarget.yr) && aTarget.dy == 0.0)) {
                     if (!aTarget.ignoreSlopes && Math.abs(aTarget.dy) < 0.1) {
                         var levelMap4: LevelMap = aTarget.getLevelMap();
-                        var cx4: Int = aTarget.cx;
                         var cy2: Int = aTarget.cy;
-                        flag2 = cx4 >= 0 && cx4 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei && levelMap4.collisions[cx4 + cy2 * levelMap4.wid] & 512 != 0;
+                        flag2 = aTarget.cx >= 0 && aTarget.cx < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei && levelMap4.collisions[aTarget.cx + cy2 * levelMap4.wid] & 512 != 0;
                     } else {
                         flag2 = false;
                     }

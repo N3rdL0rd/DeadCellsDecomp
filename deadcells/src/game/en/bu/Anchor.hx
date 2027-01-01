@@ -308,8 +308,7 @@ class Anchor extends en.Bullet {
         if (this.destroyed || this.cd.has("blockDone")) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("blockDone", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("blockDone", 99999.0 * this.cd.baseFps, false);
         super.playBlockSound();
         this.hasBeenBlocked = true;
     }

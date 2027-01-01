@@ -79,23 +79,19 @@ class Distillery extends level.LevelStruct {
         super.addRooms("Combat", null, 11, 1, this.hub.uid, this.branches, null);
         super.addRooms("Combat", null, 12, 1, this.hub.uid, this.branches, null);
         var branchesCopy: Array<String> = cast this.branches.copy();
-        var branchesLength: Int = this.branches.length;
-        if (branchesLength == 0) {
+        if (this.branches.length == 0) {
             this.branches = branchesCopy.copy();
         }
         super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);
-        var branchesLength2: Int = this.branches.length;
-        if (branchesLength2 == 0) {
+        if (this.branches.length == 0) {
             this.branches = branchesCopy.copy();
         }
         super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);
-        var branchesLength3: Int = this.branches.length;
-        if (branchesLength3 == 0) {
+        if (this.branches.length == 0) {
             this.branches = branchesCopy.copy();
         }
         super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);
-        var branchesLength4: Int = this.branches.length;
-        if (branchesLength4 == 0) {
+        if (this.branches.length == 0) {
             this.branches = branchesCopy.copy();
         }
         super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);

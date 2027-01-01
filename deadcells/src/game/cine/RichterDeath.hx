@@ -118,9 +118,8 @@ class RichterDeath extends HeroDeathBase {
         if (mask != null && mask.parent != null) {
             mask.parent.removeChild(mask);
         }
-        var titleMask: h2d.Bitmap = this.titleMask;
-        if (titleMask != null && titleMask.parent != null) {
-            titleMask.parent.removeChild(titleMask);
+        if (this.titleMask != null && this.titleMask.parent != null) {
+            this.titleMask.parent.removeChild(this.titleMask);
         }
         var wrapper: h2d.Object = this.wrapper;
         if (wrapper != null && wrapper.parent != null) {

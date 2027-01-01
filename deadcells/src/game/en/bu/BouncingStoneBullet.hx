@@ -376,8 +376,7 @@ class BouncingStoneBullet extends en.Bullet {
     public function checkTouchParent(): Void {
         var flag: Bool;
         if (this.parent != null) {
-            var parent3: Entity = this.parent;
-            flag = !(parent3.life > 0 && !parent3.destroyed);
+            flag = !(this.parent.life > 0 && !this.parent.destroyed);
         } else {
             flag = true;
         }
@@ -401,10 +400,8 @@ class BouncingStoneBullet extends en.Bullet {
         }
         FlashLight.create(this._level, this.getFootX(), this.getCenterY(), this.mainColor, 96.0, this.hitLightIntensity, null, null);
         this.accelerate(3);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("preventCatch", 99999.0 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("heroTouch", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("preventCatch", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("heroTouch", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

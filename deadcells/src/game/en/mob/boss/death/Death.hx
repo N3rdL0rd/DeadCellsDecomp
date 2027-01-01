@@ -774,8 +774,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function lockAiAdaptedS(sec: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setS("ai", this.adaptLockDuration(sec), true);
+        this.cd.setS("ai", this.adaptLockDuration(sec), true);
     }
 
     public function scythePreshotFx_loop(duration: Float, preshotFxOffsetX: Int, preshotFxOffsetY: Int, mobAttack: tool.skill.OldMobSkill): Void {
@@ -861,8 +860,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.resetMove();
         if (this.phases[this.bossLevel] == 0) {
-            var cd0: tool.Cooldown = this.cd;
-            cd0.setS("waitMove", (1.0 + Math.random() * 2.0), false);
+            this.cd.setS("waitMove", (1.0 + Math.random() * 2.0), false);
             return;
         }
         if (this.cd.has("scytheCombo")) {
@@ -893,8 +891,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function setReady(): Void {
         super.setReady();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("sicklesWait", this.cd.baseFps, false);
+        this.cd.setF("sicklesWait", this.cd.baseFps, false);
         this.initMove();
     }
 
@@ -1086,8 +1083,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.scream(super.get_headX() + 20 * this.dir, super.get_headY() + 35.0, this.dir, 1.2, 8);
         this.spr.get_anim().play("scream", null, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.purpleDLC_Death_interphaseScream, null, null, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("screaming", 2.0 * this.cd.baseFps, false);
+        this.cd.setF("screaming", 2.0 * this.cd.baseFps, false);
         this.setAffectS(28, 2.0);
         this.destroySickles();
     }
@@ -1105,19 +1101,16 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.moveDest = new tool.FPoint(this.scythe.getFootX(), this.scythe.getCenterY());
                 this.moveSpeed = 7.0;
                 this.moveMode = en.mob.boss.death.DeathMoveMode.Constant;
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("dashingToScythe", 99999.0 * this.cd.baseFps, false);
+                this.cd.setF("dashingToScythe", 99999.0 * this.cd.baseFps, false);
             case "shootingSouls":
                 if (this.currentAction != en.mob.boss.death.DeathAction.ScytheThrow && this.currentAction != en.mob.boss.death.DeathAction.ScytheCombo) {
                     this.lockAiAdaptedS(0.6);
                 } else {
-                    var cd3: tool.Cooldown = this.cd;
-                    cd3.setF("goToScythe", 0.5 * this.cd.baseFps, false);
+                    this.cd.setF("goToScythe", 0.5 * this.cd.baseFps, false);
                     this.lockAiS(0.6);
                 }
                 this.currentAction = en.mob.boss.death.DeathAction.None;
-                var cd4: tool.Cooldown = this.cd;
-                cd4.setF("waitMove", 0.3 * this.cd.baseFps, false);
+                this.cd.setF("waitMove", 0.3 * this.cd.baseFps, false);
                 this.shotSouls = 0;
                 this.resetAffectResist();
         }
@@ -1147,10 +1140,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.scythe.destroy();
             this.scythe = null;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("goToScythe");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("dashingToScythe");
+        this.cd.unset("goToScythe");
+        this.cd.unset("dashingToScythe");
         if (this.scytheComboFx != null) {
             this.scytheComboFx.kill();
             this.scytheComboFx = null;
@@ -1376,15 +1367,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
         if (e == this.scythe && this.cd.has("dashingToScythe")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("dashingToScythe");
+            this.cd.unset("dashingToScythe");
             this.scythe.destroy();
             this.scythe = null;
             this.resetMove();
             this.currentAction = en.mob.boss.death.DeathAction.None;
             this.lockAiAdaptedS(1.5 + Math.random());
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("waitMove", 0.3 * this.cd.baseFps, false);
+            this.cd.setF("waitMove", 0.3 * this.cd.baseFps, false);
         }
     }
 
@@ -1759,35 +1748,27 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function summonUltiChains(): Void {
         var ultiChains2: Array<DeathChain> = cast this.ultiChains;
-        var level2: pr.Level = this._level;
         var x: Float = (this.arenaRight.cx + 15) * 24;
         var belowArenaRightCyPx: Int = (this.arenaRight.cy + 1) * 24;
-        var game2: pr.Game = this._level.game;
-        var deathChain: DeathChain = new DeathChain(level2, x, belowArenaRightCyPx, this, game2.hero, null);
+        var deathChain: DeathChain = new DeathChain(this._level, x, belowArenaRightCyPx, this, this._level.game.hero, null);
         deathChain.init();
         ultiChains2.push(deathChain);
         var ultiChains3: Array<DeathChain> = cast this.ultiChains;
-        var level3: pr.Level = this._level;
         var x2: Float = (this.arenaLeft.cx - 16) * 24;
         var belowArenaRightCyPx2: Int = (this.arenaRight.cy + 1) * 24;
-        var game3: pr.Game = this._level.game;
-        var deathChain2: DeathChain = new DeathChain(level3, x2, belowArenaRightCyPx2, this, game3.hero, null);
+        var deathChain2: DeathChain = new DeathChain(this._level, x2, belowArenaRightCyPx2, this, this._level.game.hero, null);
         deathChain2.init();
         ultiChains3.push(deathChain2);
         var ultiChains4: Array<DeathChain> = cast this.ultiChains;
-        var level4: pr.Level = this._level;
         var x3: Float = (this.arenaRight.cx + 15) * 24;
         var y: Int = (this.arenaRight.cy - 18) * 24;
-        var game4: pr.Game = this._level.game;
-        var deathChain3: DeathChain = new DeathChain(level4, x3, y, this, game4.hero, null);
+        var deathChain3: DeathChain = new DeathChain(this._level, x3, y, this, this._level.game.hero, null);
         deathChain3.init();
         ultiChains4.push(deathChain3);
         var ultiChains5: Array<DeathChain> = cast this.ultiChains;
-        var level5: pr.Level = this._level;
         var x4: Float = (this.arenaLeft.cx - 16) * 24;
         var y2: Int = (this.arenaRight.cy - 18) * 24;
-        var game5: pr.Game = this._level.game;
-        var deathChain4: DeathChain = new DeathChain(level5, x4, y2, this, game5.hero, null);
+        var deathChain4: DeathChain = new DeathChain(this._level, x4, y2, this, this._level.game.hero, null);
         deathChain4.init();
         ultiChains5.push(deathChain4);
     }
@@ -1951,8 +1932,7 @@ class SoulOrb extends Entity {
         this.parent = death;
         this.angOffset = offset;
         super.disableAllPhysics(true);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("initPos", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("initPos", 99999.0 * this.cd.baseFps, false);
     }
 
     public function get_parentDeath(): en.mob.boss.death.Death {

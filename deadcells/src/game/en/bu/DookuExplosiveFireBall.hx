@@ -20,8 +20,7 @@ class DookuExplosiveFireBall extends en.Bullet {
         this.scaleM = scaleMultiplier;
         this.radius = 6.0;
         this.explosionRadius = 2.9;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("explode", delay * this.cd.baseFps, false);
+        this.cd.setF("explode", delay * this.cd.baseFps, false);
     }
 
     public override function init(): Void {

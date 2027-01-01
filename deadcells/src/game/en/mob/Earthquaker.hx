@@ -506,19 +506,16 @@ class Earthquaker extends en.Mob {
             b.initOrigin(x2, levelMap.getCeilY(x, this.fallCy, null, null) * 24);
             var fx2: Fx = this._level.fx;
             var bCx: Int = b.cx;
-            var bCx2: Float = b.cx;
             var bXr: Float = b.xr;
-            var value2: Float = bCx2 + b.xr;
+            var value2: Float = b.cx + b.xr;
             var bCy: Int = b.cy;
-            var bCy2: Float = b.cy;
             var bYr: Float = b.yr;
-            var value3: Float = (bCy2 + b.yr) * 24.0;
+            var value3: Float = (b.cy + b.yr) * 24.0;
             var bHei: Float = b.hei;
             var y: Float = value3 - b.hei * 0.5;
             var bCy3: Int = b.cy;
-            var bCy4: Float = b.cy;
             var bYr2: Float = b.yr;
-            var value5: Float = bCy4 + b.yr;
+            var value5: Float = b.cy + b.yr;
             var bHei2: Float = b.hei;
             fx2.wallFragmentExplosion(value2 * 24.0, y, value5 * 24.0 - b.hei * 0.5 - 15.0, b.color);
         }

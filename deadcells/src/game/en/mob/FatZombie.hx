@@ -405,8 +405,7 @@ class FatZombie extends en.Mob {
     public override function onReload(): Void {
         super.onReload();
         if (this.jumping) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("jumping");
+            this.cd.unset("jumping");
             var cx2: Int = this.cx;
             var levelMap: LevelMap = this.getLevelMap();
             super.setPosCase(cx2, levelMap.getGroundY(this.cx, this.cy), null, null);

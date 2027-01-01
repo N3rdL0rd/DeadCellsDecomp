@@ -267,8 +267,7 @@ var n3: Bool;
     }
 
     public override function playBlockSound(): Void {
-        var lAudio: LevelAudio = this._level.lAudio;
-        lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_fire, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
     }
 
     public override function postUpdate(): Void {

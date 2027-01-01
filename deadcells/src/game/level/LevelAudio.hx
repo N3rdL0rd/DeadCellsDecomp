@@ -50,11 +50,9 @@ class LevelAudio extends Process {
         var space: hxd.snd.effect.Spatialization = new hxd.snd.effect.Spatialization();
         space.position.z = this.spParams.zPosition;
         space.referenceDistance = this.spParams.refDistance;
-        var spParamsMaxDistance: Float = this.spParams.maxDistance;
-        space.maxDistance = spParamsMaxDistance;
+        space.maxDistance = this.spParams.maxDistance;
         space.rollOffFactor = this.spParams.rollOffFactor;
-        var spParamsFadeDistance: Float = this.spParams.fadeDistance;
-        space.fadeDistance = spParamsFadeDistance;
+        space.fadeDistance = this.spParams.fadeDistance;
         return space;
     }
 
@@ -447,16 +445,12 @@ class Zone implements ISpatializerManager {
     }
 
     public function update(listener: h3d.Vector): Void {
-        var listenerX: Float = listener.x;
         var cxMin: Float = this.cxMin;
         var cxMax: Float = this.cxMax;
-        var spacePosition: h3d.Vector = this.space.position;
-        spacePosition.x = listenerX < cxMin ? cxMin : (cxMax < listenerX ? cxMax : listenerX);
-        var listenerY: Float = listener.y;
+        this.space.position.x = listener.x < cxMin ? cxMin : (cxMax < listener.x ? cxMax : listener.x);
         var cyMin: Float = this.cyMin;
         var cyMax: Float = this.cyMax;
-        var spacePosition2: h3d.Vector = this.space.position;
-        spacePosition2.y = listenerY < cyMin ? cyMin : (cyMax < listenerY ? cyMax : listenerY);
+        this.space.position.y = listener.y < cyMin ? cyMin : (cyMax < listener.y ? cyMax : listener.y);
     }
 }
 

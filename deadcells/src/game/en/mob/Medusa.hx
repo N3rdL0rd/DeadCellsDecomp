@@ -126,8 +126,7 @@ class Medusa extends en.mob.Boss {
         super.init();
         this.onDirChange = (_arg) -> this.changeDirAnim();
         if (!super.isReady()) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("headSnakesCooldown", 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("headSnakesCooldown", 99999.0 * this.cd.baseFps, false);
         }
         if (this.isPlayingDeathAnim) {
             this.kill();
@@ -136,8 +135,7 @@ class Medusa extends en.mob.Boss {
 
     public override function setReady(): Void {
         super.setReady();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("headSnakesCooldown");
+        this.cd.unset("headSnakesCooldown");
     }
 
     public function changeDirAnim(): Void {
@@ -340,8 +338,7 @@ class Medusa extends en.mob.Boss {
         atk.dynOnExecute = (r) -> {
         this._level.lDisp.tgSmoke.alpha = 1.0;
         FlashLight.create(this._level, this.get_headX(), this.get_headY(), 16714250, 240.0, 5.0, 0.5, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("medusaLook", cast(inf.props.duration2, Float) * this.cd.baseFps, false);
+        this.cd.setF("medusaLook", cast(inf.props.duration2, Float) * this.cd.baseFps, false);
         this.sightCone.alpha = 4.0;
         this.lookDarkness.alpha = 0.5;
         return;
@@ -371,8 +368,7 @@ class Medusa extends en.mob.Boss {
         this.frenzyFollowUpAnimId = 0;
         this.frenzyMissed = 0;
         var gameHero: en.Hero = this._level.game.hero;
-        var this3: en.mob.Medusa = this;
-        this3.frenzyDirToHero = gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1);
+        this.frenzyDirToHero = gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1);
         atk4.playChargeSfx(null, null);
         var play: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
         var value4: Float = inf4.charge - inf4.hitFrame / 60.0;
@@ -447,15 +443,12 @@ class Medusa extends en.mob.Boss {
         atk2.dynOnChargeStart = () -> {
         this.lookAt(this._level.game.hero);
         var gameHero: en.Hero = this._level.game.hero;
-        var this4: en.mob.Medusa = this;
-        this4.frenzyDirToHero = gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1);
+        this.frenzyDirToHero = gameHero == null ? this.dir : (this.getFootX() > gameHero.getFootX() ? -1 : 1);
 
         this.frenzyFollowUpCurSuffix = this.frenzyFollowUpAnimSuffixes[this.frenzyFollowUpAnimId];
-        var this5: en.mob.Medusa = this;
-        this5.frenzyFollowUpAnimId++;
+        this.frenzyFollowUpAnimId++;
         var frenzyFollowUpAnimId: Int = this.frenzyFollowUpAnimId;
-        var frenzyFollowUpAnimSuffixes = this.frenzyFollowUpAnimSuffixes;
-        if (frenzyFollowUpAnimId >= frenzyFollowUpAnimSuffixes.length) {
+        if (frenzyFollowUpAnimId >= this.frenzyFollowUpAnimSuffixes.length) {
             this.frenzyFollowUpAnimId = 0;
         }
         atk2.playChargeSfx(null, null);

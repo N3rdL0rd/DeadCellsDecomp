@@ -459,11 +459,8 @@ class Console extends h2d.Console {
                 var name: String = "testCooldown" + i;
                 var me: pr.Game = pr.Game.ME;
                 var hero2: en.Hero = me.hero;
-                var me2: pr.Game = pr.Game.ME;
-                var hero3: en.Hero = me2.hero;
-                var heroCd2: tool.Cooldown = hero3.cd;
                 var baseFps: Float;
-                baseFps = heroCd2.baseFps;
+                baseFps = pr.Game.ME.hero.cd.baseFps;
                 hero2.cd.setF("testCooldown" + i, s * baseFps, false);
             }
         });

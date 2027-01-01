@@ -36,8 +36,7 @@ class GameOver extends Process {
         this.mainText.set_textColor(12070470);
         var n: Int = pr.Game.ME.hero.cells;
         if (isReal) {
-            var userUserStats: UserStats = pr.Game.ME.user.userStats;
-            userUserStats.cellsLost += n;
+            pr.Game.ME.user.userStats.cellsLost += n;
             if (n >= 100) {
                 Achievements.setAchievement(EAchievement.FEAT_DEATH_LOST_100_CELLS);
             }

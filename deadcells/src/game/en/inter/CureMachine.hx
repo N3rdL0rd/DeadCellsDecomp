@@ -148,21 +148,17 @@ class CureMachine extends en.Interactive {
         if (cellsContainer != null && cellsContainer.parent != null) {
             cellsContainer.parent.removeChild(cellsContainer);
         }
-        var potion: HSprite = this.potion;
-        if (potion != null && potion.parent != null) {
-            potion.parent.removeChild(potion);
+        if (this.potion != null && this.potion.parent != null) {
+            this.potion.parent.removeChild(this.potion);
         }
-        var smallTankFill: HSprite = this.smallTankFill;
-        if (smallTankFill != null && smallTankFill.parent != null) {
-            smallTankFill.parent.removeChild(smallTankFill);
+        if (this.smallTankFill != null && this.smallTankFill.parent != null) {
+            this.smallTankFill.parent.removeChild(this.smallTankFill);
         }
-        var frontBlue: HSprite = this.frontBlue;
-        if (frontBlue != null && frontBlue.parent != null) {
-            frontBlue.parent.removeChild(frontBlue);
+        if (this.frontBlue != null && this.frontBlue.parent != null) {
+            this.frontBlue.parent.removeChild(this.frontBlue);
         }
-        var frontSmallBlue: HSprite = this.frontSmallBlue;
-        if (frontSmallBlue != null && frontSmallBlue.parent != null) {
-            frontSmallBlue.parent.removeChild(frontSmallBlue);
+        if (this.frontSmallBlue != null && this.frontSmallBlue.parent != null) {
+            this.frontSmallBlue.parent.removeChild(this.frontSmallBlue);
         }
         var hole: HSprite = this.hole;
         if (hole != null && hole.parent != null) {

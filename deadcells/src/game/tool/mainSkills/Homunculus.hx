@@ -44,8 +44,7 @@ class Homunculus extends tool.HeroMainSkill {
                 var gameplayBit: Null<Int> = null;
                 var metaBit: Null<Int> = 0;
                 var visualBit: Null<Int> = null;
-                var infosFlagsProps: Data.Level_flagsProps = this.hero._level.map.infos.flagsProps;
-                !(genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : visualBit == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.get_mobsLeftCount() / this.hero._level.get_totalMobCount() > Const.value0("HomSkill");
+                !(genBit != null ? this.hero._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? this.hero._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? this.hero._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? this.hero._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : visualBit == null || this.hero._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.get_mobsLeftCount() / this.hero._level.get_totalMobCount() > Const.value0("HomSkill");
             }) : false)) {
                 this.hero._level.fx.refusal(this.hero.get_headX(), this.hero.get_headY(), 0.75);
                 return false;
@@ -218,7 +217,6 @@ class Homunculus extends tool.HeroMainSkill {
     }
 
     public function startCooldown(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("cooldown", cast(this.skillInfos.props.duration2, Float) * this.cd.baseFps, false);
+        this.cd.setF("cooldown", cast(this.skillInfos.props.duration2, Float) * this.cd.baseFps, false);
     }
 }

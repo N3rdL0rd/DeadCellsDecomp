@@ -93,11 +93,9 @@ class Club extends tool.Weapon {
                 this.setCritFeedback(null);
             }
         }
-        var sprGroupName: String = this.owner.spr.groupName;
-        if (sprGroupName != chainInf.animId) {
-            var sprGroupName2: String = this.owner.spr.groupName;
+        if (this.owner.spr.groupName != chainInf.animId) {
             var props = chainInf.props;
-            if (sprGroupName2 != props.altAnim) {
+            if (this.owner.spr.groupName != props.altAnim) {
                 var play: AnimManager;
                 play = this.owner.spr.get_anim().play(chainInf.animId, null, null);
                 play.play(chainInf.props.altAnim, 99999, true);

@@ -203,21 +203,17 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         var n: Int = Std.int(this.radius / 24.0);
         switch (n) {
             case 8:
-                var ball3: HSprite = this.ball;
-                                ball3.set(null, "spikeBallBloodBankMedium");
+                                this.ball.set(null, "spikeBallBloodBankMedium");
             case 12:
-                var ball4: HSprite = this.ball;
-                                ball4.set(null, "spikeBallBloodBankBig");
+                                this.ball.set(null, "spikeBallBloodBankBig");
             default:
-                var ball2: HSprite = this.ball;
-                                ball2.set(null, "spikeBallBloodBank");
+                                this.ball.set(null, "spikeBallBloodBank");
         }
     }
 
     public override function onHitHero(h: en.Hero): Void {
         super.onHitHero(h);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("hitSomething", 0.25 * this.cd.baseFps, false);
+        this.cd.setF("hitSomething", 0.25 * this.cd.baseFps, false);
         if (!this.useOnChallenge) {
             return;
         }

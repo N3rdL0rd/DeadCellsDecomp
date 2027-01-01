@@ -174,14 +174,11 @@ class EnterDookuBossRoom {
         for (alucard in this.boss._level.getEntities(en.inter.npc.AlucardNpc)) {
             alucard.destroy();
         }
-        var boss4: en.mob.Boss = this.boss;
-        var props: Data.Mob_props = boss4.infos.props;
+        var props: Data.Mob_props = this.boss.infos.props;
         if (props.combatMusic != null && Audio.ME.getOverrideMusicPosition() == 0.0) {
             var me: Audio = Audio.ME;
-            var boss2: en.mob.Boss = this.boss;
-            var loop: hxd.res.Sound = tool.MusicManager.get(boss2.infos.props.combatMusic, null);
-            var boss3: en.mob.Boss = this.boss;
-            me.overrideMusic(loop, tool.MusicManager.get(boss3.infos.props.combatMusicIntro, null), null);
+            var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
+            me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
         }
         this.boss._level.viewport.track(this.h, false);
         this.boss._level.viewport.cd.unset("turbo");
@@ -189,12 +186,9 @@ class EnterDookuBossRoom {
         this.boss.setNemesisTarget(this.h);
         this.boss.unlockAi();
         this.boss._level.viewport.tweenZoom(1.0, 500.0);
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd.setF("taunt", 5.0 * this.boss.cd.baseFps, false);
-        var bossCd2: tool.Cooldown = this.boss.cd;
-        bossCd2.unset("waitTime");
-        var boss5: en.mob.Boss = this.boss;
-        boss5.dir = 1;
+        this.boss.cd.setF("taunt", 5.0 * this.boss.cd.baseFps, false);
+        this.boss.cd.unset("waitTime");
+        this.boss.dir = 1;
         this.boss.setReady();
         cine.destroyed = true;
     }

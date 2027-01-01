@@ -614,26 +614,20 @@ class SpikedSatyr extends en.Mob {
             if (inRange) {
                 var pf2: Platform = super.get_pf();
                 if (this.dir == -1) {
-                    var lMap2: LevelMap = pf2.lMap;
                     var prevLeft: Int = pf2.left - 1;
-                    var walkY2: Int = pf2.walkY;
-                    if (!(lMap2.hasColl(prevLeft, walkY2))) {
-                        var lMap3: LevelMap = pf2.lMap;
+                    if (!(pf2.lMap.hasColl(prevLeft, pf2.walkY))) {
                         var prevLeft: Int = pf2.left - 1;
                         var belowWalkY: Int = pf2.walkY + 1;
-                        noColl = !(lMap3.hasColl(prevLeft, belowWalkY));
+                        noColl = !(pf2.lMap.hasColl(prevLeft, belowWalkY));
                     } else {
                         noColl = false;
                     }
                 } else {
-                    var lMap4: LevelMap = pf2.lMap;
                     var cx: Int = pf2.left + pf2.wid - 1 + 1;
-                    var walkY3: Int = pf2.walkY;
-                    if (!(lMap4.hasColl(cx, walkY3))) {
-                        var lMap5: LevelMap = pf2.lMap;
+                    if (!(pf2.lMap.hasColl(cx, pf2.walkY))) {
                         var cx: Int = pf2.left + pf2.wid - 1 + 1;
                         var belowWalkY: Int = pf2.walkY + 1;
-                        noColl = !(lMap5.hasColl(cx, belowWalkY));
+                        noColl = !(pf2.lMap.hasColl(cx, belowWalkY));
                     } else {
                         noColl = false;
                     }
@@ -645,8 +639,7 @@ class SpikedSatyr extends en.Mob {
                 var d: Float = 0.8;
                 this.stopRoll(true, null);
                 super.lockAiS(d);
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("crouching", d * this.cd.baseFps, false);
+                this.cd.setF("crouching", d * this.cd.baseFps, false);
             }
         }
         if (this.cd.has("rolling")) {

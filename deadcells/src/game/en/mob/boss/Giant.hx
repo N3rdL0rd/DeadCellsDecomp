@@ -191,8 +191,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var xPx: Float = this.getFootX();
         var yPx: Float = this.getFootY();
-        var moveTargetX2: Float = this.moveTargetX;
-        if (Math.sqrt((xPx - moveTargetX2) * (xPx - moveTargetX2) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < 2.0) {
+        if (Math.sqrt((xPx - this.moveTargetX) * (xPx - this.moveTargetX) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < 2.0) {
             this.moveTargetReached = true;
             if (this.moveTargetReachedSignal != null) {
                 this.onMoveTargetReached(this.moveTargetReachedSignal);
@@ -259,10 +258,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.playChargeSfx(null, null);
         };
         atk.dynOnExecute = function(value: Float): Void {
-            var cd2 = this.cd;
             var dur = cast(inf.props.duration, Float);
             dur *= this.cd.baseFps;
-            cd2.setF("laserVise", dur, false);
+            this.cd.setF("laserVise", dur, false);
             atk.playReleaseSfx(null, null);
             var e = this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_giant_laser_loop, 0.5, null, null);
             e.holdWhile(this.isLasering, true, 0.2, null);
@@ -508,8 +506,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         super.interruptSkills();
         if (this.cd != null) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("laserVise");
+            this.cd.unset("laserVise");
         }
         if (this.delayer != null) {
             this.delayer.cancelById("popAdds");
@@ -826,8 +823,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var sequenceCallback = () -> f(x, y);
             this.delayer.addS(null, sequenceCallback, 3.0 + v * 2.0);
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("stalactitePopped", 3.0 * this.cd.baseFps, false);
+        this.cd.setF("stalactitePopped", 3.0 * this.cd.baseFps, false);
         var oldSkill: OldSkill = super.getOldSkill("laserVise");
         var secToFrames: Float = oldSkill.secToFrames(10.0);
         oldSkill.coolDownF = secToFrames;
@@ -897,13 +893,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onScream(): Void {
         super.onScream();
         this._level.viewport.shakeS(3.0, 3.0, 3.0);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("screaming", 2.0 * this.cd.baseFps, false);
+        this.cd.setF("screaming", 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_shout, null, null, null);
         if (!this._level.game.hasCinematic()) {
             this._level.viewport.tweenZoom(1.1, 1500.0);
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("screamBump", 0.5 * this.cd.baseFps, false);
+            this.cd.setF("screamBump", 0.5 * this.cd.baseFps, false);
         }
     }
 

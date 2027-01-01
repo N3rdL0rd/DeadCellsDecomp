@@ -92,9 +92,8 @@ class DookuBatManager extends Entity {
     public override function destroy(): Void {
         super.destroy();
         if (this.batBatch != null) {
-            var batBatch: HSpriteBatch = this.batBatch;
-            if (batBatch != null && batBatch.parent != null) {
-                batBatch.parent.removeChild(batBatch);
+            if (this.batBatch != null && this.batBatch.parent != null) {
+                this.batBatch.parent.removeChild(this.batBatch);
             }
         }
         if (this.POOL != null) {

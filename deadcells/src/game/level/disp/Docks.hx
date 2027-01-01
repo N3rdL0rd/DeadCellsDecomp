@@ -278,8 +278,7 @@ class Docks extends BiomeDisp {
             m = m2;
             mcx = r.x + m.cx;
             mcy = r.y + m.cy;
-            var mCustomId: String = m.customId;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "wallTrSmall5", "wallTrSmallLeft5":
                     super.addTile(this.groupBackWalls, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
                 default:

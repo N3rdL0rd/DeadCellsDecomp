@@ -154,8 +154,7 @@ class BaseShield extends tool.Weapon {
         s.dynOnInterrupt = function(r:Float): Void {
             onShortPress(r);
             var permanentId: Int = this.item.permanentId;
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.unset("pressToggleShield$permanentId");
+            this.owner.cd.unset("pressToggleShield$permanentId");
         };
     }
 
@@ -188,8 +187,7 @@ class BaseShield extends tool.Weapon {
         this.owner.lastParryShield = this;
         var play: AnimManager = this.owner.spr.get_anim().play(this.parryAnimId, null, null);
         var sprLib: SpriteLib = this.owner.spr.lib;
-        var parryAnimId: String = this.parryAnimId;
-        var currentGroup: LibGroup = (parryAnimId == null ? sprLib.currentGroup : sprLib.groups.get(parryAnimId));
+        var currentGroup: LibGroup = (this.parryAnimId == null ? sprLib.currentGroup : sprLib.groups.get(this.parryAnimId));
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = currentGroup.anim.length / (parryDurationS * 30.0);
         }
@@ -207,8 +205,7 @@ class BaseShield extends tool.Weapon {
     public function onShieldEndParry(): Void {
         var chargeF2: Float = super.get_curSkill().chargeF;
         if (!(0.0 < chargeF2) && !this.parriedSomething) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("shieldLockPenalty", Const.value0("ShieldMissPenalty") * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("shieldLockPenalty", Const.value0("ShieldMissPenalty") * this.owner.cd.baseFps, false);
         }
         this.parriedSomething = false;
     }
@@ -1222,10 +1219,8 @@ class BaseShield extends tool.Weapon {
 
     public function applyStunAndBumpFromParry(a: tool.atk.AttackData): Void {
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-            var aSource: Entity = a.source;
-            aSource.dx *= 0.5;
-            var aSource2: Entity = a.source;
-            aSource2.dy *= 0.5;
+            a.source.dx *= 0.5;
+            a.source.dy *= 0.5;
             a.source.bump(this.owner.dir * 0.05, 0.0, null);
             if (!a.hasTag(22)) {
                 a.source.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float));

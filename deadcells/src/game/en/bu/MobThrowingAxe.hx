@@ -109,8 +109,7 @@ class MobThrowingAxe extends en.Bullet {
         }
         var mob: en.bu.MobThrowingAxe = this;
         mob.dir = mob.dir * -1;
-        var cd2: tool.Cooldown = mob.cd;
-        cd2.setF("wallKill", 0.25 * mob.cd.baseFps, false);
+        mob.cd.setF("wallKill", 0.25 * mob.cd.baseFps, false);
         this.comingBack = true;
     }
 
@@ -120,8 +119,7 @@ class MobThrowingAxe extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.scaleX = this.rotDir;
+        this.spr.scaleX = this.rotDir;
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
@@ -131,8 +129,7 @@ class MobThrowingAxe extends en.Bullet {
             var retina2: HSprite = this.retinas[i];
             retina2.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
         }
-        var spr3: HSprite = this.spr;
-        spr3.rotation = this.rot;
+        this.spr.rotation = this.rot;
     }
 
     public override function fixedUpdate(): Void {
@@ -140,8 +137,7 @@ class MobThrowingAxe extends en.Bullet {
         this.dx += this.dir * this.accel;
         var flag: Bool;
         if (this.parent != null) {
-            var parent2: Entity = this.parent;
-            flag = parent2.life > 0 && !parent2.destroyed;
+            flag = this.parent.life > 0 && !this.parent.destroyed;
         } else {
             flag = false;
         }

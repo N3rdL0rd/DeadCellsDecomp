@@ -73,15 +73,13 @@ class S_ZombieFly extends en.Mob {
         atk.canUse = function(): Bool {
         var flag: Bool;
         if (this.linked != null) {
-            var arg0Linked: en.mob.S_ZombieFly = this.linked;
-            flag = arg0Linked.life > 0 && !arg0Linked.destroyed;
+            flag = this.linked.life > 0 && !this.linked.destroyed;
         } else {
             flag = false;
         }
         var flag2: Bool;
         if (flag && this.parent != null) {
-            var arg0Parent: Entity = this.parent;
-            flag2 = arg0Parent.life > 0 && !arg0Parent.destroyed;
+            flag2 = this.parent.life > 0 && !this.parent.destroyed;
         } else {
             flag2 = false;
         }
@@ -90,10 +88,8 @@ class S_ZombieFly extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null).setSpeed(0.2);
         this.move.stop();
-        var this2: en.mob.S_ZombieFly = this;
-        this2.dx *= 0.1;
-        var this3: en.mob.S_ZombieFly = this;
-        this3.dy *= 0.1;
+        this.dx *= 0.1;
+        this.dy *= 0.1;
         atk.playChargeSfx(null, null);
         return;
     };
@@ -265,23 +261,20 @@ class S_ZombieFly extends en.Mob {
         }
         var flag2: Bool;
         if (this.linked != null) {
-            var linked5: en.mob.S_ZombieFly = this.linked;
-            flag2 = linked5.life > 0 && !linked5.destroyed;
+            flag2 = this.linked.life > 0 && !this.linked.destroyed;
         } else {
             flag2 = false;
         }
         var parentAlive: Bool;
         if (flag2 && this.parent != null) {
-            var parent5: Entity = this.parent;
-            parentAlive = parent5.life > 0 && !parent5.destroyed;
+            parentAlive = this.parent.life > 0 && !this.parent.destroyed;
         } else {
             parentAlive = false;
         }
         if (!parentAlive || this.cd.has("warmUp")) {
             return;
         }
-        var linked6: en.mob.S_ZombieFly = this.linked;
-        var dirCompare: Int = ((this.parent.getFootX() - this.getFootX()) * (linked6.getCenterY() - this.getCenterY()) - (this.parent.getCenterY() - this.getCenterY()) * (linked6.getFootX() - this.getFootX()) >= 0.0 ? 1 : -1);
+        var dirCompare: Int = ((this.parent.getFootX() - this.getFootX()) * (this.linked.getCenterY() - this.getCenterY()) - (this.parent.getCenterY() - this.getCenterY()) * (this.linked.getFootX() - this.getFootX()) >= 0.0 ? 1 : -1);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -309,13 +302,11 @@ class S_ZombieFly extends en.Mob {
             }
             d = Math.sqrt(distSq2);
             if (d < this.arcSkill.radius * 24.0) {
-                var linked4: en.mob.S_ZombieFly = this.linked;
-                var dir: Int = ((e.getFootX() - this.getFootX()) * (linked4.getCenterY() - this.getCenterY()) - (e.getCenterY() - this.getCenterY()) * (linked4.getFootX() - this.getFootX()) >= 0.0 ? 1 : -1);
+                var dir: Int = ((e.getFootX() - this.getFootX()) * (this.linked.getCenterY() - this.getCenterY()) - (e.getCenterY() - this.getCenterY()) * (this.linked.getFootX() - this.getFootX()) >= 0.0 ? 1 : -1);
                 var dir2: Int = (dir == dirCompare ? 1 : -1);
                 dir = dir2;
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && tool.atk.AttackUtils.createFromMobAndHit(this, this.arcSkill.power, null, e).isSuccess()) {
-                    var cd2: tool.Cooldown = this.cd;
-                    cd2.unset("lightning");
+                    this.cd.unset("lightning");
                     e.cancelVelocities();
                     var ang: Float = Math.atan2(e.getCenterY() - this.parent.getCenterY(), e.getFootX() - this.parent.getFootX());
                     var value19: Float = Math.cos(ang) * dir * cast(this.arcSkill.props.bump, Float);
@@ -370,8 +361,7 @@ class S_ZombieFly extends en.Mob {
         }
         var flag: Bool;
         if (this.linked != null) {
-            var linked3: en.mob.S_ZombieFly = this.linked;
-            flag = linked3.life > 0 && !linked3.destroyed;
+            flag = this.linked.life > 0 && !this.linked.destroyed;
         } else {
             flag = false;
         }

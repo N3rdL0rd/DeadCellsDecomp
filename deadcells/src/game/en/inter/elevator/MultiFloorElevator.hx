@@ -105,17 +105,13 @@ class MultiFloorElevator extends en.inter.Elevator {
         b.y += -72.0;
         var hSprite: HSprite = this._level.slib.h_get("elevator/elevatorFront", 0, 0, 0.5);
         this.frontElevator = hSprite;
-        var frontElevator2: HSprite = this.frontElevator;
-        frontElevator2.x = this.spr.x + -off;
-        var frontElevator3: HSprite = this.frontElevator;
-        frontElevator3.y = this.spr.y + (cast -72);
+        this.frontElevator.x = this.spr.x + -off;
+        this.frontElevator.y = this.spr.y + (cast -72);
         this._level.scroller.addChildAt(this.frontElevator, this.frontElevatorLayer);
         var hSprite3: HSprite = this._level.slib.h_get("elevator/ceilGramophone", 0, 0, 0.5);
         this.gramophone = hSprite3;
-        var gramophone2: HSprite = this.gramophone;
-        gramophone2.x = this.spr.x + -off + 24.0 + 8.0;
-        var gramophone3: HSprite = this.gramophone;
-        gramophone3.y = this.spr.y - 96.0 + 10.0;
+        this.gramophone.x = this.spr.x + -off + 24.0 + 8.0;
+        this.gramophone.y = this.spr.y - 96.0 + 10.0;
         this._level.scroller.addChildAt(this.gramophone, this.gramophoneLayer);
         var buttonLeft: HSprite = this._level.slib.h_get("elevator/elevatorUp", 0, 0, 0.5);
         buttonLeft.x = this.spr.x + -off;
@@ -135,10 +131,8 @@ class MultiFloorElevator extends en.inter.Elevator {
         this._level.scroller.addChildAt(buttonRightHover, this.buttonsLayer);
         var hSprite2: HSprite = Assets.fx.h_get("fxBlurrySmoke", 0, 0, 0.5);
         this.activeButtonGlow = hSprite2;
-        var activeButtonGlow2: HSprite = this.activeButtonGlow;
-        activeButtonGlow2.x = this.spr.x + -off + 120.0;
-        var activeButtonGlow3: HSprite = this.activeButtonGlow;
-        activeButtonGlow3.y = this.spr.y - 24.0;
+        this.activeButtonGlow.x = this.spr.x + -off + 120.0;
+        this.activeButtonGlow.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(this.activeButtonGlow, Const.DP_ROOM_SMOKE);
         this.activeButtonGlow.blendMode = h2d.BlendMode.Add;
         this.activeButtonGlow.smooth = false;
@@ -707,14 +701,10 @@ class MultiFloorElevator extends en.inter.Elevator {
 
     public function updateElevatorSprite(): Void {
         var off: Float = this.cWid * 0.5 * 24.0;
-        var frontElevator2: HSprite = this.frontElevator;
-        frontElevator2.x = this.spr.x + -off;
-        var frontElevator3: HSprite = this.frontElevator;
-        frontElevator3.y = this.spr.y + (cast -72);
-        var gramophone2: HSprite = this.gramophone;
-        gramophone2.x = this.spr.x + -off + 24.0 + 8.0;
-        var gramophone3: HSprite = this.gramophone;
-        gramophone3.y = this.spr.y - 96.0 + 10.0;
+        this.frontElevator.x = this.spr.x + -off;
+        this.frontElevator.y = this.spr.y + (cast -72);
+        this.gramophone.x = this.spr.x + -off + 24.0 + 8.0;
+        this.gramophone.y = this.spr.y - 96.0 + 10.0;
         var elevatorButton: HSprite = this.elevatorButtons[0];
         elevatorButton.x = this.spr.x + -off;
         var elevatorButton2: HSprite = this.elevatorButtons[0];
@@ -732,15 +722,11 @@ class MultiFloorElevator extends en.inter.Elevator {
         var elevatorButton8: HSprite = this.elevatorButtons[3];
         elevatorButton8.y = this.spr.y - 24.0;
         if (this.dy > 0.0) {
-            var activeButtonGlow2: HSprite = this.activeButtonGlow;
-            activeButtonGlow2.x = this.spr.x + -off + 72.0;
-            var activeButtonGlow3: HSprite = this.activeButtonGlow;
-            activeButtonGlow3.y = this.spr.y - 24.0;
+            this.activeButtonGlow.x = this.spr.x + -off + 72.0;
+            this.activeButtonGlow.y = this.spr.y - 24.0;
         } else {
-            var activeButtonGlow4: HSprite = this.activeButtonGlow;
-            activeButtonGlow4.x = this.spr.x + -off - 48.0 + 10.0;
-            var activeButtonGlow5: HSprite = this.activeButtonGlow;
-            activeButtonGlow5.y = this.spr.y - 24.0;
+            this.activeButtonGlow.x = this.spr.x + -off - 48.0 + 10.0;
+            this.activeButtonGlow.y = this.spr.y - 24.0;
         }
     }
 

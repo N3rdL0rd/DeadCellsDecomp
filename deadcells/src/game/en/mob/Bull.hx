@@ -200,8 +200,7 @@ class Bull extends en.Mob {
     }
 
     public function interruptCharge(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("charging");
+        this.cd.unset("charging");
         this.currentTarget = null;
         super.get_mvWalk().cancelJump();
     }
@@ -229,8 +228,7 @@ class Bull extends en.Mob {
         super.fixedUpdate();
         if (this.cd.has("charging")) {
             if (this.dx >= -0.1 && this.dx <= 0.1) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("charging");
+                this.cd.unset("charging");
                 if (this.currentTarget != null) {
                     var levelMap: LevelMap = this.getLevelMap();
                     var colData: Int = levelMap.collisions[this.cx + this.dir + this.cy * levelMap.wid];

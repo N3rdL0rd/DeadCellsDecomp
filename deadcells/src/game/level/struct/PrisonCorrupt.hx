@@ -39,8 +39,7 @@ class PrisonCorrupt extends CursedLevel {
             installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var purple: tool.DLCId = tool.DLCId.Purple;
-        switch (purple) {
+        switch (tool.DLCId.Purple) {
             case RiseOfTheGiant:
                 installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:

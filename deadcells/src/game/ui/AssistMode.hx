@@ -200,8 +200,7 @@ class AssistMode extends OptionsBase {
     }
 
     public function setTutoPage(): Void {
-        var curTutoPage: Int = this.curTutoPage;
-        switch (curTutoPage) {
+        switch (this.curTutoPage) {
             case 0:
                 this.tutoText.set_text(Lang.t._("U29_ASSIST_MODE_ENABLE_TEXT_1"));
                 var ctrlLabel: ControlLabel = new ControlLabel([14], Lang.t._("Suivant"), null, null, null, null);

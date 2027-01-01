@@ -31,8 +31,7 @@ class RootBomb extends en.gr.GrenadeSkill {
         fx2.sparkBomb((this.spr != null ? this.spr.x : this.getFootX()) + this.radius * this.dir, (this.spr != null ? this.spr.y : this.getFootY()) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("tailLock", 0.05 * this.cd.baseFps, false);
+            this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
         }
         if (!this.cd.has("tailLock")) {
             this._level.fx.tailLine(this, 11665199, 0.75, 2.0, 0.75, this.radius * this.dir, -this.radius);

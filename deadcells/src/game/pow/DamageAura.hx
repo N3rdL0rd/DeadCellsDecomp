@@ -25,15 +25,13 @@ class DamageAura extends Power {
         if (this.item == null) {
             itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
         }
         super.setDurationS(super.getModifiedDuration(cast(itemData.props.duration, Float)));
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData2 = (item4.getItemData());
+            itemData2 = (this.item.getItemData());
         }
         this.range = cast(itemData2.props.distance, Float) * 24.0;
         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_laceration, owner.getFootX(), owner.getCenterY(), 0.5, null, null);

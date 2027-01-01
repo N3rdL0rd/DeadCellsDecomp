@@ -157,8 +157,7 @@ class DookuInteraction {
         Lib.shuffleArray((cast this.textsToSay : Array<Dynamic>), Std.random);
         var toSay: String = this.textsToSay[0];
         if (toSay != null) {
-            var parent4: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            parent4.sayAside(toSay);
+            this.parent.sayAside(toSay);
         }
         this.uses++;
         this.dynOnExecute();

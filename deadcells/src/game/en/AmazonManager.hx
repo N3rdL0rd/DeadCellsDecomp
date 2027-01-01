@@ -103,8 +103,7 @@ class AmazonManager extends Entity {
         var amazonBrutal: en.mob.AmazonBrutal;
         var flag: Bool;
         if (this.amazonSurvival != null) {
-            var amazonSurvival: en.mob.AmazonSurvival = this.amazonSurvival;
-            flag = !(amazonSurvival.life > 0 && !amazonSurvival.destroyed);
+            flag = !(this.amazonSurvival.life > 0 && !this.amazonSurvival.destroyed);
         } else {
             flag = true;
         }
@@ -1088,8 +1087,7 @@ class AmazonManager extends Entity {
         if (user.br_numActivated() >= 1) {
             this.phase += 1;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waitForNextAmazonAttack", (this.timeInBossRoom[this.phase] - this.timeInBossRoom[this.phase] * this.factorBossdeactivated[this.phase]) * this.cd.baseFps, false);
+        this.cd.setF("waitForNextAmazonAttack", (this.timeInBossRoom[this.phase] - this.timeInBossRoom[this.phase] * this.factorBossdeactivated[this.phase]) * this.cd.baseFps, false);
         this.chasePhase++;
         if (this.amazonSurvival != null) {
             this.amazonSurvival.currentBossRoom = this.currentHeroRoom;
@@ -1188,8 +1186,7 @@ class AmazonManager extends Entity {
     }
 
     public function getChaseFleeSpotX(amazonIndex: Int): Int {
-        var chasePhase: Int = this.chasePhase;
-        switch (chasePhase) {
+        switch (this.chasePhase) {
             case 0:
                 return this.chaseFleeSpot1.cx + amazonIndex * 2;
             case 1:
@@ -1202,8 +1199,7 @@ class AmazonManager extends Entity {
     }
 
     public function getChaseFleeSpotY(amazonIndex: Int): Int {
-        var chasePhase: Int = this.chasePhase;
-        switch (chasePhase) {
+        switch (this.chasePhase) {
             case 0:
                 return this.chaseFleeSpot1.cy;
             case 1:
@@ -1233,8 +1229,7 @@ class AmazonManager extends Entity {
     }
 
     public function getFireStopBeforeBossSpotY(): Float {
-        var chasePhase: Int = this.chasePhase;
-        switch (chasePhase) {
+        switch (this.chasePhase) {
             case 0:
                 return (this.fireStopBeforeBossSpot1.cy + this.fireStopBeforeBossOffsetCase) * 24;
             case 1:

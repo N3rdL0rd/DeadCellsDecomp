@@ -20,22 +20,20 @@ class MapPainter {
         this.hasReflectFlag = false;
         this.level = level;
         var n: Null<Int> = 0;
-        var infosFlagsProps: Data.Level_flagsProps = this.level.map.infos.flagsProps;
         var zzShiftGen0: Null<Int> = null;
         var zzShiftLoot0: Null<Int> = null;
         var zzShiftGameplay0: Null<Int> = null;
         var zzShiftMeta0: Null<Int> = null;
-        var hasReflectFlag: Bool = zzShiftGen0 != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen0, Int) != 0 : zzShiftLoot0 != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0 : n == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
+        var hasReflectFlag: Bool = zzShiftGen0 != null ? this.level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen0, Int) != 0 : zzShiftLoot0 != null ? this.level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? this.level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? this.level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0 : n == null
+            || this.level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
         this.hasReflectFlag = hasReflectFlag;
         var n2: Null<Int> = 2;
-        var infosFlagsProps2: Data.Level_flagsProps = this.level.map.infos.flagsProps;
         var zzShiftGen1: Null<Int> = null;
         var zzShiftLoot1: Null<Int> = null;
         var zzShiftGameplay1: Null<Int> = null;
         var zzShiftMeta1: Null<Int> = null;
-        var hasHorizonFlag: Bool = zzShiftGen1 != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(zzShiftGen1, Int) != 0 : zzShiftLoot1 != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0 : zzShiftGameplay1 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0 : zzShiftMeta1 != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0 : n2 == null
-            || infosFlagsProps2.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
+        var hasHorizonFlag: Bool = zzShiftGen1 != null ? this.level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen1, Int) != 0 : zzShiftLoot1 != null ? this.level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0 : zzShiftGameplay1 != null ? this.level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0 : zzShiftMeta1 != null ? this.level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0 : n2 == null
+            || this.level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
         this.hasHorizonFlag = hasHorizonFlag;
         this.initColorGrids();
     }
@@ -87,12 +85,10 @@ class MapPainter {
         var zzShiftGameplay: Null<Int> = null;
         var zzShiftMeta: Null<Int> = null;
         var n: Null<Int> = 2;
-        var infosFlagsProps: Data.Level_flagsProps = this.level.map.infos.flagsProps;
-        var hasFlag: Bool = zzShiftGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : n == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
+        var hasFlag: Bool = zzShiftGen != null ? this.level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? this.level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? this.level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? this.level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : n == null
+            || this.level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
         if (hasFlag) {
-            var mapId: String = this.level.map.id;
-            switch (mapId) {
+            switch (this.level.map.id) {
                 case "Greenhouse":
                     var entranceRooms: Array<Room> = [];
                     for (room in (cast this.level.map.rooms : Array<Room>)) {

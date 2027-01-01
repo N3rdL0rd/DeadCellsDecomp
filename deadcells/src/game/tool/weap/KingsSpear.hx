@@ -72,16 +72,14 @@ class KingsSpear extends tool.Weapon {
         atk.setTag(2, this.owner.cd.has("spearForceCrit"));
         tool.atk.AttackUtils.hit(atk, e);
         if (e.life <= 0) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("spearDeathReset", cast(inf.props.duration2, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("spearDeathReset", cast(inf.props.duration2, Float) * this.owner.cd.baseFps, false);
             if (Std.is(e, en.Mob)) {
                 this.recentDeaths++;
             }
             var recentDeaths: Null<Int> = this.recentDeaths;
             if (recentDeaths == inf.props.count) {
                 this.owner._level.fx.kingsSpearPowerUp(this.owner);
-                var ownerCd2: tool.Cooldown = this.owner.cd;
-                ownerCd2.setF("spearForceCrit", cast(inf.props.duration, Float) * this.owner.cd.baseFps, false);
+                this.owner.cd.setF("spearForceCrit", cast(inf.props.duration, Float) * this.owner.cd.baseFps, false);
                 this.setWeaponGlow();
                 super.setCritFeedback(inf.props.duration);
                 this.recentDeaths = 0;

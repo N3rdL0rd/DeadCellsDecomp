@@ -37,8 +37,7 @@ class Dodge extends tool.HeroMainSkill {
             if (!this.hero._level.game.hasCinematic()) {
                 if (this.hero.affects[8].length <= 0) {
                     if (this.hero.affects[23].length <= 0 && this.hero._level.getEntities(en.Homunculus).length == 0) {
-                        var cd2: tool.Cooldown = this.cd;
-                        cd2.setF("anticipateDodge", 0.3 * this.cd.baseFps, false);
+                        this.cd.setF("anticipateDodge", 0.3 * this.cd.baseFps, false);
                     }
                 }
             }
@@ -360,8 +359,7 @@ class Dodge extends tool.HeroMainSkill {
         if (this.hero.affects[3].length <= 0) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("anticipateDodge");
+        this.cd.unset("anticipateDodge");
         this.hero.removeAllAffects(3);
         this.hero.spr.get_anim().stopWithStateAnims();
     }

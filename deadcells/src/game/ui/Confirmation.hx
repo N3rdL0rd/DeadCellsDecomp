@@ -155,26 +155,21 @@ class Confirmation extends Process {
             this.controller.dispose();
         }
         this.controller = null;
-        var blackBG2: HSprite = this.blackBG;
-        if (blackBG2 != null && blackBG2.parent != null) {
-            blackBG2.parent.removeChild(blackBG2);
+        if (this.blackBG != null && this.blackBG.parent != null) {
+            this.blackBG.parent.removeChild(this.blackBG);
         }
-        var fb2: FlowBox = this.fb;
-        if (fb2 != null && fb2.parent != null) {
-            fb2.parent.removeChild(fb2);
+        if (this.fb != null && this.fb.parent != null) {
+            this.fb.parent.removeChild(this.fb);
         }
-        var fControl: h2d.Flow = this.fControl;
-        if (fControl != null && fControl.parent != null) {
-            fControl.parent.removeChild(fControl);
+        if (this.fControl != null && this.fControl.parent != null) {
+            this.fControl.parent.removeChild(this.fControl);
         }
-        var clYes: ControlLabel = this.clYes;
-        if (clYes != null && clYes.parent != null) {
-            clYes.parent.removeChild(clYes);
+        if (this.clYes != null && this.clYes.parent != null) {
+            this.clYes.parent.removeChild(this.clYes);
         }
         if (this.onCancel != null) {
-            var clNo: ControlLabel = this.clNo;
-            if (clNo != null && clNo.parent != null) {
-                clNo.parent.removeChild(clNo);
+            if (this.clNo != null && this.clNo.parent != null) {
+                this.clNo.parent.removeChild(this.clNo);
             }
         }
     }

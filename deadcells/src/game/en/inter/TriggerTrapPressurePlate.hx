@@ -20,8 +20,7 @@ class TriggerTrapPressurePlate extends en.inter.PressurePlate {
     }
 
     public override function postUpdate(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("fx", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("fx", 99999.0 * this.cd.baseFps, false);
         super.postUpdate();
     }
 

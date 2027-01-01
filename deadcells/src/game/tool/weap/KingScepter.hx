@@ -48,8 +48,7 @@ class KingScepter extends tool.Weapon {
         play.chain("AtkKingScepterImpact");
         play.onEnd(function() { this.owner.spr.get_anim().play("AtkKingScepterLoop", null, null).loop(null); });
         this.owner.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float) * 0.6), 0.0, null);
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.setF("contactHit", 0.5 * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("contactHit", 0.5 * this.owner.cd.baseFps, false);
         this.owner.ignoreGround = null;
         this.owner.unlockControls();
         this.owner.lockControlsS(0.3);
@@ -76,8 +75,7 @@ class KingScepter extends tool.Weapon {
     }
 
     public function jumpAndStartSpin(e: Entity): Void {
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.setF("contactHit", 0.5 * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("contactHit", 0.5 * this.owner.cd.baseFps, false);
         this.reset();
         this.owner.mainSkillsManager.cancelMainSkills(tool.mainSkills.Dodge);
         this.owner.mainSkillsManager.cancelMainSkills(tool.mainSkills.DiveAttack);
@@ -86,8 +84,7 @@ class KingScepter extends tool.Weapon {
         this.spinCount = Std.int(cast(this.itemInf.props.effectCharge, Float));
         this.owner.spr.get_anim().play("AtkKingScepterSpin", null, null).loop(null);
         this.owner.setAffectS(13, 10.0);
-        var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2.setF("noVolte", 10.0 * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("noVolte", 10.0 * this.owner.cd.baseFps, false);
         this.onOwnerTouch(e);
     }
 
@@ -95,8 +92,7 @@ class KingScepter extends tool.Weapon {
         this.owner.spr.get_anim().stopWithStateAnims();
         this.reset();
         this.owner.removeAllAffects(13);
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.unset("noVolte");
+        this.owner.cd.unset("noVolte");
     }
 
     public function onOwnerTouchGround(): Void {
@@ -108,8 +104,7 @@ class KingScepter extends tool.Weapon {
     public function onOwnerTouch(e: Entity): Void {
         var flag: Bool;
         if (Std.is(e, en.Mob) && this.owner.isOpponent(e) && e._targetable && e.canBeHitBy(this.owner) && this.spinning && this.spinCount > 0) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            flag = !ownerCd.hasSetF("spinHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false);
+            flag = !this.owner.cd.hasSetF("spinHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false);
         } else {
             flag = false;
         }

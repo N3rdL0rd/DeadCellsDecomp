@@ -97,8 +97,7 @@ class PerkMaster extends en.inter.Npc {
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
             super.say(Lang.t._("Vous... vous z'avez pas le droit aux mutations auzourd'hui !"), null, null, null);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("doorCheck", 0.5 * this.cd.baseFps, false);
+            this.cd.setF("doorCheck", 0.5 * this.cd.baseFps, false);
             if (hasJustUnlockedGuillainHead) {
                 this._level.game.log.head("Guillain");
             }
@@ -143,8 +142,7 @@ class PerkMaster extends en.inter.Npc {
             if (hasJustUnlockedGuillainHead) {
                 uiSelect.onClose = () -> this._level.game.log.head("Guillain");
             }
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("doorCheck", 0.5 * this.cd.baseFps, false);
+            this.cd.setF("doorCheck", 0.5 * this.cd.baseFps, false);
         }
     }
 

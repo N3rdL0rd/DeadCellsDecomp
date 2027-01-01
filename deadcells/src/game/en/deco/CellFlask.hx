@@ -97,8 +97,7 @@ class CellFlask extends en.deco.Pendulum {
 
 
         this.invItem = ii.clone(false, null);
-        var iiKind: tool.InventItemKind = ii.kind;
-        switch (iiKind) {
+        switch (ii.kind) {
             case Weapon(id):
                 t = Assets.getItem(id);
             case Active(id):
@@ -239,8 +238,7 @@ class CellFlask extends en.deco.Pendulum {
                 }
             }
         }
-        var nameFlask: String = this.nameFlask;
-        offset = switch (nameFlask) {
+        offset = switch (this.nameFlask) {
             case "fioleA": 16;
             case "fioleB": 24;
             case "fioleC": 24;

@@ -745,8 +745,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         }
         super.unlockAi();
         this._level.fx.wakeUp(this);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("explode", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("explode", 99999.0 * this.cd.baseFps, false);
         var length: Int = this.getDangerousMobs().length;
         if (length > 0) {
             if (!this.cd.has("charging") && !(0.0 < this.chargingSkill.chargeF)) {
@@ -780,8 +779,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var nnFactor: Float = Math.max(0.25, factor);
                     e.bump(cast(this.chargingSkillInf.props.x, Float) * this.dir * nnFactor, cast(this.chargingSkillInf.props.y, Float) * nnFactor, null);
                     e.setAffectS(8, factor * 0.5);
-                    var propsPower: Dynamic = this.chargingSkillInf.props.power2;
-                    var propsPower3: Float = Const.toFloat(propsPower);
+                    var propsPower3: Float = Const.toFloat(this.chargingSkillInf.props.power2);
                     var tierF: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
                     e.setAffectS(104, 0.66, Const.scaleHeroValueToTier(propsPower3, Std.int(tierF)) * (1.0 + this.item.getDamageBonus()) * nnFactor, null);
                     e.cd.setF("friendlyHardyBumped", cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);
@@ -894,11 +892,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         }
         if (this.cd.has("charging")) {
             super.lockAiS(this.chargingSkillInf.lockAiAfter);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("drifting", this.chargingSkillInf.lockAiAfter * this.cd.baseFps, false);
+            this.cd.setF("drifting", this.chargingSkillInf.lockAiAfter * this.cd.baseFps, false);
         }
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("charging");
+        this.cd.unset("charging");
         this.chargingSkill.interrupt();
         this.chargingSkill.startCooldown(null);
         if (this.cd.has("explode")) {

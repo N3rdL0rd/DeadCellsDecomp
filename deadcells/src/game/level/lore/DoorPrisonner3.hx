@@ -20,8 +20,7 @@ class DoorPrisonner3 extends LoreManager {
             la.playEvent(hxd.Res.sfx.cine.scream, 0.3, null, null);
         }
         if (id == "splash") {
-            var la2: level.LevelAudio = this.level.lAudio;
-            la2.playEvent(hxd.Res.sfx.cine.step_water_splash, 0.3, null, null);
+            this.level.lAudio.playEvent(hxd.Res.sfx.cine.step_water_splash, 0.3, null, null);
         }
     }
 }

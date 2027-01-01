@@ -380,8 +380,7 @@ class Elevator extends en.Interactive {
                 if (isSnapped) {
                     continue;
                 }
-                var eCd: tool.Cooldown = e.cd;
-                eCd.setF("elevatorHit", 2.0 * e.cd.baseFps, false);
+                e.cd.setF("elevatorHit", 2.0 * e.cd.baseFps, false);
                 var a: tool.atk.AttackData;
                 if (Std.is(e, en.Hero)) {
                     var baseDmg: Dynamic = 25;

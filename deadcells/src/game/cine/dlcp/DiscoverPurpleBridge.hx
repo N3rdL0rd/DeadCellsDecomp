@@ -31,10 +31,8 @@ class DiscoverPurpleBridge extends GameCinematic {
                 var tiltY2: Float = curLevelViewport.tiltY;
                 var value: Float = (-1.0 - curLevelViewport.tiltY) * 0.12;
                 curLevelViewport.tiltY = tiltY2 + value;
-                var cd2: Cooldown = curLevelViewport.cd;
-                cd2.setF("recentTilt", 0.2 * curLevelViewport.cd.baseFps, true, null);
-                var cd3: Cooldown = curLevelViewport.cd;
-                cd3.setF("recentTiltY", 0.2 * curLevelViewport.cd.baseFps, true, null);
+                curLevelViewport.cd.setF("recentTilt", 0.2 * curLevelViewport.cd.baseFps, true, null);
+                curLevelViewport.cd.setF("recentTiltY", 0.2 * curLevelViewport.cd.baseFps, true, null);
             };
             500;
             this.destroyed = true;

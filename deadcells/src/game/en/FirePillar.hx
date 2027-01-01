@@ -20,8 +20,7 @@ class FirePillar extends Entity {
         this.pillarHei = pillarHei;
         super.disableAllPhysics();
         this.isAlwaysUpdated = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("init", delay * this.cd.baseFps, false);
+        this.cd.setF("init", delay * this.cd.baseFps, false);
         if (dookuPf != null) {
             this.dookuPf = dookuPf;
         }
@@ -104,8 +103,7 @@ class FirePillar extends Entity {
                         if (area.relativeTo == null) {
                             value = area.x;
                         } else {
-                            var relativeTo2: Entity = area.relativeTo;
-                            value = relativeTo2.getFootX() + area.x * area.relativeTo.dir;
+                            value = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag2: Bool;
                         if (value >= o2.getFootX() - o2.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
@@ -113,8 +111,7 @@ class FirePillar extends Entity {
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
-                                var relativeTo3: Entity = area.relativeTo;
-                                value2 = relativeTo3.getFootX() + area.x * area.relativeTo.dir;
+                                value2 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             flag2 = value2 < o2.getFootX() + o2.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
@@ -127,11 +124,9 @@ class FirePillar extends Entity {
                                 value3 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo4: Entity = area.relativeTo;
-                                    value3 = relativeTo4.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    value3 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo5: Entity = area.relativeTo;
-                                    value3 = relativeTo5.getCenterY() + area.y;
+                                    value3 = area.relativeTo.getCenterY() + area.y;
                                 }
                             }
                             flag3 = value3 >= o2.getCenterY() - o2.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -144,11 +139,9 @@ class FirePillar extends Entity {
                                 value4 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo6: Entity = area.relativeTo;
-                                    value4 = relativeTo6.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    value4 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo7: Entity = area.relativeTo;
-                                    value4 = relativeTo7.getCenterY() + area.y;
+                                    value4 = area.relativeTo.getCenterY() + area.y;
                                 }
                             }
                             flag = value4 < o2.getCenterY() + o2.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -160,8 +153,7 @@ class FirePillar extends Entity {
                         if (area.relativeTo == null) {
                             value5 = area.x;
                         } else {
-                            var relativeTo8: Entity = area.relativeTo;
-                            value5 = relativeTo8.getFootX() + area.x * area.relativeTo.dir;
+                            value5 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
                         if (value5 >= o2.getFootX() - o2.radius - area.widPx * 0.5) {
@@ -169,8 +161,7 @@ class FirePillar extends Entity {
                             if (area.relativeTo == null) {
                                 value6 = area.x;
                             } else {
-                                var relativeTo9: Entity = area.relativeTo;
-                                value6 = relativeTo9.getFootX() + area.x * area.relativeTo.dir;
+                                value6 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             flag4 = value6 < o2.getFootX() + o2.radius + area.widPx * 0.5;
                         } else {
@@ -183,11 +174,9 @@ class FirePillar extends Entity {
                                 value7 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo10: Entity = area.relativeTo;
-                                    value7 = relativeTo10.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    value7 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo11: Entity = area.relativeTo;
-                                    value7 = relativeTo11.getCenterY() + area.y;
+                                    value7 = area.relativeTo.getCenterY() + area.y;
                                 }
                             }
                             flag5 = value7 >= o2.getCenterY() - o2.hei * 0.5 - area.heiPx * 0.5;
@@ -200,11 +189,9 @@ class FirePillar extends Entity {
                                 value8 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo12: Entity = area.relativeTo;
-                                    value8 = relativeTo12.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    value8 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo13: Entity = area.relativeTo;
-                                    value8 = relativeTo13.getCenterY() + area.y;
+                                    value8 = area.relativeTo.getCenterY() + area.y;
                                 }
                             }
                             flag = value8 < o2.getCenterY() + o2.hei * 0.5 + area.heiPx * 0.5;
@@ -218,19 +205,16 @@ class FirePillar extends Entity {
                         if (area.relativeTo == null) {
                             value9 = area.x;
                         } else {
-                            var relativeTo14: Entity = area.relativeTo;
-                            value9 = relativeTo14.getFootX() + area.x * area.relativeTo.dir;
+                            value9 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
                         if (area.relativeTo == null) {
                             value10 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var relativeTo15: Entity = area.relativeTo;
-                                value10 = relativeTo15.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                value10 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var relativeTo16: Entity = area.relativeTo;
-                                value10 = relativeTo16.getCenterY() + area.y;
+                                value10 = area.relativeTo.getCenterY() + area.y;
                             }
                         }
                         var oX: Float = o2.getFootX();
@@ -241,8 +225,7 @@ class FirePillar extends Entity {
                         if (area.relativeTo == null) {
                             value13 = area.x;
                         } else {
-                            var relativeTo17: Entity = area.relativeTo;
-                            value13 = relativeTo17.getFootX() + area.x * area.relativeTo.dir;
+                            value13 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                         }
                         var flag6: Bool;
                         if (o2.getFootX() >= value13 - area.widPx * 0.5 - o2.radius * 0.75) {
@@ -250,8 +233,7 @@ class FirePillar extends Entity {
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
-                                var relativeTo18: Entity = area.relativeTo;
-                                value14 = relativeTo18.getFootX() + area.x * area.relativeTo.dir;
+                                value14 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             flag6 = o2.getFootX() < value14 + area.widPx * 0.5 + o2.radius * 0.75;
                         } else {
@@ -264,11 +246,9 @@ class FirePillar extends Entity {
                                 value15 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo19: Entity = area.relativeTo;
-                                    value15 = relativeTo19.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    value15 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo20: Entity = area.relativeTo;
-                                    value15 = relativeTo20.getCenterY() + area.y;
+                                    value15 = area.relativeTo.getCenterY() + area.y;
                                 }
                             }
                             flag7 = o2.getCenterY() >= value15 - area.heiPx * 0.5 - o2.radius * 0.75;
@@ -281,11 +261,9 @@ class FirePillar extends Entity {
                                 value16 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo21: Entity = area.relativeTo;
-                                    value16 = relativeTo21.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    value16 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo22: Entity = area.relativeTo;
-                                    value16 = relativeTo22.getCenterY() + area.y;
+                                    value16 = area.relativeTo.getCenterY() + area.y;
                                 }
                             }
                             flag = o2.getCenterY() < value16 + area.heiPx * 0.5 + o2.radius * 0.75;

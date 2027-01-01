@@ -93,8 +93,7 @@ class DashSword extends tool.Weapon {
             if (dist >= super.get_curSkillInf().area.width * 0.5) {
                 e.bump(-this.owner.dir * 0.2, -0.1, null);
             }
-            var eCd: tool.Cooldown = e.cd;
-            eCd.setF("dashSwordCrit", cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
+            e.cd.setF("dashSwordCrit", cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
         }
     }
 

@@ -17,8 +17,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
         this.triggerOnTouchOpponent = false;
         this.triggerOnGround = false;
         this.isMinorGrenade = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("gTimer", t * this.cd.baseFps, false);
+        this.cd.setF("gTimer", t * this.cd.baseFps, false);
     }
 
     public override function init(): Void {

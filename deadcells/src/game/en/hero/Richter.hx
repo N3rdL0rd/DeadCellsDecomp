@@ -315,8 +315,7 @@ class Richter extends en.Hero {
         super.postUpdate();
         var isRunning: Bool = super.isPlayingRunAnim();
         if (!isRunning) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("runStart");
+            this.cd.unset("runStart");
         } else {
             if (!this.wasRunning) {
                 this.cd.setS("runStart", 1.5, false);
@@ -353,8 +352,7 @@ class Richter extends en.Hero {
 
     public override function landStun(sec: Float, stun: Bool): Void {
         super.setAffectS(0, 0.016666666666666666);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("land", 1.0, false);
+        this.cd.setF("land", 1.0, false);
     }
 
     public override function canJumpThroughUp(): Bool {

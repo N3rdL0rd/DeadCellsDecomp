@@ -365,8 +365,7 @@ class DookuArena extends DynamicBiomeDisp {
             for (p in this.parralaxesPhase2) {
                 super.renderParallax(null, p);
             }
-            var cd2: Cooldown = this.cd;
-            cd2.setF("initFallingObjectWaitTime", 5.0 * this.cd.baseFps, true, null);
+            this.cd.setF("initFallingObjectWaitTime", 5.0 * this.cd.baseFps, true, null);
             var getCdObject: CdInst = this.cd._getCdObject(658505728);
             if (getCdObject == null) {
                 throw 'cannot bind onComplete(${658505728}): cooldown ${658505728} isn\'t running';
@@ -575,8 +574,7 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function thunderSoundDelay(thunderDepth: Int): Void {
-        var cd2: Cooldown = this.cd;
-        cd2.setF("thunderSoundDelay" + thunderDepth, (thunderDepth + 1) * Const.value0("DookuParallaxThunder") * this.cd.baseFps, true, () -> {
+        this.cd.setF("thunderSoundDelay" + thunderDepth, (thunderDepth + 1) * Const.value0("DookuParallaxThunder") * this.cd.baseFps, true, () -> {
             var volume: Float = 1.0 - thunderDepth * Const.value1("DookuParallaxThunder");
             if (volume > 0.0) {
                 var sound: hxd.res.Sound = this.rng.arrayPick(cast this.thunderSoundsDeck);
@@ -728,8 +726,7 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function dissolveAllFallingObj(forS: Float = 10.0): Void {
-        var cd2: Cooldown = this.cd;
-        cd2.setF("dissolveAllFallingObj", forS * this.cd.baseFps, true, null);
+        this.cd.setF("dissolveAllFallingObj", forS * this.cd.baseFps, true, null);
         var getCdObject: CdInst = this.cd._getCdObject(650117120);
         if (getCdObject == null) {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';
@@ -803,11 +800,10 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public override function getDepthFromInfos(inf: Data.Level_parallax): Int {
-        var parralaxesPhase1 = this.parralaxesPhase1;
         var infName: String = inf.name.toString();
         var n: Int = -1;
         var n2: Int = -1;
-        for (item in parralaxesPhase1) {
+        for (item in this.parralaxesPhase1) {
             n2++;
             if (item == infName) {
                 n = n2;

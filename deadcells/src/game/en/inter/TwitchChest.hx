@@ -181,17 +181,14 @@ class TwitchChest extends en.Interactive {
         if (rune != null && rune.parent != null) {
             rune.parent.removeChild(rune);
         }
-        var runeGlow: HSprite = this.runeGlow;
-        if (runeGlow != null && runeGlow.parent != null) {
-            runeGlow.parent.removeChild(runeGlow);
+        if (this.runeGlow != null && this.runeGlow.parent != null) {
+            this.runeGlow.parent.removeChild(this.runeGlow);
         }
-        var rockFront: HSprite = this.rockFront;
-        if (rockFront != null && rockFront.parent != null) {
-            rockFront.parent.removeChild(rockFront);
+        if (this.rockFront != null && this.rockFront.parent != null) {
+            this.rockFront.parent.removeChild(this.rockFront);
         }
-        var rockBack: HSprite = this.rockBack;
-        if (rockBack != null && rockBack.parent != null) {
-            rockBack.parent.removeChild(rockBack);
+        if (this.rockBack != null && this.rockBack.parent != null) {
+            this.rockBack.parent.removeChild(this.rockBack);
         }
         this.godRays.remove();
     }

@@ -52,15 +52,12 @@ class Grenade extends Entity {
         this.isAlwaysUpdated = true;
         super.set_targetable(false);
         super.set_team(this.parent._team);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("tailLock", 0.06 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("recentlyThrown", 1.8 * this.cd.baseFps, false);
+        this.cd.setF("tailLock", 0.06 * this.cd.baseFps, false);
+        this.cd.setF("recentlyThrown", 1.8 * this.cd.baseFps, false);
         if (this.parent.affects[24].length > 0) {
             super.setAffectS(24, this.parent.getHighestAffectDurationS(24));
         }
-        var cd4: tool.Cooldown = this.cd;
-        cd4.setF("gTimer", cast(timerS, Float) * this.cd.baseFps, false);
+        this.cd.setF("gTimer", cast(timerS, Float) * this.cd.baseFps, false);
         this.ignoreSlopes = true;
     }
 

@@ -530,10 +530,8 @@ class UpgradeShrine extends en.Interactive {
         } else {
             return true;
         }
-        var cx4: Int = this.cx;
-        var cy3: Int = this.cy;
-        if (cx4 >= 0 && cx4 < levelMap22.wid && cy3 >= 0 && cy3 < levelMap22.hei) {
-            collision = levelMap22.collisions[cx4 + cy3 * levelMap22.wid];
+        if (this.cx >= 0 && this.cx < levelMap22.wid && this.cy >= 0 && this.cy < levelMap22.hei) {
+            collision = levelMap22.collisions[this.cx + this.cy * levelMap22.wid];
         } else {
             return true;
         }

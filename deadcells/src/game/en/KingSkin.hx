@@ -55,9 +55,7 @@ class KingSkin extends Entity {
         var flag2: Bool = flag ? (this.affects[3].length > 0 ? this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5 : false) : false;
         if (flag2) {
             levelMap4 = this.getLevelMap();
-            var arg0Cx2: Int = this.cx;
-            var arg0Cy: Int = this.cy;
-            return !(arg0Cx2 >= 0 && arg0Cx2 < levelMap4.wid && arg0Cy >= 0 && arg0Cy < levelMap4.hei && levelMap4.collisions[arg0Cx2 + arg0Cy * levelMap4.wid] & 64 != 0);
+            return !(this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 64 != 0);
         }
         return false;
     });

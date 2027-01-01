@@ -20,8 +20,7 @@ class BatDasher extends en.mob.Bat {
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, this.getKind(), dmgTier, lifeTier);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setS("switchDecide", (2.0 + Math.random()), false);
+        this.cd.setS("switchDecide", (2.0 + Math.random()), false);
     }
 
     @:generated public static var __eclids: Array<Int> = [34212, 7586, 32068, 38538];
@@ -286,8 +285,7 @@ class BatDasher extends en.mob.Bat {
 
     public override function wakeUp(): Void {
         super.wakeUp();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("turbo", 1.6 * this.cd.baseFps, false);
+        this.cd.setF("turbo", 1.6 * this.cd.baseFps, false);
         var aTarget: Entity = this.aTarget;
         var dir: Int = (aTarget == null ? this.dir : (aTarget.getFootX() < this.getFootX() ? -1 : 1));
         this.side = -dir;
@@ -377,10 +375,8 @@ class BatDasher extends en.mob.Bat {
             return;
         }
         this.charging = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("postCharge", 0.3 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("turbo");
+        this.cd.setF("postCharge", 0.3 * this.cd.baseFps, false);
+        this.cd.unset("turbo");
         this.dx *= 0.7;
         this.dy *= 0.7;
     }
@@ -441,16 +437,14 @@ class BatDasher extends en.mob.Bat {
         if (!this.cd.has("postCharge")) {
             if (!this.charging && !super.isUnconscious()) {
                 if (this.affects[23].length <= 0 && this.cd.has("allowCharge2") && super.getOldSkill("multiCharge2").isReady()) {
-                    var cd2: tool.Cooldown = this.cd;
-                    cd2.unset("allowCharge2");
+                    this.cd.unset("allowCharge2");
                     this.stopCharge();
                     super.getOldSkill("multiCharge2").prepare(null);
                 }
             }
             if (!this.charging && !super.isUnconscious()) {
                 if (this.affects[23].length <= 0 && this.cd.has("allowCharge3") && super.getOldSkill("multiCharge3").isReady()) {
-                    var cd3: tool.Cooldown = this.cd;
-                    cd3.unset("allowCharge3");
+                    this.cd.unset("allowCharge3");
                     this.stopCharge();
                     super.getOldSkill("multiCharge3").prepare(null);
                 }

@@ -75,8 +75,7 @@ class Bat extends en.Mob {
                 } else {
                     var levelMap: LevelMap = this.getLevelMap();
                     var eCx: Int = e.cx;
-                    var eCy: Int = e.cy;
-                    flag2 = eCx < 0 || eCx >= levelMap.wid || eCy < 0 || eCy >= levelMap.hei || levelMap.collisions[eCx + eCy * levelMap.wid] & 1 != 0;
+                    flag2 = eCx < 0 || eCx >= levelMap.wid || e.cy < 0 || e.cy >= levelMap.hei || levelMap.collisions[eCx + e.cy * levelMap.wid] & 1 != 0;
                 }
             } else {
                 return true;
@@ -392,9 +391,7 @@ class Bat extends en.Mob {
             } else {
                 return false;
             }
-            var eCx2: Int = e.cx;
-            var eCy2: Int = e.cy;
-            return !(eCx2 < 0 || eCx2 >= levelMap14.wid || eCy2 < 0 || eCy2 >= levelMap14.hei || levelMap14.collisions[eCx2 + eCy2 * levelMap14.wid] & 1 != 0);
+            return !(e.cx < 0 || e.cx >= levelMap14.wid || e.cy < 0 || e.cy >= levelMap14.hei || levelMap14.collisions[e.cx + e.cy * levelMap14.wid] & 1 != 0);
         }
         return false;
     }
@@ -430,8 +427,7 @@ class Bat extends en.Mob {
         }
         this.awake = true;
         this._level.fx.batWakeUp(this);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("wokeUp", 1.5 * this.cd.baseFps, false);
+        this.cd.setF("wokeUp", 1.5 * this.cd.baseFps, false);
     }
 
     public function playTriggerSound(): Void {
@@ -471,10 +467,8 @@ class Bat extends en.Mob {
             if (flag
                 && !this.cd.hasSetF("chargeHit" + e2.__uid, this.cd.baseFps, false)
                 && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e2).hitResult == HitResult.Block) {
-                var cd3: tool.Cooldown = this.cd;
-                cd3.unset("charging");
-                var cd4: tool.Cooldown = this.cd;
-                cd4.unset("turbo");
+                this.cd.unset("charging");
+                this.cd.unset("turbo");
                 this.dx *= -0.5;
                 this.dy *= -0.5;
             }

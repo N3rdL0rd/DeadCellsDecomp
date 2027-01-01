@@ -2385,8 +2385,7 @@ class DefaultPause extends Pause {
         var aspectsList: Array<tool.InventItem> = pr.Game.ME.hero.inventory.getItemGroup(15);
         var allList: Array<tool.InventItem> = cast perksList.concat(aspectsList);
         var n: Int = this.getMaxPerksPerPage() * (this.perkPage + 1);
-        var allListLength: Int = allList.length;
-        var maxI: Int = (n < allListLength ? n : allListLength);
+        var maxI: Int = (n < allList.length ? n : allList.length);
         var maxPerksPerPage: Int = this.getMaxPerksPerPage();
         maxPerksPerPage *= this.perkPage;
         for (i in maxPerksPerPage...maxI) {

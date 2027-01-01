@@ -129,13 +129,11 @@ class SeismicStomp extends Power {
         this.owner.dx = this.owner.bdx = 0.0;
         this.stompStart = this.owner.cx + this.offsetCx;
         this.stompY = this.owner.cy;
-        var ownerCx: Int = this.owner.cx;
-        this.stompLeft = this.stompRight = ownerCx + 0.5;
+        this.stompLeft = this.stompRight = this.owner.cx + 0.5;
         var levelMap: LevelMap = this.owner._level.map;
         var leftOwnerCx: Int = this.owner.cx - 1;
-        var stompY2: Int = this.stompY;
         var flag: Bool;
-        if (!(levelMap.hasColl(leftOwnerCx, stompY2))) {
+        if (!(levelMap.hasColl(leftOwnerCx, this.stompY))) {
             var levelMap: LevelMap = this.owner._level.map;
             var leftOwnerCx: Int = this.owner.cx - 1;
             var belowStompY: Int = this.stompY + 1;
@@ -146,11 +144,9 @@ class SeismicStomp extends Power {
         if (flag) {
             this.stompLeft = -1.0;
         }
-        var levelMap2: LevelMap = this.owner._level.map;
         var rightOwnerCx: Int = this.owner.cx + 1;
-        var stompY3: Int = this.stompY;
         var flag2: Bool;
-        if (!(levelMap2.hasColl(rightOwnerCx, stompY3))) {
+        if (!(this.owner._level.map.hasColl(rightOwnerCx, this.stompY))) {
             var levelMap: LevelMap = this.owner._level.map;
             var rightOwnerCx: Int = this.owner.cx + 1;
             var belowStompY: Int = this.stompY + 1;
@@ -161,10 +157,8 @@ class SeismicStomp extends Power {
         if (flag2) {
             this.stompRight = -1.0;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("SeismicDiveAttack");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("StompInProgress", 2.0 * this.cd.baseFps, false);
+        this.cd.unset("SeismicDiveAttack");
+        this.cd.setF("StompInProgress", 2.0 * this.cd.baseFps, false);
         (cast this.owner : en.Hero).removeAllAffects(22);
         var owner: en.Hero = (cast this.owner : en.Hero);
         var itemData: Data.Item;
@@ -379,9 +373,8 @@ class SeismicStomp extends Power {
         var flag: Bool;
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
-            var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            flag = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+            flag = null != null ? this.owner._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.owner._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? this.owner._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? this.owner._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || this.owner._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             flag = false;
         }
@@ -393,8 +386,7 @@ class SeismicStomp extends Power {
                     if (this.item == null) {
                         itemData = null;
                     } else {
-                        var item3: tool.InventItem = this.item;
-                        itemData = (item3.getItemData());
+                        itemData = (this.item.getItemData());
                     }
                     tool.atk.AttackUtils.createFromHeroAndHit(owner2, itemData.props.power, null, entity);
                     if (Std.is(entity, en.inter.BreakableTile)) {
@@ -407,8 +399,7 @@ class SeismicStomp extends Power {
                             if (this.item == null) {
                                 itemData2 = null;
                             } else {
-                                var item4: tool.InventItem = this.item;
-                                itemData2 = (item4.getItemData());
+                                itemData2 = (this.item.getItemData());
                             }
                             tool.atk.AttackUtils.createFromHeroAndHit(owner3, itemData2.props.power, null, nearEntity);
                         }

@@ -102,12 +102,9 @@ class Worm extends en.Mob {
                 gSpr.groupName = "egg";
             }
             if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
-                var lib3: SpriteLib = gSpr.lib;
-                var groupName2: String = gSpr.groupName;
-                var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                var currentGroup: LibGroup = (gSpr.groupName == null ? gSpr.lib.currentGroup : gSpr.lib.groups.get(gSpr.groupName));
                 gSpr.group = currentGroup;
-                var lib2: SpriteLib = gSpr.lib;
-                var frame: FrameData = lib2.getFrameData(gSpr.groupName, rtVisualFrame);
+                var frame: FrameData = gSpr.lib.getFrameData(gSpr.groupName, rtVisualFrame);
                 gSpr.frameData = frame;
                 if (gSpr.frameData == null) {
                     throw 'Unknown frame: ${gSpr.groupName}(${rtVisualFrame})';
@@ -128,9 +125,8 @@ class Worm extends en.Mob {
             g.color = 10106010;
             var value3: Float = cast(inf.props.triggerDelay, Float) + i * 0.25;
             var value4: Float = Math.random() * 0.15;
-            var gCd: tool.Cooldown = g.cd;
             var gCd2: tool.Cooldown = g.cd;
-            gCd.setF("gTimer", (value3 + value4) * g.cd.baseFps, false);
+            g.cd.setF("gTimer", (value3 + value4) * g.cd.baseFps, false);
             g.onTrigger = function(): Void {
         var e: tool.Team.TeamIterator;
         var dist: Float;
@@ -174,9 +170,8 @@ class Worm extends en.Mob {
         power3 = Const.toFloat(power);
         if (!(0.0 >= power3) && g._level != null) {
             var n: Null<Int> = 5;
-            var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;
-            if (null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : (null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0)))) {
+            if (null != null ? g._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : (null != null ? g._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n != null ? g._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (null != null ? g._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || g._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0)))) {
                 for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
                         value8 = 99999.0;

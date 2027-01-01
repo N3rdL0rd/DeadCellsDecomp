@@ -127,8 +127,7 @@ class HiddenBlock extends en.Interactive {
         super.onDamage(a);
         this.hitDistort = 1.0;
         if (a.source != null) {
-            var aSource: Entity = a.source;
-            var dir:Int = aSource != null ? (aSource.getFootX() < this.getFootX() ? -1 : 1) : this.dir;
+            var dir:Int = a.source != null ? (a.source.getFootX() < this.getFootX() ? -1 : 1) : this.dir;
             dir = (dir >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir) {
                 this.onDirChange(dir);

@@ -128,9 +128,8 @@ class Tumulus extends BiomeDisp {
         super.onDispose();
         this.groupAlpha.dispose();
         this.groupOutsideBackWalls.dispose();
-        var godrayLayer: h2d.Object = this.godrayLayer;
-        if (godrayLayer != null && godrayLayer.parent != null) {
-            godrayLayer.parent.removeChild(godrayLayer);
+        if (this.godrayLayer != null && this.godrayLayer.parent != null) {
+            this.godrayLayer.parent.removeChild(this.godrayLayer);
         }
         var rainLayer: h2d.Object = this.rainLayer;
         if (rainLayer != null && rainLayer.parent != null) {
@@ -144,9 +143,8 @@ class Tumulus extends BiomeDisp {
                 e.parent.removeChild(e);
             }
         }
-        var sbNormalProps: HSpriteBatch = this.sbNormalProps;
-        if (sbNormalProps != null && sbNormalProps.parent != null) {
-            sbNormalProps.parent.removeChild(sbNormalProps);
+        if (this.sbNormalProps != null && this.sbNormalProps.parent != null) {
+            this.sbNormalProps.parent.removeChild(this.sbNormalProps);
         }
     }
 
@@ -1327,9 +1325,8 @@ class Tumulus extends BiomeDisp {
             if (cast(room.genData.shouldBeFlipped, Bool)) {
                 cx++;
             }
-            var roomRGroup: Int = room.rGroup;
             var spriteName: String;
-            switch (roomRGroup) {
+            switch (room.rGroup) {
                 case 85:
                     if (room.rTemplate == "TU_SwordArena") {
                         cx++;

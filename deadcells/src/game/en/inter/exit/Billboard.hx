@@ -37,8 +37,7 @@ class Billboard extends en.inter.Exit {
             light.invalidateDebug = true;
             light.l.setColor(destColor2);
             var assetsFx: SpriteLib = Assets.fx;
-            var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var gadd: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitGroundGlow", 0, (this.dir > 0 ? cast 1 : cast 0), 1.0);
+            var gadd: HSpriteBE = assetsFx.hbe_get(this._level.lDisp.sbAddProps, "exitGroundGlow", 0, (this.dir > 0 ? cast 1 : cast 0), 1.0);
             gadd.scaleX = this.dir;
             var px: Int = (this.dir > 0 ? this._level.map.viewportRect.xMax * 24 : this._level.map.viewportRect.xMin * 24);
             gadd.x = px;
@@ -51,13 +50,11 @@ class Billboard extends en.inter.Exit {
 
     public function addLanternFx(): Void {
         var assetsFx: SpriteLib = Assets.fx;
-        var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "lanternFxA", 0, 0.5, 0.5);
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(this._level.lDisp.sbAddProps, "lanternFxA", 0, 0.5, 0.5);
         this.lanternA = hSpriteBE;
         this.lanternA.a = 0.5;
         var assetsFx2: SpriteLib = Assets.fx;
-        var lDispSbAddProps2: HSpriteBatch = this._level.lDisp.sbAddProps;
-        var hSpriteBE2: HSpriteBE = assetsFx2.hbe_get(lDispSbAddProps2, "lanternFxB", 0, 0.5, 0.5);
+        var hSpriteBE2: HSpriteBE = assetsFx2.hbe_get(this._level.lDisp.sbAddProps, "lanternFxB", 0, 0.5, 0.5);
         this.lanternB = hSpriteBE2;
         this.lanternB.a = 0.5;
     }

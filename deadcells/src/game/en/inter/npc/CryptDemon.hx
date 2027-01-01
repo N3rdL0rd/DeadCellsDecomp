@@ -186,8 +186,7 @@ class CryptDemon extends en.inter.Npc {
         return;
     };
         }
-        var cd4: tool.Cooldown = this.cd;
-        cd4.setF("chatted", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("chatted", 99999.0 * this.cd.baseFps, false);
     }
 
     public function setHeadFlip(v: Bool): Void {

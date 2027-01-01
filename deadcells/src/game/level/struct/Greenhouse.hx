@@ -280,8 +280,7 @@ class Greenhouse extends level.LevelStruct {
     }
 
     public function nearTp(roomNode: RoomNode, distance: Null<Int> = 2): Bool {
-        var roomNodeRType: String = roomNode.rType;
-        var isTp: Bool = switch (roomNodeRType) {
+        var isTp: Bool = switch (roomNode.rType) {
             case "Entrance", "Teleport": true;
             default: false;
         }

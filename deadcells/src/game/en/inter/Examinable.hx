@@ -121,13 +121,11 @@ class Examinable extends en.Interactive {
     }
 
     public function enableAutoUse(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("autoUse", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("autoUse", 99999.0 * this.cd.baseFps, false);
     }
 
     public function hideToolTip(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("noTip", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("noTip", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
@@ -139,10 +137,8 @@ class Examinable extends en.Interactive {
             throw 'Resource error #${Std.string(Main.GAME_VERSION)}${Std.string(Std.random(9999))}';
         }
         this.triggerability = Triggerability.Never;
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("autoUse");
-        var cd4: tool.Cooldown = this.cd;
-        cd4.unset("noTip");
+        this.cd.unset("autoUse");
+        this.cd.unset("noTip");
         if (this.loreMan != null) {
             this.loreMan.onExaminableActivation(this.customId, this, by);
         }
@@ -168,20 +164,17 @@ class Examinable extends en.Interactive {
                             var xr2: Float = this.xr;
                             var value3: Float = cx2 + this.xr;
                             var eCx: Int = e.cx;
-                            var eCx2: Float = e.cx;
                             var eXr: Float = e.xr;
-                            var value4: Float = value3 - (eCx2 + e.xr);
+                            var value4: Float = value3 - (e.cx + e.xr);
                             var cy2: Int = this.cy;
-                            var cy3: Float = this.cy;
                             var yr2: Float = this.yr;
-                            var value5: Float = cy3 + this.yr;
+                            var value5: Float = this.cy + this.yr;
                             var hei: Float;
                             hei = this.hei;
                             var value6: Float = value5 - 0.020833333333333332 * this.hei;
                             var eCy: Int = e.cy;
-                            var eCy2: Float = e.cy;
                             var eYr: Float = e.yr;
-                            var value7: Float = eCy2 + e.yr;
+                            var value7: Float = e.cy + e.yr;
                             var eHei: Float = e.hei;
                             var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                             distSq = value4 * value4 + value8 * value8;

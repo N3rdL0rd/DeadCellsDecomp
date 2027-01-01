@@ -649,8 +649,7 @@ class BoneThrower extends en.Mob {
         if (super.get_pf() == null || this.aTarget == null || this.cd.has("runAway")) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("runAway", 0.3 * this.cd.baseFps, false);
+        this.cd.setF("runAway", 0.3 * this.cd.baseFps, false);
         this.delayedVolte = null;
         if (this.delayedVolte == null) {
             var aTarget: Entity = this.aTarget;

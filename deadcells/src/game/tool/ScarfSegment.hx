@@ -64,13 +64,11 @@ class ScarfManager {
     }
 
     public function dispose(): Void {
-        var sbFront: HSpriteBatch = this.sbFront;
-        if (sbFront != null && sbFront.parent != null) {
-            sbFront.parent.removeChild(sbFront);
+        if (this.sbFront != null && this.sbFront.parent != null) {
+            this.sbFront.parent.removeChild(this.sbFront);
         }
-        var sbBack: HSpriteBatch = this.sbBack;
-        if (sbBack != null && sbBack.parent != null) {
-            sbBack.parent.removeChild(sbBack);
+        if (this.sbBack != null && this.sbBack.parent != null) {
+            this.sbBack.parent.removeChild(this.sbBack);
         }
         for (s in this.scarfs) {
             s.dispose();
@@ -288,8 +286,7 @@ class ScarfSegment {
     }
 
     public function push(pow: Float): Void {
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.setF("recentScarfPush", 0.4 * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("recentScarfPush", 0.4 * this.owner.cd.baseFps, false);
         var owner: Entity = this.owner;
         var cond: Null<Bool> = null;
         this.dx = this.dx + (cast(cond, Bool) ? (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1) : 8.0 + Math.random() * 2.0) * pow * (0.3 + 0.7 * (1.0 - this.depth));

@@ -19,8 +19,7 @@ class ExtraHeal extends Power {
         this.owner.spr.get_anim().play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("casting", d * this.cd.baseFps, false);
+        this.cd.setF("casting", d * this.cd.baseFps, false);
         if (this.item == null) {
             itemData = null;
         } else {

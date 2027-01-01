@@ -35,8 +35,7 @@ class GardenerSicklesPower extends Power {
         this.owner.setAffectS(5, cast(castTime, Float));
         this.owner.setAffectS(4, cast(castTime, Float));
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("cast", cast(castTime, Float) * this.cd.baseFps, false);
+        this.cd.setF("cast", cast(castTime, Float) * this.cd.baseFps, false);
         super.setDurationS(99999.0);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_sickle_use, null, null, null);
         (cast this.owner : en.Hero).resetCooldownForItem(this.item);

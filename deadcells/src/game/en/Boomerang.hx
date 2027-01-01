@@ -52,8 +52,7 @@ class Boomerang extends Entity {
         dx *= cast(this.inf.props.speed, Float);
         dx *= 3.0;
         this.dy = dx;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("lifeLimit", cast(this.inf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("lifeLimit", cast(this.inf.props.duration, Float) * this.cd.baseFps, false);
         var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_boomerang_loop, this.getFootX(), this.getFootY(), 0.4, null, null);
         e.holdWhile(function(): Bool {
         if (this.life > 0) {
@@ -81,11 +80,9 @@ class Boomerang extends Entity {
 
     public function updateSkin(): Void {
         if (this.isPowerful) {
-            var spr2: HSprite = this.spr;
-            spr2.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.has("blood") ? "boomerangBloodPower" : "boomerangPower"));
+            this.spr.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.has("blood") ? "boomerangBloodPower" : "boomerangPower"));
         } else {
-            var spr3: HSprite = this.spr;
-            spr3.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.has("blood") ? "boomerangBlood" : "boomerang"));
+            this.spr.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.has("blood") ? "boomerangBlood" : "boomerang"));
         }
     }
 
@@ -113,8 +110,7 @@ class Boomerang extends Entity {
             return;
         }
         if (!this.cd.hasSetF("hitLimit" + e.__uid, cast(this.inf.props.tick, Float) * this.cd.baseFps, false) && this.onTouchTarget(e)) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("blood", 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("blood", 99999.0 * this.cd.baseFps, false);
             this.updateSkin();
             var parent: Entity = this.parent;
             var value2: Float = this.backHits / cast(this.inf.props.count, Int);
@@ -190,8 +186,7 @@ class Boomerang extends Entity {
         }
         if (!this.comingBack) {
             this.comingBack = true;
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("recentComeBack", 0.23 * this.cd.baseFps, false);
+            this.cd.setF("recentComeBack", 0.23 * this.cd.baseFps, false);
             this.ang += 3.14 + (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
         }
     }
@@ -214,8 +209,7 @@ class Boomerang extends Entity {
     public override function fixedUpdate(): Void {
         var flag: Bool;
         if (this.parent != null) {
-            var parent3: Entity = this.parent;
-            flag = !(parent3.life > 0 && !parent3.destroyed);
+            flag = !(this.parent.life > 0 && !this.parent.destroyed);
         } else {
             flag = true;
         }
@@ -224,8 +218,7 @@ class Boomerang extends Entity {
             return;
         }
         if (this.comingBack) {
-            var parent4: Entity = this.parent;
-            var ang3: Float = (parent4 == null ? 0.0 : Math.atan2(parent4.getCenterY() - this.getCenterY(), parent4.getFootX() - this.getFootX()));
+            var ang3: Float = (this.parent == null ? 0.0 : Math.atan2(this.parent.getCenterY() - this.getCenterY(), this.parent.getFootX() - this.getFootX()));
             var ang2: Float = this.ang;
             var ang4: Float = ang3;
             while (ang4 < -3.141592653589793) {
@@ -253,8 +246,7 @@ class Boomerang extends Entity {
                 this.dy *= 0.85;
             }
 this.ang += ({
-            var parent2: Entity = this.parent;
-            var ang: Float = (parent2 == null ? 0.0 : Math.atan2(parent2.getCenterY() - this.getCenterY(), parent2.getFootX() - this.getFootX()));
+            var ang: Float = (this.parent == null ? 0.0 : Math.atan2(this.parent.getCenterY() - this.getCenterY(), this.parent.getFootX() - this.getFootX()));
             var ang4: Float = this.ang;
             var ang2: Float = ang;
             while (ang2 < -3.141592653589793) {
@@ -304,9 +296,8 @@ this.ang += ({
         }
         var levelMap2: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
-        var cy3: Int = this.cy;
         var flag3: Bool;
-        if (levelMap2.hasColl(cx2, cy3)) {
+        if (levelMap2.hasColl(cx2, this.cy)) {
             var dx3: Float = this.dx;
             flag3 = (dx3 > 0.0 ? 1 : (dx3 < 0.0 ? -1 : 0)) == this.dir;
         } else {

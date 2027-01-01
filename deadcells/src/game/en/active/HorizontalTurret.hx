@@ -64,13 +64,11 @@ class HorizontalTurret extends en.active.Turret {
 
     public override function dispose(): Void {
         super.dispose();
-        var bow02: HSprite = this.bow0;
-        if (bow02 != null && bow02.parent != null) {
-            bow02.parent.removeChild(bow02);
+        if (this.bow0 != null && this.bow0.parent != null) {
+            this.bow0.parent.removeChild(this.bow0);
         }
-        var bow12: HSprite = this.bow1;
-        if (bow12 != null && bow12.parent != null) {
-            bow12.parent.removeChild(bow12);
+        if (this.bow1 != null && this.bow1.parent != null) {
+            this.bow1.parent.removeChild(this.bow1);
         }
     }
 
@@ -94,11 +92,9 @@ class HorizontalTurret extends en.active.Turret {
 
     public function set_leftBow(v: Bool): Bool {
         if (v) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("leftBow", 2.0 * this.cd.baseFps, false);
+            this.cd.setF("leftBow", 2.0 * this.cd.baseFps, false);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("leftBow");
+            this.cd.unset("leftBow");
         }
         if (this.get_leftBow() && this.get_rightBow()) {
             this.set_rightBow(false);
@@ -112,11 +108,9 @@ class HorizontalTurret extends en.active.Turret {
 
     public function set_rightBow(v: Bool): Bool {
         if (v) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("rightBow", 2.0 * this.cd.baseFps, false);
+            this.cd.setF("rightBow", 2.0 * this.cd.baseFps, false);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("rightBow");
+            this.cd.unset("rightBow");
         }
         if (this.get_leftBow() && this.get_rightBow()) {
             this.set_leftBow(false);
@@ -187,34 +181,26 @@ class HorizontalTurret extends en.active.Turret {
         var sdir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         if (sdir == -1) {
             this.set_leftBow(true);
-            var bow02: HSprite = this.bow0;
-            bow02.scaleX = 0.5;
-            var bow03: HSprite = this.bow0;
-            bow03.scaleY += 0.5;
+            this.bow0.scaleX = 0.5;
+            this.bow0.scaleY += 0.5;
         }
         if (sdir == 1) {
             this.set_rightBow(true);
-            var bow12: HSprite = this.bow1;
-            bow12.scaleX = 0.5;
-            var bow13: HSprite = this.bow1;
-            bow13.scaleY += 0.5;
+            this.bow1.scaleX = 0.5;
+            this.bow1.scaleY += 0.5;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("shake", 0.2 * this.cd.baseFps, false);
+        this.cd.setF("shake", 0.2 * this.cd.baseFps, false);
         var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData2 = (item3.getItemData());
+            itemData2 = (this.item.getItemData());
         }
-        var propsDps: Dynamic = itemData2.props.dps;
-        propsDps2 = Const.toFloat(propsDps);
+        propsDps2 = Const.toFloat(itemData2.props.dps);
         if (this.item == null) {
             itemData = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData = (item4.getItemData());
+            itemData = (this.item.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
         atk.breachBonus = -1.0;

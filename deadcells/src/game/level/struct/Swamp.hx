@@ -70,9 +70,8 @@ class Swamp extends level.LevelStruct {
     }
 
     public function getEnds(node: RoomNode, ends: Array<String>, checkAnyway: Bool = false): Void {
-        var childrenLength: Int = node.children.length;
         var child: RoomNode;
-        switch (childrenLength) {
+        switch (node.children.length) {
             case 0:
                 ends.push(node.uid);
             case 1:
@@ -281,8 +280,7 @@ class Swamp extends level.LevelStruct {
         }
         var runicDoor: RoomNode = super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 2, null, null, null, [this.rng.arraySplice(cast branchRooms)]);
         if (runicDoor.parent.group == 73) {
-            var parentUid: String = runicDoor.parent.uid;
-            switch (parentUid) {
+            switch (runicDoor.parent.uid) {
                 case "treeTop0", "treeTop1", "treeTop3":
                     runicDoor.setConstraint(LinkConstraint.LeftOnly);
                 case "treeTop2", "treeTop4":

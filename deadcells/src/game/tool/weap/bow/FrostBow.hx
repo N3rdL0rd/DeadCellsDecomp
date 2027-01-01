@@ -20,8 +20,7 @@ class FrostBow extends tool.weap.BaseBow {
             return;
         }
         this.owner._level.fx.tailFrost(b, Const.color("IceColor"));
-        var bSpr: HSprite = b.spr;
-        bSpr.scaleY *= -1.0;
+        b.spr.scaleY *= -1.0;
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {

@@ -45,8 +45,7 @@ class SewerShort extends level.LevelStruct {
             installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var purple: tool.DLCId = tool.DLCId.Purple;
-        switch (purple) {
+        switch (tool.DLCId.Purple) {
             case RiseOfTheGiant:
                 installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
@@ -79,8 +78,7 @@ class SewerShort extends level.LevelStruct {
             installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var theQueenAndTheSea: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
-        switch (theQueenAndTheSea) {
+        switch (tool.DLCId.TheQueenAndTheSea) {
             case RiseOfTheGiant:
                 installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:

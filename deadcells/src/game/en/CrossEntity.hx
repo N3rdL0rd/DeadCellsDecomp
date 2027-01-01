@@ -368,8 +368,7 @@ class CrossEntity extends Entity {
         this.stayBeginCounter = this.counter;
         this.targetX = this.cx + this.xr;
         this.dx = 0.0;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("stay", cast(this.infos.props.duration2, Float) * this.cd.baseFps, false);
+        this.cd.setF("stay", cast(this.infos.props.duration2, Float) * this.cd.baseFps, false);
         this.attackData.addTag(2);
     }
 
@@ -378,8 +377,7 @@ class CrossEntity extends Entity {
         this.dir = -this.initDir;
         this.dx = 0.05 * this.dir;
         this.isReturning = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("lifeTime", cast(this.infos.props.duration3, Float) * this.cd.baseFps, false);
+        this.cd.setF("lifeTime", cast(this.infos.props.duration3, Float) * this.cd.baseFps, false);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -448,8 +446,7 @@ class CrossEntity extends Entity {
             return;
         }
         var tick: Float = cast(this.infos.props.tick, Float) * (this.cd.has("stay") ? 0.5 : 1.0);
-        var cd2: tool.Cooldown = this.cd;
-        if (!cd2.hasSetF("ignore" + opponent.__uid, cast(this.infos.props.tick, Float) * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("ignore" + opponent.__uid, cast(this.infos.props.tick, Float) * this.cd.baseFps, false)) {
             var attackData: tool.atk.AttackData = this.attackData;
             var atk: tool.atk.AttackData = tool.atk.AttackData._create(attackData.source, attackData.baseDmg, attackData.sourceTier);
             atk.carrier = attackData.carrier;

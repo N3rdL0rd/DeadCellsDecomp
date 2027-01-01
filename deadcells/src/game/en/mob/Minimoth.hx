@@ -193,15 +193,13 @@ class Minimoth extends en.Mob {
         this.roll = super.createOldMobSkill(this.rollInfo);
         this.roll.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.ToolCdInst;
-        var arg0ATarget: Entity = this.aTarget;
-        var dir: Int = (arg0ATarget == null ? this.dir : (this.getFootX() > arg0ATarget.getFootX() ? -1 : 1));
+        var dir: Int = (this.aTarget == null ? this.dir : (this.getFootX() > this.aTarget.getFootX() ? -1 : 1));
         this.dir = -dir;
         this._level.fx.dash(this, this.dir, 7628951);
         this.roll.playReleaseSfx(null, null);
         this.bump(this.dir * 0.2, -0.1, null);
         this.spr.get_anim().stopWithStateAnims();
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.setF("rolling", cast(this.rollInfo.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("rolling", cast(this.rollInfo.props.duration, Float) * this.cd.baseFps, false);
         this.queueAttack(this.wave, false, null);
     };
     }
@@ -398,8 +396,7 @@ class Minimoth extends en.Mob {
         if (this.aTarget != null) {
             super.lookAt(this.aTarget);
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("rolling");
+        this.cd.unset("rolling");
         super.lockAiS(0.4);
     }
 

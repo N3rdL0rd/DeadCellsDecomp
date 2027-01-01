@@ -21,8 +21,7 @@ class CliffMapGenerator extends MapGenerator {
             for (vtpl in validTemplates) {
                 var xMin: Int;
                 xMin = this.xMin;
-                var vtplCx: Int = vtpl.cx;
-                var vxMin: Int = (xMin < vtplCx ? xMin : vtplCx);
+                var vxMin: Int = (xMin < vtpl.cx ? xMin : vtpl.cx);
                 var xMax: Int;
                 xMax = this.xMax;
                 var n: Int = vtpl.cx + vtpl.tpl.wid;

@@ -23,8 +23,7 @@ class HomingSoul extends en.Bullet {
         super.initOrigin(from.get_shootX(), from.get_shootY());
         this.dx = Math.cos(ang) * this.speed;
         this.dy = Math.sin(ang) * this.speed;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("life", lifeDuration * this.cd.baseFps, false);
+        this.cd.setF("life", lifeDuration * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {

@@ -81,8 +81,7 @@ class RunicZDoor extends en.inter.ZDoor {
         var hSprite3: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 1, 1);
         this.hsDarkDoor = hSprite3;
         this.hsDarkDoor.set_visible(false);
-        var hsDarkDoor: HSprite = this.hsDarkDoor;
-        hsDarkDoor.x = -1.0;
+        this.hsDarkDoor.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this.hsDoor.addChild(this.hsDarkDoor);
@@ -104,8 +103,7 @@ class RunicZDoor extends en.inter.ZDoor {
         }
         if (this.isOpen) {
             this.hsDarkDoor.set_visible(true);
-            var hsDoor: HSprite = this.hsDoor;
-            hsDoor.scaleX = 0.25 * (this.isArrival ? -1 : 1);
+            this.hsDoor.scaleX = 0.25 * (this.isArrival ? -1 : 1);
         }
     }
 

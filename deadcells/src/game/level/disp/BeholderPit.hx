@@ -60,9 +60,8 @@ class BeholderPit extends BiomeDisp {
         for (m in r.getMarkersOfType("CustomDeco")) {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
-            var mCustomId: String = m.customId;
-            if (mCustomId != null) {
-                switch (mCustomId) {
+            if (m.customId != null) {
+                switch (m.customId) {
                     case "CemBuilding":
                         {
                         var dpRoomWallsBg: Int = Const.DP_ROOM_WALLS_BG;

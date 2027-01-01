@@ -13,8 +13,7 @@ class Shockwave extends Power {
         if (this.item == null) {
             itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
         }
         if (cast(itemData.props.effectCharge, Float) > 0.0) {
             var play: AnimManager = owner.spr.get_anim().play("headPopStart", null, null);
@@ -22,14 +21,12 @@ class Shockwave extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem = this.item;
-                itemData2 = (item4.getItemData());
+                itemData2 = (this.item.getItemData());
             }
             if (!play.destroyed && play.stack.length > 0) {
                 var stack: AnimInstance;
                 stack = play.stack[play.stack.length - 1];
-                var propsSpeed: Null<Float> = itemData2.props.speed;
-                stack.speed = cast(propsSpeed, Float);
+                stack.speed = cast(itemData2.props.speed, Float);
             }
         }
         var owner2: en.Hero = (cast this.owner : en.Hero);
@@ -37,8 +34,7 @@ class Shockwave extends Power {
         if (this.item == null) {
             itemData3 = null;
         } else {
-            var item5: tool.InventItem = this.item;
-            itemData3 = (item5.getItemData());
+            itemData3 = (this.item.getItemData());
         }
         owner2.lockControlsS(cast(itemData3.props.lock, Float));
         (cast this.owner : en.Hero).airControl();
@@ -46,8 +42,7 @@ class Shockwave extends Power {
         if (this.item == null) {
             itemData4 = null;
         } else {
-            var item6: tool.InventItem = this.item;
-            itemData4 = (item6.getItemData());
+            itemData4 = (this.item.getItemData());
         }
         super.setDurationS(cast(itemData4.props.effectCharge, Float));
     }

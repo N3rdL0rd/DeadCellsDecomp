@@ -319,9 +319,8 @@ class LockedDoorButton extends en.Interactive {
             i = tool.InventItem.fromItem(this.door.keyKind, null);
             var langT2: GetText = Lang.t;
             var rtNeutral7166: Bool = false;
-            var iKind2: tool.InventItemKind = i.kind;
             var rtResult6652: String;
-            switch (iKind2) {
+            switch (i.kind) {
                 case Weapon(_):
                     var rtName = i.getOnlyName(rtNeutral7166);
                     var rtSuffix: String;

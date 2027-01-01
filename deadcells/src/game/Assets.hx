@@ -761,11 +761,10 @@ class Assets {
         if (autoDetect) {
             var controller2: tool.Controller = Boot.ME.controller;
             if (controller2.gc != null && controller2.gc.device != null) {
-                var gc2: GamePad = controller2.gc;
-                if (gc2.device == null) {
+                if (controller2.gc.device == null) {
                     name2 = null;
                 } else {
-                    name2 = gc2.device.get_name();
+                    name2 = controller2.gc.device.get_name();
                 }
                 isPS4 = name2.indexOf("PS4", null) >= 0;
             } else {
@@ -1510,24 +1509,19 @@ class Assets {
                 tool.log.LogUtils.logError("" + id + " is not handle in this case because you forgot it or it's still in WIP section", cast { fileName: "src/Assets.hx", lineNumber: 1447, className: "Assets", methodName: "getSprMob" });
         }
         if (spr != null && spr.lib != null) {
-            var rpLib2776 = spr.lib;
-            if (rpLib2776.exists("idle")) {
+            if (spr.lib.exists("idle")) {
                 spr.get_anim().play("idle", null, null).loop(null);
             } else {
-                var rpLib2779 = spr.lib;
-                if (rpLib2779.exists("Idle")) {
+                if (spr.lib.exists("Idle")) {
                     spr.get_anim().play("Idle", null, null).loop(null);
                 } else {
-                    var rpLib2782 = spr.lib;
-                    if (rpLib2782.exists("fly")) {
+                    if (spr.lib.exists("fly")) {
                         spr.get_anim().play("fly", null, null).loop(null);
                     } else {
-                        var rpLib2785 = spr.lib;
-                        if (rpLib2785.exists("heroTrackerIdleA")) {
+                        if (spr.lib.exists("heroTrackerIdleA")) {
                             spr.get_anim().play("heroTrackerIdleA", null, null).loop(null);
                         } else {
-                            var rpLib2788 = spr.lib;
-                            if (rpLib2788.exists("behemothWalkIdleA")) {
+                            if (spr.lib.exists("behemothWalkIdleA")) {
                                 spr.get_anim().play("behemothWalkIdleA", null, null).loop(null);
                             }
                         }

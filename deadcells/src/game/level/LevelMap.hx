@@ -458,8 +458,7 @@ class LevelMap implements hxbit.Serializable {
                 }
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (!(m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei)) continue; {
-                        var mKind: String = m.kind;
-                        switch (mKind) {
+                        switch (m.kind) {
                             case "AutoRetractableSpikes", "Spikes":
                                 for (x in 0...m.width) {
                                     for (y in 0...m.height) {
@@ -614,8 +613,7 @@ class LevelMap implements hxbit.Serializable {
                 }
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (!(m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei)) continue; {
-                        var mKind2: String = m.kind;
-                        switch (mKind2) {
+                        switch (m.kind) {
                             case "AutoRetractableSpikes", "Spikes":
                                 for (x in 0...m.width) {
                                     for (y in 0...m.height) {
@@ -970,9 +968,8 @@ class LevelMap implements hxbit.Serializable {
                 cx = r.x + m.cx;
                 var cy: Int;
                 cy = r.y + m.cy;
-                var mKind: String = m.kind;
                 var h: Int;
-                switch (mKind) {
+                switch (m.kind) {
                     case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "KeyLockedDoor", "MoneyDoor", "TimedDoor", "TriggeredDoor", "TwitchDoor":
                         h = 4;
                     case "Door":
@@ -1008,12 +1005,11 @@ class LevelMap implements hxbit.Serializable {
             }
             for (m in (cast r.markers : Array<Marker>)) {
                 if (m.kind == "OverrideColOutside" && r.flags.toInt() & 8 != 0) {
-                    var mCustomId: String = m.customId;
                     var colType: ColType;
-                    if (mCustomId == null) {
+                    if (m.customId == null) {
                         colType = ColType.Empty;
                     } else {
-                        colType = switch (mCustomId) {
+                        colType = switch (m.customId) {
                             case "Empty": ColType.Empty;
                             case "Invisible": ColType.Invisible;
                             case "Ladder": ColType.Ladder;
@@ -2559,9 +2555,8 @@ class LevelMap implements hxbit.Serializable {
         for (lt in leftTransitions) {
             for (rt in rightTransitions) {
                 if (rt.xmin >= lt.xmin && rt.xmin < lt.xmax) {
-                    var ltXmin: Int = lt.xmin;
                     var n4: Int = rt.xmax - rt.xmin >> 1;
-                    rt.xmin = lt.xmax = ltXmin + n4;
+                    rt.xmin = lt.xmax = lt.xmin + n4;
                 }
             }
         }

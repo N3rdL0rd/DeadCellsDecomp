@@ -130,14 +130,11 @@ class MvWalk extends tool.AutoMove {
             var flag2: Bool;
             if (parent3._level != null && parent3.getLevelMap() != null) {
                 var groundMap: LevelMap = parent3.getLevelMap();
-                var groundX: Int = parent3.cx;
                 var groundY: Int = parent3.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && parent3.yr >= parent3.getLevelMap().getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr) && parent3.dy == 0.0)) {
+                if (!(groundMap.hasColl(parent3.cx, groundY) && parent3.yr >= parent3.getLevelMap().getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr) && parent3.dy == 0.0)) {
                     if (!parent3.ignoreSlopes && Math.abs(parent3.dy) < 0.1) {
                         var slopeMap: LevelMap = parent3.getLevelMap();
-                        var slopeX: Int = parent3.cx;
-                        var slopeY: Int = parent3.cy;
-                        flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag2 = parent3.cx >= 0 && parent3.cx < slopeMap.wid && parent3.cy >= 0 && parent3.cy < slopeMap.hei && slopeMap.collisions[parent3.cx + parent3.cy * slopeMap.wid] & 512 != 0;
                     } else {
                         flag2 = false;
                     }
@@ -158,8 +155,7 @@ class MvWalk extends tool.AutoMove {
             return false;
         }
         this.stop();
-        var parent4: Entity = this.parent;
-        parent4.dir = dcx > 0 ? 1 : -1;
+        this.parent.dir = dcx > 0 ? 1 : -1;
         this.curJump = {
             fx: this.parent.getFootX(),
             tx: (this.parent.cx + 0.5 + dcx) * 24.0,
@@ -187,8 +183,7 @@ class MvWalk extends tool.AutoMove {
         }
         var value: Float = (this.parent.getFootX() - targetX) * 0.041666666666666664;
         var dist: Float = (value < 0.0 ? -value : value);
-        var parent3: Entity = this.parent;
-        parent3.dir = this.parent.getFootX() < targetX ? 1 : -1;
+        this.parent.dir = this.parent.getFootX() < targetX ? 1 : -1;
         this.curJump = { fx: this.parent.getFootX(), tx: targetX, y: this.parent.getFootY(), ratio: (0 : Float), spd: spd * 0.3 / dist, hei: cHei * 24.0 };
         return true;
     }
@@ -302,8 +297,7 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function stop(): Void {
-        var pathLength: Int = this.path.length;
-        if (pathLength > 0) {
+        if (this.path.length > 0) {
             var path: tool.Path = this.path;
             path.length = path.offset = 0;
         }

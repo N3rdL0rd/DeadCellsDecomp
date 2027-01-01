@@ -38,8 +38,7 @@ class CaptainChicken extends en.TwitchPet {
         super.disableAllPhysics();
         this.tx = this.getFootX();
         this.ty = this.getFootY();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
+        this.cd.setF("atkLock", 0.5 * this.cd.baseFps, false);
         this.stopFlight();
     }
 
@@ -120,8 +119,7 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public function startFlight(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("flying", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("flying", 99999.0 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.None;
         this.frict = Const.value0("TwitchChickenFrict");
         this.dx *= 0.3;
@@ -130,8 +128,7 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public function stopFlight(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("flying");
+        this.cd.unset("flying");
         this.collisionMode = CollisionMode.Normal;
         this.frict = Const.value1("TwitchChickenFrict");
         if (this.spr != null) {
@@ -146,8 +143,7 @@ class CaptainChicken extends en.TwitchPet {
             return;
         }
         this.delayedDirVal = d;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("delayedDir", 0.1 * this.cd.baseFps, false);
+        this.cd.setF("delayedDir", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

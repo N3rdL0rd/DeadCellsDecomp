@@ -871,8 +871,7 @@ class Distillery extends BiomeDisp {
             return;
         }
         if (junk.id > 0 && junk.id < 5) {
-            var junkId: Int = junk.id;
-            switch (junkId) {
+            switch (junk.id) {
                 case 1:
                     this.pshhtMachines.push({ x: x - 58.0, y: y + 48.0, r: -0.75 });
                     this.pshhtMachines.push({ x: x + 43.0, y: y + 102.0, r: cast 0 });

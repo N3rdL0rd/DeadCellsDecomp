@@ -198,8 +198,7 @@ class Infection extends Process {
     public function cancelGracePeriodFrom(mob: en.Mob): Void {
         this.gracePeriodSources.remove(mob);
         if (mob.cd != null) {
-            var mobCd: tool.Cooldown = mob.cd;
-            mobCd.unset("infectionGracePeriod");
+            mob.cd.unset("infectionGracePeriod");
         }
     }
 }

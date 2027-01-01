@@ -20,8 +20,7 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var keyKind: String = this.keyKind;
-        switch (keyKind) {
+        switch (this.keyKind) {
             case "BankFloor1Keycard":
                 super.initDoorSkin("entrance/floor1Door", "entrance/floor1DoorSide", "entrance/hingefloor1Door", null, null, this._level.slib);
             case "BankFloor2Keycard":
@@ -35,8 +34,7 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (this._closed && !this._breakable && a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.ThrowingSpearWeapon)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("resetTpItems", 0.2 * this.cd.baseFps, false);
+            this.cd.setF("resetTpItems", 0.2 * this.cd.baseFps, false);
         }
     }
 
@@ -52,8 +50,7 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
         var levelMap: LevelMap = this.getLevelMap();
         if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
             var minimapSpriteId: String = "";
-            var keyKind: String = this.keyKind;
-            switch (keyKind) {
+            switch (this.keyKind) {
                 case "BankFloor1Keycard":
                     minimapSpriteId = "minimapLockDoorBank1";
                 case "BankFloor2Keycard":

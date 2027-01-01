@@ -127,8 +127,7 @@ class DookuCastle extends level.LevelStruct {
         }
         super.addRooms("Combat", null, 119, this.combatRoomCountBeforeSpecialRoom, "bigRoom1-ExitEnd", "specialRoom7", null);
         var isRoomNodeInBigRoomGroup: ((RoomNode) -> Bool) = function(r: RoomNode): Bool {
-            var rGroup: Int = r.group;
-            switch (rGroup) {
+            switch (r.group) {
                 case 122, 123, 124, 125:
                 default:
                     return false;

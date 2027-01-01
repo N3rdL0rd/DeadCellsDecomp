@@ -224,8 +224,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.laserTl.shuffle();
         }
         if (this._level.game.hero != null && this._level.game.hero.cd != null) {
-            var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd.setF("ignoreLastStablePt", 99999.0 * this._level.game.hero.cd.baseFps, false);
+            this._level.game.hero.cd.setF("ignoreLastStablePt", 99999.0 * this._level.game.hero.cd.baseFps, false);
         }
         this.cameraYFocusMagmaBall = (this.floatingPlatforms[1].get_floorY() - 15) * 24;
         this.defeatAchievement = EAchievement.FIGHT_BEAT_DOOKU_BEAST;
@@ -530,8 +529,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.sprite.anim.blendMode = h2d.BlendMode.Alpha;
         this.delayer.cancelEverything();
         this.cd.cdList = new Array();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("pickNewTarget", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("pickNewTarget", 99999.0 * this.cd.baseFps, false);
         super.cleanDOT();
         super.cancelVelocities();
         super.removeAllAffects(8);
@@ -539,18 +537,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllAffects(15);
         super.removeAllAffects(10);
         super.removeAllAffects(133);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("headLaser");
-        var cd4: tool.Cooldown = this.cd;
-        cd4.unset("targetHeadLaser");
-        var cd5: tool.Cooldown = this.cd;
-        cd5.unset("onHeroHeadLaser");
-        var cd6: tool.Cooldown = this.cd;
-        cd6.unset("screenFlight");
-        var cd7: tool.Cooldown = this.cd;
-        cd7.unset("throwingRock");
-        var cd8: tool.Cooldown = this.cd;
-        cd8.unset("fireBall");
+        this.cd.unset("headLaser");
+        this.cd.unset("targetHeadLaser");
+        this.cd.unset("onHeroHeadLaser");
+        this.cd.unset("screenFlight");
+        this.cd.unset("throwingRock");
+        this.cd.unset("fireBall");
         this.dx = 0.0;
         this.dy = 0.0;
         this.frict = 0.3;
@@ -560,10 +552,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             sprite.anim.state.setAnimationByName(0, "death", false);
         }
         this.head.visible = false;
-        var cd9: tool.Cooldown = this.cd;
-        cd9.setF("dead", 99999.0 * this.cd.baseFps, false);
-        var cd10: tool.Cooldown = this.cd;
-        cd10.setF("waitTime", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("dead", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("waitTime", 99999.0 * this.cd.baseFps, false);
         var gc: GameCinematic = new GameCinematic();
         var user: User = this.getUser();
         user.story.counters.set("killedDookuBeast", 1);
@@ -3410,9 +3400,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function createAlly(posX: Int, posY: Int, k: String, elite: Null<Bool> = false): en.Mob {
-        var level2: pr.Level = this._level;
         var levelMap: LevelMap = this.getLevelMap();
-        var e: en.Mob = en.Mob.create(k, level2, posX, posY, levelMap.mobDmgTier);
+        var e: en.Mob = en.Mob.create(k, this._level, posX, posY, levelMap.mobDmgTier);
         e.setAffectS(35, 99999.0);
         e.setAffectS(63, 3.0);
         e.setNemesisTarget(this.aTarget);
@@ -3542,8 +3531,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setAction(newAction: en.mob.boss.DookuBeastAction, isAQueueAttack: Bool = false): Void {
         this.curAction = newAction;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("waitTime");
+        this.cd.unset("waitTime");
         if (!this.startAction(newAction, isAQueueAttack)) {
             this.resetAndWait(cast 1);
         }
@@ -4031,8 +4019,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (sprite.dooku.cd == null || !sprite.dooku.cd.has("dead")) {
                     sprite.anim.state.setAnimationByName(0, "atkFireballEnd", false);
                 }
-                var cd3: tool.Cooldown = this.cd;
-                cd3.unset("fireBall");
+                this.cd.unset("fireBall");
                 this.frict = 0.3;
             }
         }

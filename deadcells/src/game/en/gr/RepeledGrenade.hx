@@ -23,8 +23,7 @@ class RepeledGrenade extends en.Grenade {
         this.dy -= (0.95 + Math.random() * 0.10000000000000009) * 0.3;
         this.gravity = Const.value0("Gravity") * 0.6;
         this.frict = 0.99;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("gTimer", 0.5 * this.cd.baseFps, false);
+        this.cd.setF("gTimer", 0.5 * this.cd.baseFps, false);
         super.setPosPixel(g.getFootX(), g.getCenterY());
         this._level.fx.repeledGrenade(this);
     }

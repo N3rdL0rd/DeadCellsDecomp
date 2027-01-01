@@ -210,8 +210,7 @@ class BiomeDisp extends LevelDisp {
                 cx = m.cx + r.x;
                 var cy: Int;
                 cy = m.cy + r.y;
-                var mKind: String = m.kind;
-                switch (mKind) {
+                switch (m.kind) {
                     case "FireDeco":
                         this.addFireDeco(m, cx, cy, m.xr, m.yr, null, null, null, r.flags.toInt() & 4 != 0, m.dir, 0.5, false);
                     case "GodRayDeco":
@@ -222,8 +221,7 @@ class BiomeDisp extends LevelDisp {
                         continue;
                 }
             }
-            var rRType: String = r.rType;
-            switch (rRType) {
+            switch (r.rType) {
                 case "FlaskRoom":
                     this.initFlasks(r);
                 case "Special":
@@ -243,8 +241,7 @@ class BiomeDisp extends LevelDisp {
     public function flaskPosValid(x: Float, y: Float): Bool {
         var dist: Float = 28.799999999999997;
         for (flask in this.posFlasks) {
-            var flaskX: Float = flask.x;
-            if ((flaskX - x) * (flaskX - x) + (flask.y - y) * (flask.y - y) < dist * dist) {
+            if ((flask.x - x) * (flask.x - x) + (flask.y - y) * (flask.y - y) < dist * dist) {
                 return false;
             }
         }
@@ -2508,11 +2505,9 @@ class BiomeDisp extends LevelDisp {
 
     public override function renderRoofs(): Void {
         super.renderRoofs();
-        var levelSlib: SpriteLib = this.level.slib;
         var flag: Bool;
-        if (levelSlib.exists("roofLeft")) {
-            var levelSlib2: SpriteLib = this.level.slib;
-            flag = !(levelSlib2.exists("roofRight"));
+        if (this.level.slib.exists("roofLeft")) {
+            flag = !(this.level.slib.exists("roofRight"));
         } else {
             flag = true;
         }
@@ -2527,8 +2522,7 @@ class BiomeDisp extends LevelDisp {
 
     public override function renderStructures(): Void {
         super.renderStructures();
-        var levelSlib: SpriteLib = this.level.slib;
-        if (levelSlib.exists("woodenBeam")) {
+        if (this.level.slib.exists("woodenBeam")) {
             for (r in this.level.map.rooms) {
                 for (m in r.getMarkersOfType("UnderStructure")) {
                     var rng: Rand;
@@ -2562,9 +2556,8 @@ class BiomeDisp extends LevelDisp {
                         hei++;
                     }
                     var remainingHei: Int = hei;
-                    var levelSlib2: SpriteLib = this.level.slib;
                     var t: h2d.Tile;
-                    if (levelSlib2.exists("woodenBeamTop")) {
+                    if (this.level.slib.exists("woodenBeamTop")) {
                         t = this.level.slib.getTileRandom("woodenBeamTop", 0.0, 0.0, this.rng.random, null);
                         var th: Int = Std.int(t.height / 24.0);
                         if (hei >= th) {
@@ -2600,8 +2593,7 @@ class BiomeDisp extends LevelDisp {
 
     public function addLightFX(group: String): HSpriteBE {
         var assetsFx: SpriteLib = Assets.fx;
-        var sbAddProps: HSpriteBatch = this.sbAddProps;
-        var light: HSpriteBE = assetsFx.hbe_getAndPlay(sbAddProps, group);
+        var light: HSpriteBE = assetsFx.hbe_getAndPlay(this.sbAddProps, group);
         this.lightFX.push(light);
         return light;
     }
@@ -4520,8 +4512,7 @@ class BiomeDisp extends LevelDisp {
                     l.depth = 0.5;
                     var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }> = [];
                     var assetsFx: SpriteLib = Assets.fx;
-                    var sbAddProps: HSpriteBatch = this.sbAddProps;
-                    var light: HSpriteBE = assetsFx.hbe_get(sbAddProps, "treasureGodRay", 0.5, 0.0);
+                    var light: HSpriteBE = assetsFx.hbe_get(this.sbAddProps, "treasureGodRay", 0.5, 0.0);
                     light.a = 0.75;
                     light.x = px;
                     light.y = py - 36.0;
@@ -4560,17 +4551,13 @@ class BiomeDisp extends LevelDisp {
         for (p in a) {
             var dist: Float;
             if (null != null) {
-                var pCx: Float = p.cx;
-                var pCy: Float = p.cy;
                 var cx2: Float = null.cx;
                 var cy2: Float = null.cy;
-                dist = Math.sqrt((pCx - cx2) * (pCx - cx2) + (pCy - cy2) * (pCy - cy2));
+                dist = Math.sqrt((p.cx - cx2) * (p.cx - cx2) + (p.cy - cy2) * (p.cy - cy2));
             } else {
-                var pCx2: Float = p.cx;
-                var pCy2: Float = p.cy;
                 var cx3: Float = cx;
                 var cy3: Float = cy;
-                dist = Math.sqrt((pCx2 - cx3) * (pCx2 - cx3) + (pCy2 - cy3) * (pCy2 - cy3));
+                dist = Math.sqrt((p.cx - cx3) * (p.cx - cx3) + (p.cy - cy3) * (p.cy - cy3));
             }
             if (dist < d) {
                 return true;

@@ -36,8 +36,7 @@ class MagicBowArrow extends en.Bullet {
         if (this.dx != 0.0 || this.dy != 0.0) {
             this.currAng = Math.atan2(this.dy, this.dx);
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("disabledTracking");
+        this.cd.unset("disabledTracking");
     }
 
     public override function fixedUpdate(): Void {
@@ -122,23 +121,19 @@ class MagicBowArrow extends en.Bullet {
                     distSq = 99999.0;
                 } else {
                     var cx4: Int = this.cx;
-                    var cx5: Float = this.cx;
                     var xr3: Float = this.xr;
-                    var value2: Float = cx5 + this.xr;
+                    var value2: Float = this.cx + this.xr;
                     var entityCx5: Int = entity.cx;
-                    var entityCx6: Float = entity.cx;
                     var entityXr2: Float = entity.xr;
-                    var value3: Float = value2 - (entityCx6 + entity.xr);
+                    var value3: Float = value2 - (entity.cx + entity.xr);
                     var cy4: Int = this.cy;
-                    var cy5: Float = this.cy;
                     var yr3: Float = this.yr;
-                    var value4: Float = cy5 + this.yr;
+                    var value4: Float = this.cy + this.yr;
                     var hei2: Float = this.hei;
                     var value5: Float = value4 - 0.020833333333333332 * this.hei;
                     var entityCy5: Int = entity.cy;
-                    var entityCy6: Float = entity.cy;
                     var entityYr2: Float = entity.yr;
-                    var value6: Float = entityCy6 + entity.yr;
+                    var value6: Float = entity.cy + entity.yr;
                     var entityHei: Float = entity.hei;
                     var value7: Float = value6 - 0.020833333333333332 * entity.hei;
                     distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
@@ -164,25 +159,21 @@ class MagicBowArrow extends en.Bullet {
                             ang2 = 0.0;
                         } else {
                             var entityCy7: Int = entity.cy;
-                            var entityCy8: Float = entity.cy;
                             var entityYr3: Float = entity.yr;
-                            var value10: Float = (entityCy8 + entity.yr) * 24.0;
+                            var value10: Float = (entity.cy + entity.yr) * 24.0;
                             var entityHei3: Float = entity.hei;
                             var value11: Float = value10 - entity.hei * 0.5;
                             var cy6: Int = this.cy;
-                            var cy7: Float = this.cy;
                             var yr4: Float = this.yr;
-                            var value12: Float = cy7 + this.yr;
+                            var value12: Float = this.cy + this.yr;
                             var hei4: Float = this.hei;
                             var y: Float = value11 - (value12 * 24.0 - this.hei * 0.5);
                             var entityCx7: Int = entity.cx;
-                            var entityCx8: Float = entity.cx;
                             var entityXr3: Float = entity.xr;
-                            var value14: Float = entityCx8 + entity.xr;
+                            var value14: Float = entity.cx + entity.xr;
                             var cx6: Int = this.cx;
-                            var cx7: Float = this.cx;
                             var xr4: Float = this.xr;
-                            ang2 = Math.atan2(y, value14 * 24.0 - (cx7 + this.xr) * 24.0);
+                            ang2 = Math.atan2(y, value14 * 24.0 - (this.cx + this.xr) * 24.0);
                         }
                         var angToEntity: Float = ang2 - ang;
                         if (Math.PI < angToEntity) {
@@ -203,9 +194,8 @@ class MagicBowArrow extends en.Bullet {
                             var targetHei: Float = target.hei;
                             var value17: Float = value16 - target.hei * 0.5;
                             var cy8: Int = this.cy;
-                            var cy9: Float = this.cy;
                             var yr5: Float = this.yr;
-                            var value18: Float = cy9 + this.yr;
+                            var value18: Float = this.cy + this.yr;
                             var hei5: Float = this.hei;
                             var y: Float = value17 - (value18 * 24.0 - this.hei * 0.5);
                             var targetCx: Int = target.cx;
@@ -213,9 +203,8 @@ class MagicBowArrow extends en.Bullet {
                             var targetXr: Float = target.xr;
                             var value20: Float = targetCx2 + target.xr;
                             var cx8: Int = this.cx;
-                            var cx9: Float = this.cx;
                             var xr5: Float = this.xr;
-                            ang3 = Math.atan2(y, value20 * 24.0 - (cx9 + this.xr) * 24.0);
+                            ang3 = Math.atan2(y, value20 * 24.0 - (this.cx + this.xr) * 24.0);
                         }
                         var angToTarget: Float = ang3 - ang;
                         if (Math.PI < angToTarget) {
@@ -238,8 +227,7 @@ class MagicBowArrow extends en.Bullet {
     }
 
     public function disableTracking(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("disabledTracking", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("disabledTracking", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

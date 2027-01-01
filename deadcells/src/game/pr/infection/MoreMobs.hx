@@ -54,8 +54,7 @@ class MoreMobs extends pr.InfectionRule {
             var mobSpawningPoint: tool.CPoint = this.findMobSpawningSpot(hero);
             if (mobSpawningPoint != null) {
                 this.spawnMobAtPos(mobSpawningPoint);
-                var cd2: Cooldown = this.cd;
-                cd2.setS("spawnMob", this.generateCDforMoreMobsRule(), true, null);
+                this.cd.setS("spawnMob", this.generateCDforMoreMobsRule(), true, null);
             }
         }
     }
@@ -157,18 +156,16 @@ class MoreMobs extends pr.InfectionRule {
             dh.score(function(element7) {
                 var flag4: Bool;
                 if (hero.dx != 0.0) {
-                    var heroDx: Float = hero.dx;
                     var dx: Float = element7.x - hero.cx;
-                    flag4 = (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) == (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
+                    flag4 = (hero.dx > 0.0 ? 1 : (hero.dx < 0.0 ? -1 : 0)) == (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
                 } else {
                     flag4 = false;
                 }
                 var flag5: Bool;
                 if (!flag4) {
                     if (hero.dy != 0.0) {
-                        var heroDy: Float = hero.dy;
                         var dy: Float = element7.y - hero.cy;
-                        flag5 = (heroDy > 0.0 ? 1 : (heroDy < 0.0 ? -1 : 0)) == (dy > 0.0 ? 1 : (dy < 0.0 ? -1 : 0));
+                        flag5 = (hero.dy > 0.0 ? 1 : (hero.dy < 0.0 ? -1 : 0)) == (dy > 0.0 ? 1 : (dy < 0.0 ? -1 : 0));
                     } else {
                         flag5 = false;
                     }
@@ -215,12 +212,9 @@ class MoreMobs extends pr.InfectionRule {
             var dmgTier: Int = super.get_game().curLevel.map.mobDmgTier;
             var lifeTier: Int = super.get_game().curLevel.map.mobLifeTier;
             var mob: en.Mob = en.Mob.create(mobKind, super.get_game().curLevel, pos.cx, pos.cy, dmgTier, lifeTier);
-            var mobCd: tool.Cooldown = mob.cd;
-            mobCd.setF("risingFx", 1.5 * mob.cd.baseFps, false);
-            var mobCd2: tool.Cooldown = mob.cd;
-            mobCd2.setF("rising", mob.cd.baseFps, false);
-            var mobCd3: tool.Cooldown = mob.cd;
-            mobCd3.setF("malaiseSpawnedMob", 99999.0 * mob.cd.baseFps, false);
+            mob.cd.setF("risingFx", 1.5 * mob.cd.baseFps, false);
+            mob.cd.setF("rising", mob.cd.baseFps, false);
+            mob.cd.setF("malaiseSpawnedMob", 99999.0 * mob.cd.baseFps, false);
             var game: pr.Game = super.get_game();
             mob.setAttackTarget(game.hero);
             mob._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_tp, null, null, null);

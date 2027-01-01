@@ -49,8 +49,7 @@ class BossCell extends en.Loot {
     public override function onTouchGround(): Void {
         var dy2: Float = this.dy;
         this.dy = -(dy2 < 0.0 ? -dy2 : dy2) * 0.7;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("startAutopick", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("startAutopick", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {

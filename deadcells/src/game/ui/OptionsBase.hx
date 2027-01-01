@@ -933,8 +933,7 @@ class OptionsBase extends Process {
         ow.interactive.onMove = (e) -> {
         var indexOf: Int;
         if (!this.cd.has("waitingForMapping")) {
-            var curWidgetId: Int = this.curWidgetId;
-            if (curWidgetId != this.widgets.indexOf(ow, null)) {
+            if (this.curWidgetId != this.widgets.indexOf(ow, null)) {
                 indexOf = this.widgets.indexOf(ow, null);
                 this.select(indexOf, false);
             }
@@ -1651,8 +1650,7 @@ class OptionsBase extends Process {
         ow.interactive.onMove = (e) -> {
         var indexOf: Int;
         if (!this.cd.has("waitingForMapping")) {
-            var curWidgetId: Int = this.curWidgetId;
-            if (curWidgetId != this.widgets.indexOf(ow, null)) {
+            if (this.curWidgetId != this.widgets.indexOf(ow, null)) {
                 indexOf = this.widgets.indexOf(ow, null);
                 this.select(indexOf, false);
             }

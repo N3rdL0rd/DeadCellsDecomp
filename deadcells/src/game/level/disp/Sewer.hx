@@ -294,8 +294,7 @@ class Sewer extends BiomeDisp {
         if (!this.old) {
             if (bg.greenGlow) {
                 var assetsFx: SpriteLib = Assets.fx;
-                var sbAddProps2: HSpriteBatch = this.sbAddProps;
-                var gg: HSpriteBE = assetsFx.hbe_get(sbAddProps2, "fxGlowGreen", 0, 0.5, 0.5);
+                var gg: HSpriteBE = assetsFx.hbe_get(this.sbAddProps, "fxGlowGreen", 0, 0.5, 0.5);
                 gg.scaleX = 2.0;
                 gg.scaleY = 2.0;
                 gg.a = 0.1;
@@ -304,8 +303,7 @@ class Sewer extends BiomeDisp {
                 super.addDecoLight(gg.x, gg.y, "SewersAlcove_Green");
             } else {
                 var assetsFx2: SpriteLib = Assets.fx;
-                var sbAddProps3: HSpriteBatch = this.sbAddProps;
-                var gg: HSpriteBE = assetsFx2.hbe_get(sbAddProps3, "fxGlowRed", 0, 0.5, 0.5);
+                var gg: HSpriteBE = assetsFx2.hbe_get(this.sbAddProps, "fxGlowRed", 0, 0.5, 0.5);
                 gg.scaleX = 1.5;
                 gg.scaleY = 1.5;
                 gg.a = 0.1;

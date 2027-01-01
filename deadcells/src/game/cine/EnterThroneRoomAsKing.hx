@@ -109,12 +109,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
             700;
             this.boss.spr.get_anim().play("runShield", null, null).loop(null);
             @:step {
-                var heroCx: Int = this.hero.cx;
-                var heroXr: Float = this.hero.xr;
-                var value: Float = heroCx + heroXr + 1.0;
-                var bossCx: Int = this.boss.cx;
-                var bossXr: Float = this.boss.xr;
-                var timeToRun2: Float = Math.abs((value - (bossCx + bossXr - 0.75)) / 18.0);
+                var value: Float = this.hero.cx + this.hero.xr + 1.0;
+                var timeToRun2: Float = Math.abs((value - (this.boss.cx + this.boss.xr - 0.75)) / 18.0);
                 timeToRun = timeToRun2;
             };
             this.cd.setS("runningShield", timeToRun, () -> this.cm.signal("running"));
@@ -168,8 +164,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             this.boss.unlockAi();
             this.boss.setReady();
             @:step {
-                var bossCd: tool.Cooldown = this.boss.cd;
-                bossCd.unset("introWait");
+                this.boss.cd.unset("introWait");
             };
             this.destroyed = true;
         });

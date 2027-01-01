@@ -97,9 +97,8 @@ class MapBuilder {
         var gameplayFlag: Null<Int> = null;
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
-        var infosFlagsProps: Data.Level_flagsProps = this.infos.flagsProps;
-        var hasFlag: Bool = n != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : lootFlag != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
+        var hasFlag: Bool = n != null ? this.infos.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : lootFlag != null ? this.infos.flagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? this.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? this.infos.flagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
+            || this.infos.flagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
         if (hasFlag && !root.isZRoot) {
             for (cx in 0...dat.wid) {
                 for (cy in 0...dat.hei) {
@@ -290,12 +289,10 @@ class MapBuilder {
         var hasCollBit: Bool;
         var datHei: Int;
         var n17: Null<Int> = 0;
-        var infosFlagsProps: Data.Level_flagsProps = this.infos.flagsProps;
-        flag = (n17 != null ? infosFlagsProps.genFlags.toInt() & 1 << n17 != 0 : (noLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
+        flag = (n17 != null ? this.infos.flagsProps.genFlags.toInt() & 1 << n17 != 0 : (noLoot != null ? this.infos.flagsProps.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? this.infos.flagsProps.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? this.infos.flagsProps.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? this.infos.flagsProps.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
         if (flag) {
             var n18: Null<Int> = 15;
-            var infosFlagsProps2: Data.Level_flagsProps = this.infos.flagsProps;
-            flag2 = (n18 != null ? infosFlagsProps2.genFlags.toInt() & 1 << n18 != 0 : (noLoot != null ? infosFlagsProps2.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps2.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps2.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
+            flag2 = (n18 != null ? this.infos.flagsProps.genFlags.toInt() & 1 << n18 != 0 : (noLoot != null ? this.infos.flagsProps.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? this.infos.flagsProps.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? this.infos.flagsProps.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? this.infos.flagsProps.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
         } else {
             flag2 = true;
         }
@@ -513,12 +510,10 @@ class MapBuilder {
     rd.exitName = rn.exitName;
     rd.exitColor = rn.exitColor;
     if (rn.template.flip) {
-        var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
-        rdFlags.set(RoomFlag.TemplateFlip);
+        rd.flags.set(RoomFlag.TemplateFlip);
     }
     if (rn.template.dat.flags.toInt() & 1 << cast(3, Int) != 0) {
-        var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
-        rdFlags2.set(RoomFlag.Holes);
+        rd.flags.set(RoomFlag.Holes);
     }
     rd.spawnDistance = rn.spawnDistance;
     rd.npcs = rn.npcs;
@@ -547,8 +542,7 @@ class MapBuilder {
                 dat.setCell(rn.x + p.cx, rn.y + p.cy, ColType.Plain);
                 for (m in rd.markers.copy()) {
                     var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
-                    var byId2: haxe.ds.StringMap<Dynamic> = dataRoomMarker.byId;
-                    if (!(cast byId2.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!(cast dataRoomMarker.byId.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }
@@ -570,11 +564,10 @@ class MapBuilder {
             peerNode = rn.children[idx];
         }
         var flag: Bool = lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0;
-        var lnkVert: Bool = lnk.vert;
         var dir: Direction;
         switch (t) {
             case Enter:
-                if (lnkVert) {
+                if (lnk.vert) {
                     if (flag) {
                         dir = Direction.Down;
                     } else {
@@ -588,7 +581,7 @@ class MapBuilder {
                     }
                 }
             case Exit:
-                if (lnkVert) {
+                if (lnk.vert) {
                     if (flag) {
                         dir = Direction.Up;
                     } else {
@@ -622,8 +615,7 @@ class MapBuilder {
             dat.setCell(rn.x + p.cx, rn.y + p.cy, cellValue);
             for (m in rd.markers.copy()) {
                 var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
-                var byId3: haxe.ds.StringMap<Dynamic> = dataRoomMarker2.byId;
-                if (!(cast byId3.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
+                if (!(cast dataRoomMarker2.byId.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
                     rd.markers.remove(m);
                 }
             }

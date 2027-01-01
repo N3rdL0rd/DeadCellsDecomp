@@ -258,9 +258,7 @@ class ItemAltar extends en.Interactive {
                 cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = is.getLevelMap();
-                var isCx: Int = is.cx;
-                var isCy: Int = is.cy;
-                var cellToRoom2: Int = (isCx >= 0 && isCx < levelMap2.wid && isCy >= 0 && isCy < levelMap2.hei ? levelMap2.cellToRoom[isCx + isCy * levelMap2.wid] : -1);
+                var cellToRoom2: Int = (is.cx >= 0 && is.cx < levelMap2.wid && is.cy >= 0 && is.cy < levelMap2.hei ? levelMap2.cellToRoom[is.cx + is.cy * levelMap2.wid] : -1);
                 cellToRoom = cellToRoom2;
             }
             if (cellToRoom2 == cellToRoom && is.cy == this.cy && is.item.canBeSold(null) && highest < is.item.getSellValue(null)) {
@@ -293,14 +291,11 @@ class ItemAltar extends en.Interactive {
         if (super.canBeActivated(by) && this.isEnabled) {
             if (by._level != null && by.getLevelMap() != null) {
                 var groundMap: LevelMap = by.getLevelMap();
-                var groundX: Int = by.cx;
                 var groundY: Int = by.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0)) {
+                if (!(groundMap.hasColl(by.cx, groundY) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0)) {
                     if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                         var slopeMap: LevelMap = by.getLevelMap();
-                        var slopeX: Int = by.cx;
-                        var slopeY: Int = by.cy;
-                        flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag = by.cx >= 0 && by.cx < slopeMap.wid && by.cy >= 0 && by.cy < slopeMap.hei && slopeMap.collisions[by.cx + by.cy * slopeMap.wid] & 512 != 0;
                     } else {
                         flag = false;
                     }

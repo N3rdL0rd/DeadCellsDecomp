@@ -592,14 +592,12 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var offsetX: Int = 0;
         var levelMap: LevelMap = this._level.map;
         var leftTargetWallCx: Int = this.targetWall.cx - 1;
-        var targetWallCy: Int = this.targetWall.cy;
-        if (levelMap.hasColl(leftTargetWallCx, targetWallCy)) {
+        if (levelMap.hasColl(leftTargetWallCx, this.targetWall.cy)) {
             offsetX = 0;
         } else {
             var levelMap: LevelMap = this._level.map;
             var rightTargetWallCx: Int = this.targetWall.cx + 1;
-            var targetWallCy2: Int = this.targetWall.cy;
-            if (levelMap.hasColl(rightTargetWallCx, targetWallCy2)) {
+            if (levelMap.hasColl(rightTargetWallCx, this.targetWall.cy)) {
                 offsetX = -1;
             }
         }
@@ -652,8 +650,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 return;
             }
             if (!this.cd.has("nextIsDash")) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("wallLandCd", 0.2 * this.cd.baseFps, false);
+                this.cd.setF("wallLandCd", 0.2 * this.cd.baseFps, false);
             }
         }
     }
@@ -725,15 +722,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (this.onWall) {
                 this.onWall = false;
             }
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("nextIsDash");
+            this.cd.unset("nextIsDash");
             this.allowHitOverlapAnims = true;
             this.spinning = false;
             this.earlyDashPhase = false;
             this.dashPhase = false;
             this.collisionMode = CollisionMode.Normal;
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("dashPhaseInterrupt", 3.0 * this.cd.baseFps, false);
+            this.cd.setF("dashPhaseInterrupt", 3.0 * this.cd.baseFps, false);
             if (!this.stoppedDashFromFrost) {
                 this.spr.get_anim().stopWithStateAnims();
             } else {
@@ -887,12 +882,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     var startedTeleport: Bool = this.forceTeleport();
                     if (!startedTeleport) {
                         if (!this.cd.has("nextIsDashFromHeroAir")) {
-                            var cd2: tool.Cooldown = this.cd;
-                            cd2.setF("nextIsDashFromHeroAir", this.cd.baseFps, false);
+                            this.cd.setF("nextIsDashFromHeroAir", this.cd.baseFps, false);
                         }
                     } else {
-                        var cd3: tool.Cooldown = this.cd;
-                        cd3.unset("nextIsDashFromHeroAir");
+                        this.cd.unset("nextIsDashFromHeroAir");
                     }
                 } else {
                     this.meleeAtk();
@@ -1083,8 +1076,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             }
             if (super.insideRoom() && this.queuedOldSkill == null) {
                 if (!this.cd.has("wantCcAttack")) {
-                    var cd2: tool.Cooldown = this.cd;
-                    cd2.setF("wantCcAttack", 2.5 * this.cd.baseFps, false);
+                    this.cd.setF("wantCcAttack", 2.5 * this.cd.baseFps, false);
                 }
                 if (this.aTarget.get_pf() == super.get_pf() && Math.abs(this.aTarget.cx - this.cx) < 5.0 && !super.hasSkillCharging()) {
                     var oldSkill: OldSkill = super.getOldSkill("atkA");
@@ -1092,10 +1084,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         throw "Not a OldMobSkill: " + "atkA";
                     }
                     Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
-                    var cd3: tool.Cooldown = this.cd;
-                    cd3.unset("nextIsDashFromHeroAir");
-                    var cd4: tool.Cooldown = this.cd;
-                    cd4.unset("wantCcAttack");
+                    this.cd.unset("nextIsDashFromHeroAir");
+                    this.cd.unset("wantCcAttack");
                 } else {
                     if (Math.abs(this.aTarget.cx - this.cx) < 5.0) {
                         var anim: AnimManager = this.spr.get_anim();
@@ -1109,8 +1099,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                             this.spr.get_anim().stopWithStateAnims();
                         }
                         if (!this.cd.has("nextIsDashFromHeroAir")) {
-                            var cd5: tool.Cooldown = this.cd;
-                            cd5.setF("nextIsDashFromHeroAir", this.cd.baseFps, false);
+                            this.cd.setF("nextIsDashFromHeroAir", this.cd.baseFps, false);
                         }
                         return;
                     }
@@ -1121,8 +1110,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         super.enableAllPhysics();
                     }
                     if (this.cd.has("nextIsDashFromHeroAir")) {
-                        var cd6: tool.Cooldown = this.cd;
-                        cd6.unset("nextIsDashFromHeroAir");
+                        this.cd.unset("nextIsDashFromHeroAir");
                     }
                     var anim2: AnimManager = this.spr.get_anim();
                     var group2: String;
@@ -1188,8 +1176,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var centerY: Float = this.getCenterY();
         if (Math.sqrt((xPx - cineTargetWallPosX) * (xPx - cineTargetWallPosX) + (centerY - cineTargetWallPosY) * (centerY - cineTargetWallPosY)) <= 48.0) {
             if (this.cd.has("forceTelejump")) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("forceTelejump");
+                this.cd.unset("forceTelejump");
             }
             super.cancelVelocities();
             this.hasGravity = true;
@@ -1372,8 +1359,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         Boot.ME.slowMo(1.5, 0.35, true, false);
         if (this._level.game.hero != null) {
-            var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
+            this._level.game.hero.cd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         }
     }
 

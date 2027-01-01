@@ -283,8 +283,7 @@ class Scarecrow extends en.Mob {
         }
         this.cd.setS("dmg", 2.1, false);
         if ((a.carrier != null ? a.carrier : a.source) != null && !a.hasTag(29)) {
-            var aRawFinalDmg: Float = a.rawFinalDmg;
-            var value3: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
+            var value3: Float = Std.int((a.rawFinalDmg > 0.0 ? a.rawFinalDmg + 0.5 : (a.rawFinalDmg < 0.0 ? a.rawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             var spr: HSprite = this.spr;
             var carrier: Entity = (a.carrier != null ? a.carrier : a.source);

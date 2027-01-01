@@ -106,8 +106,7 @@ class TickWall extends en.inter.ForceField {
                 continue;
             }
             if (Math.random() > 0.5) {
-                var armAnim: spine.SpineAnimation = arm.anim;
-                armAnim.scaleX *= -1.0;
+                arm.anim.scaleX *= -1.0;
             }
             var str: String = (i % 2 == 0 ? "wallAppear1" : "wallAppear2");
             arm.anim.state.setAnimationByName(0, str, false);

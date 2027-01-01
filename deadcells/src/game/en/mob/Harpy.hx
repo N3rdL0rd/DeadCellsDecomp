@@ -522,8 +522,7 @@ class Harpy extends en.Mob {
         }
         this.spr.get_anim().stopWithStateAnims();
         this.charging = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("postCharge", 0.3 * this.cd.baseFps, false);
+        this.cd.setF("postCharge", 0.3 * this.cd.baseFps, false);
         this.dx *= 0.7;
         this.dy *= 0.7;
     }
@@ -578,14 +577,11 @@ class Harpy extends en.Mob {
             super.enableAllPhysics();
             this.baseWeight = cast(this.infos.weight, Float);
             var levelMap4: level.LevelMap = this.getLevelMap();
-            var cx4: Int = this.cx;
-            var cy3: Int = this.cy;
             var flag2: Bool;
-            if ((cx4 >= 0 && cx4 < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei ? levelMap4.collisions[cx4 + cy3 * levelMap4.wid] & 1 != 0 : true)) {
+            if ((this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei ? levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 1 != 0 : true)) {
                 var levelMap5: level.LevelMap = this.getLevelMap();
-                var cx5: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
-                flag2 = !(cx5 < 0 || cx5 >= levelMap5.wid || aboveCy < 0 || aboveCy >= levelMap5.hei || levelMap5.collisions[cx5 + aboveCy * levelMap5.wid] & 1 != 0);
+                flag2 = !(this.cx < 0 || this.cx >= levelMap5.wid || aboveCy < 0 || aboveCy >= levelMap5.hei || levelMap5.collisions[this.cx + aboveCy * levelMap5.wid] & 1 != 0);
             } else {
                 flag2 = false;
             }
@@ -601,27 +597,23 @@ class Harpy extends en.Mob {
         var flag4: Bool;
         if (super.isUnconscious() && !this.cd.has("skillHooked")) {
             var levelMap9: level.LevelMap = this.getLevelMap();
-            var cx8: Int = this.cx;
             var belowCy: Int = this.cy + 1;
-            flag4 = cx8 < 0 || cx8 >= levelMap9.wid || belowCy < 0 || belowCy >= levelMap9.hei || levelMap9.collisions[cx8 + belowCy * levelMap9.wid] & 1 != 0;
+            flag4 = this.cx < 0 || this.cx >= levelMap9.wid || belowCy < 0 || belowCy >= levelMap9.hei || levelMap9.collisions[this.cx + belowCy * levelMap9.wid] & 1 != 0;
         } else {
             flag4 = false;
         }
         var flag5: Bool;
         if (flag4) {
             var levelMap10: level.LevelMap = this.getLevelMap();
-            var cx9: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
-            flag5 = cx9 < 0 || cx9 >= levelMap10.wid || aboveCy < 0 || aboveCy >= levelMap10.hei || levelMap10.collisions[cx9 + aboveCy * levelMap10.wid] & 1 != 0;
+            flag5 = this.cx < 0 || this.cx >= levelMap10.wid || aboveCy < 0 || aboveCy >= levelMap10.hei || levelMap10.collisions[this.cx + aboveCy * levelMap10.wid] & 1 != 0;
         } else {
             flag5 = false;
         }
         var flag6: Bool;
         if (flag5) {
             var levelMap11: level.LevelMap = this.getLevelMap();
-            var cx10: Int = this.cx;
-            var cy5: Int = this.cy;
-            flag6 = cx10 < 0 || cx10 >= levelMap11.wid || cy5 < 0 || cy5 >= levelMap11.hei || levelMap11.collisions[cx10 + cy5 * levelMap11.wid] & 1 != 0;
+            flag6 = this.cx < 0 || this.cx >= levelMap11.wid || this.cy < 0 || this.cy >= levelMap11.hei || levelMap11.collisions[this.cx + this.cy * levelMap11.wid] & 1 != 0;
         } else {
             flag6 = false;
         }

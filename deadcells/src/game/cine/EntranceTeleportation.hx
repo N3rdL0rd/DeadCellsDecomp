@@ -11,8 +11,7 @@ class EntranceTeleportation extends GameCinematic {
         var tDir: Int = (teleporter.cx < t.cx ? 1 : -1);
         var endAnim: (Void -> Void) = function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
-        var cd2: tool.Cooldown = hero.cd;
-        cd2.setF("noZDoor", 0.5 * hero.cd.baseFps, false);
+        hero.cd.setF("noZDoor", 0.5 * hero.cd.baseFps, false);
         this.cm.create({
             pr.Game.ME.curLevel.fx.electricPillar(teleporter.getFootX(), teleporter.getFootY(), 24.0, 60.0, 2071776);
             pr.Game.ME.curLevel.fx.handClap(hero.getFootX() + hero.dir * 6, hero.getFootY() - 50.0);

@@ -118,8 +118,7 @@ class Cavern extends BiomeDisp {
         for (m in r.getMarkersOfType("CustomDeco")) {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
-            var mCustomId: String = m.customId;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "giantDecoBot":
                     super.addTile(this.groupBackWallProps, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
                 case "giantDecoTop":
@@ -434,8 +433,7 @@ class Cavern extends BiomeDisp {
         while (height > 0 && currentSize > 0) {
             while (height >= currentSize * 24) {
                 var frame: Int = 0;
-                var levelSlib: SpriteLib = this.level.slib;
-                t = levelSlib.getTileRandom("columnTile" + currentSize, pivotX, 1.0, this.rng.random, null);
+                t = this.level.slib.getTileRandom("columnTile" + currentSize, pivotX, 1.0, this.rng.random, null);
                 super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed), DecoFlags.mask(NoDeco), null, null, null, null);
                 height -= t.height;
                 py -= t.height;
@@ -565,8 +563,7 @@ class Cavern extends BiomeDisp {
                     this.groupBackWalls.add(cx * 24, (cy + hei) * 24, t);
                     remainingHei = hei - th;
                 }
-                var levelSlib: SpriteLib = this.level.slib;
-                if (levelSlib.exists("woodenBeamTop")) {
+                if (this.level.slib.exists("woodenBeamTop")) {
                     t = this.level.slib.getTileRandom("woodenBeamTop", 0.0, 0.0, this.rng.random, null);
                     th = Std.int(t.height / 24.0);
                     if (remainingHei >= th) {

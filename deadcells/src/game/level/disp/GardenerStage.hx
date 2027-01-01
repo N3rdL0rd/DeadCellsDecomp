@@ -306,9 +306,8 @@ class GardenerStage extends Cliff {
             width = m.width * 24;
             var height: Int;
             height = m.height * 24;
-            var mCustomId: String = m.customId;
             var beGlow: HSpriteBE;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "arbre":
                     super.addTile(this.groupBackWallProps2, m.customId, mcx - 1, mcy, m.xr, m.yr, null, null, null, null, null, null, null, null);
                 case "bridgeBrokenLeft":

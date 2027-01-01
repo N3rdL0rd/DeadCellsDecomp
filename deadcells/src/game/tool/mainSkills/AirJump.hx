@@ -95,13 +95,11 @@ class AirJump extends tool.HeroMainSkill {
         if (!super.isEnabled()) {
             return false;
         }
-        var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-        if (heroController.isPressed(0)) {
+        if (this.hero.controller.isPressed(0)) {
             return true;
         }
         if (Main.ME.options.holdToJump) {
-            var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
-            return heroController2.isDown(0);
+            return this.hero.controller.isDown(0);
         }
         return false;
     }

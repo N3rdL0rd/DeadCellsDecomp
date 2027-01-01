@@ -86,8 +86,7 @@ class BankEntrance extends GameCinematic {
         var key: en.inter.ItemDrop = en.inter.ItemDrop.spawn(pr.Game.ME.curLevel, this.walkTo.cx, this.walkTo.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true);
         key.dx = 0.56;
         key.dy = -0.6;
-        var curLevelLAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
-        curLevelLAudio.playEventAt(hxd.Res.sfx.inter.drop_key, key.getFootX(), key.getCenterY(), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, key.getFootX(), key.getCenterY(), null, null, null);
         if (hasBanker) {
             (cast this.walkTo : en.inter.npc.Banker).dropKeyOnCine = true;
         } else {

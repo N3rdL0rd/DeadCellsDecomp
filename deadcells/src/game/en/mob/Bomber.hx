@@ -92,17 +92,14 @@ class Bomber extends en.Mob {
             var fn: ((Int, Int) -> Bool);
             var tr0_var361_2: Bool;
             if (!this.isFlying && this.aTarget != null) {
-                var arg0ATarget: Entity = this.aTarget;
-                tr0_var361_2 = this.sightCheck(arg0ATarget);
+                tr0_var361_2 = this.sightCheck(this.aTarget);
             } else {
                 tr0_var361_2 = false;
             }
             var levelMap: LevelMap;
             if (tr0_var361_2) {
                 levelMap = this.getLevelMap();
-                var aTargetCx: Int = this.aTarget.cx;
-                var aTargetCy: Int = this.aTarget.cy;
-                return !(levelMap.hasColl(aTargetCx, aTargetCy));}
+                return !(levelMap.hasColl(this.aTarget.cx, this.aTarget.cy));}
             return false;
         };
         atk.addFrontRect(inf.radius, 1.5, 0.75, null, null);
@@ -139,8 +136,7 @@ class Bomber extends en.Mob {
         atk3.dynOnExecute = function(inf: Float): Void {
             var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g.init();
-            var gCd: tool.Cooldown = g.cd;
-            gCd.setF("gTimer", cast(inf3.props.triggerDelay, Float) * g.cd.baseFps, false);
+            g.cd.setF("gTimer", cast(inf3.props.triggerDelay, Float) * g.cd.baseFps, false);
             g.cancelVelocities();
             g.throwUsingFakePhysics(pt_cx[0], pt_cy[0]);
             g.onTrigger = () -> {
@@ -253,22 +249,16 @@ class Bomber extends en.Mob {
         this.diveSkillArea.setRelativePos(this, 0.0, 0.0);
         atk2.dynOnChargeStart = () -> {
             this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
-            var this2: en.mob.Bomber = this;
-            this2.bdx *= 0.2;
-            var this6: en.mob.Bomber = this;
-            this6.bdy *= 0.3;
-            var this7: en.mob.Bomber = this;
-            this7.dx *= 0.05;
-            var this5: en.mob.Bomber = this;
-            this5.dy *= 0.05;
+            this.bdx *= 0.2;
+            this.bdy *= 0.3;
+            this.dx *= 0.05;
+            this.dy *= 0.05;
             var levelMap2: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap2.getGroundY(this.cx, this.cy);
             for (i in 1...Std.int(inf2.radius)) {
-                var this3: en.mob.Bomber = this;
-                var bomberFlyingDagger2: HParticle = this3._level.fx.bomberFlyingDagger(this, i * 24);
+                var bomberFlyingDagger2: HParticle = this._level.fx.bomberFlyingDagger(this, i * 24);
                 daggers.push(bomberFlyingDagger2);
-                var this4: en.mob.Bomber = this;
-                var bomberFlyingDagger3: HParticle = this4._level.fx.bomberFlyingDagger(this, -i * 24);
+                var bomberFlyingDagger3: HParticle = this._level.fx.bomberFlyingDagger(this, -i * 24);
                 daggers.push(bomberFlyingDagger3);
             }
             return;
@@ -285,8 +275,7 @@ class Bomber extends en.Mob {
             this.bump(0.0, cast(inf2.props.bump, Float), true);
             this.cd.setF("diving", 4.0 * this.cd.baseFps, false);
             this.disableRepellingForS(3.0, true);
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("targetTracking");
+            this.cd.unset("targetTracking");
             return;
         };
         atk2.dynOnInterrupt = function(_arg: Float) {
@@ -416,8 +405,7 @@ class Bomber extends en.Mob {
     }
 
     public function stopFlight(safely: Bool): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("diving");
+        this.cd.unset("diving");
         this.isFlying = false;
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
@@ -494,15 +482,13 @@ class Bomber extends en.Mob {
         if (this.cd.has("diving")) {
             var inf: Data.Mob_skill = this.diveSkillInfos;
             super.enableRepelling();
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("diving");
+            this.cd.unset("diving");
             this._level.fx.landHeavy(this.getFootX(), this.getFootY(), 1119270, 11406091);
             super.lockAiS(inf.lockAiAfter);
             super.getOldSkill("skyDive").playHitSfx(null, null);
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("atkCIdle", null, null);
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("landSquash", 0.22 * this.cd.baseFps, false);
+            this.cd.setF("landSquash", 0.22 * this.cd.baseFps, false);
             var nextRange: Int = cast(inf.props.range, Int) + 1;
             for (ox in -cast(inf.props.range, Int)...nextRange) {
                 var levelMap: LevelMap = this.getLevelMap();

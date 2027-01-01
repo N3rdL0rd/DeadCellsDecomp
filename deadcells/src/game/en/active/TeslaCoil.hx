@@ -99,8 +99,7 @@ class TeslaCoil extends en.active.Turret {
 
     public override function shoot(e: Entity): Void {
         super.shoot(e);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("firing", 0.6 * this.cd.baseFps, false);
+        this.cd.setF("firing", 0.6 * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {

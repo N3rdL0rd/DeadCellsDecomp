@@ -144,8 +144,7 @@ class ThrowingSpearWeapon extends tool.Weapon {
             }
         };
         if (this.cd.has("executeFromBackpack")) {
-            var bCd: tool.Cooldown = b.cd;
-            bCd.setF("instantReturn", 99999.0 * b.cd.baseFps, false);
+            b.cd.setF("instantReturn", 99999.0 * b.cd.baseFps, false);
         }
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);

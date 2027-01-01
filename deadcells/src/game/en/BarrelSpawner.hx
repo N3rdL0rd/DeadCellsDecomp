@@ -54,8 +54,7 @@ class BarrelSpawner extends Entity {
                 barrel.bdx = 0.0;
             } else {
                 barrel.bump(this.launchDir * 0.3, 0.0, null);
-                var barrelSpr: HSprite = barrel.spr;
-                barrelSpr.rotation = Math.PI * 0.5;
+                barrel.spr.rotation = Math.PI * 0.5;
             }
             this.elapsedTime = 0.0;
             this.announced = false;

@@ -13,8 +13,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
     public function new(h: en.Hero, i: tool.InventItem) {
         super(h, i);
         this.triggerOnTouchOpponent = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("gTimer", 1.5 * this.cd.baseFps, false);
+        this.cd.setF("gTimer", 1.5 * this.cd.baseFps, false);
         this.color = null;
     }
 
@@ -48,8 +47,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
         super.postUpdate();
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("tailLock", 0.05 * this.cd.baseFps, false);
+            this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
         }
     }
 

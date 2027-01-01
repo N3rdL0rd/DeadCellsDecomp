@@ -286,23 +286,19 @@ class CrossbowMan extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var bCx: Int = b.cx;
-                    var bCx2: Float = b.cx;
                     var bXr: Float = b.xr;
-                    var value2: Float = bCx2 + b.xr;
+                    var value2: Float = b.cx + b.xr;
                     var e1Cx: Int = e2.cx;
-                    var e1Cx2: Float = e2.cx;
                     var e1Xr: Float = e2.xr;
-                    var value3: Float = value2 - (e1Cx2 + e2.xr);
+                    var value3: Float = value2 - (e2.cx + e2.xr);
                     var bCy: Int = b.cy;
-                    var bCy2: Float = b.cy;
                     var bYr: Float = b.yr;
-                    var value4: Float = bCy2 + b.yr;
+                    var value4: Float = b.cy + b.yr;
                     var bHei: Float = b.hei;
                     var value5: Float = value4 - 0.020833333333333332 * b.hei;
                     var e1Cy: Int = e2.cy;
-                    var e1Cy2: Float = e2.cy;
                     var e1Yr: Float = e2.yr;
-                    var value6: Float = e1Cy2 + e2.yr;
+                    var value6: Float = e2.cy + e2.yr;
                     var e1Hei: Float = e2.hei;
                     var value7: Float = value5 - (value6 - 0.020833333333333332 * e2.hei);
                     distSq = value3 * value3 + value7 * value7;
@@ -336,13 +332,11 @@ class CrossbowMan extends en.Mob {
                         dir = b.dir;
                     } else {
                         var bCx3: Int = b.cx;
-                        var bCx4: Float = b.cx;
                         var bXr2: Float = b.xr;
-                        var value10: Float = bCx4 + b.xr;
+                        var value10: Float = b.cx + b.xr;
                         var e1Cx7: Int = e2.cx;
-                        var e1Cx8: Float = e2.cx;
                         var e1Xr3: Float = e2.xr;
-                        if ((e1Cx8 + e2.xr) * 24.0 < value10 * 24.0) {
+                        if ((e2.cx + e2.xr) * 24.0 < value10 * 24.0) {
                             dir = -1;
                         } else {
                             dir = 1;
@@ -383,9 +377,7 @@ class CrossbowMan extends en.Mob {
         var noColl: Bool;
         if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
-            var eCx: Int = e.cx;
-            var eCy: Int = e.cy;
-            noColl = !(levelMap.hasColl(eCx, eCy));
+            noColl = !(levelMap.hasColl(e.cx, e.cy));
         } else {
             noColl = false;
         }

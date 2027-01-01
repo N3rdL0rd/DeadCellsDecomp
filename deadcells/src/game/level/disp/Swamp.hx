@@ -226,8 +226,7 @@ class Swamp extends BiomeDisp {
             bmp.alpha = 0.8;
             var bmpColor: h3d.Vector = bmp.color;
             var level2: pr.Level = this.level;
-            var lmapBiome = this.lmap.biome;
-            var water: Int = lmapBiome.water;
+            var water: Int = this.lmap.biome.water;
             var n: Int = Std.int(255.0);
             var color: Int = n << 24 | water;
             bmpColor.x = (color >> 16 & 255) / 255.0;
@@ -604,8 +603,7 @@ class Swamp extends BiomeDisp {
 
     public override function update(): Void {
         if (!this.cd.has("checkDLC")) {
-            var cd2: Cooldown = this.cd;
-            cd2.setF("checkDLC", Math.POSITIVE_INFINITY * this.cd.baseFps, true, null);
+            this.cd.setF("checkDLC", Math.POSITIVE_INFINITY * this.cd.baseFps, true, null);
             var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
                 var installMask: Int = 0;
@@ -619,8 +617,7 @@ class Swamp extends BiomeDisp {
                 tool.DLC.installMask = installMask;
                 tool.DLC.installMaskCacheDirty = installMaskCacheDirty = false;
             }
-            var badSeed: tool.DLCId = tool.DLCId.BadSeed;
-            switch (badSeed) {
+            switch (tool.DLCId.BadSeed) {
                 case RiseOfTheGiant:
                     installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
@@ -650,8 +647,7 @@ class Swamp extends BiomeDisp {
             installMaskCacheDirty2 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var badSeed2: tool.DLCId = tool.DLCId.BadSeed;
-        switch (badSeed2) {
+        switch (tool.DLCId.BadSeed) {
             case RiseOfTheGiant:
                 installMaskCacheDirty2 = tool.DLC.installMask & 1 != 0;
             case BadSeed:
@@ -846,8 +842,7 @@ class Swamp extends BiomeDisp {
     }
 
     public override function onAddWallJunk(junk: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, x: Float, y: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
-        var junkId: Int = junk.id;
-        switch (junkId) {
+        switch (junk.id) {
             case 2, 3, 6:
                 this.insectPoints.push(new tool.FPoint(x, y + junk.tile.height * 0.75));
                 super.addDecoLight(x, y + junk.tile.height * 0.75, "SwampLamps");
@@ -1031,17 +1026,14 @@ class Swamp extends BiomeDisp {
     public override function onDispose(): Void {
         super.onDispose();
         Assets.disposeAtlas(DynamicLoadAtlas.FxTick);
-        var sbPollenFx: HSpriteBatch = this.sbPollenFx;
-        if (sbPollenFx != null && sbPollenFx.parent != null) {
-            sbPollenFx.parent.removeChild(sbPollenFx);
+        if (this.sbPollenFx != null && this.sbPollenFx.parent != null) {
+            this.sbPollenFx.parent.removeChild(this.sbPollenFx);
         }
-        var sbWaterFx: HSpriteBatch = this.sbWaterFx;
-        if (sbWaterFx != null && sbWaterFx.parent != null) {
-            sbWaterFx.parent.removeChild(sbWaterFx);
+        if (this.sbWaterFx != null && this.sbWaterFx.parent != null) {
+            this.sbWaterFx.parent.removeChild(this.sbWaterFx);
         }
-        var sbDisplaceFx: HSpriteBatch = this.sbDisplaceFx;
-        if (sbDisplaceFx != null && sbDisplaceFx.parent != null) {
-            sbDisplaceFx.parent.removeChild(sbDisplaceFx);
+        if (this.sbDisplaceFx != null && this.sbDisplaceFx.parent != null) {
+            this.sbDisplaceFx.parent.removeChild(this.sbDisplaceFx);
         }
     }
 
@@ -1573,9 +1565,8 @@ class Swamp extends BiomeDisp {
         var rng: Rand = this.rng;
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
         rng.seed = seed;
-        var level2: pr.Level = this.level;
         var value: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 24.0;
-        var cage: en.deco.SuspendedCage = new en.deco.SuspendedCage(level2, px + (-12.0 + value), ymax, "chainTile", "chainBot", false, null);
+        var cage: en.deco.SuspendedCage = new en.deco.SuspendedCage(this.level, px + (-12.0 + value), ymax, "chainTile", "chainBot", false, null);
         cage.init();
         if (cage.dc.frame >= 3) {
             this.meatFlies.push(cage);

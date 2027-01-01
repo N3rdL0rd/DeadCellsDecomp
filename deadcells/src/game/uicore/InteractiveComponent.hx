@@ -37,10 +37,8 @@ class InteractiveComponent {
             return;
         }
         var bounds: h2d.col.Bounds = this.parent.getMouseInteractiveBounds();
-        var interactive2: h2d.Interactive = this.interactive;
-        interactive2.x = bounds.xMin;
-        var interactive3: h2d.Interactive = this.interactive;
-        interactive3.y = bounds.yMin;
+        this.interactive.x = bounds.xMin;
+        this.interactive.y = bounds.yMin;
         this.interactive.width = bounds.xMax - bounds.xMin;
         this.interactive.height = bounds.yMax - bounds.yMin;
         this.interactive.set_cursor(this.actionSignals.validateSignal.get_hasListeners() ? hxd.Cursor.Button : hxd.Cursor.Default);

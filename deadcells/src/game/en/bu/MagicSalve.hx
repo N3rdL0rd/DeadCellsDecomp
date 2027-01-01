@@ -29,12 +29,11 @@ class MagicSalve extends en.Bullet {
         this.sprScaleX = 1.0;
         this.sprScaleY = 0.25;
         this.spr.blendMode = h2d.BlendMode.Add;
-        var colorIn: Int = this.colorIn;
-        var red: Float = ((colorIn >>> 16 : UInt));
+        var red: Float = ((this.colorIn >>> 16 : UInt));
         var mixedRed: Float = red + ((16777215 >>> 16) - red) * 0.7;
-        var green: Float = ((colorIn >>> 8 & 255 : UInt));
+        var green: Float = ((this.colorIn >>> 8 & 255 : UInt));
         var mixedGreen: Float = green + ((16777215 >>> 8 & 255) - green) * 0.7;
-        var blue: Float = (colorIn & 255 : UInt);
+        var blue: Float = (this.colorIn & 255 : UInt);
         var mixedBlue: Float = blue + ((16777215 & 255) - blue) * 0.7;
         var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
         this.spr.colorize(color);
@@ -53,8 +52,7 @@ class MagicSalve extends en.Bullet {
 
     public override function playBlockSound(): Void {
         if (this.hasSound) {
-            var lAudio: LevelAudio = this._level.lAudio;
-            lAudio.playEventAt(hxd.Res.sfx.env.magic_arrow_hit, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.magic_arrow_hit, (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
         }
     }
 

@@ -1441,8 +1441,7 @@ class Options extends OptionsBase {
                 }
                 index++;
             }
-            var activatedMods3: Array<haxe.Int64> = this.activatedMods;
-            if (index < activatedMods3.length) {
+            if (index < this.activatedMods.length) {
                 this.activatedMods.splice(index, 1);
             }
         } else {
@@ -1460,8 +1459,7 @@ class Options extends OptionsBase {
                 this.curWidgetId = this.widgets.indexOf(tw, null);
             }
         }
-        var cd2: Cooldown = this.cd;
-        cd2.setF("firstTimeMod", 99999.0 * this.cd.baseFps, true, null);
+        this.cd.setF("firstTimeMod", 99999.0 * this.cd.baseFps, true, null);
         super.updateScroller();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
     }
@@ -1795,10 +1793,9 @@ class Options extends OptionsBase {
                 tool.ServerApi.getStreamStatus(this.onStreamStatus);
             }
         } else {
-            var streamStatus: tool.Result = this.streamStatus;
             var n: Int;
             var customStageWidth: Int;
-            switch (streamStatus) {
+            switch (this.streamStatus) {
                 case Error(e):
                     this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
                     this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));

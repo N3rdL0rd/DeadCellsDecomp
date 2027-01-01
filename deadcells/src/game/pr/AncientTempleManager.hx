@@ -88,9 +88,8 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
             for (atst in this.lvl.getEntities(en.inter.ATStatue)) {
                 if (atst.lMob.outOfStoneInstantly) {
                     atst.isReleased = true;
-                    var atstCd: tool.Cooldown = atst.cd;
                     var value3: Float;
-                    atstCd.setF("destroy", 0.2 * atst.cd.baseFps, false);
+                    atst.cd.setF("destroy", 0.2 * atst.cd.baseFps, false);
                     var attachMob: en.Mob;
                     attachMob = atst._level.attachMob(atst.lMob);
                     attachMob.setPosCase(atst.cx, atst.cy, null, null);

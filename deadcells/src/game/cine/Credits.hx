@@ -131,8 +131,7 @@ class Section extends h2d.Flow {
         var t: Text = new Text(null, true, false, (null : Null<Float>), null, null);
         this.texts.push(t);
         t.set_text(str == null ? validateStr : str);
-        var tColor: h3d.Vector = t.color;
-        tColor.set(0.7333333333333333, 0.7333333333333333, 0.7333333333333333);
+        t.color.set(0.7333333333333333, 0.7333333333333333, 0.7333333333333333);
         if (this.lastNameFlow == null) {
             var flow: h2d.Flow = new h2d.Flow(null);
             flow.set_isVertical(true);
@@ -597,13 +596,11 @@ class Credits extends GameCinematic {
 
         this.tw.createS(s.alpha, 1>0.0, Credits.FADE_TIME).end(function() {
         if (!this.nextFadeSection()) {
-            var kind2: EndRunKind = this.kind;
-            if (kind2 != EndRunKind.DookuKilled) {
+            if (this.kind != EndRunKind.DookuKilled) {
                 this.startBullshitSections();
             }
         }
-        var kind3: EndRunKind = this.kind;
-        if (kind3 == EndRunKind.DookuKilled) {
+        if (this.kind == EndRunKind.DookuKilled) {
             this.waitAndStop = true;
         }
     });

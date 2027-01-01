@@ -150,8 +150,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
     public override function reveal(): Void {
         super.reveal();
         this.rescaleBootLeg();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("risingFx", 1.5 * this.cd.baseFps, false);
+        this.cd.setF("risingFx", 1.5 * this.cd.baseFps, false);
         this._level.fx.risingMob(this.getFootX(), this.getFootY(), this.revealDurationS, 14305573, 1501552);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, this.getFootX(), this.getCenterY(), null, null, "enm_rise");
         if (this.soulHead != null) {
@@ -235,8 +234,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
             this.soulHead.eyeColor = cast(this.infos.props.color, Int);
         }
         if (this.soulHead != null) {
-            var soulHead: en.SmallSoul = this.soulHead;
-            soulHead.dir = this.dir;
+            this.soulHead.dir = this.dir;
         }
         super.postUpdate();
         if (this.hidden) {

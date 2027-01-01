@@ -38,8 +38,7 @@ class HiddenGroundBlock extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var firstImpact = hxd.Res.sfx.env.rock_impact1;
-        this.dmgSounds = [firstImpact, hxd.Res.sfx.env.rock_impact2];
+        this.dmgSounds = [hxd.Res.sfx.env.rock_impact1, hxd.Res.sfx.env.rock_impact2];
         this.dieSounds = [hxd.Res.sfx.env.rock_impact3];
     }
 

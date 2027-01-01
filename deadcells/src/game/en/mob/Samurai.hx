@@ -117,9 +117,8 @@ class Samurai extends en.Mob {
             }
             if (sightCheckCase) {
                 if (this.isTargetReachable(x, e)) {
-                    var this5: en.mob.Samurai = this;
                     inf2 = inf;
-                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this5, inf2.power, null, e);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
                     if (Std.is(e, en.Hero)) {
                         res = a.hitResult;
                     }
@@ -170,9 +169,7 @@ class Samurai extends en.Mob {
         var count: Int = 2;
         for (dx in 0...dist * count) {
             var fx3: Fx = this._level.fx;
-            var this6: en.mob.Samurai = this;
-            var this7: en.mob.Samurai = this;
-            fx3.minimothGroundSparks(this6, 16477444, 6, dx * -this7.dir * 24 / count);
+            fx3.minimothGroundSparks(this, 16477444, 6, dx * -this.dir * 24 / count);
         }
         var flag15: Bool;
         if (followUp != null) {

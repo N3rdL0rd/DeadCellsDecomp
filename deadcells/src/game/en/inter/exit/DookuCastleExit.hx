@@ -45,8 +45,7 @@ class DookuCastleExit extends en.inter.Exit {
             light.invalidateDebug = true;
             light.l.setColor(destColor2);
             var assetsFx: SpriteLib = Assets.fx;
-            var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var gadd: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, "exitGroundGlow", 0, (this.dir > 0 ? cast 1 : cast 0), 1.0);
+            var gadd: HSpriteBE = assetsFx.hbe_get(this._level.lDisp.sbAddProps, "exitGroundGlow", 0, (this.dir > 0 ? cast 1 : cast 0), 1.0);
             gadd.scaleX = this.dir;
             var px: Int = (this.dir > 0 ? this._level.map.viewportRect.xMax * 24 : this._level.map.viewportRect.xMin * 24);
             gadd.x = px;

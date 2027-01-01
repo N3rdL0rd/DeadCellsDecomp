@@ -1104,9 +1104,8 @@ class Options {
                 tool.DLC.installMask = installMask;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            var purple: tool.DLCId = tool.DLCId.Purple;
             var flag: Bool;
-            switch (purple) {
+            switch (tool.DLCId.Purple) {
                 case RiseOfTheGiant:
                     flag = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
@@ -1289,9 +1288,8 @@ class Options {
             pr.Game.ME.onApplyOptions();
         }
         hxd.Window.getInstance().set_vsync(this.vsync == true);
-        var displayMode: Int = this.displayMode;
-        var mode: sdl.Window.DisplayMode = cast displayMode;
-        switch (displayMode) {
+        var mode: sdl.Window.DisplayMode = cast this.displayMode;
+        switch (this.displayMode) {
             case 0, 2:
 #if deadcells_windows
                 mode = sdl.Window.DisplayMode.Borderless;

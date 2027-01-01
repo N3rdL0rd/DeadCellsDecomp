@@ -147,13 +147,11 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function setForcedInitS(t: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("forcedInit", t * this.cd.baseFps, false);
+        this.cd.setF("forcedInit", t * this.cd.baseFps, false);
     }
 
     public function setExpireS(t: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("voteRunning", t * this.cd.baseFps, false);
+        this.cd.setF("voteRunning", t * this.cd.baseFps, false);
     }
 
     public function initGfx(): Void {

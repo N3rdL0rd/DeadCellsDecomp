@@ -647,8 +647,7 @@ class DeathMage extends en.Mob {
                 this.xr = 0.5;
                 super.cancelVelocities();
                 super.lockAiS(this.blinkInfos.lockAiAfter);
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("blinking");
+                this.cd.unset("blinking");
                 this.spr.get_anim().stopWithStateAnims();
             }
         }

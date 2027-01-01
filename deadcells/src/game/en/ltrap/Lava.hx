@@ -326,9 +326,8 @@ class Lava extends en.LevelTrap {
         if ((dy < 0.0 ? -dy : dy) <= 2.0) {
             while (true) {
                 var levelMap: LevelMap = this.getLevelMap();
-                var refCx: Int = ref.cx;
                 var aboveRefCy: Int = ref.cy - 1;
-                if (levelMap.hasColl(refCx, aboveRefCy)) {
+                if (levelMap.hasColl(ref.cx, aboveRefCy)) {
                     break;
                 }
                 ref.cy--;
@@ -370,17 +369,13 @@ class Lava extends en.LevelTrap {
             var y2: Null<Float> = (element3.y : Float);
             var dist: Float;
             if (null != null) {
-                var refCx2: Float = ref.cx;
-                var refCy: Float = ref.cy;
                 var cx2: Float = null.cx;
                 var cy2: Float = null.cy;
-                dist = Math.sqrt((refCx2 - cx2) * (refCx2 - cx2) + (refCy - cy2) * (refCy - cy2));
+                dist = Math.sqrt((ref.cx - cx2) * (ref.cx - cx2) + (ref.cy - cy2) * (ref.cy - cy2));
             } else {
-                var refCx3: Float = ref.cx;
-                var refCy2: Float = ref.cy;
                 var x2_2: Float = cast(x2, Float);
                 var y2_2: Float = cast(y2, Float);
-                dist = Math.sqrt((refCx3 - x2_2) * (refCx3 - x2_2) + (refCy2 - y2_2) * (refCy2 - y2_2));
+                dist = Math.sqrt((ref.cx - x2_2) * (ref.cx - x2_2) + (ref.cy - y2_2) * (ref.cy - y2_2));
             }
             return -dist * 0.3;
         });

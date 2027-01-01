@@ -741,11 +741,9 @@ class TimedItem extends en.Interactive {
         } else {
             return true;
         }
-        var cx3: Int = this.cx;
-        var cy3: Int = this.cy;
         var collision: Int;
-        if (cx3 >= 0 && cx3 < levelMap14.wid && cy3 >= 0 && cy3 < levelMap14.hei) {
-            collision = levelMap14.collisions[cx3 + cy3 * levelMap14.wid];
+        if (this.cx >= 0 && this.cx < levelMap14.wid && this.cy >= 0 && this.cy < levelMap14.hei) {
+            collision = levelMap14.collisions[this.cx + this.cy * levelMap14.wid];
         } else {
             return true;
         }
@@ -897,20 +895,17 @@ class TimedItem extends en.Interactive {
                         var xr2: Float = this.xr;
                         var value4: Float = cx2 + this.xr;
                         var eCx: Int = e.cx;
-                        var eCx2: Float = e.cx;
                         var eXr: Float = e.xr;
-                        var value5: Float = value4 - (eCx2 + e.xr);
+                        var value5: Float = value4 - (e.cx + e.xr);
                         var cy2: Int = this.cy;
-                        var cy3: Float = this.cy;
                         var yr2: Float = this.yr;
-                        var value6: Float = cy3 + this.yr;
+                        var value6: Float = this.cy + this.yr;
                         var hei: Float;
                         hei = this.hei;
                         var value7: Float = value6 - 0.020833333333333332 * this.hei;
                         var eCy: Int = e.cy;
-                        var eCy2: Float = e.cy;
                         var eYr: Float = e.yr;
-                        var value8: Float = eCy2 + e.yr;
+                        var value8: Float = e.cy + e.yr;
                         var eHei: Float = e.hei;
                         var value9: Float = value8 - 0.020833333333333332 * e.hei;
                         distSq = value5 * value5 + (value7 - value9) * (value7 - value9);

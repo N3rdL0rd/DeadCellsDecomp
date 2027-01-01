@@ -188,8 +188,7 @@ class Ammo extends en.Loot {
         spr.setCenterRatio(centerFactorX, 0.5);
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.snappedEnt = e;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("snapMaintain", (cast Const.value0("AmmoAutoDrop")) * this.cd.baseFps, false);
+        this.cd.setF("snapMaintain", (cast Const.value0("AmmoAutoDrop")) * this.cd.baseFps, false);
         this.snapOff = { ox: this.getFootX() - e.getFootX(), oy: this.getFootY() - e.getFootY(), dir: e.dir };
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
         super.disableAllPhysics();
@@ -314,8 +313,7 @@ class Ammo extends en.Loot {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("locateTip");
+        this.cd.unset("locateTip");
     }
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {
@@ -477,8 +475,7 @@ class Ammo extends en.Loot {
         }
         var flag: Bool;
         if (this.snappedEnt != null) {
-            var snappedEnt2: Entity = this.snappedEnt;
-            flag = snappedEnt2.life <= 0 || snappedEnt2.destroyed || !this.cd.has("snapMaintain");
+            flag = this.snappedEnt.life <= 0 || this.snappedEnt.destroyed || !this.cd.has("snapMaintain");
         } else {
             flag = false;
         }

@@ -534,47 +534,38 @@ class Lighthouse extends DynamicBiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.FxServante);
         this.groupAlpha.dispose();
         if (this.fireSB != null) {
-            var fireSB2: HSpriteBatch = this.fireSB;
-            if (fireSB2 != null && fireSB2.parent != null) {
-                fireSB2.parent.removeChild(fireSB2);
+            if (this.fireSB != null && this.fireSB.parent != null) {
+                this.fireSB.parent.removeChild(this.fireSB);
             }
         }
         if (this.fire2SB != null) {
-            var fire2SB2: HSpriteBatch = this.fire2SB;
-            if (fire2SB2 != null && fire2SB2.parent != null) {
-                fire2SB2.parent.removeChild(fire2SB2);
+            if (this.fire2SB != null && this.fire2SB.parent != null) {
+                this.fire2SB.parent.removeChild(this.fire2SB);
             }
         }
         if (this.fireSBBack != null) {
-            var fireSBBack: HSpriteBatch = this.fireSBBack;
-            if (fireSBBack != null && fireSBBack.parent != null) {
-                fireSBBack.parent.removeChild(fireSBBack);
+            if (this.fireSBBack != null && this.fireSBBack.parent != null) {
+                this.fireSBBack.parent.removeChild(this.fireSBBack);
             }
         }
-        var sbLightWindows: HSpriteBatch = this.sbLightWindows;
-        if (sbLightWindows != null && sbLightWindows.parent != null) {
-            sbLightWindows.parent.removeChild(sbLightWindows);
+        if (this.sbLightWindows != null && this.sbLightWindows.parent != null) {
+            this.sbLightWindows.parent.removeChild(this.sbLightWindows);
         }
-        var sbTop: TopFx = this.sbTop;
-        if (sbTop != null && sbTop.parent != null) {
-            sbTop.parent.removeChild(sbTop);
+        if (this.sbTop != null && this.sbTop.parent != null) {
+            this.sbTop.parent.removeChild(this.sbTop);
         }
-        var sbTopSmog: TopFx = this.sbTopSmog;
-        if (sbTopSmog != null && sbTopSmog.parent != null) {
-            sbTopSmog.parent.removeChild(sbTopSmog);
+        if (this.sbTopSmog != null && this.sbTopSmog.parent != null) {
+            this.sbTopSmog.parent.removeChild(this.sbTopSmog);
         }
-        var sbTopSmogEmitter: HSpriteBatch = this.sbTopSmogEmitter;
-        if (sbTopSmogEmitter != null && sbTopSmogEmitter.parent != null) {
-            sbTopSmogEmitter.parent.removeChild(sbTopSmogEmitter);
+        if (this.sbTopSmogEmitter != null && this.sbTopSmogEmitter.parent != null) {
+            this.sbTopSmogEmitter.parent.removeChild(this.sbTopSmogEmitter);
         }
-        var sbAddTop: TopFx = this.sbAddTop;
-        if (sbAddTop != null && sbAddTop.parent != null) {
-            sbAddTop.parent.removeChild(sbAddTop);
+        if (this.sbAddTop != null && this.sbAddTop.parent != null) {
+            this.sbAddTop.parent.removeChild(this.sbAddTop);
         }
         if (this.sbBottom != null) {
-            var sbBottom: HSpriteBatch = this.sbBottom;
-            if (sbBottom != null && sbBottom.parent != null) {
-                sbBottom.parent.removeChild(sbBottom);
+            if (this.sbBottom != null && this.sbBottom.parent != null) {
+                this.sbBottom.parent.removeChild(this.sbBottom);
             }
         }
         this.flameFxArray = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
@@ -1289,11 +1280,10 @@ class Lighthouse extends DynamicBiomeDisp {
         for (m in r.getMarkersOfType("CustomDeco")) {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
-            var mCustomId: String = m.customId;
-            if (mCustomId == null) {
+            if (m.customId == null) {
                 super.addTile(this.groupMainProps, m.customId, mcx, mcy, m.xr, m.yr, 0.0, 0.0, null, null, null, null, m.offset, null);
             } else {
-                if (mCustomId == "roses") {
+                if (m.customId == "roses") {
                     this.addRoses(m.width, mcx - 1, mcy, m.xr, m.yr);
                 } else {
                     super.addTile(this.groupMainProps, m.customId, mcx, mcy, m.xr, m.yr, 0.0, 0.0, null, null, null, null, m.offset, null);
@@ -1419,9 +1409,7 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public function addWindowFX(k: String, cx: Int, cy: Int, xr: Float, yr: Float): HSpriteBE {
-        var levelSlib: SpriteLib = this.level.slib;
-        var sbLightWindows: HSpriteBatch = this.sbLightWindows;
-        var be: HSpriteBE = levelSlib.hbe_get(sbLightWindows, k, 0, xr, yr);
+        var be: HSpriteBE = this.level.slib.hbe_get(this.sbLightWindows, k, 0, xr, yr);
         var x: Float = Std.int((cx + xr) * 24.0);
         var y: Int = Std.int((cy + yr) * 24.0);
         be.x = x;
@@ -2022,9 +2010,8 @@ class Lighthouse extends DynamicBiomeDisp {
         for (e in this.tileRoses) {
             var heroX: Float = hero.getFootX();
             var heroY: Float = hero.getFootY();
-            var eX: Float = e.x;
             var value3: Float = e.y + 10.0;
-            var dist: Float = Math.sqrt((heroX - eX) * (heroX - eX) + (heroY - value3) * (heroY - value3));
+            var dist: Float = Math.sqrt((heroX - e.x) * (heroX - e.x) + (heroY - value3) * (heroY - value3));
             if (dist > 16.0) {
                 continue;
             }
@@ -2038,9 +2025,8 @@ class Lighthouse extends DynamicBiomeDisp {
                 var r: Float = 0.2 + Math.random() * 0.45;
                 var fakeDx: Float = 0.2 + Math.random() * 0.45;
                 if (e.rotation == 0.0) {
-                    var levelTw: Tweenie = this.level.tw;
 
-                    levelTw.createMs(e.rotation, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
+                    this.level.tw.createMs(e.rotation, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
                 }
                 var i: Int = 0;
                 var random: Int;

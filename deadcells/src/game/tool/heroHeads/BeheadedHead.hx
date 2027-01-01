@@ -51,10 +51,8 @@ class BeheadedHead extends tool.HeroHead {
             this.customHeadSpr.set_visible(this.hero.visible && this.heroHasHead && (super.get_headMode() != tool.HeadMode.None || this.alwaysShowHead) && (this.customBackSpr == null || !this.lastLookingBackward));
         }
         if (this.deal != null) {
-            var deal2: HSprite = this.deal;
-            deal2.x = this.eye.x;
-            var deal3: HSprite = this.deal;
-            deal3.y = this.eye.y;
+            this.deal.x = this.eye.x;
+            this.deal.y = this.eye.y;
         }
         if (this.eye != null) {
             if (!this.customHead && homuncSkill != null) {
@@ -66,8 +64,7 @@ class BeheadedHead extends tool.HeroHead {
                 color.setColor(libs.misc.Color.addAlphaF((flag ? Const.color("HeroEyeDot") : 16711680)));
             }
             if (this.eye.visible && !this.cd.has("eyeShine") && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setS("eyeShine", (3.0 + Math.random() * 12.0), false);
+                this.cd.setS("eyeShine", (3.0 + Math.random() * 12.0), false);
                 super.eyeShine(Const.color("HeroEyeDot"));
             }
         }

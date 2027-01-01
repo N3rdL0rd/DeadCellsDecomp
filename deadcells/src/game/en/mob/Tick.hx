@@ -188,8 +188,7 @@ class Tick extends en.Mob {
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
         this.spr.get_anim().stopWithStateAnims();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("land", 0.1 * this.cd.baseFps, false);
+        this.cd.setF("land", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
@@ -222,14 +221,12 @@ class Tick extends en.Mob {
     };
         atk.dynOnChargeComplete = () -> {
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), cast(inf.props.height, Float), cast(inf.props.speed, Float), false);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("jumpOver", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("jumpOver", 99999.0 * this.cd.baseFps, false);
         this.nextShot = this.shotRatio;
         return;
     };
         atk.dynOnInterrupt = function(_arg: Float) {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.unset("jumpOver");
+        this.cd.unset("jumpOver");
     };
         atk.canUse = () -> {
         var dist: Float;
@@ -266,8 +263,7 @@ class Tick extends en.Mob {
 
     public override function onTouchGround(): Void {
         super.onTouchGround();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("jumpOver");
+        this.cd.unset("jumpOver");
     }
 
     public override function fixedUpdate(): Void {

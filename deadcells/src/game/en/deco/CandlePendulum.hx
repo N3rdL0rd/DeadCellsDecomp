@@ -83,8 +83,7 @@ class CandlePendulum extends en.deco.Pendulum {
             en.deco.CandlePendulum.tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
         }
         if (fromHero && !this.cd.has("tingleSound")) {
-            var lAudio: LevelAudio = this._level.lAudio;
-            lAudio.playEventAt(en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
+            this._level.lAudio.playEventAt(en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
             this.cd.setS("tingleSound", 0.2, false);
         }
     }

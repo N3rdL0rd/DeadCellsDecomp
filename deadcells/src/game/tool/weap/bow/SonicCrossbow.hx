@@ -74,12 +74,9 @@ class SonicCrossbow extends tool.weap.BaseBow {
             bSpr.groupName = "smallBolt";
         }
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            var currentGroup: LibGroup = (bSpr.groupName == null ? bSpr.lib.currentGroup : bSpr.lib.groups.get(bSpr.groupName));
             bSpr.group = currentGroup;
-            var lib2: SpriteLib = bSpr.lib;
-            var frame: FrameData = lib2.getFrameData(bSpr.groupName, rtVisualFrame);
+            var frame: FrameData = bSpr.lib.getFrameData(bSpr.groupName, rtVisualFrame);
             bSpr.frameData = frame;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame})';

@@ -133,8 +133,7 @@ class ShopBooth extends en.Interactive {
                 if (this.get_isMimic()) {
                     var itemDrop: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, false, false);
                     itemDrop.init();
-                    var itemDropCd: tool.Cooldown = itemDrop.cd;
-                    itemDropCd.setF("useLocked", 99999.0 * itemDrop.cd.baseFps, false);
+                    itemDrop.cd.setF("useLocked", 99999.0 * itemDrop.cd.baseFps, false);
                     this.mimicManager.itemToEat = itemDrop;
                     this.mimicManager.setItemReward(this.item, (this.item.isHealingOrFlask() ? 2 : 1));
                     this.mimicManager.triggerMimic();

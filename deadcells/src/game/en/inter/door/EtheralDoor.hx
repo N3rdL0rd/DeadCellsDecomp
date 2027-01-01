@@ -60,10 +60,8 @@ class EtheralDoor extends en.inter.Door {
             etheralDoorSocle.init();
             this.socleRight = etheralDoorSocle;
         }
-        var levelMap2: LevelMap = this._level.map;
         var leftCx: Int = this.cx - 1;
-        var cy3: Int = this.cy;
-        if (!(levelMap2.hasColl(leftCx, cy3))) {
+        if (!(this._level.map.hasColl(leftCx, this.cy))) {
             var etheralDoorSocle2: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx - 1, this.cy, this.item, this);
             etheralDoorSocle2.init();
             this.socleLeft = etheralDoorSocle2;
@@ -160,15 +158,13 @@ class EtheralDoor extends en.inter.Door {
             var levelMap: LevelMap = this.getLevelMap();
             var cx: Int;
             cx = e.cx + e.dir;
-            var eCy: Int = e.cy;
-            if (!(levelMap.hasColl(cx, eCy))) {
+            if (!(levelMap.hasColl(cx, e.cy))) {
                 e.cx += e.dir;
                 e.xr = (e.dir == 1 ? 0.1 : 0.9);
             } else {
                 var levelMap2: LevelMap = this.getLevelMap();
                 var diff: Int = (e.cx : Int) - (e.dir : Int);
-                var eCy2: Int = e.cy;
-                if (!(levelMap2.hasColl(diff, eCy2))) {
+                if (!(levelMap2.hasColl(diff, e.cy))) {
                     e.cx -= e.dir;
                     e.xr = (e.dir == 1 ? 0.9 : 0.1);
                 } else {
@@ -196,9 +192,8 @@ class EtheralDoor extends en.inter.Door {
     public override function initGfx(): Void {
         super.initGfx();
         super.initDoorSkin("grenadeDoor", "grenadeDoorSide", "grenadeDoorHinge", null, null, Assets.gameElements);
-        var occlusion: HSprite = this.occlusion;
-        if (occlusion != null && occlusion.parent != null) {
-            occlusion.parent.removeChild(occlusion);
+        if (this.occlusion != null && this.occlusion.parent != null) {
+            this.occlusion.parent.removeChild(this.occlusion);
         }
         this.gradient.alpha = 0.5;
         this.face.blendMode = h2d.BlendMode.Add;
@@ -352,8 +347,7 @@ class EtheralDoor extends en.inter.Door {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
                 e.setAffectS(8, 3.0);
                 if (active != null && this.item != null && active.item != null) {
-                    var item3: tool.InventItem = this.item;
-                    a = tool.atk.AttackUtils.createFromHeroActive(active, item3.getItemData().props.power);
+                    a = tool.atk.AttackUtils.createFromHeroActive(active, this.item.getItemData().props.power);
                 } else {
                     if (this.item != null) {
                         hero = pr.Game.ME.hero;
@@ -571,15 +565,13 @@ class EtheralDoor extends en.inter.Door {
                 var levelMap: LevelMap = this.getLevelMap();
                 var cx: Int;
                 cx = e.cx + tDir;
-                var eCy: Int = e.cy;
-                if (!(levelMap.hasColl(cx, eCy))) {
+                if (!(levelMap.hasColl(cx, e.cy))) {
                     e.cx += tDir;
                     e.xr = (tDir == 1 ? 0.1 : 0.9);
                 } else {
                     var levelMap2: LevelMap = this.getLevelMap();
                     var diff: Int = e.cx - tDir;
-                    var eCy2: Int = e.cy;
-                    if (!(levelMap2.hasColl(diff, eCy2))) {
+                    if (!(levelMap2.hasColl(diff, e.cy))) {
                         e.cx -= tDir;
                         e.xr = (tDir == 1 ? 0.9 : 0.1);
                     } else {

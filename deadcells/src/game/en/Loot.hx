@@ -183,13 +183,11 @@ class Loot extends Entity {
     }
 
     public function unlock(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("pickLock");
+        this.cd.unset("pickLock");
     }
 
     public function lockFor(sec: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("pickLock", sec * this.cd.baseFps, false);
+        this.cd.setF("pickLock", sec * this.cd.baseFps, false);
     }
 
     public override function onTouchWall(wDir: Int): Void {
@@ -262,8 +260,7 @@ class Loot extends Entity {
     }
 
     public function loseMagnet(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("waterFxLock");
+        this.cd.unset("waterFxLock");
         this.magnetedTo = null;
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
@@ -273,8 +270,7 @@ class Loot extends Entity {
     }
 
     public function startMagnet(e: Entity): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waterFxLock", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("waterFxLock", 99999.0 * this.cd.baseFps, false);
         var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         var value: Float = Math.random() * 0.15000000000000002;
         this.dx = -dir * (0.25 + value);
@@ -341,19 +337,16 @@ class Loot extends Entity {
                 var xr2: Float = this.xr;
                 var value2: Float = cx2 + this.xr;
                 var hCx: Int = h.cx;
-                var hCx2: Float = h.cx;
                 var hXr: Float = h.xr;
-                var value3: Float = value2 - (hCx2 + h.xr);
+                var value3: Float = value2 - (h.cx + h.xr);
                 var cy2: Int = this.cy;
-                var cy3: Float = this.cy;
                 var yr2: Float = this.yr;
-                var value4: Float = cy3 + this.yr;
+                var value4: Float = this.cy + this.yr;
                 var hei2: Float = this.hei;
                 var value5: Float = value4 - 0.020833333333333332 * this.hei;
                 var hCy: Int = h.cy;
-                var hCy2: Float = h.cy;
                 var hYr: Float = h.yr;
-                var value6: Float = hCy2 + h.yr;
+                var value6: Float = h.cy + h.yr;
                 var hHei: Float = h.hei;
                 var value7: Float = value6 - 0.020833333333333332 * h.hei;
                 distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
@@ -366,11 +359,9 @@ class Loot extends Entity {
                     flag2 = false;
                 } else {
                     var levelMap: LevelMap = this.getLevelMap();
-                    var hCx3: Int = h.cx;
-                    var hCy3: Int = h.cy;
-                    if (hCx3 >= 0 && hCx3 < levelMap.wid && hCy3 >= 0 && hCy3 < levelMap.hei) {
+                    if (h.cx >= 0 && h.cx < levelMap.wid && h.cy >= 0 && h.cy < levelMap.hei) {
                         var wid2: Int = levelMap.wid;
-                        flag2 = levelMap.collisions[hCx3 + hCy3 * levelMap.wid] & 1 != 0;
+                        flag2 = levelMap.collisions[h.cx + h.cy * levelMap.wid] & 1 != 0;
                     } else {
                         flag2 = true;
                     }
@@ -382,23 +373,19 @@ class Loot extends Entity {
                     flag = super.sightCheckCase(leftHCx, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int = this.cx;
-                    var cx5: Float = this.cx;
                     var xr3: Float = this.xr;
-                    var n2: Int = Std.int((cx5 + this.xr) * 24.0 / 24.0);
+                    var n2: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var cy4: Int = this.cy;
-                    var cy5: Float = this.cy;
                     var yr3: Float = this.yr;
-                    var value8: Float = (cy5 + this.yr) * 24.0;
+                    var value8: Float = (this.cy + this.yr) * 24.0;
                     var hei3: Float = this.hei;
                     var y: Int = Std.int((value8 - this.hei * 0.5) / 24.0);
                     var hCx5: Int = h.cx;
-                    var hCx6: Float = h.cx;
                     var hXr2: Float = h.xr;
-                    var n4: Int = Std.int((hCx6 + h.xr) * 24.0 / 24.0);
+                    var n4: Int = Std.int((h.cx + h.xr) * 24.0 / 24.0);
                     var hCy5: Int = h.cy;
-                    var hCy6: Float = h.cy;
                     var hYr2: Float = h.yr;
-                    var value9: Float = (hCy6 + h.yr) * 24.0;
+                    var value9: Float = (h.cy + h.yr) * 24.0;
                     var hHei2: Float = h.hei;
                     var y2: Int = Std.int((value9 - h.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
@@ -909,23 +896,19 @@ class Loot extends Entity {
                 distSq = 99999.0;
             } else {
                 var cx6: Int = this.cx;
-                var cx7: Float = this.cx;
                 var xr4: Float = this.xr;
-                var value11: Float = cx7 + this.xr;
+                var value11: Float = this.cx + this.xr;
                 var mCx: Int = m.cx;
-                var mCx2: Float = m.cx;
                 var mXr: Float = m.xr;
-                var value12: Float = value11 - (mCx2 + m.xr);
+                var value12: Float = value11 - (m.cx + m.xr);
                 var cy6: Int = this.cy;
-                var cy7: Float = this.cy;
                 var yr4: Float = this.yr;
-                var value13: Float = cy7 + this.yr;
+                var value13: Float = this.cy + this.yr;
                 var hei4: Float = this.hei;
                 var value14: Float = value13 - 0.020833333333333332 * this.hei;
                 var mCy: Int = m.cy;
-                var mCy2: Float = m.cy;
                 var mYr: Float = m.yr;
-                var value15: Float = mCy2 + m.yr;
+                var value15: Float = m.cy + m.yr;
                 var mHei: Float = m.hei;
                 var value16: Float = value15 - 0.020833333333333332 * m.hei;
                 distSq = value12 * value12 + (value14 - value16) * (value14 - value16);
@@ -938,11 +921,9 @@ class Loot extends Entity {
                     flag23 = false;
                 } else {
                     var levelMap14: LevelMap = this.getLevelMap();
-                    var mCx3: Int = m.cx;
-                    var mCy3: Int = m.cy;
-                    if (mCx3 >= 0 && mCx3 < levelMap14.wid && mCy3 >= 0 && mCy3 < levelMap14.hei) {
+                    if (m.cx >= 0 && m.cx < levelMap14.wid && m.cy >= 0 && m.cy < levelMap14.hei) {
                         var wid15: Int = levelMap14.wid;
-                        flag23 = levelMap14.collisions[mCx3 + mCy3 * levelMap14.wid] & 1 != 0;
+                        flag23 = levelMap14.collisions[m.cx + m.cy * levelMap14.wid] & 1 != 0;
                     } else {
                         flag23 = true;
                     }
@@ -954,23 +935,19 @@ class Loot extends Entity {
                     flag22 = super.sightCheckCase(leftMCx, m.cy, (null : Null<Int>)) || super.sightCheckCase(m.cx + 1, m.cy, (null : Null<Int>));
                 } else {
                     var cx8: Int = this.cx;
-                    var cx9: Float = this.cx;
                     var xr5: Float = this.xr;
-                    var cx: Int = Std.int((cx9 + this.xr) * 24.0 / 24.0);
+                    var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var cy8: Int = this.cy;
-                    var cy9: Float = this.cy;
                     var yr5: Float = this.yr;
-                    var value17: Float = (cy9 + this.yr) * 24.0;
+                    var value17: Float = (this.cy + this.yr) * 24.0;
                     var hei5: Float = this.hei;
                     var n58: Int = Std.int((value17 - this.hei * 0.5) / 24.0);
                     var mCx5: Int = m.cx;
-                    var mCx6: Float = m.cx;
                     var mXr2: Float = m.xr;
-                    var cx2: Int = Std.int((mCx6 + m.xr) * 24.0 / 24.0);
+                    var cx2: Int = Std.int((m.cx + m.xr) * 24.0 / 24.0);
                     var mCy5: Int = m.cy;
-                    var mCy6: Float = m.cy;
                     var mYr2: Float = m.yr;
-                    var value18: Float = (mCy6 + m.yr) * 24.0;
+                    var value18: Float = (m.cy + m.yr) * 24.0;
                     var mHei2: Float = m.hei;
                     var n60: Int = Std.int((value18 - m.hei * 0.5) / 24.0);
                     if (pickLimit != null) {

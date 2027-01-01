@@ -20,8 +20,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
 
     public override function init(): Void {
         super.init();
-        var attackDataBaseDmg: Dynamic = this.attackData.baseDmg;
-        var attackDataBaseDmg2: Float = Const.toFloat(attackDataBaseDmg);
+        var attackDataBaseDmg2: Float = Const.toFloat(this.attackData.baseDmg);
         this.mobDamage = attackDataBaseDmg2;
     }
 
@@ -41,8 +40,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
     public override function setActivatedByHero(byHero: Bool): Void {
         super.setActivatedByHero(byHero);
         if (byHero) {
-            var attackDataBaseDmg: Dynamic = this.attackData.baseDmg;
-            var attackDataBaseDmg2: Float = Const.toFloat(attackDataBaseDmg);
+            var attackDataBaseDmg2: Float = Const.toFloat(this.attackData.baseDmg);
             this.mobDamage = attackDataBaseDmg2;
             this.shouldCrit = true;
         }

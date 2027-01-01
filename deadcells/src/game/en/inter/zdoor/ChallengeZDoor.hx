@@ -47,25 +47,21 @@ class ChallengeZDoor extends en.inter.ZDoor {
         if (this.state != 0) {
             return;
         }
-        var type2: ZDoorType = this.type;
         var value: Float;
         var value2: Float;
-        switch (type2) {
+        switch (this.type) {
             case BossRune(_):
                 ui.Console.ME.logError("Unexpected ChallengeZDoor with " + Std.string(this.type) + " type");
             case PerfectKills(n):
                 if (this._level.game.data.maxKillCount < n) {
-                    var userUserStats: UserStats = this._level.game.user.userStats;
-                    userUserStats.perfectKillsChallFailed++;
+                    this._level.game.user.userStats.perfectKillsChallFailed++;
                     this.permaClose();
                 } else {
-                    var userUserStats2: UserStats = this._level.game.user.userStats;
-                    userUserStats2.perfectKillsChallSucceeded++;
+                    this._level.game.user.userStats.perfectKillsChallSucceeded++;
                     this.permaOpen();
                 }
             case Timed(_):
-                var type3: ZDoorType = this.type;
-                switch (type3) {
+                switch (this.type) {
                     case Timed(mins2):
                         value2 = mins2 * 60.0 + 1.0 - this._level.game.data.gameTimeS;
                         value = (value2 < 0.0 ? 0.0 : value2);
@@ -73,12 +69,10 @@ class ChallengeZDoor extends en.inter.ZDoor {
                         value = 0.0;
                 }
                 if (value <= 0.0) {
-                    var userUserStats3: UserStats = this._level.game.user.userStats;
-                    userUserStats3.timedDoorChallFailed++;
+                    this._level.game.user.userStats.timedDoorChallFailed++;
                     this.permaClose();
                 } else {
-                    var userUserStats4: UserStats = this._level.game.user.userStats;
-                    userUserStats4.timedDoorChallSucceeded++;
+                    this._level.game.user.userStats.timedDoorChallSucceeded++;
                     this.permaOpen();
                     Achievements.setAchievement(EAchievement.EXPLO_FIRST_TIMEDDOOR);
                 }
@@ -241,8 +235,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         this.checkChallengeCondition();
         if (this.state == 2) {
             new UseChallengeZDoor(h, this, false, function() {
-        var arg0Type: ZDoorType = this.type;
-        switch (arg0Type) {
+        switch (this.type) {
             case BossRune(_):
             case PerfectKills(n):
                 if (n <= 0) {

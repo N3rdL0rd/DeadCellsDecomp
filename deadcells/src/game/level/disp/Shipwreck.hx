@@ -320,29 +320,23 @@ class Shipwreck extends DynamicBiomeDisp {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var waterfallDisplaceSb: HSpriteBatch = this.waterfallDisplaceSb;
-        if (waterfallDisplaceSb != null && waterfallDisplaceSb.parent != null) {
-            waterfallDisplaceSb.parent.removeChild(waterfallDisplaceSb);
+        if (this.waterfallDisplaceSb != null && this.waterfallDisplaceSb.parent != null) {
+            this.waterfallDisplaceSb.parent.removeChild(this.waterfallDisplaceSb);
         }
-        var waterfallAddSb: HSpriteBatch = this.waterfallAddSb;
-        if (waterfallAddSb != null && waterfallAddSb.parent != null) {
-            waterfallAddSb.parent.removeChild(waterfallAddSb);
+        if (this.waterfallAddSb != null && this.waterfallAddSb.parent != null) {
+            this.waterfallAddSb.parent.removeChild(this.waterfallAddSb);
         }
-        var waterfallSprite: h2d.Object = this.waterfallSprite;
-        if (waterfallSprite != null && waterfallSprite.parent != null) {
-            waterfallSprite.parent.removeChild(waterfallSprite);
+        if (this.waterfallSprite != null && this.waterfallSprite.parent != null) {
+            this.waterfallSprite.parent.removeChild(this.waterfallSprite);
         }
-        var seaSurfaceSb: HSpriteBatch = this.seaSurfaceSb;
-        if (seaSurfaceSb != null && seaSurfaceSb.parent != null) {
-            seaSurfaceSb.parent.removeChild(seaSurfaceSb);
+        if (this.seaSurfaceSb != null && this.seaSurfaceSb.parent != null) {
+            this.seaSurfaceSb.parent.removeChild(this.seaSurfaceSb);
         }
-        var bubblesFxSb: HSpriteBatch = this.bubblesFxSb;
-        if (bubblesFxSb != null && bubblesFxSb.parent != null) {
-            bubblesFxSb.parent.removeChild(bubblesFxSb);
+        if (this.bubblesFxSb != null && this.bubblesFxSb.parent != null) {
+            this.bubblesFxSb.parent.removeChild(this.bubblesFxSb);
         }
-        var seaSprite: h2d.Object = this.seaSprite;
-        if (seaSprite != null && seaSprite.parent != null) {
-            seaSprite.parent.removeChild(seaSprite);
+        if (this.seaSprite != null && this.seaSprite.parent != null) {
+            this.seaSprite.parent.removeChild(this.seaSprite);
         }
     }
 

@@ -58,8 +58,7 @@ class CollectorPanelNpc extends en.inter.Npc {
         super.onActivate(by, lp);
         super.closeSay();
         this.openPanel();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("doorCheck", 0.3 * this.cd.baseFps, false);
+        this.cd.setF("doorCheck", 0.3 * this.cd.baseFps, false);
     }
 
     public override function onGreet(h: en.Hero): Void {

@@ -114,8 +114,7 @@ class Defender extends en.Mob {
         s.setTimers(inf2.charge, inf2.coolDown, inf2.lockAiAfter);
         s.useSoundsFromMob(inf2);
         s.dynOnExecute = function(ratio: Float): Void {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("running", cast(inf2.props.duration, Float) * this.cd.baseFps, false);
+            this.cd.setF("running", cast(inf2.props.duration, Float) * this.cd.baseFps, false);
             s.playReleaseSfx(null, null);
             this.disableRepellingForS(0.1, true);
         };
@@ -169,8 +168,7 @@ class Defender extends en.Mob {
             inRange = false;
         }
         if (inRange && super.getOldSkill("run").isReady()) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("repos");
+            this.cd.unset("repos");
             super.getOldSkill("run").prepare(null);
             return;
         }
@@ -183,8 +181,7 @@ class Defender extends en.Mob {
             flag2 = false;
         }
         if (flag2 && super.getOldSkill("run").isReady()) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("repos");
+            this.cd.unset("repos");
             super.getOldSkill("run").prepare(null);
             return;
         }
@@ -294,13 +291,10 @@ class Defender extends en.Mob {
                         var tr0_var615: Int;
                         var tr0_rtFlag0:Bool = false;
                         var tr0_rtLimit0:Null<Int> = null;
-                        var tr0_rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(aTarget4, en.inter.Door) || Std.is(aTarget4, en.active.EtheralDoorSocle)) {
                             levelMap = (this : Defender).getLevelMap();
-                            var tr0_eCx: Int = aTarget4.cx;
-                            var tr0_eCy: Int = aTarget4.cy;
-                            hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
+                            hasColl = levelMap.hasColl(aTarget4.cx, aTarget4.cy);
                         } else {
                             hasColl = false;
                         }
@@ -434,11 +428,11 @@ class Defender extends en.Mob {
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            levelMap8 = tr0_rtOwner0.getLevelMap();
+                                            levelMap8 = this.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    levelMap9 = tr0_rtOwner0.getLevelMap();
+                                                    levelMap9 = this.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -461,7 +455,7 @@ class Defender extends en.Mob {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                levelMap10 = tr0_rtOwner0.getLevelMap();
+                                                levelMap10 = this.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -487,11 +481,11 @@ class Defender extends en.Mob {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            levelMap11 = tr0_rtOwner0.getLevelMap();
+                                            levelMap11 = this.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    levelMap12 = tr0_rtOwner0.getLevelMap();
+                                                    levelMap12 = this.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -514,7 +508,7 @@ class Defender extends en.Mob {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                levelMap13 = tr0_rtOwner0.getLevelMap();
+                                                levelMap13 = this.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {

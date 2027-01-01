@@ -269,8 +269,7 @@ class BackShield extends en.Mob {
                     super.onDelayedVolteCancel();
                     this.delayedVolte = null;
                 }
-                var cd3: tool.Cooldown = this.cd;
-                cd3.setF("keepDir", this.cd.baseFps, false);
+                this.cd.setF("keepDir", this.cd.baseFps, false);
                 super.lockAiS(0.3);
             }
         }
@@ -288,8 +287,7 @@ class BackShield extends en.Mob {
         e.removeAllAffects(3);
         e.cancelVelocities();
         e.bump(-e.dir * 0.3, 0.0, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
+        this.cd.setF("recentContact", 0.5 * this.cd.baseFps, false);
     }
 
     public override function behaviourAi(): Void {

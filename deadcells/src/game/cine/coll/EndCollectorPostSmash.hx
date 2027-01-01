@@ -212,21 +212,17 @@ class EndCollectorPostSmash extends GameCinematic {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var deadHero: HSprite = this.deadHero;
-        if (deadHero != null && deadHero.parent != null) {
-            deadHero.parent.removeChild(deadHero);
+        if (this.deadHero != null && this.deadHero.parent != null) {
+            this.deadHero.parent.removeChild(this.deadHero);
         }
-        var blackBg: HSprite = this.blackBg;
-        if (blackBg != null && blackBg.parent != null) {
-            blackBg.parent.removeChild(blackBg);
+        if (this.blackBg != null && this.blackBg.parent != null) {
+            this.blackBg.parent.removeChild(this.blackBg);
         }
-        var endMask: h2d.Graphics = this.endMask;
-        if (endMask != null && endMask.parent != null) {
-            endMask.parent.removeChild(endMask);
+        if (this.endMask != null && this.endMask.parent != null) {
+            this.endMask.parent.removeChild(this.endMask);
         }
-        var rayOfLight: HSprite = this.rayOfLight;
-        if (rayOfLight != null && rayOfLight.parent != null) {
-            rayOfLight.parent.removeChild(rayOfLight);
+        if (this.rayOfLight != null && this.rayOfLight.parent != null) {
+            this.rayOfLight.parent.removeChild(this.rayOfLight);
         }
         if (this.consumeFx != null) {
             this.consumeFx.dispose();

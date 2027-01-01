@@ -59,8 +59,7 @@ class PulleyAttachPoint extends en.inter.PressurePlate {
     public override function execute(by: Entity): Void {
         if (this.linkedTrap != null) {
             if (Std.is(by, en.Hero)) {
-                var heroCd: tool.Cooldown = this._level.game.hero.cd;
-                heroCd.setF("dirLocked", 0.5 * this._level.game.hero.cd.baseFps, false);
+                this._level.game.hero.cd.setF("dirLocked", 0.5 * this._level.game.hero.cd.baseFps, false);
             }
             this.linkedTrap.trigger_execute(Std.is(by, en.Hero), this.cx, this.cy);
             this.spr.get_anim().stopWithStateAnims();

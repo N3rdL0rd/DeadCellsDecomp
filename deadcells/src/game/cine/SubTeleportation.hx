@@ -26,15 +26,13 @@ class SubTeleportation extends GameCinematic {
             } else {
                 var levelMap: LevelMap = hero._level.map;
                 var leftTCx: Int = t.cx - 1;
-                var tCy2: Int = t.cy;
-                xOff = (!(levelMap.hasColl(leftTCx, tCy2)) ? -1 : 0);
+                xOff = (!(levelMap.hasColl(leftTCx, t.cy)) ? -1 : 0);
             }
         }
         var tang: Float = Math.atan2((t.cy + 0.5) * 24.0 - hero.getCenterY(), (t.cx + 0.5) * 24.0 - hero.getFootX());
         if (hero.cy != teleporter.cy) {
-            var teleporterCx: Int = teleporter.cx;
             var dir: Int = cast((hero == null ? teleporter.dir : (teleporter.getFootX() > hero.getFootX() ? -1 : 1)), Int);
-            hero.setPosCase(teleporterCx + dir, teleporter.cy, null, null);
+            hero.setPosCase(teleporter.cx + dir, teleporter.cy, null, null);
         }
         this.cm.create({
             this.heroWalkUntil(hero, teleporter.getFootX() + 15 * cast((hero == null ? teleporter.dir : (teleporter.getFootX() > hero.getFootX() ? -1 : 1)), Int), cast((teleporter == null ? hero.dir : (hero.getFootX() > teleporter.getFootX() ? -1 : 1)), Int), () -> this.cm.signal(null));

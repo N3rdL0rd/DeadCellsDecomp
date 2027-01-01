@@ -73,8 +73,7 @@ class PerfectHalberd extends tool.Weapon {
         atk.addTag(15);
         tool.atk.AttackUtils.hit(atk, e);
         if (e.life <= 0 && this.owner.cd.has("perfectHalberdHitDelay")) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.unset("perfectHalberdHitDelay");
+            this.owner.cd.unset("perfectHalberdHitDelay");
         }
     }
 
@@ -119,8 +118,7 @@ class PerfectHalberd extends tool.Weapon {
             flag = false;
         }
         if (flag) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.unset("perfectHalberdHitDelay");
+            this.owner.cd.unset("perfectHalberdHitDelay");
             this.stopCrit();
         }
         if (!this.owner.cd.has("perfectHalberdRecentHit")) {
@@ -129,8 +127,7 @@ class PerfectHalberd extends tool.Weapon {
     }
 
     public function stopCrit(): Void {
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.setF("perfectHalberdRecentHit", cast(this.itemInf.props.lock, Float) * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("perfectHalberdRecentHit", cast(this.itemInf.props.lock, Float) * this.owner.cd.baseFps, false);
         super.stopCritFeedback();
     }
 }

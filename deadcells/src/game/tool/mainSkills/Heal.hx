@@ -117,14 +117,11 @@ class Heal extends tool.HeroMainSkill {
             var hero: en.Hero = this.hero;
             if (hero._level != null && hero.getLevelMap() != null) {
                 var groundMap: LevelMap = hero.getLevelMap();
-                var groundX: Int = hero.cx;
                 var groundY: Int = hero.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0)) {
+                if (!(groundMap.hasColl(hero.cx, groundY) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0)) {
                     if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
                         var slopeMap: LevelMap = hero.getLevelMap();
-                        var slopeX: Int = hero.cx;
-                        var slopeY: Int = hero.cy;
-                        flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag = hero.cx >= 0 && hero.cx < slopeMap.wid && hero.cy >= 0 && hero.cy < slopeMap.hei && slopeMap.collisions[hero.cx + hero.cy * slopeMap.wid] & 512 != 0;
                     } else {
                         flag = false;
                     }
@@ -152,9 +149,8 @@ class Heal extends tool.HeroMainSkill {
     }
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
-        var iKind: tool.InventItemKind = i.kind;
         var kindId: String;
-        switch (iKind) {
+        switch (i.kind) {
             case Weapon(id):
                 kindId = id;
             case Active(id):
@@ -197,8 +193,7 @@ class Heal extends tool.HeroMainSkill {
         if (mob != null && !mob.isTrashMob() && mob.elite && this.get_healings() < this.get_maxHealings() && this.hero.inventory.hasItem("P_CorruptedHealing")) {
             var max: Int;
             var inf = Data.item.byId.get("P_CorruptedHealing");
-            var gameData: tool.GameData = this.hero._level.game.data;
-            gameData.corruptedHealingKillCount++;
+            this.hero._level.game.data.corruptedHealingKillCount++;
             var propsLimit: Float = cast(inf.props.limit, Float);
             var value: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id.toString()) - 1);
             var propsLimit2: Float = (value < propsLimit ? propsLimit : value);

@@ -79,9 +79,8 @@ class StandardTurret extends en.active.Turret {
 
     public override function dispose(): Void {
         super.dispose();
-        var bow: HSprite = this.bow;
-        if (bow != null && bow.parent != null) {
-            bow.parent.removeChild(bow);
+        if (this.bow != null && this.bow.parent != null) {
+            this.bow.parent.removeChild(this.bow);
         }
         for (e in this.saws) {
             if (e != null && e.parent != null) {
@@ -293,8 +292,7 @@ class StandardTurret extends en.active.Turret {
         }
         if (flag) {
             this.ammo++;
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("recentShoot", this.cd.baseFps, false);
+            this.cd.setF("recentShoot", this.cd.baseFps, false);
         }
     }
 

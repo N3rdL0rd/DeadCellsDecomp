@@ -87,8 +87,7 @@ class ScoringMode {
         Boot.ME.slowMo(1.5, 0.35, true, null);
         this.isSuccess = true;
         ScoringInfo.ME.onResize();
-        var gameCd: Cooldown = this.game.cd;
-        gameCd.setF("showEndScoreMode", 3.0 * this.game.cd.baseFps, true, null);
+        this.game.cd.setF("showEndScoreMode", 3.0 * this.game.cd.baseFps, true, null);
     }
 
     public function getTimeLeftS(): Float {

@@ -180,11 +180,9 @@ class Eye extends en.Mob {
             } else {
                 this.hasGravity = true;
                 var a: Float = Math.atan2(orig.y - this.getCenterY(), orig.x - this.getFootX());
-                var origX: Float = orig.x;
-                var origY: Float = orig.y;
                 var xPx: Float = this.getFootX();
                 var centerY: Float = this.getCenterY();
-                var d: Float = Math.sqrt((xPx - origX) * (xPx - origX) + (centerY - origY) * (centerY - origY));
+                var d: Float = Math.sqrt((xPx - orig.x) * (xPx - orig.x) + (centerY - orig.y) * (centerY - orig.y));
                 var maxLength: Float = 48.0;
                 var q: Float = d / maxLength;
                 var q2: Float;

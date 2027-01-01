@@ -449,8 +449,7 @@ class Fugitive extends en.Mob {
 
     public function onChargeEnd(): Void {
         this.spr.get_anim().stopWithStateAnims();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("charging");
+        this.cd.unset("charging");
         this.delayer.cancelEverything();
         if (this.chargeFx != null) {
             var chargeFx: HSprite = this.chargeFx;
@@ -498,8 +497,7 @@ class Fugitive extends en.Mob {
                                 if (chargeHit.relativeTo == null) {
                                     value = chargeHit.x;
                                 } else {
-                                    var relativeTo2: Entity = chargeHit.relativeTo;
-                                    value = relativeTo2.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
+                                    value = chargeHit.relativeTo.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
                                 }
                                 var flag3: Bool;
                                 if (value >= e2.getFootX() - e2.radius - chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
@@ -507,8 +505,7 @@ class Fugitive extends en.Mob {
                                     if (chargeHit.relativeTo == null) {
                                         value2 = chargeHit.x;
                                     } else {
-                                        var relativeTo3: Entity = chargeHit.relativeTo;
-                                        value2 = relativeTo3.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
+                                        value2 = chargeHit.relativeTo.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
                                     }
                                     flag3 = value2 < e2.getFootX() + e2.radius + chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
@@ -521,11 +518,9 @@ class Fugitive extends en.Mob {
                                         value3 = chargeHit.y;
                                     } else {
                                         if (chargeHit.relativeTo.affects[0].length > 0) {
-                                            var relativeTo4: Entity = chargeHit.relativeTo;
-                                            value3 = relativeTo4.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
+                                            value3 = chargeHit.relativeTo.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
                                         } else {
-                                            var relativeTo5: Entity = chargeHit.relativeTo;
-                                            value3 = relativeTo5.getCenterY() + chargeHit.y;
+                                            value3 = chargeHit.relativeTo.getCenterY() + chargeHit.y;
                                         }
                                     }
                                     flag4 = value3 >= e2.getCenterY() - e2.hei * 0.5 - chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -538,11 +533,9 @@ class Fugitive extends en.Mob {
                                         value4 = chargeHit.y;
                                     } else {
                                         if (chargeHit.relativeTo.affects[0].length > 0) {
-                                            var relativeTo6: Entity = chargeHit.relativeTo;
-                                            value4 = relativeTo6.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
+                                            value4 = chargeHit.relativeTo.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
                                         } else {
-                                            var relativeTo7: Entity = chargeHit.relativeTo;
-                                            value4 = relativeTo7.getCenterY() + chargeHit.y;
+                                            value4 = chargeHit.relativeTo.getCenterY() + chargeHit.y;
                                         }
                                     }
                                     flag2 = value4 < e2.getCenterY() + e2.hei * 0.5 + chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -554,8 +547,7 @@ class Fugitive extends en.Mob {
                                 if (chargeHit.relativeTo == null) {
                                     value5 = chargeHit.x;
                                 } else {
-                                    var relativeTo8: Entity = chargeHit.relativeTo;
-                                    value5 = relativeTo8.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
+                                    value5 = chargeHit.relativeTo.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
                                 }
                                 var flag5: Bool;
                                 if (value5 >= e2.getFootX() - e2.radius - chargeHit.widPx * 0.5) {
@@ -563,8 +555,7 @@ class Fugitive extends en.Mob {
                                     if (chargeHit.relativeTo == null) {
                                         value6 = chargeHit.x;
                                     } else {
-                                        var relativeTo9: Entity = chargeHit.relativeTo;
-                                        value6 = relativeTo9.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
+                                        value6 = chargeHit.relativeTo.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
                                     }
                                     flag5 = value6 < e2.getFootX() + e2.radius + chargeHit.widPx * 0.5;
                                 } else {
@@ -577,11 +568,9 @@ class Fugitive extends en.Mob {
                                         value7 = chargeHit.y;
                                     } else {
                                         if (chargeHit.relativeTo.affects[0].length > 0) {
-                                            var relativeTo10: Entity = chargeHit.relativeTo;
-                                            value7 = relativeTo10.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
+                                            value7 = chargeHit.relativeTo.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
                                         } else {
-                                            var relativeTo11: Entity = chargeHit.relativeTo;
-                                            value7 = relativeTo11.getCenterY() + chargeHit.y;
+                                            value7 = chargeHit.relativeTo.getCenterY() + chargeHit.y;
                                         }
                                     }
                                     flag6 = value7 >= e2.getCenterY() - e2.hei * 0.5 - chargeHit.heiPx * 0.5;
@@ -594,11 +583,9 @@ class Fugitive extends en.Mob {
                                         value8 = chargeHit.y;
                                     } else {
                                         if (chargeHit.relativeTo.affects[0].length > 0) {
-                                            var relativeTo12: Entity = chargeHit.relativeTo;
-                                            value8 = relativeTo12.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
+                                            value8 = chargeHit.relativeTo.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
                                         } else {
-                                            var relativeTo13: Entity = chargeHit.relativeTo;
-                                            value8 = relativeTo13.getCenterY() + chargeHit.y;
+                                            value8 = chargeHit.relativeTo.getCenterY() + chargeHit.y;
                                         }
                                     }
                                     flag2 = value8 < e2.getCenterY() + e2.hei * 0.5 + chargeHit.heiPx * 0.5;
@@ -612,19 +599,16 @@ class Fugitive extends en.Mob {
                                 if (chargeHit.relativeTo == null) {
                                     value9 = chargeHit.x;
                                 } else {
-                                    var relativeTo14: Entity = chargeHit.relativeTo;
-                                    value9 = relativeTo14.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
+                                    value9 = chargeHit.relativeTo.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
                                 }
                                 var value10: Float;
                                 if (chargeHit.relativeTo == null) {
                                     value10 = chargeHit.y;
                                 } else {
                                     if (chargeHit.relativeTo.affects[0].length > 0) {
-                                        var relativeTo15: Entity = chargeHit.relativeTo;
-                                        value10 = relativeTo15.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
+                                        value10 = chargeHit.relativeTo.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
                                     } else {
-                                        var relativeTo16: Entity = chargeHit.relativeTo;
-                                        value10 = relativeTo16.getCenterY() + chargeHit.y;
+                                        value10 = chargeHit.relativeTo.getCenterY() + chargeHit.y;
                                     }
                                 }
                                 var eX: Float = e2.getFootX();
@@ -635,8 +619,7 @@ class Fugitive extends en.Mob {
                                 if (chargeHit.relativeTo == null) {
                                     value13 = chargeHit.x;
                                 } else {
-                                    var relativeTo17: Entity = chargeHit.relativeTo;
-                                    value13 = relativeTo17.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
+                                    value13 = chargeHit.relativeTo.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
                                 }
                                 var flag7: Bool;
                                 if (e2.getFootX() >= value13 - chargeHit.widPx * 0.5 - e2.radius * 0.75) {
@@ -644,8 +627,7 @@ class Fugitive extends en.Mob {
                                     if (chargeHit.relativeTo == null) {
                                         value14 = chargeHit.x;
                                     } else {
-                                        var relativeTo18: Entity = chargeHit.relativeTo;
-                                        value14 = relativeTo18.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
+                                        value14 = chargeHit.relativeTo.getFootX() + chargeHit.x * chargeHit.relativeTo.dir;
                                     }
                                     flag7 = e2.getFootX() < value14 + chargeHit.widPx * 0.5 + e2.radius * 0.75;
                                 } else {
@@ -658,11 +640,9 @@ class Fugitive extends en.Mob {
                                         value15 = chargeHit.y;
                                     } else {
                                         if (chargeHit.relativeTo.affects[0].length > 0) {
-                                            var relativeTo19: Entity = chargeHit.relativeTo;
-                                            value15 = relativeTo19.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
+                                            value15 = chargeHit.relativeTo.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
                                         } else {
-                                            var relativeTo20: Entity = chargeHit.relativeTo;
-                                            value15 = relativeTo20.getCenterY() + chargeHit.y;
+                                            value15 = chargeHit.relativeTo.getCenterY() + chargeHit.y;
                                         }
                                     }
                                     flag8 = e2.getCenterY() >= value15 - chargeHit.heiPx * 0.5 - e2.radius * 0.75;
@@ -675,11 +655,9 @@ class Fugitive extends en.Mob {
                                         value16 = chargeHit.y;
                                     } else {
                                         if (chargeHit.relativeTo.affects[0].length > 0) {
-                                            var relativeTo21: Entity = chargeHit.relativeTo;
-                                            value16 = relativeTo21.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
+                                            value16 = chargeHit.relativeTo.getFootY() - chargeHit.relativeTo.hei * 0.5 + chargeHit.y;
                                         } else {
-                                            var relativeTo22: Entity = chargeHit.relativeTo;
-                                            value16 = relativeTo22.getCenterY() + chargeHit.y;
+                                            value16 = chargeHit.relativeTo.getCenterY() + chargeHit.y;
                                         }
                                     }
                                     flag2 = e2.getCenterY() < value16 + chargeHit.heiPx * 0.5 + e2.radius * 0.75;

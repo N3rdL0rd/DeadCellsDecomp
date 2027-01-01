@@ -220,8 +220,7 @@ class UnstablePF extends en.LevelTrap {
         if (k == "pfOpen") {
             this.openGfx();
             this.setCollisionState(false);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("pfClose", this.openedDurationS * this.cd.baseFps, false);
+            this.cd.setF("pfClose", this.openedDurationS * this.cd.baseFps, false);
             if (!this.canRepop) {
                 super.destroy();
             }
@@ -236,8 +235,7 @@ class UnstablePF extends en.LevelTrap {
         if (this.mode != en.ltrap.UnstablePFMode.Stones) {
             this._level.fx.unstablePfTriggered(this, this.beforeOpenS);
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("pfOpen", this.beforeOpenS * this.cd.baseFps, false);
+        this.cd.setF("pfOpen", this.beforeOpenS * this.cd.baseFps, false);
     }
 
     public function close(): Void {

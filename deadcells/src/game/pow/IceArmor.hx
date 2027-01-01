@@ -34,8 +34,7 @@ class IceArmor extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem = this.item;
-                itemData = (item3.getItemData());
+                itemData = (this.item.getItemData());
             }
             var castTime: Null<Float> = itemData.props.castTime;
             if (castTime != null && !(0.0 >= cast(castTime, Float))) {
@@ -47,12 +46,10 @@ class IceArmor extends Power {
                 }
                 this.owner.setAffectS(5, cast(castTime, Float));
                 (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("setArmor", cast(castTime, Float) * this.cd.baseFps, false);
+                this.cd.setF("setArmor", cast(castTime, Float) * this.cd.baseFps, false);
                 var lAudio: LevelAudio;
                 lAudio = this.owner._level.lAudio;
-                var loadCache: hxd.res.Sound = hxd.Res.sfx.active.magic_cast1;
-                lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getFootY(), null, null, null);
+                lAudio.playEventAt(hxd.Res.sfx.active.magic_cast1, this.owner.getFootX(), this.owner.getFootY(), null, null, null);
             } else {
                 this.setArmor();
             }
@@ -64,8 +61,7 @@ class IceArmor extends Power {
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item4: tool.InventItem = this.item;
-                    itemData2 = (item4.getItemData());
+                    itemData2 = (this.item.getItemData());
                 }
                 value2 = cast(castTime, Float) + super.getModifiedDuration(cast(itemData2.props.duration2, Float));
             }

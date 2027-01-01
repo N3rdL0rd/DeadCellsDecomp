@@ -110,8 +110,7 @@ class FireTurret extends en.active.Turret {
             var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.active.fire_spell2_loop, super.get_headX(), super.get_headY(), null, null, null);
             e.holdWhile(this.isFiring, true, 0.2, null);
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("firing", 0.6 * this.cd.baseFps, false);
+        this.cd.setF("firing", 0.6 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {
@@ -169,8 +168,7 @@ class FireTurret extends en.active.Turret {
             if ((diff < 0.0 ? -diff : diff) <= (this.rangeCase : Float)) {
                 var levelMap2: LevelMap = this.getLevelMap();
                 var prevLeftMax: Int = this.leftMax - 1;
-                var cy3: Int = this.cy;
-                flag2 = !levelMap2.hasColl(prevLeftMax, cy3);
+                flag2 = !levelMap2.hasColl(prevLeftMax, this.cy);
             } else {
                 flag2 = false;
             }

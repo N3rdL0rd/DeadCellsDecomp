@@ -80,8 +80,7 @@ class GameCinematic extends Process {
         Main.ME.root.addChildAt(this.bottomBar, Const.ROOT_DP_CINE_BARS);
         this.tw.createMs(this.bars, 0>1.0, TType.TEaseOut, 400.0);
         this.onResize();
-        var cd2: Cooldown = this.cd;
-        cd2.setF("skipBlock", 0.4 * this.cd.baseFps, true, null);
+        this.cd.setF("skipBlock", 0.4 * this.cd.baseFps, true, null);
     }
 
     public function closeAllSays(): Void {
@@ -91,9 +90,8 @@ class GameCinematic extends Process {
     }
 
     public function disableBars(): Void {
-        var tw2: Tweenie = this.tw;
 
-        tw2.terminateWithoutCallbacks(this.bars);
+        this.tw.terminateWithoutCallbacks(this.bars);
         this.topBar.set_visible(this.bottomBar.set_visible(false));
         if (this.timeText != null) {
             this.tw.createMs(this.timeText.alpha, 0.0, 200.0);
@@ -167,23 +165,19 @@ class GameCinematic extends Process {
             this.skipTip = null;
         }
         if (pr.Game.ME.destroyed) {
-            var topBar: h2d.Bitmap = this.topBar;
-            if (topBar != null && topBar.parent != null) {
-                topBar.parent.removeChild(topBar);
+            if (this.topBar != null && this.topBar.parent != null) {
+                this.topBar.parent.removeChild(this.topBar);
             }
-            var bottomBar: h2d.Bitmap = this.bottomBar;
-            if (bottomBar != null && bottomBar.parent != null) {
-                bottomBar.parent.removeChild(bottomBar);
+            if (this.bottomBar != null && this.bottomBar.parent != null) {
+                this.bottomBar.parent.removeChild(this.bottomBar);
             }
         } else {
             this.hideBars(function() {
-        var arg0TopBar: h2d.Bitmap = this.topBar;
-        if (arg0TopBar != null && arg0TopBar.parent != null) {
-            arg0TopBar.parent.removeChild(arg0TopBar);
+        if (this.topBar != null && this.topBar.parent != null) {
+            this.topBar.parent.removeChild(this.topBar);
         }
-        var arg0BottomBar: h2d.Bitmap = this.bottomBar;
-        if (arg0BottomBar != null && arg0BottomBar.parent != null) {
-            arg0BottomBar.parent.removeChild(arg0BottomBar);
+        if (this.bottomBar != null && this.bottomBar.parent != null) {
+            this.bottomBar.parent.removeChild(this.bottomBar);
         }
         if (pr.Game.ME != null && !pr.Game.ME.hasCinematic() && !this.disableShowHUD && !pr.Game.ME.paused) {
             pr.Game.ME.hud.show(null);
@@ -409,8 +403,7 @@ class GameCinematic extends Process {
                     this.skipTip.alpha = 0.4;
                     Main.ME.root.addChildAt(this.skipTip, Const.ROOT_DP_MAX);
                 }
-                var controller4: tool.Controller.ControllerAccess = pr.Game.ME.controller;
-                var isDown: Bool = controller4.isDown(16);
+                var isDown: Bool = pr.Game.ME.controller.isDown(16);
                 if (isDown) {
                     this.skipFrames += this.tmod;
                     var t: Float = 48.0;
@@ -427,18 +420,15 @@ class GameCinematic extends Process {
             }
             if (Answering.CURRENT != null) {
                 var answer: Answering = Answering.CURRENT;
-                var controller5: tool.Controller.ControllerAccess = pr.Game.ME.controller;
-                var isPressed: Bool = controller5.isPressed(11);
+                var isPressed: Bool = pr.Game.ME.controller.isPressed(11);
                 if (isPressed) {
                     answer.selectYes();
                 } else {
-                    var controller2: tool.Controller.ControllerAccess = pr.Game.ME.controller;
-                    var isPressed2: Bool = controller2.isPressed(13);
+                    var isPressed2: Bool = pr.Game.ME.controller.isPressed(13);
                     if (isPressed2) {
                         answer.selectNo();
                     } else {
-                        var controller3: tool.Controller.ControllerAccess = pr.Game.ME.controller;
-                        var isPressed3: Bool = controller3.isPressed(14);
+                        var isPressed3: Bool = pr.Game.ME.controller.isPressed(14);
                         if (isPressed3 && answer.hasSelection()) {
                             this.cm.signal("next");
                             answer.validate();
@@ -448,8 +438,7 @@ class GameCinematic extends Process {
             } else {
                 var isPressed4: Bool;
                 if (!this.cd.has("skipBlock")) {
-                    var controller6: tool.Controller.ControllerAccess = pr.Game.ME.controller;
-                    var isPressed5: Bool = controller6.isPressed(14);
+                    var isPressed5: Bool = pr.Game.ME.controller.isPressed(14);
                     isPressed4 = isPressed5 || pr.Game.ME.controller.isPressed(16);
                 } else {
                     isPressed4 = false;

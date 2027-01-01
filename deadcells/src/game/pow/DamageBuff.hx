@@ -23,10 +23,8 @@ class DamageBuff extends Power {
         }
         super.setDurationS(d + super.getModifiedDuration(cast(itemData.props.duration, Float)));
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("casting", d * this.cd.baseFps, false);
-        var lAudio = this.owner._level.lAudio;
-        lAudio.playEvent(hxd.Res.sfx.active.active_corruptdmg, null, null, null);
+        this.cd.setF("casting", d * this.cd.baseFps, false);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_corruptdmg, null, null, null);
     }
 
     public override function shouldChangeLevelWithHero(): Bool {
@@ -41,16 +39,14 @@ class DamageBuff extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem = this.item;
-                itemData = (item3.getItemData());
+                itemData = (this.item.getItemData());
             }
             var duration: Float = super.getModifiedDuration(cast(itemData.props.duration, Float));
             var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem = this.item;
-                itemData2 = (item4.getItemData());
+                itemData2 = (this.item.getItemData());
             }
             var dmgPrct: Float = cast(itemData2.props.prct2, Float) * (1.0 + this.item.getDamageBonus());
             this.owner.setAffectS(95, duration, dmgPrct, null);
@@ -74,8 +70,7 @@ class DamageBuff extends Power {
         super.onEnd();
         this.owner._level.fx.flashMask(this.color, 0.2, 0.5);
         this.owner._level.fx.headDotsExplosion(this.owner.get_headX(), this.owner.get_headY(), this.color);
-        var lAudio = this.owner._level.lAudio;
-        lAudio.playEvent(hxd.Res.sfx.active.active_orb, null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_orb, null, null, null);
     }
 
     public override function fixedUpdate(): Void {

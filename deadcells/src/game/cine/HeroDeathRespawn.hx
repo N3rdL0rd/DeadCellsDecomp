@@ -189,21 +189,13 @@ class HeroDeathRespawn extends GameCinematic {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var maskBack2: h2d.Bitmap = this.maskBack;
-        maskBack2.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
-        var maskBack3: h2d.Bitmap = this.maskBack;
-        maskBack3.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
-        var maskBack4: h2d.Bitmap = this.maskBack;
-        maskBack4.x = pr.Game.ME.curLevel.viewport.x - this.maskBack.scaleX * 0.5;
-        var maskBack5: h2d.Bitmap = this.maskBack;
-        maskBack5.y = pr.Game.ME.curLevel.viewport.y - this.maskBack.scaleY * 0.5;
-        var maskFront2: h2d.Bitmap = this.maskFront;
-        maskFront2.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
-        var maskFront3: h2d.Bitmap = this.maskFront;
-        maskFront3.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
-        var maskFront4: h2d.Bitmap = this.maskFront;
-        maskFront4.x = pr.Game.ME.curLevel.viewport.x - this.maskFront.scaleX * 0.5;
-        var maskFront5: h2d.Bitmap = this.maskFront;
-        maskFront5.y = pr.Game.ME.curLevel.viewport.y - this.maskFront.scaleY * 0.5;
+        this.maskBack.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
+        this.maskBack.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
+        this.maskBack.x = pr.Game.ME.curLevel.viewport.x - this.maskBack.scaleX * 0.5;
+        this.maskBack.y = pr.Game.ME.curLevel.viewport.y - this.maskBack.scaleY * 0.5;
+        this.maskFront.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
+        this.maskFront.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
+        this.maskFront.x = pr.Game.ME.curLevel.viewport.x - this.maskFront.scaleX * 0.5;
+        this.maskFront.y = pr.Game.ME.curLevel.viewport.y - this.maskFront.scaleY * 0.5;
     }
 }

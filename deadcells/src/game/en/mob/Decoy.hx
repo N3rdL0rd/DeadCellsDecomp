@@ -484,8 +484,7 @@ class Decoy extends en.Mob {
             carrier = a.source;
         }
         if (carrier != null) {
-            var aRawFinalDmg: Float = a.rawFinalDmg;
-            var value: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
+            var value: Float = Std.int((a.rawFinalDmg > 0.0 ? a.rawFinalDmg + 0.5 : (a.rawFinalDmg < 0.0 ? a.rawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             var spr: HSprite = this.spr;
             if (a.carrier != null) {
@@ -496,14 +495,10 @@ class Decoy extends en.Mob {
             spr.rotation += -(this.getFootX() < carrier2.getFootX() ? -1 : 1) * (0.1 + 0.8 * p);
         }
         if (a.source != null && a.isSuccess() && (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
-            var aSource: Entity = a.source;
-            aSource.dx *= 0.3;
-            var aSource2: Entity = a.source;
-            aSource2.dy *= 0.3;
-            var aSource3: Entity = a.source;
-            aSource3.bdx *= 0.3;
-            var aSource4: Entity = a.source;
-            aSource4.bdy *= 0.3;
+            a.source.dx *= 0.3;
+            a.source.dy *= 0.3;
+            a.source.bdx *= 0.3;
+            a.source.bdy *= 0.3;
             a.source.setAffectS(8, 0.5 * a.source.getDiminishingFactor(55, 1, 5, null));
         }
         this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, this.getFootX(), this.getCenterY(), 0.8, null, null);

@@ -260,8 +260,7 @@ class CemeteryGraveCave extends en.Interactive {
                 @:step {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     var cdInst: tool.Cooldown.ToolCdInst;
-                    var byCd: tool.Cooldown = by.cd;
-                    byCd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
+                    by.cd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
                 };
                 by.lookAt(this);
             });

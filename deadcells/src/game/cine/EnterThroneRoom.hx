@@ -104,8 +104,7 @@ class EnterThroneRoom extends GameCinematic {
             50;
             pr.Game.ME.curLevel.fx.flashMask(7308232, 0.15, 0.3);
             @:step {
-                var arg0Cd: Cooldown = this.cd;
-                arg0Cd.setF("jumping", 0.72 * this.cd.baseFps, true, null);
+                this.cd.setF("jumping", 0.72 * this.cd.baseFps, true, null);
             };
             620;
             pr.Game.ME.curLevel.viewport.tweenZoom(1.2, 100.0);
@@ -161,8 +160,7 @@ class EnterThroneRoom extends GameCinematic {
             this.boss._level.viewport.tweenZoom(1.0, 500.0);
             this.boss.setReady();
             @:step {
-                var bossCd: tool.Cooldown = this.boss.cd;
-                bossCd.unset("introWait");
+                this.boss.cd.unset("introWait");
             };
             this.destroyed = true;
         });

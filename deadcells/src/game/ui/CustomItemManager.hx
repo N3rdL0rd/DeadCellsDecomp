@@ -571,46 +571,38 @@ class CustomItemManager extends Process {
         var n29: Int;
         var flag34: Bool;
         super.update();
-        var controller2: tool.Controller.ControllerAccess = this.controller;
         var isPressedDir: Bool;
-        isPressedDir = controller2.isPressedDir(13);
+        isPressedDir = this.controller.isPressedDir(13);
         if (isPressedDir) {
             this.selectItem(1, 0);
         }
-        var controller3: tool.Controller.ControllerAccess = this.controller;
-        var isPressedDir2: Bool = controller3.isPressedDir(11);
+        var isPressedDir2: Bool = this.controller.isPressedDir(11);
         if (isPressedDir2) {
             this.selectItem(-1, 0);
         }
-        var controller4: tool.Controller.ControllerAccess = this.controller;
-        var isPressedDir3: Bool = controller4.isPressedDir(10);
+        var isPressedDir3: Bool = this.controller.isPressedDir(10);
         if (isPressedDir3) {
             this.selectItem(0, -1);
         }
-        var controller5: tool.Controller.ControllerAccess = this.controller;
-        var isPressedDir4: Bool = controller5.isPressedDir(12);
+        var isPressedDir4: Bool = this.controller.isPressedDir(12);
         if (isPressedDir4) {
             this.selectItem(0, 1);
         }
-        var controller6: tool.Controller.ControllerAccess = this.controller;
-        var isPressed3: Bool = controller6.isPressed(14);
+        var isPressed3: Bool = this.controller.isPressed(14);
         if (isPressed3) {
             this.onValidate();
         }
-        var controller7: tool.Controller.ControllerAccess = this.controller;
-        var isPressed4: Bool = controller7.isPressed(20);
+        var isPressed4: Bool = this.controller.isPressed(20);
         if (isPressed4) {
             this.toggleAll();
         }
-        var controller8: tool.Controller.ControllerAccess = this.controller;
-        var isPressed5: Bool = controller8.isPressed(21);
+        var isPressed5: Bool = this.controller.isPressed(21);
         if (isPressed5) {
             this.defaultAll();
         }
         if (this.group != null) {
-            var controller9: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool;
-            isPressed = controller9.isPressed(22);
+            isPressed = this.controller.isPressed(22);
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                 this.destroyed = true;
@@ -625,8 +617,7 @@ class CustomItemManager extends Process {
                 }
             }
         }
-        var controller11: tool.Controller.ControllerAccess = this.controller;
-        var isPressed6: Bool = controller11.isPressed(16);
+        var isPressed6: Bool = this.controller.isPressed(16);
         if (isPressed6) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             this.destroyed = true;

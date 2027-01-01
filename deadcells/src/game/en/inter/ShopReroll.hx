@@ -26,8 +26,7 @@ class ShopReroll extends en.Interactive {
         this.hei = 38.400000000000006;
         this.needsLongPress = true;
         super.setAffectS(31, 99999.0);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("initDelay", 0.5 * this.cd.baseFps, false);
+        this.cd.setF("initDelay", 0.5 * this.cd.baseFps, false);
         this.remainUses = Std.int(cast Const.value0("MaxShopRerolls"));
     }
 
@@ -89,8 +88,7 @@ class ShopReroll extends en.Interactive {
             }
         }
         if (!this.cd.hasSetF("colorUpdate", 0.5 * this.cd.baseFps, false)) {
-            var pText: Text = this.pText;
-            pText.set_textColor(Std.int(cast 0) <= this._level.game.data.money ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int));
+            this.pText.set_textColor(Std.int(cast 0) <= this._level.game.data.money ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int));
         }
     }
 

@@ -1180,8 +1180,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var targetHeroCenterY: Float = targetHero.getCenterY();
                 var dist: Float = Math.sqrt((targetHeroX - atkX) * (targetHeroX - atkX) + (targetHeroCenterY - atkY) * (targetHeroCenterY - atkY));
                 if (cast(inf.props.width, Float) * 24.0 + targetHero.radius >= dist) {
-                    var infPower: Dynamic = inf.power;
-                    var infPower2: Float = Const.toFloat(infPower);
+                    var infPower2: Float = Const.toFloat(inf.power);
                     var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                     atkData.addTag(7);
                     tool.atk.AttackUtils.hit(atkData, targetHero);
@@ -1374,9 +1373,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var noColl: Bool;
         if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
-            var eCx: Int = e.cx;
-            var eCy: Int = e.cy;
-            noColl = !(levelMap.hasColl(eCx, eCy));
+            noColl = !(levelMap.hasColl(e.cx, e.cy));
         } else {
             noColl = false;
         }
@@ -2333,8 +2330,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         Boot.ME.slowMo(1.5, 0.35, true, false);
         if (this._level.game.hero != null) {
-            var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
+            this._level.game.hero.cd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         }
     }
 

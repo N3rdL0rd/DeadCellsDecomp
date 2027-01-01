@@ -153,8 +153,7 @@ class CastleKnight extends en.Mob {
 
     public function stopSpin(): Void {
         this.spinning = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("spinning");
+        this.cd.unset("spinning");
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
         this.diminishingReturns[2] = 0;
@@ -185,8 +184,7 @@ class CastleKnight extends en.Mob {
             var value3: Float;
             var max: Null<Float> = inf.props.height;
             var radius2: Float = inf.radius;
-            var radius3: Float = inf.radius;
-            var n: Int = this.cx + Std.int(radius3);
+            var n: Int = this.cx + Std.int(inf.radius);
             for (x in this.cx - Std.int(radius2)...n) {
                 levelMap = this.getLevelMap();
                 cy2 = this.cy;

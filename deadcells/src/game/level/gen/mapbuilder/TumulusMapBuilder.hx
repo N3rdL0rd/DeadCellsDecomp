@@ -153,12 +153,10 @@ class TumulusMapBuilder extends MapBuilder {
         rd.exitName = rn.exitName;
         rd.exitColor = rn.exitColor;
         if (rn.template.flip) {
-            var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
-            rdFlags.set(RoomFlag.TemplateFlip);
+            rd.flags.set(RoomFlag.TemplateFlip);
         }
         if (rn.template.dat.flags.has(Data.Room_flags.Holes)) {
-            var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
-            rdFlags2.set(RoomFlag.Holes);
+            rd.flags.set(RoomFlag.Holes);
         }
         rd.spawnDistance = rn.spawnDistance;
         rd.npcs = rn.npcs;
@@ -213,12 +211,11 @@ class TumulusMapBuilder extends MapBuilder {
                 peerNode = rn.children[idx];
             }
             var flag: Bool = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
-            var lnkVert: Bool = lnk.vert;
             switch (t) {
                 case Enter:
-                    dir = (lnkVert ? (flag ? Direction.Down : Direction.Up) : (flag ? Direction.Right : Direction.Left));
+                    dir = (lnk.vert ? (flag ? Direction.Down : Direction.Up) : (flag ? Direction.Right : Direction.Left));
                 case Exit:
-                    dir = (lnkVert ? (flag ? Direction.Up : Direction.Down) : (flag ? Direction.Left : Direction.Right));
+                    dir = (lnk.vert ? (flag ? Direction.Up : Direction.Down) : (flag ? Direction.Left : Direction.Right));
                 default:
                     dir = null;
             }
@@ -296,9 +293,8 @@ class TumulusMapBuilder extends MapBuilder {
         var gameplayFlag: Null<Int> = null;
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
-        var infosFlagsProps: Data.Level_flagsProps = this.infos.flagsProps;
-        var hasFlag: Bool = n != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : lootFlag != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
+        var hasFlag: Bool = n != null ? this.infos.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : lootFlag != null ? this.infos.flagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? this.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? this.infos.flagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
+            || this.infos.flagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
         if (hasFlag && !this.isSubLevel(dat)) {
             for (cx in 0...dat.wid) {
                 for (cy in 0...dat.hei) {

@@ -130,9 +130,8 @@ class BreakableWall extends en.Interactive {
         if (root != null && root.parent != null) {
             root.parent.removeChild(root);
         }
-        var canister: HSprite = this.canister;
-        if (canister != null && canister.parent != null) {
-            canister.parent.removeChild(canister);
+        if (this.canister != null && this.canister.parent != null) {
+            this.canister.parent.removeChild(this.canister);
         }
         super.disposeGfx();
     }

@@ -52,8 +52,7 @@ class MariaRoom extends LoreManager {
             this.level.lAudio.playEvent(hxd.Res.sfx.inter.pick_active, null, null, null);
             h.activeSkillsManager.onActiveSkill(0, 0.0);
             for (catEntity in this.level.getEntities(en.mob.S_Cat)) {
-                var catEntityCd: tool.Cooldown = catEntity.cd;
-                catEntityCd.setF("tpToHero", 0.5 * catEntity.cd.baseFps, false);
+                catEntity.cd.setF("tpToHero", 0.5 * catEntity.cd.baseFps, false);
                 catEntity.mariaCineEnd();
             }
         }

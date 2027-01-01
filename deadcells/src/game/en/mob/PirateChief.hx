@@ -284,9 +284,8 @@ class PirateChief extends en.Mob {
             a.setRelativePos(this, a.widPx * 0.5 + 96.0, a.heiPx * 0.5 - 72.0);
             this.bombAtk.areas.push(a);
             this.bombAtk.dynOnChargeStart = function() {
-            var arg0Cd: tool.Cooldown = this.cd;
             var timer = this.cd;
-            arg0Cd.setF("freeBomb", (5.0 + Math.random() * 5.0) * timer.baseFps, false);
+            this.cd.setF("freeBomb", (5.0 + Math.random() * 5.0) * timer.baseFps, false);
             this.spr.get_anim().play("atkLoad", null, null).loop(null);
             this.bombAtk.playChargeSfx(null, null);
         };
@@ -347,9 +346,7 @@ class PirateChief extends en.Mob {
         } else {
             return false;
         }
-        var eCx2: Int = e.cx;
-        var eCy2: Int = e.cy;
-        return !(levelMap14.hasColl(eCx2, eCy2));
+        return !(levelMap14.hasColl(e.cx, e.cy));
     }
 
     public function explosion(inf: Data.Mob_skill, g: en.gr.RollingBomb): Void {

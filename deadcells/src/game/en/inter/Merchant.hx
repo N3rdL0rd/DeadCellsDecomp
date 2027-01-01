@@ -30,9 +30,8 @@ class Merchant extends en.Interactive {
         this.hei = 96.0;
         var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
-        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || levelMap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             en.inter.DarknessRemover.spawn(this._level, this.cx - this.dir * 3, this.cy, cast 12, true);
         }

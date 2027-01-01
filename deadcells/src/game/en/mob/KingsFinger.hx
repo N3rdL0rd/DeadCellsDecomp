@@ -551,8 +551,7 @@ class KingsFinger extends en.Mob {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         switch (k) {
             case "dodgedCharge":
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("charging");
+                this.cd.unset("charging");
             case "toIdle":
                 this.spr.get_anim().stopWithStateAnims();
         }

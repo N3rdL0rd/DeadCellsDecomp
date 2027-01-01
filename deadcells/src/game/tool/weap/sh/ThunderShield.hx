@@ -33,8 +33,7 @@ class ThunderShield extends tool.weap.BaseShield {
         }
         if (flag && this.owner.cd.has("recentThunderParry")) {
             this.damageNearby(true);
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.unset("recentThunderParry");
+            this.owner.cd.unset("recentThunderParry");
             super.stopCritFeedback();
         }
     }
@@ -42,8 +41,7 @@ class ThunderShield extends tool.weap.BaseShield {
     public override function onShieldBlock(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
         super.onShieldBlock(sourceAtk, fullParry);
         if (fullParry) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("recentThunderParry", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("recentThunderParry", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_electricshield_loop, 0.75, null, null).holdWhile(this.isBuffed, true, 0.15, null);
             if (sourceAtk != null && sourceAtk.source != null) {

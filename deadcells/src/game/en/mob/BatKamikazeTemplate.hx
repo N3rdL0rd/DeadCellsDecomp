@@ -25,17 +25,15 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     distSq = 99999.0;
                 } else {
                     var sourceCx2: Int = source.cx;
-                    var sourceCx: Float = source.cx;
                     var sourceXr: Float = source.xr;
-                    var value3: Float = sourceCx + source.xr;
+                    var value3: Float = source.cx + source.xr;
                     var e1Cx: Int = e.cx;
                     var e1Cx2: Float = e.cx;
                     var e1Xr: Float = e.xr;
                     var value4: Float = value3 - (e1Cx2 + e.xr);
                     var sourceCy: Int = source.cy;
-                    var sourceCy2: Float = source.cy;
                     var sourceYr: Float = source.yr;
-                    var value5: Float = sourceCy2 + source.yr;
+                    var value5: Float = source.cy + source.yr;
                     var sourceHei: Float = source.hei;
                     var value6: Float = value5 - 0.020833333333333332 * source.hei;
                     var e1Cy2: Int = e.cy;
@@ -66,9 +64,8 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     dir = source.dir;
                 } else {
                     var sourceCx5: Int = source.cx;
-                    var sourceCx6: Float = source.cx;
                     var sourceXr3: Float = source.xr;
-                    var value11: Float = sourceCx6 + source.xr;
+                    var value11: Float = source.cx + source.xr;
                     var e1Cx7: Int = e.cx;
                     var e1Cx8: Float = e.cx;
                     var e1Xr3: Float = e.xr;
@@ -80,9 +77,8 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 }
                 var rand: Float = dir * (0.5 + Math.random() * 0.19999999999999996);
                 var sourceCy5: Int = source.cy;
-                var sourceCy6: Float = source.cy;
                 var sourceYr3: Float = source.yr;
-                var value13: Float = (sourceCy6 + source.yr) * 24.0;
+                var value13: Float = (source.cy + source.yr) * 24.0;
                 var sourceHei3: Float = source.hei;
                 var value14: Float = value13 - source.hei * 0.5;
                 var e1Cy7: Int = e.cy;
@@ -120,12 +116,11 @@ class BatKamikazeTemplate extends en.mob.Bat {
         var aTargetX: Float;
         var dir: Int;
         if (this.aTarget != null) {
-            var aTarget2: Entity = this.aTarget;
             aTargetX = this.aTarget.getFootX();
-            if (aTarget2 == null) {
+            if (this.aTarget == null) {
                 dir = this.dir;
             } else {
-                dir = (aTarget2.getFootX() < this.getFootX() ? -1 : 1);
+                dir = (this.aTarget.getFootX() < this.getFootX() ? -1 : 1);
             }
         } else {
             return this.getFootX();
@@ -179,8 +174,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
             inRange = false;
         }
         if (inRange) {
-            var eCd: tool.Cooldown = e.cd;
-            eCd.setS("wakeLock", 0.7 + Math.random() * 0.20000000000000007, false);
+            e.cd.setS("wakeLock", 0.7 + Math.random() * 0.20000000000000007, false);
         }
     }
 }
@@ -188,8 +182,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
     public override function behaviourAi(): Void {
         this.offAng += 0.25 * this.offAngDir;
         if (!this.cd.has("offDir")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setS("offDir", (1.0 + Math.random() * 0.5), false);
+            this.cd.setS("offDir", (1.0 + Math.random() * 0.5), false);
             this.offAngDir = Std.random(2) * 2 - 1;
         }
         if (this.aTarget != null && this.awake) {
@@ -233,8 +226,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     }
                     var levelMap2: LevelMap = this.getLevelMap();
                     var rightECx: Int = e.cx + 1;
-                    var eCy: Int = e.cy;
-                    if (!(levelMap2.hasColl(rightECx, eCy))) {
+                    if (!(levelMap2.hasColl(rightECx, e.cy))) {
                         e.dx += Math.cos(a) * 0.1;
                     }
                 }

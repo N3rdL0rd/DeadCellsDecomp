@@ -256,9 +256,7 @@ class PressurePlate extends en.Interactive {
                     cellToRoom = -1;
                 } else {
                     var levelMap3: LevelMap = item2.getLevelMap();
-                    var cx3: Int = item2.cx;
-                    var cy3: Int = item2.cy;
-                    var cellToRoom3: Int = (cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.cellToRoom[cx3 + cy3 * levelMap3.wid] : -1);
+                    var cellToRoom3: Int = (item2.cx >= 0 && item2.cx < levelMap3.wid && item2.cy >= 0 && item2.cy < levelMap3.hei ? levelMap3.cellToRoom[item2.cx + item2.cy * levelMap3.wid] : -1);
                     cellToRoom = cellToRoom3;
                 }
                 var cellToRoom2: Int;

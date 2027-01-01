@@ -405,11 +405,9 @@ class Main extends Process {
     public function localToGlobal(spr: h2d.Object, ptX: Float = 0.0, ptY: Float = 0.0): h2d.col.Point {
         var pt: h2d.col.Point = spr.localToGlobal(new h2d.col.Point(ptX, ptY));
         var ptX2: Float = pt.x;
-        var rootX: Float = this.root.x;
-        pt.x = ptX2 - rootX;
+        pt.x = ptX2 - this.root.x;
         var ptY2: Float = pt.y;
-        var rootY: Float = this.root.y;
-        pt.y = ptY2 - rootY;
+        pt.y = ptY2 - this.root.y;
         return pt;
     }
 
@@ -572,9 +570,8 @@ class Main extends Process {
 
     public function isStreamConfigured(): Bool {
         if (this.options.useTwitch && this.streamStatus != null) {
-            var streamStatus: tool.Result = this.streamStatus;
             var d: { var nick: String; var service: String; var serviceName: String; var url: String; };
-            switch (streamStatus) {
+            switch (this.streamStatus) {
                 case Error(_):
                     return false;
                 case Data(payload):

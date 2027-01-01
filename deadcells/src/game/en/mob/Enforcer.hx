@@ -276,8 +276,7 @@ class Enforcer extends en.Mob {
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = 0.3;
                 }
-                var cd3: tool.Cooldown = this.cd;
-                cd3.unset("blocking");
+                this.cd.unset("blocking");
                 var dx: Float = -this.dir * 0.5;
                 if (this.life > 0 && !this.destroyed) {
                     var signDx: Int = (dx > 0.0 ? 1 : -1);

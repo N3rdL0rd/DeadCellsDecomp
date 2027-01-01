@@ -188,10 +188,8 @@ class Necromant extends en.Mob {
         if (revivedEntity != null) {
             this.revivedEntities.push(revivedEntity);
         }
-        var this2: en.mob.Necromant = this;
-        this2.nbRevive++;
-        var nbRevive: Int = this.nbRevive;
-        if (nbRevive == 3) {
+        this.nbRevive++;
+        if (this.nbRevive == 3) {
             Achievements.setAchievement(EAchievement.FEAT_NECROMANT_REVIVE_3_MOBS);
         }
         return;

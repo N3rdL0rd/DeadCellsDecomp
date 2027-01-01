@@ -247,21 +247,17 @@ class CeilTurret extends en.active.Turret {
         var currentGroup2: LibGroup;
         var frame: FrameData;
         super.shoot(e);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("shake", 0.3 * this.cd.baseFps, false);
+        this.cd.setF("shake", 0.3 * this.cd.baseFps, false);
         if (this.item == null) {
             itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
         }
-        var propsDps: Dynamic = itemData.props.dps;
-        propsDps2 = Const.toFloat(propsDps);
+        propsDps2 = Const.toFloat(itemData.props.dps);
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData2 = (item4.getItemData());
+            itemData2 = (this.item.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
         atk.breachBonus = -1.0;
@@ -288,13 +284,9 @@ class CeilTurret extends en.active.Turret {
             bSpr.groupName = "organicArrow";
         }
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            currentGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            currentGroup = (bSpr.groupName == null ? bSpr.lib.currentGroup : bSpr.lib.groups.get(bSpr.groupName));
             bSpr.group = currentGroup;
-            var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            currentGroup2 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            currentGroup2 = (bSpr.groupName == null ? bSpr.lib.currentGroup : bSpr.lib.groups.get(bSpr.groupName));
             frame = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame]);
             bSpr.frameData = frame;
             if (bSpr.frameData == null) {
@@ -642,9 +634,8 @@ class CeilTurret extends en.active.Turret {
             var hasColl: Bool;
             if (!this.snapped && this.target == null && this.dy < 0.0) {
                 var levelMap2: LevelMap = this.getLevelMap();
-                var cx3: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
-                hasColl = levelMap2.hasColl(cx3, aboveCy);
+                hasColl = levelMap2.hasColl(this.cx, aboveCy);
             } else {
                 hasColl = false;
             }

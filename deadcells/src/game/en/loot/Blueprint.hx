@@ -59,9 +59,7 @@ class Blueprint extends en.Loot {
         var noColl: Bool;
         if (flag) {
             levelMap14 = this.getLevelMap();
-            var byCx: Int = by.cx;
-            var byCy: Int = by.cy;
-            noColl = !(levelMap14.hasColl(byCx, byCy));
+            noColl = !(levelMap14.hasColl(by.cx, by.cy));
         } else {
             noColl = false;
         }

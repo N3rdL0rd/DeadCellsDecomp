@@ -66,8 +66,7 @@ class DLCPUnlock extends GameCinematic {
                 }
             };
             @:step {
-                var heroCd: tool.Cooldown = this.hero.cd;
-                heroCd.unset("ignoreVignette");
+                this.hero.cd.unset("ignoreVignette");
             };
             this.hero.spr.get_anim().play("rise", null, null).onEnd(() -> this.cm.signal("next"));
             end("next");

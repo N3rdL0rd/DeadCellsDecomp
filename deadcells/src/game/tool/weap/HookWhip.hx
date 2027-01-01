@@ -37,8 +37,7 @@ class HookWhip extends tool.Weapon {
                 e.destroy();
             }
             var inf = Data.affix.byId.get("Retiarus");
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("retiarusCaltrops", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("retiarusCaltrops", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             var count: Null<Int> = inf.props.count;
             for (i in 0...cast(count, Int)) {
                 var bumpVal: Float = this.owner.dir * (i + 1) * cast(inf.props.multiplier, Float);

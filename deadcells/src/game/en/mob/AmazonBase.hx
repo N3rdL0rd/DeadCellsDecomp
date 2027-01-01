@@ -113,8 +113,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.setAmazonGlow();
         super.setAffectResist(9, 1.0);
         this.setDotsResistance(false);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("checkSisters", 4.0 * this.cd.baseFps, false);
+        this.cd.setF("checkSisters", 4.0 * this.cd.baseFps, false);
         this.registerToManager();
         if (pr.Game.ME.isBossRush()) {
             pr.Game.ME.bossRush.registerBoss(this);
@@ -145,13 +144,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
         super.setAffectResist(9, 1.0);
         this.setDotsResistance(false);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("tpInsideRoom", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("tpInsideRoom", 99999.0 * this.cd.baseFps, false);
         this.tpAwayFromHeroBool = false;
         this.spr.get_anim().play("jumpLoad", null, null).stopOnLastFrame();
         if (!this.cd.has("tpInsideBossRoom")) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("tpInsideBossRoom", delay * this.cd.baseFps, false);
+            this.cd.setF("tpInsideBossRoom", delay * this.cd.baseFps, false);
         }
     }
 
@@ -711,11 +708,9 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function drinkPotion(desyncTime: Float = 0.0): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("drinkPotion", (2.0 + desyncTime) * this.cd.baseFps, false);
+        this.cd.setF("drinkPotion", (2.0 + desyncTime) * this.cd.baseFps, false);
         this.setAffectS(5, 2.5 + desyncTime);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("potionDesyncTime", desyncTime * this.cd.baseFps, false);
+        this.cd.setF("potionDesyncTime", desyncTime * this.cd.baseFps, false);
         super.cleanDOT();
     }
 
@@ -828,16 +823,13 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function endBossFight(delay: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("outOfBossRoomWait", 99999.0 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("endOfBossFightTpEnd", 3.5 * this.cd.baseFps, false);
+        this.cd.setF("outOfBossRoomWait", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("endOfBossFightTpEnd", 3.5 * this.cd.baseFps, false);
         super.cleanDOT();
         this.didTriggerDoor = true;
         this.manager.openedDoors = true;
         this._level.viewport.tweenZoom(1.3, 300.0);
-        var cd4: tool.Cooldown = this.cd;
-        cd4.unset("behindDoor");
+        this.cd.unset("behindDoor");
         super.interruptSkills();
         this.unlockAi();
         this.tpAwayFromHero(delay, true, true);
@@ -1151,8 +1143,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 this.manager.fightAmazonIndex = 0;
                 this.hasFight = false;
             }
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("tpAway", delay * this.cd.baseFps, false);
+            this.cd.setF("tpAway", delay * this.cd.baseFps, false);
         }
     }
 
@@ -1189,12 +1180,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.fledChase = true;
         this.setAffectS(27, 99999.0);
         this.setDotsResistance(true);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("deactivated", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("deactivated", 99999.0 * this.cd.baseFps, false);
         this.move.stop();
         super.interruptSkills();
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("fleeDuringChase", 1.25 * this.cd.baseFps, false);
+        this.cd.setF("fleeDuringChase", 1.25 * this.cd.baseFps, false);
         this.spr.get_anim().play("rise", null, null).reverse().stopOnLastFrame().setSpeed(0.6);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_b_charge4, cast 1, null, null);
         this._level.fx.servantChaseDefeat(this);
@@ -1225,8 +1214,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             if (s.amazon != null && s.amazon != this) {
                 var flag: Bool;
                 if (!this.dashPhase && !this.spinning && !this.cd.has("teleJumping")) {
-                    var sAmazon: en.mob.AmazonBase = s.amazon;
-                    flag = sAmazon.isOnGround();
+                    flag = s.amazon.isOnGround();
                 } else {
                     flag = false;
                 }

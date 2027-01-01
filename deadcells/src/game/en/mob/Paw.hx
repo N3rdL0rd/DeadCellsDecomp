@@ -225,8 +225,7 @@ class AnimatedPaw {
         this.setMode(m);
         this.comfortAng = ang;
         this.anchoredPoint = this.parentMob.chooseRandomAnchoredPoint(pawRadius);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("fixedCD", startingCD * this.cd.baseFps, false);
+        this.cd.setF("fixedCD", startingCD * this.cd.baseFps, false);
         this.lastParentPos = new tool.FPoint(0.0, 0.0);
         this.relativeToParent = false;
         this.paw.init(level, minSegmentCount, null, Const.DP_ROOM_MAIN);

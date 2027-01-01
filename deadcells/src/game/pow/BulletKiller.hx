@@ -39,15 +39,13 @@ class BulletKiller extends Power {
         if (this.item == null) {
             itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData = item3.getItemData();
+            itemData = this.item.getItemData();
         }
         tool.atk.AttackUtils.createFromHeroAndHit(owner, itemData.props.power, this.tier, e);
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData2 = item4.getItemData();
+            itemData2 = this.item.getItemData();
         }
         e.setAffectS(8, cast(itemData2.props.duration, Float));
     }

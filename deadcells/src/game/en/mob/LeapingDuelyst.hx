@@ -485,8 +485,7 @@ class LeapingDuelyst extends en.Mob {
         super.onLand(floors);
         if (this.cd.has("jumping")) {
             this.spr.get_anim().play("land", null, null);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("jumping");
+            this.cd.unset("jumping");
             super.cancelVelocities();
         }
         if (this.cd.has("queueOnLand")) {
@@ -495,15 +494,12 @@ class LeapingDuelyst extends en.Mob {
                 throw "Not a OldMobSkill: " + "jump2";
             }
             super.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("queueOnLand");
+            this.cd.unset("queueOnLand");
         }
         if (this.cd.has("dodging")) {
-            var cd4: tool.Cooldown = this.cd;
-            cd4.unset("dodging");
+            this.cd.unset("dodging");
             var d: Float = super.getOldSkillInfos("dodge").lockAiAfter;
-            var cd5: tool.Cooldown = this.cd;
-            cd5.setF("land", d * this.cd.baseFps, false);
+            this.cd.setF("land", d * this.cd.baseFps, false);
             super.lockAiS(d);
         }
     }

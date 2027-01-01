@@ -151,9 +151,8 @@ class BridgeLever extends en.Interactive {
                     case 0:
                     case 1:
                         bridge.triggerability = Triggerability.Never;
-                        var this2: BridgeLever = this;
                         var by2: en.Hero = by;
-                        bridge.onDistantTrigger(this2, by2);
+                        bridge.onDistantTrigger(this, by2);
                     case 2:
                         var this3: BridgeLever = this;
                         var by3: en.Hero = by;

@@ -178,11 +178,9 @@ class LevelGen {
         for (r in res.maps) {
             res.valid = res.valid && r.valid;
             var resScore: Int = res.score;
-            var rScore: Int = r.score;
-            res.score = resScore + rScore;
+            res.score = resScore + r.score;
             var resTplRepeat: Int = res.tplRepeat;
-            var rTplRepeat: Int = r.tplRepeat;
-            res.tplRepeat = resTplRepeat + rTplRepeat;
+            res.tplRepeat = resTplRepeat + r.tplRepeat;
         }
         return res;
     }

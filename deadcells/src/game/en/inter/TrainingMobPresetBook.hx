@@ -81,8 +81,7 @@ class TrainingMobPresetBook extends en.Interactive {
         var biomeMobs: Array<Data.Level_mobs> = cast lvlInf.mobs;
         var biomeMobs2: Array<Data.Level_mobs> = ([] : Array<Data.Level_mobs>);
         for (biomeMob in biomeMobs) {
-            var mob2: Data.Mob = biomeMob.mob;
-            if (!mob2.genTags.has(Data.Mob_genTags.NoTraining)) {
+            if (!biomeMob.mob.genTags.has(Data.Mob_genTags.NoTraining)) {
                 biomeMobs2.push(biomeMob);
             }
         }

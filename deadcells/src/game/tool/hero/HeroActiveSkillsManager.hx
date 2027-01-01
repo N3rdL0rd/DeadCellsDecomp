@@ -311,8 +311,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public function updateSkills(): Void {
         for (slot in 0...this.activeSkills.length) {
             var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = this.activeSkills[slot];
-            var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-            var isPressed: Bool = heroController.isPressed(as.key);
+            var isPressed: Bool = this.hero.controller.isPressed(as.key);
             if (isPressed && this.canUseActiveSkill(slot)) {
                 var flag: Bool;
                 if (!this.hero.cd.has("activeSkill") && as.skill.isReady()) {
@@ -748,13 +747,11 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     }
 
     public function onSkillSuccess(i: tool.InventItem, id: Int): Void {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("activeSkillFailed");
+        this.hero.cd.unset("activeSkillFailed");
         this.hero.triggerOnUseAffixes(i);
         if (i.hasAffix("ArrowSalve") && !this.hero.cd.has("arrowSalveAffix")) {
             var inf = Data.affix.byId.get("ArrowSalve");
-            var heroCd2: tool.Cooldown = this.hero.cd;
-            heroCd2.setF("arrowSalveAffix", cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
+            this.hero.cd.setF("arrowSalveAffix", cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
             var h: Int = 20;
             var n: Null<Int> = inf.props.count;
             for (j in 0...n) {
@@ -779,10 +776,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 }
                 var b: en.Bullet = en.Bullet.shoot(hero, a, ang, rand2);
         {
-                    var bSpr: HSprite = b.spr;
                     var rpPage: SpriteLib = null;
                     var rpFrame = 0;
-                    bSpr.set(rpPage, "magicArrow", rpFrame);
+                    b.spr.set(rpPage, "magicArrow", rpFrame);
         }
                 var rand: Float = Math.random() * 8.0 * (Std.random(2) * 2 - 1);
                 var value5: Float = h;

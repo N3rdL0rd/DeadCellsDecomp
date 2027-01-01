@@ -138,8 +138,7 @@ class PurpleGarden extends level.LevelStruct {
         var zEnd: RoomNode = super.createNode("GenericZDoor", null, null, null).setConstraint(LinkConstraint.UpOnly).addAfter(node, null);
         bridge.addZChild(zStart, null);
         var id2: RoomNode = overBridge.struct.getId(zEnd.uid);
-        var overBridgeStruct: level.LevelStruct = overBridge.struct;
-        var zLinkId: Int = overBridgeStruct.zLinkId++;
+        var zLinkId: Int = overBridge.struct.zLinkId++;
         overBridge.zLinks.push({ id: zLinkId, dest: id2, doorId: null, contentClue: null });
         id2.zLinks.push({ id: zLinkId, dest: overBridge, doorId: null, contentClue: null });
     }

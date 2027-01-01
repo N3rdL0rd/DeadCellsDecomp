@@ -212,13 +212,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (focus in this._level.getEntities(en.FocusEntity)) {
             focus.isActive = true;
         }
-        var lDispCd: Cooldown = this._level.lDisp.cd;
-        lDispCd.setF("flamesLightUp", 2.0 * this._level.lDisp.cd.baseFps, true, null);
-        var lDispCd2: Cooldown = this._level.lDisp.cd;
-        lDispCd2.setF("flamesLighted", 99999.0 * this._level.lDisp.cd.baseFps, true, null);
+        this._level.lDisp.cd.setF("flamesLightUp", 2.0 * this._level.lDisp.cd.baseFps, true, null);
+        this._level.lDisp.cd.setF("flamesLighted", 99999.0 * this._level.lDisp.cd.baseFps, true, null);
         if (this.nemesisTarget != null) {
-            var nemesisTargetCd: tool.Cooldown = this.nemesisTarget.cd;
-            nemesisTargetCd.setF("queenDeathProtection", 99999.0 * this.nemesisTarget.cd.baseFps, false);
+            this.nemesisTarget.cd.setF("queenDeathProtection", 99999.0 * this.nemesisTarget.cd.baseFps, false);
         }
         this.switchToOffensive();
     }
@@ -255,8 +252,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initJumpSpeed(): Void {
-        var bossLevel: Int = this.bossLevel;
-        var jumpSpeed: Float = switch (bossLevel) {
+        var jumpSpeed: Float = switch (this.bossLevel) {
             case 1, 2: 1.0;
             case 3, 4: 1.3;
             case 5, 6: 1.7;
@@ -3667,10 +3663,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function stopDash(): Void {
         var inf: Data.Mob_skill = super.getOldSkillInfos("lungeAttack");
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("lungeAttack");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("lungeAttackCanHit");
+        this.cd.unset("lungeAttack");
+        this.cd.unset("lungeAttackCanHit");
         super.cancelVelocities();
         this.spr.get_anim().stopWithStateAnims();
         var anim: AnimManager = this.spr.get_anim();
@@ -3741,10 +3735,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cBullet.hasEntityTouchChecks = true;
         cBullet.bulletRotation = 0.0;
         cBullet.hasGravity = false;
-        var cBulletCd: tool.Cooldown = cBullet.cd;
-        cBulletCd.setF("instantReturn", 99999.0 * cBullet.cd.baseFps, false);
-        var cBulletCd2: tool.Cooldown = cBullet.cd;
-        cBulletCd2.unset("capturedByQueen");
+        cBullet.cd.setF("instantReturn", 99999.0 * cBullet.cd.baseFps, false);
+        cBullet.cd.unset("capturedByQueen");
         if (cBullet.isHeavy) {
             cBullet.isHeavy = true;
             cBullet.enableDefaultGravity(null);
@@ -3759,20 +3751,15 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
         var levelMap: LevelMap = this._level.map;
         var cx: Int = e.cx + dir * 0;
-        var eCy: Int = e.cy;
-        if (levelMap.hasColl(cx, eCy)) {
+        if (levelMap.hasColl(cx, e.cy)) {
             return false;
         }
-        var levelMap2: LevelMap = this._level.map;
         var cx2: Int = e.cx + dir;
-        var eCy2: Int = e.cy;
-        if (levelMap2.hasColl(cx2, eCy2)) {
+        if (this._level.map.hasColl(cx2, e.cy)) {
             return false;
         }
-        var levelMap3: LevelMap = this._level.map;
         var cx3: Int = e.cx + dir * 2;
-        var eCy3: Int = e.cy;
-        if (levelMap3.hasColl(cx3, eCy3)) {
+        if (this._level.map.hasColl(cx3, e.cy)) {
             return false;
         }
         return true;
@@ -3936,8 +3923,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function switchToDefensive(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("defensiveStance", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("defensiveStance", 99999.0 * this.cd.baseFps, false);
         this.move.stop();
         super.checkForLevelUp();
         if (!this.get_isInCutScreenPhase() && this.backDashSkill != null) {
@@ -3972,11 +3958,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.get_isInCutScreenPhase()) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("defensiveStance");
+        this.cd.unset("defensiveStance");
         this.initialAttackDone = false;
-        var bossLevel: Int = this.bossLevel;
-        var nbCombo: Int = switch (bossLevel) {
+        var nbCombo: Int = switch (this.bossLevel) {
             case 1: 1;
             case 3: 1 + Std.random(2);
             case 5: 2 + Std.random(2);
@@ -4033,8 +4017,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onScream(): Void {
         if (this.bossLevel > 3 && this.nemesisTarget != null) {
-            var nemesisTargetCd: tool.Cooldown = this.nemesisTarget.cd;
-            nemesisTargetCd.unset("queenDeathProtection");
+            this.nemesisTarget.cd.unset("queenDeathProtection");
         }
         if (this.get_isInCutScreenPhase()) {
             this.interruptSkills();
@@ -4054,8 +4037,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllAffects(43);
         super.cleanDOT();
         this.move.stop();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("jumpOnionSkin");
+        this.cd.unset("jumpOnionSkin");
         this.spr.get_anim().stopWithStateAnims();
         this.hasGravity = true;
         super.setAffectS(63, 1.0);
@@ -4063,8 +4045,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function getComboStarter(): tool.skill.OldMobSkill {
-        var bossLevel: Int = this.bossLevel;
-        var chance: Float = switch (bossLevel) {
+        var chance: Float = switch (this.bossLevel) {
             case 1: 0.0;
             case 3: 0.33;
             case 5: 0.66;
@@ -4150,8 +4131,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (grenade in this._level.getEntities(en.Grenade)) {
                 var flag: Bool;
                 if (!grenade.isMinorGrenade) {
-                    var grenadeDx: Float = grenade.dx;
-                    flag = (grenadeDx > 0.0 ? 1 : (grenadeDx < 0.0 ? -1 : 0)) == (grenade.getFootX() > this.getFootX() ? -1 : 1);
+                    flag = (grenade.dx > 0.0 ? 1 : (grenade.dx < 0.0 ? -1 : 0)) == (grenade.getFootX() > this.getFootX() ? -1 : 1);
                 } else {
                     flag = false;
                 }
@@ -4550,8 +4530,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case "lungeAttack":
                 this.switchToDefensive();
             case "removeRoot":
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("cancelJump");
+                this.cd.unset("cancelJump");
                 super.get_mvWalk().cancelJump();
                 if (!this.get_isInCutScreenPhase() && !this.get_isInTutorialPhase() && this.removeRootAtk.isReady() && super.getHighestAffectDurationS(15) >= super.getOldSkillInfos("removeRoot").charge) {
                     super.queueAttack(this.removeRootAtk, false, null);
@@ -4560,8 +4539,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function startDelayedBreach(t: Float = -1.0): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("delayBreach", (t > 0.0 ? t : 0.5) * this.cd.baseFps, false);
+        this.cd.setF("delayBreach", (t > 0.0 ? t : 0.5) * this.cd.baseFps, false);
         this.delayedBreachFrom = null;
     }
 
@@ -4588,8 +4566,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.life <= 0) {
             this._level.fx.outOfScreenDeath(this, 16711680);
         } else {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("fatalFallRepop", 0.2 * this.cd.baseFps, false);
+            this.cd.setF("fatalFallRepop", 0.2 * this.cd.baseFps, false);
         }
     }
 
@@ -5342,15 +5319,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function startHandSmokeS(duration: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("handSmokeFx", duration * this.cd.baseFps, false);
+        this.cd.setF("handSmokeFx", duration * this.cd.baseFps, false);
         this.lastHandX = this.get_handX();
         this.lastHandY = this.get_handY();
     }
 
     public function stopHandSmoke(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("handSmokeFx", 0.04 * this.cd.baseFps, false);
+        this.cd.setF("handSmokeFx", 0.04 * this.cd.baseFps, false);
     }
 
     public override function onDelayedVolteStart(): Void {
@@ -5535,8 +5510,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.heavyMobDeath(this, 6785688);
         if (!this._level.game.isScoring()) {
             Boot.ME.slowMo(1.5, 0.35, true, null);
-            var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
+            this._level.game.hero.cd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
             for (e in this._level.getEntities(en.inter.ForceField)) {
                 e.open();
             }
@@ -5593,16 +5567,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var bossLevel: Int = this.bossLevel;
         var speedMul: Null<Float>;
-        switch (bossLevel) {
+        switch (this.bossLevel) {
             case 2, 4, 6:
                 speedMul = cast 3;
             case 3:
                 speedMul = this.infos.props.speed;
             case 5:
-                var propsSpeed: Null<Float> = this.infos.props.speed;
-                speedMul = cast(propsSpeed, Float) * cast(this.infos.props.speed, Float);
+                speedMul = cast(this.infos.props.speed, Float) * cast(this.infos.props.speed, Float);
             default:
                 speedMul = 1.0;
         }

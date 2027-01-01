@@ -26,8 +26,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         super.disableAllPhysics();
         this.mobKind = kind;
         this.activator = null;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("resurrectDelay", 3.0 * this.cd.baseFps, false);
+        this.cd.setF("resurrectDelay", 3.0 * this.cd.baseFps, false);
     }
 
     public function get_activated(): Bool {
@@ -149,8 +148,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 p.set_lifeS(rnd(0.8, 1.2));
             }
             this.smallSoul.setActive(true);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("ressurectDelayAfterBurst", 1.5 * this.cd.baseFps, false);
+            this.cd.setF("ressurectDelayAfterBurst", 1.5 * this.cd.baseFps, false);
         } else {
             if (k == "ressurectDelayAfterBurst") {
             }

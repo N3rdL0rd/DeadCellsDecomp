@@ -361,9 +361,7 @@ class KunaiMaster extends en.Mob {
         var noColl: Bool;
         if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
-            var eCx: Int = e.cx;
-            var eCy: Int = e.cy;
-            noColl = !(levelMap.hasColl(eCx, eCy));
+            noColl = !(levelMap.hasColl(e.cx, e.cy));
         } else {
             noColl = false;
         }
@@ -450,8 +448,7 @@ class KunaiMaster extends en.Mob {
         p.rotation = ang;
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(310637, 1.0, null);
-        var bSpr: HSprite = b.spr;
-        bSpr.set(null, "kunai");
+        b.spr.set(null, "kunai");
         b.sprScaleX = b.sprScaleY = 2.0;
         atk.onHit = function(from: Entity, e: Entity): Void {
             if (atk.isSuccess()) {

@@ -19,8 +19,7 @@ class RevengeSword extends tool.Weapon {
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
         var item: tool.InventItem = this.item;
         var d: Null<Float> = item.getItemData().props.duration;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("recentRevengeHit", cast(d, Float) * this.cd.baseFps, false);
+        this.cd.setF("recentRevengeHit", cast(d, Float) * this.cd.baseFps, false);
         this.setWeaponGlow();
         super.setCritFeedback(d);
     }

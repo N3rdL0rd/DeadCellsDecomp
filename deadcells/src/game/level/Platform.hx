@@ -100,8 +100,7 @@ class Platform {
                 if (inRoom != null) {
                     var lMap: LevelMap;
                     lMap = this.lMap;
-                    var walkY2: Int = this.walkY;
-                    var cellToRoom: Int = (cx >= 0 && cx < lMap.wid && walkY2 >= 0 && walkY2 < lMap.hei ? lMap.cellToRoom[cx + walkY2 * lMap.wid] : -1);
+                    var cellToRoom: Int = (cx >= 0 && cx < lMap.wid && this.walkY >= 0 && this.walkY < lMap.hei ? lMap.cellToRoom[cx + this.walkY * lMap.wid] : -1);
                     flag = cellToRoom == inRoom.id;
                 } else {
                     flag = true;

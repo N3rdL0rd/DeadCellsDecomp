@@ -703,11 +703,10 @@ class Castle extends BiomeDisp {
         var statueX: Int = z.xmin * 24;
         while (statueX + tile.width < z.xmax * 24) {
             var cellX: Int = Std.int(statueX / 24);
-            var zYmin: Int = z.ymin;
             var width: Int;
             width = Std.int(tile.width / 24.0);
             var value: Float = tile.height / 24.0;
-            if (!this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, cellX, zYmin, width, Std.int(value))) {
+            if (!this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, cellX, z.ymin, width, Std.int(value))) {
                 var statueX2: Float = statueX;
                 super.addPixelTile(this.groupBackWallProps, tile, statueX2, floorY, DecoFlags.mask(WallUsed), null, null, null, null, null);
                 statueX += Std.int(tile.width + margin);

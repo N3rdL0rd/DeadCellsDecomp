@@ -80,8 +80,7 @@ class TargetHelper {
                             if (a.relativeTo == null) {
                                 value = a.x;
                             } else {
-                                var aRelativeTo: Entity = a.relativeTo;
-                                value = aRelativeTo.getFootX() + a.x * a.relativeTo.dir;
+                                value = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var flag3: Bool;
                             if (value >= tE.getFootX() - tE.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
@@ -89,8 +88,7 @@ class TargetHelper {
                                 if (a.relativeTo == null) {
                                     value2 = a.x;
                                 } else {
-                                    var aRelativeTo2: Entity = a.relativeTo;
-                                    value2 = aRelativeTo2.getFootX() + a.x * a.relativeTo.dir;
+                                    value2 = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
                                 }
                                 flag3 = value2 < tE.getFootX() + tE.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
@@ -103,11 +101,9 @@ class TargetHelper {
                                     value3 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var aRelativeTo3: Entity = a.relativeTo;
-                                        value3 = aRelativeTo3.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                                        value3 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var aRelativeTo4: Entity = a.relativeTo;
-                                        value3 = aRelativeTo4.getCenterY() + a.y;
+                                        value3 = a.relativeTo.getCenterY() + a.y;
                                     }
                                 }
                                 flag4 = value3 >= tE.getCenterY() - tE.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -120,11 +116,9 @@ class TargetHelper {
                                     value4 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var aRelativeTo5: Entity = a.relativeTo;
-                                        value4 = aRelativeTo5.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                                        value4 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var aRelativeTo6: Entity = a.relativeTo;
-                                        value4 = aRelativeTo6.getCenterY() + a.y;
+                                        value4 = a.relativeTo.getCenterY() + a.y;
                                     }
                                 }
                                 flag2 = value4 < tE.getCenterY() + tE.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -136,8 +130,7 @@ class TargetHelper {
                             if (a.relativeTo == null) {
                                 value5 = a.x;
                             } else {
-                                var aRelativeTo7: Entity = a.relativeTo;
-                                value5 = aRelativeTo7.getFootX() + a.x * a.relativeTo.dir;
+                                value5 = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var flag5: Bool;
                             if (value5 >= tE.getFootX() - tE.radius - a.widPx * 0.5) {
@@ -145,8 +138,7 @@ class TargetHelper {
                                 if (a.relativeTo == null) {
                                     value6 = a.x;
                                 } else {
-                                    var aRelativeTo8: Entity = a.relativeTo;
-                                    value6 = aRelativeTo8.getFootX() + a.x * a.relativeTo.dir;
+                                    value6 = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
                                 }
                                 flag5 = value6 < tE.getFootX() + tE.radius + a.widPx * 0.5;
                             } else {
@@ -159,11 +151,9 @@ class TargetHelper {
                                     value7 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var aRelativeTo9: Entity = a.relativeTo;
-                                        value7 = aRelativeTo9.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                                        value7 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var aRelativeTo10: Entity = a.relativeTo;
-                                        value7 = aRelativeTo10.getCenterY() + a.y;
+                                        value7 = a.relativeTo.getCenterY() + a.y;
                                     }
                                 }
                                 flag6 = value7 >= tE.getCenterY() - tE.hei * 0.5 - a.heiPx * 0.5;
@@ -176,11 +166,9 @@ class TargetHelper {
                                     value8 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var aRelativeTo11: Entity = a.relativeTo;
-                                        value8 = aRelativeTo11.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                                        value8 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var aRelativeTo12: Entity = a.relativeTo;
-                                        value8 = aRelativeTo12.getCenterY() + a.y;
+                                        value8 = a.relativeTo.getCenterY() + a.y;
                                     }
                                 }
                                 flag2 = value8 < tE.getCenterY() + tE.hei * 0.5 + a.heiPx * 0.5;
@@ -194,19 +182,16 @@ class TargetHelper {
                             if (a.relativeTo == null) {
                                 value9 = a.x;
                             } else {
-                                var aRelativeTo13: Entity = a.relativeTo;
-                                value9 = aRelativeTo13.getFootX() + a.x * a.relativeTo.dir;
+                                value9 = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var value10: Float;
                             if (a.relativeTo == null) {
                                 value10 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var aRelativeTo14: Entity = a.relativeTo;
-                                    value10 = aRelativeTo14.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                                    value10 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var aRelativeTo15: Entity = a.relativeTo;
-                                    value10 = aRelativeTo15.getCenterY() + a.y;
+                                    value10 = a.relativeTo.getCenterY() + a.y;
                                 }
                             }
                             var tEX: Float = tE.getFootX();
@@ -217,8 +202,7 @@ class TargetHelper {
                             if (a.relativeTo == null) {
                                 value13 = a.x;
                             } else {
-                                var aRelativeTo16: Entity = a.relativeTo;
-                                value13 = aRelativeTo16.getFootX() + a.x * a.relativeTo.dir;
+                                value13 = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
                             }
                             var flag7: Bool;
                             if (tE.getFootX() >= value13 - a.widPx * 0.5 - tE.radius * 0.75) {
@@ -226,8 +210,7 @@ class TargetHelper {
                                 if (a.relativeTo == null) {
                                     value14 = a.x;
                                 } else {
-                                    var aRelativeTo17: Entity = a.relativeTo;
-                                    value14 = aRelativeTo17.getFootX() + a.x * a.relativeTo.dir;
+                                    value14 = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
                                 }
                                 flag7 = tE.getFootX() < value14 + a.widPx * 0.5 + tE.radius * 0.75;
                             } else {
@@ -240,11 +223,9 @@ class TargetHelper {
                                     value15 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var aRelativeTo18: Entity = a.relativeTo;
-                                        value15 = aRelativeTo18.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                                        value15 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var aRelativeTo19: Entity = a.relativeTo;
-                                        value15 = aRelativeTo19.getCenterY() + a.y;
+                                        value15 = a.relativeTo.getCenterY() + a.y;
                                     }
                                 }
                                 flag8 = tE.getCenterY() >= value15 - a.heiPx * 0.5 - tE.radius * 0.75;
@@ -257,11 +238,9 @@ class TargetHelper {
                                     value16 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var aRelativeTo20: Entity = a.relativeTo;
-                                        value16 = aRelativeTo20.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                                        value16 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var aRelativeTo21: Entity = a.relativeTo;
-                                        value16 = aRelativeTo21.getCenterY() + a.y;
+                                        value16 = a.relativeTo.getCenterY() + a.y;
                                     }
                                 }
                                 flag2 = tE.getCenterY() < value16 + a.heiPx * 0.5 + tE.radius * 0.75;
@@ -516,25 +495,18 @@ class TargetHelper {
     }
 
     public function filterBySight(otherSource: Entity, ignoreOneWay: Bool = false, ignoreSpotType: Null<Int>): Void {
-        var owner2: Entity = this.owner;
-        var lMap:LevelMap = owner2.getLevelMap();
+        var lMap:LevelMap = this.owner.getLevelMap();
         for (t in this.currents) {
             if (t.out) {
                 continue;
             }
-            var tE: Entity = t.e;
-            var eCx: Int = tE.cx;
-            var tE4: Entity = t.e;
-            var eCy: Int = tE4.cy;
-            if (lMap.hasColl(eCx, eCy)) {
+            if (lMap.hasColl(t.e.cx, t.e.cy)) {
                 if (Std.is(t.e, en.inter.BreakableWall)) {
                     var source = otherSource == null ? this.owner : otherSource;
                     var tE2: Entity = t.e;
                     var wall: en.inter.BreakableWall = (cast tE2 : en.inter.BreakableWall);
-                    var wallCwid: Int = wall.cwid;
-                    var halfWid: Int = Std.int(wallCwid * 0.5);
-                    var wallChei: Int = wall.chei;
-                    var halfHei: Int = Std.int(wallChei * 0.5);
+                    var halfWid: Int = Std.int(wall.cwid * 0.5);
+                    var halfHei: Int = Std.int(wall.chei * 0.5);
                     t.out = !source.sightCheckCase(t.e.cx - halfWid - 1, t.e.cy - halfHei, ignoreOneWay, ignoreSpotType) && !source.sightCheckCase(t.e.cx + halfWid + 1, t.e.cy - halfHei, ignoreOneWay, ignoreSpotType);
                     continue;
                 }
@@ -546,19 +518,16 @@ class TargetHelper {
             }
             var flag: Bool;
             if (otherSource != null) {
-                var tE14: Entity = t.e;
                 var tr0_var361_2: Bool;
-                tr0_var361_2 = otherSource.sightCheck(tE14, ignoreOneWay, ignoreSpotType);
+                tr0_var361_2 = otherSource.sightCheck(t.e, ignoreOneWay, ignoreSpotType);
                 flag = !tr0_var361_2;
             } else {
                 flag = true;
             }
             var flag2: Bool;
             if (flag) {
-                var owner3: Entity = this.owner;
-                var tE15: Entity = t.e;
                 var tr0_var361_3: Bool;
-                tr0_var361_3 = owner3.sightCheck(tE15, ignoreOneWay, ignoreSpotType);
+                tr0_var361_3 = this.owner.sightCheck(t.e, ignoreOneWay, ignoreSpotType);
                 flag2 = !tr0_var361_3;
             } else {
                 flag2 = false;
@@ -575,9 +544,7 @@ class TargetHelper {
         for (t in this.currents) {
             var hasColl: Bool;
             if (!t.out) {
-                var eCx: Int = t.e.cx;
-                var eCy: Int = t.e.cy;
-                hasColl = lMap.hasColl(eCx, eCy);
+                hasColl = lMap.hasColl(t.e.cx, t.e.cy);
             } else {
                 hasColl = false;
             }
@@ -668,16 +635,14 @@ class TargetHelper {
             if (!t.out) {
                 var flag: Bool;
                 if (this.owner.dir == -1) {
-                    var tE: Entity = t.e;
-                    flag = tE.getFootX() > this.owner.getFootX() + 24.0;
+                    flag = t.e.getFootX() > this.owner.getFootX() + 24.0;
                 } else {
                     flag = false;
                 }
                 var flag2: Bool;
                 if (!flag) {
                     if (this.owner.dir == 1) {
-                        var tE2: Entity = t.e;
-                        flag2 = tE2.getFootX() < this.owner.getFootX() - 24.0;
+                        flag2 = t.e.getFootX() < this.owner.getFootX() - 24.0;
                     } else {
                         flag2 = false;
                     }
@@ -696,16 +661,14 @@ class TargetHelper {
             if (!t.out) {
                 var flag: Bool;
                 if (this.owner.dir == -1) {
-                    var tE: Entity = t.e;
-                    flag = tE.getFootX() < this.owner.getFootX() + 24.0;
+                    flag = t.e.getFootX() < this.owner.getFootX() + 24.0;
                 } else {
                     flag = false;
                 }
                 var flag2: Bool;
                 if (!flag) {
                     if (this.owner.dir == 1) {
-                        var tE2: Entity = t.e;
-                        flag2 = tE2.getFootX() > this.owner.getFootX() - 24.0;
+                        flag2 = t.e.getFootX() > this.owner.getFootX() - 24.0;
                     } else {
                         flag2 = false;
                     }

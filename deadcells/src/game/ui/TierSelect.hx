@@ -3265,13 +3265,11 @@ class TierSelect extends Process {
         var flag2: Bool;
         var flag3: Bool;
         var flag4: Bool;
-        var controller2: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir2: Bool = controller2.isDownDir(13);
+        var isDownDir2: Bool = this.controller.isDownDir(13);
         var isDownDir: Bool;
         if (!isDownDir2) {
-            var controller3: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction: Int = 11;
-            isDownDir = controller3.isDownDir(11);
+            isDownDir = this.controller.isDownDir(11);
             var notIsDownDir: Bool = !isDownDir;
             isDownDir = notIsDownDir;
         } else {

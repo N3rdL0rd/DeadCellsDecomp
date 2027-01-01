@@ -160,37 +160,29 @@ class Fx extends Process {
         }
         this.emitters = null;
         this.pool.dispose();
-        var bgAddSb: HSpriteBatch = this.bgAddSb;
-        if (bgAddSb != null && bgAddSb.parent != null) {
-            bgAddSb.parent.removeChild(bgAddSb);
+        if (this.bgAddSb != null && this.bgAddSb.parent != null) {
+            this.bgAddSb.parent.removeChild(this.bgAddSb);
         }
-        var bgNormalSb: HSpriteBatch = this.bgNormalSb;
-        if (bgNormalSb != null && bgNormalSb.parent != null) {
-            bgNormalSb.parent.removeChild(bgNormalSb);
+        if (this.bgNormalSb != null && this.bgNormalSb.parent != null) {
+            this.bgNormalSb.parent.removeChild(this.bgNormalSb);
         }
-        var midAddSb: HSpriteBatch = this.midAddSb;
-        if (midAddSb != null && midAddSb.parent != null) {
-            midAddSb.parent.removeChild(midAddSb);
+        if (this.midAddSb != null && this.midAddSb.parent != null) {
+            this.midAddSb.parent.removeChild(this.midAddSb);
         }
-        var topAddSb: HSpriteBatch = this.topAddSb;
-        if (topAddSb != null && topAddSb.parent != null) {
-            topAddSb.parent.removeChild(topAddSb);
+        if (this.topAddSb != null && this.topAddSb.parent != null) {
+            this.topAddSb.parent.removeChild(this.topAddSb);
         }
-        var topNormalSb: HSpriteBatch = this.topNormalSb;
-        if (topNormalSb != null && topNormalSb.parent != null) {
-            topNormalSb.parent.removeChild(topNormalSb);
+        if (this.topNormalSb != null && this.topNormalSb.parent != null) {
+            this.topNormalSb.parent.removeChild(this.topNormalSb);
         }
-        var bgDisplaceSb: HSpriteBatch = this.bgDisplaceSb;
-        if (bgDisplaceSb != null && bgDisplaceSb.parent != null) {
-            bgDisplaceSb.parent.removeChild(bgDisplaceSb);
+        if (this.bgDisplaceSb != null && this.bgDisplaceSb.parent != null) {
+            this.bgDisplaceSb.parent.removeChild(this.bgDisplaceSb);
         }
-        var mainDisplaceSb: HSpriteBatch = this.mainDisplaceSb;
-        if (mainDisplaceSb != null && mainDisplaceSb.parent != null) {
-            mainDisplaceSb.parent.removeChild(mainDisplaceSb);
+        if (this.mainDisplaceSb != null && this.mainDisplaceSb.parent != null) {
+            this.mainDisplaceSb.parent.removeChild(this.mainDisplaceSb);
         }
-        var topDisplaceSb: HSpriteBatch = this.topDisplaceSb;
-        if (topDisplaceSb != null && topDisplaceSb.parent != null) {
-            topDisplaceSb.parent.removeChild(topDisplaceSb);
+        if (this.topDisplaceSb != null && this.topDisplaceSb.parent != null) {
+            this.topDisplaceSb.parent.removeChild(this.topDisplaceSb);
         }
     }
 
@@ -358,8 +350,7 @@ class Fx extends Process {
         if (iconScale == null) {
             1.0;
         }
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("refusal" + (Std.int(x + y)), 0.4 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("refusal" + (Std.int(x + y)), 0.4 * this.cd.baseFps)) {
             return;
         }
         var p: HParticle = this.allocRadius(x, y, 24.0, (Main.ME != null && Main.ME.options.noBlood == false ? 16711680 : 16221445), false);
@@ -846,17 +837,14 @@ class Fx extends Process {
         if (hitWall) {
             p.dr = 0.0;
             p.rotation = 0.0;
-            var tmod2: Float = this.tmod;
             var pGy: Float = p.gy;
-            var value: Float = tmod2 == 1.0 ? 0.95 : Math.pow(0.95, tmod2);
+            var value: Float = this.tmod == 1.0 ? 0.95 : Math.pow(0.95, this.tmod);
             p.gy = pGy * value;
-            var tmod3: Float = this.tmod;
             var pDx: Float = p.dx;
-            var value2: Float = tmod3 == 1.0 ? 0.1 : Math.pow(0.1, tmod3);
+            var value2: Float = this.tmod == 1.0 ? 0.1 : Math.pow(0.1, this.tmod);
             p.dx = pDx * value2;
-            var tmod4: Float = this.tmod;
             var pDy: Float = p.dy;
-            var value3: Float = tmod4 == 1.0 ? 0.2 : Math.pow(0.2, tmod4);
+            var value3: Float = this.tmod == 1.0 ? 0.2 : Math.pow(0.2, this.tmod);
             p.dy = pDy * value3;
             p.scaleY += 0.08 * this.tmod;
         }
@@ -1184,8 +1172,7 @@ class Fx extends Process {
             p.scaleXMul = 0.01;
             var value16: Float = Math.random() * 0.2;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value16 * pFps2;
+            var delayF: Float = value16 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(0.3 + Math.random() * 0.2);
             var value19: Float = Math.random() * 0.09999999999999998;
@@ -1624,9 +1611,7 @@ class Fx extends Process {
     public function hookTensionMult(c: tool.HookChainTimeKeeper): Void {
         var ownerShootXHook: Float = c.owner.shootXHook();
         var ownerShootYHook: Float = c.owner.shootYHook();
-        var cWx: Float = c.wx;
-        var cWy: Float = c.wy;
-        var n: Int = Std.int(2.0 * (Math.sqrt((ownerShootXHook - cWx) * (ownerShootXHook - cWx) + (ownerShootYHook - cWy) * (ownerShootYHook - cWy)) / 24.0));
+        var n: Int = Std.int(2.0 * (Math.sqrt((ownerShootXHook - c.wx) * (ownerShootXHook - c.wx) + (ownerShootYHook - c.wy) * (ownerShootYHook - c.wy)) / 24.0));
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxLinePhong: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLinePhong;
@@ -1635,16 +1620,12 @@ class Fx extends Process {
             var cosVal: Float = Math.cos(c.ang);
             var ownerShootXHook3: Float = c.owner.shootXHook();
             var ownerShootYHook2: Float = c.owner.shootYHook();
-            var cWx2: Float = c.wx;
-            var cWy2: Float = c.wy;
-            var x: Float = ownerShootXHook2 + cosVal * (Math.sqrt((ownerShootXHook3 - cWx2) * (ownerShootXHook3 - cWx2) + (ownerShootYHook2 - cWy2) * (ownerShootYHook2 - cWy2)) * i / n + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
+            var x: Float = ownerShootXHook2 + cosVal * (Math.sqrt((ownerShootXHook3 - c.wx) * (ownerShootXHook3 - c.wx) + (ownerShootYHook2 - c.wy) * (ownerShootYHook2 - c.wy)) * i / n + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
             var ownerShootYHook3: Float = c.owner.shootYHook();
             var sinVal: Float = Math.sin(c.ang);
             var ownerShootXHook4: Float = c.owner.shootXHook();
             var ownerShootYHook4: Float = c.owner.shootYHook();
-            var cWx3: Float = c.wx;
-            var cWy3: Float = c.wy;
-            var p: HParticle = this.allocTop(fxLinePhong2, x, ownerShootYHook3 + sinVal * (Math.sqrt((ownerShootXHook4 - cWx3) * (ownerShootXHook4 - cWx3) + (ownerShootYHook4 - cWy3) * (ownerShootYHook4 - cWy3)) * i / n + Math.random() * 5.0 * (Std.random(2) * 2 - 1)));
+            var p: HParticle = this.allocTop(fxLinePhong2, x, ownerShootYHook3 + sinVal * (Math.sqrt((ownerShootXHook4 - c.wx) * (ownerShootXHook4 - c.wx) + (ownerShootYHook4 - c.wy) * (ownerShootYHook4 - c.wy)) * i / n + Math.random() * 5.0 * (Std.random(2) * 2 - 1)));
             p.a = 0.1 + Math.random() * 0.19999999999999998;
             p.scaleX = 1.0 + Math.random() * 0.5;
             p.scaleYMul = 0.93 + Math.random() * 0.039999999999999925;
@@ -2164,8 +2145,7 @@ class Fx extends Process {
             p.set_lifeS(0.4 + Math.random() * 0.6);
             var value10: Float = Math.random() * 0.1 + 0.3 * i / n;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value10 * pFps2;
+            var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -2258,10 +2238,9 @@ class Fx extends Process {
             while (true) {
                 var noColl: Bool;
                 if (dg < 100.0) {
-                    var levelMap2: LevelMap = this.level.map;
                     var n4: Int = Std.int(gx / 24.0);
                     var n5: Int = Std.int((gy + dg) / 24.0);
-                    noColl = !(levelMap2.hasColl(n4, n5));
+                    noColl = !(this.level.map.hasColl(n4, n5));
                 } else {
                     noColl = false;
                 }
@@ -2445,8 +2424,7 @@ class Fx extends Process {
             p.set_lifeS(0.3 + Math.random() * 0.3);
             var value32: Float = 0.5 * i / n;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value32 * pFps2;
+            var delayF: Float = value32 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -2748,16 +2726,14 @@ class Fx extends Process {
             p.set_lifeS(0.5 + Math.random() * 0.7);
             var rand: Float = (i > 10 ? 0.1 + Math.random() * 0.19999999999999998 : 0.0);
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = rand * pFps2;
+            var delayF: Float = rand * p.fps;
             p.delayF = delayF;
             p.onUpdate = this._shinyPart;
         }
     }
 
     public function bigChestDust(x: Float, y: Float, ceilY: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("bigChest" + (Std.int(x + y)), 0.05 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("bigChest" + (Std.int(x + y)), 0.05 * this.cd.baseFps)) {
             return;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -2780,8 +2756,7 @@ class Fx extends Process {
     }
 
     public function skinnerDust(x: Float, y: Float, ceilY: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("skinnerDust" + (Std.int(x + y)), 0.1 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("skinnerDust" + (Std.int(x + y)), 0.1 * this.cd.baseFps)) {
             return;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -2804,8 +2779,7 @@ class Fx extends Process {
     }
 
     public function exitDust(x: Float, y: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("exitDust" + (Std.int(x + y)), 0.025 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("exitDust" + (Std.int(x + y)), 0.025 * this.cd.baseFps)) {
             return;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -2826,8 +2800,7 @@ class Fx extends Process {
     }
 
     public function bossFlagDust(x: Float, y: Float, h: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("bossFlag" + (Std.int(x + y)), 0.25 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("bossFlag" + (Std.int(x + y)), 0.25 * this.cd.baseFps)) {
             return;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -2848,8 +2821,7 @@ class Fx extends Process {
     }
 
     public function collectorDust(x: Float, y: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("collector" + (Std.int(x + y)), 0.2 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("collector" + (Std.int(x + y)), 0.2 * this.cd.baseFps)) {
             return;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -2929,8 +2901,7 @@ class Fx extends Process {
             p.onUpdate = this._waterSpout;
             var value21: Float = d * i / n;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value21 * pFps4;
+            var delayF: Float = value21 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -3010,8 +2981,7 @@ class Fx extends Process {
             p.onUpdate = this._waterSpout;
             var value31: Float = Math.random() * 0.1 + 0.5 * i / n;
             var pFps5: Int = p.fps;
-            var pFps6: Float = p.fps;
-            var delayF: Float = value31 * pFps6;
+            var delayF: Float = value31 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -3567,8 +3537,7 @@ class Fx extends Process {
     }
 
     public function tailFrost(e: Entity, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("tailFrost" + e.__uid, 0.03 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("tailFrost" + e.__uid, 0.03 * this.cd.baseFps)) {
             return;
         }
         var ang: Float = Math.atan2(e.dy, e.dx);
@@ -3640,8 +3609,7 @@ class Fx extends Process {
                 p.onUpdate = this._lightningBallFlicker;
                 var value19: Float = Math.random() * 0.1;
                 var pFps: Int = p.fps;
-                var pFps2: Float = p.fps;
-                var delayF: Float = value19 * pFps2;
+                var delayF: Float = value19 * p.fps;
                 p.delayF = delayF;
                 p.set_lifeS(0.1 + Math.random() * 0.1);
             }
@@ -3818,8 +3786,7 @@ class Fx extends Process {
     }
 
     public function tailDots(e: Entity, ang: Float, c: Int, n: Null<Int> = 3): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("tailDots" + e.__uid, 0.03 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("tailDots" + e.__uid, 0.03 * this.cd.baseFps)) {
             return;
         }
         for (i in 0...n) {
@@ -4907,8 +4874,7 @@ class Fx extends Process {
             p.onUpdate = this._waterSpout;
             var value10: Float = baseDelayS + Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 0.4 * i / n;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value10 * pFps2;
+            var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -6055,8 +6021,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.9;
             var value37: Float = 0.12 * i / n;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value37 * pFps4;
+            var delayF: Float = value37 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(0.5 + Math.random() * 1.5);
             p.data0 = 9999.0;
@@ -6140,8 +6105,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.9;
             var value37: Float = 0.12 * i / n;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value37 * pFps4;
+            var delayF: Float = value37 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(0.5 + Math.random() * 1.5);
             p.data0 = 9999.0;
@@ -6792,8 +6756,7 @@ class Fx extends Process {
             p.onUpdate = this._lightningFlicker;
             var value21: Float = (durationS - 0.1) * i / n;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value21 * pFps4;
+            var delayF: Float = value21 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -6925,10 +6888,9 @@ class Fx extends Process {
             }
             var hasColl: Bool;
             if (flag) {
-                var levelMap2: LevelMap = this.level.map;
                 var cx: Int = Std.int((p.x + p.dx * this.tmod) / 24.0);
                 var cy: Int = Std.int((p.y + p.dy * this.tmod) / 24.0);
-                hasColl = levelMap2.hasColl(cx, cy);
+                hasColl = this.level.map.hasColl(cx, cy);
             } else {
                 hasColl = false;
             }
@@ -7399,8 +7361,7 @@ class Fx extends Process {
             p.set_lifeS(0.3 + Math.random() * 1.7);
             var value53: Float = spawnS + Math.random() * 0.1;
             var pFps7: Int = p.fps;
-            var pFps8: Float = p.fps;
-            var delayF: Float = value53 * pFps8;
+            var delayF: Float = value53 * p.fps;
             p.delayF = delayF;
             p.data0 = 1.0;
             var data9: Float = (mob.spr != null ? mob.spr.x : mob.getFootX());
@@ -7539,8 +7500,7 @@ class Fx extends Process {
             p.onUpdate = this._physics;
             var value53: Float = spawnS + Math.random() * 0.1;
             var pFps7: Int = p.fps;
-            var pFps8: Float = p.fps;
-            var delayF: Float = value53 * pFps8;
+            var delayF: Float = value53 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -8246,8 +8206,7 @@ class Fx extends Process {
             p.onUpdate = this._pileStone;
             var value24: Float = i / (n - 1) * durationS + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value24 * pFps4;
+            var delayF: Float = value24 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -8488,8 +8447,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             var rand2: Float = 0.5 + Math.random() * 0.30000000000000004;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = rand2 * pFps4;
+            var delayF: Float = rand2 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -8525,8 +8483,7 @@ class Fx extends Process {
             p.set_lifeS(1.5 * (i / n) + Math.random() * 0.3);
             p.alphaFlicker = 0.5;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = 0.4 * pFps2;
+            var delayF: Float = 0.4 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -8616,8 +8573,7 @@ class Fx extends Process {
             p.set_lifeS(0.1 + Math.random() * 0.1);
             var value10: Float = 0.6 * i / n + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value10 * pFps2;
+            var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
             p.onUpdate = this._lightningBallFlicker;
         }
@@ -9320,8 +9276,7 @@ class Fx extends Process {
             p.set_lifeS(0.2 + Math.random() * 0.2);
             var value3: Float = Math.random() * 0.15;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value3 * pFps2;
+            var delayF: Float = value3 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -10455,8 +10410,7 @@ class Fx extends Process {
         var z: Float = p.data0;
         var y: Float = p.y - (this.viewport.y - this.oldVpY) * 0.9 * z;
         var pX: Float = p.x;
-        var viewportX: Float = this.viewport.x;
-        p.x = pX - (viewportX - this.oldVpX) * 0.9 * z;
+        p.x = pX - (this.viewport.x - this.oldVpX) * 0.9 * z;
         p.y = y;
     };
     }
@@ -10708,15 +10662,12 @@ class Fx extends Process {
             p.a = 0.0;
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
-            var levelMap2: LevelMap = this.level.map;
-            if (!(levelMap2.hasColl(cx, cy - 1))) {
+            if (!(this.level.map.hasColl(cx, cy - 1))) {
                 y = rtFloor(y / 24.0) * 24;
-                var levelMap3 = this.level.map;
-                if (!(levelMap3.hasColl(cx - 1, cy))) {
+                if (!(this.level.map.hasColl(cx - 1, cy))) {
                     x = rtCeil(x / 12.0) * 12;
                 }
-                var levelMap4 = this.level.map;
-                if (!(levelMap4.hasColl(cx + 1, cy))) {
+                if (!(this.level.map.hasColl(cx + 1, cy))) {
                     x = rtFloor(x / 12.0) * 12;
                 }
                 this.stoneExplosion(x, y, 0.4 * size, 3487029, false, Std.int(20.0 * size));
@@ -11747,8 +11698,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + value44;
             p.set_lifeS(0.2 + Math.random() * 0.2);
             var pFps5: Int = p.fps;
-            var pFps6: Float = p.fps;
-            var delayF: Float = (delayS + durationS) * pFps6;
+            var delayF: Float = (delayS + durationS) * p.fps;
             p.delayF = delayF;
         }
     }
@@ -12853,8 +12803,7 @@ class Fx extends Process {
         p.ds = 0.05 + Math.random() * 0.15000000000000002;
         p.dsFrict = 0.93;
         p.set_lifeS(0.3 + Math.random() * 0.2);
-        var cd2: Cooldown = this.cd;
-        if (!cd2.hasSetF("touch" + (Std.int(x + y)), 0.3 * this.cd.baseFps)) {
+        if (!this.cd.hasSetF("touch" + (Std.int(x + y)), 0.3 * this.cd.baseFps)) {
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile3._fxSideRing[Std.random(assetsFxTile3._fxSideRing.length)], x, y);
             p.colorize(c);
@@ -13840,8 +13789,7 @@ class Fx extends Process {
             p.set_lifeS(0.6 + Math.random() * 0.30000000000000004);
         }
         if (!owner.cd.has("fxBookRune")) {
-            var owner1856 = owner.cd;
-            owner1856.setS("fxBookRune", (0.1 + Math.random() * 0.1), false);
+            owner.cd.setS("fxBookRune", (0.1 + Math.random() * 0.1), false);
             n = 2;
             i = 0;
             while (i < n) {
@@ -15246,10 +15194,9 @@ class Fx extends Process {
         var hasColl: Bool;
         hasColl = levelMap.hasColl(cx, cy);
         if (!hasColl) {
-            var levelMap2: LevelMap = this.level.map;
             var cx: Int = Std.int((p.x + p.dx * this.tmod) / 24.0);
             var cy: Int = Std.int((p.y + p.dy * this.tmod) / 24.0);
-            hasColl = levelMap2.hasColl(cx, cy);
+            hasColl = this.level.map.hasColl(cx, cy);
         } else {
             hasColl = false;
         }
@@ -15432,8 +15379,7 @@ class Fx extends Process {
     }
 
     public function forgeHoverPuff(x: Float, y: Float, radiusP: Float, col: Int, id: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetS("forgeHoverPuff" + id, 0.01 + Math.random() * 0.04)) {
+        if (this.cd.hasSetS("forgeHoverPuff" + id, 0.01 + Math.random() * 0.04)) {
             return;
         }
         var ang: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
@@ -15731,8 +15677,7 @@ class Fx extends Process {
     }
 
     public function shieldBeholder(b: en.mob.boss.Beholder): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("gshield" + b.__uid, 0.03 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("gshield" + b.__uid, 0.03 * this.cd.baseFps)) {
             return;
         }
         var x: Float = b.getFootX() + b.dx * 5.0;
@@ -16274,8 +16219,7 @@ class Fx extends Process {
             p.onUpdate = this._physicsHard;
             var value26: Float = durationS * (0.6 + 0.4 * i / (n - 1));
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value26 * pFps4;
+            var delayF: Float = value26 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -16414,8 +16358,7 @@ class Fx extends Process {
             p.data0 = 1 + Std.random(3);
             var delayS4: Float = cast(delayS, Float);
             var pFps5: Int = p.fps;
-            var pFps6: Float = p.fps;
-            var delayF: Float = delayS4 * pFps6;
+            var delayF: Float = delayS4 * p.fps;
             p.delayF = delayF;
             p.onUpdate = this._physics;
         }
@@ -16649,8 +16592,7 @@ class Fx extends Process {
             p.set_lifeS(0.25 + Math.random() * 0.15000000000000002);
             var value35: Float = d * i / n + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             var pFps7: Int = p.fps;
-            var pFps8: Float = p.fps;
-            var delayF: Float = value35 * pFps8;
+            var delayF: Float = value35 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -16994,8 +16936,7 @@ class Fx extends Process {
             p.set_lifeS(0.8 + Math.random() * 0.7);
             var value49: Float = Math.random() * 0.5;
             var pFps7: Int = p.fps;
-            var pFps8: Float = p.fps;
-            var delayF: Float = value49 * pFps8;
+            var delayF: Float = value49 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -17893,8 +17834,7 @@ class Fx extends Process {
             p.set_lifeS(Math.random() * 0.2);
             var value9: Float = durationS * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value9 * pFps2;
+            var delayF: Float = value9 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -18455,8 +18395,7 @@ class Fx extends Process {
                 p.set_lifeS(rnd(1.0, 3.0));
                 var rnd2: Float = rnd(0.0, 0.03);
                 var pFps: Int = p.fps;
-                var pFps2: Float = p.fps;
-                var delayF: Float = rnd2 * pFps2;
+                var delayF: Float = rnd2 * p.fps;
                 p.delayF = delayF;
                 p.data0 = irnd(0, 2);
                 p.onUpdate = fx._mobDeathBlood;
@@ -18612,8 +18551,7 @@ class Fx extends Process {
             p.set_lifeS(0.8 + Math.random() * 1.2);
             var value12: Float = Math.random() * 0.3;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value12 * pFps2;
+            var delayF: Float = value12 * p.fps;
             p.delayF = delayF;
             p.onUpdate = this._physicsFlatten;
         }
@@ -18862,8 +18800,7 @@ class Fx extends Process {
             p.rotation = a + 1.57 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var value10: Float = 0.7 * i / n;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value10 * pFps2;
+            var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(durationS * 0.3);
         }
@@ -19111,19 +19048,16 @@ class Fx extends Process {
         if (a.relativeTo == null) {
             value = a.x;
         } else {
-            var aRelativeTo: Entity = a.relativeTo;
-            value = aRelativeTo.getFootX() + a.x * a.relativeTo.dir;
+            value = a.relativeTo.getFootX() + a.x * a.relativeTo.dir;
         }
         var value2: Float;
         if (a.relativeTo == null) {
             value2 = a.y;
         } else {
             if (a.relativeTo.affects[0].length > 0) {
-                var aRelativeTo2: Entity = a.relativeTo;
-                value2 = aRelativeTo2.getFootY() - a.relativeTo.hei * 0.5 + a.y;
+                value2 = a.relativeTo.getFootY() - a.relativeTo.hei * 0.5 + a.y;
             } else {
-                var aRelativeTo3: Entity = a.relativeTo;
-                value2 = aRelativeTo3.getCenterY() + a.y;
+                value2 = a.relativeTo.getCenterY() + a.y;
             }
         }
         var p: HParticle = this.allocTop(fxDebugDisc, value, value2);
@@ -19187,9 +19121,7 @@ class Fx extends Process {
             p.scaleX = dot / p.t.width;
             p.rotation = ang;
             p.set_lifeS(durationS);
-            var pX: Float = p.x;
-            var pY: Float = p.y;
-            var spd: Float = 9.0 * Math.sqrt((pX - x) * (pX - x) + (pY - y) * (pY - y)) / this.secToFrames(durationS);
+            var spd: Float = 9.0 * Math.sqrt((p.x - x) * (p.x - x) + (p.y - y) * (p.y - y)) / this.secToFrames(durationS);
             var dy: Float = y - p.y;
             var ang: Float = Math.atan2(dy, x - p.x);
             p.moveAng(ang, spd);
@@ -19338,8 +19270,7 @@ class Fx extends Process {
     }
 
     public function chargeExplosion(x: Float, y: Float, f: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("chargeWeap" + (Std.int(x + y)), 0.02 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("chargeWeap" + (Std.int(x + y)), 0.02 * this.cd.baseFps)) {
             return;
         }
         var i: Int = 0;
@@ -19372,8 +19303,7 @@ class Fx extends Process {
     }
 
     public function chargeDashBeholder(b: en.mob.boss.Beholder, f: Float, radius: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("chargeWeap" + (Std.int(b.getFootX() + b.getCenterY())), 0.01 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("chargeWeap" + (Std.int(b.getFootX() + b.getCenterY())), 0.01 * this.cd.baseFps)) {
             return;
         }
         var i: Int = 0;
@@ -19413,8 +19343,7 @@ class Fx extends Process {
     }
 
     public function chargePunchGolem(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("chargePunchGolem_" + uid, 0.02 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("chargePunchGolem_" + uid, 0.02 * this.cd.baseFps)) {
             return;
         }
         var i: Int = 0;
@@ -19435,8 +19364,7 @@ class Fx extends Process {
     }
 
     public function chargeMage360(e: en.mob.Mage360, f: Float, core: Int, outer: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("charge360_" + e.__uid, 0.02 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("charge360_" + e.__uid, 0.02 * this.cd.baseFps)) {
             return;
         }
         var r: Float = 16.799999999999997;
@@ -19541,8 +19469,7 @@ class Fx extends Process {
     }
 
     public function chargeCaster(e: Entity, f: Float, c: Int, scale: Float = 1.0): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("chargeCast" + e.__uid, 0.02 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("chargeCast" + e.__uid, 0.02 * this.cd.baseFps)) {
             return;
         }
         var i: Int = 0;
@@ -19582,8 +19509,7 @@ class Fx extends Process {
     }
 
     public function chargeJavelinSnakeTP(e: Entity, f: Float, c: Int): Void {
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("chargeJavelinSnakeTP" + e.__uid, 0.02 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("chargeJavelinSnakeTP" + e.__uid, 0.02 * this.cd.baseFps)) {
             return;
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -19733,8 +19659,7 @@ class Fx extends Process {
         var ty: Float;
         var eCenterY: Float;
         var eCenterY2: Float;
-        var cd2: Cooldown = this.cd;
-        if (cd2.hasSetF("warningLancer" + e.__uid, 0.02 * this.cd.baseFps)) {
+        if (this.cd.hasSetF("warningLancer" + e.__uid, 0.02 * this.cd.baseFps)) {
             return;
         }
         var max: Int = 12;
@@ -20019,8 +19944,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.3;
             var rand2: Float = (0.4 + Math.random() * 0.29999999999999993) * 2.0 * radius;
             var pT2: h2d.Tile = p.t;
-            var tWidth2: Float = p.t.width;
-            p.scaleX = p.scaleY = rand2 / tWidth2;
+            p.scaleX = p.scaleY = rand2 / p.t.width;
             p.rotation = Math.random() * 6.28;
             p.dx = dx * (0.15 + Math.random() * 0.35);
             p.dr = Math.random() * 0.02;
@@ -20493,15 +20417,13 @@ class Fx extends Process {
 		p.colorize(color2);
 		p.setFadeS(a, 0.1 + Math.random() * 0.1, 0.5 + Math.random() * 0.30000000000000004);
 		p.dsX = ds * (0.2 + 0.8 * (1.0 - i / n));
-		var pDsX: Float = p.dsX;
-		p.dsY = pDsX * zs;
+		p.dsY = p.dsX * zs;
 		p.dsFrict = 0.97;
 		p.scaleX = s;
 		p.scaleY = s * zs;
 		var value10: Float = delay + i * dOff;
 		var pFps: Int = p.fps;
-		var pFps2: Float = p.fps;
-		var delayF: Float = value10 * pFps2;
+		var delayF: Float = value10 * p.fps;
 		p.delayF = delayF;
 		p.data0 = z;
 		p.onUpdate = this._parallaxX;
@@ -21124,8 +21046,7 @@ class Fx extends Process {
             p.set_lifeS(rnd(1.0, 1.2));
             var rnd2: Float = rnd(0.0, 0.15);
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = rnd2 * pFps2;
+            var delayF: Float = rnd2 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -21406,11 +21327,9 @@ class Fx extends Process {
         if (p.get_remainingLifeS() > 0.0) {
             if (!Math.isNaN(p.data0)) {
                 var pX: Float = p.x;
-                var sprX: Float = e.spr.x;
-                p.x = pX + (sprX - p.data0);
+                p.x = pX + (e.spr.x - p.data0);
                 var pY: Float = p.y;
-                var sprY: Float = e.spr.y;
-                p.y = pY + (sprY - p.data1);
+                p.y = pY + (e.spr.y - p.data1);
             }
             p.data0 = e.spr.x;
             p.data1 = e.spr.y;
@@ -21483,8 +21402,7 @@ class Fx extends Process {
             p.dsFrict = 0.3;
             var value39: Float = durationS * 0.5 * i / n;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value39 * pFps2;
+            var delayF: Float = value39 * p.fps;
             p.delayF = delayF;
             var rand2: Float = durationS * (0.8 + Math.random() * 0.19999999999999996);
             var pFps3: Int = p.fps;
@@ -21594,8 +21512,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var value23: Float = Math.random() * 0.2;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value23 * pFps4;
+            var delayF: Float = value23 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(0.8 + Math.random() * 0.3999999999999999);
         }
@@ -22415,8 +22332,7 @@ class Fx extends Process {
             p.dr = (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
             var value24: Float = 0.8 + 0.2 * i / n;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value24 * pFps4;
+            var delayF: Float = value24 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(2.0 + Math.random());
         }
@@ -22469,8 +22385,7 @@ class Fx extends Process {
             p.dr = (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
             var value24: Float = (0.8 + 0.2 * i / n) / 10.0;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value24 * pFps4;
+            var delayF: Float = value24 * p.fps;
             p.delayF = delayF;
             p.set_lifeS((2.0 + Math.random()) / 10.0);
         }
@@ -22523,8 +22438,7 @@ class Fx extends Process {
             p.set_lifeS((0.5 + Math.random() * 0.30000000000000004) / 10.0);
             var value19: Float = 0.5 * i / n / 10.0;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value19 * pFps4;
+            var delayF: Float = value19 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -22638,8 +22552,7 @@ class Fx extends Process {
             p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
             var value30: Float = 0.5 * i / n;
             var pFps5: Int = p.fps;
-            var pFps6: Float = p.fps;
-            var delayF: Float = value30 * pFps6;
+            var delayF: Float = value30 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -23130,8 +23043,7 @@ class Fx extends Process {
             p.scaleYMul = 0.93 + Math.random() * 0.039999999999999925;
             p.set_lifeS(0.3 + 0.1 * (i / n));
             var value9: Float = 0.7 * i / n;
-            var pFps: Float = p.fps;
-            var delayF: Float = value9 * pFps;
+            var delayF: Float = value9 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -24317,8 +24229,7 @@ class Fx extends Process {
         var z: Float = p.data0;
         var y2: Float = p.y - (this.viewport.y - this.oldVpY) * 0.6 * z;
         var pX: Float = p.x;
-        var viewportX: Float = this.viewport.x;
-        p.x = pX - (viewportX - this.oldVpX) * 0.6 * z;
+        p.x = pX - (this.viewport.x - this.oldVpX) * 0.6 * z;
         p.y = y2;
         if (Math.isNaN(p.data1)) {
             p.data1 = 0.0;
@@ -25994,8 +25905,7 @@ class Fx extends Process {
             p.set_lifeS(0.1 + Math.random() * 0.1);
             var value14: Float = i / (n - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value14 * pFps2;
+            var delayF: Float = value14 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -26391,9 +26301,8 @@ class Fx extends Process {
             var fw: en.FireWall = p.userData;
             var value: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
             p.x = value + Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) * p.data1;
-            var pX: Float = p.x;
             var value2: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
-            var value3: Float = (pX - value2) / p.data1;
+            var value3: Float = (p.x - value2) / p.data1;
             var value4: Float = 1.0 - (value3 < 0.0 ? -value3 : value3);
             var signCosVal: Int = (Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) > 0.0 ? 1 : -1);
             p.scaleX = (value4 < 0.35 ? 0.35 : value4) * signCosVal * p.data2;
@@ -26454,9 +26363,8 @@ class Fx extends Process {
         if (!fw.destroyed) {
             var value: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
             p.x = value + Math.cos((pr.Game.ME.ftime + fw.__uid * 50) / 10.0 + p.y / p.data5) * p.data5 + Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) * p.data1;
-            var pX: Float = p.x;
             var value2: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
-            var value3: Float = (pX - value2) / p.data1;
+            var value3: Float = (p.x - value2) / p.data1;
             var value4: Float = 1.0 - (value3 < 0.0 ? -value3 : value3);
             var signCosVal: Int = (Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) > 0.0 ? 1 : -1);
             p.scaleX = (value4 < 0.35 ? 0.35 : value4) * signCosVal * p.data2;
@@ -26681,8 +26589,7 @@ class Fx extends Process {
             p.rotation = a;
             var value15: Float = 0.06 * i / n + Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value15 * pFps2;
+            var delayF: Float = value15 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(0.1 + Math.random() * 0.1);
         }
@@ -27149,8 +27056,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.8;
             var value33: Float = i * 0.01 + Math.random() * 0.02;
             var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var delayF: Float = value33 * pFps4;
+            var delayF: Float = value33 * p.fps;
             p.delayF = delayF;
             p.userData = e;
             p.data1 = e.get_headX();
@@ -27263,8 +27169,7 @@ class Fx extends Process {
             p.onUpdate = this._drip;
             var value10: Float = i == 0 ? 0.0 : i * 0.04 + Math.random() * 0.05;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value10 * pFps2;
+            var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -27288,8 +27193,7 @@ class Fx extends Process {
             p.set_lifeS(0.8 + Math.random() * 1.2);
             var value11: Float = i * 0.2 + Math.random() * 0.1;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value11 * pFps2;
+            var delayF: Float = value11 * p.fps;
             p.delayF = delayF;
             p.onUpdate = this._physicsFlatten;
         }
@@ -27626,8 +27530,7 @@ class Fx extends Process {
             p.set_lifeS(2.5 + Math.random() * 3.5);
             var value48: Float = Math.random() * 1.6;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value48 * pFps2;
+            var delayF: Float = value48 * p.fps;
             p.delayF = delayF;
             p.onUpdate = this._physicsHard;
         }
@@ -29696,8 +29599,7 @@ class Fx extends Process {
             p.set_lifeS(0.2 + Math.random() * 0.2);
             var value43: Float = Math.random() * 0.1 + 0.25 * i / n;
             var pFps5: Int = p.fps;
-            var pFps6: Float = p.fps;
-            var delayF: Float = value43 * pFps6;
+            var delayF: Float = value43 * p.fps;
             p.delayF = delayF;
         }
     }
@@ -31012,8 +30914,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.94 + value34;
             var value35: Float = 0.5 * i / (n - 1) + Math.random() * 0.15;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value35 * pFps2;
+            var delayF: Float = value35 * p.fps;
             p.delayF = delayF;
             p.set_lifeS(0.3 + Math.random() * 0.2);
         }
@@ -31626,8 +31527,7 @@ class Fx extends Process {
             p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
             var value13: Float = 0.1 * i / n + Math.random() * 0.1;
             var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var delayF: Float = value13 * pFps2;
+            var delayF: Float = value13 * p.fps;
             p.delayF = delayF;
         }
     }

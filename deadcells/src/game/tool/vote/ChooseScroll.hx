@@ -67,8 +67,7 @@ class ChooseScroll extends tool.TwitchVote {
         var str: String;
         var str2: String;
         var str3: String;
-        var iKind: tool.InventItemKind = i.kind;
-        switch (iKind) {
+        switch (i.kind) {
             case Weapon(_):
                 var onlyName: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
@@ -187,8 +186,7 @@ class ChooseScroll extends tool.TwitchVote {
             case BossRushStatueUnlock(id): Assets.getItem(id);
         });
         var str4: String;
-        var iKind3: tool.InventItemKind = i.kind;
-        switch (iKind3) {
+        switch (i.kind) {
             case Weapon(v):
                 str3 = v;
                 str4 = v;

@@ -243,10 +243,8 @@ class StompSkeleton extends en.Mob {
     public function stopHellStomp(): Void {
         super.unlockAi();
         super.lockAiS(this.hellStompInf.lockAiAfter);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("hellStomping");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("stomping");
+        this.cd.unset("hellStomping");
+        this.cd.unset("stomping");
         this.hasGravity = true;
         this.stopMove();
         this.spr.get_anim().stopWithStateAnims();
@@ -299,8 +297,7 @@ class StompSkeleton extends en.Mob {
         }
         var xPx: Float = this.getFootX();
         var yPx: Float = this.getFootY();
-        var moveTargetX2: Float = this.moveTargetX;
-        if (Math.sqrt((xPx - moveTargetX2) * (xPx - moveTargetX2) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < 2.0) {
+        if (Math.sqrt((xPx - this.moveTargetX) * (xPx - this.moveTargetX) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < 2.0) {
             this.moveTargetReached = true;
             return;
         }

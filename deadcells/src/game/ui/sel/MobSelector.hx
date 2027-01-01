@@ -113,8 +113,7 @@ class MobSelector extends GridSelector {
         var mob: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
         var lockedSprite: HSprite;
         if (mob != null) {
-            var userUserStats: UserStats = pr.Game.ME.user.userStats;
-            var hasSeenMob: Bool = userUserStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id);
+            var hasSeenMob: Bool = pr.Game.ME.user.userStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id);
             if (!hasSeenMob) {
                 lockedSprite = this.lockedSprite;
             } else {

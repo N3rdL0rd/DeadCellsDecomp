@@ -138,27 +138,22 @@ class DynamicBiomeDisp extends BiomeDisp {
         var conf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = this.readOrCacheLightConf(lightKind, this.mainBiome.id.toString());
         var conf2: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = this.readOrCacheLightConf(lightKind, this.otherBiome.id.toString());
         var ratio: Float = this.getBlendRatioAt(light.x, light.y);
-        var confColor: Int = conf.color;
-        var conf2Color: Int = conf2.color;
-        var value: Float = ((confColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var value2: Float = ((confColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var value3: Float = ((confColor & 255) : UInt) / (255 : UInt);
-        var value4: Float = ((conf2Color >>> 16 & 255) : UInt) / (255 : UInt);
-        var value5: Float = ((conf2Color >>> 8 & 255) : UInt) / (255 : UInt);
-        var value6: Float = ((conf2Color & 255) : UInt) / (255 : UInt);
+        var value: Float = ((conf.color >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((conf.color >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((conf.color & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((conf2.color >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((conf2.color >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((conf2.color & 255) : UInt) / (255 : UInt);
         var min: Float = Math.min(1.0, Math.max(0.0, ratio));
         light.setColor(Std.int((value + (value4 - value) * min) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min) * 255.0));
         var confIntensity: Float = cast(conf.intensity, Float);
         light.shader.intensity = confIntensity + (cast(conf2.intensity, Float) - confIntensity) * ratio;
-        var confDecayStart: Float = conf.decayStart;
-        light.shader.decayStart = confDecayStart + (conf2.decayStart - confDecayStart) * ratio;
-        var confDecayPower: Float = conf.decayPower;
-        light.shader.decayPower = confDecayPower + (conf2.decayPower - confDecayPower) * ratio;
+        light.shader.decayStart = conf.decayStart + (conf2.decayStart - conf.decayStart) * ratio;
+        light.shader.decayPower = conf.decayPower + (conf2.decayPower - conf.decayPower) * ratio;
         var confRadius: Float = cast(conf.radius, Float);
         light.set_range(confRadius + (cast(conf2.radius, Float) - confRadius) * ratio);
-        var confDepth: Float = conf.depth;
-        var value7: Float = (conf2.depth - confDepth) * ratio;
-        light.depth = confDepth + value7;
+        var value7: Float = (conf2.depth - conf.depth) * ratio;
+        light.depth = conf.depth + value7;
         if (baseConf.disableWallShadows) {
             light.visibilityGroup = 2;
         }

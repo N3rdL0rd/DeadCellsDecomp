@@ -161,8 +161,7 @@ class TriggerTorch extends en.Deco {
         }
         var flag2: Bool;
         if (flag) {
-            var gameHero2: en.Hero = this._level.game.hero;
-            flag2 = this.sightCheck(gameHero2);
+            flag2 = this.sightCheck(this._level.game.hero);
         } else {
             flag2 = false;
         }

@@ -48,11 +48,9 @@ class PopDamage extends Process {
         this.text.set_text(Std.string(ad.finalDmg) + ((1.0 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? "+" : ""));
         this.text.set_textColor(col);
         this.text.canHaveBackground = false;
-        var flow2:h2d.Flow = this.flow;
-        flow2.x = 0.0;
+        this.flow.x = 0.0;
         var d:Int = Std.int(this.get_pixelScale() * 9.0);
-        var flow3:h2d.Flow = this.flow;
-        flow3.y = switch (dmgIdx) {
+        this.flow.y = switch (dmgIdx) {
             case 0: 0.0;
             case 1: d;
             case 2: -d;

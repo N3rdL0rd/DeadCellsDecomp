@@ -101,13 +101,11 @@ class OldMobSkill extends OldSkill {
         this.allowSameSkillNearby = inf.allowSameSkillNearby;
         this.ignoreGlobalCD = inf.ignoreGlobalCD;
         this.allowInAir = inf.allowInAir;
-        var propsCanCancelOtherSkills: Null<Bool> = inf.props.canCancelOtherSkills;
-        this.canCancelOtherSkills = cast(propsCanCancelOtherSkills, Bool);
+        this.canCancelOtherSkills = cast(inf.props.canCancelOtherSkills, Bool);
         this.hasAnnounceFx = !inf.disableAnnounceFx;
         this.manual = inf.manual;
         if (inf.props.canTriggerThroughWall != null) {
-            var propsCanTriggerThroughWall: Null<Bool> = inf.props.canTriggerThroughWall;
-            this.canTriggerThroughWall = cast(propsCanTriggerThroughWall, Bool);
+            this.canTriggerThroughWall = cast(inf.props.canTriggerThroughWall, Bool);
         }
         super.useSoundsFromMob(inf);
     }
@@ -2287,8 +2285,7 @@ class OldMobSkill extends OldSkill {
         this.onChargingArea(a, 1.0);
         this.executeOnArea(a);
         if (!this.ignoreGlobalCD) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("globalSkillCD", (cast Const.value0("GlobalMobAttackCD")) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("globalSkillCD", (cast Const.value0("GlobalMobAttackCD")) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
         }
     }
 

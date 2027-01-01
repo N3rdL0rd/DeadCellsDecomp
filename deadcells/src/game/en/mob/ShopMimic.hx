@@ -2186,8 +2186,7 @@ class ShopMimic extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("land", 0.1 * this.cd.baseFps, false);
+        this.cd.setF("land", 0.1 * this.cd.baseFps, false);
         this.landCount++;
     }
 
@@ -2221,8 +2220,7 @@ class ShopMimic extends en.Mob {
     public function getJumpingSpot(): { var x: Int; var y: Int; } {
         var flag: Bool;
         if (this.aTarget != null) {
-            var aTarget2: Entity = this.aTarget;
-            flag = aTarget2.life > 0 && !aTarget2.destroyed;
+            flag = this.aTarget.life > 0 && !this.aTarget.destroyed;
         } else {
             flag = false;
         }

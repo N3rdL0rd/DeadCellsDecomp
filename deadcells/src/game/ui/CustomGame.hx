@@ -1685,8 +1685,7 @@ class CustomGame extends Process {
             var indexOf2: Int = this.widgets.indexOf(cgw, null);
             this.select(indexOf2);
         }
-        var controller3: tool.Controller.ControllerAccess = this.controller;
-        var isPressedDir2: Bool = controller3.isPressedDir(13);
+        var isPressedDir2: Bool = this.controller.isPressedDir(13);
         if (isPressedDir2) {
             if (!cgw.isEnable) {
                 cgw.set_isEnable(true);
@@ -2395,8 +2394,7 @@ class CustomGame extends Process {
                     bmp.lib.addChild(bmp);
                 }
                 if (bmp.pivot.isUndefined) {
-                    var rpDefY = bmp.lib.defaultCenterY;
-                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rpDefY);
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, bmp.lib.defaultCenterY);
                 }
             }
             if (groupName != null && groupName != bmp.groupName) {
@@ -2465,8 +2463,7 @@ class CustomGame extends Process {
             isPressedDir = isPressed || this.controller.isPressedDir(11);
             var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(13);
             if (isPressedDir2) {
-                var controller8: tool.Controller.ControllerAccess = this.controller;
-                var isPressedDir3: Bool = controller8.isPressedDir(11);
+                var isPressedDir3: Bool = this.controller.isPressedDir(11);
                 curNum = isPressedDir3 ? nums.length - 1 : 0;
                 this.waitingForSeed = !this.waitingForSeed;
                 var visible: Bool = sel.set_visible(true);
@@ -2503,14 +2500,12 @@ class CustomGame extends Process {
                     }
                 }
             }
-            var controller10: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir4: Bool = controller10.isPressedDir(11);
+            var isPressedDir4: Bool = this.controller.isPressedDir(11);
             if (isPressedDir4) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 curNum--;
             }
-            var controller11: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir5: Bool = controller11.isPressedDir(13);
+            var isPressedDir5: Bool = this.controller.isPressedDir(13);
             if (isPressedDir5) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 curNum++;
@@ -2523,8 +2518,7 @@ class CustomGame extends Process {
             if (curNum5 < 0) {
                 curNum = nums.length - 1;
             }
-            var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir6: Bool = controller4.isPressedDir(10);
+            var isPressedDir6: Bool = this.controller.isPressedDir(10);
             var n3: Null<Int>;
             if (isPressedDir6) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -2535,8 +2529,7 @@ class CustomGame extends Process {
                 var string3: String = Std.string(n);
                 nums[curNum6].set_text(string3);
             }
-            var controller5: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir7: Bool = controller5.isPressedDir(12);
+            var isPressedDir7: Bool = this.controller.isPressedDir(12);
             if (isPressedDir7) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 n = Std.parseInt(nums[curNum].text);
@@ -2546,8 +2539,7 @@ class CustomGame extends Process {
                 var string4: String = Std.string(n);
                 nums[curNum7].set_text(string4);
             }
-            var controller6: tool.Controller.ControllerAccess = this.controller;
-            var isPressed2: Bool = controller6.isPressed(16);
+            var isPressed2: Bool = this.controller.isPressed(16);
             if (isPressed2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, 0.5);
                 this.waitingForSeed = !this.waitingForSeed;

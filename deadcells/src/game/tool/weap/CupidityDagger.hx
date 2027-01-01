@@ -99,8 +99,7 @@ class CupidityDagger extends tool.Weapon {
     }
 
     public function onOwnerGainedMoney(v: Int): Void {
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.setF("goldDaggerCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("goldDaggerCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         super.setCritFeedback(this.itemInf.props.duration);
     }
 

@@ -218,8 +218,7 @@ class Fly extends en.Mob {
             flag = false;
         }
         if (flag && !this.cd.has("friendlyFlee")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setS("friendlyFlee", (1.0 + Math.random() * 0.5), false);
+            this.cd.setS("friendlyFlee", (1.0 + Math.random() * 0.5), false);
             if (Std.random(100) < 40) {
                 this.tryToFlee();
             }
@@ -229,8 +228,7 @@ class Fly extends en.Mob {
         if (this.aTarget != null) {
             if (super.lookAtDelayed(this.aTarget)) {
                 if (this.cd.has("fleeing")) {
-                    var aTarget5: Entity = this.aTarget;
-                    a = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2(aTarget5.getCenterY() - this.getCenterY(), aTarget5.getFootX() - this.getFootX())) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    a = 3.14 + (this.aTarget == null ? 0.0 : Math.atan2(this.aTarget.getCenterY() - this.getCenterY(), this.aTarget.getFootX() - this.getFootX())) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                     d = (4.0 + Math.random() * 2.0) * 24.0;
                     var moveSpeedMul: Float = super.getMoveSpeedMul();
                     super.get_mvFly().speed = 0.6 * moveSpeedMul;
@@ -240,8 +238,7 @@ class Fly extends en.Mob {
                     move.gotoPixel(offsetX, this.aTarget.getCenterY() + Math.sin(a) * d);
                 } else {
                     if (!this.cd.has("sideSwitch")) {
-                        var cd3: tool.Cooldown = this.cd;
-                        cd3.setS("sideSwitch", (2.0 + Math.random()), false);
+                        this.cd.setS("sideSwitch", (2.0 + Math.random()), false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -251,12 +248,10 @@ class Fly extends en.Mob {
         } else {
             if (this.attach == null) {
                 this.attach = new tool.FPoint(this.getFootX(), this.getCenterY());
-                var cd4: tool.Cooldown = this.cd;
-                cd4.unset("wander");
+                this.cd.unset("wander");
             }
             if (!this.cd.has("wander")) {
-                var cd5: tool.Cooldown = this.cd;
-                cd5.setS("wander", (1.5 + Math.random() * 1.5), false);
+                this.cd.setS("wander", (1.5 + Math.random() * 1.5), false);
                 a = Math.random() * 6.28;
                 d = 2.0 + Math.random() * 18.0;
                 var wander: tool.FPoint;

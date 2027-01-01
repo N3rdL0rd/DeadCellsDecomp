@@ -45,8 +45,7 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
         this.initRockGfx();
         this.locked = true;
         this.gadd.remove();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("closeOnce", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("closeOnce", 99999.0 * this.cd.baseFps, false);
     }
 
     public function initRockGfx(): Void {

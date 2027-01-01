@@ -142,10 +142,8 @@ class Rampager extends en.Mob {
         this._level.fx.wakeUp(this);
     };
         this.rampageSkl.dynOnExecute = (inf) -> {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("rampage", inf2.coolDown * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("unlockAnim");
+        this.cd.setF("rampage", inf2.coolDown * this.cd.baseFps, false);
+        this.cd.unset("unlockAnim");
         this.spr.get_anim().stopWithStateAnims();
         this.rampageSkl.playReleaseSfx(null, null);
         this.atkCount = 4;
@@ -442,8 +440,7 @@ class Rampager extends en.Mob {
         if (!(0.0 < this.rampageSkl.chargeF)) {
             if (this.affects[8].length <= 0) {
                 if (this.affects[23].length <= 0 && this.aTarget != null) {
-                    var aTarget2: Entity = this.aTarget;
-                    var dir: Int = (aTarget2 == null ? this.dir : (aTarget2.getFootX() < this.getFootX() ? -1 : 1));
+                    var dir: Int = (this.aTarget == null ? this.dir : (this.aTarget.getFootX() < this.getFootX() ? -1 : 1));
                     flag = dir == this.dir;
                 } else {
                     flag = false;
@@ -456,8 +453,7 @@ class Rampager extends en.Mob {
         }
         var flag2: Bool;
         if (flag && this.aTarget.get_pf() == super.get_pf()) {
-            var aTarget3: Entity = this.aTarget;
-            flag2 = this.sightCheck(aTarget3);
+            flag2 = this.sightCheck(this.aTarget);
         } else {
             flag2 = false;
         }
@@ -469,8 +465,7 @@ class Rampager extends en.Mob {
 
     public function cancelChain(): Void {
         this.atkCount = 0;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("rampage");
+        this.cd.unset("rampage");
         this.rampageSkl.resetCoolDown();
         super.resetQueuedOldSkill();
     }

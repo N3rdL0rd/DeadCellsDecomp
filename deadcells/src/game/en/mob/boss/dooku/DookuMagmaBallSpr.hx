@@ -24,10 +24,8 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
         this.anim.state.listeners.push(this);
         this.anim.state.setAnimationByName(0, "idle", true);
         this.anim.set_visible(true);
-        var anim2: spine.SpineAnimation = this.anim;
-        anim2.x = rx;
-        var anim3: spine.SpineAnimation = this.anim;
-        anim3.y = ry;
+        this.anim.x = rx;
+        this.anim.y = ry;
     }
 
     public function update(): Void {

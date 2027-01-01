@@ -21,8 +21,7 @@ class Cannon extends en.active.Turret {
         super(h, cx, cy, i);
         this.hei = 48.0;
         this.radius = 21.6;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("shoot", 0.3 * this.cd.baseFps, false);
+        this.cd.setF("shoot", 0.3 * this.cd.baseFps, false);
     }
 
     @:generated public static var __eclids: Array<Int> = [49183, 41031, 30318, 38538];
@@ -76,13 +75,11 @@ class Cannon extends en.active.Turret {
 
     public override function dispose(): Void {
         super.dispose();
-        var rightCannon: HSprite = this.rightCannon;
-        if (rightCannon != null && rightCannon.parent != null) {
-            rightCannon.parent.removeChild(rightCannon);
+        if (this.rightCannon != null && this.rightCannon.parent != null) {
+            this.rightCannon.parent.removeChild(this.rightCannon);
         }
-        var leftCannon: HSprite = this.leftCannon;
-        if (leftCannon != null && leftCannon.parent != null) {
-            leftCannon.parent.removeChild(leftCannon);
+        if (this.leftCannon != null && this.leftCannon.parent != null) {
+            this.leftCannon.parent.removeChild(this.leftCannon);
         }
     }
 
@@ -133,32 +130,26 @@ class Cannon extends en.active.Turret {
         super.shoot(e);
         var dir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         this.sdir = dir;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("shake", 0.2 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("noSparks", 0.4 * this.cd.baseFps, false);
+        this.cd.setF("shake", 0.2 * this.cd.baseFps, false);
+        this.cd.setF("noSparks", 0.4 * this.cd.baseFps, false);
         var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData3 = (item3.getItemData());
+            itemData3 = (this.item.getItemData());
         }
-        var propsDps: Dynamic = itemData3.props.dps;
-        propsDps2 = Const.toFloat(propsDps);
+        propsDps2 = Const.toFloat(itemData3.props.dps);
         if (this.item == null) {
             itemData = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData = (item4.getItemData());
+            itemData = (this.item.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
         var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX()));
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item5: tool.InventItem = this.item;
-            itemData2 = (item5.getItemData());
+            itemData2 = (this.item.getItemData());
         }
         var props: Data.Item_props = itemData2.props;
         value4 = (this.item.hasAffix("DoubleSpeed") ? 1.44 : 0.72);

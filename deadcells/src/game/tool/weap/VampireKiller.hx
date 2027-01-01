@@ -118,8 +118,7 @@ class VampireKiller extends tool.Weapon {
 
     public function onOwnerAttackDealt(atk: tool.atk.AttackData, target: Entity): Void {
         if ((atk.sourceWeapon == this || atk.sourceItem == this.item) && Std.is(target, en.Mob) && target.life <= 0) {
-            var au = this.owner._level.lAudio;
-            au.playEvent(hxd.Res.sfx.weapon.purpleDLC_vampireKiller_kill, null, null, null);
+            this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_vampireKiller_kill, null, null, null);
             Bresenham.iterateDisc(target.cx, target.cy, Std.int(cast(this.itemInf.props.range, Float)), (x2, y) -> {
         this.owner._level.addAreaAffectS(x2, y, (0.8 + Math.random() * 0.19999999999999996) * cast(this.itemInf.props.aoeDuration, Float), 94, cast(this.itemInf.props.duration, Float), Const.scaleHeroValueToTier(this.itemInf.props.dps, atk.sourceTier), null);
         this.owner._level.addAreaAffectS(x2, y, (0.8 + Math.random() * 0.19999999999999996) * cast(this.itemInf.props.aoeDuration, Float), 88, cast(this.itemInf.props.duration, Float), Const.scaleHeroValueToTier(this.itemInf.props.dps, atk.sourceTier), null);

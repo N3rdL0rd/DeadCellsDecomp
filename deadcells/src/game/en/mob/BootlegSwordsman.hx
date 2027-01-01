@@ -192,8 +192,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
             this.spr.get_anim().stopWithStateAnims();
         }
         if (this.aTarget != null && this.queuedOldSkill == null) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("running", 1.5 * this.cd.baseFps, false);
+            this.cd.setF("running", 1.5 * this.cd.baseFps, false);
         }
     }
 

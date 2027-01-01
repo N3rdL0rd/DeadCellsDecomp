@@ -708,8 +708,7 @@ class U28_Steal extends en.Mob {
     }
 
     public function cancelChain(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("run");
+        this.cd.unset("run");
         super.resetQueuedOldSkill();
     }
 

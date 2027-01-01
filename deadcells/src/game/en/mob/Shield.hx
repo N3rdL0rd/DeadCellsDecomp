@@ -175,8 +175,7 @@ class Shield extends en.Mob {
         e.removeAllAffects(3);
         e.cancelVelocities();
         e.bump(-e.dir * 0.3, 0.0, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
+        this.cd.setF("recentContact", 0.5 * this.cd.baseFps, false);
     }
 
     public override function onStep(): Void {
@@ -201,8 +200,7 @@ class Shield extends en.Mob {
                                 super.get_mvWalk().cancelJump();
                                 this.bdx = this.dx = 0.0;
                                 super.bump(-this.dir * 0.1, -0.2, null);
-                                var cd2: tool.Cooldown = this.cd;
-                                cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
+                                this.cd.setF("recentContact", 0.5 * this.cd.baseFps, false);
                                 e.cancelVelocities();
                                 var value4: Float = this.dir * 0.6;
                                 var value5: Float = (atk.isSuccess() ? 1.0 : 0.3);
@@ -211,8 +209,7 @@ class Shield extends en.Mob {
                                     var propsStunTime: Float = cast(super.getOldSkillInfos("dash").props.stunTime, Float);
                                     e.setAffectS(8, propsStunTime);
                                 }
-                                var cd3: tool.Cooldown = this.cd;
-                                cd3.unset("dashing");
+                                this.cd.unset("dashing");
                             }
                         }
                     }

@@ -331,8 +331,7 @@ class DookuMagmaBall extends Entity {
             this._level.fx.attackAnnounceOutOfScreen(null, this.getFootX() - 168.0, this.getCenterY() + this.destroyDist * 24.0, this._level.viewport);
             this._level.fx.attackAnnounceOutOfScreen(null, this.getFootX(), this.getCenterY() + this.destroyDist * 24.0, this._level.viewport);
             this._level.fx.attackAnnounceOutOfScreen(null, this.getFootX() + 168.0, this.getCenterY() + this.destroyDist * 24.0, this._level.viewport);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("alterTick", 1.2 * this.cd.baseFps, false);
+            this.cd.setF("alterTick", 1.2 * this.cd.baseFps, false);
         }
     }
 

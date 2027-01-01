@@ -22,8 +22,7 @@ class LongBow extends tool.weap.BaseBow {
         b.shootFromWeapon(this);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
-        var bSpr: HSprite = b.spr;
-                bSpr.set(null, "bumperArrow");
+                b.spr.set(null, "bumperArrow");
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.createBulletLight(glowColor, 2);
         b.beforeHit = (e2, a) -> a.setTag(2, b.getElapsedDistCase() >= cast(this.get_curSkillInf().props.range, Float));

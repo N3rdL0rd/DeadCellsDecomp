@@ -134,8 +134,7 @@ class ForgeLegendary extends Process {
     public function initLegendaryForge(): Void {
         for(upLevel in 1...Main.ME.user.itemMeta.f_getMaxUpgradeLevel()+1) {
             var f: FlowBox = FlowBox.createBoxMain(this.fBars, 10, 10, 0);
-            var fBox: UIBox = f.box;
-            fBox.alpha = 0.2;
+            f.box.alpha = 0.2;
             f.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
             f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             var lFlow: h2d.Flow = new h2d.Flow(f);
@@ -145,17 +144,15 @@ class ForgeLegendary extends Process {
             var bar: Bar = new Bar((Main.ME.user.itemMeta.f_isBarComplete(upLevel) ? "life" : "cell"), f);
             var ch = this.registerChoice(f, bar, this.onTryToInvest.bind(upLevel), upLevel);
             f.set_enableInteractive(true);
-            var fInteractive: h2d.Interactive = f.interactive;
-            fInteractive.set_cursor(hxd.Cursor.Button);
+            f.interactive.set_cursor(hxd.Cursor.Button);
             f.interactive.onPush = (e) -> {
                 var indexOf: Int = this.choices.indexOf(ch, null);
                 this.updateCursor(indexOf);
                 this.isPush = true;
                 return;
             };
-            var fInteractive3: h2d.Interactive = f.interactive;
-            var fInteractive2: h2d.Interactive = fInteractive3;
-            fInteractive3.onRelease = f.interactive.onOut = function(e) { this.isPush = false; };
+            var fInteractive2: h2d.Interactive = f.interactive;
+            f.interactive.onRelease = f.interactive.onOut = function(e) { this.isPush = false; };
             f.interactive.onMove = (e) -> {
                 var indexOf: Int = this.choices.indexOf(ch, null);
                 this.updateCursor(indexOf);
@@ -238,8 +235,7 @@ class ForgeLegendary extends Process {
                     tf.set_textColor(2415488);
                 } else {
                     var text: Text;
-                    var textLength: Int = tf.text.length;
-                    if (textLength == 0) {
+                    if (tf.text.length == 0) {
                         text = tf;
                     } else {
                         text = subTf;

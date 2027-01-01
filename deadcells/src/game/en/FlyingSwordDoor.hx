@@ -109,8 +109,7 @@ class FlyingSwordDoor extends Entity {
 
     public function shake(power: Float, t: Float): Void {
         this.shakePower = power;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("shake", t * this.cd.baseFps, false);
+        this.cd.setF("shake", t * this.cd.baseFps, false);
         this._level.fx.flyingSwordDoorShake(this);
     }
 

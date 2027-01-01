@@ -158,9 +158,8 @@ class TimedDoor extends en.inter.Door {
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
                 if (!this.cd.hasSetS("close", 99999.0, false)) {
-                    var tw2: Tweenie = this.tw;
 
-                    tw2.createMs(this.fxOpenFactor, 0.1>0.0, TType.TLinear, 200);
+                    this.tw.createMs(this.fxOpenFactor, 0.1>0.0, TType.TLinear, 200);
                     this._level.fx.timedDoorCondemned(this);
                     this.updateDoorLights();
                 }
@@ -200,12 +199,9 @@ class TimedDoor extends en.inter.Door {
                     this._level.fx.timedDoorReached(this);
                     this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_speed, this.getFootX(), this.getCenterY(), null, null, null);
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
-                    var cd4: tool.Cooldown = this.cd;
-                    cd4.setF("autoOpen", 0.8 * this.cd.baseFps, false);
-                    var cd5: tool.Cooldown = this.cd;
-                    cd5.setF("announce", 1.2 * this.cd.baseFps, false);
-                    var cd6: tool.Cooldown = this.cd;
-                    cd6.setF("done", 99999.0 * this.cd.baseFps, false);
+                    this.cd.setF("autoOpen", 0.8 * this.cd.baseFps, false);
+                    this.cd.setF("announce", 1.2 * this.cd.baseFps, false);
+                    this.cd.setF("done", 99999.0 * this.cd.baseFps, false);
                     if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                         new tool.vote.Praise(Lang.t._("Porte minutée ouverte !"));
                     }

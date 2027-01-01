@@ -406,8 +406,7 @@ class Comboter extends en.Mob {
                 if (levelMap13.hasColl(cx, belowCy)) {
                     levelMap = this.getLevelMap();
                     var cx: Int = this.cx + this.dir * o;
-                    var cy3: Int = this.cy;
-                    flag14 = !(levelMap.hasColl(cx, cy3));
+                    flag14 = !(levelMap.hasColl(cx, this.cy));
                 } else {
                     flag14 = false;
                 }

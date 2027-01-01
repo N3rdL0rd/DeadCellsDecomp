@@ -288,7 +288,6 @@ class RichterPause extends Pause {
                 if (!isScoring) {
                     confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(Lang.t._("(La progression auprès du Collecteur et les Runes seront conservés)")));
                 }
-                var loadCache: hxd.res.Sound = hxd.Res.sfx.ui.menu_start;
                 new Confirmation(this, confirmText, () -> {
                     if (isScoring) {
                         var ef2 = 0; var ef = ef2 | 2;
@@ -301,7 +300,7 @@ class RichterPause extends Pause {
                     Main.ME.launchGame(isScoring ? LaunchMode.NewScoringGame : LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode),null,null);
                     return;
                 }, function(): Void {
-                }, null, null, loadCache);
+                }, null, null, hxd.Res.sfx.ui.menu_start);
             } };
         this.options.push(menuStart);
         interactive6.onClick = function(alpha: hxd.Event) {

@@ -47,8 +47,7 @@ class TrainingDoor extends en.Interactive {
         var hSprite2: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 1, 1);
         this.hsDarkDoor = hSprite2;
         this.hsDarkDoor.set_visible(false);
-        var hsDarkDoor: HSprite = this.hsDarkDoor;
-        hsDarkDoor.x = -1.0;
+        this.hsDarkDoor.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this.hsDoor.addChild(this.hsDarkDoor);
@@ -61,8 +60,7 @@ class TrainingDoor extends en.Interactive {
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
         if (this.isOpen) {
             this.hsDarkDoor.set_visible(true);
-            var hsDoor: HSprite = this.hsDoor;
-            hsDoor.scaleX = 0.25;
+            this.hsDoor.scaleX = 0.25;
         }
     }
 

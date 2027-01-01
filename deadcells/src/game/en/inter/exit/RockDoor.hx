@@ -36,8 +36,7 @@ class RockDoor extends en.inter.Exit {
         this.isExit = cast(_isExit, Bool);
         this.shouldServeAsTp = cast(shouldServeAsTp, Bool);
         if (cast(shouldServeAsTp, Bool)) {
-            var level2: pr.Level = this._level;
-            level2.nbTeleportOpened++;
+            this._level.nbTeleportOpened++;
         }
     }
 

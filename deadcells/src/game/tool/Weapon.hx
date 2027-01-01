@@ -641,8 +641,7 @@ class Weapon {
     public function stopCritFeedback(): Void {
         this.critFeedback = false;
         if (this.cd != null && this.cd.has("critFeedback")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("critFeedback");
+            this.cd.unset("critFeedback");
         }
         var stopHeadMode: Bool = true;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
@@ -673,8 +672,7 @@ class Weapon {
         if (hasColl) {
             var levelMap: LevelMap = this.owner._level.map;
             var cx: Int = this.owner.cx + this.owner.dir * dx;
-            var ownerCy: Int = this.owner.cy;
-            hasColl2 = levelMap.hasColl(cx, ownerCy);
+            hasColl2 = levelMap.hasColl(cx, this.owner.cy);
         } else {
             return false;
         }
@@ -1992,8 +1990,7 @@ class Weapon {
         var b: en.Bullet;
         if (this.item.hasAffix("UpArrow") && !this.owner.cd.has("upArrowAffix")) {
             inf = Data.affix.byId.get("UpArrow");
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("upArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("upArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -2020,8 +2017,7 @@ class Weapon {
                 if (bSpr.allocated) {
                     bSpr.lib.addChild(bSpr);
                 }
-                var pivotIsUndefined: Bool = bSpr.pivot.isUndefined;
-                if (pivotIsUndefined) {
+                if (bSpr.pivot.isUndefined) {
                     bSpr.setCenterRatio(bSpr.lib.defaultCenterX, bSpr.lib.defaultCenterY);
                 }
             }
@@ -2029,12 +2025,9 @@ class Weapon {
                 bSpr.groupName = "magicArrow";
             }
             if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-                var lib3: SpriteLib = bSpr.lib;
-                var groupName2: String = bSpr.groupName;
-                var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                var currentGroup: LibGroup = (bSpr.groupName == null ? bSpr.lib.currentGroup : bSpr.lib.groups.get(bSpr.groupName));
                 bSpr.group = currentGroup;
-                var lib2: SpriteLib = bSpr.lib;
-                var frame: FrameData = lib2.getFrameData(bSpr.groupName, rtVisualFrame27);
+                var frame: FrameData = bSpr.lib.getFrameData(bSpr.groupName, rtVisualFrame27);
                 bSpr.frameData = frame;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame27})';
@@ -2061,8 +2054,7 @@ class Weapon {
         }
         if (this.item.hasAffix("BackArrow") && !this.owner.cd.has("backArrowAffix")) {
             inf = Data.affix.byId.get("BackArrow");
-            var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd2.setF("backArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("backArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -2089,8 +2081,7 @@ class Weapon {
                 if (bSpr2.allocated) {
                     bSpr2.lib.addChild(bSpr2);
                 }
-                var pivotIsUndefined2: Bool = bSpr2.pivot.isUndefined;
-                if (pivotIsUndefined2) {
+                if (bSpr2.pivot.isUndefined) {
                     bSpr2.setCenterRatio(bSpr2.lib.defaultCenterX, bSpr2.lib.defaultCenterY);
                 }
             }
@@ -2098,12 +2089,9 @@ class Weapon {
                 bSpr2.groupName = "magicArrow";
             }
             if (!bSpr2.destroyed && bSpr2.lib != null && bSpr2.groupName != null) {
-                var lib4: SpriteLib = bSpr2.lib;
-                var groupName4: String = bSpr2.groupName;
-                var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
+                var currentGroup3: LibGroup = (bSpr2.groupName == null ? bSpr2.lib.currentGroup : bSpr2.lib.groups.get(bSpr2.groupName));
                 bSpr2.group = currentGroup3;
-                var lib5: SpriteLib = bSpr2.lib;
-                var frame2: FrameData = lib5.getFrameData(bSpr2.groupName, rtVisualFrame662);
+                var frame2: FrameData = bSpr2.lib.getFrameData(bSpr2.groupName, rtVisualFrame662);
                 bSpr2.frameData = frame2;
                 if (bSpr2.frameData == null) {
                     throw 'Unknown frame: ${bSpr2.groupName}(${rtVisualFrame662})';
@@ -2132,8 +2120,7 @@ class Weapon {
         }
         if (this.item.hasAffix("FrontArrow") && !this.owner.cd.has("frontArrowAffix")) {
             inf = Data.affix.byId.get("FrontArrow");
-            var ownerCd3: tool.Cooldown = this.owner.cd;
-            ownerCd3.setF("frontArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("frontArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -2167,12 +2154,9 @@ class Weapon {
                 bSpr3.groupName = "magicArrow";
             }
             if (!bSpr3.destroyed && bSpr3.lib != null && bSpr3.groupName != null) {
-                var lib6: SpriteLib = bSpr3.lib;
-                var groupName6: String = bSpr3.groupName;
-                var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
+                var currentGroup5: LibGroup = (bSpr3.groupName == null ? bSpr3.lib.currentGroup : bSpr3.lib.groups.get(bSpr3.groupName));
                 bSpr3.group = currentGroup5;
-                var lib7: SpriteLib = bSpr3.lib;
-                var frame3: FrameData = lib7.getFrameData(bSpr3.groupName, rtVisualFrame1297);
+                var frame3: FrameData = bSpr3.lib.getFrameData(bSpr3.groupName, rtVisualFrame1297);
                 bSpr3.frameData = frame3;
                 if (bSpr3.frameData == null) {
                     throw 'Unknown frame: ${bSpr3.groupName}(${rtVisualFrame1297})';
@@ -2219,9 +2203,8 @@ class Weapon {
         }
         this.owner.weaponsManager.onWeaponExecute(this);
         var n: Null<Int> = 5;
-        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? this.owner._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.owner._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? this.owner._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? this.owner._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || this.owner._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (!entity.isBreakableByHero() && this.owner._team == this.owner._level.teamHero || !this.canHit(entity, null)) {
@@ -2242,8 +2225,7 @@ class Weapon {
             this.onOutOfAmmoTry();
             return false;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("executeFromBackpack", 1.0, false);
+        this.cd.setF("executeFromBackpack", 1.0, false);
         return this.onExecute();
     }
 
@@ -2263,8 +2245,7 @@ class Weapon {
                             if (area.relativeTo == null) {
                                 value = area.x;
                             } else {
-                                var areaRelativeTo: Entity = area.relativeTo;
-                                value = areaRelativeTo.getFootX() + area.x * area.relativeTo.dir;
+                                value = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var flag2: Bool;
                             if (value >= b.getFootX() - b.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
@@ -2272,8 +2253,7 @@ class Weapon {
                                 if (area.relativeTo == null) {
                                     value2 = area.x;
                                 } else {
-                                    var areaRelativeTo2: Entity = area.relativeTo;
-                                    value2 = areaRelativeTo2.getFootX() + area.x * area.relativeTo.dir;
+                                    value2 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                                 }
                                 flag2 = value2 < b.getFootX() + b.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
@@ -2286,11 +2266,9 @@ class Weapon {
                                     value4 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var areaRelativeTo3: Entity = area.relativeTo;
-                                        value4 = areaRelativeTo3.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        value4 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var areaRelativeTo4: Entity = area.relativeTo;
-                                        value4 = areaRelativeTo4.getCenterY() + area.y;
+                                        value4 = area.relativeTo.getCenterY() + area.y;
                                     }
                                 }
                                 flag3 = value4 >= b.getCenterY() - b.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2303,11 +2281,9 @@ class Weapon {
                                     value5 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var areaRelativeTo5: Entity = area.relativeTo;
-                                        value5 = areaRelativeTo5.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        value5 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var areaRelativeTo6: Entity = area.relativeTo;
-                                        value5 = areaRelativeTo6.getCenterY() + area.y;
+                                        value5 = area.relativeTo.getCenterY() + area.y;
                                     }
                                 }
                                 flag = value5 < b.getCenterY() + b.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2319,8 +2295,7 @@ class Weapon {
                             if (area.relativeTo == null) {
                                 value6 = area.x;
                             } else {
-                                var areaRelativeTo7: Entity = area.relativeTo;
-                                value6 = areaRelativeTo7.getFootX() + area.x * area.relativeTo.dir;
+                                value6 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var flag4: Bool;
                             if (value6 >= b.getFootX() - b.radius - area.widPx * 0.5) {
@@ -2328,8 +2303,7 @@ class Weapon {
                                 if (area.relativeTo == null) {
                                     value7 = area.x;
                                 } else {
-                                    var areaRelativeTo8: Entity = area.relativeTo;
-                                    value7 = areaRelativeTo8.getFootX() + area.x * area.relativeTo.dir;
+                                    value7 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                                 }
                                 flag4 = value7 < b.getFootX() + b.radius + area.widPx * 0.5;
                             } else {
@@ -2342,11 +2316,9 @@ class Weapon {
                                     value8 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var areaRelativeTo9: Entity = area.relativeTo;
-                                        value8 = areaRelativeTo9.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        value8 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var areaRelativeTo10: Entity = area.relativeTo;
-                                        value8 = areaRelativeTo10.getCenterY() + area.y;
+                                        value8 = area.relativeTo.getCenterY() + area.y;
                                     }
                                 }
                                 flag5 = value8 >= b.getCenterY() - b.hei * 0.5 - area.heiPx * 0.5;
@@ -2359,11 +2331,9 @@ class Weapon {
                                     value9 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var areaRelativeTo11: Entity = area.relativeTo;
-                                        value9 = areaRelativeTo11.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        value9 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var areaRelativeTo12: Entity = area.relativeTo;
-                                        value9 = areaRelativeTo12.getCenterY() + area.y;
+                                        value9 = area.relativeTo.getCenterY() + area.y;
                                     }
                                 }
                                 flag = value9 < b.getCenterY() + b.hei * 0.5 + area.heiPx * 0.5;
@@ -2377,19 +2347,16 @@ class Weapon {
                             if (area.relativeTo == null) {
                                 value3 = area.x;
                             } else {
-                                var areaRelativeTo13: Entity = area.relativeTo;
-                                value3 = areaRelativeTo13.getFootX() + area.x * area.relativeTo.dir;
+                                value3 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var value10: Float;
                             if (area.relativeTo == null) {
                                 value10 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo14: Entity = area.relativeTo;
-                                    value10 = areaRelativeTo14.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    value10 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo15: Entity = area.relativeTo;
-                                    value10 = areaRelativeTo15.getCenterY() + area.y;
+                                    value10 = area.relativeTo.getCenterY() + area.y;
                                 }
                             }
                             var bX: Float = b.getFootX();
@@ -2399,8 +2366,7 @@ class Weapon {
                             if (area.relativeTo == null) {
                                 value3 = area.x;
                             } else {
-                                var areaRelativeTo16: Entity = area.relativeTo;
-                                value3 = areaRelativeTo16.getFootX() + area.x * area.relativeTo.dir;
+                                value3 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                             }
                             var flag6: Bool;
                             if (b.getFootX() >= value3 - area.widPx * 0.5 - b.radius * 0.75) {
@@ -2408,8 +2374,7 @@ class Weapon {
                                 if (area.relativeTo == null) {
                                     value13 = area.x;
                                 } else {
-                                    var areaRelativeTo17: Entity = area.relativeTo;
-                                    value13 = areaRelativeTo17.getFootX() + area.x * area.relativeTo.dir;
+                                    value13 = area.relativeTo.getFootX() + area.x * area.relativeTo.dir;
                                 }
                                 flag6 = b.getFootX() < value13 + area.widPx * 0.5 + b.radius * 0.75;
                             } else {
@@ -2422,11 +2387,9 @@ class Weapon {
                                     value14 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var areaRelativeTo18: Entity = area.relativeTo;
-                                        value14 = areaRelativeTo18.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        value14 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var areaRelativeTo19: Entity = area.relativeTo;
-                                        value14 = areaRelativeTo19.getCenterY() + area.y;
+                                        value14 = area.relativeTo.getCenterY() + area.y;
                                     }
                                 }
                                 flag7 = b.getCenterY() >= value14 - area.heiPx * 0.5 - b.radius * 0.75;
@@ -2439,11 +2402,9 @@ class Weapon {
                                     value15 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var areaRelativeTo20: Entity = area.relativeTo;
-                                        value15 = areaRelativeTo20.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        value15 = area.relativeTo.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var areaRelativeTo21: Entity = area.relativeTo;
-                                        value15 = areaRelativeTo21.getCenterY() + area.y;
+                                        value15 = area.relativeTo.getCenterY() + area.y;
                                     }
                                 }
                                 flag = b.getCenterY() < value15 + area.heiPx * 0.5 + b.radius * 0.75;

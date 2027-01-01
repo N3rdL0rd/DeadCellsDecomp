@@ -92,13 +92,11 @@ class ExplosiveBarrel extends en.Interactive {
         if (this.activatedByHero) {
             explosionInfPower2 = 0.0;
         } else {
-            var explosionInfPower: Dynamic = this.explosionInf.power;
-            explosionInfPower2 = Const.toFloat(explosionInfPower);
+            explosionInfPower2 = Const.toFloat(this.explosionInf.power);
         }
         this.damage = explosionInfPower2;
         if (this.activatedByHero) {
-            var propsPower: Dynamic = this.explosionInf.props.power2;
-            propsPower3 = Const.toFloat(propsPower);
+            propsPower3 = Const.toFloat(this.explosionInf.props.power2);
         } else {
             propsPower3 = 0.0;
         }
@@ -182,20 +180,16 @@ class ExplosiveBarrel extends en.Interactive {
                 return;
             }
         }
-        var aSource: Entity = a.source;
-        var dir: Int = (aSource == null ? this.dir : (this.getFootX() > aSource.getFootX() ? -1 : 1));
+        var dir: Int = (a.source == null ? this.dir : (this.getFootX() > a.source.getFootX() ? -1 : 1));
         this.dir = -dir;
         var flag: Bool;
         if (this._level != null && this.getLevelMap() != null) {
             var groundMap: LevelMap = this.getLevelMap();
-            var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(this.cx, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var slopeMap: LevelMap = this.getLevelMap();
-                    var slopeX: Int = this.cx;
-                    var slopeY: Int = this.cy;
-                    flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                    flag = this.cx >= 0 && this.cx < slopeMap.wid && this.cy >= 0 && this.cy < slopeMap.hei && slopeMap.collisions[this.cx + this.cy * slopeMap.wid] & 512 != 0;
                 } else {
                     flag = false;
                 }
@@ -466,14 +460,12 @@ class ExplosiveBarrel extends en.Interactive {
         if (this.activatedByHero) {
             explosionInfPower2 = 0.0;
         } else {
-            var explosionInfPower: Dynamic = this.explosionInf.power;
-            explosionInfPower2 = Const.toFloat(explosionInfPower);
+            explosionInfPower2 = Const.toFloat(this.explosionInf.power);
         }
         this.damage = explosionInfPower2;
         var propsPower3: Float;
         if (this.activatedByHero) {
-            var propsPower: Dynamic = this.explosionInf.props.power2;
-            propsPower3 = Const.toFloat(propsPower);
+            propsPower3 = Const.toFloat(this.explosionInf.props.power2);
         } else {
             propsPower3 = 0.0;
         }

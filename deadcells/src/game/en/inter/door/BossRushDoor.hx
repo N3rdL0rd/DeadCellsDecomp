@@ -135,9 +135,8 @@ class BossRushDoor extends en.Interactive {
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.glowSprite != null) {
-            var glowSprite: HSprite = this.glowSprite;
-            if (glowSprite != null && glowSprite.parent != null) {
-                glowSprite.parent.removeChild(glowSprite);
+            if (this.glowSprite != null && this.glowSprite.parent != null) {
+                this.glowSprite.parent.removeChild(this.glowSprite);
             }
         }
         if (this.grid != null) {

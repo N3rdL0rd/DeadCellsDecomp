@@ -55,8 +55,7 @@ class PreciousItem extends en.Loot {
         icon.x = (this.spr != null ? this.spr.x : this.getFootX());
         icon.y = (this.spr != null ? this.spr.y : this.getFootY());
         if (!this.cd.has("moneyShine")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
+            this.cd.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
             this._level.fx.moneyShine(this.getFootX(), this.getCenterY());
         }
     }

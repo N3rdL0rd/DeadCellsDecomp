@@ -583,8 +583,7 @@ class BossRushChest extends en.Interactive {
         this.dx = -popDir * 0.25;
         this.dy = -0.1;
         this._level.fx.flashMask(8936388, 0.3, 0.6);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
+        this.cd.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function(): Void { FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null); }, 0.2);
         this._level.viewport.tweenZoom(1.0, 500.0);
         this.isFocused = false;
@@ -592,12 +591,10 @@ class BossRushChest extends en.Interactive {
         spr.set(null, "chestBossRushOpen");
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bossrush_chest, this.getFootX(), this.getFootY(), null, null, null);
         if (this.blueprints != null && this.blueprints.length > 0) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("dropBlueprint", 0.2 * this.cd.baseFps, false);
+            this.cd.setF("dropBlueprint", 0.2 * this.cd.baseFps, false);
         }
         if (this.contents != null && this.contents.length > 0) {
-            var cd4: tool.Cooldown = this.cd;
-            cd4.setF("dropContent", 0.1 * this.cd.baseFps, false);
+            this.cd.setF("dropContent", 0.1 * this.cd.baseFps, false);
         }
         this.minimapTracking();
     }

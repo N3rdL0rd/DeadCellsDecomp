@@ -228,8 +228,7 @@ class LanternRanged extends tool.weap.BaseBow {
         @:bypassAccessor item.ammo = maxAmmo3;
         super.updateAmmoHud();
         var newSoul: en.SmallSoul = this.createSoulFrom(e);
-        var newSoulCd: tool.Cooldown = newSoul.cd;
-        newSoulCd.setF("naturalEase", newSoul.cd.baseFps, false);
+        newSoul.cd.setF("naturalEase", newSoul.cd.baseFps, false);
         newSoul.bumpAwayFrom(this.owner, 3.0, null);
     }
 

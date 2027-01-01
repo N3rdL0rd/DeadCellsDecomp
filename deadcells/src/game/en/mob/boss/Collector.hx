@@ -387,8 +387,7 @@ class Collector extends en.mob.Boss {
     }
 
     public function talkFor(s: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("talking", s * this.cd.baseFps, false);
+        this.cd.setF("talking", s * this.cd.baseFps, false);
     }
 
     public override function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
@@ -451,9 +450,7 @@ class Collector extends en.mob.Boss {
                         }
                     }
                     this.cd.setF("tired", ({
-                    var frameCd: tool.Cooldown = this.cd;
-                    var secCd: tool.Cooldown = this.cd;
-                    secCd.getF("globalCD") / secCd.baseFps * frameCd.baseFps;
+                    this.cd.getF("globalCD") / this.cd.baseFps * this.cd.baseFps;
                 }), false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -1773,8 +1770,7 @@ class Collector extends en.mob.Boss {
 
     public function initDashPhase(): Void {
         this.mode = en.mob.boss.BCMode.Dash;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("firstDash", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("firstDash", 99999.0 * this.cd.baseFps, false);
         this.curSmallDash = cast(super.getOldSkillInfos("smallDash").props.count, Int) + Std.random(3);
         this.smallDashSkill.prepare(null);
     }
@@ -2272,11 +2268,9 @@ class Collector extends en.mob.Boss {
         this.ringPortal.set_visible(false);
         var numSB: Int = this._level.getEntities(en.mob.boss.collector.CollectorSpikeBall).length;
         if (numSB != 3 && numSB != this.stepPhase1 - 1) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("popSpikeBall", 0.5 * this.cd.baseFps, false);
+            this.cd.setF("popSpikeBall", 0.5 * this.cd.baseFps, false);
         } else {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("endPopSpikeBall", 0.2 * this.cd.baseFps, false);
+            this.cd.setF("endPopSpikeBall", 0.2 * this.cd.baseFps, false);
         }
     }
 
@@ -2288,8 +2282,7 @@ class Collector extends en.mob.Boss {
     }
 
     public function initLaserBeamPhase(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("waitBeforeGoUp", 0.6 * this.cd.baseFps, false);
+        this.cd.setF("waitBeforeGoUp", 0.6 * this.cd.baseFps, false);
         this.mode = en.mob.boss.BCMode.LaserBeam;
         super.disableAllPhysics(true);
         this.curLaser = cast(super.getOldSkillInfos("laserBeam").props.count, Int);
@@ -2527,8 +2520,7 @@ class Collector extends en.mob.Boss {
     }
 
     public function endDrinkPhase(onReload: Bool = false): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("drink");
+        this.cd.unset("drink");
         if (!onReload) {
             var powerHeal: pow.Heal = this.powerHeal;
             if (!powerHeal.destroyed) {
@@ -2767,8 +2759,7 @@ class Collector extends en.mob.Boss {
                                                         if (this.mobsAreDead()) {
                                                             this.cameraTrackingDisabled = false;
                                                             super.lockAiS(1.0);
-                                                            var cd2: tool.Cooldown = this.cd;
-                                                            cd2.setF("backToFight", this.cd.baseFps, false);
+                                                            this.cd.setF("backToFight", this.cd.baseFps, false);
                                                         } else {
                                                             if (this.throwBombSkill.isReady()) {
                                                                 ar.push(en.mob.boss.BCMode.ThrowBomb);

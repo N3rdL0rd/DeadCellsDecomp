@@ -54,16 +54,13 @@ class FlyingSword extends en.Pet {
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
         if (this._baseInfCache == null) {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
         }
-        var propsFrict: Null<Float> = itemData.props.frict;
-        this.frict = cast(propsFrict, Float);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
+        this.frict = cast(itemData.props.frict, Float);
+        this.cd.setF("atkLock", 0.5 * this.cd.baseFps, false);
         if (!this.item.hasAffix("DurabilityUp")) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
@@ -352,8 +349,7 @@ class FlyingSword extends en.Pet {
         if (petKiller == false) {
             this.swordSay(this.appearDeck);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("noTalking", 10.0 * this.cd.baseFps, false);
+            this.cd.setF("noTalking", 10.0 * this.cd.baseFps, false);
         }
     }
 
@@ -1193,8 +1189,7 @@ class FlyingSword extends en.Pet {
 
     public function unsetDepopTimer(): Void {
         if (this.cd != null) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("noCombatCD");
+            this.cd.unset("noCombatCD");
         }
     }
 
@@ -1362,8 +1357,7 @@ class FlyingSword extends en.Pet {
                             this.currentPetToKill.kill();
                             var lAudio: LevelAudio;
                             lAudio = this._level.lAudio;
-                            var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_zmb_die;
-                            lAudio.playEventAt(loadCache, this.currentPetToKill.getFootX(), this.currentPetToKill.getCenterY(), null, null, null);
+                            lAudio.playEventAt(hxd.Res.sfx.enm.enm_zmb_die, this.currentPetToKill.getFootX(), this.currentPetToKill.getCenterY(), null, null, null);
                         } else {
                             if (Std.is(this.currentPetToKill, en.mob.S_Cat)) {
                                 var cat: en.mob.S_Cat = (cast this.currentPetToKill : en.mob.S_Cat);
@@ -1468,8 +1462,7 @@ class FlyingSword extends en.Pet {
         var item18: Dynamic;
         super.initTarget();
         if (this._baseInfCache == null) {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -1691,12 +1684,10 @@ class FlyingSword extends en.Pet {
 
     public override function buff(buffItem: tool.InventItem): Void {
         if (this.cd != null && this.cd.has("buffed")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("buffed");
+            this.cd.unset("buffed");
             this.onDebuff(buffItem);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("buffed", 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("buffed", 99999.0 * this.cd.baseFps, false);
             this.onBuff(buffItem);
         }
     }
@@ -1708,9 +1699,7 @@ class FlyingSword extends en.Pet {
             skill.interrupt();
         }
         this.visible = false;
-        var lAudio: LevelAudio = this._level.lAudio;
-        var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_sword_grab;
-        lAudio.playEventAt(loadCache, this.parent.getFootX(), this.parent.getCenterY(), 0.5, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_sword_grab, this.parent.getFootX(), this.parent.getCenterY(), 0.5, null, null);
         this.overrideEquipedWeapon(true);
         this.savedDepopCd = this.getRemainingTime();
         this.unsetDepopTimer();

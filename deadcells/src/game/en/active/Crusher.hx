@@ -144,9 +144,8 @@ class Crusher extends en.Active {
         var hasColl: Bool;
         if (Std.is(e, en.Mob) && e._team == this._level.teamMob && e.canBeHitBy(this) && this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy))) {
             var levelMap: LevelMap = this.getLevelMap();
-            var eCx: Int = e.cx;
             var belowCy: Int = this.cy + 1;
-            hasColl = levelMap.hasColl(eCx, belowCy);
+            hasColl = levelMap.hasColl(e.cx, belowCy);
         } else {
             hasColl = false;
         }

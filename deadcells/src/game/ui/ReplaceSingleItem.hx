@@ -289,8 +289,7 @@ class ReplaceSingleItem extends Process {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller6.getCameraSticks(true);
-                var rightDeadZone2: Null<Float> = controller6.rightDeadZone;
-                var axisValue: Float = controller6.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
+                var axisValue: Float = controller6.axisValue(31, 29, cameraSticks, controller6.rightDeadZone, scale);
                 flag = axisValue < 0.0;
                 }
             } else {
@@ -300,29 +299,23 @@ class ReplaceSingleItem extends Process {
                 var niDesc2: NewItemDesc = this.niDesc;
                 var flag2: Bool = niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height;
                 if (flag2) {
-                    var scrollableContent2: h2d.Layers = niDesc2.scrollableContent;
-                    setY(scrollableContent2, (scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0)));
+                    setY(niDesc2.scrollableContent, (niDesc2.scrollableContent.y - Std.int(niDesc2.get_pixelScale() * 5.0)));
                     if (niDesc2.scrollableContent.y > 0.0) {
-                        var scrollableContent3: h2d.Layers = niDesc2.scrollableContent;
-                        scrollableContent3.y = 0.0;
+                        niDesc2.scrollableContent.y = 0.0;
                     }
                     if ((niDesc2.scrollableContent.y + niDesc2.scrollableContentHeight) < niDesc2.scrollableMask.height) {
-                        var scrollableContent4: h2d.Layers = niDesc2.scrollableContent;
-                        scrollableContent4.y = niDesc2.scrollableMask.height - niDesc2.scrollableContentHeight;
+                        niDesc2.scrollableContent.y = niDesc2.scrollableMask.height - niDesc2.scrollableContentHeight;
                     }
                 }
                 var oiDesc2: NewItemDesc = this.oiDesc;
                 var flag3: Bool = oiDesc2.scrollableMask == null ? false : oiDesc2.scrollableContentHeight > oiDesc2.scrollableMask.height;
                 if (flag3) {
-                    var scrollableContent5: h2d.Layers = oiDesc2.scrollableContent;
-                    setY(scrollableContent5, (scrollableContent5.y - Std.int(oiDesc2.get_pixelScale() * 5.0)));
+                    setY(oiDesc2.scrollableContent, (oiDesc2.scrollableContent.y - Std.int(oiDesc2.get_pixelScale() * 5.0)));
                     if (oiDesc2.scrollableContent.y > 0.0) {
-                        var scrollableContent6: h2d.Layers = oiDesc2.scrollableContent;
-                        scrollableContent6.y = 0.0;
+                        oiDesc2.scrollableContent.y = 0.0;
                     }
                     if ((oiDesc2.scrollableContent.y + oiDesc2.scrollableContentHeight) < oiDesc2.scrollableMask.height) {
-                        var scrollableContent7: h2d.Layers = oiDesc2.scrollableContent;
-                        scrollableContent7.y = oiDesc2.scrollableMask.height - oiDesc2.scrollableContentHeight;
+                        oiDesc2.scrollableContent.y = oiDesc2.scrollableMask.height - oiDesc2.scrollableContentHeight;
                     }
                 }
             }
@@ -335,8 +328,7 @@ class ReplaceSingleItem extends Process {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller8.getCameraSticks(true);
-                var rightDeadZone3: Null<Float> = controller8.rightDeadZone;
-                var axisValue2: Float = controller8.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
+                var axisValue2: Float = controller8.axisValue(31, 29, cameraSticks2, controller8.rightDeadZone, scale);
                 flag4 = axisValue2 > 0.0;
                 }
             } else {
@@ -346,29 +338,23 @@ class ReplaceSingleItem extends Process {
                 var niDesc3: NewItemDesc = this.niDesc;
                 var flag5: Bool = niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height;
                 if (flag5) {
-                    var scrollableContent8: h2d.Layers = niDesc3.scrollableContent;
-                    setY(scrollableContent8, (scrollableContent8.y + Std.int(niDesc3.get_pixelScale() * 5.0)));
+                    setY(niDesc3.scrollableContent, (niDesc3.scrollableContent.y + Std.int(niDesc3.get_pixelScale() * 5.0)));
                     if (niDesc3.scrollableContent.y > 0.0) {
-                        var scrollableContent9: h2d.Layers = niDesc3.scrollableContent;
-                        scrollableContent9.y = 0.0;
+                        niDesc3.scrollableContent.y = 0.0;
                     }
                     if ((niDesc3.scrollableContent.y + niDesc3.scrollableContentHeight) < niDesc3.scrollableMask.height) {
-                        var scrollableContent10: h2d.Layers = niDesc3.scrollableContent;
-                        scrollableContent10.y = niDesc3.scrollableMask.height - niDesc3.scrollableContentHeight;
+                        niDesc3.scrollableContent.y = niDesc3.scrollableMask.height - niDesc3.scrollableContentHeight;
                     }
                 }
                 var oiDesc3: NewItemDesc = this.oiDesc;
                 var flag6: Bool = oiDesc3.scrollableMask == null ? false : oiDesc3.scrollableContentHeight > oiDesc3.scrollableMask.height;
                 if (flag6) {
-                    var scrollableContent11: h2d.Layers = oiDesc3.scrollableContent;
-                    setY(scrollableContent11, (scrollableContent11.y + Std.int(oiDesc3.get_pixelScale() * 5.0)));
+                    setY(oiDesc3.scrollableContent, (oiDesc3.scrollableContent.y + Std.int(oiDesc3.get_pixelScale() * 5.0)));
                     if (oiDesc3.scrollableContent.y > 0.0) {
-                        var scrollableContent12: h2d.Layers = oiDesc3.scrollableContent;
-                        scrollableContent12.y = 0.0;
+                        oiDesc3.scrollableContent.y = 0.0;
                     }
                     if ((oiDesc3.scrollableContent.y + oiDesc3.scrollableContentHeight) < oiDesc3.scrollableMask.height) {
-                        var scrollableContent13: h2d.Layers = oiDesc3.scrollableContent;
-                        scrollableContent13.y = oiDesc3.scrollableMask.height - oiDesc3.scrollableContentHeight;
+                        oiDesc3.scrollableContent.y = oiDesc3.scrollableMask.height - oiDesc3.scrollableContentHeight;
                     }
                 }
             }

@@ -294,8 +294,7 @@ class SaveChoice extends Process {
                 Main.ME.options.save();
                 var oldX: Float = this.fSave.x;
                 this.fSave.reflow();
-                var fSave: h2d.Flow = this.fSave;
-                fSave.x = oldX;
+                this.fSave.x = oldX;
                 this.moveSelection();
             } else {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error, null);

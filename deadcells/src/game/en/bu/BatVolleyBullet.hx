@@ -29,8 +29,7 @@ class BatVolleyBullet extends en.Bullet {
         this.frict = 1.0;
         this.dir = dir;
         super.initOrigin(from.get_shootX(), from.get_shootY());
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("kill", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("kill", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         this.isAlwaysUpdated = true;
         this.bigBrains = bigBrains;
         this.hitSound = hxd.Res.sfx.enm.enm_zmb_dmg;

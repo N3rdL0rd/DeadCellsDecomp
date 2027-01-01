@@ -95,8 +95,7 @@ class PurpleElevator extends SimpleElevator {
 
     public function cineShake(): Void {
         this.tw.createMs(this.cineRotation, 0.03, TType.TShakeBoth, 1000);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("cineRotation", this.cd.baseFps, false);
+        this.cd.setF("cineRotation", this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

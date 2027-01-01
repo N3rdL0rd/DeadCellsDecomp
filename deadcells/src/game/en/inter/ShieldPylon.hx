@@ -58,8 +58,7 @@ class ShieldPylon extends en.Interactive {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         super.colorBlink(16777215, cast 1, 0.25);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("recentPylonHit", 0.1 * this.cd.baseFps, false);
+        this.cd.setF("recentPylonHit", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onDie(): Void {

@@ -135,25 +135,14 @@ class FlyZombie extends en.Mob {
         var n: Int = (cast(inf4.props.count, Int) : Int) - this.children.length;
         while (i < n) {
             i++;
-            var level2: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var brutalityTier2: Int = this.brutalityTier;
-            var this2: en.mob.FlyZombie = this;
-            var survivalTier2: Int = this2.survivalTier;
-            var n2: Int = brutalityTier2 + survivalTier2;
-            var this3: en.mob.FlyZombie = this;
-            var tacticTier2: Int = this3.tacticTier;
-            var value: Float = (n2 + tacticTier2) / 3.0;
+            var n2: Int = this.brutalityTier + this.survivalTier;
+            var value: Float = (n2 + this.tacticTier) / 3.0;
             var dmgTier: Int = Std.int(value);
-            var brutalityTier3: Int = this.brutalityTier;
-            var this4: en.mob.FlyZombie = this;
-            var survivalTier3: Int = this4.survivalTier;
-            var n3: Int = brutalityTier3 + survivalTier3;
-            var this5: en.mob.FlyZombie = this;
-            var tacticTier3: Int = this5.tacticTier;
-            var value3 = (n3 + tacticTier3) / 3.0;
-            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(level2, cx2, cy2, dmgTier, Std.int(value3));
+            var n3: Int = this.brutalityTier + this.survivalTier;
+            var value3 = (n3 + this.tacticTier) / 3.0;
+            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(this._level, cx2, cy2, dmgTier, Std.int(value3));
             e.init();
             e.parent = this;
             e.angle = 0.0;
@@ -164,10 +153,8 @@ class FlyZombie extends en.Mob {
             var props: Data.Mob_skill_props = inf4.props;
             e.angSpeedFctr = cast(props.speed, Float);
             e.setAffectS(5, 0.4);
-            var eCd: tool.Cooldown = e.cd;
-            eCd.setF("tail", 0.4 * e.cd.baseFps, false);
-            var this6: en.mob.FlyZombie = this;
-            this6.children.push(e);
+            e.cd.setF("tail", 0.4 * e.cd.baseFps, false);
+            this.children.push(e);
             if (this.aTarget != null) {
                 e.setNemesisTarget(this.aTarget);
                 e.addThreat(this.aTarget, 100.0);
@@ -234,8 +221,7 @@ class FlyZombie extends en.Mob {
         if (this.cd.has("rushing")) {
             tool.OnionSkin.fromEntity(this, null, null);
             if (!this.move.hasTarget() || super.hasSkillCharging()) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("rushing");
+                this.cd.unset("rushing");
                 this.spr.get_anim().setStateAnimSpeed("walk", 1.0);
                 this.move.stop();
                 var oldSkill2: OldSkill = super.getOldSkill("cc");
@@ -274,8 +260,7 @@ class FlyZombie extends en.Mob {
         }
         var startFly: en.mob.S_ZombieFly = this.children[0];
         startFly.linked = this.children[this.children.length - 1];
-        var startFlyCd: tool.Cooldown = startFly.cd;
-        startFlyCd.setF("warmUp", 0.8 * startFly.cd.baseFps, false);
+        startFly.cd.setF("warmUp", 0.8 * startFly.cd.baseFps, false);
         if (this.children.length == 2) {
             this.children[1].linked = null;
             return;
@@ -289,8 +274,7 @@ class FlyZombie extends en.Mob {
                 continue;
             }
             fly.angle = startAngle - i * 6.283185307179586 / this.children.length;
-            var flyCd: tool.Cooldown = fly.cd;
-            flyCd.setF("warmUp", 0.8 * fly.cd.baseFps, false);
+            fly.cd.setF("warmUp", 0.8 * fly.cd.baseFps, false);
             fly.linked = this.children[i - 1];
         }
     }

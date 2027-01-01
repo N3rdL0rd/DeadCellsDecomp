@@ -213,12 +213,9 @@ class LifeBar extends h2d.Object {
                 beLeft.frame = f0;
             }
             if (!beLeft.destroyed && beLeft.groupName != null && flag) {
-                var lib3: SpriteLib = beLeft.lib;
-                var groupName2: String = beLeft.groupName;
-                var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                var currentGroup: LibGroup = (beLeft.groupName == null ? beLeft.lib.currentGroup : beLeft.lib.groups.get(beLeft.groupName));
                 beLeft.group = currentGroup;
-                var lib2: SpriteLib = beLeft.lib;
-                var frame: FrameData = lib2.getFrameData(beLeft.groupName, f0);
+                var frame: FrameData = beLeft.lib.getFrameData(beLeft.groupName, f0);
                 beLeft.frameData = frame;
                 if (beLeft.frameData == null) {
                     throw 'Unknown frame: ${beLeft.groupName}(${f0})';
@@ -262,12 +259,9 @@ class LifeBar extends h2d.Object {
                 beRight.frame = f1;
             }
             if (!beRight.destroyed && beRight.groupName != null && flag2) {
-                var lib4: SpriteLib = beRight.lib;
-                var groupName4: String = beRight.groupName;
-                var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
+                var currentGroup3: LibGroup = (beRight.groupName == null ? beRight.lib.currentGroup : beRight.lib.groups.get(beRight.groupName));
                 beRight.group = currentGroup3;
-                var lib5: SpriteLib = beRight.lib;
-                var frame2: FrameData = lib5.getFrameData(beRight.groupName, f1);
+                var frame2: FrameData = beRight.lib.getFrameData(beRight.groupName, f1);
                 beRight.frameData = frame2;
                 if (beRight.frameData == null) {
                     throw 'Unknown frame: ${beRight.groupName}(${f1})';
@@ -311,12 +305,9 @@ class LifeBar extends h2d.Object {
                 beFull.frame = f2;
             }
             if (!beFull.destroyed && beFull.groupName != null && flag3) {
-                var lib6: SpriteLib = beFull.lib;
-                var groupName6: String = beFull.groupName;
-                var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
+                var currentGroup5: LibGroup = (beFull.groupName == null ? beFull.lib.currentGroup : beFull.lib.groups.get(beFull.groupName));
                 beFull.group = currentGroup5;
-                var lib7: SpriteLib = beFull.lib;
-                var frame3: FrameData = lib7.getFrameData(beFull.groupName, f2);
+                var frame3: FrameData = beFull.lib.getFrameData(beFull.groupName, f2);
                 beFull.frameData = frame3;
                 if (beFull.frameData == null) {
                     throw 'Unknown frame: ${beFull.groupName}(${f2})';

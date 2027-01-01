@@ -31,8 +31,7 @@ class GotoClockTower extends GameCinematic {
             portal[0].show();
             800;
             @:step {
-                var arg0Cd: Cooldown = this.cd;
-                arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
+                this.cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
             };
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
             800;

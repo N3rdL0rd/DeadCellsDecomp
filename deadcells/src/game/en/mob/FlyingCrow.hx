@@ -101,8 +101,7 @@ class FlyingCrow extends en.Mob {
                 a.addTag(19);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    var eCd: tool.Cooldown = e.cd;
-                    eCd.setF("FlyingCrowHit", cd * e.cd.baseFps, false);
+                    e.cd.setF("FlyingCrowHit", cd * e.cd.baseFps, false);
                     e.setAffectS(8, 0.3);
                     e.bump(this.dir, 0.0, null);
                     this._level.fx.featherExplosion(this.getFootX(), this.getCenterY(), -this.dir, 6955315);

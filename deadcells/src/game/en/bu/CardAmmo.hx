@@ -19,8 +19,7 @@ class CardAmmo extends en.loot.Ammo {
         super.init();
         if (this.fromWeapon != null) {
             this.fromWeapon.registerCardAmmo(this);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("lifeLimit", cast(this.fromWeapon.itemInf.props.duration, Float) * this.cd.baseFps, false);
+            this.cd.setF("lifeLimit", cast(this.fromWeapon.itemInf.props.duration, Float) * this.cd.baseFps, false);
         }
     }
 

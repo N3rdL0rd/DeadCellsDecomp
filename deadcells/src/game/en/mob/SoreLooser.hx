@@ -122,18 +122,15 @@ class SoreLooser extends en.Mob {
             }
         }
         this.teleJump.playHitSfx(null, null);
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.unset("teleJumping");
-        var arg0Cd2: tool.Cooldown = this.cd;
-        arg0Cd2.unset("forceTelejump");
+        this.cd.unset("teleJumping");
+        this.cd.unset("forceTelejump");
         this.setDepth(Const.DP_ROOM_MAIN);
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
         this.enableRepelling();
         this.teleJump.startCooldown(null);
         this.lockAiS(this.teleJump.infos.lockAiAfter);
-        var arg0Cd3: tool.Cooldown = this.cd;
-        arg0Cd3.setF("land", this.teleJump.infos.lockAiAfter * 0.5 * this.cd.baseFps, false);
+        this.cd.setF("land", this.teleJump.infos.lockAiAfter * 0.5 * this.cd.baseFps, false);
         this.teleJump.onJumpEndCallback();
     };
         var shuffle: hl.types.ArrayObj<tool.skill.Skill> = (cast (ArrayStd.shuffle((cast this.skills : Array<Dynamic>), null)) : hl.types.ArrayObj<tool.skill.Skill>);

@@ -139,12 +139,9 @@ class TimedShooter extends en.LevelTrap {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.x = this.getFootX();
-        var spr3: HSprite = this.spr;
-        spr3.y = this.getCenterY();
-        var spr4: HSprite = this.spr;
-        spr4.rotation = this.ang;
+        this.spr.x = this.getFootX();
+        this.spr.y = this.getCenterY();
+        this.spr.rotation = this.ang;
     }
 
     public override function onOutOfGameChange(): Void {

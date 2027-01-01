@@ -90,16 +90,14 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
             rightHand = this.giant.leftHand;
         }
         var charges: Int = rightHand.increaseSuperCharge();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("superCharged", inf.lockAiAfter * this.cd.baseFps, false);
+        this.cd.setF("superCharged", inf.lockAiAfter * this.cd.baseFps, false);
         this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
         this.giant.updateSuperCharges(this.right, charges);
         atk.playReleaseSfx(null, null);
     }
 
     public override function doBulletHell(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("bulletHell", inf.lockAiAfter * this.cd.baseFps, false);
+        this.cd.setF("bulletHell", inf.lockAiAfter * this.cd.baseFps, false);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var nbullets: Int = 12;
         var offset: Float = Math.PI * 2.0 * 0.5 / nbullets;
@@ -142,8 +140,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
             case GH_Grounded:
                 this.delayer.addS("resetAction", this.resetAction, 8.0);
             case GH_Stomp:
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("track", 2.0 * this.cd.baseFps, false);
+                this.cd.setF("track", 2.0 * this.cd.baseFps, false);
             default:
         }
     }

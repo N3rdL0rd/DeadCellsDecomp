@@ -38,10 +38,8 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
         this.glowShader = new GlowKey(colorsData);
         (cast this.anim.addShader(this.glowShader) : GlowKey);
         if (mama == null) {
-            var anim2: spine.SpineAnimation = this.anim;
-            anim2.x = rx;
-            var anim3: spine.SpineAnimation = this.anim;
-            anim3.y = ry;
+            this.anim.x = rx;
+            this.anim.y = ry;
         }
     }
 
@@ -62,10 +60,8 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
 
     public function update(): Void {
         if (this.mama != null) {
-            var anim2: spine.SpineAnimation = this.anim;
-            anim2.x = this.mama.dir * (this.rx - this.mama.spr.x);
-            var anim3: spine.SpineAnimation = this.anim;
-            anim3.y = this.mama.lastWaterY - this.mama.spr.y + this.ry;
+            this.anim.x = this.mama.dir * (this.rx - this.mama.spr.x);
+            this.anim.y = this.mama.lastWaterY - this.mama.spr.y + this.ry;
             this.anim.advanceTime(this.mama._level.tmod / 60.0);
         } else {
             this.anim.advanceTime(0.016666666666666666);

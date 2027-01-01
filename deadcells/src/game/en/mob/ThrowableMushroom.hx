@@ -170,11 +170,10 @@ class ThrowableMushroom extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd.unset("chargeAsap");
         this.spr.get_anim().play(this.chargingSkillInf.chargeAnim, null, null).setSpeed(cast(this.chargingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
-        var arg0ATarget: Entity = this.aTarget;
-        if (arg0ATarget == null) {
+        if (this.aTarget == null) {
             dir = this.dir;
         } else {
-            dir = (arg0ATarget.getFootX() < this.getFootX() ? -1 : 1);
+            dir = (this.aTarget.getFootX() < this.getFootX() ? -1 : 1);
         }
         this.chargingDir = dir;
         this.dir = this.chargingDir;
@@ -273,9 +272,7 @@ class ThrowableMushroom extends en.Mob {
         } else {
             return false;
         }
-        var eCx2: Int = e.cx;
-        var eCy2: Int = e.cy;
-        return !(levelMap14.hasColl(eCx2, eCy2));
+        return !(levelMap14.hasColl(e.cx, e.cy));
     }
 
     public override function onTouch(e: Entity): Void {
@@ -343,19 +340,16 @@ class ThrowableMushroom extends en.Mob {
         }
         var xmin: Int;
         if (aTarget.cy == this.cy) {
-            var cx3: Int = this.cx;
-            var aTargetCx2: Int = aTarget.cx;
-            if (cx3 < aTargetCx2) {
-                xmin = cx3;
+            if (this.cx < aTarget.cx) {
+                xmin = this.cx;
             } else {
-                xmin = aTargetCx2;
+                xmin = aTarget.cx;
             }
         } else {
             return false;
         }
         var cx2: Int = this.cx;
-        var aTargetCx: Int = aTarget.cx;
-        var xmax: Int = (aTargetCx < cx2 ? cx2 : aTargetCx);
+        var xmax: Int = (aTarget.cx < cx2 ? cx2 : aTarget.cx);
         for (x in xmin...xmax) {
             var levelMap: LevelMap = this._level.map;
             var cy2: Int = this.cy;
@@ -523,8 +517,7 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public function startHiding(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("hiding", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("hiding", 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
         this.setAffectS(96, 99999.0, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         this.setAffectS(97, 99999.0, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
@@ -539,8 +532,7 @@ class ThrowableMushroom extends en.Mob {
         if (this.cd.has("hiding")) {
             super.lockAiS(this.hidingSkillInf.lockAiAfter);
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("hiding");
+        this.cd.unset("hiding");
         super.removeAllAffects(96);
         super.removeAllAffects(97);
         this.bumpResistance = cast(this.infos.props.bumpResistance, Float);
@@ -559,14 +551,12 @@ class ThrowableMushroom extends en.Mob {
         }
         if (this.cd.has("charging")) {
             super.lockAiS(this.chargingSkillInf.lockAiAfter);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("drifting", this.chargingSkillInf.lockAiAfter * this.cd.baseFps, false);
+            this.cd.setF("drifting", this.chargingSkillInf.lockAiAfter * this.cd.baseFps, false);
         }
         if (this.fromBoss && fromWall) {
             this.bumpIntoTheAir();
         }
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("charging");
+        this.cd.unset("charging");
         this.chargingSkill.interrupt();
         this.chargingSkill.startCooldown(null);
         this.hidingSkill.startCooldown(null);
@@ -574,8 +564,7 @@ class ThrowableMushroom extends en.Mob {
 
     public function bumpIntoTheAir(): Void {
         this.chargingSkill.interrupt();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("cantControlMob", 1.2 * this.cd.baseFps, false);
+        this.cd.setF("cantControlMob", 1.2 * this.cd.baseFps, false);
         super.bump(-0.9 * this.chargingDir, -0.9, null);
     }
 
@@ -618,8 +607,7 @@ class ThrowableMushroom extends en.Mob {
         for (line in lifeBar.lines) {
             line.visible = lifeBar.visible;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("hiding");
+        this.cd.unset("hiding");
         super.removeAllAffects(23);
         super.removeAllAffects(96);
         super.removeAllAffects(97);
@@ -656,8 +644,7 @@ class ThrowableMushroom extends en.Mob {
         }
         if (succesful) {
             this.landExplosion();
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("22", 2.0 * this.cd.baseFps, false);
+            this.cd.setF("22", 2.0 * this.cd.baseFps, false);
         }
     }
 

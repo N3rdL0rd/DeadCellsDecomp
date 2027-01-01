@@ -2451,8 +2451,7 @@ class AspectSelect extends Process {
                                         subIcon.lib.addChild(subIcon);
                                     }
                                     if (subIcon.pivot.isUndefined) {
-                                        var rtY = subIcon.lib.defaultCenterY;
-                                        subIcon.setCenterRatio(subIcon.lib.defaultCenterX, rtY);
+                                        subIcon.setCenterRatio(subIcon.lib.defaultCenterX, subIcon.lib.defaultCenterY);
                                     }
                                 }
                                 if ("unlocked" != subIcon.groupName) {

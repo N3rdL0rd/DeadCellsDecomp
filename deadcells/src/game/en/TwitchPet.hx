@@ -21,8 +21,7 @@ class TwitchPet extends Entity {
     }
 
     public function lockAiS(sec: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("aiLocked", sec * this.cd.baseFps, false);
+        this.cd.setF("aiLocked", sec * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

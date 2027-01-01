@@ -116,8 +116,7 @@ class GroundSaw extends en.Active {
             if ((diff < 0.0 ? -diff : diff) < (d : Float)) {
                 levelMap3 = this.getLevelMap();
                 var nextRight: Int = this.right + 1;
-                var cy3: Int = this.cy;
-                noColl2 = !(levelMap3.hasColl(nextRight, cy3));
+                noColl2 = !(levelMap3.hasColl(nextRight, this.cy));
             } else {
                 noColl2 = false;
             }

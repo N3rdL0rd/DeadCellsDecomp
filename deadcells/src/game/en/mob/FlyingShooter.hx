@@ -137,8 +137,7 @@ class FlyingShooter extends en.Mob {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         if (a.source != null && Std.is(a.source, en.Hero)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("autoChange");
+            this.cd.unset("autoChange");
             super.setAffectS(8, cast(this.infos.props.duration, Float));
         }
     }

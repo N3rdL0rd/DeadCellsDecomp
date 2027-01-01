@@ -52,8 +52,7 @@ class Blacksmith extends en.inter.Npc {
             return;
         }
         if (this.progress == 0) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("talked", 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("talked", 99999.0 * this.cd.baseFps, false);
             new MeetBlacksmith(this);
         } else {
             this.openUI();

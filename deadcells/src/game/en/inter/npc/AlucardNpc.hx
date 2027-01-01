@@ -89,10 +89,8 @@ class AlucardNpc extends en.inter.Npc {
                     if (!loop.destroyed && loop.stack.length > 0) {
                         loop.stack[loop.stack.length - 1].speed = 0.3;
                     }
-                    var spr2: HSprite = this.spr;
-                    spr2.x += 720.0;
-                    var spr3: HSprite = this.spr;
-                    spr3.y -= 480.0;
+                    this.spr.x += 720.0;
+                    this.spr.y -= 480.0;
                 }
             }
             if (this.progress == 2 && this._level.map.id == "PrisonStart") {

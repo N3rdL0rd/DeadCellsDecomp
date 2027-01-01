@@ -143,8 +143,7 @@ class Jump extends tool.HeroMainSkill {
         }
         if (Main.ME.options.holdToJump) {
             this.blackboard.isHoldJumpLock = true;
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("holdJumpLock", this.holdNormalJumpLock * this.cd.baseFps, false);
+            this.cd.setF("holdJumpLock", this.holdNormalJumpLock * this.cd.baseFps, false);
         }
     }
 

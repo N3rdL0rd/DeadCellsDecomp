@@ -161,20 +161,17 @@ class TeleJump extends tool.skill.OldMobSkill {
             var flag: Bool;
             if (!dh.all[i].out) {
                 var item2: h2d.col.IPoint = untyped dh.all[i].item;
-                var owner3: Entity = me.owner;
-                var levelMap: LevelMap = owner3.getLevelMap();
+                var levelMap: LevelMap = me.owner.getLevelMap();
                 var noColl: Bool;
                 if (!(levelMap.hasColl(item2.x, item2.y - 1))) {
-                    var owner2: Entity = me.owner;
-                    var levelMap2: LevelMap = owner2.getLevelMap();
+                    var levelMap2: LevelMap = me.owner.getLevelMap();
                     noColl = !(levelMap2.hasColl(item2.x, item2.y));
                 } else {
                     noColl = false;
                 }
                 var hasColl: Bool;
                 if (noColl) {
-                    var owner4: Entity = me.owner;
-                    var levelMap3: LevelMap = owner4.getLevelMap();
+                    var levelMap3: LevelMap = me.owner.getLevelMap();
                     hasColl = levelMap3.hasColl(item2.x, item2.y + 1);
                 } else {
                     hasColl = false;
@@ -214,8 +211,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         for (i4 in 0...dh.elementsCount) {
             if (!dh.all[i4].out) {
                 var item5: h2d.col.IPoint = untyped dh.all[i4].item;
-                var owner5: Entity = me.owner;
-                var levelMap4: LevelMap = owner5.getLevelMap();
+                var levelMap4: LevelMap = me.owner.getLevelMap();
                 var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
                 all3.score += (levelMap4.platformGrid[item5.x + (item5.y + 1) * levelMap4.wid] != me.owner.get_pf() ? 3.0 : 0.0);
             }
@@ -223,8 +219,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         for (i5 in 0...dh.elementsCount) {
             if (!dh.all[i5].out) {
                 var item6: h2d.col.IPoint = untyped dh.all[i5].item;
-                var owner6: Entity = me.owner;
-                var levelMap5: LevelMap = owner6.getLevelMap();
+                var levelMap5: LevelMap = me.owner.getLevelMap();
                 var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
                 all4.score += (levelMap5.platformGrid[item6.x + (item6.y + 1) * levelMap5.wid] == (cast me.owner : en.Mob).aTarget.get_pf() ? 10.0 : 0.0);
             }

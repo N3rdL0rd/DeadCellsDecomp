@@ -61,9 +61,8 @@ class MapGenerator {
 
     public function get_levelLeftToRight(): Bool {
         var n: Null<Int> = 0;
-        var ldatFlagsProps: Data.Level_flagsProps = this.ldat.flagsProps;
-        var hasFlag: Bool = n != null ? ldatFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? ldatFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? ldatFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || ldatFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = n != null ? this.ldat.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? this.ldat.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.ldat.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.ldat.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || this.ldat.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         var link: RoomTemplateLink;
         if (hasFlag && this.root.template.links.length <= 1) {
             link = this.root.template.links[0];
@@ -125,9 +124,8 @@ class MapGenerator {
             var gameplayFlag: Null<Int> = null;
             var metaFlag: Null<Int> = null;
             var visualFlag: Null<Int> = null;
-            var ldatFlagsProps: Data.Level_flagsProps = this.ldat.flagsProps;
-            var hasFlag: Bool = n2 != null ? ldatFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : lootFlag != null ? ldatFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? ldatFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
-                || ldatFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
+            var hasFlag: Bool = n2 != null ? this.ldat.flagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : lootFlag != null ? this.ldat.flagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? this.ldat.flagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? this.ldat.flagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
+                || this.ldat.flagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
             if (!hasFlag && this.ldat.group != Data.Level_group.Challenge) {
                 score -= size;
             }
@@ -351,22 +349,19 @@ class MapGenerator {
         Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
         for (vtpl in validTemplates) {
             var n: Null<Int> = 0;
-            var ldatFlagsProps: Data.Level_flagsProps = this.ldat.flagsProps;
-            var hasFlag: Bool = n != null ? ldatFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? ldatFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? ldatFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                || ldatFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+            var hasFlag: Bool = n != null ? this.ldat.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? this.ldat.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.ldat.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.ldat.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || this.ldat.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             if (!hasFlag && this.ldat.group != Data.Level_group.Challenge && this.placedRooms.length > 5) {
                 var xMin: Int;
                 xMin = this.xMin;
-                var vtplCx: Int = vtpl.cx;
-                var vxMin: Int = (xMin < vtplCx ? xMin : vtplCx);
+                var vxMin: Int = (xMin < vtpl.cx ? xMin : vtpl.cx);
                 var xMax: Int;
                 xMax = this.xMax;
                 var n2: Int = vtpl.cx + vtpl.tpl.wid;
                 var vxMax: Int = (n2 < xMax ? xMax : n2);
                 var yMin: Int;
                 yMin = this.yMin;
-                var vtplCy: Int = vtpl.cy;
-                var vyMin: Int = (yMin < vtplCy ? yMin : vtplCy);
+                var vyMin: Int = (yMin < vtpl.cy ? yMin : vtpl.cy);
                 var yMax: Int;
                 yMax = this.yMax;
                 var n3: Int = vtpl.cy + vtpl.tpl.hei;
@@ -579,11 +574,10 @@ class MapGenerator {
         var nNotUps: Int = 0;
         var nNotDowns: Int = 0;
         for (r in node.children) {
-            var rParentLinkConstraint: LinkConstraint = r.parentLinkConstraint;
-            if (rParentLinkConstraint == null) {
+            if (r.parentLinkConstraint == null) {
                 continue;
             }
-            switch (rParentLinkConstraint) {
+            switch (r.parentLinkConstraint) {
                 case All:
                 case NeverDown:
                     nNotDowns++;

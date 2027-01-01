@@ -57,8 +57,7 @@ class Gem extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.has("moneyShine") && !this._level.game.hasCinematic()) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setS("moneyShine", (0.7 + Math.random() * 0.5), false);
+            this.cd.setS("moneyShine", (0.7 + Math.random() * 0.5), false);
             this._level.fx.moneyShine(this.getFootX(), this.getCenterY());
         }
     }
@@ -85,8 +84,7 @@ class Gem extends en.Loot {
         super.pickUpFeedBack();
         this._level.fx.pickUpMoney(this.getFootX(), this.getCenterY());
         if (isHero && !this._level.cd.has("pickMonySound")) {
-            var cd2: Cooldown = this._level.cd;
-            cd2.setF("pickMonySound", 0.05 * this._level.cd.baseFps, true, null);
+            this._level.cd.setF("pickMonySound", 0.05 * this._level.cd.baseFps, true, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.inter.gold_1, null, null, null);
         }
     }

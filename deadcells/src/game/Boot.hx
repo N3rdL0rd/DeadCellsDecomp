@@ -248,17 +248,16 @@ class Boot extends hxd.App {
     }
 
     public function slowMoTweenie(durationStart: Float, durationSlow: Float, durationEnd: Float, spd: Float, easeStart: TType, easeEnd: TType): Void {
-        var self = this;
         var slowEndFct: (Void -> Void) = (durationEnd > 0.0) ? function() {
-            self.tSlowStop = self.tw.createS(self.speed, 1.0, ((easeEnd == null ? TType.TEase : easeEnd)), durationEnd);
+            this.tSlowStop = this.tw.createS(this.speed, 1.0, ((easeEnd == null ? TType.TEase : easeEnd)), durationEnd);
         } : function() {
-            self.speed = 1.0;
+            this.speed = 1.0;
         };
         var startEndFct: (Void -> Void) = (durationSlow > 0.0) ? function() {
-            self.delayer.addS(null, slowEndFct, durationSlow);
+            this.delayer.addS(null, slowEndFct, durationSlow);
         } : slowEndFct;
         if (durationStart > 0.0) {
-            this.tSlowStop = this.tw.createS(self.speed, spd, ((easeStart == null ? TType.TEase : easeStart)), durationStart);
+            this.tSlowStop = this.tw.createS(this.speed, spd, ((easeStart == null ? TType.TEase : easeStart)), durationStart);
             this.tSlowStop.onEnd = startEndFct;
         } else {
             this.speed = spd;

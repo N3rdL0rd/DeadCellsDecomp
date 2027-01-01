@@ -263,8 +263,7 @@ class MobStatue extends Entity {
             this.tw.createMs(this.sprAlpha, 0.0, 200.0);
             @:step {
                 this.isReleased = true;
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("destroy", 0.2 * this.cd.baseFps, false);
+                this.cd.setF("destroy", 0.2 * this.cd.baseFps, false);
                 var attachMob: en.Mob = this._level.attachMob(this.lMob);
                 attachMob.dir = this.dir;
                 attachMob.hidden = false;

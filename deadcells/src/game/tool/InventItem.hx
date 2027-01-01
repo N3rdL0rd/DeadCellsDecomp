@@ -238,8 +238,7 @@ class InventItem implements hxbit.Serializable {
         if (newItemKind != null) {
             ni = tool.InventItem.fromItem(newItemKind, null);
             k = ni.kind;
-            var niKind: tool.InventItemKind = ni.kind;
-            switch (niKind) {
+            switch (ni.kind) {
                 case Weapon(dataKind2):
                     dataKind = dataKind2;
                 case Active(dataKind2):
@@ -268,8 +267,7 @@ class InventItem implements hxbit.Serializable {
                     dataKind = dataKind2;
             }
         } else {
-            var kind2: tool.InventItemKind = this.kind;
-            switch (kind2) {
+            switch (this.kind) {
                 case Weapon(dataKind2):
                     dataKind = dataKind2;
                 case Active(dataKind2):
@@ -307,8 +305,7 @@ class InventItem implements hxbit.Serializable {
         var ammo: Int = this.ammo;
         var flag: Bool;
         if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)) {
-            var iKind: tool.InventItemKind = i.kind;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(id):
                     kindId2 = id;
                 case Active(id):
@@ -345,8 +342,7 @@ class InventItem implements hxbit.Serializable {
         if (flag) {
             if (i._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var iKind2: tool.InventItemKind = i.kind;
-                switch (iKind2) {
+                switch (i.kind) {
                     case Weapon(var68):
                         text = var68;
                         kindId2 = var68;
@@ -412,8 +408,7 @@ class InventItem implements hxbit.Serializable {
                 if (this.hasAffix("Legendary")) {
                     if (this._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind3: tool.InventItemKind = this.kind;
-                        switch (kind3) {
+                        switch (this.kind) {
                             case Weapon(id):
                                 text = id;
                             case Active(id):
@@ -457,8 +452,7 @@ class InventItem implements hxbit.Serializable {
                 if (flag4) {
                     if (i._itemData == null) {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var iKind3: tool.InventItemKind = i.kind;
-                        switch (iKind3) {
+                        switch (i.kind) {
                             case Weapon(id):
                                 text = id;
                             case Active(id):
@@ -1250,9 +1244,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             str2 = "";
         }
         var str3: String = str + str2;
-        var kind6: tool.InventItemKind = this.kind;
         var kindId2: String;
-        switch (kind6) {
+        switch (this.kind) {
             case Weapon(id):
                 kindId2 = id;
             case Active(id):
@@ -1303,13 +1296,11 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             text = "";
         }
         var str6: String = str5 + text;
-        var kind9: tool.InventItemKind = this.kind;
         var str7: String;
         var prettifyPrice: Int;
-        switch (kind9) {
+        switch (this.kind) {
             case PreciousLoot(k):
-                var kind4: tool.InventItemKind = this.kind;
-                switch (kind4) {
+                switch (this.kind) {
                     case PreciousLoot(_):
                         prettifyPrice = Const.prettifyPrice(cast(this.getItemData().props.power, Float));
                     default:
@@ -2852,9 +2843,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
     public function getHtmlName(mainTier: String, neutral: Bool = false): String {
         if (this.hasAffix("Legendary")) {
             var langT: GetText = Lang.t;
-            var kind2: tool.InventItemKind = this.kind;
             var rtResult229: String;
-            switch (kind2) {
+            switch (this.kind) {
                 case Weapon(_):
                     var rtName = this.getOnlyName(neutral);
                     var rtSuffix: String;
@@ -2970,9 +2960,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         if (this.hasAffix("Colorless")) {
             var langT2: GetText = Lang.t;
-            var kind3: tool.InventItemKind = this.kind;
             var rtResult5116: String;
-            switch (kind3) {
+            switch (this.kind) {
                 case Weapon(_):
                     var rtName = this.getOnlyName(neutral);
                     var rtSuffix: String;
@@ -3090,10 +3079,9 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (mainTier == null) {
             if (this._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind4: tool.InventItemKind = this.kind;
                 var rtItemKind: String;
                 var str2: String;
-                switch (kind4) {
+                switch (this.kind) {
                     case Weapon(var301):
                         str2 = var301;
                         rtItemKind = var301;
@@ -3144,9 +3132,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         if (mainTier == "Brutality") {
             var langT3: GetText = Lang.t;
-            var kind6: tool.InventItemKind = this.kind;
             var rtResult13380: String;
-            switch (kind6) {
+            switch (this.kind) {
                 case Weapon(_):
                     var rtName = this.getOnlyName(neutral);
                     var rtSuffix: String;
@@ -3262,9 +3249,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         if (mainTier == "Tactic") {
             var langT4: GetText = Lang.t;
-            var kind7: tool.InventItemKind = this.kind;
             var rtResult18293: String;
-            switch (kind7) {
+            switch (this.kind) {
                 case Weapon(_):
                     var rtName = this.getOnlyName(neutral);
                     var rtSuffix: String;
@@ -3380,9 +3366,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         if (mainTier == "Survival") {
             var langT5: GetText = Lang.t;
-            var kind8: tool.InventItemKind = this.kind;
             var rtResult23208: String;
-            switch (kind8) {
+            switch (this.kind) {
                 case Weapon(_):
                     var rtName = this.getOnlyName(neutral);
                     var rtSuffix: String;
@@ -3496,8 +3481,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             }
             return langT5.untranslated("{" + rtResult23208 + "@SU}");
         }
-        var kind9: tool.InventItemKind = this.kind;
-        switch (kind9) {
+        switch (this.kind) {
             case Weapon(_):
                 var rtName = this.getOnlyName(neutral);
                 var rtSuffix: String;
@@ -4234,8 +4218,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (overridedMoneyValue != null) {
             overridedMoneyValue = this.overridedMoneyValue;
         } else {
-            var kind2: tool.InventItemKind = this.kind;
-            switch (kind2) {
+            switch (this.kind) {
                 case Weapon(_):
                     if (this.isSmallHealing()) {
                         overridedMoneyValue = Std.int(cast 2000);
@@ -4394,8 +4377,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (overridedMoneyValue != null) {
             overridedMoneyValue = this.overridedMoneyValue;
         } else {
-            var kind2: tool.InventItemKind = this.kind;
-            switch (kind2) {
+            switch (this.kind) {
                 case Weapon(_):
                     if (this.isSmallHealing()) {
                         overridedMoneyValue = Std.int(cast 2000);
@@ -4548,9 +4530,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var kindId2: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = this.kind;
             var str: String;
-            switch (kind2) {
+            switch (this.kind) {
                 case Weapon(var30):
                     kindId2 = var30;
                     str = var30;
@@ -4598,8 +4579,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (tier12 != k) {
             if (this._itemData == null) {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind3: tool.InventItemKind = this.kind;
-                switch (kind3) {
+                switch (this.kind) {
                     case Weapon(var52):
                         kindId2 = var52;
                         str2 = var52;
@@ -4652,8 +4632,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         if (this._itemData == null) {
             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind4: tool.InventItemKind = this.kind;
-            switch (kind4) {
+            switch (this.kind) {
                 case Weapon(var76):
                     kindId2 = var76;
                     str2 = var76;
@@ -4701,8 +4680,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (tier13 != k) {
             if (this._itemData == null) {
                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind5: tool.InventItemKind = this.kind;
-                switch (kind5) {
+                switch (this.kind) {
                     case Weapon(var100):
                         kindId2 = var100;
                         str3 = var100;
@@ -4754,8 +4732,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (flag2) {
             if (this._itemData == null) {
                 var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind6: tool.InventItemKind = this.kind;
-                switch (kind6) {
+                switch (this.kind) {
                     case Weapon(var123):
                         kindId2 = var123;
                         str3 = var123;
@@ -4801,8 +4778,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             if (this._itemData.tier1Id != null) {
                 if (this._itemData == null) {
                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind7: tool.InventItemKind = this.kind;
-                    switch (kind7) {
+                    switch (this.kind) {
                         case Weapon(var146):
                             kindId2 = var146;
                             str3 = var146;
@@ -4858,8 +4834,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         if (this._itemData == null) {
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind8: tool.InventItemKind = this.kind;
-            switch (kind8) {
+            switch (this.kind) {
                 case Weapon(var172):
                     kindId2 = var172;
                     str3 = var172;
@@ -4907,8 +4882,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (tier14 == k) {
             if (this._itemData == null) {
                 var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind9: tool.InventItemKind = this.kind;
-                switch (kind9) {
+                switch (this.kind) {
                     case Weapon(id):
                         str4 = id;
                     case Active(id):
@@ -4942,8 +4916,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         } else {
             if (this._itemData == null) {
                 var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind10: tool.InventItemKind = this.kind;
-                switch (kind10) {
+                switch (this.kind) {
                     case Weapon(id):
                         kindId2 = id;
                     case Active(id):
@@ -5041,8 +5014,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var str: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = this.kind;
-            switch (kind2) {
+            switch (this.kind) {
                 case Weapon(var8):
                     kindId2 = var8;
                     str = var8;
@@ -5089,8 +5061,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         if (group == 7) {
             if (i._itemData == null) {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var iKind2: tool.InventItemKind = i.kind;
-                switch (iKind2) {
+                switch (i.kind) {
                     case Weapon(var39):
                         kindId2 = var39;
                         str = var39;
@@ -5138,8 +5109,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         var flag2: Bool;
         if (flag) {
-            var kind3: tool.InventItemKind = this.kind;
-            switch (kind3) {
+            switch (this.kind) {
                 case Weapon(var60):
                     kindId2 = var60;
                     str = var60;

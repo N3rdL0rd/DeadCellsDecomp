@@ -158,8 +158,7 @@ class TailorDaughter extends en.inter.Npc {
             var y: Float = this.getCenterY() - 120.0;
             viewport3.tw.createMs(viewport3.realX, xPx, 500.0);
             viewport3.tw.createMs(viewport3.realY, y, 500.0);
-            var cd2: Cooldown = viewport3.cd;
-            cd2.setF("linearMovement", 0.5 * viewport3.cd.baseFps, true, null);
+            viewport3.cd.setF("linearMovement", 0.5 * viewport3.cd.baseFps, true, null);
             viewport3.goTo(xPx, y, true);
             this.delayer.addS(null, function(): Void { new HeadSelector(); }, 0.25);
         }

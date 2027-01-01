@@ -48,8 +48,7 @@ class WorkshopManager {
                 Sys.exit(1);
             }
             Sys.print("\r");
-            var resultsReturned: Int = q.resultsReturned;
-            if (resultsReturned > 0) {
+            if (q.resultsReturned > 0) {
                 Sys.println("Your workshop items:");
                 var resultsReturned2: Int = q.resultsReturned;
                 for (i in 0...resultsReturned2) {
@@ -73,8 +72,7 @@ class WorkshopManager {
             Sys.println("Error!");
             Sys.exit(1);
         }
-        var resultsReturned: Int = q.resultsReturned;
-        if (resultsReturned != 1) {
+        if (q.resultsReturned != 1) {
             Sys.println("Not found");
             this.listItems();
         } else {

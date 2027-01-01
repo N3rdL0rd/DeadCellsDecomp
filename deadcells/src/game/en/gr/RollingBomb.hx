@@ -37,8 +37,7 @@ class RollingBomb extends en.Grenade {
         this.bounceY = 0.75;
         this.triggerOnTouchOpponent = true;
         this.announced = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("explode", triggerDelay * this.cd.baseFps, false);
+        this.cd.setF("explode", triggerDelay * this.cd.baseFps, false);
         this.offTailY = 12;
         this.announcedTime = Const.value0("MobAttackAnnounce");
     }

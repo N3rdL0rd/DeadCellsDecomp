@@ -292,8 +292,7 @@ class StiltVillage extends BiomeDisp {
         for (m in r.getMarkersOfType("CustomDeco")) {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
-            var mCustomId: String = m.customId;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "wallTrSmall5", "wallTrSmallLeft5":
                     super.addTile(this.groupBackWalls, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
                 default:

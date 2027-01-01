@@ -32,11 +32,9 @@ class Wrapper extends h2d.Layers {
             this.absY = this.y;
         } else {
             var value: Float = this.x * this.parent.matA + this.y * this.parent.matC;
-            var parentAbsX: Float = this.parent.absX;
-            this.absX = value + parentAbsX;
+            this.absX = value + this.parent.absX;
             var value2: Float = this.x * this.parent.matB + this.y * this.parent.matD;
-            var parentAbsY: Float = this.parent.absY;
-            this.absY = value2 + parentAbsY;
+            this.absY = value2 + this.parent.absY;
         }
     }
 }

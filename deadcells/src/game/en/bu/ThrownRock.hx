@@ -24,8 +24,7 @@ class ThrownRock extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        var lAudio: LevelAudio = this._level.lAudio;
-        lAudio.playEventAt(hxd.Res.sfx.env.rock_impact1, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.rock_impact1, this.spr != null ? this.spr.x : this.getFootX(), this.spr != null ? this.spr.y : this.getFootY(), null, null, null);
     }
 
     public override function init(): Void {
@@ -54,11 +53,9 @@ class ThrownRock extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
+        this.spr.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
         this.rot += 0.45 * this.rotDir * super.get_tmod();
-        var spr3: HSprite = this.spr;
-        spr3.rotation = this.rot;
+        this.spr.rotation = this.rot;
     }
 
     public override function fixedUpdate(): Void {

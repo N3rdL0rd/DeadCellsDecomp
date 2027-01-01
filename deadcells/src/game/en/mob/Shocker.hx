@@ -137,8 +137,7 @@ class Shocker extends en.Mob {
             FlashLight.create(this._level, this.getFootX() + Math.random() * 20.0 * (Std.random(2) * 2 - 1), this.getCenterY() + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 11742535, 24.0 * (8.0 + Math.random() * 3.0), 1.0 + Math.random(), 0.1 + Math.random() * 0.19999999999999998, null);
         }
         if (!this.cd.has("shocking") && !super.hasSkillCharging() && this.cd.has("glowChanged")) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("glowChanged");
+            this.cd.unset("glowChanged");
             super.setGlowColor(cast(this.infos.glowInnerColor, Int), null, null, null);
         }
     }

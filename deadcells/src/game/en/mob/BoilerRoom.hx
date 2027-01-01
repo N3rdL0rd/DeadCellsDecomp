@@ -164,9 +164,8 @@ class BoilerRoom extends en.Mob {
         var hasColl: Bool;
         if (levelMap.hasColl(cx2, belowCy)) {
             var levelMap: LevelMap = this._level.map;
-            var cx3: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
-            hasColl = levelMap.hasColl(cx3, aboveCy);
+            hasColl = levelMap.hasColl(this.cx, aboveCy);
         } else {
             hasColl = false;
         }
@@ -185,8 +184,7 @@ class BoilerRoom extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
         var hSprite: HSprite = lib.h_get("fxEyeGlow", 0, 0.5, 0.5);
         this.eye = hSprite;
-        var eye2: HSprite = this.eye;
-        eye2.rotation = 1.57;
+        this.eye.rotation = 1.57;
         this.eye.blendMode = h2d.BlendMode.Add;
         this.eyeGlowShader = new GlowKey(null);
         (cast this.eye.addShader(this.eyeGlowShader) : GlowKey);
@@ -529,8 +527,7 @@ class BoilerRoom extends en.Mob {
                 var levelMap: LevelMap = this.getLevelMap();
                 var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null);
                 var extraY = (ceilY+1)*24; var targetSprPosY: Float = this.get_targetSprPosY();
-                var this2: en.mob.BoilerRoom = this;
-                this2.bodyHitPositionY = Math.max(extraY, targetSprPosY - cast(inf.props.height,Float)*24.0);
+                this.bodyHitPositionY = Math.max(extraY, targetSprPosY - cast(inf.props.height,Float)*24.0);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
@@ -1041,9 +1038,8 @@ class BoilerRoom extends en.Mob {
                 var levelMap: LevelMap = this.getLevelMap();
                 var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
                 var targetSprPosY: Float = this.get_targetSprPosY();
-                var this3: en.mob.BoilerRoom = this;
                 var heightPx: Float = cast(inf.props.height, Float) * 24.0;
-                this3.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + heightPx);
+                this.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + heightPx);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
@@ -1287,9 +1283,7 @@ class BoilerRoom extends en.Mob {
                         cellToRoom = -1;
                     } else {
                         var levelMap4: LevelMap = e.getLevelMap();
-                        var eCx: Int = e.cx;
-                        var eCy: Int = e.cy;
-                        var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
+                        var cellToRoom2: Int = (e.cx >= 0 && e.cx < levelMap4.wid && e.cy >= 0 && e.cy < levelMap4.hei ? levelMap4.cellToRoom[e.cx + e.cy * levelMap4.wid] : -1);
                         cellToRoom = cellToRoom2;
                     }
                     flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());

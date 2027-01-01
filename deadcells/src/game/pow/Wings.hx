@@ -496,14 +496,12 @@ class Wings extends Power {
         this.owner.ignoreGround = null;
         this.owner.fallStartY = this.owner.getFootY();
         this.owner._level.fx.dotsExplosion(this.owner.getFootX(), this.owner.getCenterY(), 96.0, 16711680);
-        var lAudio = this.owner._level.lAudio;
-        lAudio.playEvent(hxd.Res.sfx.active.active_feather_end, null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_end, null, null, null);
     }
 
     public function onOwnerJump(isDoubleJump: Bool): Void {
         if (isDoubleJump) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("wingsJump", 0.6 * this.cd.baseFps, false);
+            this.cd.setF("wingsJump", 0.6 * this.cd.baseFps, false);
         }
         var owner: Entity = this.owner;
         owner.setAffectS(61, this.cd.getF("duration") / this.cd.baseFps);
@@ -525,8 +523,7 @@ class Wings extends Power {
 
     public function onOwnerLand(height: Float): Void {
         this.owner.removeAllAffects(61);
-        var lAudio = pr.Game.ME.curLevel.lAudio;
-        lAudio.playEventOn(hxd.Res.sfx.weapon.weapon_electricwhip_release1, this.owner, 0.75, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.weapon.weapon_electricwhip_release1, this.owner, 0.75, null, null);
     }
 
     public function shootGround(): Void {

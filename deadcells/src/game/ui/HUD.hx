@@ -360,15 +360,10 @@ class HUD extends Process {
         if (this.game.data != null && this.game.user.userStats.speedrunData != null) {
             for (time in this.game.data.gameTimePerLevel) {
                 var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
-                var byId2: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
-                var lvl: Data.Level = byId2.get(time.id);
+                var lvl: Data.Level = dataLevel.byId.get(time.id);
                 if (lvl.group == Data.Level_group.MainLevels) {
-                    var gameUser: User = this.game.user;
-                    var userStats2: UserStats = gameUser.userStats;
-                    var anchoredDeltaT: Null<Float> = userStats2.speedrunData.getAnchoredLevelDelta(time.id);
-                    var gameUser2: User = this.game.user;
-                    var userStats3: UserStats = gameUser2.userStats;
-                    var levelTDelta: Null<Float> = userStats3.speedrunData.getLevelDelta(time.id);
+                    var anchoredDeltaT: Null<Float> = this.game.user.userStats.speedrunData.getAnchoredLevelDelta(time.id);
+                    var levelTDelta: Null<Float> = this.game.user.userStats.speedrunData.getLevelDelta(time.id);
                     var parentFlow: h2d.Flow = new h2d.Flow(this.speedrunTimer);
                     parentFlow.set_isVertical(false);
                     parentFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
@@ -376,8 +371,7 @@ class HUD extends Process {
                     var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var ctlKey4736 = "shp_levelParentFlowWidth";
                     var dataGui: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                    var byId3: haxe.ds.StringMap<Dynamic> = dataGui.byId;
-                    var get2: Dynamic = byId3.get(ctlKey4736);
+                    var get2: Dynamic = dataGui.byId.get(ctlKey4736);
                     var v02: Null<Float> = (cast get2 : Data.Gui).v0;
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey4736;
@@ -387,8 +381,7 @@ class HUD extends Process {
                     {
                         var ctlKey5606 = "shp_levelParentFlowVPad";
                         var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                        var byId4: haxe.ds.StringMap<Dynamic> = dataGui2.byId;
-                        var get3: Dynamic = byId4.get(ctlKey5606);
+                        var get3: Dynamic = dataGui2.byId.get(ctlKey5606);
                         var v03: Null<Float> = (cast get3 : Data.Gui).v0;
                         if (v03 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey5606;
@@ -407,8 +400,7 @@ class HUD extends Process {
                     {
                         var ctlKey7074 = "shp_levelNameWidth";
                         var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                        var byId5: haxe.ds.StringMap<Dynamic> = dataGui3.byId;
-                        var get4: Dynamic = byId5.get(ctlKey7074);
+                        var get4: Dynamic = dataGui3.byId.get(ctlKey7074);
                         var v05: Null<Float> = (cast get4 : Data.Gui).v0;
                         if (v05 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey7074;
@@ -417,8 +409,7 @@ class HUD extends Process {
                         textF1.set_minWidth(maxWidth2);
                         var ctlKey7962 = "shp_levelNameTextSize";
                         var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                        var byId6: haxe.ds.StringMap<Dynamic> = dataGui4.byId;
-                        var get5: Dynamic = byId6.get(ctlKey7962);
+                        var get5: Dynamic = dataGui4.byId.get(ctlKey7962);
                         var v04: Null<Float> = (cast get5 : Data.Gui).v0;
                         if (v04 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey7962;
@@ -436,8 +427,7 @@ class HUD extends Process {
                         var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                         var ctlKey9506 = "shp_levelDeltaTWidth";
                         var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                        var byId7: haxe.ds.StringMap<Dynamic> = dataGui5.byId;
-                        var get6: Dynamic = byId7.get(ctlKey9506);
+                        var get6: Dynamic = dataGui5.byId.get(ctlKey9506);
                         var v06: Null<Float> = (cast get6 : Data.Gui).v0;
                         if (v06 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey9506;
@@ -447,8 +437,7 @@ class HUD extends Process {
                         textDelta.set_minWidth(maxWidth3);
                         var ctlKey10438 = "shp_levelDeltaTTextSize";
                         var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                        var byId8: haxe.ds.StringMap<Dynamic> = dataGui6.byId;
-                        var get7: Dynamic = byId8.get(ctlKey10438);
+                        var get7: Dynamic = dataGui6.byId.get(ctlKey10438);
                         var v07: Null<Float> = (cast get7 : Data.Gui).v0;
                         if (v07 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey10438;
@@ -478,8 +467,7 @@ class HUD extends Process {
                     var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var ctlKey12681 = "shp_levelTimeWidth";
                     var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                    var byId9: haxe.ds.StringMap<Dynamic> = dataGui7.byId;
-                    var get8: Dynamic = byId9.get(ctlKey12681);
+                    var get8: Dynamic = dataGui7.byId.get(ctlKey12681);
                     var v08: Null<Float> = (cast get8 : Data.Gui).v0;
                     if (v08 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey12681;
@@ -488,8 +476,7 @@ class HUD extends Process {
                     textF2.set_minWidth(maxWidth4);
                     var ctlKey13569 = "shp_levelTimeTextSize";
                     var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
-                    var byId10: haxe.ds.StringMap<Dynamic> = dataGui8.byId;
-                    var get9: Dynamic = byId10.get(ctlKey13569);
+                    var get9: Dynamic = dataGui8.byId.get(ctlKey13569);
                     var v09: Null<Float> = (cast get9 : Data.Gui).v0;
                     if (v09 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey13569;
@@ -855,9 +842,8 @@ class HUD extends Process {
 
     public function updateSkillBgs(): Void {
         for (i in this.game.hero.inventory.items) {
-            var iKind: tool.InventItemKind = i.kind;
             var k: String;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(k2):
                     k = k2;
                     if (i.posID >= 0 && i.posID < this.skillWeapons.length) {

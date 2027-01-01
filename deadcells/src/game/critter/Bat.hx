@@ -143,8 +143,7 @@ class Bat extends Critter {
         super.fixedUpdate();
         if (this.fleeing) {
             if (!this.cd.has("emitFlee") && !this.cd.has("emitFleeLock")) {
-                var cd2: Cooldown = this.cd;
-                cd2.setF("emitFleeLock", 99999.0 * this.cd.baseFps, true, null);
+                this.cd.setF("emitFleeLock", 99999.0 * this.cd.baseFps, true, null);
                 for (e in this.level.critters) {
                     var flag: Bool;
                     if (Std.is(e, Bat) && e != this) {
@@ -201,9 +200,8 @@ class Bat extends Critter {
         } else {
             if (!this.cd.has("proxCheck")) {
                 var d2: Int = 49;
-                var cd3: Cooldown = this.cd;
                 var owner: Cooldown = this.cd;
-                cd3.setF("proxCheck", (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
+                this.cd.setF("proxCheck", (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
                     var cellX: Float = this.cx + this.xr;
                     var value10: Float = this.cy + this.yr - this.radius / 24.0;
@@ -217,8 +215,7 @@ class Bat extends Critter {
             }
         }
         if (this.sndSpace != null) {
-            var sndSpacePosition: h3d.Vector = this.sndSpace.position;
-            sndSpacePosition.set((this.cx + this.xr) * 24.0 / 24.0, ((this.cy + this.yr) * 24.0 - this.radius) / 24.0, 8.0);
+            this.sndSpace.position.set((this.cx + this.xr) * 24.0 / 24.0, ((this.cy + this.yr) * 24.0 - this.radius) / 24.0, 8.0);
         }
     }
 }

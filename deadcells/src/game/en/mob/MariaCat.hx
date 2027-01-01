@@ -99,8 +99,7 @@ class MariaCat extends en.Mob {
     }
 
     public override function onBeginLongPress(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("wtfACat", 3.0 * this.cd.baseFps, false);
+        this.cd.setF("wtfACat", 3.0 * this.cd.baseFps, false);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
@@ -124,8 +123,7 @@ class MariaCat extends en.Mob {
         this.teleJump.dynOnChargeStart = function(): Void { this.teleJump.defaultOnChargeStart(); };
         this.teleJump.onJumpEndCallback = function() {
         this.spr.get_anim().stopWithStateAnims();
-        var arg0Spr: HSprite = this.spr;
-        arg0Spr.rotation = 0.0;
+        this.spr.rotation = 0.0;
     };
         this.maxJumpDistance = cast(this.teleJump.infos.props.distance, Float);
     }

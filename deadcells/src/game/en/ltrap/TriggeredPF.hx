@@ -198,8 +198,7 @@ class TriggeredPF extends en.LevelTrap {
             var la: level.LevelAudio = this._level.lAudio;
             la.playEventAt(hxd.Res.sfx.hero.step_trap, this.getFootX(), this.getCenterY(), 0.3, null, null);
         } else {
-            var la2: level.LevelAudio = this._level.lAudio;
-            la2.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, this.getFootX(), this.getCenterY(), 0.7, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, this.getFootX(), this.getCenterY(), 0.7, null, null);
         }
     }
 

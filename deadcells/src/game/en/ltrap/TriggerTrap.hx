@@ -145,8 +145,7 @@ class TriggerTrap extends en.LevelTrap {
 
     public function trigger(): Void {
         this.triggered = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("triggerCD", Const.value0("MobAttackAnnounce") * this.cd.baseFps, false);
+        this.cd.setF("triggerCD", Const.value0("MobAttackAnnounce") * this.cd.baseFps, false);
         this._level.fx.triggerTrapSparks(this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius);
         this._level.fx.attackAnnounceFree(this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.env.trap_log, null, null, null);
@@ -190,9 +189,8 @@ class TriggerTrap extends en.LevelTrap {
 
     public override function dispose(): Void {
         super.dispose();
-        var ball: HSprite = this.ball;
-        if (ball != null && ball.parent != null) {
-            ball.parent.removeChild(ball);
+        if (this.ball != null && this.ball.parent != null) {
+            this.ball.parent.removeChild(this.ball);
         }
         for (e in this.chains) {
             if (e != null && e.parent != null) {
@@ -264,8 +262,7 @@ class TriggerTrap extends en.LevelTrap {
                 }
             }
             if (anyHit) {
-                var rtPaired7654Obj = this._level.lAudio;
-                rtPaired7654Obj.playEventAt(hxd.Res.sfx.env.trap_log_hit, this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_log_hit, this.getFootX() + Math.cos(this.ang) * this.radius, this.getCenterY() + Math.sin(this.ang) * this.radius, null, null, null);
             }
         }
     }

@@ -414,9 +414,8 @@ class LevelDisp extends Process {
         Boot.tryRender();
         this.lmap.initDecoFlags();
         var n: Null<Int> = 0;
-        var infosFlagsProps: Data.Level_flagsProps = this.lmap.infos.flagsProps;
-        var hasFlag: Bool = n != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = n != null ? this.lmap.infos.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? this.lmap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lmap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lmap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || this.lmap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag) {
             Boot.tryRender();
             this.renderRoofs();
@@ -1224,8 +1223,7 @@ class LevelDisp extends Process {
             al.light.shader.intensity = al.intensity + q1 * 0.1 + q2 * 0.06 + 0.16;
         }
         if (this.camFogShader != null) {
-            var camFogShaderCameraPos__: h3d.Vector = this.camFogShader.cameraPos;
-            camFogShaderCameraPos__.set(this.level.viewport.x, this.level.viewport.y);
+            this.camFogShader.cameraPos.set(this.level.viewport.x, this.level.viewport.y);
         }
         this.updateLoreDecos();
     }
@@ -1263,17 +1261,14 @@ class LevelDisp extends Process {
         this.groupBgFilterProps.dispose();
         this.groupFrontWalls.dispose();
         this.groupFrontWallProps.dispose();
-        var tgSmoke: h2d.TileGroup = this.tgSmoke;
-        if (tgSmoke != null && tgSmoke.parent != null) {
-            tgSmoke.parent.removeChild(tgSmoke);
+        if (this.tgSmoke != null && this.tgSmoke.parent != null) {
+            this.tgSmoke.parent.removeChild(this.tgSmoke);
         }
-        var sbAddProps: HSpriteBatch = this.sbAddProps;
-        if (sbAddProps != null && sbAddProps.parent != null) {
-            sbAddProps.parent.removeChild(sbAddProps);
+        if (this.sbAddProps != null && this.sbAddProps.parent != null) {
+            this.sbAddProps.parent.removeChild(this.sbAddProps);
         }
-        var sbLevelPropsFront: HSpriteBatch = this.sbLevelPropsFront;
-        if (sbLevelPropsFront != null && sbLevelPropsFront.parent != null) {
-            sbLevelPropsFront.parent.removeChild(sbLevelPropsFront);
+        if (this.sbLevelPropsFront != null && this.sbLevelPropsFront.parent != null) {
+            this.sbLevelPropsFront.parent.removeChild(this.sbLevelPropsFront);
         }
         for (p in this.parallaxes) {
             if (p != null && p.parent != null) {
@@ -1568,8 +1563,7 @@ class LevelDisp extends Process {
 
     public function addFX(k: String, cx: Int, cy: Int, xr: Float, yr: Float): HSpriteBE {
         var assetsFx: SpriteLib = Assets.fx;
-        var sbAddProps: HSpriteBatch = this.sbAddProps;
-        var be: HSpriteBE = assetsFx.hbe_get(sbAddProps, k, 0, xr, yr);
+        var be: HSpriteBE = assetsFx.hbe_get(this.sbAddProps, k, 0, xr, yr);
         var x: Float = Std.int((cx + xr) * 24.0);
         var y: Int = Std.int((cy + yr) * 24.0);
         be.x = x;
@@ -1699,20 +1693,15 @@ class LevelDisp extends Process {
     public function applyLightConf(l: PointLight, kind: String, radius: Float = -1.0): Void {
         var conf = Data.lightConf.byId.get(kind);
         l.setColor(conf.color);
-        var confIntensity: Dynamic = conf.intensity;
-        var confIntensity2: Float = Const.toFloat(confIntensity);
+        var confIntensity2: Float = Const.toFloat(conf.intensity);
         l.shader.intensity = confIntensity2;
-        var confDecayStart: Dynamic = conf.decayStart;
-        var confDecayStart2: Float = Const.toFloat(confDecayStart);
+        var confDecayStart2: Float = Const.toFloat(conf.decayStart);
         l.shader.decayStart = confDecayStart2;
-        var confDecayPower: Dynamic = conf.decayPower;
-        var confDecayPower2: Float = Const.toFloat(confDecayPower);
+        var confDecayPower2: Float = Const.toFloat(conf.decayPower);
         l.shader.decayPower = confDecayPower2;
-        var confRadius: Dynamic = conf.radius;
-        var confRadius2: Float = Const.toFloat(confRadius);
+        var confRadius2: Float = Const.toFloat(conf.radius);
         l.set_range(confRadius2);
-        var confDepth: Dynamic = conf.depth;
-        var confDepth2: Float = Const.toFloat(confDepth);
+        var confDepth2: Float = Const.toFloat(conf.depth);
         l.depth = confDepth2;
         if (conf.disableWallShadows) {
             l.visibilityGroup = 2;
@@ -1735,18 +1724,15 @@ class LevelDisp extends Process {
             var c: Data.Biome_lightColors = confs[0];
             l.setColor(c.color);
             if (c.intensity != null) {
-                var cIntensity: Dynamic = c.intensity;
-                var cIntensity2: Float = Const.toFloat(cIntensity);
+                var cIntensity2: Float = Const.toFloat(c.intensity);
                 l.shader.intensity = cIntensity2;
             }
             if (c.decayStart != null) {
-                var cDecayStart: Null<Float> = c.decayStart;
-                var cDecayStart2: Float = Const.toFloat(cDecayStart);
+                var cDecayStart2: Float = Const.toFloat(c.decayStart);
                 l.shader.decayStart = cDecayStart2;
             }
             if (c.decayPower != null) {
-                var cDecayPower: Null<Float> = c.decayPower;
-                var cDecayPower2: Float = Const.toFloat(cDecayPower);
+                var cDecayPower2: Float = Const.toFloat(c.decayPower);
                 l.shader.decayPower = cDecayPower2;
             }
             if (c.radius != null) {
@@ -1755,8 +1741,7 @@ class LevelDisp extends Process {
                 l.set_range(cRadius2);
             }
             if (c.depth != null) {
-                var cDepth: Null<Float> = c.depth;
-                var cDepth2: Float = Const.toFloat(cDepth);
+                var cDepth2: Float = Const.toFloat(c.depth);
                 l.depth = cDepth2;
             }
         }

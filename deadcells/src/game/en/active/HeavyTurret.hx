@@ -25,8 +25,7 @@ class HeavyTurret extends en.active.Turret {
         this.radius = 21.6;
         this.set_leftBow(false);
         this.set_rightBow(false);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("shoot", 0.3 * this.cd.baseFps, false);
+        this.cd.setF("shoot", 0.3 * this.cd.baseFps, false);
     }
 
     @:generated public static var __eclids: Array<Int> = [45164, 41031, 30318, 38538];
@@ -68,13 +67,11 @@ class HeavyTurret extends en.active.Turret {
 
     public override function dispose(): Void {
         super.dispose();
-        var bow02: HSprite = this.bow0;
-        if (bow02 != null && bow02.parent != null) {
-            bow02.parent.removeChild(bow02);
+        if (this.bow0 != null && this.bow0.parent != null) {
+            this.bow0.parent.removeChild(this.bow0);
         }
-        var bow12: HSprite = this.bow1;
-        if (bow12 != null && bow12.parent != null) {
-            bow12.parent.removeChild(bow12);
+        if (this.bow1 != null && this.bow1.parent != null) {
+            this.bow1.parent.removeChild(this.bow1);
         }
     }
 
@@ -95,11 +92,9 @@ class HeavyTurret extends en.active.Turret {
 
     public function set_leftBow(v: Bool): Bool {
         if (v) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("leftBow", 2.0 * this.cd.baseFps, false);
+            this.cd.setF("leftBow", 2.0 * this.cd.baseFps, false);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("leftBow");
+            this.cd.unset("leftBow");
         }
         if (this.get_leftBow() && this.get_rightBow()) {
             this.set_rightBow(false);
@@ -113,11 +108,9 @@ class HeavyTurret extends en.active.Turret {
 
     public function set_rightBow(v: Bool): Bool {
         if (v) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("rightBow", 2.0 * this.cd.baseFps, false);
+            this.cd.setF("rightBow", 2.0 * this.cd.baseFps, false);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("rightBow");
+            this.cd.unset("rightBow");
         }
         if (this.get_leftBow() && this.get_rightBow()) {
             this.set_leftBow(false);

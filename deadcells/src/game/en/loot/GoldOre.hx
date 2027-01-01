@@ -58,8 +58,7 @@ class GoldOre extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.has("moneyShine")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
+            this.cd.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
             this._level.fx.moneyShine(this.getFootX(), this.getCenterY());
         }
     }
@@ -93,9 +92,8 @@ class GoldOre extends en.Loot {
         super.pickUpFeedBack();
         this._level.fx.pickUpMoney(this.getFootX(), this.getCenterY());
         if (isHero && !this._level.cd.has("pickMonySound")) {
-            var cd2: Cooldown = this._level.cd;
             var value: Float = 0.05 * this._level.cd.baseFps;
-            cd2.setF("pickMonySound", value, true, null);
+            this._level.cd.setF("pickMonySound", value, true, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.inter.gold_1, null, null, null);
         }
     }

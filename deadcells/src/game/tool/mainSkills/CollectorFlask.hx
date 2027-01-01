@@ -43,8 +43,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
     }
 
     public override function onEnd(): Void {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("chickenHealReq");
+        this.hero.cd.unset("chickenHealReq");
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
             if (!this.cd.hasSetS("reduceInfection", 1.5, false)) {
@@ -129,9 +128,8 @@ class CollectorFlask extends tool.mainSkills.Heal {
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
         super.onPickItem(from, i);
-        var iKind: tool.InventItemKind = i.kind;
         var kindId: String;
-        switch (iKind) {
+        switch (i.kind) {
             case Weapon(id):
                 kindId = id;
             case Active(id):

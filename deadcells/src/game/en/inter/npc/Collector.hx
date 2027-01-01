@@ -68,8 +68,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         if (this.cd.has("unlockedSomething") && !this._level.game.hasCinematic()) {
             var user: User = this.getUser();
             if (user.story.getNpcProgress(this.npcId) == 1) {
-                var cd2: tool.Cooldown = this.cd;
-                cd2.unset("unlockedSomething");
+                this.cd.unset("unlockedSomething");
                 new LeaveCollector(this._level.game.hero, this);
             }
         }

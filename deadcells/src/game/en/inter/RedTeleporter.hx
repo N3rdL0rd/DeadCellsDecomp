@@ -113,8 +113,7 @@ class RedTeleporter extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (!by.inventory.hasItem("TeleportKey")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("used", 0.7 * this.cd.baseFps, false);
+            this.cd.setF("used", 0.7 * this.cd.baseFps, false);
             this._level.fx.electricPillar(this.getFootX(), this.getFootY(), 24.0, 60.0, 2071776);
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.rune_tp_rub, this.getFootX(), this.getFootY(), null, null, null);
             return;

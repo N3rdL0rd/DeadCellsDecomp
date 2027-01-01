@@ -646,9 +646,8 @@ class Skill extends h2d.Layers {
         if (i.hasAffix("Legendary")) {
             this.iconFg.set_visible(this.mainBg != null);
                         this.iconFg.set(null, "skillSlotLegendary");
-            var iconBg2: HSprite = this.iconBg;
                         var kindId: String;
-            iconBg2.set(null, "skillSlotFull");
+            this.iconBg.set(null, "skillSlotFull");
             if (i._itemData == null) {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 switch (i.kind) {
@@ -690,9 +689,8 @@ class Skill extends h2d.Layers {
             if (i.hasAffix("Colorless")) {
                 this.iconFg.set_visible(this.mainBg != null);
                                 this.iconFg.set(null, "skillSlotColorless");
-                var iconBg3: HSprite = this.iconBg;
                                 var kindId: String;
-                iconBg3.set(null, "skillSlotFull");
+                this.iconBg.set(null, "skillSlotFull");
                 if (i._itemData == null) {
                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     switch (i.kind) {
@@ -870,8 +868,7 @@ class Skill extends h2d.Layers {
                         var rpKey:String;
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         rpKey = ii3.getKindId();
-                        var byId2: haxe.ds.StringMap<Dynamic> = dataItem.byId;
-                        ii3._itemData = byId2.get(rpKey);
+                        ii3._itemData = dataItem.byId.get(rpKey);
                     }
                     var rpHasTier: Bool;
                     if (ii3._itemData.tier1Id.toString() != id2) {
@@ -879,8 +876,7 @@ class Skill extends h2d.Layers {
                             var rpKey:String;
                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             rpKey = ii3.getKindId();
-                            var byId3: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
-                            ii3._itemData = byId3.get(rpKey);
+                            ii3._itemData = dataItem2.byId.get(rpKey);
                         }
                         rpHasTier = ii3._itemData.tier2Id.toString() == id2;
                     } else {
@@ -897,16 +893,14 @@ class Skill extends h2d.Layers {
                             var rpKey:String;
                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             rpKey = ii2.getKindId();
-                            var byId4: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
-                            ii2._itemData = byId4.get(rpKey);
+                            ii2._itemData = dataItem3.byId.get(rpKey);
                         }
                         if (ii2._itemData.tier1Id.toString() != id3) {
                             if (ii2._itemData == null) {
                                 var rpKey:String;
                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 rpKey = ii2.getKindId();
-                                var byId5: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
-                                ii2._itemData = byId5.get(rpKey);
+                                ii2._itemData = dataItem4.byId.get(rpKey);
                             }
                             flag2 = ii2._itemData.tier2Id.toString() == id3;
                         } else {
@@ -963,8 +957,7 @@ class Skill extends h2d.Layers {
                 }
             }
             this.partialAmmoIcon = null;
-            var iconBg2: HSprite = this.iconBg;
-                        iconBg2.set(null, "skillSlotFull");
+                        this.iconBg.set(null, "skillSlotFull");
             this.setIconBgColors(null, null);
             return;
         }
@@ -995,8 +988,7 @@ class Skill extends h2d.Layers {
                         var rpKey:String;
                         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         rpKey = ii4.getKindId();
-                        var byId6: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
-                        ii4._itemData = byId6.get(rpKey);
+                        ii4._itemData = dataItem5.byId.get(rpKey);
                     }
                     var flag4: Bool;
                     if (ii4._itemData.tier1Id.toString() != id4) {
@@ -1004,8 +996,7 @@ class Skill extends h2d.Layers {
                             var rpKey:String;
                             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             rpKey = ii4.getKindId();
-                            var byId7: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
-                            ii4._itemData = byId7.get(rpKey);
+                            ii4._itemData = dataItem6.byId.get(rpKey);
                         }
                         flag4 = ii4._itemData.tier2Id.toString() == id4;
                     } else {
@@ -1022,16 +1013,14 @@ class Skill extends h2d.Layers {
                             var rpKey:String;
                             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             rpKey = ii5.getKindId();
-                            var byId8: haxe.ds.StringMap<Dynamic> = dataItem7.byId;
-                            ii5._itemData = byId8.get(rpKey);
+                            ii5._itemData = dataItem7.byId.get(rpKey);
                         }
                         if (ii5._itemData.tier1Id.toString() != id5) {
                             if (ii5._itemData == null) {
                                 var rpKey:String;
                                 var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 rpKey = ii5.getKindId();
-                                var byId9: haxe.ds.StringMap<Dynamic> = dataItem8.byId;
-                                ii5._itemData = byId9.get(rpKey);
+                                ii5._itemData = dataItem8.byId.get(rpKey);
                             }
                             flag5 = ii5._itemData.tier2Id.toString() == id5;
                         } else {
@@ -1088,8 +1077,7 @@ class Skill extends h2d.Layers {
                 }
             }
             this.partialAmmoIcon = null;
-            var iconBg3: HSprite = this.iconBg;
-            iconBg3.set(null, "skillSlotFull");
+            this.iconBg.set(null, "skillSlotFull");
             this.setIconBgColors(null, null);
             this.ii = i;
             this.availableTiers = ([] : Array<Data.Tier>);
@@ -1105,8 +1093,7 @@ class Skill extends h2d.Layers {
                         var rpKey:String;
                         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         rpKey = ii6.getKindId();
-                        var byId10: haxe.ds.StringMap<Dynamic> = dataItem9.byId;
-                        ii6._itemData = byId10.get(rpKey);
+                        ii6._itemData = dataItem9.byId.get(rpKey);
                     }
                     var flag6: Bool;
                     if (ii6._itemData.tier1Id.toString() != id6) {
@@ -1114,8 +1101,7 @@ class Skill extends h2d.Layers {
                             var rpKey:String;
                             var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             rpKey = ii6.getKindId();
-                            var byId11: haxe.ds.StringMap<Dynamic> = dataItem10.byId;
-                            ii6._itemData = byId11.get(rpKey);
+                            ii6._itemData = dataItem10.byId.get(rpKey);
                         }
                         flag6 = ii6._itemData.tier2Id.toString() == id6;
                     } else {
@@ -1132,16 +1118,14 @@ class Skill extends h2d.Layers {
                             var rpKey:String;
                             var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             rpKey = ii7.getKindId();
-                            var byId12: haxe.ds.StringMap<Dynamic> = dataItem11.byId;
-                            ii7._itemData = byId12.get(rpKey);
+                            ii7._itemData = dataItem11.byId.get(rpKey);
                         }
                         if (ii7._itemData.tier1Id.toString() != rpTierId) {
                             if (ii7._itemData == null) {
                                 var rpKey:String;
                                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 rpKey = ii7.getKindId();
-                                var byId13: haxe.ds.StringMap<Dynamic> = dataItem12.byId;
-                                ii7._itemData = byId13.get(rpKey);
+                                ii7._itemData = dataItem12.byId.get(rpKey);
                             }
                             flag7 = ii7._itemData.tier2Id.toString() == rpTierId;
                         } else {
@@ -1188,8 +1172,7 @@ class Skill extends h2d.Layers {
                         var rpKey:String;
                             var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             rpKey = ii8.getKindId();
-                            var byId14: haxe.ds.StringMap<Dynamic> = dataItem13.byId;
-                            ii8._itemData = byId14.get(rpKey);
+                            ii8._itemData = dataItem13.byId.get(rpKey);
                         }
                         var flag8: Bool;
                         if (ii8._itemData.tier1Id.toString() != id7) {
@@ -1197,8 +1180,7 @@ class Skill extends h2d.Layers {
                         var rpKey:String;
                                 var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 rpKey = ii8.getKindId();
-                                var byId15: haxe.ds.StringMap<Dynamic> = dataItem14.byId;
-                                ii8._itemData = byId15.get(rpKey);
+                                ii8._itemData = dataItem14.byId.get(rpKey);
                             }
                             flag8 = ii8._itemData.tier2Id.toString() == id7;
                         } else {
@@ -1215,16 +1197,14 @@ class Skill extends h2d.Layers {
                         var rpKey:String;
                                 var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 rpKey = ii9.getKindId();
-                                var byId16: haxe.ds.StringMap<Dynamic> = dataItem15.byId;
-                                ii9._itemData = byId16.get(rpKey);
+                                ii9._itemData = dataItem15.byId.get(rpKey);
                             }
                             if (ii9._itemData.tier1Id.toString() != id8) {
                                 if (ii9._itemData == null) {
                         var rpKey:String;
                                     var dataItem16: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                     rpKey = ii9.getKindId();
-                                    var byId17: haxe.ds.StringMap<Dynamic> = dataItem16.byId;
-                                    ii9._itemData = byId17.get(rpKey);
+                                    ii9._itemData = dataItem16.byId.get(rpKey);
                                 }
                                 flag = ii9._itemData.tier2Id.toString() == id8;
                             } else {
@@ -1256,8 +1236,7 @@ class Skill extends h2d.Layers {
             var hSprite: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
             this.gbHL = hSprite;
             super.addChildAt(this.gbHL, Skill.DP_BG);
-            var gbHL2: HSprite = this.gbHL;
-            gbHL2.rotation = -Math.PI * 0.5;
+            this.gbHL.rotation = -Math.PI * 0.5;
         }
         this.onResize();
     }
@@ -1413,12 +1392,10 @@ class Skill extends h2d.Layers {
         var nparts: Int = Math.round(time * pps);
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
         var tmpPoint: h2d.col.Point = this.tmpPoint;
-        var iconBgX: Float = this.iconBg.x;
         var value: Float = Skill.ICONBG_SIZE * 0.5;
-        var x: Float = Std.int(iconBgX + Std.int(this.get_pixelScale() * value));
-        var iconBgY: Float = this.iconBg.y;
+        var x: Float = Std.int(this.iconBg.x + Std.int(this.get_pixelScale() * value));
         var value2: Float = Skill.ICONBG_SIZE * 0.5;
-        var y: Int = Std.int(iconBgY + Std.int(this.get_pixelScale() * value2));
+        var y: Int = Std.int(this.iconBg.y + Std.int(this.get_pixelScale() * value2));
         tmpPoint.x = x;
         tmpPoint.y = y;
         var pt: h2d.col.Point = Main.ME.localToGlobal(this, this.tmpPoint.x, this.tmpPoint.y);
@@ -1440,12 +1417,10 @@ class Skill extends h2d.Layers {
         var c: Int = 7100891;
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
         var tmpPoint: h2d.col.Point = this.tmpPoint;
-        var iconBgX: Float = this.iconBg.x;
         var value: Float = Skill.ICONBG_SIZE * 0.5;
-        var x: Float = Std.int(iconBgX + Std.int(this.get_pixelScale() * value));
-        var iconBgY: Float = this.iconBg.y;
+        var x: Float = Std.int(this.iconBg.x + Std.int(this.get_pixelScale() * value));
         var value2: Float = Skill.ICONBG_SIZE * 0.5;
-        var y: Int = Std.int(iconBgY + Std.int(this.get_pixelScale() * value2));
+        var y: Int = Std.int(this.iconBg.y + Std.int(this.get_pixelScale() * value2));
         tmpPoint.x = x;
         tmpPoint.y = y;
         var pt: h2d.col.Point = Main.ME.localToGlobal(this, this.tmpPoint.x, this.tmpPoint.y);
@@ -1474,8 +1449,7 @@ class Skill extends h2d.Layers {
     public function setCooldown(t: Float, r: Float): Void {
         if (this.cdOvl == null) {
             this.cdOvl = new h2d.Bitmap(Assets.ui.getTile("walterWhite"), null);
-            var cdOvlColor: h3d.Vector = this.cdOvl.color;
-            cdOvlColor.set(0.0, 0.0);
+            this.cdOvl.color.set(0.0, 0.0);
             this.cdOvl.alpha = 0.66;
             this.cdTxt = Assets.makeText(null, null, true, null);
             this.cdTxt.set_textAlign(h2d.Text.Align.Center);

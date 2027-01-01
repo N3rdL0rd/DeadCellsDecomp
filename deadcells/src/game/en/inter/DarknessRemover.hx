@@ -172,8 +172,7 @@ class DarknessRemover extends en.Interactive {
             return;
         }
         this.active = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("alive", (cast Const.value1("FreeDarknessRemover")) * this.cd.baseFps, false);
+        this.cd.setF("alive", (cast Const.value1("FreeDarknessRemover")) * this.cd.baseFps, false);
         this.updateSprite();
         this._level.fx.darknessRemoverSpawn(super.get_headX(), super.get_headY(), this.getLightRadius(), this.getParticuleColorBright());
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crypt_light, super.get_headX(), super.get_headY(), null, null, null);
@@ -393,19 +392,16 @@ class DarknessRemover extends en.Interactive {
                         var xr2: Float = this.xr;
                         var value3: Float = cx2 + this.xr;
                         var eCx: Int = e.cx;
-                        var eCx2: Float = e.cx;
                         var eXr: Float = e.xr;
-                        var value4: Float = value3 - (eCx2 + e.xr);
+                        var value4: Float = value3 - (e.cx + e.xr);
                         var cy2: Int = this.cy;
-                        var cy3: Float = this.cy;
                         var yr2: Float = this.yr;
-                        var value5: Float = cy3 + this.yr;
+                        var value5: Float = this.cy + this.yr;
                         var hei2: Float = this.hei;
                         var value6: Float = value5 - 0.020833333333333332 * this.hei;
                         var eCy: Int = e.cy;
-                        var eCy2: Float = e.cy;
                         var eYr: Float = e.yr;
-                        var value7: Float = eCy2 + e.yr;
+                        var value7: Float = e.cy + e.yr;
                         var eHei: Float = e.hei;
                         var value8: Float = value7 - 0.020833333333333332 * e.hei;
                         distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
@@ -432,23 +428,19 @@ class DarknessRemover extends en.Interactive {
                                 dist = 99999.0;
                             } else {
                                 var cx6: Int = this.cx;
-                                var cx7: Float = this.cx;
                                 var xr4: Float = this.xr;
-                                var value10: Float = (cx7 + this.xr) * 24.0;
+                                var value10: Float = (this.cx + this.xr) * 24.0;
                                 var cy6: Int = this.cy;
-                                var cy7: Float = this.cy;
                                 var yr4: Float = this.yr;
-                                var value11: Float = (cy7 + this.yr) * 24.0;
+                                var value11: Float = (this.cy + this.yr) * 24.0;
                                 var hei4: Float = this.hei;
                                 var value12: Float = value11 - this.hei * 0.5;
                                 var e1Cx: Int = e.cx;
-                                var e1Cx2: Float = e.cx;
                                 var e1Xr: Float = e.xr;
-                                var value13: Float = (e1Cx2 + e.xr) * 24.0;
+                                var value13: Float = (e.cx + e.xr) * 24.0;
                                 var e1Cy: Int = e.cy;
-                                var e1Cy2: Float = e.cy;
                                 var e1Yr: Float = e.yr;
-                                var value14: Float = (e1Cy2 + e.yr) * 24.0;
+                                var value14: Float = (e.cy + e.yr) * 24.0;
                                 var e1Hei: Float = e.hei;
                                 var value15: Float = e.hei * 0.5;
                                 dist = Math.sqrt((value10 - value13) * (value10 - value13) + (value12 - (value14 - value15)) * (value12 - (value14 - value15)));
@@ -475,23 +467,19 @@ class DarknessRemover extends en.Interactive {
                     dist = 99999.0;
                 } else {
                     var cx8: Int = this.cx;
-                    var cx9: Float = this.cx;
                     var xr5: Float = this.xr;
-                    var value17: Float = (cx9 + this.xr) * 24.0;
+                    var value17: Float = (this.cx + this.xr) * 24.0;
                     var cy8: Int = this.cy;
-                    var cy9: Float = this.cy;
                     var yr5: Float = this.yr;
-                    var value18: Float = (cy9 + this.yr) * 24.0;
+                    var value18: Float = (this.cy + this.yr) * 24.0;
                     var hei5: Float = this.hei;
                     var value19: Float = value18 - this.hei * 0.5;
                     var eCx7: Int = e.cx;
-                    var eCx8: Float = e.cx;
                     var eXr3: Float = e.xr;
-                    var value20: Float = (eCx8 + e.xr) * 24.0;
+                    var value20: Float = (e.cx + e.xr) * 24.0;
                     var eCy7: Int = e.cy;
-                    var eCy8: Float = e.cy;
                     var eYr3: Float = e.yr;
-                    var value22: Float = (eCy8 + e.yr) * 24.0;
+                    var value22: Float = (e.cy + e.yr) * 24.0;
                     var eHei3: Float = e.hei;
                     var value23: Float = e.hei * 0.5;
                     dist = Math.sqrt((value17 - value20) * (value17 - value20) + (value19 - (value22 - value23)) * (value19 - (value22 - value23)));
@@ -502,9 +490,8 @@ class DarknessRemover extends en.Interactive {
             }
             var levelMap: LevelMap = this.getLevelMap();
             var n: Null<Int> = 3;
-            var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-            var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+            var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || levelMap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == Data.Level_group.Challenge || levelMap.infos.group == Data.Level_group.Transition) || !this.permanent && this.active && !this.cd.has("alive")) {
                 this.depleted = true;
                 this.active = false;
@@ -522,9 +509,8 @@ class DarknessRemover extends en.Interactive {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.env.item_break1, super.get_headX(), super.get_headY(), null, null, null);
                 var levelMap2: LevelMap = this.getLevelMap();
                 var n2: Null<Int> = 3;
-                var infosFlagsProps2: Data.Level_flagsProps = levelMap2.infos.flagsProps;
-                var hasFlag: Bool = null != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                    || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+                var hasFlag: Bool = null != null ? levelMap2.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap2.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? levelMap2.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? levelMap2.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                    || levelMap2.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap2.infos.group == Data.Level_group.Challenge || levelMap2.infos.group == Data.Level_group.Transition)) {
                     super.destroy();
                 }

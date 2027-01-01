@@ -173,9 +173,8 @@ class Mob extends Entity {
         this.hidden = false;
         this.disableSplatter = false;
         this.attackeds = new haxe.ds.IntMap<Bool>();
-        var props2: Data.Mob_props = this.infos.props;
         var bumpResistance: Float;
-        if (props2.bumpResistance != null) {
+        if (this.infos.props.bumpResistance != null) {
             bumpResistance = cast(this.infos.props.bumpResistance, Float);
         } else {
             bumpResistance = 0.0;
@@ -192,8 +191,7 @@ class Mob extends Entity {
         }
         this.baseWeight = baseWeight;
         this.hei = 48.0;
-        var props3: Data.Mob_props = this.infos.props;
-        if (props3.dmgSoftCap != null) {
+        if (this.infos.props.dmgSoftCap != null) {
             this.dmgSoftCapMin = cast(this.infos.props.dmgSoftCap[0], Float);
             this.dmgSoftCapMax = cast(this.infos.props.dmgSoftCap[1], Float);
         }
@@ -995,8 +993,7 @@ class Mob extends Entity {
     }
 
     public function callInitLife(): Void {
-        var life2: Dynamic = this.infos.life;
-        var life3: Float = Const.toFloat(life2);
+        var life3: Float = Const.toFloat(this.infos.life);
         var life: Int = Math.ceil(life3 * Main.ME.options.assistMode.enemyHealth);
         if (cast(this.infos.props.doNotScaleLife, Bool)) {
             this.initLife(life, null);
@@ -1200,8 +1197,7 @@ class Mob extends Entity {
                 }
             case "eCageRunning":
                 var inf: Data.Mob_skill = this.getEliteSkillInfos("cage");
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("eCageLock", inf.coolDown * this.cd.baseFps, false);
+                this.cd.setF("eCageLock", inf.coolDown * this.cd.baseFps, false);
             case "rising":
                 this.onRevealComplete();
         }
@@ -1263,8 +1259,7 @@ class Mob extends Entity {
         if (s <= 0.0) {
             this.reveal();
         } else {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("delayedReveal", s * this.cd.baseFps, false);
+            this.cd.setF("delayedReveal", s * this.cd.baseFps, false);
         }
     }
 
@@ -1309,11 +1304,9 @@ class Mob extends Entity {
             this.refreshIcons();
         }
         if (disableEliteSkill) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("disableEliteSkill", 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("disableEliteSkill", 99999.0 * this.cd.baseFps, false);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.unset("disableEliteSkill");
+            this.cd.unset("disableEliteSkill");
         }
         this.refreshIcons();
         this.initSkills();
@@ -1347,8 +1340,7 @@ class Mob extends Entity {
         e.setAffectS(60, 99999.0);
         e.setAffectS(8, 1.2);
         if (this.cd.has("accountedInMobCount")) {
-            var eCd: tool.Cooldown = e.cd;
-            eCd.setF("accountedInMobCount", 99999.0 * e.cd.baseFps, false);
+            e.cd.setF("accountedInMobCount", 99999.0 * e.cd.baseFps, false);
         }
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_elite_phase, null, null, null);
         Boot.ME.slowMo(0.7, 0.2, true, null);
@@ -2610,8 +2602,7 @@ class Mob extends Entity {
 
     public function queueAttack(a: tool.skill.OldMobSkill, requiresTargetInArea: Bool, data: Null<Int>): Void {
         this.queuedOldSkill = { a: a, reqTargetInArea: requiresTargetInArea, data: data };
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("resetQueue", this.cd.baseFps, false);
+        this.cd.setF("resetQueue", this.cd.baseFps, false);
     }
 
     public function resetQueuedOldSkill(): Void {
@@ -2619,8 +2610,7 @@ class Mob extends Entity {
             return;
         }
         this.queuedOldSkill = null;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("resetQueue");
+        this.cd.unset("resetQueue");
     }
 
     public function shortCautiousJump(jDir: Int, dCase: Float, spd: Null<Float> = 1.0): Void {
@@ -2947,8 +2937,7 @@ class Mob extends Entity {
         if (this.aTarget != null) {
             var framesToSec: Float = (atk.chargeF > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
             if (this.lockAttackAngleDelay >= framesToSec) {
-                var cd2: tool.Cooldown = this.cd;
-                return !cd2.hasSetF("angLock" + atk.index, this.cd.baseFps, false);
+                return !this.cd.hasSetF("angLock" + atk.index, this.cd.baseFps, false);
             }
         }
         return false;
@@ -2970,14 +2959,12 @@ class Mob extends Entity {
 
     public function tpHeroBackToTraining(): Void {
         this._level.game.hero.fullHeal();
-        var heroCd2: tool.Cooldown = this._level.game.hero.cd;
-        heroCd2.setF("noUpdate", 99999.0 * this._level.game.hero.cd.baseFps, false);
+        this._level.game.hero.cd.setF("noUpdate", 99999.0 * this._level.game.hero.cd.baseFps, false);
         var cm: cine.LevelTransition = cine.LevelTransition.goto(Data.level.byId.get("TrainingDojo").id.toString());
         var tpHero: (Void -> Void) = function() {
         this._level.game.hero.setPosCase(123, 52, null, null);
         this._level.game.hero._level.viewport.track(this._level.game.hero, true);
-        var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        heroCd.unset("noUpdate");
+        this._level.game.hero.cd.unset("noUpdate");
     };
         cm.onDisposeCb = tpHero;
         Audio.ME.playMusic(tool.MusicManager.get("prisonstart_loop", null), null);
@@ -3188,8 +3175,7 @@ class Mob extends Entity {
 
     public function onTemporaryDeathRevive(r: Float): Void {
         this.revivals++;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("tempDeath");
+        this.cd.unset("tempDeath");
         super.enableRepelling();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -3230,8 +3216,7 @@ class Mob extends Entity {
     }
 
     public function markAsSuicided(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("suicided", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("suicided", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onDie(): Void {
@@ -4119,10 +4104,7 @@ class Mob extends Entity {
     }
 
     public function createNecromancySpot(): Void {
-        var level2: pr.Level = this._level;
-        var lastStablePtCx: Int = this.lastStablePt.cx;
-        var lastStablePtCy: Int = this.lastStablePt.cy;
-        (new en.NecromancySpot(level2, lastStablePtCx, lastStablePtCy, this.infos.id.toString())).init();
+        (new en.NecromancySpot(this._level, this.lastStablePt.cx, this.lastStablePt.cy, this.infos.id.toString())).init();
     }
 
     public function reduceHeroInfection(): Void {
@@ -4209,8 +4191,7 @@ class Mob extends Entity {
         if (this.life > 0 && pr.Game.ME.hero != null && (hasExecuteLowHealth || hasAssassin)) {
             var hero: en.Hero = pr.Game.ME.hero;
             var inf = Data.item.byId.get("P_Execute_LowHealth");
-            var propsPrct: Null<Float> = inf.props.prct;
-            var ratio: Float = cast(propsPrct, Float) * (this.infos.genTags.has(Data.Mob_genTags.WorldBoss) ? 0.5 : 1.0);
+            var ratio: Float = cast(inf.props.prct, Float) * (this.infos.genTags.has(Data.Mob_genTags.WorldBoss) ? 0.5 : 1.0);
             if (hasExecuteLowHealth && ratio >= super.getLifeRatio() || hasAssassin && hero.cd.has("invisiblityEnd")) {
                 if (this.infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
                     if (hasAssassin) {
@@ -4939,23 +4920,19 @@ class Mob extends Entity {
                     var inRange: Bool;
                     if (m != this && m != e && !m.isOutOfGame) {
                         var eCx: Int = e.cx;
-                        var eCx2: Float = e.cx;
                         var eXr: Float = e.xr;
-                        var value: Float = (eCx2 + e.xr) * 24.0;
+                        var value: Float = (e.cx + e.xr) * 24.0;
                         var eCy: Int = e.cy;
-                        var eCy2: Float = e.cy;
                         var eYr: Float = e.yr;
-                        var value2: Float = (eCy2 + e.yr) * 24.0;
+                        var value2: Float = (e.cy + e.yr) * 24.0;
                         var eHei: Float = e.hei;
                         var value3: Float = value2 - e.hei * 0.5;
                         var mCx: Int = m.cx;
-                        var mCx2: Float = m.cx;
                         var mXr: Float = m.xr;
-                        var value4: Float = (mCx2 + m.xr) * 24.0;
+                        var value4: Float = (m.cx + m.xr) * 24.0;
                         var mCy: Int = m.cy;
-                        var mCy2: Float = m.cy;
                         var mYr: Float = m.yr;
-                        var value5: Float = (mCy2 + m.yr) * 24.0;
+                        var value5: Float = (m.cy + m.yr) * 24.0;
                         var mHei: Float = m.hei;
                         var value6: Float = m.hei * 0.5;
                         inRange = Math.sqrt((value - value4) * (value - value4) + (value3 - (value5 - value6)) * (value3 - (value5 - value6))) < 48.0;
@@ -5188,8 +5165,7 @@ class Mob extends Entity {
         if (this.eSpecialAtkInterrupt != null) {
             this.eSpecialAtkInterrupt();
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("eSpecialAtkLock", this.cd.baseFps, false);
+        this.cd.setF("eSpecialAtkLock", this.cd.baseFps, false);
     }
 
     public function interruptSkills(): Void {
@@ -5205,8 +5181,7 @@ class Mob extends Entity {
     public function contactAttack(e: Entity): Void {
         var adjustedWeightFactor: Float = this.getAdjustedWeightFactor(e);
         var pow: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
-        var eCd: tool.Cooldown = e.cd;
-        eCd.setF("contactHit", 0.3 * e.cd.baseFps, false);
+        e.cd.setF("contactHit", 0.3 * e.cd.baseFps, false);
         var rand: Float = (0.3 + Math.random() * 0.04999999999999999) * (e.getFootX() < this.getFootX() ? -1 : 1) * pow;
         e.bump(rand, 0.0, null);
     }
@@ -5395,10 +5370,8 @@ class Mob extends Entity {
 
     public function preRevealAnim(r: Float): Void {
         this.spr.alpha = 0.2 + 0.8 * r;
-        var spr2: HSprite = this.spr;
-        spr2.scaleX = this.sprScaleX * (0.4 + 0.6 * r);
-        var spr3: HSprite = this.spr;
-        spr3.scaleY = this.sprScaleY * (0.2 + 0.8 * r);
+        this.spr.scaleX = this.sprScaleX * (0.4 + 0.6 * r);
+        this.spr.scaleY = this.sprScaleY * (0.2 + 0.8 * r);
     }
 
     public function onHorizontalStep(): Void {
@@ -5423,23 +5396,19 @@ class Mob extends Entity {
                     distSq = 99999.0;
                 } else {
                     var cx2: Int = this.cx;
-                    var cx3: Float = this.cx;
                     var xr2: Float = this.xr;
-                    var value2: Float = (cx3 + this.xr) * 24.0;
+                    var value2: Float = (this.cx + this.xr) * 24.0;
                     var cy2: Int = this.cy;
-                    var cy3: Float = this.cy;
                     var yr2: Float = this.yr;
-                    var value3: Float = (cy3 + this.yr) * 24.0;
+                    var value3: Float = (this.cy + this.yr) * 24.0;
                     var hei2: Float = this.hei;
                     var value4: Float = value3 - this.hei * 0.5;
                     var eCx: Int = e.cx;
-                    var eCx2: Float = e.cx;
                     var eXr: Float = e.xr;
-                    var value5: Float = (eCx2 + e.xr) * 24.0;
+                    var value5: Float = (e.cx + e.xr) * 24.0;
                     var eCy: Int = e.cy;
-                    var eCy2: Float = e.cy;
                     var eYr: Float = e.yr;
-                    var value6: Float = (eCy2 + e.yr) * 24.0;
+                    var value6: Float = (e.cy + e.yr) * 24.0;
                     var eHei: Float = e.hei;
                     var value7: Float = value6 - e.hei * 0.5;
                     distSq = (value2 - value5) * (value2 - value5) + (value4 - value7) * (value4 - value7);
@@ -5561,8 +5530,7 @@ class Mob extends Entity {
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {
         super.onFatalFallStart(delay);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("fatalFallDmg", 0.2 * this.cd.baseFps, false);
+        this.cd.setF("fatalFallDmg", 0.2 * this.cd.baseFps, false);
     }
 
     public override function onFatalFallDamage(): Void {
@@ -5595,8 +5563,7 @@ class Mob extends Entity {
     }
 
     public function unlockAi(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("ai");
+        this.cd.unset("ai");
     }
 
     public function getSkillSpeedMul(): Float {
@@ -5688,11 +5655,9 @@ class Mob extends Entity {
     public function invalidateMove(immediate: Null<Bool> = true): Void {
         this.move.stop();
         if (cast(immediate, Bool)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("moveUpdate");
+            this.cd.unset("moveUpdate");
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setS("moveUpdate", Math.random() * 0.3, false);
+            this.cd.setS("moveUpdate", Math.random() * 0.3, false);
         }
     }
 
@@ -6441,9 +6406,7 @@ class Mob extends Entity {
         var levelMap14: LevelMap;
         if (flag2) {
             levelMap14 = this.getLevelMap();
-            var eCx2: Int = e.cx;
-            var eCy2: Int = e.cy;
-            return !(levelMap14.hasColl(eCx2, eCy2));
+            return !(levelMap14.hasColl(e.cx, e.cy));
         }
         return false;
     }
@@ -6972,9 +6935,8 @@ class Mob extends Entity {
             return new tool.FPoint(ptX + (1.0 + value), pt.y * 24 - this.pawGroundOffset);
         }
         var levelMap2: LevelMap = this.getLevelMap();
-        var ptX2: Int = pt.x;
         var belowPtY: Int = pt.y + 1;
-        if (levelMap2.hasColl(ptX2, belowPtY)) {
+        if (levelMap2.hasColl(pt.x, belowPtY)) {
             var ptX: Int = pt.x * 24;
             var value2: Float = Math.random() * 22.0;
             return new tool.FPoint(ptX + (1.0 + value2), (pt.y + 1) * 24 + this.pawGroundOffset);
@@ -6990,8 +6952,7 @@ class Mob extends Entity {
         }
         var levelMap4: LevelMap = this.getLevelMap();
         var rightPtX: Int = pt.x + 1;
-        var ptY2: Int = pt.y;
-        if (levelMap4.hasColl(rightPtX, ptY2)) {
+        if (levelMap4.hasColl(rightPtX, pt.y)) {
             var x: Float = (pt.x + 1) * 24 + this.pawGroundOffset;
             var ptY: Int = pt.y * 24;
             var value6: Float = Math.random() * 22.0;

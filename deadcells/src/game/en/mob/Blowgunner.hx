@@ -531,9 +531,7 @@ class Blowgunner extends en.Mob {
         var noColl: Bool;
         if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
-            var eCx: Int = e.cx;
-            var eCy: Int = e.cy;
-            noColl = !(levelMap.hasColl(eCx, eCy));
+            noColl = !(levelMap.hasColl(e.cx, e.cy));
         } else {
             noColl = false;
         }
@@ -679,8 +677,7 @@ class Blowgunner extends en.Mob {
     }
 
     public function abortTelejump(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("teleJumping");
+        this.cd.unset("teleJumping");
         super.setDepth(Const.DP_ROOM_MAIN);
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;

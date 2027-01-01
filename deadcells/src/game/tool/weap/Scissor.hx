@@ -208,12 +208,9 @@ class Scissor extends tool.Weapon {
                 ownerSpr.groupName = groupName2;
             }
             if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null) {
-                var lib4: SpriteLib = ownerSpr.lib;
-                var groupName3: String = ownerSpr.groupName;
-                var currentGroup2: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
+                var currentGroup2: LibGroup = (ownerSpr.groupName == null ? ownerSpr.lib.currentGroup : ownerSpr.lib.groups.get(ownerSpr.groupName));
                 ownerSpr.group = currentGroup2;
-                var lib3: SpriteLib = ownerSpr.lib;
-                var frame: FrameData = lib3.getFrameData(ownerSpr.groupName, idx);
+                var frame: FrameData = ownerSpr.lib.getFrameData(ownerSpr.groupName, idx);
                 ownerSpr.frameData = frame;
                 if (ownerSpr.frameData == null) {
                     throw 'Unknown frame: ${ownerSpr.groupName}($idx)';
@@ -274,12 +271,9 @@ class Scissor extends tool.Weapon {
                         ownerSpr2.groupName = groupName5;
                     }
                     if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
-                        var lib6: SpriteLib = ownerSpr2.lib;
-                        var groupName6: String = ownerSpr2.groupName;
-                        var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
+                        var currentGroup5: LibGroup = (ownerSpr2.groupName == null ? ownerSpr2.lib.currentGroup : ownerSpr2.lib.groups.get(ownerSpr2.groupName));
                         ownerSpr2.group = currentGroup5;
-                        var lib7: SpriteLib = ownerSpr2.lib;
-                        var frame2: FrameData = lib7.getFrameData(ownerSpr2.groupName, idx);
+                        var frame2: FrameData = ownerSpr2.lib.getFrameData(ownerSpr2.groupName, idx);
                         ownerSpr2.frameData = frame2;
                         if (ownerSpr2.frameData == null) {
                             throw 'Unknown frame: ${ownerSpr2.groupName}($idx)';

@@ -197,9 +197,8 @@ class Inventory implements hxbit.Serializable {
 
     public function removeOne(k: String): Bool {
         for (i in this.items) {
-            var iKind: tool.InventItemKind = i.kind;
             var kindId: String;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(id):
                     kindId = id;
                 case Active(id):
@@ -236,9 +235,8 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function equip(gi: tool.InventItem): Bool {
-        var giKind: tool.InventItemKind = gi.kind;
         var logMessage: String;
-        switch (giKind) {
+        switch (gi.kind) {
             case Weapon(_):
                 var itemData: Data.Item = gi.getItemData();
                 if (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) {
@@ -253,9 +251,8 @@ class Inventory implements hxbit.Serializable {
                         logMessage = logMessage + " - " + Std.string(this.getEquippedWeaponOn(i));
                     }
                     tool.log.LogUtils.logFatal(logMessage + "}", cast { fileName: "src/tool/Inventory.hx", lineNumber: 206, className: "tool.Inventory", methodName: "equip" });
-                    var giKind3: tool.InventItemKind = gi.kind;
                     var kindId: String;
-                    switch (giKind3) {
+                    switch (gi.kind) {
                         case Weapon(id): kindId = id;
                         case Active(id): kindId = id;
                         case Talisman(id): kindId = id;
@@ -284,9 +281,8 @@ class Inventory implements hxbit.Serializable {
                     logMessage = logMessage + " - " + Std.string(this.getActiveOn(i));
                 }
                 tool.log.LogUtils.logFatal(logMessage + "}", cast { fileName: "src/tool/Inventory.hx", lineNumber: 225, className: "tool.Inventory", methodName: "equip" });
-                var giKind4: tool.InventItemKind = gi.kind;
                 var kindId: String;
-                switch (giKind4) {
+                switch (gi.kind) {
                     case Weapon(id): kindId = id;
                     case Active(id): kindId = id;
                     case Talisman(id): kindId = id;
@@ -448,9 +444,8 @@ class Inventory implements hxbit.Serializable {
     public function countItemKind(ik: String): Int {
         var n: Int = 0;
         for (i in this.items) {
-            var iKind: tool.InventItemKind = i.kind;
             var kindId: String;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(id):
                     kindId = id;
                 case Active(id):
@@ -510,9 +505,8 @@ class Inventory implements hxbit.Serializable {
     public function countItemGroup(g: Int): Int {
         var n: Int = 0;
         for (i in this.items) {
-            var iKind: tool.InventItemKind = i.kind;
             var ik: String;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(id):
                     ik = id;
                 case Active(id):
@@ -550,9 +544,8 @@ class Inventory implements hxbit.Serializable {
     public function getItemGroup(g: Int): Array<tool.InventItem> {
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         for (i in this.items) {
-            var iKind: tool.InventItemKind = i.kind;
             var ik: String;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(id):
                     ik = id;
                 case Active(id):
@@ -940,9 +933,8 @@ class Inventory implements hxbit.Serializable {
 
     public function hasItem(k: String): Bool {
         for (i in this.items) {
-            var iKind: tool.InventItemKind = i.kind;
             var kindId: String;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(id):
                     kindId = id;
                 case Active(id):

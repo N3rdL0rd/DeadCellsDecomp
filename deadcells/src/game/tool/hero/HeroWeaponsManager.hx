@@ -911,12 +911,10 @@ class HeroWeaponsManager extends tool.HeroManager {
                             weapon.interrupt();
                         }
                     }
-                    var heroCd: tool.Cooldown = this.hero.cd;
-                    heroCd.setF("autoHit", 2.0, false);
+                    this.hero.cd.setF("autoHit", 2.0, false);
                 } else {
                     if (!this.hero.cd.has("autoHit") && !manuallyAttacking && weapon != null && weapon.autoAimSpecialModeAuto(null) != -1) {
-                        var heroCd2: tool.Cooldown = this.hero.cd;
-                        heroCd2.setF("autoHit", 2.0, false);
+                        this.hero.cd.setF("autoHit", 2.0, false);
                         return true;
                     }
                 }

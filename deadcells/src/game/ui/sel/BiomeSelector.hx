@@ -97,17 +97,16 @@ class BiomeSelector extends GridSelector {
         var flag: Bool;
         if (inGroup) {
             var n: Null<Int> = 16;
-            var level_FlagsProps: Data.Level_flagsProps = level.flagsProps;
             var hasFlag: Bool;
             if (n != null) {
-                hasFlag = level_FlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
+                hasFlag = level.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
             } else {
                 var zzShiftLoot: Null<Int> = null;
                 var zzShiftGameplay: Null<Int> = null;
                 var zzShiftMeta: Null<Int> = null;
                 var zzShiftVisual: Null<Int> = null;
-                hasFlag = zzShiftLoot != null ? level_FlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? level_FlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? level_FlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null
-                    || level_FlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
+                hasFlag = zzShiftLoot != null ? level.flagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? level.flagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? level.flagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null
+                    || level.flagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
             }
             flag = !hasFlag;
         } else {

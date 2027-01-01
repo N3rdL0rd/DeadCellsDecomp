@@ -21,8 +21,7 @@ class PrisonBatCine extends Entity {
         var speed: Float = (big ? 9.0 : 0.7 + Math.random() * 0.7);
         this.speed = speed;
         this.isAlwaysUpdated = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("kill", 10.0 * this.cd.baseFps, false);
+        this.cd.setF("kill", 10.0 * this.cd.baseFps, false);
         this.colLayer = 32;
     }
 

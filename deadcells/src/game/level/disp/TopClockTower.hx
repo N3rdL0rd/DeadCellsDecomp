@@ -376,8 +376,7 @@ class TopClockTower extends BiomeDisp {
         e.posChanged = true;
         @:bypassAccessor e.scaleY = ((pBounds2.yMax - pBounds2.yMin - vwid) * p.scrollY + vwid) / e.tile.height;
         e.blendMode = h2d.BlendMode.None;
-        var eColor: h3d.Vector = e.color;
-        eColor.set(0.7294117647058823, 0.10588235294117647, 0.33725490196078434);
+        e.color.set(0.7294117647058823, 0.10588235294117647, 0.33725490196078434);
         super.applyLayerConf(e, "BackgroundFar");
         p = super.createParallax(Const.DP_BACKGROUND, 0.05, cast 0);
         p.posChanged = true;

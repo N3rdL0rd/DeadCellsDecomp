@@ -144,8 +144,7 @@ class Pitcher extends en.Mob {
         if (aTarget._team == null) {
             o = null;
         } else {
-            var propsHeight: tool.Team = aTarget._team;
-            o = propsHeight.opponentsIterator.reset(propsHeight);
+            o = aTarget._team.opponentsIterator.reset(aTarget._team);
         }
         while (o.hasNext()) {
             var o: Entity = o.next();
@@ -187,8 +186,7 @@ class Pitcher extends en.Mob {
                 if (!(cast(inf.props.distance, Float) >= rpAbs)) {
                     levelMap = (this : Pitcher).getLevelMap();
                     var cx2: Int = item2.cx;
-                    var cy3: Int = item2.cy;
-                    hasColl = levelMap.hasColl(cx2, cy3);
+                    hasColl = levelMap.hasColl(cx2, item2.cy);
                 } else {
                     hasColl = true;
                 }
@@ -204,9 +202,7 @@ class Pitcher extends en.Mob {
         var line: Array<{ var x: Int; var y: Int; }> = cast Bresenham.getFatLine((this : Pitcher).cx, (this : Pitcher).cy, pt.cx, pt.cy, null);
         for (pt2 in line) {
             var levelMap2: LevelMap = (this : Pitcher).getLevelMap();
-            var pt2X: Int = pt2.x;
-            var pt2Y: Int = pt2.y;
-            if (levelMap2.hasColl(pt2X, pt2Y)) {
+            if (levelMap2.hasColl(pt2.x, pt2.y)) {
                 return true;
             }
         }
@@ -638,9 +634,8 @@ class Pitcher extends en.Mob {
         var b: en.bu.ThrownRock = new en.bu.ThrownRock(this, atk, ang, cast(inf2.props.speed, Float));
         b.init();
         b.setPosPixel(this.getFootX() + this.dir * 24, this.getCenterY());
-        var bSpr: HSprite = b.spr;
 
-                bSpr.set(null, this.rockSprite.group.id);
+                b.spr.set(null, this.rockSprite.group.id);
         b.createBulletLight(16758801, 2.0);
         b.enableDefaultGravity(null);
         b.maxDist = cast(inf2.props.distance, Float) * 24.0;
@@ -854,14 +849,12 @@ class NunchuckPitcher extends en.mob.Pitcher {
         this.hidden = false;
         super.enableRepelling();
         if (this.revealer != null) {
-            var revealer: Entity = this.revealer;
-            var dir: Int = (revealer == null ? this.dir : (revealer.getFootX() < this.getFootX() ? -1 : 1));
+            var dir: Int = (this.revealer == null ? this.dir : (this.revealer.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
             super.addThreat(this.revealer, 100.0);
         }
         super.lockAiS(this.revealDurationS);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("risingImmunity", this.revealDurationS * 0.75 * this.cd.baseFps, false);
+        this.cd.setF("risingImmunity", this.revealDurationS * 0.75 * this.cd.baseFps, false);
         var play: AnimManager = this.spr.get_anim().play("rise", null, null);
         var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
         if (!play.destroyed && play.stack.length > 0) {

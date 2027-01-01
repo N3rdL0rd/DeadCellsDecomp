@@ -140,9 +140,8 @@ class AncientTemple extends BiomeDisp {
                 var flag: Bool;
                 if (min2 >= 2) {
                     var lmap2: LevelMap = (this : level.LevelDisp).lmap;
-                    var zXmin: Int = z.xmin;
                     var diff: Int = z.ymax - thei;
-                    var decoGrid: Int = (zXmin >= 0 && zXmin < lmap2.wid && diff >= 0 && diff < lmap2.hei ? lmap2.decoGrid[zXmin + diff * lmap2.wid] : 0);
+                    var decoGrid: Int = (z.xmin >= 0 && z.xmin < lmap2.wid && diff >= 0 && diff < lmap2.hei ? lmap2.decoGrid[z.xmin + diff * lmap2.wid] : 0);
                     flag = DecoFlags.has(decoGrid, NearWall);
                 } else {
                     flag = false;
@@ -150,9 +149,8 @@ class AncientTemple extends BiomeDisp {
                 var flag2: Bool;
                 if (flag) {
                     var lmap3: LevelMap = (this : level.LevelDisp).lmap;
-                    var zXmin2: Int = z.xmin;
                     var prevYmax: Int = z.ymax - 1;
-                    var decoGrid2: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && prevYmax >= 0 && prevYmax < lmap3.hei ? lmap3.decoGrid[zXmin2 + prevYmax * lmap3.wid] : 0);
+                    var decoGrid2: Int = (z.xmin >= 0 && z.xmin < lmap3.wid && prevYmax >= 0 && prevYmax < lmap3.hei ? lmap3.decoGrid[z.xmin + prevYmax * lmap3.wid] : 0);
                     flag2 = DecoFlags.has(decoGrid2, NearWall);
                 } else {
                     flag2 = false;
@@ -225,9 +223,8 @@ class AncientTemple extends BiomeDisp {
                 var flag7: Bool;
                 if (min5 >= 2) {
                     var lmap8: LevelMap = (this : level.LevelDisp).lmap;
-                    var zXmin3: Int = z.xmin;
                     var diff: Int = z.ymax - thei;
-                    var decoGrid7: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && diff >= 0 && diff < lmap8.hei ? lmap8.decoGrid[zXmin3 + diff * lmap8.wid] : 0);
+                    var decoGrid7: Int = (z.xmin >= 0 && z.xmin < lmap8.wid && diff >= 0 && diff < lmap8.hei ? lmap8.decoGrid[z.xmin + diff * lmap8.wid] : 0);
                     flag7 = DecoFlags.has(decoGrid7, NearWall);
                 } else {
                     flag7 = false;
@@ -235,9 +232,8 @@ class AncientTemple extends BiomeDisp {
                 var flag8: Bool;
                 if (flag7) {
                     var lmap9: LevelMap = (this : level.LevelDisp).lmap;
-                    var zXmin4: Int = z.xmin;
                     var prevYmax: Int = z.ymax - 1;
-                    var decoGrid8: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && prevYmax >= 0 && prevYmax < lmap9.hei ? lmap9.decoGrid[zXmin4 + prevYmax * lmap9.wid] : 0);
+                    var decoGrid8: Int = (z.xmin >= 0 && z.xmin < lmap9.wid && prevYmax >= 0 && prevYmax < lmap9.hei ? lmap9.decoGrid[z.xmin + prevYmax * lmap9.wid] : 0);
                     flag8 = DecoFlags.has(decoGrid8, NearWall);
                 } else {
                     flag8 = false;

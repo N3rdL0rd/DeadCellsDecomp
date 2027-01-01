@@ -80,8 +80,7 @@ class QuickSword extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             this.chainHits++;
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("quickSwordCombo", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
+            this.cd.setF("quickSwordCombo", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
             if (this.chainHits > cast(this.itemInf.props.count, Int)) {
                 super.setCritFeedback(this.itemInf.props.duration);
             }
@@ -91,8 +90,7 @@ class QuickSword extends tool.Weapon {
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
         if (a.isSuccess()) {
             this.chainHits = 0;
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("quickSwordCombo");
+            this.cd.unset("quickSwordCombo");
             super.stopCritFeedback();
         }
     }

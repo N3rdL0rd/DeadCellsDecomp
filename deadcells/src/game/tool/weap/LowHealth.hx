@@ -65,10 +65,8 @@ class LowHealth extends tool.Weapon {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, this.checkCondition());
-        var item2: tool.InventItem = this.item;
-        var value: Float = cast(item2.getItemData().props.limit, Float) * atk.critMul;
-        var item3: tool.InventItem = this.item;
-        atk.critMul = value + cast(item3.getItemData().props.buff, Float) * this.owner.getLifeRatio();
+        var value: Float = cast(this.item.getItemData().props.limit, Float) * atk.critMul;
+        atk.critMul = value + cast(this.item.getItemData().props.buff, Float) * this.owner.getLifeRatio();
         tool.atk.AttackUtils.hit(atk, e);
     }
 

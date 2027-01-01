@@ -28,8 +28,7 @@ class HolyRain extends Entity {
         this.parent = parent;
         var itemInf: Data.Item = (item.getItemData());
         super.set_team(parent._team);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
         super.disableAllPhysics();
         this._level.fx.flashMask(472931, 0.5, 3);
         var assetsFx: SpriteLib = Assets.fx;
@@ -635,8 +634,7 @@ class HolyFire extends Entity {
         this.radius = cast(itemInf.props.width, Float) * 24.0;
         super.setPosPixel(px, py);
         super.set_team(parent._team);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_HolyWater_Loop, this.getFootX(), this.getCenterY(), null, null, null).holdWhile(() -> this.destroyed == false, true, (null : Null<(hxd.snd.Channel) -> Void>));
         super.disableAllPhysics();
     }
@@ -658,8 +656,7 @@ class HolyFire extends Entity {
         this.spr.blendMode = h2d.BlendMode.Add;
         super.set_sprAlpha(0.5);
         var endDuration: Float = (this.spr.lib.groups.get("fxHolyWaterFireEnd") : LibGroup).anim.length / 30.0;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("endAnim", (cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps, false);
+        this.cd.setF("endAnim", (cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

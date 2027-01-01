@@ -182,8 +182,7 @@ class UnstableGround extends en.LevelTrap {
         if (k == "pfOpen") {
             this.openGfx();
             this.setCollisionState(false);
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("pfClose", this.openedDurationS * this.cd.baseFps, false);
+            this.cd.setF("pfClose", this.openedDurationS * this.cd.baseFps, false);
         }
         if (k == "pfClose") {
             this.close();
@@ -195,16 +194,14 @@ class UnstableGround extends en.LevelTrap {
             return;
         }
         this.ready = false;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("pfOpen", this.beforeOpenS * this.cd.baseFps, false);
+        this.cd.setF("pfOpen", this.beforeOpenS * this.cd.baseFps, false);
     }
 
     public function close(): Void {
         if (this.ready) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("pfOpen");
+        this.cd.unset("pfOpen");
         this.closeGfx();
         this.setCollisionState(true);
         this.ready = true;

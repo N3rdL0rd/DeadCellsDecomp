@@ -49,8 +49,7 @@ class TeleportationRoR extends GameCinematic {
         for (e in this.hero._level.getEntities(en.TwitchPet)) {
             e.onHeroTeleport();
         }
-        var userUserStats: UserStats = this.hero._level.game.user.userStats;
-        userUserStats.teleportation++;
+        this.hero._level.game.user.userStats.teleportation++;
     }
 
     public function end(): Void {

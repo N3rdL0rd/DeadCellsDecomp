@@ -210,8 +210,7 @@ class Katana extends tool.Weapon {
         this.owner._level.fx.flashMask(9353156, 0.2, 0.1);
         this.owner._level.fx.frontShieldHit(this.owner, 6921449);
         this.owner._level.fx.hitLines(this.owner.getFootX(), this.owner.getCenterY(), this.owner.dir, 16777215, null);
-        var levelAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
-        levelAudio.playEvent(hxd.Res.sfx.env.hit_crit, 0.8, 1.2 + Math.random() * 0.19999999999999996, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.hit_crit, 0.8, 1.2 + Math.random() * 0.19999999999999996, null);
     }
 
     public function tryTeleport(): Void {
@@ -362,8 +361,7 @@ class Katana extends tool.Weapon {
                 this.owner.spr.get_anim().play("AtkKatanaA", null, null).stopOnLastFrame();
             }
         }
-        var mobsToHitLength: Int = this.mobsToHit.length;
-        if (mobsToHitLength > 0) {
+        if (this.mobsToHit.length > 0) {
             if (this.owner.hasSkin(null, "KatanaZero")) {
                 for (m in this.mobsToHit) {
                     this.playHitFx(m);

@@ -107,14 +107,11 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             this.hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
             @:step {
                 var targetCellX: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
-                var heroCx: Int = this.hero.cx;
-                var heroXr: Float = this.hero.xr;
-                var timeToFly2: Float = Math.abs((targetCellX - (heroCx + heroXr - 0.5)) / 18.0);
+                var timeToFly2: Float = Math.abs((targetCellX - (this.hero.cx + this.hero.xr - 0.5)) / 18.0);
                 timeToFly = timeToFly2;
             };
             @:step {
-                var cd2: Cooldown = this.cd;
-                cd2.setF("takePortal", timeToFly * this.cd.baseFps, true, null);
+                this.cd.setF("takePortal", timeToFly * this.cd.baseFps, true, null);
             };
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_teleport, null, null, null);
             100;

@@ -181,9 +181,8 @@ class Chain {
     }
 
     public function dispose(): Void {
-        var chainSpriteBatch: HSpriteBatch = this.chainSpriteBatch;
-        if (chainSpriteBatch != null && chainSpriteBatch.parent != null) {
-            chainSpriteBatch.parent.removeChild(chainSpriteBatch);
+        if (this.chainSpriteBatch != null && this.chainSpriteBatch.parent != null) {
+            this.chainSpriteBatch.parent.removeChild(this.chainSpriteBatch);
         }
         if (this.chainSegments != null) {
             var chainSegmentsLength: Int = this.chainSegments.length;
@@ -243,8 +242,7 @@ class Chain {
                     newRotation += Math.PI;
                 }
             }
-            var attachedEntitySpr: HSprite = this.attachedEntity.spr;
-            attachedEntitySpr.rotation = newRotation;
+            this.attachedEntity.spr.rotation = newRotation;
         }
         if (this.mode == tool.ChainMode.InverseKinematic) {
             var firstSegment: tool.Chain.ChainSegment = this.chainSegments[0];

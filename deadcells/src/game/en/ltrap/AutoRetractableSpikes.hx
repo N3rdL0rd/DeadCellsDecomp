@@ -21,11 +21,10 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
 
     public override function goIn(instant: Bool): Void {
         super.goIn(instant);
-        var cd2: tool.Cooldown = this.cd;
         var tIn: Float = this.tIn;
         var value: Float = (Main.ME.options.assistMode.easyTrap ? this.tIn / 2.0 : 0.0);
         var frames: Float = (tIn + value) * this.cd.baseFps;
-        cd2.setF("goOut", frames, false);
+        this.cd.setF("goOut", frames, false);
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {

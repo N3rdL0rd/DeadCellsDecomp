@@ -167,9 +167,8 @@ class RotatingBall extends en.LevelTrap {
 
     public override function dispose(): Void {
         super.dispose();
-        var ball: HSprite = this.ball;
-        if (ball != null && ball.parent != null) {
-            ball.parent.removeChild(ball);
+        if (this.ball != null && this.ball.parent != null) {
+            this.ball.parent.removeChild(this.ball);
         }
         for (e in this.chains) {
             if (e != null && e.parent != null) {
@@ -221,8 +220,7 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public function setBloodSprite(): Void {
-        var ball: HSprite = this.ball;
-                ball.set(null, "spikeBallBlood");
+                this.ball.set(null, "spikeBallBlood");
     }
 
     public function onHitHero(h: en.Hero): Void {

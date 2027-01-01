@@ -21,10 +21,8 @@ class Heart extends en.Loot {
     public function new(lvl: pr.Level, x: Int, y: Int, big: Bool = false) {
         super(lvl, x, y);
         this.big = big;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("pickLock");
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("pickLock", 0.2 * this.cd.baseFps, false);
+        this.cd.unset("pickLock");
+        this.cd.setF("pickLock", 0.2 * this.cd.baseFps, false);
         this.pickDist = 1.3;
         this.tailColor = 16749082;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
@@ -70,10 +68,9 @@ class Heart extends en.Loot {
         for (h in this._level.getEntities(en.Hero)) {
             var spr: HSprite;
             spr = this.spr;
-            var sprX: Float = this.spr.x;
             var radius: Float;
             radius = this.radius;
-            var value: Float = sprX + this.radius;
+            var value: Float = this.spr.x + this.radius;
             var cx: Int = h.cx;
             var cx2: Float = cx;
             var hXr: Float = h.xr;

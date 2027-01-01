@@ -269,8 +269,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         throw "Not a OldMobSkill: " + "stomp";
                     }
                     Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null);
-                    var cd2: tool.Cooldown = this.cd;
-                    cd2.unset("stomping");
+                    this.cd.unset("stomping");
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
                 }
@@ -283,14 +282,12 @@ class Hand extends en.mob.boss.giant.HandBase {
                     var yPx: Float = this.getFootY();
                     var value3: Float = (this.giant.combatZoneCYMax - 1 - 8) * 24;
                     if (Math.sqrt((xPx - targetX) * (xPx - targetX) + (yPx - value3) * (yPx - value3)) < 2.0) {
-                        var cd3: tool.Cooldown = this.cd;
-                        cd3.setF("stomping", 99999.0 * this.cd.baseFps, false);
+                        this.cd.setF("stomping", 99999.0 * this.cd.baseFps, false);
                     }
                 } else {
                     super.lockAiS(inf.lockAiAfter);
                     this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
-                    var cd4: tool.Cooldown = this.cd;
-                    cd4.unset("hellStomping");
+                    this.cd.unset("hellStomping");
                 }
             }
         }
@@ -430,8 +427,7 @@ class Hand extends en.mob.boss.giant.HandBase {
 
     public override function doSuperCharge(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
         this.superCharges++;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("superCharged", inf.lockAiAfter * this.cd.baseFps, false);
+        this.cd.setF("superCharged", inf.lockAiAfter * this.cd.baseFps, false);
         this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
         this.giant.updateSuperCharges(this.right, this.superCharges);
         atk.playReleaseSfx(null, null);
@@ -448,8 +444,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         this.superCharges = 0;
         this.giant.updateSuperCharges(this.right, this.superCharges);
         this.consecutiveStompCount = en.mob.boss.giant.Hand.N_CONSECUTIVE_STOMPS;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function startAction(action: en.mob.boss.giant.GHAction): Void {
@@ -457,8 +452,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             case GH_Grounded:
                 this.giant.onHandGrounded(this);
             case GH_Stomp:
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("track", 99999.0 * this.cd.baseFps, false);
+                this.cd.setF("track", 99999.0 * this.cd.baseFps, false);
             case GH_ShootGrid:
                 if (this.laserViseOnlyOnNextShoot) {
                     var leftHand: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
@@ -475,8 +469,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             throw "Not a OldMobSkill: " + "stomp";
         }
         Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.unset("track");
+        this.cd.unset("track");
     }
 
     public override function interruptSkills(): Void {

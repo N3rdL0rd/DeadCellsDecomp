@@ -83,15 +83,12 @@ class Trident extends tool.Weapon {
             owner.cy -= 1;
             this.owner.yr = 1.0;
         }
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.setF("unlockTridentChargeLoad", cast(chainInf.props.duration, Float) * this.owner.cd.baseFps, false);
-        var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2.setF("lockTridentCharge", (cast(chainInf.props.duration, Float) + cast(chainInf.props.duration2, Float)) * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("unlockTridentChargeLoad", cast(chainInf.props.duration, Float) * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("lockTridentCharge", (cast(chainInf.props.duration, Float) + cast(chainInf.props.duration2, Float)) * this.owner.cd.baseFps, false);
         this.hasBegunCharge = true;
         this.isCrit = false;
-        var this2: tool.weap.Trident = this;
         var propsCount: Int = cast(chainInf.props.count, Int);
-        this2.canTurnNbLeft = propsCount;
+        this.canTurnNbLeft = propsCount;
         return propsCount;
     };
             s.dynOnCharging = function(r: Float) {

@@ -26,9 +26,8 @@ class JumpDown extends tool.HeroMainSkill {
             var hasColl: Bool;
             if (flag) {
                 var levelMap: LevelMap = this.hero._level.map;
-                var heroCx: Int = this.hero.cx;
                 var belowHeroCy: Int = this.hero.cy + 1;
-                hasColl = levelMap.hasColl(heroCx, belowHeroCy);
+                hasColl = levelMap.hasColl(this.hero.cx, belowHeroCy);
             } else {
                 hasColl = false;
             }
@@ -57,10 +56,9 @@ class JumpDown extends tool.HeroMainSkill {
                 if (this.hero._level.game.user.tutorial.current == "jumpDown") {
                     if (this.hero.isOnGround()) {
                         var levelMap: LevelMap = this.hero._level.map;
-                        var heroCx3: Int = this.hero.cx;
                         var belowHeroCy: Int = this.hero.cy + 1;
                         var flag5: Bool;
-                        if (levelMap.hasColl(heroCx3, belowHeroCy)) {
+                        if (levelMap.hasColl(this.hero.cx, belowHeroCy)) {
                             var levelMap: LevelMap = this.hero._level.map;
                             var heroCx4: Int = this.hero.cx;
                             var belowHeroCy: Int = this.hero.cy + 1;
@@ -213,10 +211,8 @@ class JumpDown extends tool.HeroMainSkill {
 
     public override function onStart(): Void {
         super.onStart();
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.setF("diveAttackOrJumpDownHeldLock", 0.2 * this.hero.cd.baseFps, false);
-        var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2.unset("wasOnGround");
+        this.hero.cd.setF("diveAttackOrJumpDownHeldLock", 0.2 * this.hero.cd.baseFps, false);
+        this.hero.cd.unset("wasOnGround");
         this.jumpDown();
     }
 
@@ -228,8 +224,7 @@ class JumpDown extends tool.HeroMainSkill {
         }
         if (Main.ME.options.holdToJump) {
             this.blackboard.isHoldJumpLock = true;
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("holdJumpLock", this.holdNormalJumpLock * this.cd.baseFps, false);
+            this.cd.setF("holdJumpLock", this.holdNormalJumpLock * this.cd.baseFps, false);
         }
         this.hero.dy = -0.1;
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.jump_down, 0.5, null, null);

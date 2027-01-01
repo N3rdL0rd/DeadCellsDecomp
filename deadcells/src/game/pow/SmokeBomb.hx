@@ -17,8 +17,7 @@ class SmokeBomb extends Power {
         if (this.item == null) {
             itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
         }
         var castTime: Null<Float> = itemData.props.castTime;
         this.owner.spr.get_anim().play("smokeBombAtk", null, null).stopOnLastFrame();
@@ -29,14 +28,12 @@ class SmokeBomb extends Power {
         }
         this.owner.setAffectS(5, cast(castTime, Float));
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("cast", cast(castTime, Float) * this.cd.baseFps, false);
+        this.cd.setF("cast", cast(castTime, Float) * this.cd.baseFps, false);
         var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData2 = (item4.getItemData());
+            itemData2 = (this.item.getItemData());
         }
         super.setDurationS(cast(castTime, Float) + super.getModifiedDuration(cast(itemData2.props.duration, Float)));
     }
@@ -952,8 +949,7 @@ class SmokeBomb extends Power {
             if (this.owner.affects[136].length > 0 && target.life <= 0) {
                 var aff: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = this.owner.getShortestAffect(136, null);
                 this.owner.removeAffects(aff);
-                var cd2: tool.Cooldown = this.cd;
-                cd2.setF("cast", 0.1 * this.cd.baseFps, false);
+                this.cd.setF("cast", 0.1 * this.cd.baseFps, false);
             }
         }
     }

@@ -260,9 +260,7 @@ class ShopCategory extends en.Interactive {
                 n4 = -1;
             } else {
                 var levelMap6: LevelMap = e2.getLevelMap();
-                var e2Cx: Int = e2.cx;
-                var e2Cy: Int = e2.cy;
-                var cellToRoom3: Int = (e2Cx >= 0 && e2Cx < levelMap6.wid && e2Cy >= 0 && e2Cy < levelMap6.hei ? levelMap6.cellToRoom[e2Cx + e2Cy * levelMap6.wid] : -1);
+                var cellToRoom3: Int = (e2.cx >= 0 && e2.cx < levelMap6.wid && e2.cy >= 0 && e2.cy < levelMap6.hei ? levelMap6.cellToRoom[e2.cx + e2.cy * levelMap6.wid] : -1);
                 n4 = cellToRoom3;
             }
             var n5: Int;
@@ -270,9 +268,7 @@ class ShopCategory extends en.Interactive {
                 n5 = -1;
             } else {
                 var levelMap7: LevelMap = this.getLevelMap();
-                var cx3: Int = this.cx;
-                var cy3: Int = this.cy;
-                var cellToRoom4: Int = (cx3 >= 0 && cx3 < levelMap7.wid && cy3 >= 0 && cy3 < levelMap7.hei ? levelMap7.cellToRoom[cx3 + cy3 * levelMap7.wid] : -1);
+                var cellToRoom4: Int = (this.cx >= 0 && this.cx < levelMap7.wid && this.cy >= 0 && this.cy < levelMap7.hei ? levelMap7.cellToRoom[this.cx + this.cy * levelMap7.wid] : -1);
                 n5 = cellToRoom4;
             }
             if (n4 == n5) {
@@ -296,9 +292,7 @@ class ShopCategory extends en.Interactive {
                 n7 = -1;
             } else {
                 var levelMap9: LevelMap = this.getLevelMap();
-                var cx4: Int = this.cx;
-                var cy4: Int = this.cy;
-                var cellToRoom6: Int = (cx4 >= 0 && cx4 < levelMap9.wid && cy4 >= 0 && cy4 < levelMap9.hei ? levelMap9.cellToRoom[cx4 + cy4 * levelMap9.wid] : -1);
+                var cellToRoom6: Int = (this.cx >= 0 && this.cx < levelMap9.wid && this.cy >= 0 && this.cy < levelMap9.hei ? levelMap9.cellToRoom[this.cx + this.cy * levelMap9.wid] : -1);
                 n7 = cellToRoom6;
             }
             if (n6 == n7) {

@@ -155,17 +155,14 @@ class TierSelectFree extends TierSelect {
     this.arrowUp = hSprite;
     var hSprite2: HSprite = Assets.ui.h_get("selectArrowUp", 0.5, 1.0, this.arrowUp);
     this.arrowUpOn = hSprite2;
-    var arrowUp2: HSprite = this.arrowUp;
-    arrowUp2.x = this.selection.width / 2.0;
+    this.arrowUp.x = this.selection.width / 2.0;
     this.arrowUpOn.alpha = 0.0;
     var hSprite3: HSprite = Assets.ui.h_get("selectArrowDownOff", 0.5, 0.0, this.selection);
     this.arrowDown = hSprite3;
     var hSprite4: HSprite = Assets.ui.h_get("selectArrowDown", 0.5, 0.0, this.arrowDown);
     this.arrowDownOn = hSprite4;
-    var arrowDown2: HSprite = this.arrowDown;
-    arrowDown2.x = this.selection.width / 2.0;
-    var arrowDown4: HSprite = this.arrowDown;
-    arrowDown4.y = this.selection.height / 2.0;
+    this.arrowDown.x = this.selection.width / 2.0;
+    this.arrowDown.y = this.selection.height / 2.0;
     this.arrowDownOn.alpha = 0.0;
     this.fInfo = new h2d.Flow(null);
     this.fInfo.set_minWidth(this.fInfo.set_maxWidth(this.fTier.maxWidth));
@@ -199,8 +196,7 @@ class TierSelectFree extends TierSelect {
     public override function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
         var tierInfo: Pkg_ui_TierSelectFree_TierInfoFree = new Pkg_ui_TierSelectFree_TierInfoFree(this.fTier, this.hero, wid, hei, ii, mainTier, this);
         tierInfo.inter.onMove = (e) -> {
-        var curTierId: Int = this.curTierId;
-        if (curTierId != this.tiers.indexOf(tierInfo, null)) {
+        if (this.curTierId != this.tiers.indexOf(tierInfo, null)) {
             var indexOf: Int = this.tiers.indexOf(tierInfo, null);
             this.select(indexOf);
         }
@@ -265,8 +261,7 @@ class TierSelectFree extends TierSelect {
         }
         var movementTime: Float = cast(v02, Float);
         var curSelectionY: Float = this.selection.y;
-        var selection: h2d.ScaleGrid = this.selection;
-        selection.y += offset;
+        this.selection.y += offset;
 
         this.tw.createS(this.selection.y, curSelectionY, TType.TEaseOut, movementTime);
         var arrowToChange: HSprite = this.arrowUpOn;
@@ -327,32 +322,28 @@ class TierSelectFree extends TierSelect {
         var flag7: Bool;
         var flag9: Bool;
         var flag10: Bool;
-        var controller2: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir4: Bool = controller2.isDownDir(13);
+        var isDownDir4: Bool = this.controller.isDownDir(13);
         var flag5: Bool;
         if (!isDownDir4) {
-            var controller3: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction2781: Int = 11;
             var isDownDir: Bool;
-            isDownDir = controller3.isDownDir(11);
+            isDownDir = this.controller.isDownDir(11);
             flag5 = !isDownDir;
         } else {
             flag5 = false;
         }
         var notIsDownDir: Bool;
         if (flag5) {
-            var controller4: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction5004: Int = 10;
-            var isDownDir2: Bool = controller4.isDownDir(10);
+            var isDownDir2: Bool = this.controller.isDownDir(10);
             notIsDownDir = !isDownDir2;
         } else {
             notIsDownDir = false;
         }
         var flag11: Bool;
         if (notIsDownDir) {
-            var controller5: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction7227: Int = 12;
-            var isDownDir3: Bool = controller5.isDownDir(12);
+            var isDownDir3: Bool = this.controller.isDownDir(12);
             flag11 = !isDownDir3;
         } else {
             flag11 = false;

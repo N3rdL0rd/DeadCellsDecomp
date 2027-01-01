@@ -969,12 +969,11 @@ class TPSword extends tool.Weapon {
         var tcy: Int = Std.int(y / 24.0);
         var txr: Float = (x - tcx * 24) / 24.0;
         var tyr: Float = (y - tcy * 24) / 24.0;
-        var owner2: en.Hero = this.owner;
         var dir: Int;
         if (e == null) {
-            dir = owner2.dir;
+            dir = this.owner.dir;
         } else {
-            if (owner2.getFootX() > e.getFootX()) {
+            if (this.owner.getFootX() > e.getFootX()) {
                 dir = -1;
             } else {
                 dir = 1;
@@ -1026,14 +1025,12 @@ class TPSword extends tool.Weapon {
             customSlowSpeed = cast -1;
         }
         viewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        var cd2: Pkg_libs_Cooldown = viewport.cd;
-        cd2.setF("slow", viewport.cd.baseFps, true, null);
+        viewport.cd.setF("slow", viewport.cd.baseFps, true, null);
         this.tpOnion((tcx + txr) * 24.0, (tcy + tyr) * 24.0);
         var previousEyeX: Float = this.owner.get_headX() + this.owner.dir * 24 * 1.0;
         var previousEyeY: Float = this.owner.get_headY();
         this.owner.safeTpTo(tcx, tcy, txr, tyr, true);
-        var owner3: en.Hero = this.owner;
-        owner3.dir = dirToE;
+        this.owner.dir = dirToE;
         if (tcx == e.cx) {
             this.owner.disableRepellingForS(0.1, true);
             e.bump(dirToE * cast(this.itemInf.props.bump, Float), 0.0, null);

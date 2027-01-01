@@ -47,7 +47,6 @@ class MobWalkBounce extends tool.mv.MobWalk {
 
     public override function cancelJump(): Void {
         super.cancelJump();
-        var parentCd: tool.Cooldown = this.parent.cd;
-        parentCd.unset("walkBounceJumping");
+        this.parent.cd.unset("walkBounceJumping");
     }
 }

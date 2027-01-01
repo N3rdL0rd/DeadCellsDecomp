@@ -28,23 +28,19 @@ class Tornado extends Power {
         if (this.item == null) {
             itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            itemData = (item3.getItemData());
+            itemData = (this.item.getItemData());
         }
         super.setDurationS(cast(itemData.props.duration, Float));
         if (this.item == null) {
             itemData2 = null;
         } else {
-            var item4: tool.InventItem = this.item;
-            itemData2 = (item4.getItemData());
+            itemData2 = (this.item.getItemData());
         }
-        var propsSpeed: Null<Float> = itemData2.props.speed;
-        this.speed = cast(propsSpeed, Float);
+        this.speed = cast(itemData2.props.speed, Float);
         if (this.item == null) {
             itemData3 = null;
         } else {
-            var item5: tool.InventItem = this.item;
-            itemData3 = (item5.getItemData());
+            itemData3 = (this.item.getItemData());
         }
         this.tickRate = cast(itemData3.props.tick, Float);
         if (this.item.hasAffix("DoubleSpeed")) {
@@ -185,16 +181,14 @@ class Tornado extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem = this.item;
-                itemData = (item3.getItemData());
+                itemData = (this.item.getItemData());
             }
             var widthPx: Float = cast(itemData.props.width, Float) * 24.0;
             var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem = this.item;
-                itemData2 = (item4.getItemData());
+                itemData2 = (this.item.getItemData());
             }
             this.area = new tool.Area(widthPx, cast(itemData2.props.height, Float) * 24.0);
             var sfx: Event = this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_tornado, this.curX, this.curY, 0.4, null, null);
@@ -1290,8 +1284,7 @@ class Tornado extends Power {
 
     public function spawnShark(sharkW: tool.Weapon): en.bu.Shark {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(sharkW, null);
-        var sharkWItem: tool.InventItem = sharkW.item;
-        var inf: Data.Item = (sharkWItem.getItemData());
+        var inf: Data.Item = (sharkW.item.getItemData());
         var sharknadoInf = Data.truelle.byId.get("SharkTornado");
         var owner: Entity = this.owner;
         var value: Float = -Math.PI / 3.0;

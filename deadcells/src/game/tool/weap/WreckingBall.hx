@@ -23,14 +23,12 @@ class WreckingBall extends tool.Weapon {
         this.chain.canCollide = true;
         this.chain.init(this.owner._level, 20, null, null);
         this.chain.setMode(tool.ChainMode.InverseKinematic);
-        var chain2: tool.Chain = this.chain;
         var chainEndX: (Void -> Null<Float>) = this.getChainEndX;
         var chainEndX2: (Void -> Float) = (chainEndX == null ? null : () -> cast(chainEndX(), Float));
-        chain2.getEndX = chainEndX2;
-        var chain3: tool.Chain = this.chain;
+        this.chain.getEndX = chainEndX2;
         var chainEndY: (Void -> Null<Float>) = this.getChainEndY;
         var chainEndY2: (Void -> Float) = (chainEndY == null ? null : () -> cast(chainEndY(), Float));
-        chain3.getEndY = chainEndY2;
+        this.chain.getEndY = chainEndY2;
         this.chain.getStartX = this.getChainStartX;
         this.chain.getStartY = this.getChainStartY;
     }
@@ -329,8 +327,7 @@ class WreckingBall extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             if (super.get_cycle() == 2 && e.life > 0 && !e.destroyed) {
-                var eCd: tool.Cooldown = e.cd;
-                eCd.setF("hitByWreckingBallDirectStrike", 0.5 * e.cd.baseFps, false);
+                e.cd.setF("hitByWreckingBallDirectStrike", 0.5 * e.cd.baseFps, false);
             }
             var props2: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
             if (props2.bump != null) {
@@ -360,8 +357,7 @@ class WreckingBall extends tool.Weapon {
         var props: Data.Weapon_strikeChain_props = cinf.props;
         if (props.threshold != null) {
             var frameShake: Int = Std.int(cast(cinf.props.threshold, Float));
-            var sprGroupName: String = this.owner.spr.groupName;
-            if (sprGroupName == cinf.animId && indexFrame == frameShake) {
+            if (this.owner.spr.groupName == cinf.animId && indexFrame == frameShake) {
                 this.doGroundShake(cinf);
             }
         }

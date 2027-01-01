@@ -35,8 +35,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
             this.cy += cast(spawnYOffset, Int);
         }
         if (waitTime != (cast 0)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("waitToMove", cast(waitTime, Float) * this.cd.baseFps, false);
+            this.cd.setF("waitToMove", cast(waitTime, Float) * this.cd.baseFps, false);
         }
         this.savedSnappeds = new Array();
     }
@@ -89,8 +88,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         this.brightLerp = 0.0;
         this.spr.colorize(16777215);
         if (respawnTime != 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("respawn", respawnTime * this.cd.baseFps, false);
+            this.cd.setF("respawn", respawnTime * this.cd.baseFps, false);
         } else {
             this.respawn();
         }
@@ -100,16 +98,13 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
             }
         }
         var middlePF: en.inter.DookuBreakableFloor = this._level.getEntities(en.inter.DookuBreakableFloor)[1];
-        var middlePFCd: tool.Cooldown = middlePF.cd;
-        middlePFCd.unset("respawn");
+        middlePF.cd.unset("respawn");
         middlePF.respawn();
     }
 
     public function respawn(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("justRespawned", 3.0 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.unset("respawn");
+        this.cd.setF("justRespawned", 3.0 * this.cd.baseFps, false);
+        this.cd.unset("respawn");
         super.setAsNotAStablePos(false);
         this.enabled = true;
         this.spr.set_visible(true);
@@ -136,13 +131,12 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.targetTween != null) {
-            var brightLerp: Float = this.brightLerp;
             var red: Float = 16777215 >>> 16;
-            var mixedRed: Float = red + ((0 >>> 16) - red) * brightLerp;
+            var mixedRed: Float = red + ((0 >>> 16) - red) * this.brightLerp;
             var green: Float = 16777215 >>> 8 & 255;
-            var mixedGreen: Float = green + ((0 >>> 8 & 255) - green) * brightLerp;
+            var mixedGreen: Float = green + ((0 >>> 8 & 255) - green) * this.brightLerp;
             var blue: Float = 16777215 & 255;
-            var mixedBlue: Float = blue + ((0 & 255) - blue) * brightLerp;
+            var mixedBlue: Float = blue + ((0 & 255) - blue) * this.brightLerp;
             var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
             this.spr.colorize(color);
             super.addForce(Math.random() * 0.06 * (Std.random(2) * 2 - 1));

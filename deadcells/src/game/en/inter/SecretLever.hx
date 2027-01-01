@@ -137,9 +137,8 @@ class SecretLever extends en.Interactive {
         if (rune != null && rune.parent != null) {
             rune.parent.removeChild(rune);
         }
-        var outlineDummy: HSprite = this.outlineDummy;
-        if (outlineDummy != null && outlineDummy.parent != null) {
-            outlineDummy.parent.removeChild(outlineDummy);
+        if (this.outlineDummy != null && this.outlineDummy.parent != null) {
+            this.outlineDummy.parent.removeChild(this.outlineDummy);
         }
         super.disposeGfx();
     }

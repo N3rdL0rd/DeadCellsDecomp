@@ -627,9 +627,8 @@ class LevelStruct {
         var noFlag: Bool;
         if (ref.flags & 8 != 0) {
             var n2: Null<Int> = 15;
-            var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-            var hasFlag: Bool = n2 != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-                || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+            var hasFlag: Bool = n2 != null ? this.lInfos.flagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? this.lInfos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lInfos.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lInfos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || this.lInfos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             noFlag = !hasFlag;
         } else {
             noFlag = false;
@@ -874,9 +873,8 @@ class LevelStruct {
         var noFlag: Bool;
         if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode()) {
             var n: Null<Int> = 0;
-            var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-            var hasFlag: Bool = null != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
-                || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+            var hasFlag: Bool = null != null ? this.lInfos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lInfos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lInfos.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? this.lInfos.flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
+                || this.lInfos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             noFlag = !hasFlag;
         } else {
             noFlag = false;

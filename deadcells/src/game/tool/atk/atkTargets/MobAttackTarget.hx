@@ -128,8 +128,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
             && atk.dmgType == DamageType.Physical
             && this.parent.infos.props.directHitStunChance != null;
         if (hasDirectHitStunChance && atk.breachBonus > -1.0) {
-            var parent8: en.Mob = this.parent;
-            var c: Float = cast(parent8.infos.props.directHitStunChance, Float) * (this.parent.elite ? 0.15 : 1.0);
+            var c: Float = cast(this.parent.infos.props.directHitStunChance, Float) * (this.parent.elite ? 0.15 : 1.0);
             if (this.parent.elite) {
                 f = this.parent.getDiminishingFactor(5, 1, 5, null);
             } else {

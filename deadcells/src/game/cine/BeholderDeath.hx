@@ -126,14 +126,13 @@ class BeholderDeath extends GameCinematic {
 
     public function bodyExplosion(): Void {
         this.b.canBreath = false;
-        var tw2: Tweenie = this.tw;
         var fn: (Void -> Dynamic) = function(): Dynamic {
         var arg0B: en.mob.boss.Beholder = this.b;
         return (arg0B.sprScaleX + arg0B.sprScaleY) * 0.5;
     };
         var fn2: (Void -> Float) = (fn == null ? null : () -> cast(fn(), Float));
 
-        var _tween: Tween = tw2.create_(fn2, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(fn2, function(_setV: Dynamic) {
         var arg0B: en.mob.boss.Beholder = this.b;
         arg0B.sprScaleX = arg0B.sprScaleY = cast(_setV, Float);
     }, null, 2.0, TType.TBurnOut, 200.0);
@@ -162,12 +161,10 @@ class BeholderDeath extends GameCinematic {
         var i: Int = 0;
         while (i < 50) {
             i++;
-            var level2: pr.Level = this.b._level;
             var bX: Float = this.b.getFootX();
             var bCenterY: Float = this.b.getCenterY();
             var affixes = this.b.receivedAffixes;
-            var flesh1: Null<Int> = this.b.infos.flesh1;
-            var bp: en.BodyPart = new en.BodyPart(level2, bX, bCenterY, cast affixes, cast([flesh1, this.b.infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
+            var bp: en.BodyPart = new en.BodyPart(this.b._level, bX, bCenterY, cast affixes, cast([this.b.infos.flesh1, this.b.infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
             bp.init();
             bp.bump(Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 2.0 * (Std.random(2) * 2 - 1), null);
             var random: Float = Math.random();

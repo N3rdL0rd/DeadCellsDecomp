@@ -39,8 +39,7 @@ class S_HeroChicken extends en.Mob {
     }
 
     public function setDurationS(t: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("alive", t * this.cd.baseFps, false);
+        this.cd.setF("alive", t * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -271,8 +270,7 @@ absDiff;
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
         if (this.cd.has("jumping")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.unset("jumping");
+            this.cd.unset("jumping");
             this.frict = Const.value0("EntityFriction");
         }
     }

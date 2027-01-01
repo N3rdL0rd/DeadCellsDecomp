@@ -278,13 +278,11 @@ class RotatingAxes extends en.LevelTrap {
 
     public override function dispose(): Void {
         super.dispose();
-        var axe02: HSprite = this.axe0;
-        if (axe02 != null && axe02.parent != null) {
-            axe02.parent.removeChild(axe02);
+        if (this.axe0 != null && this.axe0.parent != null) {
+            this.axe0.parent.removeChild(this.axe0);
         }
-        var axe12: HSprite = this.axe1;
-        if (axe12 != null && axe12.parent != null) {
-            axe12.parent.removeChild(axe12);
+        if (this.axe1 != null && this.axe1.parent != null) {
+            this.axe1.parent.removeChild(this.axe1);
         }
         var e: HSprite = null;
         for (e2 in this.chains0) {

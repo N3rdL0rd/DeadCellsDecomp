@@ -22,8 +22,7 @@ class DookuMagmaBall extends en.Bullet {
 
     public override function init(): Void {
         super.init();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("noTouch", 0.1 * this.cd.baseFps, false);
+        this.cd.setF("noTouch", 0.1 * this.cd.baseFps, false);
         super.disableOutline();
     }
 

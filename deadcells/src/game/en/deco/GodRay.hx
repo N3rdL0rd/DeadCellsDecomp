@@ -29,8 +29,7 @@ class GodRay extends en.Deco {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsFx: SpriteLib = Assets.fx;
-        var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(this._level.fx.midAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         this.godRays.x = this.getFootX();
         var levelMap: LevelMap = this.getLevelMap();

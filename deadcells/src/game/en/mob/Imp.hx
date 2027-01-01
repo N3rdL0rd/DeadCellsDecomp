@@ -246,8 +246,7 @@ class Imp extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
+        this.cd.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

@@ -237,8 +237,7 @@ class Morpher extends en.Mob {
             for (e in this._level.getEntities(en.mob.Morpher)) {
                 if (!e.willMorph()) {
                     if (sec <= 0.0) {
-                        var eCd: tool.Cooldown = e.cd;
-                        eCd.unset("triggerLock");
+                        e.cd.unset("triggerLock");
                     } else {
                         e.cd.setS("triggerLock", sec, false);
                     }

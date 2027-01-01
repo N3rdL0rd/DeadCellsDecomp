@@ -9,8 +9,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         if (this.owner != null && this.owner.cd != null) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.unset("NoLauncherAchievement");
+            this.owner.cd.unset("NoLauncherAchievement");
         }
     }
 
@@ -41,8 +40,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var barrel: en.inter.LauncherExplosiveBarrel = new en.inter.LauncherExplosiveBarrel(this.owner._level, this.get_shootX(), this.get_shootY(), atk, lessBright);
         barrel.init();
-        var barrelSpr: HSprite = barrel.spr;
-        barrelSpr.rotation = Math.PI * 0.45;
+        barrel.spr.rotation = Math.PI * 0.45;
         barrel.activate();
         barrel.dir = this.owner.dir;
         barrel.bounce(true, false);
@@ -57,8 +55,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
     public override function get_shootX(): Float {
         var px: Float = super.get_shootX() + this.owner.dir * 12;
         var cx: Int = Std.int(px / 24.0);
-        var owner2: en.Hero = this.owner;
-        var levelMap: LevelMap = owner2.getLevelMap();
+        var levelMap: LevelMap = this.owner.getLevelMap();
         var cy: Int = this.owner.cy - 2;
         var throughWall: Bool = levelMap.hasColl(cx, cy) || !this.owner.sightCheckCase(cx, this.owner.cy - 2, false, (null : Null<Int>));
         if (throughWall) {

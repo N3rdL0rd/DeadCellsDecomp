@@ -44,8 +44,7 @@ class CollectorSpin extends Power {
             var me: pr.Game = pr.Game.ME;
             var hero: en.Hero;
             hero = me.hero;
-            var heroCd: tool.Cooldown = me.hero.cd;
-            if (heroCd.has("collectorSpinning" + i)) {
+            if (me.hero.cd.has("collectorSpinning" + i)) {
                 var frames: Float = pr.Game.ME.hero.cd.getF("collectorSpinning" + i);
                 ret = frames / pr.Game.ME.hero.cd.baseFps;
             }
@@ -368,8 +367,7 @@ class CollectorSpin extends Power {
             this.get_hudSkill().setIcon(Assets.getItem("CollectorSpin"));
         }
         this.item.getCountdown = () -> null;
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.unset("spinFx");
+        this.owner.cd.unset("spinFx");
         (cast this.owner : en.Hero).spr.get_anim().setStateAnimSpeed("atkSpin", 1.0);
         var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
         cd2.unset("noVolte");

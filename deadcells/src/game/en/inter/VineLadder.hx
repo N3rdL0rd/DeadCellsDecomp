@@ -119,8 +119,7 @@ class VineLadder extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (!this._level.game.hero.inventory.hasItem("LadderKey")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("shake", 0.5 * this.cd.baseFps, false);
+            this.cd.setF("shake", 0.5 * this.cd.baseFps, false);
         } else {
             this.activate();
             return;
@@ -161,13 +160,11 @@ class VineLadder extends en.Interactive {
                     levelMap2.addSpot(2, this.cx, y);
                 }
                 var levelMap3: LevelMap = this.getLevelMap();
-                var cx3: Float = this.cx;
                 var cy: Float = y;
-                levelMap3.addSpot(0, cx3, cy);
+                levelMap3.addSpot(0, this.cx, cy);
                 var levelMap4: LevelMap = this.getLevelMap();
-                var cx4: Float = this.cx;
                 var cy2: Float = y;
-                levelMap4.addSpot(18, cx4, cy2);
+                levelMap4.addSpot(18, this.cx, cy2);
                 y--;
                 this.ladderHei++;
             }
@@ -185,18 +182,15 @@ class VineLadder extends en.Interactive {
                     break;
                 }
                 var levelMap9: LevelMap = this.getLevelMap();
-                var cx6: Int = this.cx;
-                if (levelMap9.hasColl(cx6, y)) {
+                if (levelMap9.hasColl(this.cx, y)) {
                     foundHole = true;
                 }
                 var levelMap10: LevelMap = this.getLevelMap();
-                var cx7: Float = this.cx;
                 var cy: Float = y;
-                levelMap10.addSpot(0, cx7, cy);
+                levelMap10.addSpot(0, this.cx, cy);
                 var levelMap11: LevelMap = this.getLevelMap();
-                var cx8: Float = this.cx;
                 var cy2: Float = y;
-                levelMap11.addSpot(18, cx8, cy2);
+                levelMap11.addSpot(18, this.cx, cy2);
                 y++;
                 this.ladderHei++;
             }

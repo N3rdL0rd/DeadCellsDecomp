@@ -71,8 +71,7 @@ class PlagueDoctor extends en.inter.Npc {
                 gc.destroyed = true;
             });
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("chatted", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("chatted", 99999.0 * this.cd.baseFps, false);
     }
 
     public function playCuring(): Void {
@@ -97,8 +96,7 @@ class PlagueDoctor extends en.inter.Npc {
             end;
             gc.destroyed = true;
         });
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("cured", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("cured", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

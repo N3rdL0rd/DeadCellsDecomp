@@ -209,41 +209,33 @@ class CursedChest extends en.Interactive {
 
     public override function dispose(): Void {
         super.dispose();
-        var rockFront: HSprite = this.rockFront;
-        if (rockFront != null && rockFront.parent != null) {
-            rockFront.parent.removeChild(rockFront);
+        if (this.rockFront != null && this.rockFront.parent != null) {
+            this.rockFront.parent.removeChild(this.rockFront);
         }
-        var rockBack: HSprite = this.rockBack;
-        if (rockBack != null && rockBack.parent != null) {
-            rockBack.parent.removeChild(rockBack);
+        if (this.rockBack != null && this.rockBack.parent != null) {
+            this.rockBack.parent.removeChild(this.rockBack);
         }
         var top: HSprite = this.top;
         if (top != null && top.parent != null) {
             top.parent.removeChild(top);
         }
-        var headTop: HSprite = this.headTop;
-        if (headTop != null && headTop.parent != null) {
-            headTop.parent.removeChild(headTop);
+        if (this.headTop != null && this.headTop.parent != null) {
+            this.headTop.parent.removeChild(this.headTop);
         }
-        var headBot: HSprite = this.headBot;
-        if (headBot != null && headBot.parent != null) {
-            headBot.parent.removeChild(headBot);
+        if (this.headBot != null && this.headBot.parent != null) {
+            this.headBot.parent.removeChild(this.headBot);
         }
-        var eye02: HSprite = this.eye0;
-        if (eye02 != null && eye02.parent != null) {
-            eye02.parent.removeChild(eye02);
+        if (this.eye0 != null && this.eye0.parent != null) {
+            this.eye0.parent.removeChild(this.eye0);
         }
-        var eye12: HSprite = this.eye1;
-        if (eye12 != null && eye12.parent != null) {
-            eye12.parent.removeChild(eye12);
+        if (this.eye1 != null && this.eye1.parent != null) {
+            this.eye1.parent.removeChild(this.eye1);
         }
-        var chainLeft: HSprite = this.chainLeft;
-        if (chainLeft != null && chainLeft.parent != null) {
-            chainLeft.parent.removeChild(chainLeft);
+        if (this.chainLeft != null && this.chainLeft.parent != null) {
+            this.chainLeft.parent.removeChild(this.chainLeft);
         }
-        var chainRight: HSprite = this.chainRight;
-        if (chainRight != null && chainRight.parent != null) {
-            chainRight.parent.removeChild(chainRight);
+        if (this.chainRight != null && this.chainRight.parent != null) {
+            this.chainRight.parent.removeChild(this.chainRight);
         }
         this.godRays.remove();
     }
@@ -286,8 +278,7 @@ class CursedChest extends en.Interactive {
     public function open(by: en.Hero): Void {
         this.opener = by;
         super.closeSay();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("talk", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("talk", 99999.0 * this.cd.baseFps, false);
         new cine.CursedTreasureOpening(by, this);
     }
 
@@ -304,27 +295,22 @@ class CursedChest extends en.Interactive {
         this.dy = -0.1;
         HUD.ME.minimap.stopTracking(this);
         this._level.fx.flashMask(8936388, 0.3, 0.6);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
+        this.cd.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
             FlashLight.create(this._level, this.getFootX(), this.getCenterY(), 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
         this.popIdx = 0;
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("dropContent", 0.4 * this.cd.baseFps, false);
-        var cd4: tool.Cooldown = this.cd;
-        cd4.setF("curse", 1.9 * this.cd.baseFps, false);
-        var userUserStats: UserStats = this._level.game.user.userStats;
-        userUserStats.cursedChestOpened++;
+        this.cd.setF("dropContent", 0.4 * this.cd.baseFps, false);
+        this.cd.setF("curse", 1.9 * this.cd.baseFps, false);
+        this._level.game.user.userStats.cursedChestOpened++;
         var spr: HSprite = this.spr;
         spr.set(null, "chestOpen");
         this.top.set_visible(this.eye0.set_visible(this.eye1.set_visible(false)));
         this.headSurprise.set_visible(this.headTop.set_visible(this.headBot.set_visible(false)));
         var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
-        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
+        var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || levelMap.infos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             en.inter.DarknessRemover.spawn(this._level, this.cx - 5, this.cy, cast 9, true);
         }

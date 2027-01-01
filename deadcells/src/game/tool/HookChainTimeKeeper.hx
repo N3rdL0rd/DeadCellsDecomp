@@ -226,16 +226,13 @@ class HookChainTimeKeeper extends Process {
         this.wy = shootXHook;
         this.dx = 20.0 * Math.cos(ang);
         this.dy = 20.0 * Math.sin(ang);
-        var cd2: Pkg_libs_Cooldown = this.cd;
-        cd2.setF("extending", 0.5 * this.cd.baseFps, true, null);
+        this.cd.setF("extending", 0.5 * this.cd.baseFps, true, null);
         this.isBack = false;
         this.grappling.set_visible(true);
         for (p in this.parts) {
             p.set_visible(true);
         }
-        var lAudio: LevelAudio = this.owner._level.lAudio;
-        var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
-        var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
+        var e: Event = this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_hookshot, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
         e.holdWhile(this.isExtending, false, 0.1, null);
         this.cd.unset("retract");
     }
@@ -255,9 +252,7 @@ class HookChainTimeKeeper extends Process {
     }
 
     public function retract(): Void {
-        var lAudio: LevelAudio = this.owner._level.lAudio;
-        var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookpull;
-        var e: Event = lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
+        var e: Event = this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_hookpull, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
         e.holdWhile(this.isRetracting, false, 0.1, null);
         this.onRetractStart();
     }
@@ -267,8 +262,7 @@ class HookChainTimeKeeper extends Process {
         if (this.hooked != null) {
             var hooked: Entity = this.hooked;
             if (hooked.life > 0 && !hooked.destroyed) {
-                var hookedCd: tool.Cooldown = this.hooked.cd;
-                hookedCd.unset("inWallTolerance");
+                this.hooked.cd.unset("inWallTolerance");
                 this.hooked.removeAllAffects(16);
             }
             this.hooked = null;

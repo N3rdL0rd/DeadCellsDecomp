@@ -424,8 +424,7 @@ class SwampHeart extends BiomeDisp {
 
     public override function update(): Void {
         if (!this.cd.has("checkDLC")) {
-            var cd2: Cooldown = this.cd;
-            cd2.setF("checkDLC", Math.POSITIVE_INFINITY * this.cd.baseFps, true, null);
+            this.cd.setF("checkDLC", Math.POSITIVE_INFINITY * this.cd.baseFps, true, null);
             var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
                 var installMask: Int = 0;
@@ -440,8 +439,7 @@ class SwampHeart extends BiomeDisp {
                 installMaskCacheDirty = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            var badSeed: tool.DLCId = tool.DLCId.BadSeed;
-            switch (badSeed) {
+            switch (tool.DLCId.BadSeed) {
                 case RiseOfTheGiant:
                     installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
@@ -469,8 +467,7 @@ class SwampHeart extends BiomeDisp {
             installMaskCacheDirty2 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var badSeed2: tool.DLCId = tool.DLCId.BadSeed;
-        switch (badSeed2) {
+        switch (tool.DLCId.BadSeed) {
             case RiseOfTheGiant:
                 installMaskCacheDirty2 = tool.DLC.installMask & 1 != 0;
             case BadSeed:
@@ -707,25 +704,20 @@ class SwampHeart extends BiomeDisp {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var sbPollenFx: HSpriteBatch = this.sbPollenFx;
-        if (sbPollenFx != null && sbPollenFx.parent != null) {
-            sbPollenFx.parent.removeChild(sbPollenFx);
+        if (this.sbPollenFx != null && this.sbPollenFx.parent != null) {
+            this.sbPollenFx.parent.removeChild(this.sbPollenFx);
         }
-        var sbWaterFx: HSpriteBatch = this.sbWaterFx;
-        if (sbWaterFx != null && sbWaterFx.parent != null) {
-            sbWaterFx.parent.removeChild(sbWaterFx);
+        if (this.sbWaterFx != null && this.sbWaterFx.parent != null) {
+            this.sbWaterFx.parent.removeChild(this.sbWaterFx);
         }
-        var sbDisplaceFx: HSpriteBatch = this.sbDisplaceFx;
-        if (sbDisplaceFx != null && sbDisplaceFx.parent != null) {
-            sbDisplaceFx.parent.removeChild(sbDisplaceFx);
+        if (this.sbDisplaceFx != null && this.sbDisplaceFx.parent != null) {
+            this.sbDisplaceFx.parent.removeChild(this.sbDisplaceFx);
         }
-        var mTickVfxTop: HSpriteBatch = this.mTickVfxTop;
-        if (mTickVfxTop != null && mTickVfxTop.parent != null) {
-            mTickVfxTop.parent.removeChild(mTickVfxTop);
+        if (this.mTickVfxTop != null && this.mTickVfxTop.parent != null) {
+            this.mTickVfxTop.parent.removeChild(this.mTickVfxTop);
         }
-        var mTickVfxNormal: HSpriteBatch = this.mTickVfxNormal;
-        if (mTickVfxNormal != null && mTickVfxNormal.parent != null) {
-            mTickVfxNormal.parent.removeChild(mTickVfxNormal);
+        if (this.mTickVfxNormal != null && this.mTickVfxNormal.parent != null) {
+            this.mTickVfxNormal.parent.removeChild(this.mTickVfxNormal);
         }
         Assets.disposeAtlas(DynamicLoadAtlas.FxMamaTick);
     }

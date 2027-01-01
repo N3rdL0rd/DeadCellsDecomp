@@ -209,8 +209,7 @@ class Tailor extends en.inter.Npc {
                 }
             }
             var user3: User = this.getUser();
-            var iKind: tool.InventItemKind = i.kind;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(var85):
                     kindId = var85;
                     str = var85;

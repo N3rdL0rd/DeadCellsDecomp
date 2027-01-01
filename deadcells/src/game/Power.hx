@@ -50,8 +50,7 @@ class Power implements hxbit.Serializable {
     }
 
     public function setDurationS(v: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("duration", v * this.cd.baseFps, false);
+        this.cd.setF("duration", v * this.cd.baseFps, false);
     }
 
     public function destroy(): Void {

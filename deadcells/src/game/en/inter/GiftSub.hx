@@ -14,10 +14,8 @@ class GiftSub extends en.Interactive {
         this.radius = 24.0;
         super.initLife(Std.int(cast Const.value0("ChristmasGift")), null);
         this.isAlwaysUpdated = true;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("giftTalk", this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("alive", 2.5 * this.cd.baseFps, false);
+        this.cd.setF("giftTalk", this.cd.baseFps, false);
+        this.cd.setF("alive", 2.5 * this.cd.baseFps, false);
     }
 
     public override function canBeHit(): Bool {

@@ -849,8 +849,7 @@ if (t <= 0.0) {
         if (this.destroyed || this.cd.has("blockDone")) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("blockDone", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("blockDone", 99999.0 * this.cd.baseFps, false);
         this.playBlockSound();
         var flag: Bool;
         if (this.parent != null) {
@@ -1559,10 +1558,8 @@ if (t <= 0.0) {
 
     public function reachMaxDist(): Void {
         if (this.hasGravity && !this.cd.has("postFall")) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2.setF("postDisable", 0.4 * this.cd.baseFps, false);
-            var cd3: tool.Cooldown = this.cd;
-            cd3.setF("postFall", this.cd.baseFps, false);
+            this.cd.setF("postDisable", 0.4 * this.cd.baseFps, false);
+            this.cd.setF("postFall", this.cd.baseFps, false);
             this.frict = 0.95;
             this.gravity = this.endGravity;
         }

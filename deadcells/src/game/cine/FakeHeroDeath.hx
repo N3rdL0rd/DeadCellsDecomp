@@ -478,10 +478,9 @@ class FakeHeroDeath extends GameCinematic {
         while (i < rand) {
             i++;
             var pool: ParticlePool = this.pool;
-            var fxSb: HSpriteBatch = this.fxSb;
             var me: pr.Game = pr.Game.ME;
             var curLevel: pr.Level = me.curLevel;
-            var p: HParticle = pool.alloc(fxSb, (me.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDirt", (null : ((Int) -> Int)), null), null)), x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            var p: HParticle = pool.alloc(this.fxSb, (me.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDirt", (null : ((Int) -> Int)), null), null)), x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
             var value: Float = Math.random() * 0.5;
             var red: Float = ((c >>> 16) : UInt);
             var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * value;
@@ -588,14 +587,10 @@ class FakeHeroDeath extends GameCinematic {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.pool.update(this.tmod * 0.5, null);
-        var mask2: h2d.Bitmap = this.mask;
-        mask2.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
-        var mask3: h2d.Bitmap = this.mask;
-        mask3.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
-        var mask4: h2d.Bitmap = this.mask;
-        mask4.x = pr.Game.ME.curLevel.viewport.x - this.mask.scaleX * 0.5;
-        var mask5: h2d.Bitmap = this.mask;
-        mask5.y = pr.Game.ME.curLevel.viewport.y - this.mask.scaleY * 0.5;
+        this.mask.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
+        this.mask.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
+        this.mask.x = pr.Game.ME.curLevel.viewport.x - this.mask.scaleX * 0.5;
+        this.mask.y = pr.Game.ME.curLevel.viewport.y - this.mask.scaleY * 0.5;
         if (this.recoveringHero) {
             this.hero.setPosPixel(this.recoverX, this.recoverY);
             if (this.hero.spr.groupName != "Choke") {

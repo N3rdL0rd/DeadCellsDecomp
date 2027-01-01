@@ -15,8 +15,7 @@ class TimeDistorsion extends Power {
         var item: tool.InventItem = this.item;
         super.setDurationS(cast(item.getItemData().props.duration, Float));
         Audio.ME.fadeTimeDistortEffect(1.0);
-        var lAudio = this.owner._level.lAudio;
-        lAudio.playEvent(hxd.Res.sfx.active.active_timedist_start, null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_timedist_start, null, null, null);
     }
 
     public override function shouldChangeLevelWithHero(): Bool {

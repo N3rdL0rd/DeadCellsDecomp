@@ -127,9 +127,8 @@ class MobBecomesElite extends pr.InfectionRule {
             }
             elite.lockAiS(2.0);
             if (this.currentMobTransformed.cd.has("accountedInMobCount")) {
-                var eliteCd: tool.Cooldown = elite.cd;
                 var value: Float;
-                eliteCd.setF("accountedInMobCount", 99999.0 * elite.cd.baseFps, false);
+                elite.cd.setF("accountedInMobCount", 99999.0 * elite.cd.baseFps, false);
             }
             elite.initLife(elite.maxLife * lifeRatio, elite.maxLife);
             for (loot in this.currentMobTransformed.loots) {
@@ -138,8 +137,7 @@ class MobBecomesElite extends pr.InfectionRule {
             this.currentMobTransformed._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_elite_phase, null, null, null);
             this.currentMobTransformed.destroy();
         }
-        var cd2: Cooldown = this.cd;
-        cd2.setS("spawnElite", this.generateCDforMobBecomesEliteRule(), true, null);
+        this.cd.setS("spawnElite", this.generateCDforMobBecomesEliteRule(), true, null);
         this.currentMobTransformed = null;
     }
 

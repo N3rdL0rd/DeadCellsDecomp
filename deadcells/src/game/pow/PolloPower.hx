@@ -72,12 +72,9 @@ class PolloPower extends Entity {
         this.pHero.setAffectS(5, cast(this.baseInf.props.duration, Float));
         this.pHero.setAffectS(13, cast(this.baseInf.props.duration, Float));
         this.pHero.disableRepellingForS(cast(this.baseInf.props.duration, Float), null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("imAChickenNow", cast(this.baseInf.props.duration, Float) * this.cd.baseFps, false);
-        var pHeroCd: tool.Cooldown = this.pHero.cd;
-        pHeroCd.setF("imAChickenNow", cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3.setF("newBomb", this.delayBetweenBombs * this.cd.baseFps, false);
+        this.cd.setF("imAChickenNow", cast(this.baseInf.props.duration, Float) * this.cd.baseFps, false);
+        this.pHero.cd.setF("imAChickenNow", cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps, false);
+        this.cd.setF("newBomb", this.delayBetweenBombs * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -88,9 +85,8 @@ class PolloPower extends Entity {
         if (k == "newBomb") {
             this.dropBomb();
             if (this.cd != null) {
-                var cd2: tool.Cooldown = this.cd;
                 var value: Float;
-                cd2.setF("newBomb", this.delayBetweenBombs * this.cd.baseFps, false);
+                this.cd.setF("newBomb", this.delayBetweenBombs * this.cd.baseFps, false);
             }
         }
     }
@@ -104,8 +100,7 @@ class PolloPower extends Entity {
         this.pHero.heroHead.heroHasHead = skinInf.head;
         this.pHero.cx = this.cx;
         this.pHero.cy = this.cy;
-        var lAudio = this._level.lAudio;
-        lAudio.playEvent(hxd.Res.sfx.active.active_pollo_end, 1.2, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.active.active_pollo_end, 1.2, null, null);
         this.pHero.triggerOnStopAffixes(this.item);
         this.destroy();
     }
@@ -211,8 +206,7 @@ class PolloPower extends Entity {
         g.bump(-this.dir * 0.65, -0.25);
         g.cd.setF("gTimer", cast(this.baseInf.props.duration2, Float) * g.cd.baseFps, false);
         g.onTrigger = () -> {
-        var propsPower: Dynamic = this.baseInf.props.power;
-        var propsPower2: Float = Const.toFloat(propsPower);
+        var propsPower2: Float = Const.toFloat(this.baseInf.props.power);
         g.explosion(g, propsPower2, cast(this.baseInf.props.range, Float), cast(this.baseInf.props.bonus, Float), cast(this.baseInf.props.duration, Float) + cast(this.baseInf.props.duration2, Float) + 1.0);
     };
         this._level.lAudio.playEventAt(this.newBombSound, this.getFootX(), this.getCenterY(), 0.75, null, null);
@@ -252,14 +246,11 @@ class PolloPower extends Entity {
         if (isDown) {
             if (this._level != null && this.getLevelMap() != null) {
                 var groundMap: LevelMap = this.getLevelMap();
-                var groundX: Int = this.cx;
                 var groundY: Int = this.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(groundMap.hasColl(this.cx, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         var slopeMap: LevelMap = this.getLevelMap();
-                        var slopeX: Int = this.cx;
-                        var slopeY: Int = this.cy;
-                        flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag = this.cx >= 0 && this.cx < slopeMap.wid && this.cy >= 0 && this.cy < slopeMap.hei && slopeMap.collisions[this.cx + this.cy * slopeMap.wid] & 512 != 0;
                     } else {
                         flag = false;
                     }

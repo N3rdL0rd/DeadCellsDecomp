@@ -92,8 +92,7 @@ class Fogger extends en.Mob {
                     this._level.fx.emitShield(this.getFootX(), this.getCenterY(), 5074065);
                 }
                 if (!this.cd.hasSetS("tick", 0.2, false)) {
-                    var propsRange: Null<Float> = this.infos.props.range;
-                    var d2: Float = cast(propsRange, Float) * cast(this.infos.props.range, Float);
+                    var d2: Float = cast(this.infos.props.range, Float) * cast(this.infos.props.range, Float);
                     for (e in this._team.members) {
                         if (e == this) {
                             continue;

@@ -193,8 +193,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             } else {
                 if (this.hero.cd.has("backpackHoldedRangedExecute")) {
                     backpackWeapon.interrupt();
-                    var heroCd: tool.Cooldown = this.hero.cd;
-                    heroCd.unset("backpackHoldedRangedExecute");
+                    this.hero.cd.unset("backpackHoldedRangedExecute");
                 }
             }
         }
@@ -222,8 +221,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
     public override function onWeaponExecute(weapon: tool.Weapon): Void {
         super.onWeaponExecute(weapon);
         if (this.hero.cd.has("recentBackpackRoll") && weapon.item.isGroup(5) && this.hero.inventory.hasItem("P_Backpack_Ranged") && this.hero.inventory.hasWeaponInBackpack() && this.hero.inventory.getBackpackWeapon().isGroup(5)) {
-            var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd.unset("recentBackpackRoll");
+            this.hero.cd.unset("recentBackpackRoll");
             this.fireBackpackWeapon();
         }
     }
@@ -249,15 +247,13 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         p.alpha = 0.9;
                         p.blendMode = h2d.BlendMode.Add;
                         this.backpackDoAreaEffect(this.backpackRollAttackArea);
-                        var heroCd: tool.Cooldown = this.hero.cd;
-                        heroCd.setF("BackPack_Melee_Active", duration * this.hero.cd.baseFps, false);
+                        this.hero.cd.setF("BackPack_Melee_Active", duration * this.hero.cd.baseFps, false);
                     }
                 case 5:
                     if (this.hero.inventory.hasItem("P_Backpack_Ranged") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Ranged")) {
                         inf = Data.item.byId.get("P_Backpack_Ranged");
                         this.hero._level.fx.heroHeadPopFinal(this.hero, 9432831, false, true);
-                        var heroCd2: tool.Cooldown = this.hero.cd;
-                        heroCd2.setF("recentBackpackRoll", cast(inf.props.duration, Float) * this.hero.cd.baseFps, false);
+                        this.hero.cd.setF("recentBackpackRoll", cast(inf.props.duration, Float) * this.hero.cd.baseFps, false);
                     }
                 case 6:
                     if (this.hero.inventory.hasItem("P_Backpack_Shield") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Shield")) {
@@ -267,8 +263,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             this.backpackRollParryArea = new tool.Area(cast(inf.props.range, Float) * 24.0, null);
                         }
                         this.backpackRollParryArea.setRelativePos(this.hero, 0.0, 0.0);
-                        var heroCd3: tool.Cooldown = this.hero.cd;
-                        heroCd3.setF("BackPack_Shield_Active", duration * this.hero.cd.baseFps, false);
+                        this.hero.cd.setF("BackPack_Shield_Active", duration * this.hero.cd.baseFps, false);
                     }
             }
         }
@@ -315,8 +310,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         } else {
             var dynamicCharge: Int = backpackWeapon.get_curSkillInf().dynamicCharge.toInt();
             if (dynamicCharge == 1) {
-                var heroCd: tool.Cooldown = this.hero.cd;
-                heroCd.setF("backpackHoldedRangedExecute", cast(inf.props.duration2, Float) * this.hero.cd.baseFps, false);
+                this.hero.cd.setF("backpackHoldedRangedExecute", cast(inf.props.duration2, Float) * this.hero.cd.baseFps, false);
                 backpackWeapon.get_curSkill().canMoveDuringCharge = true;
                 this.heldChargeBackpackWeapon = backpackWeapon;
                 this.heldChargeBackpackWeapon.prepare(1.0);

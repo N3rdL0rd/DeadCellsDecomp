@@ -39,17 +39,15 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     distSq = 99999.0;
                 } else {
                     var sourceCx2: Int = source.cx;
-                    var sourceCx: Float = source.cx;
                     var sourceXr: Float = source.xr;
-                    var value3: Float = sourceCx + source.xr;
+                    var value3: Float = source.cx + source.xr;
                     var e1Cx: Int = e.cx;
                     var e1Cx2: Float = e.cx;
                     var e1Xr: Float = e.xr;
                     var value4: Float = value3 - (e1Cx2 + e.xr);
                     var sourceCy: Int = source.cy;
-                    var sourceCy2: Float = source.cy;
                     var sourceYr: Float = source.yr;
-                    var value5: Float = sourceCy2 + source.yr;
+                    var value5: Float = source.cy + source.yr;
                     var sourceHei: Float = source.hei;
                     var value6: Float = value5 - 0.020833333333333332 * source.hei;
                     var e1Cy2: Int = e.cy;
@@ -80,9 +78,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     dir = source.dir;
                 } else {
                     var sourceCx5: Int = source.cx;
-                    var sourceCx6: Float = source.cx;
                     var sourceXr3: Float = source.xr;
-                    var value11: Float = sourceCx6 + source.xr;
+                    var value11: Float = source.cx + source.xr;
                     var e1Cx7: Int = e.cx;
                     var e1Cx8: Float = e.cx;
                     var e1Xr3: Float = e.xr;
@@ -94,9 +91,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 }
                 var rand: Float = dir * (0.5 + Math.random() * 0.19999999999999996);
                 var sourceCy5: Int = source.cy;
-                var sourceCy6: Float = source.cy;
                 var sourceYr3: Float = source.yr;
-                var value13: Float = (sourceCy6 + source.yr) * 24.0;
+                var value13: Float = (source.cy + source.yr) * 24.0;
                 var sourceHei3: Float = source.hei;
                 var value14: Float = value13 - source.hei * 0.5;
                 var e1Cy7: Int = e.cy;
@@ -123,23 +119,19 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     distSq = 99999.0;
                 } else {
                     var sourceCx7: Int = source.cx;
-                    var sourceCx8: Float = source.cx;
                     var sourceXr4: Float = source.xr;
-                    var value19: Float = sourceCx8 + source.xr;
+                    var value19: Float = source.cx + source.xr;
                     var entityCx: Int = entity.cx;
-                    var entityCx2: Float = entity.cx;
                     var entityXr: Float = entity.xr;
-                    var value20: Float = value19 - (entityCx2 + entity.xr);
+                    var value20: Float = value19 - (entity.cx + entity.xr);
                     var sourceCy7: Int = source.cy;
-                    var sourceCy8: Float = source.cy;
                     var sourceYr4: Float = source.yr;
-                    var value21: Float = sourceCy8 + source.yr;
+                    var value21: Float = source.cy + source.yr;
                     var sourceHei4: Float = source.hei;
                     var value22: Float = value21 - 0.020833333333333332 * source.hei;
                     var entityCy: Int = entity.cy;
-                    var entityCy2: Float = entity.cy;
                     var entityYr: Float = entity.yr;
-                    var value23: Float = entityCy2 + entity.yr;
+                    var value23: Float = entity.cy + entity.yr;
                     var entityHei: Float = entity.hei;
                     var value24: Float = value23 - 0.020833333333333332 * entity.hei;
                     distSq = value20 * value20 + (value22 - value24) * (value22 - value24);

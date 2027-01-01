@@ -111,9 +111,8 @@ class Segment {
                 lSegs = rSegs;
                 rSegs = tmp;
             }
-            var lSegsLength: Int = lSegs.length;
             var rSegsLength: Int = rSegs.length;
-            var graph: BipartiteGraph = new BipartiteGraph(lSegsLength, rSegs.length);
+            var graph: BipartiteGraph = new BipartiteGraph(lSegs.length, rSegs.length);
             for (inter in g.intersections) {
                 if (lSegs == g.hSegs) {
                     graph.addEdge(inter.h, inter.v);

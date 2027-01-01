@@ -164,10 +164,9 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         this.spr.get_anim().play(this.repelSkillInf.execAnim, null, null).setSpeed(cast(this.repelSkillInf.execAnimSpd, Float)).stopOnLastFrame();
         this.repelSkill.playReleaseSfx(null, null);
     };
-        var repelSkill: OldSkill = this.repelSkill;
         var playWeaponFx: (Void -> HSprite) = () -> this._level.fx.playWeaponFx(this, "fxShovelC", cast(this.repelSkillInf.chargeAnimSpd, Float) * this.repelSkill.getCastSpeed(), null, null, null);
         var playWeaponFx2: (Void -> Void) = playWeaponFx;
-        repelSkill.dynOnFxFrame = playWeaponFx2;
+        this.repelSkill.dynOnFxFrame = playWeaponFx2;
         this.repelSkill.dynOnChargeComplete = function() {
         var arg0RepelArea: tool.Area;
         var value2: Float;
@@ -451,8 +450,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                 if (repelArea.relativeTo == null) {
                                     value = repelArea.x;
                                 } else {
-                                    var relativeTo2: Entity = repelArea.relativeTo;
-                                    value = relativeTo2.getFootX() + repelArea.x * repelArea.relativeTo.dir;
+                                    value = repelArea.relativeTo.getFootX() + repelArea.x * repelArea.relativeTo.dir;
                                 }
                                 var flag3: Bool;
                                 if (value >= g.getFootX() - g.radius - repelArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
@@ -460,8 +458,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                     if (repelArea.relativeTo == null) {
                                         value2 = repelArea.x;
                                     } else {
-                                        var relativeTo3: Entity = repelArea.relativeTo;
-                                        value2 = relativeTo3.getFootX() + repelArea.x * repelArea.relativeTo.dir;
+                                        value2 = repelArea.relativeTo.getFootX() + repelArea.x * repelArea.relativeTo.dir;
                                     }
                                     flag3 = value2 < g.getFootX() + g.radius + repelArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
@@ -474,11 +471,9 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                         value3 = repelArea.y;
                                     } else {
                                         if (repelArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo4: Entity = repelArea.relativeTo;
-                                            value3 = relativeTo4.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
+                                            value3 = repelArea.relativeTo.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
                                         } else {
-                                            var relativeTo5: Entity = repelArea.relativeTo;
-                                            value3 = relativeTo5.getCenterY() + repelArea.y;
+                                            value3 = repelArea.relativeTo.getCenterY() + repelArea.y;
                                         }
                                     }
                                     flag4 = value3 >= g.getCenterY() - g.hei * 0.5 - repelArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -491,11 +486,9 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                         value4 = repelArea.y;
                                     } else {
                                         if (repelArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo6: Entity = repelArea.relativeTo;
-                                            value4 = relativeTo6.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
+                                            value4 = repelArea.relativeTo.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
                                         } else {
-                                            var relativeTo7: Entity = repelArea.relativeTo;
-                                            value4 = relativeTo7.getCenterY() + repelArea.y;
+                                            value4 = repelArea.relativeTo.getCenterY() + repelArea.y;
                                         }
                                     }
                                     flag2 = value4 < g.getCenterY() + g.hei * 0.5 + repelArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -507,8 +500,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                 if (repelArea.relativeTo == null) {
                                     value5 = repelArea.x;
                                 } else {
-                                    var relativeTo8: Entity = repelArea.relativeTo;
-                                    value5 = relativeTo8.getFootX() + repelArea.x * repelArea.relativeTo.dir;
+                                    value5 = repelArea.relativeTo.getFootX() + repelArea.x * repelArea.relativeTo.dir;
                                 }
                                 var flag5: Bool;
                                 if (value5 >= g.getFootX() - g.radius - repelArea.widPx * 0.5) {
@@ -516,8 +508,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                     if (repelArea.relativeTo == null) {
                                         value6 = repelArea.x;
                                     } else {
-                                        var relativeTo9: Entity = repelArea.relativeTo;
-                                        value6 = relativeTo9.getFootX() + repelArea.x * repelArea.relativeTo.dir;
+                                        value6 = repelArea.relativeTo.getFootX() + repelArea.x * repelArea.relativeTo.dir;
                                     }
                                     flag5 = value6 < g.getFootX() + g.radius + repelArea.widPx * 0.5;
                                 } else {
@@ -530,11 +521,9 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                         value7 = repelArea.y;
                                     } else {
                                         if (repelArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo10: Entity = repelArea.relativeTo;
-                                            value7 = relativeTo10.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
+                                            value7 = repelArea.relativeTo.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
                                         } else {
-                                            var relativeTo11: Entity = repelArea.relativeTo;
-                                            value7 = relativeTo11.getCenterY() + repelArea.y;
+                                            value7 = repelArea.relativeTo.getCenterY() + repelArea.y;
                                         }
                                     }
                                     flag6 = value7 >= g.getCenterY() - g.hei * 0.5 - repelArea.heiPx * 0.5;
@@ -547,11 +536,9 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                         value8 = repelArea.y;
                                     } else {
                                         if (repelArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo12: Entity = repelArea.relativeTo;
-                                            value8 = relativeTo12.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
+                                            value8 = repelArea.relativeTo.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
                                         } else {
-                                            var relativeTo13: Entity = repelArea.relativeTo;
-                                            value8 = relativeTo13.getCenterY() + repelArea.y;
+                                            value8 = repelArea.relativeTo.getCenterY() + repelArea.y;
                                         }
                                     }
                                     flag2 = value8 < g.getCenterY() + g.hei * 0.5 + repelArea.heiPx * 0.5;
@@ -565,19 +552,16 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                 if (repelArea.relativeTo == null) {
                                     value9 = repelArea.x;
                                 } else {
-                                    var relativeTo14: Entity = repelArea.relativeTo;
-                                    value9 = relativeTo14.getFootX() + repelArea.x * repelArea.relativeTo.dir;
+                                    value9 = repelArea.relativeTo.getFootX() + repelArea.x * repelArea.relativeTo.dir;
                                 }
                                 var value10: Float;
                                 if (repelArea.relativeTo == null) {
                                     value10 = repelArea.y;
                                 } else {
                                     if (repelArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo15: Entity = repelArea.relativeTo;
-                                        value10 = relativeTo15.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
+                                        value10 = repelArea.relativeTo.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
                                     } else {
-                                        var relativeTo16: Entity = repelArea.relativeTo;
-                                        value10 = relativeTo16.getCenterY() + repelArea.y;
+                                        value10 = repelArea.relativeTo.getCenterY() + repelArea.y;
                                     }
                                 }
                                 var gX: Float = g.getFootX();
@@ -588,8 +572,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                 if (repelArea.relativeTo == null) {
                                     value13 = repelArea.x;
                                 } else {
-                                    var relativeTo17: Entity = repelArea.relativeTo;
-                                    value13 = relativeTo17.getFootX() + repelArea.x * repelArea.relativeTo.dir;
+                                    value13 = repelArea.relativeTo.getFootX() + repelArea.x * repelArea.relativeTo.dir;
                                 }
                                 var flag7: Bool;
                                 if (g.getFootX() >= value13 - repelArea.widPx * 0.5 - g.radius * 0.75) {
@@ -597,8 +580,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                     if (repelArea.relativeTo == null) {
                                         value14 = repelArea.x;
                                     } else {
-                                        var relativeTo18: Entity = repelArea.relativeTo;
-                                        value14 = relativeTo18.getFootX() + repelArea.x * repelArea.relativeTo.dir;
+                                        value14 = repelArea.relativeTo.getFootX() + repelArea.x * repelArea.relativeTo.dir;
                                     }
                                     flag7 = g.getFootX() < value14 + repelArea.widPx * 0.5 + g.radius * 0.75;
                                 } else {
@@ -611,11 +593,9 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                         value15 = repelArea.y;
                                     } else {
                                         if (repelArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo19: Entity = repelArea.relativeTo;
-                                            value15 = relativeTo19.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
+                                            value15 = repelArea.relativeTo.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
                                         } else {
-                                            var relativeTo20: Entity = repelArea.relativeTo;
-                                            value15 = relativeTo20.getCenterY() + repelArea.y;
+                                            value15 = repelArea.relativeTo.getCenterY() + repelArea.y;
                                         }
                                     }
                                     flag8 = g.getCenterY() >= value15 - repelArea.heiPx * 0.5 - g.radius * 0.75;
@@ -628,11 +608,9 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                                         value16 = repelArea.y;
                                     } else {
                                         if (repelArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo21: Entity = repelArea.relativeTo;
-                                            value16 = relativeTo21.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
+                                            value16 = repelArea.relativeTo.getFootY() - repelArea.relativeTo.hei * 0.5 + repelArea.y;
                                         } else {
-                                            var relativeTo22: Entity = repelArea.relativeTo;
-                                            value16 = relativeTo22.getCenterY() + repelArea.y;
+                                            value16 = repelArea.relativeTo.getCenterY() + repelArea.y;
                                         }
                                     }
                                     flag2 = g.getCenterY() < value16 + repelArea.heiPx * 0.5 + g.radius * 0.75;

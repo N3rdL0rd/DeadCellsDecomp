@@ -292,8 +292,7 @@ class ItemDrop extends en.Interactive {
         this.dyAfterFloat = dyAfter;
         this.hasGravity = false;
         this.rspd = 0.0;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("itemFloat", s * this.cd.baseFps, false);
+        this.cd.setF("itemFloat", s * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -1295,8 +1294,7 @@ class ItemDrop extends en.Interactive {
         var kindId2: String = "AnyUp";
         var flag: Bool;
         if (kindId != "AnyUp") {
-            var itemKind2: tool.InventItemKind = this.item.kind;
-            switch (itemKind2) {
+            switch (this.item.kind) {
                 case Weapon(id):
                     kindId2 = id;
                 case Active(id):
@@ -1330,8 +1328,7 @@ class ItemDrop extends en.Interactive {
         }
         var flag2: Bool;
         if (!flag) {
-            var itemKind3: tool.InventItemKind = this.item.kind;
-            switch (itemKind3) {
+            switch (this.item.kind) {
                 case Weapon(id):
                     kindId2 = id;
                 case Active(id):
@@ -1365,8 +1362,7 @@ class ItemDrop extends en.Interactive {
         }
         var flag3: Bool;
         if (!flag2) {
-            var itemKind4: tool.InventItemKind = this.item.kind;
-            switch (itemKind4) {
+            switch (this.item.kind) {
                 case Weapon(id):
                     kindId2 = id;
                 case Active(id):
@@ -1400,8 +1396,7 @@ class ItemDrop extends en.Interactive {
         }
         var flag4: Bool;
         if (!flag3) {
-            var itemKind5: tool.InventItemKind = this.item.kind;
-            switch (itemKind5) {
+            switch (this.item.kind) {
                 case Weapon(id):
                     kindId2 = id;
                 case Active(id):
@@ -1434,11 +1429,9 @@ class ItemDrop extends en.Interactive {
             flag4 = true;
         }
         if (flag4) {
-            var rtPaired6120Obj = this._level.lAudio;
-            rtPaired6120Obj.playEventAt(hxd.Res.sfx.inter.drop_scroll, this.getFootX(), this.getCenterY(), null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_scroll, this.getFootX(), this.getCenterY(), null, null, null);
         } else {
-            var itemKind6: tool.InventItemKind = this.item.kind;
-            switch (itemKind6) {
+            switch (this.item.kind) {
                 case Weapon(id):
                     kindId2 = id;
                 case Active(id):
@@ -1468,8 +1461,7 @@ class ItemDrop extends en.Interactive {
             }
             var kindId3: String = "TridentMapQuarter";
             if (kindId2 == "TridentMapQuarter") {
-                var rtPaired7546Obj = this._level.lAudio;
-                rtPaired7546Obj.playEventAt(hxd.Res.sfx.inter.drop_blueprint, this.getFootX(), this.getCenterY(), null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_blueprint, this.getFootX(), this.getCenterY(), null, null, null);
             } else {
                 item = this.item;
                 if (item._itemData == null) {
@@ -1506,21 +1498,17 @@ class ItemDrop extends en.Interactive {
                     item._itemData = dataItem.byId.get(kindId3);
                 }
                 if (item._itemData.group == Data.Item_group.PreciousLoot) {
-                    var rtPaired9345Obj = this._level.lAudio;
-                    rtPaired9345Obj.playEvent(hxd.Res.sfx.inter.drop_goldbig, null, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.inter.drop_goldbig, null, null, null);
                 } else {
                     if (this.item.hasTag("Key")) {
-                        var rtPaired9577Obj = this._level.lAudio;
-                        rtPaired9577Obj.playEvent(hxd.Res.sfx.inter.drop_key, null, null, null);
+                        this._level.lAudio.playEvent(hxd.Res.sfx.inter.drop_key, null, null, null);
                     } else {
                         if (this.item.isHealing()) {
-                            var rtPaired9815Obj = this._level.lAudio;
-                            rtPaired9815Obj.playEventAt(hxd.Res.sfx.inter.drop_food, this.getFootX(), this.getCenterY(), null, null, null);
+                            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_food, this.getFootX(), this.getCenterY(), null, null, null);
                         } else {
                             if (this.item.hasAffix("Legendary")) {
                                 this._level.fx.flashMask(16754176, 0.3, 0.7);
-                                var rtPaired10634Obj = this._level.lAudio;
-                                rtPaired10634Obj.playEventAt(hxd.Res.sfx.inter.drop_legend, this.getFootX(), this.getCenterY(), null, null, null);
+                                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_legend, this.getFootX(), this.getCenterY(), null, null, null);
                             }
                         }
                     }

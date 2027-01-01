@@ -364,9 +364,8 @@ class PrisonRoof extends BiomeDisp {
         var rng: Rand = this.rng;
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
         rng.seed = seed;
-        var level2: pr.Level = this.level;
         var value: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 24.0;
-        (new en.deco.SuspendedCage(level2, px + (-12.0 + value), ymax, "chainTile", "chainBot", false, null)).init();
+        (new en.deco.SuspendedCage(this.level, px + (-12.0 + value), ymax, "chainTile", "chainBot", false, null)).init();
     }
 
     public function isCorrupt(): Bool {

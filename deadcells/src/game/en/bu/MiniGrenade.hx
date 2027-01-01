@@ -85,10 +85,8 @@ class MiniGrenade extends en.Bullet {
         }
         this.dir = dir;
         this.r += (this.dx + this.bdx) * 0.8 * super.get_tmod();
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.r;
-        var spr3: HSprite = this.spr;
-        spr3.scaleX = this.dir;
+        this.spr.rotation = this.r;
+        this.spr.scaleX = this.dir;
     }
 
     public override function fixedUpdate(): Void {

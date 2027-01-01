@@ -121,8 +121,7 @@ class Castle extends level.LevelStruct {
         end.addAfter(start, null);
         mainEntrance.addZChild(start, null);
         var id2: RoomNode = mainExit.struct.getId(end.uid);
-        var mainExitStruct: level.LevelStruct = mainExit.struct;
-        var zLinkId: Int = mainExitStruct.zLinkId++;
+        var zLinkId: Int = mainExit.struct.zLinkId++;
         mainExit.zLinks.push({ id: zLinkId, dest: id2, doorId: null, contentClue: null });
         id2.zLinks.push({ id: zLinkId, dest: mainExit, doorId: null, contentClue: null });
         var biome: String = Castle.hallwayBiome.shift();

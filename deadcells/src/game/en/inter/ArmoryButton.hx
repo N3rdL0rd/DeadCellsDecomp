@@ -52,8 +52,7 @@ class ArmoryButton extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var rtPaired105Obj = this._level.lAudio;
-        rtPaired105Obj.playEventAt(hxd.Res.sfx.inter.temple_switch, this.getFootX(), this.getFootY(), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, this.getFootX(), this.getFootY(), null, null, null);
         this.isActivated = true;
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
@@ -70,7 +69,6 @@ class ArmoryButton extends en.Interactive {
                     item.hasGravity = true;
                     item.deinterlaceBumpStrength = 0.5;
                 } else {
-                    var itemDelayer: Delayer = item.delayer;
                     var fn: (Void -> Void) = function() {
         var from: Float = item.getCenterY();
         var to: Float = from - 192.0;
@@ -81,7 +79,7 @@ class ArmoryButton extends en.Interactive {
         _tween.onUpdate = () -> item.setPosPixel(item.getFootX(), from + (to - from) * t);
         _tween.onEnd = () -> item.destroy();
     };
-                    itemDelayer.addS(null, fn, 0.1 * (item.cy - (19 + item.getRoom().y)));
+                    item.delayer.addS(null, fn, 0.1 * (item.cy - (19 + item.getRoom().y)));
                 }
             }
         }

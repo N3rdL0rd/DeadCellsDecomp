@@ -163,8 +163,7 @@ class HeartCounter extends h2d.Layers {
             var p: HParticle = HUD.ME.createPart(t, pt.x, pt.y, false);
             var value2: Float = i / (nparts - 1);
             var pFps2: Int = p.fps;
-            var pFps: Float = p.fps;
-            var delayF: Float = value2 * time * pFps;
+            var delayF: Float = value2 * time * p.fps;
             p.delayF = delayF;
             p.colorize(color);
             p.scaleX = pscaleW;

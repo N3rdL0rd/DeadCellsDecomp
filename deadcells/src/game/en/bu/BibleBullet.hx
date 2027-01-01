@@ -57,8 +57,7 @@ class BibleBullet extends en.Bullet {
         this.frict = cast(this.itemInf.props.frict, Float);
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.distance = cast(this.itemInf.props.distance, Float) * 24.0;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("destroy", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("destroy", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         var parent: Entity = this.parent;
         this.curAng = Math.atan2(this.getCenterY() - parent.getCenterY(), this.getFootX() - parent.getFootX());
     }

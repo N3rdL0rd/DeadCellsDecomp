@@ -184,8 +184,7 @@ class AttackUtils {
         } else {
             atkSource = null;
         }
-        var atkBaseDmg: Dynamic = atk.baseDmg;
-        var dmg: Float = Const.toFloat(atkBaseDmg);
+        var dmg: Float = Const.toFloat(atk.baseDmg);
         var missedDmg: Float = 0.0;
         dmg *= atk.dmgMultiplier;
         var dmgScaledAdd: Float = 0.0;

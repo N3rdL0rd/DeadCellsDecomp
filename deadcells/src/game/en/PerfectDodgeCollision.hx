@@ -44,14 +44,12 @@ class PerfectDodgeCollision extends Entity {
         super.setAffectResist(119, 1.0);
         this.bumpResistance = 1.0;
         super.disableAllPhysics();
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("destroy", duration * this.cd.baseFps, false);
+        this.cd.setF("destroy", duration * this.cd.baseFps, false);
     }
 
     public override function applyAttackResult(attackData: tool.atk.AttackData): Void {
         this.attackData = attackData;
-        var cd2: tool.Cooldown = this.cd;
-        cd2.setF("apply", 1.0, false);
+        this.cd.setF("apply", 1.0, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

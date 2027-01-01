@@ -693,12 +693,10 @@ class TentacleWhip extends tool.Weapon {
             if (tooFar) {
                 var dir: Int = (cast(this.hookX, Float) < this.owner.cx ? -1 : 1);
                 this.lastX = this.owner.getFootX();
-                var owner2: en.Hero = this.owner;
-                owner2.dir = dir;
+                this.owner.dir = dir;
                 this.owner.dx = dir * cast(this.itemInf.props.speed, Float);
                 this.owner.dy = 0.0;
-                var owner5: en.Hero = this.owner;
-                owner5.bdx *= 0.1;
+                this.owner.bdx *= 0.1;
                 this.owner.bdy = 0.0;
             } else {
                 this.stopPull();

@@ -603,9 +603,8 @@ class WallEgg extends en.Interactive {
             }
         }
         for (e in this.gibs) {
-            var eE: HSprite = e.e;
-            if (eE != null && eE.parent != null) {
-                eE.parent.removeChild(eE);
+            if (e.e != null && e.e.parent != null) {
+                e.e.parent.removeChild(e.e);
             }
         }
         this.veins = null;

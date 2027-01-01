@@ -305,8 +305,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 this.parent.removeFlawlessLoot(atk);
                 this.parent.checkCursedWeaponHit(atk);
                 if (atk.source != null && Std.is(atk.source, en.LevelTrap)) {
-                    var gameData: tool.GameData = this.parent._level.game.data;
-                    gameData.trapHitCount++;
+                    this.parent._level.game.data.trapHitCount++;
                 }
                 if (this.parent._level.game.data.money > 0) {
                     var value: Float = this.parent._level.game.data.money / goldToLoose;
