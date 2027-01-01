@@ -11,6 +11,7 @@ import Power;
 import tool.Weapon;
 import en.Active;
 
+@:build(injector.Fx.build())
 class BubbleShieldPower extends Power {
     public static function createCounterBullet(owner: en.Hero, item: tool.InventItem, sourceAtk: tool.atk.AttackData, cBullet: en.Bullet): en.Bullet {
         var values: Array<Float> = [80.0];
@@ -87,6 +88,7 @@ class BubbleShieldPower extends Power {
     public var repelGrenadeArea: tool.Area;
     public var parriedSomething: Bool;
 
+    @:inject
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var itemData: Data.Item;
@@ -101,33 +103,6 @@ class BubbleShieldPower extends Power {
         (cast this.owner : en.Hero).cancelVelocities();
         (cast this.owner : en.Hero).lockControlsS(cast(duration, Float));
         this.setDurationS(cast(duration, Float));
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var fx2: Fx = this.owner._level.fx;
         var owner3: Entity = this.owner;
         var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
@@ -145,15 +120,6 @@ class BubbleShieldPower extends Power {
         var color: Null<Int> = itemData2.props.color;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var _updateSrc: ((HParticle) -> Void) = this._killParticlesOnEndUpdate;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = fx2;
         var x: Float = ownerX;
         var y: Float = ownerCenterY;
@@ -210,6 +176,7 @@ class BubbleShieldPower extends Power {
         owner.setAffectS(29, duration + cast(itemData.commonProps.deployTimer, Float));
     }
 
+    @:inject
     public override function onEnd(): Void {
         super.onEnd();
         (cast this.owner : en.Hero).removeAllAffects(13);
@@ -225,33 +192,6 @@ class BubbleShieldPower extends Power {
             itemData = (item3.getItemData());
         }
         owner4.setAffectS(28, cast(itemData.commonProps.deployTimer, Float));
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var fx2: Fx = this.owner._level.fx;
         var owner5: Entity = this.owner;
         var ownerX: Float = (owner5.cx + owner5.xr) * 24.0;
@@ -275,15 +215,6 @@ class BubbleShieldPower extends Power {
         }
         var color: Null<Int> = itemData3.props.color;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = fx2;
         var x: Float = ownerX;
         var y: Float = ownerCenterY;

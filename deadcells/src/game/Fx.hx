@@ -28,6 +28,7 @@ import libs.misc.Tweenie.Tween;
 import shader.GradientHiLo;
 import shader.RedirectToDisplace;
 
+@:build(injector.Fx.build())
 class Fx extends Process {
     public var emitters: Array<Emitter>;
     public var pool: ParticlePool;
@@ -3212,45 +3213,10 @@ class Fx extends Process {
         p.set_lifeS(0.12 * cast(durationFactor, Float));
     }
 
+    @:inject
     public function tailLineSlash(x12: Float, y12: Float, x22: Float, y22: Float, c: Int, alpha: Float, thickness: Float, durationFactor: Null<Float> = 1.0, updateFn: ((HParticle) -> Void)): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var d: Float = distBetween(x12, y12, x22, y22);
         var ang: Float = atan2(y22 - y12, x22 - x12);
         var p: HParticle = (this : Null<Fx>).allocTop(fxLineWhite, x22, y22);
@@ -4329,6 +4295,7 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function landHeavy(x: Float, y: Float, rockCol: Null<Int> = 1119270, dustCol: Null<Int> = 7166019): Void {
         var a: HParticle = this.playAnimOld("fx_land", x, y, 1, cast 1, 0.4, false);
         a.a = 0.5;
@@ -4338,46 +4305,10 @@ class Fx extends Process {
         a.animXr = 0.5;
         a.animYr = 1.0;
         var p: HParticle;
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxBlurrySmoke2: tool.FxTileCache.FxTile = assetsFxTile._fxBlurrySmoke[Std.random(assetsFxTile._fxBlurrySmoke.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxDirt2: tool.FxTileCache.FxTile = assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fxDirt3: Fx = this;
         var rockCol2: tool.FxTileCache.FxTile = fxBlurrySmoke2;
         var dustCol2: tool.FxTileCache.FxTile = fxDirt2;
@@ -4993,45 +4924,10 @@ class Fx extends Process {
         p.set_lifeS(0.1);
     }
 
+    @:inject
     public function dirtSpout(x2: Float, y: Float, radius: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDirt: tool.FxTileCache.FxTile = assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx = this;
         var p: HParticle = fx.allocTopNormal(fxDirt, x2 + rnd(0.0, radius, true), y);
         p.groundY = y;
@@ -5752,45 +5648,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function cliffCuveBubble(x: Float, y: Float, wid: Float, hei: Float, intense: Bool, spriteBatchNormal: HSpriteBatch, spriteBatchDisp: HSpriteBatch): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxBubble2: tool.FxTileCache.FxTile = assetsFxTile._fxBubble[Std.random(assetsFxTile._fxBubble.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Bool = intense;
         var y2: tool.FxTileCache.FxTile = fxBubble2;
@@ -5849,45 +5710,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function shipwreckSeaBubbles(x2: Float, y2: Float, wid: Float, hei: Float, spriteBatchNormal: HSpriteBatch): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxBubble: tool.FxTileCache.FxTile = assetsFxTile._fxBubble[Std.random(assetsFxTile._fxBubble.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx = this;
         var p: HParticle = fx.pool.alloc(spriteBatchNormal, fxBubble, x2 + rnd(0.0, wid), y2 + rnd(0.0, hei), (null : Null<Bool>), null, null, (null : Null<Bool>), (null : Null<Float>));
         p.setFadeS(rnd(0.06, 0.12), 0.6, rnd(1.0, 1.8));
@@ -5899,43 +5725,8 @@ class Fx extends Process {
         p.pixel = true;
     }
 
+    @:inject
     public function blorgDisplace(x2: Float, y2: Float, scaleMul: Float, frame: Int, withGlow: Bool): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var blorgDisplace: ((Float, Float, Float) -> Void) = (fx, _x, _y) -> {
         var p: HParticle = this.pool.alloc(this.bgDisplaceSb, this.getDisplaceTile("dispBlorg"), fx, _x, (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.1, 0.2), rnd(0.4, 0.6), rnd(0.4, 0.7));
@@ -9294,47 +9085,12 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function elecNova(x: Float, y: Float, r: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxLightning2: tool.FxTileCache.FxTile = assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -10485,45 +10241,10 @@ class Fx extends Process {
         }, null);
     }
 
+    @:inject
     public function entityTeleport(fromX: Float, fromY: Float, toX: Float, toY: Float, color: Int, botLayer: Bool = false, circleFx: Bool = true, opaque: Bool = false): Void {
         var self = this;
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fxTile2: Fx = self;
         var fromX2: tool.FxTileCache = assetsFxTile;
         var fromY2: Float = fromY;
@@ -10573,44 +10294,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function hitLooseGold(posX: Float, posY: Float, fxDir: Int, minG: Null<Int> = 40, maxG: Null<Int> = 60): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var posX2: Fx = this;
         var posY2: tool.FxTileCache = assetsFxTile;
         var dir: Int = fxDir;
@@ -10698,45 +10384,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function holyRain(rainLayer: HSpriteBatch, waterColor: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var rainDensity: Int = 60;
         var fx: Fx = this;
         var fxLineWhite: tool.FxTileCache.FxTile = fxLineWhite2;
@@ -10890,44 +10541,9 @@ class Fx extends Process {
     };
     }
 
+    @:inject
     public function chickenHit(posX: Float, posY: Float, fxDir: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var posX2: Fx = this;
         var posY2: tool.FxTileCache = assetsFxTile;
         var i: Int = 0;
@@ -11022,44 +10638,9 @@ class Fx extends Process {
         createSlice(2.356125, offset, -offset, 0.0);
     }
 
+    @:inject
     public function fireVacuum(fromX: Float, fromY: Float, tx: Float, ty: Float, c: Int, fadeColor: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var fromX2: Float = fromX;
@@ -11099,44 +10680,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function fireballChargeNova(e: Entity, r: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var e2: Entity = e;
@@ -11172,44 +10718,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function fallingRocks(posX: Float, posY: Float, intensity: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var posX2: Float = intensity;
@@ -11376,44 +10887,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function harpyHit(posX: Float, posY: Float, fxDir: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var posX2: Fx = this;
         var posY2: tool.FxTileCache = assetsFxTile;
         var i: Int = 0;
@@ -11503,44 +10979,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function purpleSmokeExplosion(x: Float, y: Float, c: Int, dir: Null<Int>): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var x2: Float = x;
@@ -11571,44 +11012,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function dookuArenaAmbient(sbBg: HSpriteBatch, arenaLeftX: Float, arenaMaxY: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var arenaMaxY2: Fx = this;
         var sbBg2: tool.FxTileCache = assetsFxTile;
         var c: Int = 13369395;
@@ -11702,44 +11108,9 @@ class Fx extends Process {
 
     public function dookuLaser(fromX: Float, fromY: Float, toX: Float, toY: Float, dir: Int, widthMul: Float): Void { var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = this; var fxTile: tool.FxTileCache = assetsFxTile; var fromX2: Float = fromX; var fromY2: Float = fromY; var toX2: Float = toX; var toY2: Float = toY; var widthMul2: Float = widthMul; var color: Int = 16561583; var fadeColor: Int = 106954752; var dist2: Float = distGx(fromX, fromY, toX, toY); var angle: Float = atan2(toY - fromY, toX - fromX); var i: Int = 0; var p: HParticle; while (i < 30) { i++; var d: Float = rnd(0.0, dist2); var offsetX: Float; var offsetY: Float; var a: Float = angle + PI * 0.5; var d2: Float = rnd(6.0, 8.0, true); offsetX = cos(a) * d2 * 1.5; offsetY = sin(a) * d2; p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], fromX2 + cos(angle) * d + offsetX, fromY2 + sin(angle) * d + offsetY); var speed: Float = rnd(4.0, 9.0); p.dx = cos(angle) * speed; p.dy = sin(angle) * speed; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.scaleX = p.scaleY = rnd(0.3, 1.0); p.set_lifeS(rnd(0.05, 0.1)); p.groundY = toY2; p.onBounce = p.kill; p.fadeOutSpeed = 0.3; p.rotation = angle; } p = fx.allocTop(fxTile._laserBeam[Std.random(fxTile._laserBeam.length)], fromX2, fromY2); var pT: h2d.Tile = p.t; pT.dx = -Std.int(0.5 * pT.width); pT.dy = -Std.int(0.0 * pT.height); p.animXr = 0.5; p.animYr = 0.0; p.scaleX = rnd(0.3, 0.4) * widthMul2; p.scaleY = dist2 / p.t.height; p.rotation = angle - PI * 0.5; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.set_lifeS(0.02); p.fadeOutSpeed = 0.5; var n: Int = irnd(10, 20); for (i in 0...n) { p = fx.allocTop(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], toX2, toY2); p.setFadeS(rnd(0.4, 0.7), 0.0, rnd(0.1, 0.3)); var n2: Int = (i % 2 == 0 ? 6770343 : 106954752); p.colorize(n2); var pT2: h2d.Tile = p.t; pT2.dx = -Std.int(0.1 * pT2.width); pT2.dy = -Std.int(0.5 * pT2.height); p.animXr = 0.1; p.animYr = 0.5; p.dx = rnd(3.0, 11.0) * rnd(-1.0, 1.0); p.dy = -rnd(2.0, 4.0); p.gy = rnd(0.2, 0.6); p.rotation = Math.atan2(p.dy, p.dx); p.scaleX = rnd(0.6, 2.0); p.scaleXMul = rnd(0.92, 0.95) * widthMul2 / 1.1; p.set_lifeS(rnd(0.1, 0.15)); p.onUpdate = fx._spark; } var n2: Int = irnd(10, 20); for (i in 0...n2) { p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], toX2, toY2); p.setFadeS(rnd(0.6, 0.9), 0.0, rnd(0.01, 0.02)); var n3: Int = (i % 2 == 0 ? 6770343 : 106954752); p.colorize(n3); var pT3: h2d.Tile = p.t; pT3.dx = -Std.int(0.5 * pT3.width); pT3.dy = -Std.int(0.5 * pT3.height); p.animXr = 0.5; p.animYr = 0.5; var a: Float = rnd(-PI * 0.9, 0.1); var s: Float = rnd(4.0, 6.0); p.dx = cos(a) * s; p.dy = sin(a) * s; p.scaleX = p.scaleY = rnd(1.0, 2.0) * widthMul2; p.set_lifeS(rnd(0.1, 0.2)); } p = fx.allocTop(fxTile._fxSpikedCircle[Std.random(fxTile._fxSpikedCircle.length)], toX2, toY2); p.set_lifeS(0.01); var rnd2: Float = rnd(1.5, 1.8); p.scaleX = p.scaleY = rnd2 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.rotation = rnd(0.0, 2.0) * PI; p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], toX2, toY2); p.set_lifeS(0.01); var rnd3: Float = rnd(1.5, 2.0); p.scaleX = p.scaleY = rnd3 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], fromX2, fromY2); p.set_lifeS(0.01); var rnd4: Float = rnd(1.2, 1.5); p.scaleX = p.scaleY = rnd4 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; }
 
+    @:inject
     public function dookuLaserCharge(ratio: Float, x: Float, y: Float, c: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var x2: Float = x;
@@ -11769,44 +11140,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function dookuFlightScreenPreview(fromX2: Float, fromY2: Float, ang2: Float, len: Float, durationS: Float, col: Int, keepParticlesAlive: Bool = true): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var fxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var p: HParticle = fx.allocTop(fxTile._fxWhiteRay[Std.random(fxTile._fxWhiteRay.length)], fromX2, fromY2, keepParticlesAlive, null);
         p.colorize(col);
@@ -11822,44 +11158,9 @@ class Fx extends Process {
         p.set_lifeS(durationS);
     }
 
+    @:inject
     public function dookuGrabWall(grabX: Float, grabY: Float, dir: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var grabX2: Float = grabX;
@@ -11906,44 +11207,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function dookuGiantMagmaBall(x: Float, y: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var isLowSpec: Bool = false;
@@ -11995,46 +11261,11 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function dookuMagicBall(e: Entity, ang: Float, c: Int, isBlue: Bool, scaleMul: Float = 1.0): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var n2: Int = (isBlue ? 725384 : 8917259);
         var n3: Int = (isBlue ? 1246726 : 394771);
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var e2: Entity = e;
@@ -12132,45 +11363,10 @@ class Fx extends Process {
         p.set_lifeS(rnd(0.2, 0.4));
     }
 
+    @:inject
     public function dookuGiantMagmaBallExplosion(dookuSb: HSpriteBatch, arenaLeftX: Float, arenaMaxY: Float): Void {
         var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var dookuSb2: Fx = this;
         var fxDooku2: tool.FxTileCache = assetsFxTile;
         var arenaLeftX1: Float = arenaLeftX;
@@ -12278,46 +11474,11 @@ class Fx extends Process {
         p.set_lifeS(2.0);
     }
 
+    @:inject
     public function diverseDeckShine(x: Float, y: Float, c: Int, followEntity: Entity): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var fxTile: tool.FxTileCache = Assets.fxTile;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxLineWhite: tool.FxTileCache.FxTile = fxLineWhite2;
         var n: Int = irnd(3, 10);
@@ -12349,44 +11510,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function chickenWormDeath(posX: Float, posY: Float, fxDir: Int, c: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var posY2: Fx = this;
         var c2: tool.FxTileCache = assetsFxTile;
         var i: Int = 0;
@@ -12486,44 +11612,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function destroySkullTomb(e: Entity, c: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var e2: Entity = e;
@@ -12568,44 +11659,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function boilerRoomAttackTail(fromX: Float, fromY: Float, toX: Float, toY: Float, color: Int, botLayer: Bool = false, circleFx: Bool = true, opaque: Bool = false): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var fromX2: Float = fromX;
@@ -14450,47 +13506,12 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function minorDeflagration(x: Float, y: Float, radius: Float, c: Int, alpha: Null<Float> = 1.0): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -15352,48 +14373,13 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function gardenerFrontShovelCharge(e: Entity, extraDist: Float, c1: Int, c2: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxParryLine: tool.FxTileCache.FxTile = assetsFxTile._fxParryLine[Std.random(assetsFxTile._fxParryLine.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite: tool.FxTileCache.FxTile = assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)];
         var _trackEntity: ((HParticle) -> Void) = this._trackEntity;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var extraDist2: Fx = this;
         var c12: tool.FxTileCache.FxTile = fxLineWhite;
         var c22: tool.FxTileCache.FxTile = fxParryLine;
@@ -15647,34 +14633,8 @@ class Fx extends Process {
         return e;
     }
 
+    @:inject
     public function smogMoving(e: Emitter, front: Bool): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var left: Float = e.x;
         var right: Float = e.get_right();
         var top: Float = e.y;
@@ -15684,15 +14644,6 @@ class Fx extends Process {
         var color: Int = 2171689;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var smogSprite: tool.FxTileCache.FxTile = assetsFxTile._smogFireLighthouse[Std.random(assetsFxTile._smogFireLighthouse.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var x: Float = rnd(left, right);
         var y: Float = rnd(bottom, top);
         var p: HParticle = (this : Null<Fx>).allocTopNormal(smogSprite, x, y);
@@ -16226,47 +15177,12 @@ class Fx extends Process {
         p.dr *= Math.pow(0.9, this.tmod);
     }
 
+    @:inject
     public function solidExplosion(x: Float, y: Float, c1: Int, c2: Int, radiusScale: Float = 1.0, alpha: Float = 1.0): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDirt2: tool.FxTileCache.FxTile = assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -18630,49 +17546,14 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function khBombExplosion(x: Float, y: Float, radius: Float, color: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxDirt2: tool.FxTileCache.FxTile = assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)];
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         var fxFragment2: tool.FxTileCache.FxTile = assetsFxTile3._fxFragment[Std.random(assetsFxTile3._fxFragment.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -19204,34 +18085,8 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function diveAttack(x: Float, y: Float, _color: Int, _power: Float = 1.0): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -19240,15 +18095,6 @@ class Fx extends Process {
         var fxDirt2: tool.FxTileCache.FxTile = assetsFxTile3._fxDirt[Std.random(assetsFxTile3._fxDirt.length)];
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         var fxDotLarge2: tool.FxTileCache.FxTile = assetsFxTile4._fxDotLarge0[Std.random(assetsFxTile4._fxDotLarge0.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -19473,34 +18319,8 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function mobDeath(e: en.Mob): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxFlesh2: tool.FxTileCache.FxTile = assetsFxTile._fxFlesh[Std.random(assetsFxTile._fxFlesh.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -19509,15 +18329,6 @@ class Fx extends Process {
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile4._fxLineWhite[Std.random(assetsFxTile4._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var mob: en.Mob = e;
         var fxFlesh: tool.FxTileCache.FxTile = fxFlesh2;
@@ -19656,47 +18467,12 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function staphyEvolution(e: en.Mob): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var mob: en.Mob = e;
         var fxDotWhite: tool.FxTileCache.FxTile = fxDotWhite2;
@@ -19745,45 +18521,10 @@ class Fx extends Process {
         p.frictX = p.frictY = rnd(0.6, 0.8);
     }
 
+    @:inject
     public function staphyBloodEvolution(e: en.Mob): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxFlesh2: tool.FxTileCache.FxTile = assetsFxTile._fxFlesh[Std.random(assetsFxTile._fxFlesh.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var mob: en.Mob = e;
         var fxFlesh: tool.FxTileCache.FxTile = fxFlesh2;
@@ -21121,47 +19862,12 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function warningTumulusTrap(e: Entity, radius: Float, length: Float, dir: Float, ratio: Float, color: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
         var eCellX: Float = e.cx + e.xr;
         var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxLineWhite: tool.FxTileCache.FxTile = fxLineWhite2;
         var centerX: Float = eCellX * 24.0;
@@ -22100,46 +20806,11 @@ class Fx extends Process {
         p.alphaFlicker = 0.5;
     }
 
+    @:inject
     public function waterShower(x: Float, y: Float, width: Float, height: Float, color: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineMultiWhiteSharp2: tool.FxTileCache.FxTile = assetsFxTile._fxLineMultiWhiteSharp[Std.random(assetsFxTile._fxLineMultiWhiteSharp.length)];
         var _waterSpout0: ((HParticle) -> Void) = this._waterSpout;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxLineMultiWhiteSharp: tool.FxTileCache.FxTile = fxLineMultiWhiteSharp2;
         var x2: Float = x;
@@ -22502,47 +21173,12 @@ class Fx extends Process {
         p.set_lifeS(0.4 + Math.random() * 0.4);
     }
 
+    @:inject
     public function distilleryArche(dispSB: h2d.SpriteBatch, emberSB: h2d.SpriteBatch, px: Float, py: Float, width: Float, height: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxFireHalo2: tool.FxTileCache.FxTile = assetsFxTile2._fxFireHalo[Std.random(assetsFxTile2._fxFireHalo.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var dispSb: h2d.SpriteBatch = dispSB;
         var emberSb: h2d.SpriteBatch = emberSB;
@@ -23269,47 +21905,12 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function cannonSpark(centerX: Float, centerY: Float, dir: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite: tool.FxTileCache.FxTile = assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxLineWhite: tool.FxTileCache.FxTile = fxLineWhite2;
         var dir2: Int = dir;
@@ -25278,45 +23879,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function flyingSwordDoorDust(x: Float, y: Float, n: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxBlurrySmoke: tool.FxTileCache.FxTile = assetsFxTile._fxBlurrySmoke[Std.random(assetsFxTile._fxBlurrySmoke.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxBlurryDust: tool.FxTileCache.FxTile = fxBlurrySmoke;
         var x2: Float = x;
@@ -25960,35 +24526,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function biomeCliff(rainLayer: HSpriteBatch, waterColor: Int, bgWaterColor: Null<Int>, nearBorderRatio: Float, spriteBatchNormal: HSpriteBatch): Void {
         var self = this;
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
         var level2: pr.Level = this.level;
@@ -25996,15 +24536,6 @@ class Fx extends Process {
         var waterDrop: tool.FxTileCache.FxTile = assetsFxTile2._waterDrop[Std.random(assetsFxTile2._waterDrop.length)];
         var _isSkyHidden: ((Float, Float) -> Bool) = this._isSkyHidden;
         var _onDropletUpdate: ((HParticle) -> Void) = this._onDropletUpdate;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var rainDensity: Int = 15;
         var fx: Fx = self;
         var fxLineWhite: tool.FxTileCache.FxTile = fxLineWhite2;
@@ -26211,50 +24742,15 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function biomeShipwreck(nearBorderRatio: Float): Void {
         var self = this;
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var level2: pr.Level = this.level;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var waterDrop: tool.FxTileCache.FxTile = assetsFxTile._waterDrop[Std.random(assetsFxTile._waterDrop.length)];
         var spriteBatchNormal: HSpriteBatch = this.bgNormalSb;
         var isSkyHidden: ((Float, Float) -> Bool) = this._isSkyHidden;
         var _onDropletUpdate: ((HParticle) -> Void) = this._onDropletUpdate;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var level: Fx = self;
         var tileCliffDrop: tool.FxTileCache.FxTile = waterDrop;
         var ConstGRID: Int = 24;
@@ -27041,46 +25537,11 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function necromancySparkle(e: Entity): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var assetSparkle: tool.FxTileCache.FxTile = assetsFxTile._fxSmallStar[Std.random(assetsFxTile._fxSmallStar.length)];
         var _trackEntity: ((HParticle) -> Void) = this._trackEntitySpriteTop;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var baseX: Float = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
         var value: Float = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0);
@@ -29933,6 +28394,7 @@ class Fx extends Process {
         p.set_lifeS(0.2);
     }
 
+    @:inject
     public function pullTrapDeflagration(x: Float, y: Float, r: Float, c: Int): Void {
         var dr: Float;
         var d: Float;
@@ -29952,33 +28414,6 @@ class Fx extends Process {
         var pT: h2d.Tile;
         var width: Int;
         var height: Int;
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLightningBall2: tool.FxTileCache.FxTile = assetsFxTile._fxLightningBall[Std.random(assetsFxTile._fxLightningBall.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -29987,15 +28422,6 @@ class Fx extends Process {
         var fxEliteGradient2: tool.FxTileCache.FxTile = assetsFxTile3._fxEliteGradient[Std.random(assetsFxTile3._fxEliteGradient.length)];
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         var fxBlurrySmoke2: tool.FxTileCache.FxTile = assetsFxTile4._fxBlurrySmoke[Std.random(assetsFxTile4._fxBlurrySmoke.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -31501,6 +29927,7 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function dispellAoeSparks(areaEffect: tool.LevelAreaAffect): Void {
         var self = this;
         var color: Int;
@@ -31520,42 +29947,6 @@ class Fx extends Process {
             case 137: color = 30719;
             default: color = 7697781;
         }
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: tool.LevelAreaAffect = areaEffect;
         var fxTile: tool.FxTileCache = Assets.fxTile;
         for (n in 0...20) {
@@ -33576,45 +31967,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function featherExplosion(x: Float, y: Float, dir: Int, color: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var feather: tool.FxTileCache.FxTile = assetsFxTile._feather[Std.random(assetsFxTile._feather.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxFeather: tool.FxTileCache.FxTile = feather;
         var n: Int = 30;
@@ -33651,45 +32007,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function eyeSpark(e: Entity, x: Float, y: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxStar2: tool.FxTileCache.FxTile = assetsFxTile._fxStar[Std.random(assetsFxTile._fxStar.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var x2: Fx = this;
         var y2: tool.FxTileCache.FxTile = fxStar2;
         var n: Int = 2;
@@ -33717,45 +32038,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function triggerTrapSparks(x: Float, y: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxLineWhite: tool.FxTileCache.FxTile = fxLineWhite2;
         var x2: Float = x;
@@ -33777,45 +32063,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function axeStatueDeath(x: Float, y: Float, width: Float, height: Float, dir: Int, groundY: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDirt2: tool.FxTileCache.FxTile = assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxDirt: tool.FxTileCache.FxTile = fxDirt2;
         var x2: Float = x;
@@ -33850,45 +32101,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function amazonBrutalDash(x: Float, y: Float, len: Float, angle: Float, r: Float, c: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxDotWhite: tool.FxTileCache.FxTile = fxDotWhite2;
         var x2: Float = x;
@@ -33917,34 +32133,8 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function servantChaseDefeat(e: en.Mob): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxFlesh2: tool.FxTileCache.FxTile = assetsFxTile._fxFlesh[Std.random(assetsFxTile._fxFlesh.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -33953,15 +32143,6 @@ class Fx extends Process {
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile4._fxLineWhite[Std.random(assetsFxTile4._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var mob: en.Mob = e;
         var fxFlesh: tool.FxTileCache.FxTile = fxFlesh2;
@@ -34096,35 +32277,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function tacticServantDiveAttackSign(x: Float, y: Float, _color: Int, _totalDurationS: Float, _power: Float = 1.0, _ratio: Float = 0.0): Void {
         var self = this;
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -34137,15 +32292,6 @@ class Fx extends Process {
         var fxLightning2: tool.FxTileCache.FxTile = assetsFxTile5._fxLightning[Std.random(assetsFxTile5._fxLightning.length)];
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         var fxEliteGradient2: tool.FxTileCache.FxTile = assetsFxTile6._fxEliteGradient[Std.random(assetsFxTile6._fxEliteGradient.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = self;
         var x2: tool.FxTileCache.FxTile = fxLineWhite2;
         var y2: tool.FxTileCache.FxTile = fxDotWhite2;
@@ -34257,47 +32403,12 @@ class Fx extends Process {
         p.onUpdate = lightningFlicker;
     }
 
+    @:inject
     public function fisherboatWaves(x: Float, y: Float, power: Float, dir: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxDotLarge2: tool.FxTileCache.FxTile = assetsFxTile2._fxDotLarge0[Std.random(assetsFxTile2._fxDotLarge0.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         dir = -dir;
         var fxDotWhite: tool.FxTileCache.FxTile = fxDotWhite2;
@@ -34350,47 +32461,12 @@ class Fx extends Process {
     };
     }
 
+    @:inject
     public function hollowKnightSoulBubbles(x2: Float, y: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotWhite: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxGlowWhite: tool.FxTileCache.FxTile = assetsFxTile2._fxGlowWhite[Std.random(assetsFxTile2._fxGlowWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var x: Float = x2 + rnd(-10.0, 10.0);
         var smol: Bool = irnd(0, 3) == 0;
         var top: Bool = irnd(0, 1) == 0;
@@ -34488,45 +32564,10 @@ class Fx extends Process {
         p.onUpdate = this._firefly;
     }
 
+    @:inject
     public function magnetArea(x: Float, y: Float, radius: Float, color: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxParryLine: tool.FxTileCache.FxTile = assetsFxTile._fxParryLine[Std.random(assetsFxTile._fxParryLine.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -34559,43 +32600,8 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function bellSoundWave(x2: Float, y2: Float, radius: Float, speed: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx = this;
         var p: HParticle = fx.allocRadius(x2, y2, radius, 2179071, null);
         p.setFadeS(0.5, 0.15, 0.35);
@@ -34788,45 +32794,10 @@ class Fx extends Process {
         p.onUpdate = this._scaleXRotation;
     }
 
+    @:inject
     public function catSpecialFury(from2: Entity, fxId: String): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var fxWeap: SpriteLib = Assets.fxWeapon;
         var layer: Int = Const.DP_ROOM_MAIN;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var plays: Null<Int> = 1;
         var queueAnim: Null<Bool> = true;
         var p: HSprite = fxWeap.h_get(fxId);
@@ -34990,47 +32961,12 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function buerFireTrail(x: Float, y: Float, dir: Int, duration: Float, sRush: Bool): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var tmod: Float = this.tmod;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxBuerFire: tool.FxTileCache.FxTile = assetsFxTile._fxBuerFire[Std.random(assetsFxTile._fxBuerFire.length)];
         var assetsFx: SpriteLib = Assets.fx;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -35056,44 +32992,9 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function deathSoulsScatter(sBatch: HSpriteBatch, x: Float, y: Float, dir: Int, radius: Float): Void {
         var sprLib: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath);
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxStr: String = "FXAmes";
         for (i in 0...12) {
@@ -35113,46 +33014,11 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function deathSickleDestroy(x: Float, y: Float, color: Int): Void {
         var ang: Float;
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = x;
         var y2: Float = y;
@@ -35184,49 +33050,14 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function bridgeSmoke(x: Float, y: Float, r: Float, c: Int, dir: Null<Int>, alpha: Null<Float> = 1.0): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLineWhite: tool.FxTileCache.FxTile = assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxSmokeWhite: tool.FxTileCache.FxTile = assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)];
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         var fxDirt: tool.FxTileCache.FxTile = assetsFxTile3._fxDirt[Std.random(assetsFxTile3._fxDirt.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: tool.FxTileCache.FxTile = fxLineWhite;
         var y2: tool.FxTileCache.FxTile = fxSmokeWhite;
@@ -35353,45 +33184,10 @@ class Fx extends Process {
         p.set_lifeS(rnd(0.1, 0.25));
     }
 
+    @:inject
     public function deathTransitionExplosion(x: Float, y: Float, radius: Float, color: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var fxCommon: SpriteLib = Assets.fx;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var x2: Fx = this;
         var y2: Float = x;
         var radius2: Float = y;
@@ -35448,43 +33244,8 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function medusaGorgonLook(x2: Float, y2: Float, radius: Float, alpha: Float, col: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx = this;
         var p: HParticle = fx.allocRadius(x2, y2, radius, col, null);
         p.scaleX = p.scaleY = 0.05 * radius * 2.0 / p.t.width;
@@ -35713,45 +33474,10 @@ class Fx extends Process {
         p.set_lifeS(rnd(1.0, 2.0));
     }
 
+    @:inject
     public function riskOfRainMagmaWorm(x: Float, y: Float, dx: Float, dy: Float, left: Bool, sBatch: HSpriteBatch): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxDotLarge2: tool.FxTileCache.FxTile = assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)];
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var x2: Float = dx;
         var y2: Float = dy;
@@ -35778,45 +33504,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function tailShootingStar(e: Entity, stepDot: Int, countDot: Int, stepStar: Int, countStar: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var timer = haxe.Timer;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         if (e.spr == null) {
             return;
         }
@@ -35909,45 +33600,10 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function impactShootingStar(x: Float, y: Float, countDot: Int, countStar: Int): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var assetsFx: SpriteLib = Assets.fx;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
         var x2: Float = x;
@@ -36101,43 +33757,8 @@ class Fx extends Process {
         p.gy = -0.7;
     }
 
+    @:inject
     public function doomBringerSoundWave(x2: Float, y: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var radius: Int = 18;
         var speed: Float = 0.18;
         var color: Int = 5898966;
@@ -36265,34 +33886,8 @@ class Fx extends Process {
         }
     }
 
+    @:inject
     public function queenCutLine(cutLine: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
         var fxTile: tool.FxTileCache = Assets.fxTile;
         var x1: Float = cutLine.centerX + Math.cos(cutLine.angle) * 2000.0;
         var y1: Float = cutLine.centerY + Math.sin(cutLine.angle) * 2000.0;
@@ -36306,15 +33901,6 @@ class Fx extends Process {
                 p.mulLife(0);
             }
         };
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
         var fx = this;
         var spriteBatch: HSpriteBatch = fx.topAddSb;
         var noFade: Bool = false;
