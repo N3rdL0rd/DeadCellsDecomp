@@ -177,17 +177,7 @@ class Cemetery extends BiomeDisp {
         if (fxLevelCandle != null && frame > 1) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var group: String = "fxCandlePillar_" + frame;
-            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, group);
-            if (fx._animManager == null) {
-                fx._animManager = new AnimManager(fx);
-                if (fx.batch != null) {
-                    fx.batch.hasUpdate = true;
-                }
-                if (fx.onAnimManAlloc != null) {
-                    fx.onAnimManAlloc(fx._animManager);
-                }
-            }
-            fx._animManager.play(group, 99999, null);
+            var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
             var fxPivot2: SpritePivot = fx.pivot;
             fxPivot2.centerFactorX = 0.5;
             fxPivot2.centerFactorY = 1.0;
@@ -228,17 +218,7 @@ class Cemetery extends BiomeDisp {
         super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
-            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxCandleVault");
-            if (fx._animManager == null) {
-                fx._animManager = new AnimManager(fx);
-                if (fx.batch != null) {
-                    fx.batch.hasUpdate = true;
-                }
-                if (fx.onAnimManAlloc != null) {
-                    fx.onAnimManAlloc(fx._animManager);
-                }
-            }
-            fx._animManager.play("fxCandleVault", 99999, null);
+            var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleVault");
             var fxPivot2: SpritePivot = fx.pivot;
             fxPivot2.centerFactorX = 0.5;
             fxPivot2.centerFactorY = 1.0;
@@ -310,17 +290,7 @@ class Cemetery extends BiomeDisp {
             }
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var fxName: String = "fxCandleAlcoveMedium_" + frame;
-            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, fxName);
-            if (fx._animManager == null) {
-                fx._animManager = new AnimManager(fx);
-                if (fx.batch != null) {
-                    fx.batch.hasUpdate = true;
-                }
-                if (fx.onAnimManAlloc != null) {
-                    fx.onAnimManAlloc(fx._animManager);
-                }
-            }
-            fx._animManager.play(fxName, 99999, null);
+            var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, fxName);
             var fxPivot2: SpritePivot = fx.pivot;
             fxPivot2.centerFactorX = 0.5;
             fxPivot2.centerFactorY = 1.0;
@@ -361,17 +331,7 @@ class Cemetery extends BiomeDisp {
             if (fxLevelCandle != null) {
                 var sbAlcovesTorches: HSpriteBatch;
                 sbAlcovesTorches = this.sbAlcovesTorches;
-                var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxCandleBones");
-                if (fx._animManager == null) {
-                    fx._animManager = new AnimManager(fx);
-                    if (fx.batch != null) {
-                        fx.batch.hasUpdate = true;
-                    }
-                    if (fx.onAnimManAlloc != null) {
-                        fx.onAnimManAlloc(fx._animManager);
-                    }
-                }
-                fx._animManager.play("fxCandleBones", 99999, null);
+                var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleBones");
                 var fxPivot2: SpritePivot = fx.pivot;
                 fxPivot2.centerFactorX = 0.5;
                 fxPivot2.centerFactorY = 1.0;
@@ -441,8 +401,7 @@ class Cemetery extends BiomeDisp {
                 p.x = x;
                 p.y = rpYP;
                 if (fxLevelFire != null) {
-                    var e: HSprite = fxLevelFire.h_get("fxWillo/fxWillo", p);
-                    e.get_anim().play("fxWillo/fxWillo", 99999, null);
+                    var e: HSprite = fxLevelFire.h_getAndPlay("fxWillo/fxWillo", p);
                     var ePivot2: SpritePivot = e.pivot;
                     ePivot2.centerFactorX = 0.5;
                     ePivot2.centerFactorY = 1.0;
@@ -473,7 +432,7 @@ class Cemetery extends BiomeDisp {
         cloudShader.mode = 2;
         cloudShader.alpha = 0.5;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/sky", 0, cast 0, cast 0, null), p);
+        var sky: h2d.Bitmap = atlas.getBitmap("bg/sky", cast 0, cast 0, p);
         {
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
@@ -491,7 +450,7 @@ class Cemetery extends BiomeDisp {
         p.y = horizonY - 312;
         var scat: Scatterer = new Scatterer(p);
         var rpKey140 = "bg/" + "moon";
-        var moon: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(rpKey140, 0, 0.5, 0.5, null), scat);
+        var moon: h2d.Bitmap = atlas.getBitmap(rpKey140, 0.5, 0.5, scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         moon.blendMode = h2d.BlendMode.None;
         var rpThis = this;

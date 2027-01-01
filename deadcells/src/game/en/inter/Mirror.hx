@@ -63,8 +63,7 @@ class Mirror extends en.Interactive {
         } catch (var5:Dynamic) {
         }
         if (this.mobSprite != null) {
-            var group: LibGroup = Assets.gameElements.groups.get("miroir_a");
-            var frame: FrameData = (group == null ? null : group.frames[0]);
+            var frame: FrameData = Assets.gameElements.getFrameData("miroir_a");
             this.fdAlpha = frame;
             this.fdSprite = this.mobSprite.frameData;
             var assetsGameElements: SpriteLib = Assets.gameElements;

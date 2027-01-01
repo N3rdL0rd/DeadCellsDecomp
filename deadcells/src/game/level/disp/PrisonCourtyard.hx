@@ -258,7 +258,7 @@ class PrisonCourtyard extends BiomeDisp {
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var scat: Scatterer = new Scatterer(p);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/sky", 0, cast 0, cast 0, null), scat);
+        var sky: h2d.Bitmap = atlas.getBitmap("bg/sky", cast 0, cast 0, scat);
         {
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;

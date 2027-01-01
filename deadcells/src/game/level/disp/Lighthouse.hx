@@ -694,17 +694,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 default: "fxLHFire1/fxLHFire";
             }
             var fireSB2: HSpriteBatch = this.fireSB;
-            var fx1: HSpriteBE = fxLevelFire.hbe_get(fireSB2, randomPick1);
-            if (fx1._animManager == null) {
-                fx1._animManager = new AnimManager(fx1);
-                if (fx1.batch != null) {
-                    fx1.batch.hasUpdate = true;
-                }
-                if (fx1.onAnimManAlloc != null) {
-                    fx1.onAnimManAlloc(fx1._animManager);
-                }
-            }
-            fx1._animManager.play(randomPick1, 99999, null);
+            var fx1: HSpriteBE = fxLevelFire.hbe_getAndPlay(fireSB2, randomPick1);
             var fx1Pivot2: SpritePivot = fx1.pivot;
             fx1Pivot2.centerFactorX = 0.5;
             fx1Pivot2.centerFactorY = 0.5;
@@ -739,17 +729,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 default: "fxLHFire1/fxLHFire";
             }
             var fire2SB2: HSpriteBatch = this.fire2SB;
-            var fx3: HSpriteBE = fxLevelFire.hbe_get(fire2SB2, randomPick3);
-            if (fx3._animManager == null) {
-                fx3._animManager = new AnimManager(fx3);
-                if (fx3.batch != null) {
-                    fx3.batch.hasUpdate = true;
-                }
-                if (fx3.onAnimManAlloc != null) {
-                    fx3.onAnimManAlloc(fx3._animManager);
-                }
-            }
-            fx3._animManager.play(randomPick3, 99999, null);
+            var fx3: HSpriteBE = fxLevelFire.hbe_getAndPlay(fire2SB2, randomPick3);
             var fx3Pivot2: SpritePivot = fx3.pivot;
             fx3Pivot2.centerFactorX = 0.5;
             fx3Pivot2.centerFactorY = 0.5;
@@ -784,17 +764,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 default: "fxLHFire1/fxLHFire";
             }
             var fireSBBack: HSpriteBatch = this.fireSBBack;
-            var fx2: HSpriteBE = fxLevelFire.hbe_get(fireSBBack, randomPick2);
-            if (fx2._animManager == null) {
-                fx2._animManager = new AnimManager(fx2);
-                if (fx2.batch != null) {
-                    fx2.batch.hasUpdate = true;
-                }
-                if (fx2.onAnimManAlloc != null) {
-                    fx2.onAnimManAlloc(fx2._animManager);
-                }
-            }
-            fx2._animManager.play(randomPick2, 99999, null);
+            var fx2: HSpriteBE = fxLevelFire.hbe_getAndPlay(fireSBBack, randomPick2);
             var fx2Pivot2: SpritePivot = fx2.pivot;
             fx2Pivot2.centerFactorX = 0.5;
             fx2Pivot2.centerFactorY = 0.5;

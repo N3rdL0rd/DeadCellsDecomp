@@ -934,19 +934,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             atk.addTag(2);
             atk.addTag(14);
             tool.atk.AttackUtils.hit(atk, e);
-            var plays: Null<Int> = 1;
-            var flag: Null<Bool> = true;
-            if (flag == null) {
-                flag = false;
-            }
-            if (plays == null) {
-                plays = 99999;
-            }
-            var p: HSprite = Assets.fxWeapon.h_get("fxThunderSTS");
-            p.get_anim().play("fxThunderSTS", plays, null);
-            if (cast(flag, Bool)) {
-                p.get_anim().killAfterPlay();
-            }
+            var p: HSprite = Assets.fxWeapon.h_getAndPlay("fxThunderSTS", 1, true);
             var headX: Float = e.get_headX();
             var headY: Float = e.get_headY();
             p.x = headX;

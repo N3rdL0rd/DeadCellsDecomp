@@ -85,8 +85,7 @@ class TeleportExit extends en.inter.Exit {
             throw "Cannot access tile when there is multiple pages";
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx.pages[0].height;
-        var group: LibGroup = Assets.fx.groups.get("portalAlphaMap");
-        var fdMap: FrameData = (group == null ? null : group.frames[0]);
+        var fdMap: FrameData = Assets.fx.getFrameData("portalAlphaMap");
         var fdBg: FrameData = this.bg.frameData;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {

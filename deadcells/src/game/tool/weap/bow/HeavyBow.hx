@@ -87,9 +87,7 @@ class HeavyBow extends tool.weap.BaseBow {
             var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = currentGroup;
             var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var frame2: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[frame]);
+            var frame2: FrameData = lib2.getFrameData(bSpr.groupName, frame);
             bSpr.frameData = frame2;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${frame})';

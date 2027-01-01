@@ -101,8 +101,7 @@ class Portal extends en.Interactive {
             throw "Cannot access tile when there is multiple pages";
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx2.pages[0].height;
-        var group: LibGroup = Assets.fx.groups.get("portalAlphaMap");
-        fdMap = (group == null ? null : group.frames[0]);
+        fdMap = Assets.fx.getFrameData("portalAlphaMap");
         var fdBg: FrameData = this.bg.frameData;
         var assetsFx3: SpriteLib = Assets.fx;
         if (assetsFx3.pages.length > 1) {

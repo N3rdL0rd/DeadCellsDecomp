@@ -60,9 +60,7 @@ class SlicePart extends Entity {
         super.initGfx();
         super.initSprite(this.baseSpr.lib, this.baseSpr.groupName, this.baseSpr.pivot.centerFactorX, this.baseSpr.pivot.centerFactorY, this.baseDepth, null, null, null);
         var sprLib3: SpriteLib = this.spr.lib;
-        var sprGroupName: String = this.spr.groupName;
-        var currentGroup: LibGroup = (sprGroupName == null ? sprLib3.currentGroup : sprLib3.groups.get(sprGroupName));
-        var sprFrameData: FrameData = (currentGroup == null ? null : currentGroup.frames[0]);
+        var sprFrameData: FrameData = sprLib3.getFrameData(this.spr.groupName);
         var t: h3d.mat.Texture = this.generateSliceMask();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         t.set_filter(h3d.mat.Data.Filter.Nearest);

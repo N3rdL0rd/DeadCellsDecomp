@@ -82,9 +82,7 @@ class MobStatue extends Entity {
                 var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = currentGroup;
                 var lib2: SpriteLib = spr2.lib;
-                var groupName3: String = spr2.groupName;
-                var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtFrameA]);
+                var frame: FrameData = lib2.getFrameData(spr2.groupName, rtFrameA);
                 spr2.frameData = frame;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}($rtFrameA)';
@@ -149,9 +147,7 @@ class MobStatue extends Entity {
                 var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
                 spr3.group = currentGroup4;
                 var lib6: SpriteLib = spr3.lib;
-                var groupName6: String = spr3.groupName;
-                var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
-                var frame2: FrameData = (currentGroup5 == null ? null : currentGroup5.frames[idx]);
+                var frame2: FrameData = lib6.getFrameData(spr3.groupName, idx);
                 spr3.frameData = frame2;
                 if (spr3.frameData == null) {
                     throw 'Unknown frame: ${spr3.groupName}($idx)';

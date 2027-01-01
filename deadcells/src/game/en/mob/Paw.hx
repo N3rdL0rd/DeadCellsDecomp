@@ -103,9 +103,7 @@ class Paw extends tool.Chain {
                         var currentGroup: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                         sprite.group = currentGroup;
                         var lib3: SpriteLib = sprite.lib;
-                        var groupName3: String = sprite.groupName;
-                        var currentGroup2: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-                        var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[frameReset]);
+                        var frame: FrameData = lib3.getFrameData(sprite.groupName, frameReset);
                         sprite.frameData = frame;
                         if (sprite.frameData == null) {
                             throw 'Unknown frame: ${sprite.groupName}(${frameReset})';
@@ -159,9 +157,7 @@ class Paw extends tool.Chain {
                         var currentGroup3: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
                         sprite2.group = currentGroup3;
                         var lib7: SpriteLib = sprite2.lib;
-                        var groupName5: String = sprite2.groupName;
-                        var currentGroup4: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
-                        var frame2: FrameData = (currentGroup4 == null ? null : currentGroup4.frames[random]);
+                        var frame2: FrameData = lib7.getFrameData(sprite2.groupName, random);
                         sprite2.frameData = frame2;
                         if (sprite2.frameData == null) {
                             throw 'Unknown frame: ${sprite2.groupName}($random)';

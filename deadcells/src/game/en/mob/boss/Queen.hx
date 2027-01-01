@@ -2882,15 +2882,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function cutGrenade(gr: en.Grenade): Void {
         var spriteName: String = gr.spr.groupName;
         var assetsFx: SpriteLib = Assets.fx;
-        var str: String = spriteName + "_right";
-        var currentGroup: LibGroup = (str == null ? assetsFx.currentGroup : assetsFx.groups.get(str));
-        var frame: FrameData = (currentGroup == null ? null : currentGroup.frames[0]);
+        var frame: FrameData = assetsFx.getFrameData(spriteName + "_right");
         var noFrame: Bool;
         if (frame != null) {
             var assetsFx2: SpriteLib = Assets.fx;
-            var str2: String = spriteName + "_left";
-            var currentGroup2: LibGroup = (str2 == null ? assetsFx2.currentGroup : assetsFx2.groups.get(str2));
-            frame = (currentGroup2 == null ? null : currentGroup2.frames[0]);
+            frame = assetsFx2.getFrameData(spriteName + "_left");
             noFrame = frame == null;
         } else {
             noFrame = true;

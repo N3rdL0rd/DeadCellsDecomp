@@ -895,7 +895,7 @@ class OptionsBase extends Process {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (scrollerFlow != null ? scrollerFlow : this.mainFlow));
         ow.isInScroller = scrollerFlow != null;
         this.widgets.push(ow);
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, 0.0, 0.0, null), ow);
+        var bmp: h2d.Bitmap = Assets.ui.getBitmap((defaultValue ? "radioButtonOn" : "radioButtonOff"), ow);
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
@@ -936,7 +936,7 @@ class OptionsBase extends Process {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
         ow.isInScroller = true;
         this.widgets.push(ow);
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, 0.0, 0.0, null), ow);
+        var bmp: h2d.Bitmap = Assets.ui.getBitmap((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), ow);
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
@@ -1919,9 +1919,7 @@ class OptionsBase extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 arrowL.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = arrowL.lib;
-                var groupName3: String = arrowL.groupName;
-                var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                arrowL.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
+                arrowL.frameData = lib2.getFrameData(arrowL.groupName, rpFrame);
                 if (arrowL.frameData == null) {
                     throw 'Unknown frame: ${arrowL.groupName}($rpFrame)';
                 }
@@ -1977,9 +1975,7 @@ class OptionsBase extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 arrowR.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = arrowR.lib;
-                var groupName3: String = arrowR.groupName;
-                var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                arrowR.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
+                arrowR.frameData = lib2.getFrameData(arrowR.groupName, rpFrame);
                 if (arrowR.frameData == null) {
                     throw 'Unknown frame: ${arrowR.groupName}($rpFrame)';
                 }

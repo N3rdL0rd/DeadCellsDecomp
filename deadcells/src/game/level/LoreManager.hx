@@ -401,11 +401,7 @@ class LoreManager implements hxbit.Serializable {
                 this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
                 var plays: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
-                if (plays == null) {
-                    plays = 99999;
-                }
-                s = atlas.h_get("fxCandleLoreA", rpParent);
-                s.get_anim().play("fxCandleLoreA", plays, null);
+                s = atlas.h_getAndPlay("fxCandleLoreA", plays, rpParent);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -420,11 +416,7 @@ class LoreManager implements hxbit.Serializable {
                 this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
                 var plays2: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
-                if (plays2 == null) {
-                    plays2 = 99999;
-                }
-                s = atlas.h_get("fxCandleLoreB", rpParent);
-                s.get_anim().play("fxCandleLoreB", plays2, null);
+                s = atlas.h_getAndPlay("fxCandleLoreB", plays2, rpParent);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -442,17 +434,7 @@ class LoreManager implements hxbit.Serializable {
                 } catch (obj:Dynamic) {
                 }
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-                fx = fxLevelCandle.hbe_get(spriteBatch, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
-                if (fx._animManager == null) {
-                    fx._animManager = new AnimManager(fx);
-                    if (fx.batch != null) {
-                        fx.batch.hasUpdate = true;
-                    }
-                    if (fx.onAnimManAlloc != null) {
-                        fx.onAnimManAlloc(fx._animManager);
-                    }
-                }
-                fx._animManager.play("fxCliffAlcoveFlame/fxCliffAlcoveFlame", 99999, null);
+                fx = fxLevelCandle.hbe_getAndPlay(spriteBatch, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
                 var fxPivot2: SpritePivot = fx.pivot;
                 fxPivot2.centerFactorX = 0.5;
                 fxPivot2.centerFactorY = 1.0;
@@ -564,17 +546,7 @@ class LoreManager implements hxbit.Serializable {
             case "flyingSwordCandles":
                 var spriteBatch = this.get_fx().bgAddSb;
                 var assetsFx: SpriteLib = Assets.fx;
-                fx = assetsFx.hbe_get(spriteBatch, "fxSwordLoreRoomCandles/fxFlyingSwordCandles");
-                if (fx._animManager == null) {
-                    fx._animManager = new AnimManager(fx);
-                    if (fx.batch != null) {
-                        fx.batch.hasUpdate = true;
-                    }
-                    if (fx.onAnimManAlloc != null) {
-                        fx.onAnimManAlloc(fx._animManager);
-                    }
-                }
-                fx._animManager.play("fxSwordLoreRoomCandles/fxFlyingSwordCandles", 99999, null);
+                fx = assetsFx.hbe_getAndPlay(spriteBatch, "fxSwordLoreRoomCandles/fxFlyingSwordCandles");
                 if (this.r.flags.toInt() & 4 != 0) {
                     fx.scaleX = -1.0;
                 }

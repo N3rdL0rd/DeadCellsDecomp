@@ -510,7 +510,7 @@ class Docks extends BiomeDisp {
         this.level.scroller.addChildAt(bgSky, Const.DP_BACKGROUND);
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         bgSky.addChild(p);
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
+        var sky: h2d.Bitmap = atlas.getBitmap("skyGradient", cast 0, cast 0, p);
         sky.y = vpY;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         sky.scaleX = (lmapBounds.xMax - lmapBounds.xMin) / sky.tile.width;
@@ -576,7 +576,7 @@ class Docks extends BiomeDisp {
         e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));
         e.setPosition(vpX + 192, this.horizonY + 4.0);
         p = super.createParallax(Const.DP_BACKGROUND, 0.9, 1.0);
-        var fog: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bridgeFog", 0, 0.5, 0.5, null), p);
+        var fog: h2d.Bitmap = atlas.getBitmap("bridgeFog", 0.5, 0.5, p);
         var reflectIgnored: ReflectIgnored = new ReflectIgnored();
         (cast fog.addShader(reflectIgnored) : ReflectIgnored);
         p.x = vpX + 264;
@@ -714,7 +714,7 @@ class Docks extends BiomeDisp {
         p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);
         p.x = b[1];
         p.y = y + 3.0;
-        var bmp: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("frontBoat", 0, 0.5, 1.0, null), p);
+        var bmp: h2d.Bitmap = this.level.slib.getBitmap("frontBoat", 0.5, 1.0, p);
         bmp.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(bmp, "MainFrontWalls");
         var reflected2: Reflected = new Reflected(y);

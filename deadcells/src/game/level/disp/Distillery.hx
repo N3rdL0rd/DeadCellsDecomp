@@ -682,17 +682,7 @@ class Distillery extends BiomeDisp {
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         if (fxLevelCandle != null) {
             var sbLampFx: HSpriteBatch = this.sbLampFx;
-            var light: HSpriteBE = fxLevelCandle.hbe_get(sbLampFx, "fxDistilleryTorches");
-            if (light._animManager == null) {
-                light._animManager = new AnimManager(light);
-                if (light.batch != null) {
-                    light.batch.hasUpdate = true;
-                }
-                if (light.onAnimManAlloc != null) {
-                    light.onAnimManAlloc(light._animManager);
-                }
-            }
-            light._animManager.play("fxDistilleryTorches", 99999, null);
+            var light: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbLampFx, "fxDistilleryTorches");
             this.lightFX.push(light);
             var light_Pivot2: SpritePivot = light.pivot;
             light_Pivot2.centerFactorX = 0.5;

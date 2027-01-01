@@ -93,30 +93,7 @@ class Teleport extends en.Interactive {
                 var t: String = "teleportRune" + String.fromCharCode(65 + i);
                 var assetsFx2: SpriteLib = Assets.fx;
                 var ldispSbAddProps2: HSpriteBatch = ldisp.sbAddProps;
-                var n2: Null<Int> = 0;
-                var centerFactorX2: Null<Float> = 0.5;
-                var centerFactorY2: Null<Float> = 0.5;
-                if (centerFactorY2 == null) {
-                    centerFactorY2 = 0.0;
-                }
-                if (centerFactorX2 == null) {
-                    centerFactorX2 = 0.0;
-                }
-                if (n2 == null) {
-                    n2 = 0;
-                }
-                var tile: h2d.Tile;
-                tile = ldispSbAddProps2.tile;
-                if (ldispSbAddProps2.tile.isDisposed() && assetsFx2.pages.length == 1) {
-                    ldispSbAddProps2.tile.setTexture(assetsFx2.pages[0].innerTex);
-                }
-                var r: HSpriteBE = new HSpriteBE(ldispSbAddProps2, assetsFx2, t, n2);
-                var rPivot: SpritePivot = r.pivot;
-                rPivot.centerFactorX = cast(centerFactorX2, Float);
-                rPivot.centerFactorY = cast(centerFactorY2, Float);
-                rPivot.usingFactor = true;
-                rPivot.isUndefined = false;
-                r.updateTile();
+                var r: HSpriteBE = assetsFx2.hbe_get(ldispSbAddProps2, t, 0, 0.5, 0.5);
                 r.x = (this.cx + this.xr) * 24.0 + p[i << 1];
                 r.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + p[(i << 1) + 1];
                 this.runes.push(r);

@@ -104,9 +104,7 @@ class BouncingStoneBullet extends en.Bullet {
             var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = currentGroup;
             var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[0]);
+            var frame: FrameData = lib2.getFrameData(spr2.groupName);
             spr2.frameData = frame;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';

@@ -241,17 +241,7 @@ class TopClockTower extends BiomeDisp {
 		if (fxLevelCandle != null) {
 			var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
 			var group: String = "fxCandleAlcove_" + (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
-			var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, group);
-			if (fx._animManager == null) {
-				fx._animManager = new AnimManager(fx);
-				if (fx.batch != null) {
-					fx.batch.hasUpdate = true;
-				}
-				if (fx.onAnimManAlloc != null) {
-					fx.onAnimManAlloc(fx._animManager);
-				}
-			}
-			fx._animManager.play(group, 99999, null);
+			var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
 			var fxPivot2: SpritePivot = fx.pivot;
 			fxPivot2.centerFactorX = 0.5;
 			fxPivot2.centerFactorY = 1.0;
@@ -410,7 +400,7 @@ class TopClockTower extends BiomeDisp {
         }
         var scat: Scatterer = new Scatterer(p);
         var moonName: String = "bg/" + "clockMoon";
-        var moon: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(moonName, 0, 0.5, 0.5, null), scat);
+        var moon: h2d.Bitmap = atlas.getBitmap(moonName, 0.5, 0.5, scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         moon.blendMode = h2d.BlendMode.None;
         var tileCloud: h2d.Tile = hxd.Res.clockCloud.toTile().clone();

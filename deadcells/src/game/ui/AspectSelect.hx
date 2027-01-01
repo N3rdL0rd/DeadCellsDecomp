@@ -2468,9 +2468,7 @@ class AspectSelect extends Process {
                                     var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                                     subIcon.group = currentGroup;
                                     var lib2: SpriteLib = subIcon.lib;
-                                    var groupName3: String = subIcon.groupName;
-                                    var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                                    subIcon.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rtFrame]);
+                                    subIcon.frameData = lib2.getFrameData(subIcon.groupName, rtFrame);
                                     if (subIcon.frameData == null) {
                                         throw 'Unknown frame: ${subIcon.groupName}($rtFrame)';
                                     }

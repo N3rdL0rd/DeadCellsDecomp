@@ -169,13 +169,11 @@ class LoreDeco {
                         flag = false;
                     }
                     if (flag) {
-                        var hSprite7: HSprite = this.atlas.h_get(noBloodSpriteName);
-                        hSprite7.get_anim().play(noBloodSpriteName, 99999, null);
+                        var hSprite7: HSprite = this.atlas.h_getAndPlay(noBloodSpriteName);
                         this.sprite = hSprite7;
                     } else {
                         var spriteName4: String = this.spriteName;
-                        var hSprite8: HSprite = this.atlas.h_get(spriteName4);
-                        hSprite8.get_anim().play(spriteName4, 99999, null);
+                        var hSprite8: HSprite = this.atlas.h_getAndPlay(spriteName4);
                         this.sprite = hSprite8;
                     }
                     if (m.playSpeed != null && m.playSpeed.length > 0) {

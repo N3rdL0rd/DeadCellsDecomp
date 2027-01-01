@@ -204,11 +204,9 @@ class CarmillaMask extends en.Interactive {
         }
         var blood: HSprite;
         if (flag) {
-            blood = loreAtlas.h_get("carmillaPixelAnimLoop_noblood", this.spr);
-            blood.get_anim().play("carmillaPixelAnimLoop_noblood", 99999, null);
+            blood = loreAtlas.h_getAndPlay("carmillaPixelAnimLoop_noblood", this.spr);
         } else {
-            blood = loreAtlas.h_get("carmillaPixelAnimLoop", this.spr);
-            blood.get_anim().play("carmillaPixelAnimLoop", 99999, null);
+            blood = loreAtlas.h_getAndPlay("carmillaPixelAnimLoop", this.spr);
         }
         var bloodPivot3: SpritePivot = blood.pivot;
         bloodPivot3.centerFactorX = 0.5;

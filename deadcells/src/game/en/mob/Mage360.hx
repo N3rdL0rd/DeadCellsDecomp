@@ -176,31 +176,11 @@ class Mage360 extends en.Mob {
         this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "fxMagicOrb");
-        if (hSpriteBE._animManager == null) {
-            hSpriteBE._animManager = new AnimManager(hSpriteBE);
-            if (hSpriteBE.batch != null) {
-                hSpriteBE.batch.hasUpdate = true;
-            }
-            if (hSpriteBE.onAnimManAlloc != null) {
-                hSpriteBE.onAnimManAlloc(hSpriteBE._animManager);
-            }
-        }
-        hSpriteBE._animManager.play("fxMagicOrb", 99999, null);
+        var hSpriteBE: HSpriteBE = assetsFx.hbe_getAndPlay(fxMidAddSb, "fxMagicOrb");
         this.leftHandOrb = hSpriteBE;
         var assetsFx2: SpriteLib = Assets.fx;
         var fxMidAddSb2: HSpriteBatch = this._level.fx.midAddSb;
-        var hSpriteBE2: HSpriteBE = assetsFx2.hbe_get(fxMidAddSb2, "fxMagicOrb");
-        if (hSpriteBE2._animManager == null) {
-            hSpriteBE2._animManager = new AnimManager(hSpriteBE2);
-            if (hSpriteBE2.batch != null) {
-                hSpriteBE2.batch.hasUpdate = true;
-            }
-            if (hSpriteBE2.onAnimManAlloc != null) {
-                hSpriteBE2.onAnimManAlloc(hSpriteBE2._animManager);
-            }
-        }
-        hSpriteBE2._animManager.play("fxMagicOrb", 99999, null);
+        var hSpriteBE2: HSpriteBE = assetsFx2.hbe_getAndPlay(fxMidAddSb2, "fxMagicOrb");
         this.rightHandOrb = hSpriteBE2;
         var leftHandOrb2: HSpriteBE = this.leftHandOrb;
         leftHandOrb2.colorize(7819992);

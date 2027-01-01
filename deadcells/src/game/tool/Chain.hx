@@ -331,16 +331,7 @@ class ChainSegment {
             var n3: Null<Int> = n;
             n2 = n3;
         }
-        if (managerChainSpriteBatch.tile.isDisposed() && lib.pages.length == 1) {
-            managerChainSpriteBatch.tile.setTexture(lib.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(managerChainSpriteBatch, lib, group, n2);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        hSpriteBE.updateTile();
+        var hSpriteBE: HSpriteBE = lib.hbe_get(managerChainSpriteBatch, group, n2);
         this.sprite = hSpriteBE;
         var sprite: HSpriteBE = this.sprite;
         var pivot3: SpritePivot = sprite.pivot;

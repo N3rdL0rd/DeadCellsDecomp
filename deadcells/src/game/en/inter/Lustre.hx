@@ -44,17 +44,7 @@ class Lustre extends en.Interactive {
     public function addTorch(px: Float, py: Float, back: h2d.Tile): Void {
         var assetsFx: SpriteLib = Assets.fx;
         var sb2: HSpriteBatch = this.sb;
-        var light: HSpriteBE = assetsFx.hbe_get(sb2, "fxTorchBlue");
-        if (light._animManager == null) {
-            light._animManager = new AnimManager(light);
-            if (light.batch != null) {
-                light.batch.hasUpdate = true;
-            }
-            if (light.onAnimManAlloc != null) {
-                light.onAnimManAlloc(light._animManager);
-            }
-        }
-        light._animManager.play("fxTorchBlue", 99999, null);
+        var light: HSpriteBE = assetsFx.hbe_getAndPlay(sb2, "fxTorchBlue");
         var light_Pivot2: SpritePivot = light.pivot;
         light_Pivot2.centerFactorX = 0.5;
         light_Pivot2.centerFactorY = 0.5;

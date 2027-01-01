@@ -518,17 +518,7 @@ class DookuCastle extends BiomeDisp {
                 sbLevelBackAdd = this.sbLevelBackAdd;
                 str2 = "alcovestatue_" + frame;
                 group = str2 + "_fx";
-                fireFx = levelSlib2.hbe_get(sbLevelBackAdd, group);
-                if (fireFx._animManager == null) {
-                    fireFx._animManager = new AnimManager(fireFx);
-                    if (fireFx.batch != null) {
-                        fireFx.batch.hasUpdate = true;
-                    }
-                    if (fireFx.onAnimManAlloc != null) {
-                        fireFx.onAnimManAlloc(fireFx._animManager);
-                    }
-                }
-                fireFx._animManager.play(group, 99999, null);
+                fireFx = levelSlib2.hbe_getAndPlay(sbLevelBackAdd, group);
                 this.lightFX.push(fireFx);
                 fireFxPivot2 = fireFx.pivot;
                 fireFxPivot2.centerFactorX = 0.5;

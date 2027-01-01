@@ -788,26 +788,7 @@ class Cliff extends DynamicBiomeDisp {
             var flameY: Float = pymax - 48.0;
             var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
             var sbAddWalls: HSpriteBatch = this.sbAddWalls;
-            if (sbAddWalls.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                sbAddWalls.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-            }
-            var light: HSpriteBE = new HSpriteBE(sbAddWalls, fxLevelCandle, "fxCliffCandle_0/fxCliffCandle_0", 0);
-            var light_Pivot: SpritePivot = light.pivot;
-            light_Pivot.centerFactorX = 0.0;
-            light_Pivot.centerFactorY = 0.0;
-            light_Pivot.usingFactor = true;
-            light_Pivot.isUndefined = false;
-            light.updateTile();
-            if (light._animManager == null) {
-                light._animManager = new AnimManager(light);
-                if (light.batch != null) {
-                    light.batch.hasUpdate = true;
-                }
-                if (light.onAnimManAlloc != null) {
-                    light.onAnimManAlloc(light._animManager);
-                }
-            }
-            light._animManager.play("fxCliffCandle_0/fxCliffCandle_0", 99999, null);
+            var light: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAddWalls, "fxCliffCandle_0/fxCliffCandle_0");
             this.lightFX.push(light);
             var light_Pivot2: SpritePivot = light.pivot;
             light_Pivot2.centerFactorX = 0.5;
@@ -1101,17 +1082,7 @@ class Cliff extends DynamicBiomeDisp {
             }
             var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
             var sbAddWalls: HSpriteBatch = this.sbAddWalls;
-            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAddWalls, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
-            if (fx._animManager == null) {
-                fx._animManager = new AnimManager(fx);
-                if (fx.batch != null) {
-                    fx.batch.hasUpdate = true;
-                }
-                if (fx.onAnimManAlloc != null) {
-                    fx.onAnimManAlloc(fx._animManager);
-                }
-            }
-            fx._animManager.play("fxCliffAlcoveFlame/fxCliffAlcoveFlame", 99999, null);
+            var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAddWalls, "fxCliffAlcoveFlame/fxCliffAlcoveFlame");
             var fxPivot2: SpritePivot = fx.pivot;
             fxPivot2.centerFactorX = 0.5;
             fxPivot2.centerFactorY = 1.0;
@@ -1913,17 +1884,7 @@ class Cliff extends DynamicBiomeDisp {
         var i: Int = ((Std.int(seed) & 1073741823) : Int) % ((n + 1) : Int);
         var levelSlib: SpriteLib = this.level.slib;
         var group: String = "fxCliffLightning_" + i;
-        var fx: HSpriteBE = levelSlib.hbe_get(spriteBatch, group);
-        if (fx._animManager == null) {
-            fx._animManager = new AnimManager(fx);
-            if (fx.batch != null) {
-                fx.batch.hasUpdate = true;
-            }
-            if (fx.onAnimManAlloc != null) {
-                fx.onAnimManAlloc(fx._animManager);
-            }
-        }
-        fx._animManager.play(group, 1, null);
+        var fx: HSpriteBE = levelSlib.hbe_getAndPlay(spriteBatch, group, 1);
         var fxPivot2: SpritePivot = fx.pivot;
         fxPivot2.centerFactorX = inf.pivotX;
         fxPivot2.centerFactorY = inf.pivotY;
@@ -2150,17 +2111,13 @@ class Cliff extends DynamicBiomeDisp {
         var opaqueTile: h2d.Tile = this.level.slib.getTile(spriteName, idFrame, pivotX, pivotY, flipMode);
         var alphaTile: h2d.Tile = null;
         var levelSlib2: SpriteLib = this.level.slib;
-        var str: String = spriteName + "_alpha";
-        var currentGroup2: LibGroup = (str == null ? levelSlib2.currentGroup : levelSlib2.groups.get(str));
-        var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[idFrame]);
+        var frame: FrameData = levelSlib2.getFrameData(spriteName + "_alpha", idFrame);
         if (frame != null) {
             alphaTile = this.level.slib.getTile(spriteName + "_alpha", idFrame, pivotX, pivotY, flipMode);
         }
         var addTile: h2d.Tile = null;
         var levelSlib3: SpriteLib = this.level.slib;
-        var str2: String = spriteName + "_add";
-        var currentGroup3: LibGroup = (str2 == null ? levelSlib3.currentGroup : levelSlib3.groups.get(str2));
-        var frame2: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[idFrame]);
+        var frame2: FrameData = levelSlib3.getFrameData(spriteName + "_add", idFrame);
         if (frame2 != null) {
             addTile = this.level.slib.getTile(spriteName + "_add", idFrame, pivotX, pivotY, flipMode);
         }

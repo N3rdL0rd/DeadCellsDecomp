@@ -546,17 +546,7 @@ class DookuArena extends DynamicBiomeDisp {
         var i: Int = 1 + ((Std.int(seed) & 1073741823) : Int) % 2;
         var sbLightning: HSpriteBatch = this.sbLightning;
         var group: String = "fxCliffLightning_" + i;
-        var fx: HSpriteBE = fxDooku.hbe_get(sbLightning, group);
-        if (fx._animManager == null) {
-            fx._animManager = new AnimManager(fx);
-            if (fx.batch != null) {
-                fx.batch.hasUpdate = true;
-            }
-            if (fx.onAnimManAlloc != null) {
-                fx.onAnimManAlloc(fx._animManager);
-            }
-        }
-        fx._animManager.play(group, 1, null);
+        var fx: HSpriteBE = fxDooku.hbe_getAndPlay(sbLightning, group, 1);
         var pBounds: h2d.col.Bounds = pData.p.bounds;
         var newX: Float = pData.p.x / (pBounds.xMax - pBounds.xMin) * pData.p.vwid + pData.p.view.x - pData.p.vwid * 0.5;
         var pBounds2: h2d.col.Bounds = pData.p.bounds;
@@ -716,8 +706,7 @@ class DookuArena extends DynamicBiomeDisp {
             for (r in this.lmap.rooms) {
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (m.kind == "CustomDeco" && m.customId == "chandelier") {
-                        var hSprite: HSprite = this.level.slib.h_get("hotelFx");
-                        hSprite.get_anim().play("hotelFx", 99999, null);
+                        var hSprite: HSprite = this.level.slib.h_getAndPlay("hotelFx");
                         this.dookuCandle = hSprite;
                         var anim: AnimManager = this.dookuCandle.get_anim();
                         var speed2: Float = 0.13 + Math.random() * 0.04999999999999999;

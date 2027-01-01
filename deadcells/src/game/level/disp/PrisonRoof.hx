@@ -474,7 +474,7 @@ class PrisonRoof extends BiomeDisp {
         if (this.isCorrupt()) {
             scat = new Scatterer(p);
             var rpKey43 = "bg/" + "sun";
-            sun = new h2d.Bitmap(atlas.getTile(rpKey43, 0, 0.5, 0.5, null), scat);
+            sun = atlas.getBitmap(rpKey43, 0.5, 0.5, scat);
             super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor: h3d.Vector = sun.color;
             sunColor.set(0.12549019607843137, 1.0, 0.807843137254902);
@@ -482,7 +482,7 @@ class PrisonRoof extends BiomeDisp {
         } else {
             scat = new Scatterer(p);
             var rpKey53 = "bg/" + "sun";
-            sun = new h2d.Bitmap(atlas.getTile(rpKey53, 0, 0.5, 0.5, null), scat);
+            sun = atlas.getBitmap(rpKey53, 0.5, 0.5, scat);
             super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor2: h3d.Vector = sun.color;
             sunColor2.set(1.0, 0.9176470588235294, 0.7098039215686275);

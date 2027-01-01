@@ -547,7 +547,7 @@ class Astrolab extends BiomeDisp {
         {
             var scrollY: Float = 0.02;
             var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.02, 0.02);
-            var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
+            var sky: h2d.Bitmap = atlas.getBitmap("skyGradient", cast 0, cast 0, p);
             {
                 var vwid: Float = p.vwid;
                 var pBounds: h2d.col.Bounds = p.bounds;
@@ -640,7 +640,7 @@ class Astrolab extends BiomeDisp {
             p.x = (lmapBounds5.xMax - lmapBounds5.xMin) * 0.33;
             p.y = (lmapBounds6.yMax - lmapBounds6.yMin) * 0.33;
             var scat: Scatterer = new Scatterer(p);
-            var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/moon", 0, 0.5, 0.5, null), scat);
+            var sun: h2d.Bitmap = atlas.getBitmap("bg/moon", 0.5, 0.5, scat);
             super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             sun.blendMode = h2d.BlendMode.None;
             p = super.createParallax(Const.DP_BACKGROUND, 0.045, 0.045);

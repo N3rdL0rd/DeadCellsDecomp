@@ -388,7 +388,7 @@ class ForgeLegendary extends Process {
             var from: h2d.col.Point = this.root.globalToLocal(this.count.icon.localToGlobal(null));
             var to: h2d.col.Point = this.root.globalToLocal(bar.localToGlobal(null));
             var tx: Float = to.x + bar.padX + bar.innerWid * bar.primaryPos.to;
-            var icon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile("iconCell", 0, 0.0, 0.0, null), null);
+            var icon: h2d.Bitmap = Assets.ui.getBitmap("iconCell");
             var pixelScale2: Float = this.get_pixelScale();
             icon.scaleX = pixelScale2;
             icon.scaleY = pixelScale2;

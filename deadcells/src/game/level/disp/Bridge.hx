@@ -123,7 +123,7 @@ class Bridge extends BiomeDisp {
         p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
         p.y = this.horizonY;
         f.addChild(p);
-        this.gradientWater = new h2d.Bitmap(this.level.slib.getTile("gradientWater", 0, 0.5, 0.0), p);
+        this.gradientWater = this.level.slib.getBitmap("gradientWater", 0.5, p);
         this.gradientWater.blendMode = h2d.BlendMode.Add;
         var levelFx: Fx = this.level.fx;
         var x3: Null<Float> = null;
@@ -535,7 +535,7 @@ class Bridge extends BiomeDisp {
         this.level.scroller.addChildAt(bgSky, Const.DP_BACKGROUND);
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         bgSky.addChild(p);
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
+        var sky: h2d.Bitmap = atlas.getBitmap("skyGradient", cast 0, cast 0, p);
         sky.y = vpY;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         sky.scaleX = (lmapBounds.xMax - lmapBounds.xMin) / sky.tile.width;
@@ -548,7 +548,7 @@ class Bridge extends BiomeDisp {
         p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
         p.y = moonY;
         bgSky.addChild(p);
-        var moon: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("moon", 0, 0.5, 0.5, null), p);
+        var moon: h2d.Bitmap = atlas.getBitmap("moon", 0.5, 0.5, p);
         var reflected2: Reflected = new Reflected(this.level.scroller.reflectFarY);
         (cast moon.addShader(reflected2) : Reflected);
         moon.blendMode = h2d.BlendMode.None;
@@ -587,7 +587,7 @@ class Bridge extends BiomeDisp {
         p.x = (lmapBounds4.xMax - lmapBounds4.xMin) * 0.5;
         p.y = moonY;
         var scat: Scatterer = new Scatterer(p);
-        moon = new h2d.Bitmap(atlas.getTile("moon", 0, 0.5, 0.5, null), scat);
+        moon = atlas.getBitmap("moon", 0.5, 0.5, scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         var reflected3: Reflected = new Reflected(this.level.scroller.reflectFarY);
         (cast moon.addShader(reflected3) : Reflected);
@@ -631,7 +631,7 @@ class Bridge extends BiomeDisp {
         e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));
         e.setPosition(vpX + 192, this.horizonY + 4.0);
         p = super.createParallax(Const.DP_BACKGROUND, 0.9, 1.0);
-        var fog: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bridgeFog", 0, 0.5, 0.5, null), p);
+        var fog: h2d.Bitmap = atlas.getBitmap("bridgeFog", 0.5, 0.5, p);
         var reflectIgnored: ReflectIgnored = new ReflectIgnored();
         (cast fog.addShader(reflectIgnored) : ReflectIgnored);
         p.x = vpX + 264;
@@ -640,7 +640,7 @@ class Bridge extends BiomeDisp {
         this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
         p = super.createParallax(Const.DP_BACKGROUND, 0.5, 1.0);
         bg.addChild(p);
-        var e2: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("stiltHouse", 1, 0.5, 1.0, null), p);
+        var e2: h2d.Bitmap = atlas.getBitmap("stiltHouse", 1, 0.5, 1.0, p);
         p.x = vpX + vpW * 0.87;
         p.y = this.horizonY + 3.0;
         var reflected4: Reflected = new Reflected(this.horizonY);
@@ -648,7 +648,7 @@ class Bridge extends BiomeDisp {
         e2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(e2, "BackgroundFar");
         p = super.createParallax(Const.DP_BACKGROUND, 0.55, 1.0);
-        fog = new h2d.Bitmap(atlas.getTile("bridgeFog", 0, 0.5, 0.5, null), p);
+        fog = atlas.getBitmap("bridgeFog", 0.5, 0.5, p);
         var reflectIgnored2: ReflectIgnored = new ReflectIgnored();
         (cast fog.addShader(reflectIgnored2) : ReflectIgnored);
         p.x = vpX + vpW * 0.91;
@@ -657,7 +657,7 @@ class Bridge extends BiomeDisp {
         this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
         p = super.createParallax(Const.DP_BACKGROUND, 0.6, 1.0);
         bg.addChild(p);
-        e2 = new h2d.Bitmap(atlas.getTile("stiltHouse", 0, 0.5, 1.0, null), p);
+        e2 = atlas.getBitmap("stiltHouse", 0.5, 1.0, p);
         var reflected5: Reflected = new Reflected(this.horizonY);
         (cast e2.addShader(reflected5) : Reflected);
         p.x = vpX + vpW * 0.95;
@@ -665,7 +665,7 @@ class Bridge extends BiomeDisp {
         e2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(e2, "BackgroundFar");
         p = super.createParallax(Const.DP_BACKGROUND, 0.7, 1.0);
-        fog = new h2d.Bitmap(atlas.getTile("bridgeFog", 0, 0.5, 0.5, null), p);
+        fog = atlas.getBitmap("bridgeFog", 0.5, 0.5, p);
         var reflectIgnored3: ReflectIgnored = new ReflectIgnored();
         (cast fog.addShader(reflectIgnored3) : ReflectIgnored);
         p.x = vpX + vpW * 0.98;
@@ -774,7 +774,7 @@ class Bridge extends BiomeDisp {
         p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);
         p.x = b[1];
         p.y = y + 3.0;
-        var bmp: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("frontBoat", 0, 0.5, 1.0, null), p);
+        var bmp: h2d.Bitmap = this.level.slib.getBitmap("frontBoat", 0.5, 1.0, p);
         bmp.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(bmp, "MainFrontWalls");
         var reflected2: Reflected = new Reflected(y);

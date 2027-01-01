@@ -919,16 +919,7 @@ class MiniMap extends Process {
                 var pivotX: Null<Float> = 0.5;
                 var pivotY: Null<Float> = 1.0;
                 var fgIcons3: h2d.Object = this.fgIcons;
-                if (pivotY == null) {
-                    pivotY = 0.0;
-                }
-                if (pivotX == null) {
-                    pivotX = 0.0;
-                }
-                if (frame == null) {
-                    frame = 0;
-                }
-                bmp = new h2d.Bitmap(Assets.gameElements.getTile("minimapBoss", frame, pivotX, pivotY, null), fgIcons3);
+                bmp = Assets.gameElements.getBitmap("minimapBoss", frame, pivotX, pivotY, fgIcons3);
                 var iconScale: Float = MiniMap.ICON_SCALE;
                 bmp.scaleX = iconScale;
                 bmp.scaleY = iconScale;

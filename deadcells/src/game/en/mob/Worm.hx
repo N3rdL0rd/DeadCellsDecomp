@@ -111,9 +111,7 @@ class Worm extends en.Mob {
                 var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 gSpr.group = currentGroup;
                 var lib2: SpriteLib = gSpr.lib;
-                var groupName3: String = gSpr.groupName;
-                var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame]);
+                var frame: FrameData = lib2.getFrameData(gSpr.groupName, rtVisualFrame);
                 gSpr.frameData = frame;
                 if (gSpr.frameData == null) {
                     throw 'Unknown frame: ${gSpr.groupName}(${rtVisualFrame})';

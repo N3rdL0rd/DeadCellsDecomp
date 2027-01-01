@@ -36,8 +36,7 @@ class Loading extends h2d.Layers {
         this.loadingFlow = new h2d.Flow(null);
         this.loadingFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         super.addChildAt(this.loadingFlow, 100);
-        var hSprite: HSprite = Assets.loading.h_get("loading", this.loadingFlow);
-        hSprite.get_anim().play("loading", 99999, null);
+        var hSprite: HSprite = Assets.loading.h_getAndPlay("loading", this.loadingFlow);
         this.spr = hSprite;
         this.spr.get_anim().setSpeed(0.33);
         this.setColor(null);

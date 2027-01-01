@@ -92,7 +92,7 @@ class Throne extends BiomeDisp {
         var vpY: Int = this.lmap.viewportRect.yMin * 24;
         var vpH: Int = (this.lmap.viewportRect.yMax - this.lmap.viewportRect.yMin) * 24;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
+        var sky: h2d.Bitmap = atlas.getBitmap("skyGradient", cast 0, cast 0, p);
         sky.y = vpY;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         sky.scaleX = (lmapBounds.xMax - lmapBounds.xMin) / sky.tile.width;
@@ -102,7 +102,7 @@ class Throne extends BiomeDisp {
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.4;
         p.y = vpY;
-        var bmp: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("milkyWay", 0, 0.5, 0.0, null), p);
+        var bmp: h2d.Bitmap = atlas.getBitmap("milkyWay", 0.5, p);
         bmp.blendMode = h2d.BlendMode.Add;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -173,7 +173,7 @@ class Throne extends BiomeDisp {
         p = super.createParallax(0, 0.975, 1.0);
         p.x = this.centerX;
         p.y = this.horizonY;
-        bmp = new h2d.Bitmap(atlas.getTile("smog", 0, 0.5, 1.0, null), p);
+        bmp = atlas.getBitmap("smog", 0.5, 1.0, p);
         bmp.blendMode = h2d.BlendMode.Add;
     }
 

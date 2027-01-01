@@ -850,17 +850,7 @@ class Castle extends BiomeDisp {
                     var sbAlcovesTorches: HSpriteBatch;
                     sbAlcovesTorches = this.sbAlcovesTorches;
                     var group: String = "fxCandleAlcoveSmall" + _postFix + "_" + frame;
-                    var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, group);
-                    if (fx._animManager == null) {
-                        fx._animManager = new AnimManager(fx);
-                        if (fx.batch != null) {
-                            fx.batch.hasUpdate = true;
-                        }
-                        if (fx.onAnimManAlloc != null) {
-                            fx.onAnimManAlloc(fx._animManager);
-                        }
-                    }
-                    fx._animManager.play(group, 99999, null);
+                    var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, group);
                     var fxPivot2: SpritePivot = fx.pivot;
                     fxPivot2.centerFactorX = 0.0;
                     fxPivot2.centerFactorY = 1.0;

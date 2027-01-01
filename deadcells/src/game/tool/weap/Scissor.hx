@@ -218,9 +218,7 @@ class Scissor extends tool.Weapon {
                 var currentGroup2: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 ownerSpr.group = currentGroup2;
                 var lib3: SpriteLib = ownerSpr.lib;
-                var groupName4: String = ownerSpr.groupName;
-                var currentGroup3: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
-                var frame: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[idx]);
+                var frame: FrameData = lib3.getFrameData(ownerSpr.groupName, idx);
                 ownerSpr.frameData = frame;
                 if (ownerSpr.frameData == null) {
                     throw 'Unknown frame: ${ownerSpr.groupName}($idx)';
@@ -290,9 +288,7 @@ class Scissor extends tool.Weapon {
                         var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                         ownerSpr2.group = currentGroup5;
                         var lib7: SpriteLib = ownerSpr2.lib;
-                        var groupName7: String = ownerSpr2.groupName;
-                        var currentGroup6: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
-                        var frame2: FrameData = (currentGroup6 == null ? null : currentGroup6.frames[idx]);
+                        var frame2: FrameData = lib7.getFrameData(ownerSpr2.groupName, idx);
                         ownerSpr2.frameData = frame2;
                         if (ownerSpr2.frameData == null) {
                             throw 'Unknown frame: ${ownerSpr2.groupName}($idx)';

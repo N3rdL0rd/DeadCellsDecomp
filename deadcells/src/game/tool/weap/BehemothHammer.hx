@@ -212,17 +212,7 @@ class BehemothHammer extends tool.Weapon {
             var plays: Null<Int> = 1;
             var flag: Null<Bool> = true;
             var ownerSpr: h2d.Object = this.owner.spr;
-            if (flag == null) {
-                flag = false;
-            }
-            if (plays == null) {
-                plays = 99999;
-            }
-            var p: HSprite = Assets.fxWeapon.h_get(atkFx, ownerSpr);
-            p.get_anim().play(atkFx, plays, null);
-            if (cast(flag, Bool)) {
-                p.get_anim().killAfterPlay();
-            }
+            var p: HSprite = Assets.fxWeapon.h_getAndPlay(atkFx, plays, flag, ownerSpr);
             p.x += 25.0;
             var pPivot2: SpritePivot = p.pivot;
             pPivot2.centerFactorX = 0.5;

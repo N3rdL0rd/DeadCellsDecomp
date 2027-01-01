@@ -47,8 +47,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         this.leaves.push({ e: e1, x: (545 : Float), y: (251 : Float) });
         this.birds = ([] : Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>);
         var makeBird: ((String, Int) -> HSprite) = function(id: String, c: Int): HSprite {
-        var e: HSprite = Assets.gameElements.h_get(id, this.wrapper);
-        e.get_anim().play(id, 99999, null);
+        var e: HSprite = Assets.gameElements.h_getAndPlay(id, this.wrapper);
         var ePivot2: SpritePivot = e.pivot;
         ePivot2.centerFactorX = 0.5;
         ePivot2.centerFactorY = 0.5;
@@ -382,8 +381,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public function addCrow(col: Int, x: Float, y: Float, dir: Int, vy: Float, z: Float, progressive: Bool): Void {
         var spdMul: Float = (progressive ? 0.35 : 1.0);
         var spd: Float = 0.5 + 0.5 * (1.0 - z);
-        var e: HSprite = Assets.gameElements.h_get("critterCrowFly", this.crowWrapper);
-        e.get_anim().play("critterCrowFly", 99999, null);
+        var e: HSprite = Assets.gameElements.h_getAndPlay("critterCrowFly", this.crowWrapper);
         var anim: AnimManager = e.get_anim();
         var animSpeed: Float = 0.35 + Math.random() * 0.15000000000000002;
         if (!anim.destroyed && anim.stack.length > 0) {

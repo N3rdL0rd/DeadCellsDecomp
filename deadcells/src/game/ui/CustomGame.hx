@@ -1643,9 +1643,7 @@ class CustomGame extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
-                var groupName3: String = bmp.groupName;
-                var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                bmp.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
+                bmp.frameData = lib2.getFrameData(bmp.groupName, rpFrame);
                 if (bmp.frameData == null) {
                     throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
                 }
@@ -1831,9 +1829,7 @@ class CustomGame extends Process {
                 var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
                 var lib2: SpriteLib = bmp.lib;
-                var groupName3: String = bmp.groupName;
-                var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                bmp.frameData = (currentGroup2 == null ? null : currentGroup2.frames[frame]);
+                bmp.frameData = lib2.getFrameData(bmp.groupName, frame);
                 if (bmp.frameData == null) {
                     throw 'Unknown frame: ${bmp.groupName}($frame)';
                 }
@@ -2007,9 +2003,7 @@ class CustomGame extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
-                var groupName3: String = bmp.groupName;
-                var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                bmp.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
+                bmp.frameData = lib2.getFrameData(bmp.groupName, rpFrame);
                 if (bmp.frameData == null) {
                     throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
                 }
@@ -2454,9 +2448,7 @@ class CustomGame extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
-                var groupName3: String = bmp.groupName;
-                var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                bmp.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
+                bmp.frameData = lib2.getFrameData(bmp.groupName, rpFrame);
                 if (bmp.frameData == null) {
                     throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
                 }

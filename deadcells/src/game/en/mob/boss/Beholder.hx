@@ -557,8 +557,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (cast this.eyelid.addShader(new DirLighted()) : DirLighted);
         (cast this.mouth.addShader(new DirLighted()) : DirLighted);
         super.set_easeSpritePos(true);
-        var group: LibGroup = lib.groups.get("beholderChain");
-        var frame: FrameData = (group == null ? null : group.frames[0]);
+        var frame: FrameData = lib.getFrameData("beholderChain");
         this.heiChain = frame.hei;
         this.contChainTop = new h2d.Object(this.cont);
         this.contChainLeft = new h2d.Object(this.cont);

@@ -179,30 +179,7 @@ class BgDoor extends en.inter.Exit {
                 var t: String = "teleportRune" + String.fromCharCode(65 + i);
                 var assetsFx: libs.heaps.slib.SpriteLib = Assets.fx;
                 var lDispSbAddProps: libs.heaps.slib.HSpriteBatch = this._level.lDisp.sbAddProps;
-                var n5: Null<Int> = 0;
-                var centerFactorX: Null<Float> = 0.5;
-                var centerFactorY2: Null<Float> = 0.5;
-                if (centerFactorY2 == null) {
-                    centerFactorY2 = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (n5 == null) {
-                    n5 = 0;
-                }
-                var tile: h2d.Tile;
-                tile = lDispSbAddProps.tile;
-                if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
-                    lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
-                }
-                var r: libs.heaps.slib.HSpriteBE = new libs.heaps.slib.HSpriteBE(lDispSbAddProps, assetsFx, t, n5);
-                var rPivot: libs.heaps.slib.SpritePivot = r.pivot;
-                rPivot.centerFactorX = cast(centerFactorX, Float);
-                rPivot.centerFactorY = cast(centerFactorY2, Float);
-                rPivot.usingFactor = true;
-                rPivot.isUndefined = false;
-                r.updateTile();
+                var r: libs.heaps.slib.HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, t, 0, 0.5, 0.5);
                 r.x = (this.cx + this.xr) * 24.0 + p[i << 1];
                 r.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + p[(i << 1) + 1];
                 this.runes.push(r);

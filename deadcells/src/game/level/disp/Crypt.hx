@@ -290,17 +290,7 @@ class Crypt extends BiomeDisp {
         super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
-            var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxCandleVault");
-            if (fx._animManager == null) {
-                fx._animManager = new AnimManager(fx);
-                if (fx.batch != null) {
-                    fx.batch.hasUpdate = true;
-                }
-                if (fx.onAnimManAlloc != null) {
-                    fx.onAnimManAlloc(fx._animManager);
-                }
-            }
-            fx._animManager.play("fxCandleVault", 99999, null);
+            var fx: HSpriteBE = fxLevelCandle.hbe_getAndPlay(sbAlcovesTorches, "fxCandleVault");
             var fxPivot2: SpritePivot = fx.pivot;
             fxPivot2.centerFactorX = 0.5;
             fxPivot2.centerFactorY = 1.0;

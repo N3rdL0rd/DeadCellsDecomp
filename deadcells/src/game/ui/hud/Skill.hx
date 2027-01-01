@@ -1361,18 +1361,7 @@ class Skill extends h2d.Layers {
         if (l > 0 && l < 4) {
             if (this.upIcon == null) {
                 var n: Null<Int> = l - 1;
-                var pivotX: Null<Float> = 0.5;
-                var pivotY: Null<Float> = 0.5;
-                if (pivotY == null) {
-                    pivotY = 0.0;
-                }
-                if (pivotX == null) {
-                    pivotX = 0.0;
-                }
-                if (n == null) {
-                    n = 0;
-                }
-                this.upIcon = new h2d.Bitmap(Assets.gameElements.getTile("itemUpgrade", n, pivotX, pivotY, null), null);
+                this.upIcon = Assets.gameElements.getBitmap("itemUpgrade", n, 0.5, 0.5);
                 super.addChildAt(this.upIcon, Skill.DP_ICON);
                 this.onResize();
             }

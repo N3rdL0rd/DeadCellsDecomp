@@ -141,17 +141,7 @@ class QueenArena extends BiomeDisp {
             for (i in 0...nbFlames) {
                 var last: Bool = i >= nbFlames - 1;
                 var infTileName: String = inf.tileName;
-                var fx1: HSpriteBE = fxLevelFire.hbe_get(spriteBatch, infTileName);
-                if (fx1._animManager == null) {
-                    fx1._animManager = new AnimManager(fx1);
-                    if (fx1.batch != null) {
-                        fx1.batch.hasUpdate = true;
-                    }
-                    if (fx1.onAnimManAlloc != null) {
-                        fx1.onAnimManAlloc(fx1._animManager);
-                    }
-                }
-                fx1._animManager.play(infTileName, 99999, null);
+                var fx1: HSpriteBE = fxLevelFire.hbe_getAndPlay(spriteBatch, infTileName);
                 var parallax_Bounds3: h2d.col.Bounds = parallax_.bounds;
                 var posX: Float = (parallax_Bounds3.xMax - parallax_Bounds3.xMin) * cast(inf.fill.fromX, Float) + i * width;
                 var fx1Pivot2: SpritePivot = fx1.pivot;

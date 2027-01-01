@@ -554,7 +554,7 @@ class StiltVillage extends BiomeDisp {
         p.y = (lmapBounds3.yMax - lmapBounds3.yMin) * centerY;
         var scat: Scatterer = new Scatterer(p);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/sky", 0, cast 0, cast 0, null), scat);
+        var sky: h2d.Bitmap = atlas.getBitmap("bg/sky", cast 0, cast 0, scat);
         var vwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
         var wid: Float = (pBounds.xMax - pBounds.xMin - vwid) * p.scrollX + vwid;

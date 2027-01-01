@@ -416,9 +416,7 @@ class RotatingAxes extends en.LevelTrap {
                             var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                             axe02.group = currentGroup;
                             var lib2: SpriteLib = axe02.lib;
-                            var groupName3: String = axe02.groupName;
-                            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                            var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame71]);
+                            var frame: FrameData = lib2.getFrameData(axe02.groupName, rtVisualFrame71);
                             axe02.frameData = frame;
                             if (axe02.frameData == null) {
                                 throw 'Unknown frame: ${axe02.groupName}(${rtVisualFrame71})';
@@ -481,9 +479,7 @@ class RotatingAxes extends en.LevelTrap {
                             var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                             axe12.group = currentGroup3;
                             var lib5: SpriteLib = axe12.lib;
-                            var groupName5: String = axe12.groupName;
-                            var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                            var frame2: FrameData = (currentGroup4 == null ? null : currentGroup4.frames[rtVisualFrame143]);
+                            var frame2: FrameData = lib5.getFrameData(axe12.groupName, rtVisualFrame143);
                             axe12.frameData = frame2;
                             if (axe12.frameData == null) {
                                 throw 'Unknown frame: ${axe12.groupName}(${rtVisualFrame143})';

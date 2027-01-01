@@ -712,7 +712,7 @@ class CollectorPanel extends Process {
             var from: h2d.col.Point = this.root.globalToLocal(this.cellCount.icon.localToGlobal(null));
             var to: h2d.col.Point = this.root.globalToLocal(sb.localToGlobal(null));
             var tx: Float = to.x + sb.padX + sb.innerWid * sb.primaryPos.to;
-            var icon: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("cell", 0, 0.0, 0.0, null), null);
+            var icon: h2d.Bitmap = Assets.gameElements.getBitmap("cell");
             var pixelScale: Float = this.get_pixelScale();
             icon.scaleX = pixelScale;
             icon.scaleY = pixelScale;
@@ -2246,7 +2246,7 @@ class CellCount extends h2d.Flow {
         super.set_overflow(true);
         super.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         super.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.icon = new h2d.Bitmap(Assets.gameElements.getTile("cell", 0, 0.0, 0.0, null), this);
+        this.icon = Assets.gameElements.getBitmap("cell", this);
         this.text = Assets.makeText(null, null, true, this);
         this.text.set_textColor(cast(Text.COLORS.get("CE"), Int));
         super.set_borderWidth(12);

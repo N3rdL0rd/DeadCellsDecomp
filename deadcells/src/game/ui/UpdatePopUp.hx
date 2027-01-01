@@ -79,7 +79,7 @@ class UpdatePopUp extends Process {
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
         var titleLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
         var bmpParent: FlowBox = this.fb;
-        this.bmp = new h2d.Bitmap(titleLib.getTile("updateBanner", 0, 0.0, 0.0), bmpParent);
+        this.bmp = titleLib.getBitmap("updateBanner", bmpParent);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
         this.text = Assets.makeText(Lang.t._("UPDATE_POPUP_DESC"), 13421772, false, this.fb);
         this.text.set_textAlign(h2d.Text.Align.MultilineCenter);

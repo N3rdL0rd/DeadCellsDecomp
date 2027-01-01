@@ -2282,8 +2282,7 @@ class BiomeDisp extends LevelDisp {
 
     public function getOverStructureRects(marker: String, yOffset: Int): Array<Pkg_level_BiomeDisp_MarkerRect> {
         var self = this;
-        var group: LibGroup = this.level.slib.groups.get("roofLeft");
-        var frame: FrameData = (group == null ? null : group.frames[0]);
+        var frame: FrameData = this.level.slib.getFrameData("roofLeft");
         var thei: Int = Std.int(frame.realHei / 24.0);
         var rects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
         var cy: Int;
@@ -2418,8 +2417,7 @@ class BiomeDisp extends LevelDisp {
         var group2: LibGroup;
         var frame2: FrameData;
         var smallWid: Int;
-        var group3: LibGroup = this.level.slib.groups.get("roofLeft");
-        var frame3: FrameData = (group3 == null ? null : group3.frames[0]);
+        var frame3: FrameData = this.level.slib.getFrameData("roofLeft");
         var thei: Int = Math.ceil(frame3.hei / 24.0);
         for (r in rects) {
             cy = r.cy;
@@ -2603,17 +2601,7 @@ class BiomeDisp extends LevelDisp {
     public function addLightFX(group: String): HSpriteBE {
         var assetsFx: SpriteLib = Assets.fx;
         var sbAddProps: HSpriteBatch = this.sbAddProps;
-        var light: HSpriteBE = assetsFx.hbe_get(sbAddProps, group);
-        if (light._animManager == null) {
-            light._animManager = new AnimManager(light);
-            if (light.batch != null) {
-                light.batch.hasUpdate = true;
-            }
-            if (light.onAnimManAlloc != null) {
-                light.onAnimManAlloc(light._animManager);
-            }
-        }
-        light._animManager.play(group, 99999, null);
+        var light: HSpriteBE = assetsFx.hbe_getAndPlay(sbAddProps, group);
         this.lightFX.push(light);
         return light;
     }

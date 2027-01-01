@@ -2915,17 +2915,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     if (iconName != null) {
                         var assetsGameElements: SpriteLib = Assets.gameElements;
                         var sbUi2: HSpriteBatch = this._level.sbUi;
-                        var hSpriteBE: HSpriteBE = assetsGameElements.hbe_get(sbUi2, iconName);
-                        if (hSpriteBE._animManager == null) {
-                            hSpriteBE._animManager = new AnimManager(hSpriteBE);
-                            if (hSpriteBE.batch != null) {
-                                hSpriteBE.batch.hasUpdate = true;
-                            }
-                            if (hSpriteBE.onAnimManAlloc != null) {
-                                hSpriteBE.onAnimManAlloc(hSpriteBE._animManager);
-                            }
-                        }
-                        hSpriteBE._animManager.play(iconName, 99999, null);
+                        var hSpriteBE: HSpriteBE = assetsGameElements.hbe_getAndPlay(sbUi2, iconName);
                         var s: StatusIcon = new StatusIcon(hSpriteBE);
                         s.needToBlink = () -> this.statusNeedsToBlink(affInf, null);
                         this.icons.push(s);
@@ -2970,17 +2960,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var icons: Array<StatusIcon> = this.icons;
             var assetsGameElements4: SpriteLib = Assets.gameElements;
             var sbUi5: HSpriteBatch = this._level.sbUi;
-            var hSpriteBE3: HSpriteBE = assetsGameElements4.hbe_get(sbUi5, "hitHeal");
-            if (hSpriteBE3._animManager == null) {
-                hSpriteBE3._animManager = new AnimManager(hSpriteBE3);
-                if (hSpriteBE3.batch != null) {
-                    hSpriteBE3.batch.hasUpdate = true;
-                }
-                if (hSpriteBE3.onAnimManAlloc != null) {
-                    hSpriteBE3.onAnimManAlloc(hSpriteBE3._animManager);
-                }
-            }
-            hSpriteBE3._animManager.play("hitHeal", 99999, null);
+            var hSpriteBE3: HSpriteBE = assetsGameElements4.hbe_getAndPlay(sbUi5, "hitHeal");
             icons.push(new StatusIcon(hSpriteBE3));
         }
         this.postUpdateIcons();

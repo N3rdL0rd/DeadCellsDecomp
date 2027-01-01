@@ -410,8 +410,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function makeBird(id: String, c: Int): HSprite {
-        var e: HSprite = this.titleLib.h_get(id, this.wrapper);
-        e.get_anim().play(id, 99999, null);
+        var e: HSprite = this.titleLib.h_getAndPlay(id, this.wrapper);
         var ePivot2: SpritePivot = e.pivot;
         ePivot2.centerFactorX = 0.5;
         ePivot2.centerFactorY = 0.5;
@@ -1334,8 +1333,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public function addBat(col: Int, x: Float, y: Float, dir: Int, vy: Float, z: Float): Void {
         var spdMul: Float = 0.97 + Math.random() * 0.06000000000000005;
         var spd: Float = (0.97 + Math.random() * 0.06000000000000005) * z;
-        var e: HSprite = Assets.gameElements.h_get("brigittePurple", this.sb_bats);
-        e.get_anim().play("brigittePurple", 99999, null);
+        var e: HSprite = Assets.gameElements.h_getAndPlay("brigittePurple", this.sb_bats);
         var anim: AnimManager = e.get_anim();
         var speed: Float = 0.35 + Math.random() * 0.15000000000000002;
         if (!anim.destroyed && anim.stack.length > 0) {

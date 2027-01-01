@@ -7773,19 +7773,7 @@ class Fx extends Process {
 
     public function playWeaponAnimFromObject(obj: h2d.Object, cinf: Data.Weapon_strikeChain, attackSpeed: Float, x: Null<Float>, y: Null<Float>, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
         var fxId: String = (customId == null ? cinf.fxId : customId);
-        var plays: Null<Int> = 1;
-        var flag: Null<Bool> = true;
-        if (flag == null) {
-            flag = false;
-        }
-        if (plays == null) {
-            plays = 99999;
-        }
-        var p: HSprite = Assets.fxWeapon.h_get(fxId, obj);
-        p.get_anim().play(fxId, plays, null);
-        if (cast(flag, Bool)) {
-            p.get_anim().killAfterPlay();
-        }
+        var p: HSprite = Assets.fxWeapon.h_getAndPlay(fxId, 1, true, obj);
         if (x != null) {
             p.x = cast(x, Float);
         }
@@ -7832,17 +7820,7 @@ class Fx extends Process {
         var plays: Null<Int> = 1;
         var flag: Null<Bool> = true;
         var eSpr: h2d.Object = e.spr;
-        if (flag == null) {
-            flag = false;
-        }
-        if (plays == null) {
-            plays = 99999;
-        }
-        var p: HSprite = Assets.fxWeapon.h_get(id, eSpr);
-        p.get_anim().play(id, plays, null);
-        if (cast(flag, Bool)) {
-            p.get_anim().killAfterPlay();
-        }
+        var p: HSprite = Assets.fxWeapon.h_getAndPlay(id, plays, flag, eSpr);
         if (offset != null) {
             var x: Float = p.x + offset[0];
             p.x = x;
@@ -7875,17 +7853,7 @@ class Fx extends Process {
             var play2: Null<Int> = play;
             var flag: Null<Bool> = true;
             var eSpr: h2d.Object = e.spr;
-            if (flag == null) {
-                flag = false;
-            }
-            if (play2 == null) {
-                play2 = 99999;
-            }
-            var hSprite: HSprite = fxTimeKeeper.h_get(id, eSpr);
-            hSprite.get_anim().play(id, play2, null);
-            if (cast(flag, Bool)) {
-                hSprite.get_anim().killAfterPlay();
-            }
+            var hSprite: HSprite = fxTimeKeeper.h_getAndPlay(id, play2, flag, eSpr);
             sprite = hSprite;
             var spritePivot: SpritePivot = sprite.pivot;
             spritePivot.centerFactorX = 0.5;
@@ -32689,13 +32657,7 @@ class Fx extends Process {
     public function catSpecialFury(from2: Entity, fxId: String): Void {
         var fxWeap: SpriteLib = Assets.fxWeapon;
         var layer: Int = Const.DP_ROOM_MAIN;
-        var plays: Null<Int> = 1;
-        var queueAnim: Null<Bool> = true;
-        var p: HSprite = fxWeap.h_get(fxId);
-        p.get_anim().play(fxId, plays, null);
-        if (cast(queueAnim, Bool)) {
-            p.get_anim().killAfterPlay();
-        }
+        var p: HSprite = fxWeap.h_getAndPlay(fxId, 1, true);
         p.alpha = 0.85;
         var play: AnimManager = p.get_anim().play(fxId, null, null);
         if (!play.destroyed && play.stack.length > 0) {

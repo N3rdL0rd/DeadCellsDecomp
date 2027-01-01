@@ -2072,9 +2072,7 @@ class Weapon {
                 var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bSpr.group = currentGroup;
                 var lib2: SpriteLib = bSpr.lib;
-                var groupName3: String = bSpr.groupName;
-                var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame27]);
+                var frame: FrameData = lib2.getFrameData(bSpr.groupName, rtVisualFrame27);
                 bSpr.frameData = frame;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame27})';
@@ -2147,9 +2145,7 @@ class Weapon {
                 var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 bSpr2.group = currentGroup3;
                 var lib5: SpriteLib = bSpr2.lib;
-                var groupName5: String = bSpr2.groupName;
-                var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                var frame2: FrameData = (currentGroup4 == null ? null : currentGroup4.frames[rtVisualFrame662]);
+                var frame2: FrameData = lib5.getFrameData(bSpr2.groupName, rtVisualFrame662);
                 bSpr2.frameData = frame2;
                 if (bSpr2.frameData == null) {
                     throw 'Unknown frame: ${bSpr2.groupName}(${rtVisualFrame662})';
@@ -2222,9 +2218,7 @@ class Weapon {
                 var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                 bSpr3.group = currentGroup5;
                 var lib7: SpriteLib = bSpr3.lib;
-                var groupName7: String = bSpr3.groupName;
-                var currentGroup6: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
-                var frame3: FrameData = (currentGroup6 == null ? null : currentGroup6.frames[rtVisualFrame1297]);
+                var frame3: FrameData = lib7.getFrameData(bSpr3.groupName, rtVisualFrame1297);
                 bSpr3.frameData = frame3;
                 if (bSpr3.frameData == null) {
                     throw 'Unknown frame: ${bSpr3.groupName}(${rtVisualFrame1297})';

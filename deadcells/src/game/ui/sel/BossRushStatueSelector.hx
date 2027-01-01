@@ -235,7 +235,7 @@ class BossRushStatueSelector extends GridSelector {
         var sectionIndex: Int = this.getSectionIndex(i);
         if (sectionIndex >= 0) {
             var itemIndex: Int = i - this.sections[sectionIndex].firstIndex;
-            var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(this.sectionsIconName[sectionIndex] + ("" + itemIndex), 0, 0.0, 0.0, (null : libs.heaps.slib.TileFlipMode)), null);
+            var bitmap: h2d.Bitmap = Assets.ui.getBitmap(this.sectionsIconName[sectionIndex] + ("" + itemIndex));
             layer.addChildAt(bitmap, 1);
         }
         var bg: HSprite = Assets.ui.h_get("iconBRStatueBack");

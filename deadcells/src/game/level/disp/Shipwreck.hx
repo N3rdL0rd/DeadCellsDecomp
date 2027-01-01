@@ -1079,12 +1079,7 @@ class Shipwreck extends DynamicBiomeDisp {
         if (withGlow) {
             spriteName = spriteName + "Glow";
         }
-        var hSprite: HSprite = new HSprite(this.level.slib, spriteName, frame);
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        var hSprite: HSprite = this.level.slib.h_get(spriteName, frame);
         var blorg: HSprite = hSprite;
         this.blorgSprites.push(blorg);
         this.level.scroller.addChildAt(blorg, Const.DP_ROOM_WALLS);

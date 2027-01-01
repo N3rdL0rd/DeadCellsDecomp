@@ -203,9 +203,7 @@ class DualBow extends tool.weap.BaseBow {
                 var currentGroup2: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                 bSpr.group = currentGroup2;
                 var lib3: SpriteLib = bSpr.lib;
-                var groupName3: String = bSpr.groupName;
-                var currentGroup3: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-                var frame: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[n2]);
+                var frame: FrameData = lib3.getFrameData(bSpr.groupName, n2);
                 bSpr.frameData = frame;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}($n2)';
