@@ -120,6 +120,8 @@ Haxe normally emits only classes reachable from `-main`. Both OpenGL builds use 
 
 ## Continuous integration
 
+CI needs the game's resources to build. Without the `GAME_RES_URL` secret it skips the builds and reports. The secret is the URL of an archive holding `data.cdb` and an empty file for every other resource, written by `python3 tools/setup_res.py --skeleton res.zip`.
+
 The [build workflow](../.github/workflows/build.yml) uploads `hlboot.dat` (Linux) and `hlboot-windows` (Windows OpenGL). Both artifacts contain the same bytecode used for scoring. The repository does not distribute the original bytecode.
 
 Two optional secrets supply the originals:

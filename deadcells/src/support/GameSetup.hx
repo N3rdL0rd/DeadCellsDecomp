@@ -3,48 +3,22 @@ import haxe.macro.Compiler;
 import haxe.macro.Context;
 import haxe.io.Path;
 import sys.FileSystem;
-import sys.io.File;
 
 /** Build settings that the decompiled game code needs on top of the stock libraries. */
 class GameSetup {
     /**
-     * Provides the directory from which `hxd.res.FileTree` builds the `hxd.Res`
-     * accessors. The game's assets are not part of the repository, so the files
-     * listed in resources.txt are created empty under deadcells/bin/resources.
-     * `-D resourcesPath=DIR` uses a real extracted res.pak instead.
+     * Points `hxd.Res` at deadcells/res, the expanded res.pak that
+     * tools/setup_res.py creates. `-D resourcesPath=DIR` names another one.
      */
     public static function resources():Void {
-        if (Context.defined("resourcesPath"))
-            return;
-
-        var manifest = FileSystem.fullPath(Context.resolvePath("resources.txt"));
-        var target = Path.normalize(Path.directory(manifest) + "/../../bin/resources");
-        var wanted = new Map<String, Bool>();
-        for (line in File.getContent(manifest).split("\n")) {
-            var path = StringTools.trim(line);
-            if (path == "" || StringTools.startsWith(path, "#"))
-                continue;
-            var file = target + "/" + path;
-            wanted.set(file, true);
-            if (!FileSystem.exists(file)) {
-                FileSystem.createDirectory(Path.directory(file));
-                File.saveContent(file, "");
-            }
+        if (!Context.defined("resourcesPath")) {
+            var support = Path.directory(FileSystem.fullPath(Context.resolvePath("GameSetup.hx")));
+            Compiler.define("resourcesPath", Path.normalize(support + "/../../res"));
         }
-        removeUnlisted(target, wanted);
-        Compiler.define("resourcesPath", target);
-        Context.registerModuleDependency("GameSetup", manifest);
-    }
-
-    // A file left over from an older manifest would change the accessor names.
-    static function removeUnlisted(dir:String, wanted:Map<String, Bool>):Void {
-        for (name in FileSystem.readDirectory(dir)) {
-            var path = dir + "/" + name;
-            if (FileSystem.isDirectory(path))
-                removeUnlisted(path, wanted);
-            else if (!wanted.exists(path))
-                FileSystem.deleteFile(path);
-        }
+        var data = Context.definedValue("resourcesPath") + "/data.cdb";
+        if (!FileSystem.exists(data))
+            Context.fatalError('$data not found. The build reads the game\'s resources: run tools/setup_res.py', Context.currentPos());
+        Context.registerModuleDependency("GameSetup", data);
     }
 
     public static function run(sourceRoots:Array<String>):Void {

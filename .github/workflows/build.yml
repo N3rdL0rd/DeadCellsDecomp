@@ -56,11 +56,29 @@ jobs:
       - name: Install patched Haxe libraries
         run: bash tools/setup_haxe405_libs.sh
 
+      # The build reads data.cdb and the resource names from deadcells/res. The archive
+      # comes from `tools/setup_res.py --skeleton`.
+      - name: Fetch game resources
+        id: res
+        env:
+          GAME_RES_URL: ${{ secrets.GAME_RES_URL }}
+        run: |
+          if [ -n "$GAME_RES_URL" ]; then
+            curl -fsSL "$GAME_RES_URL" -o res.zip
+            unzip -q res.zip -d deadcells/res
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::GAME_RES_URL secret is not configured; skipping the builds and reports."
+          fi
+
       - name: Build client
+        if: steps.res.outputs.have == 'true'
         working-directory: deadcells
         run: haxe build.opengl.hxml
 
       - name: Upload client
+        if: steps.res.outputs.have == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: hlboot.dat
@@ -68,10 +86,12 @@ jobs:
           if-no-files-found: error
 
       - name: Build Windows client
+        if: steps.res.outputs.have == 'true'
         working-directory: deadcells
         run: haxe build.windows.hxml
 
       - name: Upload Windows client
+        if: steps.res.outputs.have == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: hlboot-windows
@@ -80,6 +100,7 @@ jobs:
 
       - name: Fetch original bytecode
         id: fetch
+        if: steps.res.outputs.have == 'true'
         env:
           HLBOOT_DAT_URL: ${{ secrets.HLBOOT_DAT_URL }}
           HLBOOT_WINDOWS_DAT_URL: ${{ secrets.HLBOOT_WINDOWS_DAT_URL }}

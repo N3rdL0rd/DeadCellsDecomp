@@ -25,13 +25,19 @@
 
    The script downloads Haxe 4.0.5 into `.haxe-4.0.5` (Linux and macOS) and installs each [library](notes.md#compile-time-layout) at the version the game was built with. On Windows, install Haxe 4.0.5 yourself.
 
+4. Expand the game's `res.pak` into `deadcells/res`. The build generates the data types from its `data.cdb` and the `hxd.Res` accessors from its files:
+
+   ```bash
+   python3 tools/setup_res.py
+   ```
+
+   This needs PakTool from [alivecells](https://github.com/N3rdL0rd/alivecells) on `PATH`. Pass `--pak` or set `DEADCELLS_DIR` if the game is not in the default Steam library.
+
 For editor support, open the repository root in VS Code with the [Haxe extension](https://marketplace.visualstudio.com/items?itemName=nadako.vshaxe). The workspace settings use the compiler and libraries installed above.
 
 ## Build and score
 
 Run the commands for your platform from the repository root. Use the same compiled `hlboot.dat` to run the game and score the build.
-
-The build does not need the game's assets. `hxd.Res` accessors such as `hxd.Res.sfx.ui.menu_back` are generated from the resource paths listed in `deadcells/src/support/resources.txt`; add a path there when the code reads a new resource. To build against the assets instead, pass the directory of an extracted `res.pak` with `-D resourcesPath=/path/to/res`.
 
 ### Linux
 
