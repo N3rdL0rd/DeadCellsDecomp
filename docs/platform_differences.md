@@ -31,8 +31,8 @@ differ.
   `initChroma` is an empty body.
 - **Discord Rich Presence** (Windows only): `ui.HUD.updateRichPresence` calls
   the `discord.update_state` native; Linux has an empty body.
-- **Options UI**: `ui.Options.showVideo`, `showGP`, `apply` differ (the video
-  menu has an extra platform-specific radio widget).
+- **Options UI**: `ui.Options.showVideo`, `showGP`, `apply` differ. The video
+  menu has a borderless fullscreen option and the gameplay menu a Chroma toggle.
 - **Cooldown keys**: `level.lore.*.postUpdate`, `en.deco.HLDAltar.*`,
   `en.$GuacameleeChicken.__constructor__` differ only by an `Int` constant. A
   cooldown's key is the position of its name in the `@indexes` list of
