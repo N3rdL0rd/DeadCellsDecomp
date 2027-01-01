@@ -49,7 +49,7 @@ class Arbiter extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -66,7 +66,7 @@ class Arbiter extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -132,10 +132,7 @@ class Arbiter extends en.Mob {
         var distSq: Float;
         var dx: Float;
         var centerY: Float;
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         var aTarget2: Entity = this.aTarget;
         if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
             distAngMax = null;
@@ -277,11 +274,7 @@ class Arbiter extends en.Mob {
         } else {
             execAnim2 = (this.vShootDir == -1 ? "atkUpA" : "atkDownA");
         }
-        var play: AnimManager = this.spr.get_anim().play(execAnim2, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(execAnim2, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         return;
     };
         atk.dynOnAnnounce = () -> {
@@ -427,11 +420,7 @@ class Arbiter extends en.Mob {
         atk3.dynOnAttackAnim = () -> {
         var vShootDir: Int = this.vShootDir;
         var execAnim: String = (vShootDir == 0 ? inf4.execAnim : (this.vShootDir == -1 ? "atkUpB" : "atkDownB"));
-        var play: AnimManager = this.spr.get_anim().play(execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).stopOnLastFrame();
         return;
     };
         atk3.dynOnExecute = function(value22: Float) {
@@ -461,11 +450,7 @@ class Arbiter extends en.Mob {
         atk2.dynOnAttackAnim = () -> {
         var vShootDir: Int = this.vShootDir;
         var execAnim: String = (vShootDir == 0 ? inf2.execAnim : (this.vShootDir == -1 ? "atkUpC" : "atkDownC"));
-        var play: AnimManager = this.spr.get_anim().play(execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
         return;
     };
         atk2.dynOnExecute = function(value22: Float) {
@@ -649,7 +634,7 @@ class Arbiter extends en.Mob {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var flag: Bool;
@@ -658,7 +643,7 @@ class Arbiter extends en.Mob {
             if (e._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = e.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
             if (roomAt2 != null) {
@@ -666,7 +651,7 @@ class Arbiter extends en.Mob {
                 if (this._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
@@ -676,13 +661,13 @@ class Arbiter extends en.Mob {
                 if (e._level == null) {
                     cellToRoom = -1;
                 } else {
-                    var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap4: LevelMap = e.getLevelMap();
                     var eCx: Int = e.cx;
                     var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
-                flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());
             } else {
                 flag = false;
             }
@@ -734,13 +719,13 @@ class Arbiter extends en.Mob {
 
     public override function behaviourAi(): Void {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

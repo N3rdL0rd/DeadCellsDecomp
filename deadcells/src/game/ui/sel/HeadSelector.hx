@@ -3569,8 +3569,7 @@ class HeadSelector extends GridSelector {
             var heroSkin: Data.Skin = (Main.ME.user.getHeroSkinInfos());
             pr.Game.ME.hero.heroHead.heroHasHead = heroSkin == null || heroSkin.head;
         }
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         pr.Game.ME.curLevel.viewport.closeFocus();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         pr.Game.ME.hud.show(null);

@@ -46,34 +46,18 @@ class FatZombie extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -81,11 +65,7 @@ class FatZombie extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -115,34 +95,18 @@ class FatZombie extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -150,11 +114,7 @@ class FatZombie extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -187,18 +147,12 @@ class FatZombie extends en.Mob {
         this.roll = super.createOldMobSkill(inf);
         this.roll.addSurroundingCircle(inf.radius, 12.0);
         this.roll.dynOnChargeStart = function(): Array<Int> {
-            var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             this.roll.playChargeSfx(null, null);
             return this.atkFrames = [4, 8, 12];
         };
         this.roll.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             this.roll.playReleaseSfx(null, null);
             return;
         };
@@ -258,10 +212,7 @@ class FatZombie extends en.Mob {
         atk.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
         atk.canUse = () -> !this.moveBlocked();
         atk.dynOnChargeStart = () -> {
-            var loop: AnimManager = this.spr.get_anim().play("loadAtkA", null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play("loadAtkA", null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             return;
         };
@@ -291,11 +242,7 @@ class FatZombie extends en.Mob {
                 var value9: Int = Std.int(value8);
                 destCY = (value8 == value9 ? value9 : value9 - 1);
             }
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             var groundY: Int = levelMap2.getGroundY(destCX, destCY);
             if (levelMap2.platformGrid[destCX + groundY * levelMap2.wid] == null) {
                 atk.interrupt();
@@ -304,9 +251,7 @@ class FatZombie extends en.Mob {
         };
         atk.dynOnChargeComplete = function(): (Void -> Void) {
             var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-            }
+            play.setSpeed(cast(inf3.chargeAnimSpd, Float));
             play.stopOnLastFrame();
             this.setDepth(Const.DP_FOREGROUND);
             var duration: Null<Float> = inf3.props.duration;
@@ -325,9 +270,7 @@ class FatZombie extends en.Mob {
             this.tweens.push(_tween);
             return _tween.onEnd = function(): (Void -> Void) {
                 var play: AnimManager = this.spr.get_anim().play("flip", null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = 1.5;
-                }
+                play.setSpeed(1.5);
                 play.stopOnLastFrame();
                 var value10: Float = destX / 24.0;
                 var landCX: Int;
@@ -346,7 +289,7 @@ class FatZombie extends en.Mob {
                     value13 = (value12 == value14 ? value14 : value14 - 1);
                 }
                 var landCY: Int = value13;
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 var groundY: Int = levelMap4.getGroundY(landCX, landCY - 1);
                 var pfBeneath: Platform = levelMap4.platformGrid[landCX + groundY * levelMap4.wid];
                 if (pfBeneath != null) {
@@ -358,18 +301,18 @@ class FatZombie extends en.Mob {
                 var landtw: Tween = _tween;
                 this.tweens.push(_tween);
                 return _tween.onEnd = function(): Void {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var groundY: Int = levelMap3.getGroundY(cx2, this.cy);
                     var pfBeneath: Platform = levelMap3.platformGrid[cx2 + groundY * levelMap3.wid];
                     if (pfBeneath != null) {
                         landCY = pfBeneath.walkY;
                     } else {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var cx4: Int = this.cx;
                         if ((cx4 >= 0 && cx4 < levelMap.wid && landCY >= 0 && landCY < levelMap.hei ? levelMap.collisions[cx4 + landCY * levelMap.wid] & 1 != 0 : true)) {
                             for (ty in this.cy...landCY) {
-                                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap5: LevelMap = this.getLevelMap();
                                 var cx3: Int = this.cx;
                                 if (!(cx3 >= 0 && cx3 < levelMap5.wid && ty >= 0 && ty < levelMap5.hei ? levelMap5.collisions[cx3 + ty * levelMap5.wid] & 1 != 0 : true)) {
                                     landCY = ty;
@@ -415,7 +358,7 @@ class FatZombie extends en.Mob {
                             var this2: Entity = this;
                             var flag2: Bool;
                             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap6: LevelMap = this.getLevelMap();
                                 var e1Cx3: Int = e.cx;
                                 var e1Cy3: Int = e.cy;
                                 flag2 = !(e1Cx3 >= 0 && e1Cx3 < levelMap6.wid && e1Cy3 >= 0 && e1Cy3 < levelMap6.hei)
@@ -433,16 +376,12 @@ class FatZombie extends en.Mob {
                                     var value21: Int = centerCy;
                                     var value22: Int = eCx;
                                     var value23: Int = eCenterCy;
-                                    var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap7: LevelMap = this2.getLevelMap();
                                     var levelMap8: LevelMap;
                                     var flag3: Bool;
                                     if (!(cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei) || (cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei ? levelMap7.collisions[cx + centerCy * levelMap7.wid] & 1 != 0 : true) && levelMap7.collisions[cx + centerCy * levelMap7.wid] & 4 == 0) {
                                         if (rtOneWay) {
-                                            if (this2._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = this2._level.map;
-                                            }
+                                            levelMap8 = this2.getLevelMap();
                                             if (cx >= 0 && cx < levelMap8.wid && centerCy >= 0 && centerCy < levelMap8.hei) {
                                                 if (levelMap8.collisions[cx + centerCy * levelMap8.wid] & 8 != 0) {
                                                     if (levelMap8.hasColl(cx, centerCy + 1)) {
@@ -465,7 +404,7 @@ class FatZombie extends en.Mob {
                                     }
                                     var flag4: Bool;
                                     if (!flag3) {
-                                        var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
+                                        var levelMap9: LevelMap = this2.getLevelMap();
                                         var rtSpot2: Int = cast(rtSpot, Int);
                                         var wid7: Int;
                                         var cellIdx: Int = cx + centerCy * levelMap9.wid;
@@ -482,16 +421,12 @@ class FatZombie extends en.Mob {
                                     }
                                     var flag5: Bool;
                                     if (flag4) {
-                                        var levelMap10: LevelMap = (this2._level == null ? null : this2._level.map);
+                                        var levelMap10: LevelMap = this2.getLevelMap();
                                         var levelMap11: LevelMap;
                                         var flag6: Bool;
                                         if (!(eCx >= 0 && eCx < levelMap10.wid && eCenterCy >= 0 && eCenterCy < levelMap10.hei) || (eCx >= 0 && eCx < levelMap10.wid && eCenterCy >= 0 && eCenterCy < levelMap10.hei ? levelMap10.collisions[eCx + eCenterCy * levelMap10.wid] & 1 != 0 : true) && levelMap10.collisions[eCx + eCenterCy * levelMap10.wid] & 4 == 0) {
                                             if (rtOneWay) {
-                                                if (this2._level == null) {
-                                                    levelMap11 = null;
-                                                } else {
-                                                    levelMap11 = this2._level.map;
-                                                }
+                                                levelMap11 = this2.getLevelMap();
                                                 if (eCx >= 0 && eCx < levelMap11.wid && eCenterCy >= 0 && eCenterCy < levelMap11.hei) {
                                                     if (levelMap11.collisions[eCx + eCenterCy * levelMap11.wid] & 8 != 0) {
                                                         if (levelMap11.hasColl(eCx, eCenterCy + 1)) {
@@ -514,7 +449,7 @@ class FatZombie extends en.Mob {
                                         }
                                         var flag7: Bool;
                                         if (!flag6) {
-                                            var levelMap12: LevelMap = (this2._level == null ? null : this2._level.map);
+                                            var levelMap12: LevelMap = this2.getLevelMap();
                                             var rtSpot3: Int = cast(rtSpot, Int);
                                             var wid10: Int;
                                             var cellIdx: Int = eCx + eCenterCy * levelMap12.wid;
@@ -567,16 +502,12 @@ class FatZombie extends en.Mob {
                                         if (flag8) {
                                             var n13: Int;
                                             for (i in value20...(value22 + 1)) {
-                                                var levelMap13: LevelMap = (this2._level == null ? null : this2._level.map);
+                                                var levelMap13: LevelMap = this2.getLevelMap();
                                                 var levelMap14: LevelMap;
                                                 var flag10: Bool;
                                                 if (!(value14 >= 0 && value14 < levelMap13.wid && i >= 0 && i < levelMap13.hei) || (value14 >= 0 && value14 < levelMap13.wid && i >= 0 && i < levelMap13.hei ? levelMap13.collisions[value14 + i * levelMap13.wid] & 1 != 0 : true) && levelMap13.collisions[value14 + i * levelMap13.wid] & 4 == 0) {
                                                     if (rtOneWay) {
-                                                        if (this2._level == null) {
-                                                            levelMap14 = null;
-                                                        } else {
-                                                            levelMap14 = this2._level.map;
-                                                        }
+                                                        levelMap14 = this2.getLevelMap();
                                                         if (value14 >= 0 && value14 < levelMap14.wid && i >= 0 && i < levelMap14.hei) {
                                                             if (levelMap14.collisions[value14 + i * levelMap14.wid] & 8 != 0) {
                                                                 if (levelMap14.hasColl(value14, i + 1)) {
@@ -599,7 +530,7 @@ class FatZombie extends en.Mob {
                                                 }
                                                 var flag11: Bool;
                                                 if (!flag10) {
-                                                    var levelMap15: LevelMap = (this2._level == null ? null : this2._level.map);
+                                                    var levelMap15: LevelMap = this2.getLevelMap();
                                                     var rtSpot4: Int = cast(rtSpot, Int);
                                                     var wid12: Int;
                                                     var cellIdx: Int = value14 + i * levelMap15.wid;
@@ -628,16 +559,12 @@ class FatZombie extends en.Mob {
                                         } else {
                                             var n16: Int;
                                             for (i2 in value20...(value22 + 1)) {
-                                                var levelMap16: LevelMap = (this2._level == null ? null : this2._level.map);
+                                                var levelMap16: LevelMap = this2.getLevelMap();
                                                 var levelMap17: LevelMap;
                                                 var flag12: Bool;
                                                 if (!(i2 >= 0 && i2 < levelMap16.wid && value14 >= 0 && value14 < levelMap16.hei) || (i2 >= 0 && i2 < levelMap16.wid && value14 >= 0 && value14 < levelMap16.hei ? levelMap16.collisions[i2 + value14 * levelMap16.wid] & 1 != 0 : true) && levelMap16.collisions[i2 + value14 * levelMap16.wid] & 4 == 0) {
                                                     if (rtOneWay) {
-                                                        if (this2._level == null) {
-                                                            levelMap17 = null;
-                                                        } else {
-                                                            levelMap17 = this2._level.map;
-                                                        }
+                                                        levelMap17 = this2.getLevelMap();
                                                         if (i2 >= 0 && i2 < levelMap17.wid && value14 >= 0 && value14 < levelMap17.hei) {
                                                             if (levelMap17.collisions[i2 + value14 * levelMap17.wid] & 8 != 0) {
                                                                 if (levelMap17.hasColl(i2, value14 + 1)) {
@@ -660,7 +587,7 @@ class FatZombie extends en.Mob {
                                                 }
                                                 var flag13: Bool;
                                                 if (!flag12) {
-                                                    var levelMap18: LevelMap = (this2._level == null ? null : this2._level.map);
+                                                    var levelMap18: LevelMap = this2.getLevelMap();
                                                     var rtSpot5: Int = cast(rtSpot, Int);
                                                     var wid15: Int;
                                                     var cellIdx: Int = i2 + value14 * levelMap18.wid;
@@ -774,11 +701,7 @@ class FatZombie extends en.Mob {
                         }
                     }
                     this.setDepth(Const.DP_ROOM_MAIN);
-                    var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-                    }
-                    play.onEnd(() -> this.spr.get_anim().stopWithStateAnims());
+                    this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
                     this.queueAttack(this.roll, false, null);
                     this.tweens.resize(0);
                 };
@@ -820,7 +743,7 @@ class FatZombie extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("jumping");
             var cx2: Int = this.cx;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             super.setPosCase(cx2, levelMap.getGroundY(this.cx, this.cy), null, null);
             super.removeAllAffects(63);
             this.jumping = false;

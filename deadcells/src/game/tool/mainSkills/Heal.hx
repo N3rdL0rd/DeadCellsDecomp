@@ -115,13 +115,13 @@ class Heal extends tool.HeroMainSkill {
         var flag: Bool;
         if (isDown) {
             var hero: en.Hero = this.hero;
-            if (hero._level != null && (hero._level == null ? null : hero._level.map) != null) {
-                var groundMap: LevelMap = (hero._level == null ? null : hero._level.map);
+            if (hero._level != null && hero.getLevelMap() != null) {
+                var groundMap: LevelMap = hero.getLevelMap();
                 var groundX: Int = hero.cx;
                 var groundY: Int = hero.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0)) {
                     if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                        var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                        var slopeMap: LevelMap = hero.getLevelMap();
                         var slopeX: Int = hero.cx;
                         var slopeY: Int = hero.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

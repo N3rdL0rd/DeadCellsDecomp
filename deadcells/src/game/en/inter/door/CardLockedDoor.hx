@@ -49,7 +49,7 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
 
     public override function minimapTracking(): Void {
         super.minimapTracking();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
             var minimapSpriteId: String = "";
             var keyKind: String = this.keyKind;

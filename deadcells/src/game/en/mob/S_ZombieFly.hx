@@ -88,10 +88,7 @@ class S_ZombieFly extends en.Mob {
         return !flag2;
     };
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 0.2;
-        }
+        this.spr.get_anim().play("atkLoad", null, null).loop(null).setSpeed(0.2);
         this.move.stop();
         var this2: en.mob.S_ZombieFly = this;
         this2.dx *= 0.1;
@@ -227,11 +224,7 @@ class S_ZombieFly extends en.Mob {
             var offsetX: Float = (parent2.cx + parent2.xr) * 24.0 + this.distance * Math.cos(this.angle);
             var parent3: Entity = this.parent;
             move3.gotoPixel(offsetX, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 + this.distance * Math.sin(this.angle));
-            var dir: Int = (this.parent.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = this.parent.dir;
             if (!this.cd.has("warmUp")) {
                 this.angle -= 3.14 * this.angSpeedFctr;
             }
@@ -371,12 +364,7 @@ class S_ZombieFly extends en.Mob {
             var entity: Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -398,21 +386,12 @@ class S_ZombieFly extends en.Mob {
             var n7: Int = centerCy;
             var n8: Int = eCx;
             var n9: Int = eCenterCy;
-            var levelMap2: LevelMap;
-            if ((this : Entity)._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = (this : Entity)._level.map;
-            }
+            var levelMap2: LevelMap = (this : Entity).getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                 if (flag) {
-                    if ((this : Entity)._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = (this : Entity)._level.map;
-                    }
+                    levelMap3 = (this : Entity).getLevelMap();
                     if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                         if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -435,12 +414,7 @@ class S_ZombieFly extends en.Mob {
             }
             var flag3: Bool;
             if (!flag2) {
-                var levelMap4: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = (this : Entity)._level.map;
-                }
+                var levelMap4: LevelMap = (this : Entity).getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -454,21 +428,12 @@ class S_ZombieFly extends en.Mob {
             }
             var flag4: Bool;
             if (flag3) {
-                var levelMap5: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = (this : Entity)._level.map;
-                }
+                var levelMap5: LevelMap = (this : Entity).getLevelMap();
                 var levelMap6: LevelMap;
                 var flag5: Bool;
                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag) {
-                        if ((this : Entity)._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = (this : Entity)._level.map;
-                        }
+                        levelMap6 = (this : Entity).getLevelMap();
                         if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                             if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -491,12 +456,7 @@ class S_ZombieFly extends en.Mob {
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap7: LevelMap;
-                    if ((this : Entity)._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = (this : Entity)._level.map;
-                    }
+                    var levelMap7: LevelMap = (this : Entity).getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -545,21 +505,12 @@ class S_ZombieFly extends en.Mob {
             if (flag7) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap8: LevelMap;
-                    if (entity._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = entity._level.map;
-                    }
+                    var levelMap8: LevelMap = entity.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = entity._level.map;
-                            }
+                            levelMap9 = entity.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                     if (levelMap9.hasColl(n25, i + 1)) {
@@ -582,12 +533,7 @@ class S_ZombieFly extends en.Mob {
                     }
                     var flag9: Bool;
                     if (!flag8) {
-                        var levelMap10: LevelMap;
-                        if (entity._level == null) {
-                            levelMap10 = null;
-                        } else {
-                            levelMap10 = entity._level.map;
-                        }
+                        var levelMap10: LevelMap = entity.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -614,21 +560,12 @@ class S_ZombieFly extends en.Mob {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap11: LevelMap;
-                    if (entity._level == null) {
-                        levelMap11 = null;
-                    } else {
-                        levelMap11 = entity._level.map;
-                    }
+                    var levelMap11: LevelMap = entity.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = entity._level.map;
-                            }
+                            levelMap12 = entity.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                     if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -651,12 +588,7 @@ class S_ZombieFly extends en.Mob {
                     }
                     var flag11: Bool;
                     if (!flag10) {
-                        var levelMap13: LevelMap;
-                        if (entity._level == null) {
-                            levelMap13 = null;
-                        } else {
-                            levelMap13 = entity._level.map;
-                        }
+                        var levelMap13: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;

@@ -316,7 +316,7 @@ class Loot extends Entity {
         var flag: Bool;
         if (this.magnetedTo != null) {
             if (!this.magnetedTo.destroyed) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 flag = !(levelMap.hasColl(cx2, cy2)) && !this.canBePickedUpBy(this.magnetedTo);
@@ -389,7 +389,7 @@ class Loot extends Entity {
                 if (!is2 && !Std.is(h, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var hCx3: Int = h.cx;
                     var hCy3: Int = h.cy;
                     if (hCx3 >= 0 && hCx3 < levelMap.wid && hCy3 >= 0 && hCy3 < levelMap.hei) {
@@ -430,7 +430,7 @@ class Loot extends Entity {
                         var n7: Int = y;
                         var n8: Int = n4;
                         var n9: Int = y2;
-                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap2: LevelMap = this.getLevelMap();
                         var levelMap3: LevelMap;
                         var collisions: Array<Int>;
                         var wid: Int;
@@ -449,11 +449,7 @@ class Loot extends Entity {
                                 var wid5: Int = levelMap2.wid;
                                 if (levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag0) {
-                                        if (this._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = this._level.map;
-                                        }
+                                        levelMap3 = this.getLevelMap();
                                         if (n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                             collisions = cast levelMap3.collisions;
                                             wid = levelMap3.wid;
@@ -482,11 +478,7 @@ class Loot extends Entity {
                             }
                         } else {
                             if (pickFlag0) {
-                                if (this._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = this._level.map;
-                                }
+                                levelMap3 = this.getLevelMap();
                                 if (n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                     collisions = cast levelMap3.collisions;
                                     wid = levelMap3.wid;
@@ -510,7 +502,7 @@ class Loot extends Entity {
                         }
                         var flag5: Bool;
                         if (!flag3) {
-                            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap4: LevelMap = this.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int = levelMap4.wid;
                             var cellIdx: Int = n2 + y * levelMap4.wid;
@@ -527,7 +519,7 @@ class Loot extends Entity {
                         }
                         var flag6: Bool;
                         if (flag5) {
-                            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap5: LevelMap = this.getLevelMap();
                             var levelMap6: LevelMap;
                             var collisions2: Array<Int>;
                             var wid28: Int;
@@ -546,11 +538,7 @@ class Loot extends Entity {
                                     var wid8: Int = levelMap5.wid;
                                     if (levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = this._level.map;
-                                            }
+                                            levelMap6 = this.getLevelMap();
                                             if (n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                                 collisions2 = cast levelMap6.collisions;
                                                 wid28 = levelMap6.wid;
@@ -579,11 +567,7 @@ class Loot extends Entity {
                                 }
                             } else {
                                 if (pickFlag0) {
-                                    if (this._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = this._level.map;
-                                    }
+                                    levelMap6 = this.getLevelMap();
                                     if (n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                         collisions2 = cast levelMap6.collisions;
                                         wid28 = levelMap6.wid;
@@ -607,7 +591,7 @@ class Loot extends Entity {
                             }
                             var flag9: Bool;
                             if (!flag7) {
-                                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap7: LevelMap = this.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int = levelMap7.wid;
                                 var cellIdx: Int = n4 + y2 * levelMap7.wid;
@@ -660,7 +644,7 @@ class Loot extends Entity {
                             if (flag10) {
                                 var n27: Int = n8 + 1;
                                 for (i in n6...n27) {
-                                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap8: LevelMap = this.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var collisions3: Array<Int>;
                                     var wid29: Int;
@@ -679,11 +663,7 @@ class Loot extends Entity {
                                             var wid10: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag0) {
-                                                    if (this._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = this._level.map;
-                                                    }
+                                                    levelMap9 = this.getLevelMap();
                                                     if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         collisions3 = cast levelMap9.collisions;
                                                         wid29 = levelMap9.wid;
@@ -712,11 +692,7 @@ class Loot extends Entity {
                                         }
                                     } else {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = this._level.map;
-                                            }
+                                            levelMap9 = this.getLevelMap();
                                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 collisions3 = cast levelMap9.collisions;
                                                 wid29 = levelMap9.wid;
@@ -740,7 +716,7 @@ class Loot extends Entity {
                                     }
                                     var flag14: Bool;
                                     if (!flag12) {
-                                        var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap10: LevelMap = this.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int = levelMap10.wid;
                                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -769,7 +745,7 @@ class Loot extends Entity {
                             } else {
                                 var n31: Int = n8 + 1;
                                 for (i2 in n6...n31) {
-                                    var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap11: LevelMap = this.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var collisions4: Array<Int>;
                                     var wid30: Int;
@@ -788,11 +764,7 @@ class Loot extends Entity {
                                             var wid13: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag0) {
-                                                    if (this._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = this._level.map;
-                                                    }
+                                                    levelMap12 = this.getLevelMap();
                                                     if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                                         collisions4 = cast levelMap12.collisions;
                                                         wid30 = levelMap12.wid;
@@ -821,11 +793,7 @@ class Loot extends Entity {
                                         }
                                     } else {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = this._level.map;
-                                            }
+                                            levelMap12 = this.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                                 collisions4 = cast levelMap12.collisions;
                                                 wid30 = levelMap12.wid;
@@ -849,7 +817,7 @@ class Loot extends Entity {
                                     }
                                     var flag17: Bool;
                                     if (!flag15) {
-                                        var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap13: LevelMap = this.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int = levelMap13.wid;
                                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -993,7 +961,7 @@ class Loot extends Entity {
                 if (!is3 && !Std.is(m, en.active.EtheralDoorSocle)) {
                     flag23 = false;
                 } else {
-                    var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap14: LevelMap = this.getLevelMap();
                     var mCx3: Int = m.cx;
                     var mCy3: Int = m.cy;
                     if (mCx3 >= 0 && mCx3 < levelMap14.wid && mCy3 >= 0 && mCy3 < levelMap14.hei) {
@@ -1034,7 +1002,7 @@ class Loot extends Entity {
                         var n62: Int = n58;
                         var n63: Int = cx2;
                         var n64: Int = n60;
-                        var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap15: LevelMap = this.getLevelMap();
                         var levelMap16: LevelMap;
                         var collisions5: Array<Int>;
                         var wid31: Int;
@@ -1053,11 +1021,7 @@ class Loot extends Entity {
                                 var wid17: Int = levelMap15.wid;
                                 if (levelMap15.collisions[cx + n58 * levelMap15.wid] & 4 == 0) {
                                     if (pickFlag0) {
-                                        if (this._level == null) {
-                                            levelMap16 = null;
-                                        } else {
-                                            levelMap16 = this._level.map;
-                                        }
+                                        levelMap16 = this.getLevelMap();
                                         if (cx >= 0 && cx < levelMap16.wid && n58 >= 0 && n58 < levelMap16.hei) {
                                             collisions5 = cast levelMap16.collisions;
                                             wid31 = levelMap16.wid;
@@ -1086,11 +1050,7 @@ class Loot extends Entity {
                             }
                         } else {
                             if (pickFlag0) {
-                                if (this._level == null) {
-                                    levelMap16 = null;
-                                } else {
-                                    levelMap16 = this._level.map;
-                                }
+                                levelMap16 = this.getLevelMap();
                                 if (cx >= 0 && cx < levelMap16.wid && n58 >= 0 && n58 < levelMap16.hei) {
                                     collisions5 = cast levelMap16.collisions;
                                     wid31 = levelMap16.wid;
@@ -1114,7 +1074,7 @@ class Loot extends Entity {
                         }
                         var flag26: Bool;
                         if (!flag24) {
-                            var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap17: LevelMap = this.getLevelMap();
                             var pickLimit6: Int = cast(pickLimit, Int);
                             var wid18: Int = levelMap17.wid;
                             var cellIdx: Int = cx + n58 * levelMap17.wid;
@@ -1131,7 +1091,7 @@ class Loot extends Entity {
                         }
                         var flag27: Bool;
                         if (flag26) {
-                            var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap18: LevelMap = this.getLevelMap();
                             var levelMap19: LevelMap;
                             var collisions6: Array<Int>;
                             var wid32: Int;
@@ -1150,11 +1110,7 @@ class Loot extends Entity {
                                     var wid20: Int = levelMap18.wid;
                                     if (levelMap18.collisions[cx2 + n60 * levelMap18.wid] & 4 == 0) {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap19 = null;
-                                            } else {
-                                                levelMap19 = this._level.map;
-                                            }
+                                            levelMap19 = this.getLevelMap();
                                             if (cx2 >= 0 && cx2 < levelMap19.wid && n60 >= 0 && n60 < levelMap19.hei) {
                                                 collisions6 = cast levelMap19.collisions;
                                                 wid32 = levelMap19.wid;
@@ -1183,11 +1139,7 @@ class Loot extends Entity {
                                 }
                             } else {
                                 if (pickFlag0) {
-                                    if (this._level == null) {
-                                        levelMap19 = null;
-                                    } else {
-                                        levelMap19 = this._level.map;
-                                    }
+                                    levelMap19 = this.getLevelMap();
                                     if (cx2 >= 0 && cx2 < levelMap19.wid && n60 >= 0 && n60 < levelMap19.hei) {
                                         collisions6 = cast levelMap19.collisions;
                                         wid32 = levelMap19.wid;
@@ -1211,7 +1163,7 @@ class Loot extends Entity {
                             }
                             var flag30: Bool;
                             if (!flag28) {
-                                var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap20: LevelMap = this.getLevelMap();
                                 var pickLimit7: Int = cast(pickLimit, Int);
                                 var wid21: Int = levelMap20.wid;
                                 var cellIdx: Int = cx2 + n60 * levelMap20.wid;
@@ -1264,7 +1216,7 @@ class Loot extends Entity {
                             if (flag31) {
                                 var n82: Int = n63 + 1;
                                 for (i5 in n61...n82) {
-                                    var levelMap21: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap21: LevelMap = this.getLevelMap();
                                     var levelMap22: LevelMap;
                                     var collisions7: Array<Int>;
                                     var wid33: Int;
@@ -1283,11 +1235,7 @@ class Loot extends Entity {
                                             var wid23: Int = levelMap21.wid;
                                             if (levelMap21.collisions[n80 + i5 * levelMap21.wid] & 4 == 0) {
                                                 if (pickFlag0) {
-                                                    if (this._level == null) {
-                                                        levelMap22 = null;
-                                                    } else {
-                                                        levelMap22 = this._level.map;
-                                                    }
+                                                    levelMap22 = this.getLevelMap();
                                                     if (n80 >= 0 && n80 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                                         collisions7 = cast levelMap22.collisions;
                                                         wid33 = levelMap22.wid;
@@ -1316,11 +1264,7 @@ class Loot extends Entity {
                                         }
                                     } else {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap22 = null;
-                                            } else {
-                                                levelMap22 = this._level.map;
-                                            }
+                                            levelMap22 = this.getLevelMap();
                                             if (n80 >= 0 && n80 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                                 collisions7 = cast levelMap22.collisions;
                                                 wid33 = levelMap22.wid;
@@ -1344,7 +1288,7 @@ class Loot extends Entity {
                                     }
                                     var flag35: Bool;
                                     if (!flag33) {
-                                        var levelMap23: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap23: LevelMap = this.getLevelMap();
                                         var pickLimit8: Int = cast(pickLimit, Int);
                                         var wid24: Int = levelMap23.wid;
                                         var cellIdx: Int = n80 + i5 * levelMap23.wid;
@@ -1373,7 +1317,7 @@ class Loot extends Entity {
                             } else {
                                 var n86: Int = n63 + 1;
                                 for (i6 in n61...n86) {
-                                    var levelMap24: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap24: LevelMap = this.getLevelMap();
                                     var levelMap25: LevelMap;
                                     var collisions8: Array<Int>;
                                     var wid34: Int;
@@ -1392,11 +1336,7 @@ class Loot extends Entity {
                                             var wid26: Int = levelMap24.wid;
                                             if (levelMap24.collisions[i6 + n80 * levelMap24.wid] & 4 == 0) {
                                                 if (pickFlag0) {
-                                                    if (this._level == null) {
-                                                        levelMap25 = null;
-                                                    } else {
-                                                        levelMap25 = this._level.map;
-                                                    }
+                                                    levelMap25 = this.getLevelMap();
                                                     if (i6 >= 0 && i6 < levelMap25.wid && n80 >= 0 && n80 < levelMap25.hei) {
                                                         collisions8 = cast levelMap25.collisions;
                                                         wid34 = levelMap25.wid;
@@ -1425,11 +1365,7 @@ class Loot extends Entity {
                                         }
                                     } else {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap25 = null;
-                                            } else {
-                                                levelMap25 = this._level.map;
-                                            }
+                                            levelMap25 = this.getLevelMap();
                                             if (i6 >= 0 && i6 < levelMap25.wid && n80 >= 0 && n80 < levelMap25.hei) {
                                                 collisions8 = cast levelMap25.collisions;
                                                 wid34 = levelMap25.wid;
@@ -1453,7 +1389,7 @@ class Loot extends Entity {
                                     }
                                     var flag38: Bool;
                                     if (!flag36) {
-                                        var levelMap26: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap26: LevelMap = this.getLevelMap();
                                         var pickLimit9: Int = cast(pickLimit, Int);
                                         var wid27: Int = levelMap26.wid;
                                         var cellIdx: Int = i6 + n80 * levelMap26.wid;

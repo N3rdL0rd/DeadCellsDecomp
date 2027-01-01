@@ -18,11 +18,7 @@ class MessengerTtcl extends Entity {
         super.setAffectS(21, 99999.0);
         super.setAffectS(18, 99999.0);
         super.setAffectS(73, 99999.0);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         super.set_easeSpritePos(true);
         this.frict = 1.0;
     }

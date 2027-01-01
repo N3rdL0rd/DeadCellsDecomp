@@ -72,12 +72,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 var tr0_rtOwner0:Entity = owner4;
                 var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (owner4._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = owner4._level.map;
-                    }
+                    var levelMap: level.LevelMap = owner4.getLevelMap();
                     var tr0_eCx: Int = e.cx;
                     var tr0_eCy: Int = e.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -245,21 +240,11 @@ class ThunderShield extends tool.weap.BaseShield {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (true) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -282,12 +267,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -313,21 +293,11 @@ class ThunderShield extends tool.weap.BaseShield {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (true) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -350,12 +320,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -1092,7 +1057,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag10 = false;
                     } else {
-                        var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                        var levelMap: LevelMap = owner5.getLevelMap();
                         var e1Cx15: Int = e2.cx;
                         var e1Cy15: Int = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
@@ -1133,7 +1098,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             var n: Int = n5;
                             var n2: Int = cx2;
                             var n9: Int = n7;
-                            var levelMap3: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                            var levelMap3: LevelMap = owner5.getLevelMap();
                             var levelMap2: LevelMap;
                             var collisions: Array<Int>;
                             var wid: Int;
@@ -1152,11 +1117,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var wid5: Int = levelMap3.wid;
                                     if (levelMap3.collisions[cx + n5 * levelMap3.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner5._level == null) {
-                                                levelMap2 = null;
-                                            } else {
-                                                levelMap2 = owner5._level.map;
-                                            }
+                                            levelMap2 = owner5.getLevelMap();
                                             if (cx >= 0 && cx < levelMap2.wid && n5 >= 0 && n5 < levelMap2.hei) {
                                                 collisions = cast levelMap2.collisions;
                                                 wid = levelMap2.wid;
@@ -1178,11 +1139,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner5._level == null) {
-                                        levelMap2 = null;
-                                    } else {
-                                        levelMap2 = owner5._level.map;
-                                    }
+                                    levelMap2 = owner5.getLevelMap();
                                     if (cx >= 0 && cx < levelMap2.wid && n5 >= 0 && n5 < levelMap2.hei) {
                                         collisions = cast levelMap2.collisions;
                                         wid = levelMap2.wid;
@@ -1199,7 +1156,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             }
                             var flag11: Bool;
                             if (!flag9) {
-                                var levelMap4: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                var levelMap4: LevelMap = owner5.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid6: Int = levelMap4.wid;
                                 var cellIdx: Int = cx + n5 * levelMap4.wid;
@@ -1216,7 +1173,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             }
                             var flag15: Bool;
                             if (flag11) {
-                                var levelMap5: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                var levelMap5: LevelMap = owner5.getLevelMap();
                                 var levelMap6: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid16: Int;
@@ -1235,11 +1192,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var wid8: Int = levelMap5.wid;
                                         if (levelMap5.collisions[cx2 + n7 * levelMap5.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (owner5._level == null) {
-                                                    levelMap6 = null;
-                                                } else {
-                                                    levelMap6 = owner5._level.map;
-                                                }
+                                                levelMap6 = owner5.getLevelMap();
                                                 if (cx2 >= 0 && cx2 < levelMap6.wid && n7 >= 0 && n7 < levelMap6.hei) {
                                                     collisions2 = cast levelMap6.collisions;
                                                     wid16 = levelMap6.wid;
@@ -1261,11 +1214,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (owner5._level == null) {
-                                            levelMap6 = null;
-                                        } else {
-                                            levelMap6 = owner5._level.map;
-                                        }
+                                        levelMap6 = owner5.getLevelMap();
                                         if (cx2 >= 0 && cx2 < levelMap6.wid && n7 >= 0 && n7 < levelMap6.hei) {
                                             collisions2 = cast levelMap6.collisions;
                                             wid16 = levelMap6.wid;
@@ -1282,7 +1231,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 }
                                 var flag13: Bool;
                                 if (!flag12) {
-                                    var levelMap7: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                    var levelMap7: LevelMap = owner5.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid9: Int = levelMap7.wid;
                                     var cellIdx: Int = cx2 + n7 * levelMap7.wid;
@@ -1335,7 +1284,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 if (flag19) {
                                     var n27: Int = n2 + 1;
                                     for (i in n8...n27) {
-                                        var levelMap8: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                        var levelMap8: LevelMap = owner5.getLevelMap();
                                         var levelMap9: LevelMap;
                                         var collisions3: Array<Int>;
                                         var wid17: Int;
@@ -1354,11 +1303,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var wid10: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n10 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner5._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = owner5._level.map;
-                                                        }
+                                                        levelMap9 = owner5.getLevelMap();
                                                         if (n10 >= 0 && n10 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                             collisions3 = cast levelMap9.collisions;
                                                             wid17 = levelMap9.wid;
@@ -1380,11 +1325,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner5._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = owner5._level.map;
-                                                }
+                                                levelMap9 = owner5.getLevelMap();
                                                 if (n10 >= 0 && n10 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     collisions3 = cast levelMap9.collisions;
                                                     wid17 = levelMap9.wid;
@@ -1401,7 +1342,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                         var flag16: Bool;
                                         if (!flag18) {
-                                            var levelMap10: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                            var levelMap10: LevelMap = owner5.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid11: Int = levelMap10.wid;
                                             var cellIdx: Int = n10 + i * levelMap10.wid;
@@ -1430,7 +1371,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 } else {
                                     var n31: Int = n2 + 1;
                                     for (i2 in n8...n31) {
-                                        var levelMap11: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                        var levelMap11: LevelMap = owner5.getLevelMap();
                                         var levelMap12: LevelMap;
                                         var collisions4: Array<Int>;
                                         var wid18: Int;
@@ -1449,11 +1390,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var wid13: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i2 + n10 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner5._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = owner5._level.map;
-                                                        }
+                                                        levelMap12 = owner5.getLevelMap();
                                                         if (i2 >= 0 && i2 < levelMap12.wid && n10 >= 0 && n10 < levelMap12.hei) {
                                                             collisions4 = cast levelMap12.collisions;
                                                             wid18 = levelMap12.wid;
@@ -1475,11 +1412,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner5._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = owner5._level.map;
-                                                }
+                                                levelMap12 = owner5.getLevelMap();
                                                 if (i2 >= 0 && i2 < levelMap12.wid && n10 >= 0 && n10 < levelMap12.hei) {
                                                     collisions4 = cast levelMap12.collisions;
                                                     wid18 = levelMap12.wid;
@@ -1496,7 +1429,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                         var flag24: Bool;
                                         if (!flag22) {
-                                            var levelMap13: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                            var levelMap13: LevelMap = owner5.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid14: Int = levelMap13.wid;
                                             var cellIdx: Int = i2 + n10 * levelMap13.wid;

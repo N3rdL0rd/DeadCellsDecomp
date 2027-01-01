@@ -59,11 +59,11 @@ class ArmoryButton extends en.Interactive {
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
         var spr: HSprite = this.spr;
                 spr.set(null, "switchCopper_off");
-        if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) == null) {
+        if (this.getRoom() == null) {
             return;
         }
         for (item in this._level.getEntities(en.inter.ItemDrop)) {
-            if ((item._level == null ? null : (item._level == null ? null : item._level.map).getRoomAt(item.cx, item.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))) {
+            if (item.getRoom() == this.getRoom()) {
                 var dx: Float = item.cx + item.xr - (this.cx + this.xr);
                 if ((dx < 0.0 ? -dx : dx) < 3.0) {
                     item.inArmory = false;
@@ -81,12 +81,12 @@ class ArmoryButton extends en.Interactive {
         _tween.onUpdate = () -> item.setPosPixel((item.cx + item.xr) * 24.0, from + (to - from) * t);
         _tween.onEnd = () -> item.destroy();
     };
-                    itemDelayer.addS(null, fn, 0.1 * (item.cy - (19 + (item._level == null ? null : (item._level == null ? null : item._level.map).getRoomAt(item.cx, item.cy)).y)));
+                    itemDelayer.addS(null, fn, 0.1 * (item.cy - (19 + item.getRoom().y)));
                 }
             }
         }
         for (btn in this._level.getEntities(en.inter.ArmoryButton)) {
-            if ((btn._level == null ? null : (btn._level == null ? null : btn._level.map).getRoomAt(btn.cx, btn.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) && btn != this) {
+            if (btn.getRoom() == this.getRoom() && btn != this) {
                 btn.deactivate();
             }
         }

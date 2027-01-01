@@ -53,13 +53,13 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         var flag: Bool;
         if (this.jumpExtra > 0) {
             var hero3: en.Hero = this.hero;
-            if (hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null) {
-                var levelMap: LevelMap = (hero3._level == null ? null : hero3._level.map);
+            if (hero3._level != null && hero3.getLevelMap() != null) {
+                var levelMap: LevelMap = hero3.getLevelMap();
                 var cx2: Int = hero3.cx;
                 var belowHeroCy: Int = hero3.cy + 1;
-                if (!(levelMap.hasColl(cx2, belowHeroCy) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0)) {
+                if (!(levelMap.hasColl(cx2, belowHeroCy) && hero3.yr >= hero3.getLevelMap().getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0)) {
                     if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
-                        var levelMap2: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                        var levelMap2: LevelMap = hero3.getLevelMap();
                         var cx: Int = hero3.cx;
                         var cy: Int = hero3.cy;
                         flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
@@ -222,11 +222,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             heroCd6._setF(n5, 0.7 * this.hero.cd.baseFps, false);
             this.hero.bump(-this.hero.dir * 0.6, -0.2 * this.hero.cd.getRatio("wallClimbMomentum"), null);
             var hero6: en.Hero = (this : JumpBeheaded).hero;
-            var dir: Int = ((this : JumpBeheaded).hero.dir * -1 >= 0 ? 1 : -1);
-            if (hero6.onDirChange != null && hero6.dir != dir) {
-                hero6.onDirChange(dir);
-            }
-            @:bypassAccessor hero6.dir = dir;
+            hero6.dir = (this : JumpBeheaded).hero.dir * -1;
             this.hero.cd.setF("wallRunOnionSkin", 0.3 * this.hero.cd.baseFps, false);
         }
     }

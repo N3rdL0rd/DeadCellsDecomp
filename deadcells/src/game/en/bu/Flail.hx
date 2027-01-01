@@ -61,11 +61,7 @@ class Flail extends Entity {
 
     public function launch(): Void {
         this.isLaunched = true;
-        var dir: Int = (this.owner.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.owner.dir;
         this.hitPower = 1.25;
         this.dx = this.baseDx * this.dir * this.hitPower;
         var owner3: en.mob.OrbLauncher = this.owner;
@@ -78,11 +74,7 @@ class Flail extends Entity {
     }
 
     public function hitByHero(from: Entity): Void {
-        var dir: Int = (-this.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = -this.dir;
         this.hitPower = 1.25;
         this.dx = this.baseDx * this.hitPower * this.dir;
         super.set_team(this._level.teamHero);
@@ -224,7 +216,7 @@ class Flail extends Entity {
             var owner2: en.mob.OrbLauncher = this.owner;
             super.setPosPixel((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + 5.0);
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var hitWall: Bool = levelMap.hasColl(cx2, cy2);

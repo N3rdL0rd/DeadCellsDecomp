@@ -113,11 +113,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servante.didIntroduce = true;
             var servante7: en.mob.AmazonBase = this.servante;
             var servante3: en.mob.AmazonBase = this.servante;
-            var dir: Int = (servante3.dirTo(hero) >= 0 ? 1 : -1);
-            if (servante7.onDirChange != null && servante7.dir != dir) {
-                servante7.onDirChange(dir);
-            }
-            @:bypassAccessor servante7.dir = dir;
+            servante7.dir = servante3.dirTo(hero);
             this.manager.inFightAmazon = 0;
             this.servante.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
             for (e in this.servante._level.getEntities(en.Bullet)) {
@@ -466,8 +462,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.manager.resetBossFightData();
     }, 0, null);
         this.cm.__add(function() {
-        var viewport: Viewport = hero._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        hero._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;

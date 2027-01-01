@@ -97,7 +97,7 @@ class BankEntrance extends en.Interactive {
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         this.godRays.x = super.get_headX();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var value: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = value * 24.0;
         this.godRays.a = 1.0;
@@ -122,18 +122,7 @@ class BankEntrance extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (this.isLock) {
-            var text: String = Lang.t._("Cette porte s'ouvrira à la fin des votes en cours.");
-            if (by.life > 0 && !by.destroyed) {
-                by.say(text, null, null, null);
-                if (by.lastSay != null) {
-                    var byCd: tool.Cooldown = by.cd;
-                    var byCd2: tool.Cooldown = by.cd;
-                    var frames: Float = by.cd.getF("keepSaying");
-                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                    by.lastSay.hideBg();
-                    by.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            by.sayAside(Lang.t._("Cette porte s'ouvrira à la fin des votes en cours."));
             return;
         }
         this._level.game.data.bankEntranceLevel = this._level.map.id;
@@ -158,12 +147,7 @@ class BankEntrance extends en.Interactive {
                     var get4: Dynamic = levelById.get(this._level.map.id);
                     var level: Data.Level = get4;
                     if (lvlWorldDepth == level.worldDepth + 1 && lvl.group == Data.Level_group.MainLevels) {
-                        var user: User;
-                        if (this._level == null) {
-                            user = null;
-                        } else {
-                            user = this._level.game.user;
-                        }
+                        var user: User = this.getUser();
                         if (user.userStats.hasSeenLevel(lvl.id.toString())) {
                             if (this._level.game.data.bankReplacedLevel == null
                                 || (this._level.game.data.bankReplacedLevel != null && lvl.tripleUps > Data.level.byId.get(this._level.game.data.bankReplacedLevel).tripleUps)
@@ -294,7 +278,7 @@ class BankEntrance extends en.Interactive {
             var rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = gameHero2.cx;
                 var cy2: Int = gameHero2.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -313,16 +297,12 @@ class BankEntrance extends en.Interactive {
                     var n6: Int = centerCy;
                     var n7: Int = gameHeroCx;
                     var n8: Int = gameHeroCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag4: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -345,7 +325,7 @@ class BankEntrance extends en.Interactive {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit: Int = cast(rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -359,16 +339,12 @@ class BankEntrance extends en.Interactive {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag7: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag0) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -391,7 +367,7 @@ class BankEntrance extends en.Interactive {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit0, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -440,12 +416,12 @@ class BankEntrance extends en.Interactive {
                         var flag10: Bool = true;
                         if (flag9) {
                             for (i in n5...(n7 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                 var list: Array<Int>;
                                 var flag11: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        var levelMap9: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                        var levelMap9: LevelMap = rtOwner0.getLevelMap();
                                         if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             var collision: Int = levelMap9.collisions[n22 + i * levelMap9.wid];
                                             if (collision & 8 != 0) {
@@ -469,7 +445,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -495,12 +471,12 @@ class BankEntrance extends en.Interactive {
                             }
                         } else {
                             for (i2 in n5...(n7 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                 var list2: Array<Int>;
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        var levelMap12: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                        var levelMap12: LevelMap = rtOwner0.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                             var collision2: Int = levelMap12.collisions[i2 + n22 * levelMap12.wid];
                                             if (collision2 & 8 != 0) {
@@ -524,7 +500,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit0, Int);
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -643,7 +619,7 @@ class BankEntrance extends en.Interactive {
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
             var hasColl2: Bool = (Std.is(gameHero4, en.inter.Door) || Std.is(gameHero4, en.active.EtheralDoorSocle))
-                && (this._level == null ? null : this._level.map).hasColl(gameHero4.cx, gameHero4.cy);
+                && this.getLevelMap().hasColl(gameHero4.cx, gameHero4.cy);
             if (hasColl2) {
                 flag19 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, (null : Null<Int>));
             } else {
@@ -656,16 +632,12 @@ class BankEntrance extends en.Interactive {
                     var n48: Int = centerCy;
                     var n49: Int = gameHeroCx;
                     var n50: Int = gameHeroCenterCy;
-                    var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap15: LevelMap = (this : Entity).getLevelMap();
                     var levelMap16: LevelMap;
                     var flag21: Bool;
                     if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                         if (rtFlag1) {
-                            if ((this : Entity)._level == null) {
-                                levelMap16 = null;
-                            } else {
-                                levelMap16 = (this : Entity)._level.map;
-                            }
+                            levelMap16 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                                 if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                     if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -688,7 +660,7 @@ class BankEntrance extends en.Interactive {
                     }
                     var flag22: Bool;
                     if (!flag21) {
-                        var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap17: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit6: Int = cast(rtLimit1, Int);
                         var cellIdx: Int = cx + centerCy * levelMap17.wid;
                         if (cellIdx >= levelMap17.fastSpots.length) {
@@ -702,16 +674,12 @@ class BankEntrance extends en.Interactive {
                     }
                     var flag23: Bool;
                     if (flag22) {
-                        var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap18: LevelMap = (this : Entity).getLevelMap();
                         var levelMap19: LevelMap;
                         var flag25: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap18.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap18.hei) || levelMap18.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap18.collisions[gameHeroCx + gameHeroCenterCy * levelMap18.wid] & 4 == 0) {
                             if (rtFlag1) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap19 = null;
-                                } else {
-                                    levelMap19 = (this : Entity)._level.map;
-                                }
+                                levelMap19 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap19.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap19.hei) {
                                     if (levelMap19.collisions[gameHeroCx + gameHeroCenterCy * levelMap19.wid] & 8 != 0) {
                                         if (levelMap19.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -734,7 +702,7 @@ class BankEntrance extends en.Interactive {
                         }
                         var flag26: Bool;
                         if (!flag25) {
-                            var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap20: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit7: Int = cast(rtLimit1, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap20.wid;
                             if (cellIdx >= levelMap20.fastSpots.length) {
@@ -783,12 +751,12 @@ class BankEntrance extends en.Interactive {
                         var flag28: Bool = true;
                         if (flag27) {
                             for (i5 in n47...(n49 + 1)) {
-                                var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                 var list3: Array<Int>;
                                 var flag29: Bool;
                                 if (!(n64 >= 0 && n64 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n64 >= 0 && n64 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n64 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n64 + i5 * levelMap21.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        var levelMap22: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap22: LevelMap = rtOwner1.getLevelMap();
                                         if (n64 >= 0 && n64 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                             var collision3: Int = levelMap22.collisions[n64 + i5 * levelMap22.wid];
                                             if (collision3 & 8 != 0) {
@@ -812,7 +780,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var flag20: Bool;
                                 if (!flag29) {
-                                    var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit8: Int = cast(rtLimit1, Int);
                                     var cellIdx: Int = n64 + i5 * levelMap23.wid;
                                     if (cellIdx >= levelMap23.fastSpots.length) {
@@ -838,12 +806,12 @@ class BankEntrance extends en.Interactive {
                             }
                         } else {
                             for (i6 in n47...(n49 + 1)) {
-                                var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                 var list4: Array<Int>;
                                 var flag30: Bool;
                                 if (!(i6 >= 0 && i6 < levelMap24.wid && n64 >= 0 && n64 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n64 >= 0 && n64 < levelMap24.hei ? levelMap24.collisions[i6 + n64 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n64 * levelMap24.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        var levelMap25: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap25: LevelMap = rtOwner1.getLevelMap();
                                         if (i6 >= 0 && i6 < levelMap25.wid && n64 >= 0 && n64 < levelMap25.hei) {
                                             var collision4: Int = levelMap25.collisions[i6 + n64 * levelMap25.wid];
                                             if (collision4 & 8 != 0) {
@@ -867,7 +835,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var flag31: Bool;
                                 if (!flag30) {
-                                    var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit9: Int = cast(rtLimit1, Int);
                                     var cellIdx: Int = i6 + n64 * levelMap26.wid;
                                     if (cellIdx >= levelMap26.fastSpots.length) {
@@ -963,8 +931,7 @@ class BankEntrance extends en.Interactive {
             flag19 = false;
         }
         if (flag19 && !this.isFocused && !this.isOpen) {
-            var viewport2: Viewport = this._level.viewport;
-            viewport2.tw.createMs(viewport2.zoom, 1.25, 500.0).update(viewport2.updateSizes);
+            this._level.viewport.tweenZoom(1.25, 500.0);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;
@@ -984,7 +951,7 @@ class BankEntrance extends en.Interactive {
                 var rtLimit2:Null<Int> = null;
                 var rtOwner2:Entity = this;
                 var hasColl3: Bool = (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle))
-                    && (this._level == null ? null : this._level.map).hasColl(gameHero6.cx, gameHero6.cy);
+                    && this.getLevelMap().hasColl(gameHero6.cx, gameHero6.cy);
                 var flag37: Bool;
                 if (hasColl3) {
                     flag37 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
@@ -998,16 +965,12 @@ class BankEntrance extends en.Interactive {
                         var n90: Int = centerCy;
                         var n91: Int = gameHeroCx;
                         var n92: Int = gameHeroCenterCy;
-                        var levelMap28: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap28: LevelMap = (this : Entity).getLevelMap();
                         var levelMap29: LevelMap;
                         var flag38: Bool;
                         if (!(cx >= 0 && cx < levelMap28.wid && centerCy >= 0 && centerCy < levelMap28.hei) || levelMap28.hasColl(cx, centerCy) && levelMap28.collisions[cx + centerCy * levelMap28.wid] & 4 == 0) {
                             if (rtFlag2) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap29 = null;
-                                } else {
-                                    levelMap29 = (this : Entity)._level.map;
-                                }
+                                levelMap29 = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap29.wid && centerCy >= 0 && centerCy < levelMap29.hei) {
                                     if (levelMap29.collisions[cx + centerCy * levelMap29.wid] & 8 != 0) {
                                         if (levelMap29.hasColl(cx, centerCy + 1)) {
@@ -1030,7 +993,7 @@ class BankEntrance extends en.Interactive {
                         }
                         var flag39: Bool;
                         if (!flag38) {
-                            var levelMap30: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap30: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit10: Int = cast(rtLimit2, Int);
                             var cellIdx: Int = cx + centerCy * levelMap30.wid;
                             if (cellIdx >= levelMap30.fastSpots.length) {
@@ -1045,16 +1008,12 @@ class BankEntrance extends en.Interactive {
                         }
                         var flag40: Bool;
                         if (flag39) {
-                            var levelMap31: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap31: LevelMap = (this : Entity).getLevelMap();
                             var levelMap32: LevelMap;
                             var flag41: Bool;
                             if (!(gameHeroCx >= 0 && gameHeroCx < levelMap31.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap31.hei) || levelMap31.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap31.collisions[gameHeroCx + gameHeroCenterCy * levelMap31.wid] & 4 == 0) {
                                 if (rtFlag2) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap32 = null;
-                                    } else {
-                                        levelMap32 = (this : Entity)._level.map;
-                                    }
+                                    levelMap32 = (this : Entity).getLevelMap();
                                     if (gameHeroCx >= 0 && gameHeroCx < levelMap32.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap32.hei) {
                                         if (levelMap32.collisions[gameHeroCx + gameHeroCenterCy * levelMap32.wid] & 8 != 0) {
                                             if (levelMap32.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -1077,7 +1036,7 @@ class BankEntrance extends en.Interactive {
                             }
                             var flag42: Bool;
                             if (!flag41) {
-                                var levelMap33: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap33: LevelMap = (this : Entity).getLevelMap();
                                 var rtLimit11: Int = cast(rtLimit2, Int);
                                 var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap33.wid;
                                 if (cellIdx >= levelMap33.fastSpots.length) {
@@ -1126,12 +1085,12 @@ class BankEntrance extends en.Interactive {
                             var flag44: Bool = true;
                             if (flag43) {
                                 for (i9 in n89...(n91 + 1)) {
-                                    var levelMap34: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap34: LevelMap = rtOwner2.getLevelMap();
                                     var list5: Array<Int>;
                                     var flag45: Bool;
                                     if (!(n106 >= 0 && n106 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei) || (n106 >= 0 && n106 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei ? levelMap34.collisions[n106 + i9 * levelMap34.wid] & 1 != 0 : true) && levelMap34.collisions[n106 + i9 * levelMap34.wid] & 4 == 0) {
                                         if (rtFlag2) {
-                                            var levelMap35: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                            var levelMap35: LevelMap = rtOwner2.getLevelMap();
                                             if (n106 >= 0 && n106 < levelMap35.wid && i9 >= 0 && i9 < levelMap35.hei) {
                                                 var collision5: Int = levelMap35.collisions[n106 + i9 * levelMap35.wid];
                                                 if (collision5 & 8 != 0) {
@@ -1155,7 +1114,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     var flag24: Bool;
                                     if (!flag45) {
-                                        var levelMap36: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                        var levelMap36: LevelMap = rtOwner2.getLevelMap();
                                         var rtLimit12: Int = cast(rtLimit2, Int);
                                         var cellIdx: Int = n106 + i9 * levelMap36.wid;
                                         if (cellIdx >= levelMap36.fastSpots.length) {
@@ -1181,12 +1140,12 @@ class BankEntrance extends en.Interactive {
                                 }
                             } else {
                                 for (i10 in n89...(n91 + 1)) {
-                                    var levelMap37: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap37: LevelMap = rtOwner2.getLevelMap();
                                     var list6: Array<Int>;
                                     var flag46: Bool;
                                     if (!(i10 >= 0 && i10 < levelMap37.wid && n106 >= 0 && n106 < levelMap37.hei) || (i10 >= 0 && i10 < levelMap37.wid && n106 >= 0 && n106 < levelMap37.hei ? levelMap37.collisions[i10 + n106 * levelMap37.wid] & 1 != 0 : true) && levelMap37.collisions[i10 + n106 * levelMap37.wid] & 4 == 0) {
                                         if (rtFlag2) {
-                                            var levelMap38: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                            var levelMap38: LevelMap = rtOwner2.getLevelMap();
                                             if (i10 >= 0 && i10 < levelMap38.wid && n106 >= 0 && n106 < levelMap38.hei) {
                                                 var collision6: Int = levelMap38.collisions[i10 + n106 * levelMap38.wid];
                                                 if (collision6 & 8 != 0) {
@@ -1210,7 +1169,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     var flag47: Bool;
                                     if (!flag46) {
-                                        var levelMap39: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                        var levelMap39: LevelMap = rtOwner2.getLevelMap();
                                         var rtLimit13: Int = cast(rtLimit2, Int);
                                         var cellIdx: Int = i10 + n106 * levelMap39.wid;
                                         if (cellIdx >= levelMap39.fastSpots.length) {
@@ -1307,8 +1266,7 @@ class BankEntrance extends en.Interactive {
                 flag36 = true;
             }
             if (flag36 && this.isFocused) {
-                var viewport3: Viewport = this._level.viewport;
-                viewport3.tw.createMs(viewport3.zoom, 1.0, 500.0).update(viewport3.updateSizes);
+                this._level.viewport.tweenZoom(1.0, 500.0);
                 this.isFocused = false;
             }
         }
@@ -1336,8 +1294,7 @@ class BankEntrance extends en.Interactive {
         this.delayer.addS(null, function() {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
         this.isFocused = false;
         this.chestOpenTop.alpha = 1.0;
         var spr: HSprite = this.spr;

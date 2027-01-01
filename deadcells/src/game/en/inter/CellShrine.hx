@@ -139,13 +139,13 @@ class CellShrine extends en.Interactive {
     public override function canBeActivated(by: en.Hero): Bool {
         var flag: Bool;
         if (super.canBeActivated(by) && !this.spouting && this.cells > 0) {
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var groundMap2: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var groundMap2: LevelMap = this.getLevelMap();
                 var groundX: Int = this.cx;
                 var groundY: Int = this.cy + 1;
-                if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeMap: LevelMap = this.getLevelMap();
                         var slopeX: Int = this.cx;
                         var slopeY: Int = this.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -163,13 +163,13 @@ class CellShrine extends en.Interactive {
         }
         var flag2: Bool;
         if (flag) {
-            if (by._level != null && (by._level == null ? null : by._level.map) != null) {
-                var groundMap: LevelMap = (by._level == null ? null : by._level.map);
+            if (by._level != null && by.getLevelMap() != null) {
+                var groundMap: LevelMap = by.getLevelMap();
                 var groundX: Int = by.cx;
                 var groundY: Int = by.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0)) {
                     if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                        var slopeMap: LevelMap = (by._level == null ? null : by._level.map);
+                        var slopeMap: LevelMap = by.getLevelMap();
                         var slopeX: Int = by.cx;
                         var slopeY: Int = by.cy;
                         flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -187,11 +187,7 @@ class CellShrine extends en.Interactive {
         }
         var levelMap: LevelMap;
         if (flag2 && by.cy == this.cy) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
             if (!(levelMap.hasColl(cx3, cy2))) {
@@ -200,12 +196,7 @@ class CellShrine extends en.Interactive {
                 var by2: Entity = by;
                 var hasColl: Bool;
                 if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                    var levelMap2: LevelMap;
-                    if (by._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = by._level.map;
-                    }
+                    var levelMap2: LevelMap = by.getLevelMap();
                     var cx4: Int = this.cx;
                     var cy3: Int = this.cy;
                     hasColl = levelMap2.hasColl(cx4, cy3);
@@ -227,21 +218,12 @@ class CellShrine extends en.Interactive {
                     var n7: Int = byCenterCy;
                     var n8: Int = cx;
                     var n9: Int = centerCy;
-                    var levelMap3: LevelMap;
-                    if (by._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = by._level.map;
-                    }
+                    var levelMap3: LevelMap = by.getLevelMap();
                     var levelMap4: LevelMap;
                     var flag4: Bool;
                     if (!(byCx >= 0 && byCx < levelMap3.wid && byCenterCy >= 0 && byCenterCy < levelMap3.hei) || levelMap3.hasColl(byCx, byCenterCy) && levelMap3.collisions[byCx + byCenterCy * levelMap3.wid] & 4 == 0) {
                         if (flag3) {
-                            if (by._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = by._level.map;
-                            }
+                            levelMap4 = by.getLevelMap();
                             if (byCx >= 0 && byCx < levelMap4.wid && byCenterCy >= 0 && byCenterCy < levelMap4.hei) {
                                 if (levelMap4.collisions[byCx + byCenterCy * levelMap4.wid] & 8 != 0) {
                                     if (levelMap4.hasColl(byCx, byCenterCy + 1)) {
@@ -264,12 +246,7 @@ class CellShrine extends en.Interactive {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap5: LevelMap;
-                        if (by._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = by._level.map;
-                        }
+                        var levelMap5: LevelMap = by.getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = byCx + byCenterCy * levelMap5.wid;
                         if (cellIdx >= levelMap5.fastSpots.length) {
@@ -283,21 +260,12 @@ class CellShrine extends en.Interactive {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap6: LevelMap;
-                        if (by._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = by._level.map;
-                        }
+                        var levelMap6: LevelMap = by.getLevelMap();
                         var levelMap7: LevelMap;
                         var flag7: Bool;
                         if (!(cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) || levelMap6.hasColl(cx, centerCy) && levelMap6.collisions[cx + centerCy * levelMap6.wid] & 4 == 0) {
                             if (flag3) {
-                                if (by._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = by._level.map;
-                                }
+                                levelMap7 = by.getLevelMap();
                                 if (cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei) {
                                     if (levelMap7.collisions[cx + centerCy * levelMap7.wid] & 8 != 0) {
                                         if (levelMap7.hasColl(cx, centerCy + 1)) {
@@ -320,12 +288,7 @@ class CellShrine extends en.Interactive {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap8: LevelMap;
-                            if (by._level == null) {
-                                levelMap8 = null;
-                            } else {
-                                levelMap8 = by._level.map;
-                            }
+                            var levelMap8: LevelMap = by.getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = cx + centerCy * levelMap8.wid;
                             if (cellIdx >= levelMap8.fastSpots.length) {
@@ -373,21 +336,12 @@ class CellShrine extends en.Interactive {
                     var result: Bool = true;
                     if (flag9) {
                         for (i in n6...(n8 + 1)) {
-                            var levelMap9: LevelMap;
-                            if (by2._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = by2._level.map;
-                            }
+                            var levelMap9: LevelMap = by2.getLevelMap();
                             var levelMap10: LevelMap;
                             var flag10: Bool;
                             if (!(n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) || (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei ? levelMap9.collisions[n25 + i * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[n25 + i * levelMap9.wid] & 4 == 0) {
                                 if (flag3) {
-                                    if (by2._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = by2._level.map;
-                                    }
+                                    levelMap10 = by2.getLevelMap();
                                     if (n25 >= 0 && n25 < levelMap10.wid && i >= 0 && i < levelMap10.hei) {
                                         if (levelMap10.collisions[n25 + i * levelMap10.wid] & 8 != 0) {
                                             if (levelMap10.hasColl(n25, i + 1)) {
@@ -410,12 +364,7 @@ class CellShrine extends en.Interactive {
                             }
                             var flag11: Bool;
                             if (!flag10) {
-                                var levelMap11: LevelMap;
-                                if (by2._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = by2._level.map;
-                                }
+                                var levelMap11: LevelMap = by2.getLevelMap();
                                 var n27: Int = cast(n, Int);
                                 var cellIdx: Int = n25 + i * levelMap11.wid;
                                 if (cellIdx >= levelMap11.fastSpots.length) {
@@ -440,21 +389,12 @@ class CellShrine extends en.Interactive {
                         }
                     } else {
                         for (i2 in n6...(n8 + 1)) {
-                            var levelMap12: LevelMap;
-                            if (by2._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = by2._level.map;
-                            }
+                            var levelMap12: LevelMap = by2.getLevelMap();
                             var levelMap13: LevelMap;
                             var flag12: Bool;
                             if (!(i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) || (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei ? levelMap12.collisions[i2 + n25 * levelMap12.wid] & 1 != 0 : true) && levelMap12.collisions[i2 + n25 * levelMap12.wid] & 4 == 0) {
                                 if (flag3) {
-                                    if (by2._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = by2._level.map;
-                                    }
+                                    levelMap13 = by2.getLevelMap();
                                     if (i2 >= 0 && i2 < levelMap13.wid && n25 >= 0 && n25 < levelMap13.hei) {
                                         if (levelMap13.collisions[i2 + n25 * levelMap13.wid] & 8 != 0) {
                                             if (levelMap13.hasColl(i2, n25 + 1)) {
@@ -477,12 +417,7 @@ class CellShrine extends en.Interactive {
                             }
                             var flag13: Bool;
                             if (!flag12) {
-                                var levelMap14: LevelMap;
-                                if (by2._level == null) {
-                                    levelMap14 = null;
-                                } else {
-                                    levelMap14 = by2._level.map;
-                                }
+                                var levelMap14: LevelMap = by2.getLevelMap();
                                 var n30: Int = cast(n, Int);
                                 var cellIdx: Int = i2 + n25 * levelMap14.wid;
                                 if (cellIdx >= levelMap14.fastSpots.length) {
@@ -597,7 +532,7 @@ class CellShrine extends en.Interactive {
                 if (entitiesByCla._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap: LevelMap = (entitiesByCla._level == null ? null : entitiesByCla._level.map);
+                    var levelMap: LevelMap = entitiesByCla.getLevelMap();
                     roomAt = levelMap.getRoomAt(entitiesByCla.cx, entitiesByCla.cy);
                 }
                 if (roomAt.rType == "Entrance") {

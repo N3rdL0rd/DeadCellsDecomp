@@ -40,14 +40,14 @@ class CeilTurret extends en.active.Turret {
             var flag: Bool;
             if (!dh.all[i2].out) {
                 var item2: h2d.col.IPoint = dh.all[i2].item;
-                var levelMap: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap: LevelMap = self.getLevelMap();
                 var x2: Int = item2.x;
                 var aboveItemY: Int = item2.y - 1;
                 var flag2: Bool = levelMap.hasColl(x2, aboveItemY)
-                    && !((self._level == null ? null : self._level.map).hasColl(item2.x, item2.y));
+                    && !(self.getLevelMap().hasColl(item2.x, item2.y));
                 var flag3: Bool;
                 if (flag2) {
-                    var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                    var levelMap3: LevelMap = self.getLevelMap();
                     var x4: Int = item2.x;
                     var aboveItemY: Int = item2.y - 1;
                     flag3 = x4 >= 0 && x4 < levelMap3.wid && aboveItemY >= 0 && aboveItemY < levelMap3.hei;
@@ -104,9 +104,9 @@ class CeilTurret extends en.active.Turret {
         }
         for (i6 in 0...dh.elementsCount) {
             if (!dh.all[i6].out) {
-                var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap4: LevelMap = self.getLevelMap();
                 var hasColl: Bool;
-                hasColl = levelMap4.hasColl(cx - 1, cy) || (self._level == null ? null : self._level.map).hasColl(cx + 1, cy);
+                hasColl = levelMap4.hasColl(cx - 1, cy) || self.getLevelMap().hasColl(cx + 1, cy);
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = dh.all[i6];
                 all.score += (hasColl ? -4.0 : 0.0);
@@ -573,17 +573,17 @@ class CeilTurret extends en.active.Turret {
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
         Bresenham.iterateDisc(this.cx, this.cy, 4, function(x: Int, y: Int): Void {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var flag: Bool;
             if (levelMap.hasColl(x, y)) {
-                var levelMap: LevelMap = this._level == null ? null : this._level.map;
+                var levelMap: LevelMap = this.getLevelMap();
                 var coordId2: Int = Const.coordId(x, y);
                 flag = !marks.exists(coordId2);
             } else {
                 flag = false;
             }
             if (flag) {
-                var levelMap: LevelMap = this._level == null ? null : this._level.map;
+                var levelMap: LevelMap = this.getLevelMap();
                 var coordId3: Int = Const.coordId(x, y);
                 marks.set(coordId3, true);
                 pts.push(new tool.CPoint(x, y));
@@ -700,7 +700,7 @@ class CeilTurret extends en.active.Turret {
         if (!this.snapped && !this.floating) {
             var flag: Bool;
             if (this.target == null) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
                 flag = !(levelMap.hasColl(cx2, aboveCy)) || this.yr > 0.0;
@@ -716,7 +716,7 @@ class CeilTurret extends en.active.Turret {
             }
             var hasColl: Bool;
             if (!this.snapped && this.target == null && this.dy < 0.0) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx3: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
                 hasColl = levelMap2.hasColl(cx3, aboveCy);
@@ -744,7 +744,7 @@ class CeilTurret extends en.active.Turret {
         }
         var flag2: Bool;
         if (this.snapped && this.target != null) {
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             var targetCx: Int = this.target.cx;
             var aboveTargetCy: Int = this.target.cy - 1;
             flag2 = !(levelMap3.hasColl(targetCx, aboveTargetCy));

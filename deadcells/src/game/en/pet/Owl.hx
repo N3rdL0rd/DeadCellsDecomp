@@ -1173,12 +1173,7 @@ class Owl extends en.Pet {
         var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         super.postUpdate();
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var flag2: Bool;
@@ -1208,12 +1203,7 @@ class Owl extends en.Pet {
         }
         var flag4: Bool;
         if (!flag2) {
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             var cx3: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             if (cx3 >= 0 && cx3 < levelMap2.wid && aboveCy >= 0 && aboveCy < levelMap2.hei) {
@@ -1245,12 +1235,7 @@ class Owl extends en.Pet {
         }
         var flag6: Bool;
         if (!flag4) {
-            var levelMap3: LevelMap;
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            var levelMap3: LevelMap = this.getLevelMap();
             var cx4: Int = this.cx;
             var cy: Int = this.cy - 2;
             if (cx4 >= 0 && cx4 < levelMap3.wid && cy >= 0 && cy < levelMap3.hei) {
@@ -1469,11 +1454,7 @@ class Owl extends en.Pet {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
-                    if (parent4._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = parent4._level.map;
-                    }
+                    levelMap = parent4.getLevelMap();
                     var e1Cx3: Int = e.cx;
                     var e1Cy3: Int = e.cy;
                     flag2 = !(e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei)
@@ -1491,19 +1472,11 @@ class Owl extends en.Pet {
                         var n51: Int = parentCenterCy;
                         var n52: Int = eCx;
                         var n17: Int = eCenterCy;
-                        if (parent4._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = parent4._level.map;
-                        }
+                        levelMap2 = parent4.getLevelMap();
                         var flag5: Bool;
                         if (!(parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei) || (parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei ? levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 4 == 0) {
                             if (probeFlag) {
-                                if (parent4._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = parent4._level.map;
-                                }
+                                levelMap3 = parent4.getLevelMap();
                                 if (parentCx >= 0 && parentCx < levelMap3.wid && parentCenterCy >= 0 && parentCenterCy < levelMap3.hei) {
                                     if (levelMap3.collisions[parentCx + parentCenterCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(parentCx, parentCenterCy + 1)) {
@@ -1526,11 +1499,7 @@ class Owl extends en.Pet {
                         }
                         var flag6: Bool;
                         if (!flag5) {
-                            if (parent4._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = parent4._level.map;
-                            }
+                            levelMap4 = parent4.getLevelMap();
                             var omitted4: Int = cast(omitted, Int);
                             var cellIdx: Int = parentCx + parentCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -1545,19 +1514,11 @@ class Owl extends en.Pet {
                         }
                         var flag10: Bool;
                         if (flag6) {
-                            if (parent4._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = parent4._level.map;
-                            }
+                            levelMap5 = parent4.getLevelMap();
                             var flag8: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (probeFlag) {
-                                    if (parent4._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = parent4._level.map;
-                                    }
+                                    levelMap6 = parent4.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -1580,11 +1541,7 @@ class Owl extends en.Pet {
                             }
                             var flag9: Bool;
                             if (!flag8) {
-                                if (parent4._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = parent4._level.map;
-                                }
+                                levelMap7 = parent4.getLevelMap();
                                 var omitted5: Int = cast(omitted, Int);
                                 cellIdx = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -1636,19 +1593,11 @@ class Owl extends en.Pet {
                             var flag12: Bool = true;
                             if (flag11) {
                                 for (i in n50...(n52 + 1)) {
-                                    if (parent4._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = parent4._level.map;
-                                    }
+                                    levelMap8 = parent4.getLevelMap();
                                     var flag14: Bool;
                                     if (!(n14 >= 0 && n14 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n14 >= 0 && n14 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n14 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n14 + i * levelMap8.wid] & 4 == 0) {
                                         if (probeFlag) {
-                                            if (parent4._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = parent4._level.map;
-                                            }
+                                            levelMap9 = parent4.getLevelMap();
                                             if (n14 >= 0 && n14 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[n14 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n14, i + 1)) {
@@ -1671,11 +1620,7 @@ class Owl extends en.Pet {
                                     }
                                     var flag15: Bool;
                                     if (!flag14) {
-                                        if (parent4._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = parent4._level.map;
-                                        }
+                                        levelMap10 = parent4.getLevelMap();
                                         omitted2 = cast(omitted, Int);
                                         cellIdx2 = n14 + i * levelMap10.wid;
                                         if (cellIdx2 >= levelMap10.fastSpots.length) {
@@ -1701,19 +1646,11 @@ class Owl extends en.Pet {
                                 }
                             } else {
                                 for (i2 in n50...(n52 + 1)) {
-                                    if (parent4._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = parent4._level.map;
-                                    }
+                                    levelMap11 = parent4.getLevelMap();
                                     var flag17: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n14 >= 0 && n14 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n14 >= 0 && n14 < levelMap11.hei ? levelMap11.collisions[i2 + n14 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n14 * levelMap11.wid] & 4 == 0) {
                                         if (probeFlag) {
-                                            if (parent4._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = parent4._level.map;
-                                            }
+                                            levelMap12 = parent4.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n14 >= 0 && n14 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i2 + n14 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i2, n14 + 1)) {
@@ -1736,11 +1673,7 @@ class Owl extends en.Pet {
                                     }
                                     var flag18: Bool;
                                     if (!flag17) {
-                                        if (parent4._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = parent4._level.map;
-                                        }
+                                        levelMap13 = parent4.getLevelMap();
                                         omitted3 = cast(omitted, Int);
                                         cellIdx3 = i2 + n14 * levelMap13.wid;
                                         if (cellIdx3 >= levelMap13.fastSpots.length) {
@@ -1946,12 +1879,7 @@ class Owl extends en.Pet {
                 var tr0_rtOwner0:Entity = parent3;
                 var hasColl: Bool;
                 if (Std.is(target3, en.inter.Door) || Std.is(target3, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (parent3._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = parent3._level.map;
-                    }
+                    var levelMap: level.LevelMap = parent3.getLevelMap();
                     var tr0_eCx: Int = target3.cx;
                     var tr0_eCy: Int = target3.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -2120,21 +2048,11 @@ class Owl extends en.Pet {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -2157,12 +2075,7 @@ class Owl extends en.Pet {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -2188,21 +2101,11 @@ class Owl extends en.Pet {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -2225,12 +2128,7 @@ class Owl extends en.Pet {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -2544,12 +2442,7 @@ class Owl extends en.Pet {
                 var tr1_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(target8, en.inter.Door) || Std.is(target8, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: level.LevelMap = this.getLevelMap();
                     var tr1_eCx: Int = target8.cx;
                     var tr1_eCy: Int = target8.cy;
                     hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -2568,21 +2461,11 @@ class Owl extends en.Pet {
                         var tr1_var29: Int = centerCy;
                         var tr1_var30: Int = targetCx;
                         var tr1_var31: Int = targetCenterCy;
-                        var levelMap: level.LevelMap;
-                        if ((this : Entity)._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = (this : Entity)._level.map;
-                        }
+                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                         var tr1_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -2605,12 +2488,7 @@ class Owl extends en.Pet {
                         }
                         var tr1_var40: Bool;
                         if (!tr1_var37) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -2625,21 +2503,11 @@ class Owl extends en.Pet {
                         }
                         var tr1_var341: Bool;
                         if (tr1_var40) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var44: Bool;
                             if (!(targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) || levelMap.hasColl(targetCx, targetCenterCy) && levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(targetCx, targetCenterCy + 1)) {
@@ -2662,12 +2530,7 @@ class Owl extends en.Pet {
                             }
                             var tr1_var45: Bool;
                             if (!tr1_var44) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = targetCx + targetCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -2717,21 +2580,11 @@ class Owl extends en.Pet {
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var58: Bool;
                                     if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -2754,12 +2607,7 @@ class Owl extends en.Pet {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -2785,21 +2633,11 @@ class Owl extends en.Pet {
                                 }
                             } else {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -2822,12 +2660,7 @@ class Owl extends en.Pet {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {

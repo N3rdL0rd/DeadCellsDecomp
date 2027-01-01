@@ -256,12 +256,7 @@ class Active extends Entity {
                         var tr0_rtOwner0:Entity = g;
                         var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                            var levelMap: level.LevelMap;
-                            if (g._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = g._level.map;
-                            }
+                            var levelMap: level.LevelMap = g.getLevelMap();
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -280,21 +275,11 @@ class Active extends Entity {
                                 var tr0_var29: Int = gCenterCy;
                                 var tr0_var30: Int = eCx;
                                 var tr0_var31: Int = eCenterCy;
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 var tr0_var37: Bool;
                                 if (!(gCx >= 0 && gCx < levelMap.wid && gCenterCy >= 0 && gCenterCy < levelMap.hei) || levelMap.hasColl(gCx, gCenterCy) && levelMap.collisions[gCx + gCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         if (gCx >= 0 && gCx < levelMap.wid && gCenterCy >= 0 && gCenterCy < levelMap.hei) {
                                             if (levelMap.collisions[gCx + gCenterCy * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(gCx, gCenterCy + 1)) {
@@ -317,12 +302,7 @@ class Active extends Entity {
                                 }
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = gCx + gCenterCy * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -337,21 +317,11 @@ class Active extends Entity {
                                 }
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var44: Bool;
                                     if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                                 if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -374,12 +344,7 @@ class Active extends Entity {
                                     }
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -429,21 +394,11 @@ class Active extends Entity {
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    var levelMap: level.LevelMap;
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = tr0_rtOwner0._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                         if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                             if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -466,12 +421,7 @@ class Active extends Entity {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -497,21 +447,11 @@ class Active extends Entity {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    var levelMap: level.LevelMap;
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = tr0_rtOwner0._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                         if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                             if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -534,12 +474,7 @@ class Active extends Entity {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -819,12 +754,7 @@ class Active extends Entity {
                     var tr1_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var levelMap: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        var levelMap: level.LevelMap = this.getLevelMap();
                         var tr1_eCx: Int = e.cx;
                         var tr1_eCy: Int = e.cy;
                         hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -843,21 +773,11 @@ class Active extends Entity {
                             var tr1_var29: Int = centerCy;
                             var tr1_var30: Int = eCx;
                             var tr1_var31: Int = eCenterCy;
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                         if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -880,12 +800,7 @@ class Active extends Entity {
                             }
                             var tr1_var40: Bool;
                             if (!tr1_var37) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -900,21 +815,11 @@ class Active extends Entity {
                             }
                             var tr1_var341: Bool;
                             if (tr1_var40) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr1_var44: Bool;
                                 if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if ((this : Entity)._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = (this : Entity)._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                         if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                             if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -937,12 +842,7 @@ class Active extends Entity {
                                 }
                                 var tr1_var45: Bool;
                                 if (!tr1_var44) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                     var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -992,21 +892,11 @@ class Active extends Entity {
                                 var tr1_var361: Bool = true;
                                 if (tr1_var350) {
                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var58: Bool;
                                         if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr1_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                 if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                     if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -1029,12 +919,7 @@ class Active extends Entity {
                                         }
                                         var tr1_var60: Bool;
                                         if (!tr1_var58) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                             var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -1060,21 +945,11 @@ class Active extends Entity {
                                     }
                                 } else {
                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var571: Bool;
                                         if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr1_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                     if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -1097,12 +972,7 @@ class Active extends Entity {
                                         }
                                         var tr1_var581: Bool;
                                         if (!tr1_var571) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                             var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {

@@ -55,11 +55,7 @@ class Dash extends Power {
                     @:bypassAccessor this.dir = o.dir;
                 }
             }
-            var newDir: Int = (this.dir >= 0 ? 1 : -1);
-            if (o.onDirChange != null && o.dir != newDir) {
-                o.onDirChange(newDir);
-            }
-            @:bypassAccessor o.dir = newDir;
+            o.dir = this.dir;
         }
         var itemData: Data.Item;
         if (this.item == null) {
@@ -69,8 +65,8 @@ class Dash extends Power {
             itemData = (item3.getItemData());
         }
         this.range = cast(itemData.props.range, Float);
-        var flag: Bool = (o.get_pf() != null) && ((o._level != null) && (((o._level == null ? null : o._level.map)) != null)) && (((o._level == null ? null : o._level.map)).hasColl(o.cx, o.cy + 1) && o.yr >= ((o._level == null ? null : o._level.map)).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
-            || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = ((o._level == null ? null : o._level.map)); var sx: Int = o.cx; var sy: Int = o.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = (o.get_pf() != null) && ((o._level != null) && ((o.getLevelMap()) != null)) && ((o.getLevelMap()).hasColl(o.cx, o.cy + 1) && o.yr >= (o.getLevelMap()).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
+            || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = (o.getLevelMap()); var sx: Int = o.cx; var sy: Int = o.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
         if (flag) {
             var pf: Platform = o.get_pf();
             var cxPlat: Int = o.cx;
@@ -107,7 +103,7 @@ class Dash extends Power {
         this.startCY = o.cy;
         for (i in 1...Std.int(this.range + 1.0)) {
             var owner5: Entity = this.owner;
-            var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
+            var levelMap: LevelMap = owner5.getLevelMap();
             var spotK: Int = 3;
             var idx: Int = o.cx + this.dir * i + o.cy * levelMap.wid;
             var flag3: Bool;
@@ -120,9 +116,9 @@ class Dash extends Power {
             var hasColl: Bool;
             if (!flag3) {
                 var owner2: Entity = this.owner;
-                if (!(((owner2._level == null ? null : owner2._level.map)).hasColl((o.cx + this.dir * i), o.cy))) {
+                if (!((owner2.getLevelMap()).hasColl((o.cx + this.dir * i), o.cy))) {
                     var owner3: Entity = this.owner;
-                    hasColl = ((owner3._level == null ? null : owner3._level.map)).hasColl((o.cx + this.dir * i), (o.cy - 1));
+                    hasColl = (owner3.getLevelMap()).hasColl((o.cx + this.dir * i), (o.cy - 1));
                 } else {
                     hasColl = true;
                 }

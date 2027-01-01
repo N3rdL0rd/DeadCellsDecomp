@@ -140,8 +140,7 @@ class SpawnTheBeast extends Entity {
     }, 0, null);
         gc.cm.__add(function() {
         var fn3: ((Float) -> Void);
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 0.76, 150.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(0.76, 150.0);
     }, 0, null);
         gc.cm.__add(function() {
         var rtBatchDir = -1;
@@ -205,7 +204,7 @@ class SpawnTheBeast extends Entity {
         if (boss3._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap: LevelMap = (boss3._level == null ? null : boss3._level.map);
+            var levelMap: LevelMap = boss3.getLevelMap();
             roomAt2 = levelMap.getRoomAt(boss3.cx, boss3.cy);
         }
         for (m in roomAt2.markers) {
@@ -217,11 +216,7 @@ class SpawnTheBeast extends Entity {
         if (boss2._level == null) {
             roomAt = null;
         } else {
-            if (boss2._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = boss2._level.map;
-            }
+            levelMap = boss2.getLevelMap();
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.xMax = roomAt.x + m.cx;
@@ -236,11 +231,7 @@ class SpawnTheBeast extends Entity {
         if (boss2._level == null) {
             roomAt = null;
         } else {
-            if (boss2._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = boss2._level.map;
-            }
+            levelMap = boss2.getLevelMap();
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.xMin = roomAt.x + m.cx;
@@ -255,11 +246,7 @@ class SpawnTheBeast extends Entity {
         if (boss2._level == null) {
             roomAt = null;
         } else {
-            if (boss2._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = boss2._level.map;
-            }
+            levelMap = boss2.getLevelMap();
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.yMax = roomAt.y + m.cy;
@@ -274,11 +261,7 @@ class SpawnTheBeast extends Entity {
         if (boss2._level == null) {
             roomAt = null;
         } else {
-            if (boss2._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = boss2._level.map;
-            }
+            levelMap = boss2.getLevelMap();
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.yMin = roomAt.y + m.cy;

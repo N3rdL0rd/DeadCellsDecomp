@@ -152,11 +152,11 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.spr.get_anim().registerStateAnim("jumpUp", 9, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -177,11 +177,11 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.spr.get_anim().registerStateAnim("jumpDown", 9, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -202,11 +202,11 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.spr.get_anim().registerStateAnim("stun", 9, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -227,11 +227,11 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.spr.get_anim().registerStateAnim("stun", 1, 1.75, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -259,11 +259,11 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var dpRoomMain: LevelMap = (this._level == null ? null : this._level.map);
+                    var dpRoomMain: LevelMap = this.getLevelMap();
                     var levelMap: Int = this.cx;
                     var cy2: Int = this.cy;
                     flag = levelMap >= 0 && levelMap < dpRoomMain.wid && cy2 >= 0 && cy2 < dpRoomMain.hei && dpRoomMain.collisions[levelMap + cy2 * dpRoomMain.wid] & 512 != 0;
@@ -395,22 +395,13 @@ class AmazonTactic extends en.mob.AmazonBase {
                                 };
                                 var groundCheckRoom:Room=(this._level==null?null:this._level.map).getRoomAt(checkX,(this._level==null?null:this._level.map).getGroundY(checkX,checkY));
                                 if(groundCheckRoom==null||groundCheckRoom.rType!="Boss")pickSecureSpot();else {
-                                    var levelMap5: LevelMap;
-                                    if (this._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = this._level.map;
-                                    }
+                                    var levelMap5: LevelMap = this.getLevelMap();
                                     var leftCheckX: Int = checkX - 1;
                                     var flag:Bool;var blockedLeft: Bool = leftCheckX>=0
                                         &&leftCheckX<levelMap5.wid
                                         &&checkY>=0
                                         &&checkY<levelMap5.hei ? levelMap5.collisions[leftCheckX+checkY*levelMap5.wid]&1!=0 : true;if(blockedLeft){
-                                        if (this._level == null) {
-                                            levelMap4 = null;
-                                        } else {
-                                            levelMap4 = this._level.map;
-                                        }
+                                        levelMap4 = this.getLevelMap();
                                         var leftCheckX: Int = checkX - 1;
                                         var flag2:Bool;                                            if (leftCheckX >= 0 && leftCheckX < levelMap4.wid && checkY >= 0 && checkY < levelMap4.hei) {
                                             if (leftCheckX >= 0 && leftCheckX < levelMap4.wid && checkY >= 0 && checkY < levelMap4.hei) {
@@ -438,11 +429,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                     if (flag) {
                                         checkX++;
                                     } else {
-                                        if (this._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = this._level.map;
-                                        }
+                                        levelMap = this.getLevelMap();
                                         var rightCheckX: Int = checkX + 1;
                                         var flag3: Bool = rightCheckX >= 0
                                             && rightCheckX < levelMap.wid
@@ -450,12 +437,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                             && checkY < levelMap.hei ? levelMap.collisions[rightCheckX + checkY * levelMap.wid] & 1 != 0 : true;
                                         var flag4: Bool;
                                         if (flag3) {
-                                            var levelMap7: LevelMap;
-                                            if (this._level == null) {
-                                                levelMap7 = null;
-                                            } else {
-                                                levelMap7 = this._level.map;
-                                            }
+                                            var levelMap7: LevelMap = this.getLevelMap();
                                             var rightCheckX: Int = checkX + 1;
                                             var flag5: Bool;
                                             if (rightCheckX >= 0 && rightCheckX < levelMap7.wid && checkY >= 0 && checkY < levelMap7.hei) {
@@ -489,31 +471,16 @@ class AmazonTactic extends en.mob.AmazonBase {
                                     while (i < 30) {
                                         i++;
                                         checkY--;
-                                        var levelMap9: LevelMap;
-                                        if (this._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = this._level.map;
-                                        }
+                                        var levelMap9: LevelMap = this.getLevelMap();
                                         var checkRoom: Room = levelMap9.getRoomAt(checkX, checkY);
                                         if(checkRoom==null||checkRoom.rType!="Boss"){pickSecureSpot();break;}else {
-                                            var levelMap10: LevelMap;
-                                            if (this._level == null) {
-                                                levelMap10 = null;
-                                            } else {
-                                                levelMap10 = this._level.map;
-                                            }
+                                            var levelMap10: LevelMap = this.getLevelMap();
                                             var flag7: Bool = checkX >= 0
                                                 && checkX < levelMap10.wid
                                                 && checkY >= 0
                                                 && checkY < levelMap10.hei ? levelMap10.collisions[checkX + checkY * levelMap10.wid] & 1 != 0 : true;
                                             if (flag7) {
-                                                var levelMap11: LevelMap;
-                                                if (this._level == null) {
-                                                    levelMap11 = null;
-                                                } else {
-                                                    levelMap11 = this._level.map;
-                                                }
+                                                var levelMap11: LevelMap = this.getLevelMap();
                                                 var flag8: Bool;
                                                 if (checkX >= 0 && checkX < levelMap11.wid && checkY >= 0 && checkY < levelMap11.hei) {
                                                     if (checkX >= 0 && checkX < levelMap11.wid && checkY >= 0 && checkY < levelMap11.hei) {
@@ -541,23 +508,13 @@ class AmazonTactic extends en.mob.AmazonBase {
                                                     while (j < 30) {
                                                         j++;
                                                         checkX--;
-                                                        var levelMap8: LevelMap;
-                                                        if (this._level == null) {
-                                                            levelMap8 = null;
-                                                        } else {
-                                                            levelMap8 = this._level.map;
-                                                        }
+                                                        var levelMap8: LevelMap = this.getLevelMap();
                                                         var flag9: Bool = checkX >= 0
                                                             && checkX < levelMap8.wid
                                                             && checkY >= 0
                                                             && checkY < levelMap8.hei ? levelMap8.collisions[checkX + checkY * levelMap8.wid] & 1 != 0 : true;
                                                         if (flag9) {
-                                                            var levelMap6: LevelMap;
-                                                            if (this._level == null) {
-                                                                levelMap6 = null;
-                                                            } else {
-                                                                levelMap6 = this._level.map;
-                                                            }
+                                                            var levelMap6: LevelMap = this.getLevelMap();
                                                             var flag10: Bool;
                                                             if (checkX >= 0 && checkX < levelMap6.wid && checkY >= 0 && checkY < levelMap6.hei) {
                                                                 if(levelMap6.hasCollEq(checkX,checkY,225,1)){
@@ -598,23 +555,13 @@ class AmazonTactic extends en.mob.AmazonBase {
                                                     while (j < 30) {
                                                         j++;
                                                         checkX++;
-                                                        var levelMap12: LevelMap;
-                                                        if (this._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = this._level.map;
-                                                        }
+                                                        var levelMap12: LevelMap = this.getLevelMap();
                                                         var flag11: Bool = checkX >= 0
                                                             && checkX < levelMap12.wid
                                                             && checkY >= 0
                                                             && checkY < levelMap12.hei ? levelMap12.collisions[checkX + checkY * levelMap12.wid] & 1 != 0 : true;
                                                         if(flag11){
-                                                            var levelMap13: LevelMap;
-                                                            if (this._level == null) {
-                                                                levelMap13 = null;
-                                                            } else {
-                                                                levelMap13 = this._level.map;
-                                                            }
+                                                            var levelMap13: LevelMap = this.getLevelMap();
                                                             var flag12: Bool;
                                                             if (checkX >= 0 && checkX < levelMap13.wid && checkY >= 0 && checkY < levelMap13.hei) {
                                                                 if(levelMap13.hasCollEq(checkX,checkY,225,1)){
@@ -648,12 +595,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                 if (foundCeiling) {
                                     ceilY = checkY;
                                 } else {
-                                    var levelMap14: LevelMap;
-                                    if (this._level == null) {
-                                        levelMap14 = null;
-                                    } else {
-                                        levelMap14 = this._level.map;
-                                    }
+                                    var levelMap14: LevelMap = this.getLevelMap();
                                     ceilY = levelMap14.getCeilY(checkX, checkY, true, null);
                                 }
                                 var minDistFromCeil: Int = 3;
@@ -661,12 +603,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                 this.teleportTo.cx = checkX;
                                 var n23: Int = Std.int(this._level.game.hero.get_headY() * 0.041666666666666664) - 1 - ceilY;
                                 this.teleportTo.cy=ceilY+(n23<minDistFromCeil?minDistFromCeil:maxDistFromCeil<n23?maxDistFromCeil:n23);
-                                var levelMap15: LevelMap;
-                                if (this._level == null) {
-                                    levelMap15 = null;
-                                } else {
-                                    levelMap15 = this._level.map;
-                                }
+                                var levelMap15: LevelMap = this.getLevelMap();
                                 var n24: Int = levelMap15.getGroundY(this.teleportTo.cx, this.teleportTo.cy) - this.teleportTo.cy;
                                 if (n24 <= 1) {
                                     var teleportTo4: tool.CPoint = this.teleportTo;
@@ -707,21 +644,12 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.cd.setF("teleport", this.cd.baseFps, false);
             var flag14: Bool;
             if(this._level!=null&&(this._level==null?null:this._level.map)!=null){
-                var levelMap16: LevelMap;
-                if (this._level == null) {
-                    levelMap16 = null;
-                } else {
-                    levelMap16 = this._level.map;
-                }
+                var levelMap16: LevelMap = this.getLevelMap();
                 var cx2 = this.cx;
                 var belowCy: Int = this.cy + 1;
                 if (!(levelMap16.hasColl(cx2,belowCy) && this.yr >= (this._level==null?null:this._level.map).getGroundYr(this.cx,this.cy,this.xr,this.yr) && this.dy==0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap17:LevelMap;                        if (this._level == null) {
-                            levelMap17 = null;
-                        } else {
-                            levelMap17 = this._level.map;
-                        }
+                        var levelMap17: LevelMap = this.getLevelMap();
                         var cx3 = this.cx;
                         var cy2 = this.cy;
                         flag14 = cx3 >= 0 && cx3 < levelMap17.wid && cy2 >= 0 && cy2 < levelMap17.hei && levelMap17.collisions[cx3 + cy2 * levelMap17.wid] & 512 != 0;
@@ -802,11 +730,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             var aTarget: Entity = this.aTarget;
             var dir5 = aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1);
-            var dir6: Int = (dir5 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir6) {
-                this.onDirChange(dir6);
-            }
-            @:bypassAccessor this.dir = dir6;
+            this.dir = dir5;
             if (this.cd.has("behindDoor")) {
                 this.spr.get_anim().play("weak", null, null).loop(null);
             } else {
@@ -859,10 +783,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             atk1.playChargeSfx(null, null);
             this.airShoot = false;
             this.spr.get_anim().play(inf4.chargeAnim, null, null).onEnd(this.holdBeforeShot);
-            var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().setSpeed(cast(inf4.chargeAnimSpd, Float));
             this.lookAt(this.aTarget);
             this.curTargetedShootX = this.get_shootStartX();
             this.curTargetedShootY = this.get_shootStartY();
@@ -958,11 +879,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var dx3: Float = this.curTargetedShootX - (this.cx + this.xr) * 24.0;
                 var tempDiff: Int = (dx3 > 0.0 ? 1 : (dx3 < 0.0 ? -1 : 0));
                 if (tempDiff != 0) {
-                    var dir: Int = (tempDiff >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir) {
-                        this.onDirChange(dir);
-                    }
-                    @:bypassAccessor this.dir = dir;
+                    this.dir = tempDiff;
                 }
             }
             if (atk >= 0.2) {
@@ -987,10 +904,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var dir2: Int;
             var hero: en.Hero = this._level.game.hero;
             this.spr.get_anim().play(inf4.execAnim, null, null);
-            var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
-            }
+            this.spr.get_anim().setSpeed(cast(inf4.execAnimSpd, Float));
             atk1.playReleaseSfx(null, null);
             this.startHolding = false;
             if (inf4.fxId != null) {
@@ -1064,7 +978,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 for(entity in this._level.listCurrentQuadElements){
                     if (entity.cx == pt.x && entity.cy == pt.y) {
                         if (Std.is(entity, en.Mob)) {
-                            a.onHit= function(b: Entity, entity: Entity): Void { var n3: Bool; if (entity._level != null) { var levelMap: LevelMap = (entity._level == null ? null : entity._level.map); if (levelMap != null) { var dir: LevelMap = (entity._level == null ? null : entity._level.map); var entityCx: Int = entity.cx; var belowEntityCy: Int = entity.cy + 1; var levelMap2: LevelMap; var cx: Int; var cy: Int; if(dir.hasColl(entityCx,belowEntityCy)&&entity.yr >= (entity._level==null?null:entity._level.map).getGroundYr(entity.cx,entity.cy,entity.xr,entity.yr) && entity.dy==0.0){n3=true;}else{if (!entity.ignoreSlopes && Math.abs(entity.dy) < 0.1) { if (entity._level == null) { levelMap2 = null; } else { levelMap2 = entity._level.map; } cx = entity.cx; cy = entity.cy; n3 = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0; } else { n3 = false; } } }else n3=false;}else n3=false;if (!n3) { var y2: Float = b.dir * (0.02 + Math.random() * 0.06999999999999999); var rand: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1); entity.bump(y2, rand, null); } else { var rand: Float = b.dir * (0.01 + Math.random() * 0.03); entity.bump(rand, 0.0, null); } };
+                            a.onHit= function(b: Entity, entity: Entity): Void { var n3: Bool; if (entity._level != null) { var levelMap: LevelMap = entity.getLevelMap(); if (levelMap != null) { var dir: LevelMap = entity.getLevelMap(); var entityCx: Int = entity.cx; var belowEntityCy: Int = entity.cy + 1; var levelMap2: LevelMap; var cx: Int; var cy: Int; if(dir.hasColl(entityCx,belowEntityCy)&&entity.yr >= (entity._level==null?null:entity._level.map).getGroundYr(entity.cx,entity.cy,entity.xr,entity.yr) && entity.dy==0.0){n3=true;}else{if (!entity.ignoreSlopes && Math.abs(entity.dy) < 0.1) { levelMap2 = entity.getLevelMap(); cx = entity.cx; cy = entity.cy; n3 = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0; } else { n3 = false; } } }else n3=false;}else n3=false;if (!n3) { var y2: Float = b.dir * (0.02 + Math.random() * 0.06999999999999999); var rand: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1); entity.bump(y2, rand, null); } else { var rand: Float = b.dir * (0.01 + Math.random() * 0.03); entity.bump(rand, 0.0, null); } };
                         }
                         tool.atk.AttackUtils.hit(a, entity);
                     }
@@ -1100,29 +1014,16 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.baseWeight = 0.0;
             this.lockAiS(1.5);
             this.spr.get_anim().play(inf2.chargeAnim, null, null);
-            var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().setSpeed(cast(inf2.chargeAnimSpd, Float));
             this.lookAt(this.aTarget);
             this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 100.0, null);
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             var targetGroundCy: Int = levelMap.getGroundY(this.cx, this.cy) + 1;
             for (i in 0...(Std.int(cast(inf2.props.distance, Float)) : Int) * 2 + 1) {
                 inf4 = inf2;
                 props = inf4.props;
                 var ox: Int = (Std.int(cast(props.distance, Float)) : Int) - i;
-                var levelMap3: LevelMap;
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                var levelMap3: LevelMap = this.getLevelMap();
                 var this8: en.mob.AmazonTactic = this;
                 cx2 = this8.cx;
                 cx = cx2 + ox;
@@ -1137,10 +1038,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var cdInst2: tool.Cooldown.ToolCdInst;
             var hero: en.Hero = this._level.game.hero;
             this.spr.get_anim().play(inf2.execAnim, null, null);
-            var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-            }
+            this.spr.get_anim().setSpeed(cast(inf2.execAnimSpd, Float));
             atk2.playReleaseSfx(null, null);
             this.teleJump.interrupt();
             this.cd.setF("stompAttack", (1.25) * this.cd.baseFps, false);
@@ -1180,10 +1078,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             var chargeAnimId: String = '${inf3.chargeAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
             this.spr.get_anim().play(chargeAnimId, null, null).onEnd(this.holdBeforeShot);
-            var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().setSpeed(cast(inf3.chargeAnimSpd, Float));
             var chargeFxId: String = (this.airShootIsDownAnim ? "fxServanteBAtkBLoad_down" : "fxServanteBAtkBLoad_side");
             var fx2: Fx = this._level.fx;
             var sbFx2: HSpriteBatch = this.sbFx;
@@ -1205,10 +1100,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         atk3.dynOnExecute = function(inf: Float): Void {
             var execAnimId: String = '${inf3.execAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
             this.spr.get_anim().play(execAnimId, null, null);
-            var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-            }
+            this.spr.get_anim().setSpeed(cast(inf3.execAnimSpd, Float));
             atk3.playReleaseSfx(null, null);
             this.startHolding = false;
             this.amazonAirShootArrowFx.kill();
@@ -1490,7 +1382,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var dist: Int = Std.int(cast(super.getOldSkillInfos("topDownShoot").props.distance, Float));
             for (d in 1...dist + 1) {
                 cx = this.cx + d * this.dir;
-                if (((this._level == null ? null : this._level.map).hasColl(cx, this.cy + 1) ? (this._level == null ? null : this._level.map).hasColl(cx, this.cy) : true)) {
+                if ((this.getLevelMap().hasColl(cx, this.cy + 1) ? this.getLevelMap().hasColl(cx, this.cy) : true)) {
                     break;
                 }
                 oldSkill = super.getOldSkill("topDownShoot");
@@ -1501,7 +1393,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             for (d in 1...dist + 1) {
                 cx = this.cx - d * this.dir;
-                if (((this._level == null ? null : this._level.map).hasColl(cx, this.cy + 1) ? (this._level == null ? null : this._level.map).hasColl(cx, this.cy) : true)) {
+                if ((this.getLevelMap().hasColl(cx, this.cy + 1) ? this.getLevelMap().hasColl(cx, this.cy) : true)) {
                     break;
                 }
                 oldSkill2 = super.getOldSkill("topDownShoot");
@@ -1511,10 +1403,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 Std.downcast(oldSkill2, tool.skill.OldMobSkill).delayer.addS(null, this.shockWaveHit.bind((cx + 0.5) * 24.0, (this._level.map.getGroundY(cx, this.cy) + 1) * 24), d * 0.05);
             }
             this.spr.get_anim().play("atkCLand", null, null).stopOnLastFrame();
-            var anim2: AnimManager = this.spr.get_anim();
-            if (!anim2.destroyed && anim2.stack.length > 0) {
-                anim2.stack[anim2.stack.length - 1].speed = 0.5;
-            }
+            this.spr.get_anim().setSpeed(0.5);
             super.lockAiS(0.5);
             this.hasGravity = true;
             this.gravity = Const.value0("Gravity");
@@ -1648,12 +1537,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var noColl: Bool;
         if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
             noColl = !(levelMap.hasColl(eCx, eCy));
@@ -1666,12 +1550,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var entity: Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 var eCx2: Int = e.cx;
                 var eCy2: Int = e.cy;
                 hasColl = levelMap2.hasColl(eCx2, eCy2);
@@ -1693,21 +1572,12 @@ class AmazonTactic extends en.mob.AmazonBase {
             var n7: Int = centerCy;
             var n8: Int = eCx;
             var n9: Int = eCenterCy;
-            var levelMap3: LevelMap;
-            if ((this : Entity)._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = (this : Entity)._level.map;
-            }
+            var levelMap3: LevelMap = (this : Entity).getLevelMap();
             var levelMap4: LevelMap;
             var flag3: Bool;
             if (!(cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) || levelMap3.hasColl(cx, centerCy) && levelMap3.collisions[cx + centerCy * levelMap3.wid] & 4 == 0) {
                 if (flag2) {
-                    if ((this : Entity)._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = (this : Entity)._level.map;
-                    }
+                    levelMap4 = (this : Entity).getLevelMap();
                     if (cx >= 0 && cx < levelMap4.wid && centerCy >= 0 && centerCy < levelMap4.hei) {
                         if (levelMap4.collisions[cx + centerCy * levelMap4.wid] & 8 != 0) {
                             if (levelMap4.hasColl(cx, centerCy + 1)) {
@@ -1730,12 +1600,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             var flag4: Bool;
             if (!flag3) {
-                var levelMap5: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = (this : Entity)._level.map;
-                }
+                var levelMap5: LevelMap = (this : Entity).getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = cx + centerCy * levelMap5.wid;
                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -1749,21 +1614,12 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             var flag5: Bool;
             if (flag4) {
-                var levelMap6: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = (this : Entity)._level.map;
-                }
+                var levelMap6: LevelMap = (this : Entity).getLevelMap();
                 var levelMap7: LevelMap;
                 var flag6: Bool;
                 if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                     if (flag2) {
-                        if ((this : Entity)._level == null) {
-                            levelMap7 = null;
-                        } else {
-                            levelMap7 = (this : Entity)._level.map;
-                        }
+                        levelMap7 = (this : Entity).getLevelMap();
                         if (eCx >= 0 && eCx < levelMap7.wid && eCenterCy >= 0 && eCenterCy < levelMap7.hei) {
                             if (levelMap7.collisions[eCx + eCenterCy * levelMap7.wid] & 8 != 0) {
                                 if (levelMap7.hasColl(eCx, eCenterCy + 1)) {
@@ -1786,12 +1642,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 var flag7: Bool;
                 if (!flag6) {
-                    var levelMap8: LevelMap;
-                    if ((this : Entity)._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = (this : Entity)._level.map;
-                    }
+                    var levelMap8: LevelMap = (this : Entity).getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
@@ -1840,21 +1691,12 @@ class AmazonTactic extends en.mob.AmazonBase {
             if (flag8) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap9: LevelMap;
-                    if (entity._level == null) {
-                        levelMap9 = null;
-                    } else {
-                        levelMap9 = entity._level.map;
-                    }
+                    var levelMap9: LevelMap = entity.getLevelMap();
                     var levelMap10: LevelMap;
                     var flag9: Bool;
                     if (!(n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) || (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei ? levelMap9.collisions[n25 + i * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[n25 + i * levelMap9.wid] & 4 == 0) {
                         if (flag2) {
-                            if (entity._level == null) {
-                                levelMap10 = null;
-                            } else {
-                                levelMap10 = entity._level.map;
-                            }
+                            levelMap10 = entity.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap10.wid && i >= 0 && i < levelMap10.hei) {
                                 if (levelMap10.collisions[n25 + i * levelMap10.wid] & 8 != 0) {
                                     if (levelMap10.hasColl(n25, i + 1)) {
@@ -1877,12 +1719,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     }
                     var flag10: Bool;
                     if (!flag9) {
-                        var levelMap11: LevelMap;
-                        if (entity._level == null) {
-                            levelMap11 = null;
-                        } else {
-                            levelMap11 = entity._level.map;
-                        }
+                        var levelMap11: LevelMap = entity.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap11.wid;
@@ -1909,21 +1746,12 @@ class AmazonTactic extends en.mob.AmazonBase {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap12: LevelMap;
-                    if (entity._level == null) {
-                        levelMap12 = null;
-                    } else {
-                        levelMap12 = entity._level.map;
-                    }
+                    var levelMap12: LevelMap = entity.getLevelMap();
                     var levelMap13: LevelMap;
                     var flag11: Bool;
                     if (!(i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) || (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei ? levelMap12.collisions[i2 + n25 * levelMap12.wid] & 1 != 0 : true) && levelMap12.collisions[i2 + n25 * levelMap12.wid] & 4 == 0) {
                         if (flag2) {
-                            if (entity._level == null) {
-                                levelMap13 = null;
-                            } else {
-                                levelMap13 = entity._level.map;
-                            }
+                            levelMap13 = entity.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap13.wid && n25 >= 0 && n25 < levelMap13.hei) {
                                 if (levelMap13.collisions[i2 + n25 * levelMap13.wid] & 8 != 0) {
                                     if (levelMap13.hasColl(i2, n25 + 1)) {
@@ -1946,12 +1774,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     }
                     var flag12: Bool;
                     if (!flag11) {
-                        var levelMap14: LevelMap;
-                        if (entity._level == null) {
-                            levelMap14 = null;
-                        } else {
-                            levelMap14 = entity._level.map;
-                        }
+                        var levelMap14: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap14.wid;
@@ -2083,11 +1906,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (!this.get_avoidLookTowardHero()) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
         }
         this.updateShootFxLocations();
     }
@@ -2150,24 +1969,24 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (gameHero._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                    var levelMap: LevelMap = gameHero.getLevelMap();
                     roomAt = levelMap.getRoomAt(gameHero.cx, gameHero.cy);
                 }
                 var x: Int;
                 x = roomAt.x + targetSpotMarker.cx;
                 var gameHero2: en.Hero = this._level.game.hero;
-                this.currentSpot = new tool.CPoint(x, (gameHero2._level == null ? null : (gameHero2._level == null ? null : gameHero2._level.map).getRoomAt(gameHero2.cx, gameHero2.cy)).y + targetSpotMarker.cy);
+                this.currentSpot = new tool.CPoint(x, gameHero2.getRoom().y + targetSpotMarker.cy);
                 var gameHero3: en.Hero = this._level.game.hero;
                 var roomAt2: Room;
                 if (gameHero3._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
+                    var levelMap2: LevelMap = gameHero3.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(gameHero3.cx, gameHero3.cy);
                 }
                 var n2: Int = roomAt2.x + targetSpotMarker.cx;
                 var gameHero4: en.Hero = this._level.game.hero;
-                return { x: n2, y: (gameHero4._level == null ? null : (gameHero4._level == null ? null : gameHero4._level.map).getRoomAt(gameHero4.cx, gameHero4.cy)).y + targetSpotMarker.cy };
+                return { x: n2, y: gameHero4.getRoom().y + targetSpotMarker.cy };
             }
         }
         var minPreferredDistance: Int = 6;
@@ -2315,7 +2134,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var hero: en.Hero;
@@ -2325,16 +2144,12 @@ class AmazonTactic extends en.mob.AmazonBase {
         var roomAt3: Room;
         var levelMap3: LevelMap;
         var hasMarker: Bool;
-        if (roomAt == null || !(this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).hasMarker("Pulley", null)) {
+        if (roomAt == null || !this.getRoom().hasMarker("Pulley", null)) {
                 hero = this._level.game.hero;
                 if (hero._level == null) {
                     roomAt2 = null;
                 } else {
-                    if (hero._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = hero._level.map;
-                    }
+                    levelMap2 = hero.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
                 }
                 if (roomAt2 != null) {
@@ -2342,11 +2157,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     if (hero2._level == null) {
                         roomAt3 = null;
                     } else {
-                        if (hero2._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = hero2._level.map;
-                        }
+                        levelMap3 = hero2.getLevelMap();
                         roomAt3 = levelMap3.getRoomAt(hero2.cx, hero2.cy);
                     }
                     hasMarker = roomAt3.hasMarker("Pulley", null);
@@ -2438,7 +2249,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (this._level == null) {
             roomAt4 = null;
         } else {
-            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap4: LevelMap = this.getLevelMap();
             roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
         }
         var hero3: en.Hero;
@@ -2448,16 +2259,12 @@ class AmazonTactic extends en.mob.AmazonBase {
         var roomAt6: Room;
         var levelMap6: LevelMap;
         var hasMarker2: Bool;
-        if (roomAt4 == null || !(this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).hasMarker("Barrel", null)) {
+        if (roomAt4 == null || !this.getRoom().hasMarker("Barrel", null)) {
                 hero3 = this._level.game.hero;
                 if (hero3._level == null) {
                     roomAt5 = null;
                 } else {
-                    if (hero3._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = hero3._level.map;
-                    }
+                    levelMap5 = hero3.getLevelMap();
                     roomAt5 = levelMap5.getRoomAt(hero3.cx, hero3.cy);
                 }
                 if (roomAt5 != null) {
@@ -2465,11 +2272,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     if (hero4._level == null) {
                         roomAt6 = null;
                     } else {
-                        if (hero4._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = hero4._level.map;
-                        }
+                        levelMap6 = hero4.getLevelMap();
                         roomAt6 = levelMap6.getRoomAt(hero4.cx, hero4.cy);
                     }
                     hasMarker2 = roomAt6.hasMarker("Barrel", null);
@@ -2620,9 +2423,9 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var bossFightForcedTelejump: Bool = this.acrossBossRoomAirShootForced || this.bossRoomJumpAway;
         var flag2: Bool;
-        if (super.inBossRoom() && !this.manager.noChase && !super.hasSkillCharging() && Math.abs((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) - this.cy) > 1.0) {
+        if (super.inBossRoom() && !this.manager.noChase && !super.hasSkillCharging() && Math.abs(this.getLevelMap().getGroundY(this.cx, this.cy) - this.cy) > 1.0) {
                 if (!this.cd.has("justTpInsideBossRoom")) {
-                    var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     flag2 = !flag3;
                 } else {
                     flag2 = true;
@@ -2711,7 +2514,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var flag6: Bool;
         if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType != "Boss" || bossFightForcedTelejump) {
-            flag6 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag6 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag6 = false;
         }
@@ -2730,7 +2533,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var flag8: Bool;
         if (aloneInBossRoom) {
-            flag8 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag8 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag8 = false;
         }
@@ -2742,7 +2545,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             Std.downcast(oldSkill3, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
         }
-        var flag9: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag9: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag9 && this.aTarget != null && !this.manager.noChase && !super.moveBlocked() && this.isOnScreen && super.canBeDetected() && !super.hasSkillCharging() && !this.cd.has("tpAway") && !this.cd.has("tpAwayFromHero") && !this.cd.has("justTpInsideBossRoom") && !bossFightForcedTelejump) {
             this.curTarget = this.getShootingTarget();
             if (this.curTarget != null) {
@@ -2764,33 +2567,19 @@ class AmazonTactic extends en.mob.AmazonBase {
         var flag: Bool;
         if (this.life > 0 && super.inBossRoom() && !this.bossRoomJumpAway && !this.acrossBossRoomAirShootForced && !this.acrossBossRoomAirShootPlayed) {
             if (this._level != null) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -2884,7 +2673,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (gameHero._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                    var levelMap: LevelMap = gameHero.getLevelMap();
                     roomAt = levelMap.getRoomAt(gameHero.cx, gameHero.cy);
                 }
                 var markerBehindDoor: Marker = roomAt.getMarker("CustomSpot", "behindDoor");
@@ -2896,7 +2685,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (this._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cx = markerBehindDoorCx + roomAt2.x;
@@ -2905,7 +2694,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (this._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cy = markerBehindDoorCy + roomAt3.y;
@@ -2935,8 +2724,9 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
         }
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null); }, 0, null);
+        gc.cm.create({
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null);
+        });
         if (this.inSecondBossFight) {
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
@@ -3016,8 +2806,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
             gc.cm.__add(function() {
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
             gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
             gc.cm.__add(function(): Void { this.unlockAi(); }, 0, null);

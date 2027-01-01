@@ -142,23 +142,19 @@ class Buer extends en.Mob {
         this.touchedByFire = ([] : Array<Entity>);
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -221,33 +217,19 @@ class Buer extends en.Mob {
             this._level.fx.frontShield(this, this.radius, 10522555);
             var flag: Bool;
             if (this._level != null) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -324,23 +306,19 @@ class Buer extends en.Mob {
         var inf: Data.Mob_skill = (sRush ? super.getOldSkillInfos("superRush") : super.getOldSkillInfos("rush"));
         var flag2: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag2 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -505,11 +483,7 @@ class Buer extends en.Mob {
         super.setAffectS(63, 2.0);
         if (turnBack) {
             var self = this;
-            var dir: Int = (self.dir * -1 >= 0 ? 1 : -1);
-            if (self.onDirChange != null && self.dir != dir) {
-                self.onDirChange(dir);
-            }
-            @:bypassAccessor self.dir = dir;
+            self.dir = self.dir * -1;
         }
         this.trailPointId = 0;
     }
@@ -526,11 +500,7 @@ class Buer extends en.Mob {
         super.setAffectS(63, 3.0);
         if (turnBack) {
             var self = this;
-            var dir: Int = (self.dir * -1 >= 0 ? 1 : -1);
-            if (self.onDirChange != null && self.dir != dir) {
-                self.onDirChange(dir);
-            }
-            @:bypassAccessor self.dir = dir;
+            self.dir = self.dir * -1;
         }
         if (this.affects[96].length > 0) {
             super.removeAffects(super.getAffect(96, null));
@@ -551,7 +521,7 @@ class Buer extends en.Mob {
                 break;
             }
             while (curCy < endCy) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap.platformGrid[curCx + curCy * levelMap.wid] != null) {
                     return { x: curCx, y: curCy };
                 }

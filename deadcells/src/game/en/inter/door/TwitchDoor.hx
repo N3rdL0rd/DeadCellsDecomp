@@ -22,7 +22,7 @@ class TwitchDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this._closed) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 14300965, "minimapMagicGate", null, null, null, null, null);
             }
@@ -36,18 +36,7 @@ class TwitchDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var text: String = Lang.t._("Cette porte s'ouvrira à la fin des votes en cours.");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                var byCd: tool.Cooldown = by.cd;
-                var byCd2: tool.Cooldown = by.cd;
-                var frames: Float = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("Cette porte s'ouvrira à la fin des votes en cours."));
     }
 
     public override function onFocus(): Void {

@@ -49,7 +49,7 @@ class EntranceTeleporter extends en.Interactive {
         if (this._level == null) {
             tr = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             tr = levelMap.getRoomAt(this.cx, this.cy);
         }
         while (tr != null) {
@@ -92,18 +92,7 @@ class EntranceTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var text: String = Lang.t._("Ca ne semble pas fonctionner.");
-        if (h.life > 0 && !h.destroyed) {
-            h.say(text, null, null, null);
-            if (h.lastSay != null) {
-                var hCd: tool.Cooldown = h.cd;
-                var hCd2: tool.Cooldown = h.cd;
-                var frames: Float = h.cd.getF("keepSaying");
-                hCd.setF("keepSaying", frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
-                h.lastSay.hideBg();
-                h.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        h.sayAside(Lang.t._("Ca ne semble pas fonctionner."));
     }
 
     public override function getEntityCLIDS(): Array<Int> {

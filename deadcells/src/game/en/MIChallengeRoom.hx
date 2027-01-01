@@ -29,9 +29,9 @@ class MIChallengeRoom extends Entity {
     }
 
     public function getRespawnSpot(): Void {
-        for (m in (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).markers) {
+        for (m in this.getRoom().markers) {
             if (m.kind == "SubTeleportTarget" && m.customId == "MI_BankChallenge") {
-                this.respawnSpot = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy);
+                this.respawnSpot = new tool.CPoint(this.getRoom().x + m.cx, this.getRoom().y + m.cy);
             }
         }
     }
@@ -56,7 +56,7 @@ class MIChallengeRoom extends Entity {
         }
         var tc: en.inter.TreasureChest = treasureChests[0];
         if (tc != null) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (!user.itemMeta.hasRevealedItem("Banker")) {
                 tc.addBlueprint("Banker");
             }
@@ -106,7 +106,7 @@ class MIChallengeRoom extends Entity {
             if (door._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (door._level == null ? null : door._level.map);
+                var levelMap: LevelMap = door.getLevelMap();
                 roomAt = levelMap.getRoomAt(door.cx, door.cy);
             }
             var hero: en.Hero;
@@ -115,7 +115,7 @@ class MIChallengeRoom extends Entity {
             if (hero._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap2: LevelMap = hero.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
             }
             if (roomAt == roomAt2) {
@@ -135,7 +135,7 @@ class MIChallengeRoom extends Entity {
             if (door._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (door._level == null ? null : door._level.map);
+                var levelMap: LevelMap = door.getLevelMap();
                 roomAt = levelMap.getRoomAt(door.cx, door.cy);
             }
             var hero: en.Hero;
@@ -144,7 +144,7 @@ class MIChallengeRoom extends Entity {
             if (hero._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap2: LevelMap = hero.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
             }
             if (roomAt == roomAt2) {

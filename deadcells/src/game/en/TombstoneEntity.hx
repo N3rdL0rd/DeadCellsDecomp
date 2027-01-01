@@ -35,11 +35,7 @@ class TombstoneEntity extends Entity {
         this.parent = owner;
         super.set_team(this._level.teamMob);
         this.modelNum = modelNum;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.wave = wave;
         this.targetMobs = targetMobs;
         this.dmgRatio = dmgRatio;
@@ -74,33 +70,19 @@ class TombstoneEntity extends Entity {
         var flag: Bool;
         if (this.targetMobs != null && (this.cd.has("hover") || this.cd.has("glasDamage"))) {
             if (this._level != null) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -156,13 +138,13 @@ class TombstoneEntity extends Entity {
         groundSprite2.y = 0.0;
         var groundSprite3: HSprite = this.groundSprite;
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap2: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap2: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -182,13 +164,13 @@ class TombstoneEntity extends Entity {
             super.colorize(4456635, 0.5);
         }
         var flag2: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -492,13 +474,13 @@ class TombstoneEntity extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var belowCy: Int = this.cy + 1;
-            if (!((cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei ? levelMap.collisions[cx2 + belowCy * levelMap.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!((cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei ? levelMap.collisions[cx2 + belowCy * levelMap.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;

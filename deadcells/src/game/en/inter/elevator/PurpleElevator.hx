@@ -76,7 +76,7 @@ class PurpleElevator extends SimpleElevator {
     public override function onArrival(aDir: Int): Void {
         var flag: Bool;
         if (aDir == 1) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var story: tool.StoryManager = user.story;
             var counter: Null<Int> = (story.counters.exists("purpleElevatorFirstStop") ? story.counters.get("purpleElevatorFirstStop") : 0);
             flag = counter != 1;
@@ -84,7 +84,7 @@ class PurpleElevator extends SimpleElevator {
             flag = false;
         }
         if (flag) {
-            var user2: User = (this._level == null ? null : this._level.game.user);
+            var user2: User = this.getUser();
             user2.story.counters.set("purpleElevatorFirstStop", 1);
             if (super.isSnapping(this._level.game.hero)) {
                 new BrokenElevator(this);

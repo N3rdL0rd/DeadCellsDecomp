@@ -40,9 +40,9 @@ class Ninja extends en.Mob {
         var n2: Int;
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                flag = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this.getLevelMap() != null) {
+                flag = this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -69,9 +69,9 @@ class Ninja extends en.Mob {
         var n2: Int;
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                flag = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this.getLevelMap() != null) {
+                flag = this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -207,7 +207,7 @@ class Ninja extends en.Mob {
         var aTargetCx: Int = this.aTarget.cx;
         var dir: Int = (arg0ATarget == null ? this.dir : ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var tcx: Int = aTargetCx + dir * 3;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var arg0Cy: Int = this.cy;
         if (!(levelMap.hasColl(tcx, arg0Cy))) {
             this.spr.get_anim().stopWithStateAnims();
@@ -257,11 +257,7 @@ class Ninja extends en.Mob {
                     dir3 = this.dir;
                 }
             }
-            var dir4: Int = (dir3 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir4) {
-                this.onDirChange(dir4);
-            }
-            @:bypassAccessor this.dir = dir4;
+            this.dir = dir3;
             this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             s.playReleaseSfx(null, null);
@@ -375,8 +371,8 @@ class Ninja extends en.Mob {
 
     public override function behaviourAi(): Void {
         var flag: Bool = this._level != null
-            && (this._level == null ? null : this._level.map) != null
-            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && this.getLevelMap() != null
+            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag || super.get_pf() == null) {
             return;
         }

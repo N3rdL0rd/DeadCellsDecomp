@@ -399,10 +399,7 @@ class S_LilStaphy extends en.pet.PetMob {
         this.superbite1.useMobSkillInfos(inf, 1.0);
         this.superbite1.dynOnChargeStart = function(): Void { this.superbite1.playChargeSfx(null, null); };
         this.superbite1.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             this.superbite1.playReleaseSfx(null, null);
             return;
         };
@@ -972,10 +969,7 @@ class S_LilStaphy extends en.pet.PetMob {
         this.superbite2.useMobSkillInfos(inf1, 1.0);
         this.superbite2.dynOnChargeStart = function(): Void { this.superbite2.playChargeSfx(null, null); };
         this.superbite2.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
             this.superbite2.playReleaseSfx(null, null);
             return;
         };
@@ -1549,10 +1543,7 @@ class S_LilStaphy extends en.pet.PetMob {
         };
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
         atk.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
             atk.playReleaseSfx(null, null);
             return;
         };
@@ -1646,10 +1637,7 @@ class S_LilStaphy extends en.pet.PetMob {
         };
         atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
         atk2.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
             atk2.playReleaseSfx(null, null);
             return;
         };
@@ -2291,13 +2279,13 @@ class S_LilStaphy extends en.pet.PetMob {
         var flag: Bool;
         if (!(Math.abs(this.dx + this.bdx) > 0.0)) {
             var flag2: Bool;
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var groundMap: LevelMap = this.getLevelMap();
                 var groundX: Int = this.cx;
                 var groundY: Int = this.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeMap: LevelMap = this.getLevelMap();
                         var slopeX: Int = this.cx;
                         var slopeY: Int = this.cy;
                         flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -2462,34 +2450,12 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public override function noPetReaction(): Void {
         var parent: en.Hero = (cast this.parent : en.Hero);
-        var text: String = Lang.t._("U30_STAFFY_NOPAT");
-        if (parent.life > 0 && !parent.destroyed) {
-            parent.say(text, null, null, null);
-            if (parent.lastSay != null) {
-                var cd2: tool.Cooldown = parent.cd;
-                var cd3: tool.Cooldown = parent.cd;
-                var frames: Float = parent.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
-                parent.lastSay.hideBg();
-                parent.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        parent.sayAside(Lang.t._("U30_STAFFY_NOPAT"));
     }
 
     public override function petReaction(): Void {
         var parent: en.Hero = (cast this.parent : en.Hero);
-        var text: String = Lang.t._("U30_STAFFY_PAT");
-        if (parent.life > 0 && !parent.destroyed) {
-            parent.say(text, null, null, null);
-            if (parent.lastSay != null) {
-                var cd2: tool.Cooldown = parent.cd;
-                var cd3: tool.Cooldown = parent.cd;
-                var frames: Float = parent.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
-                parent.lastSay.hideBg();
-                parent.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        parent.sayAside(Lang.t._("U30_STAFFY_PAT"));
     }
 
     public override function getEntityCLIDS(): Array<Int> {

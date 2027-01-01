@@ -81,7 +81,7 @@ class FloatingPlatform extends en.Interactive {
     public function initCol(): Void {
         var chei: Int = this.chei;
         for (dy in 0...chei) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var idx: Int = this.get_leftX() - 1 + (this.get_floorY() + dy) * levelMap.wid;
             var flag: Bool;
             if (idx >= levelMap.fastSpots.length) {
@@ -92,10 +92,10 @@ class FloatingPlatform extends en.Interactive {
                 flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (!flag) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 levelMap2.addSpot(15, this.get_leftX() - 1, this.get_floorY() + dy);
             }
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             var idx2: Int = this.get_rightX() + (this.get_floorY() + dy) * levelMap3.wid;
             var flag2: Bool;
             if (idx2 >= levelMap3.fastSpots.length) {
@@ -106,10 +106,10 @@ class FloatingPlatform extends en.Interactive {
                 flag2 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
             }
             if (!flag2) {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 levelMap4.addSpot(14, this.get_rightX(), this.get_floorY() + dy);
             }
-            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap5: LevelMap = this.getLevelMap();
             var idx3: Int = this.get_leftX() - 1 + (this.get_floorY() + dy) * levelMap5.wid;
             var flag3: Bool;
             if (idx3 >= levelMap5.fastSpots.length) {
@@ -120,10 +120,10 @@ class FloatingPlatform extends en.Interactive {
                 flag3 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
             }
             if (!flag3) {
-                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap6: LevelMap = this.getLevelMap();
                 levelMap6.addSpot(20, this.get_leftX() - 1, this.get_floorY() + dy);
             }
-            var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap7: LevelMap = this.getLevelMap();
             var idx4: Int = this.get_rightX() + (this.get_floorY() + dy) * levelMap7.wid;
             var flag4: Bool;
             if (idx4 >= levelMap7.fastSpots.length) {
@@ -134,25 +134,25 @@ class FloatingPlatform extends en.Interactive {
                 flag4 = fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0;
             }
             if (!flag4) {
-                var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap8: LevelMap = this.getLevelMap();
                 levelMap8.addSpot(19, this.get_rightX(), this.get_floorY() + dy);
             }
             var cwid: Int;
             cwid = this.cwid;
             for (dx in 0...cwid) {
                 var cdat: Int = this.targetCol;
-                var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap9: LevelMap = this.getLevelMap();
                 var n5: Int = this.get_leftX() + dx;
                 var n6: Int = this.get_floorY() + dy;
                 levelMap9.collisions[n5 + n6 * levelMap9.wid] = cdat;
                 if (dy == 0) {
-                    var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
-                    var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap10: LevelMap = this.getLevelMap();
+                    var levelMap11: LevelMap = this.getLevelMap();
                     levelMap11.groundYr[this.get_leftX() + dx + (this.get_floorY() - 1) * levelMap10.wid] = this.yr;
                 }
             }
         }
-        var levelMap12: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap12: LevelMap = this.getLevelMap();
         var idx: Int = this.get_leftX() - 1 + (this.get_floorY() + this.chei) * levelMap12.wid;
         var flag5: Bool;
         if (idx >= levelMap12.fastSpots.length) {
@@ -163,10 +163,10 @@ class FloatingPlatform extends en.Interactive {
             flag5 = fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0;
         }
         if (!flag5) {
-            var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap13: LevelMap = this.getLevelMap();
             levelMap13.addSpot(15, this.get_leftX() - 1, this.get_floorY() + this.chei);
         }
-        var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap14: LevelMap = this.getLevelMap();
         var idx2: Int = this.get_rightX() + (this.get_floorY() + this.chei) * levelMap14.wid;
         var flag6: Bool;
         if (idx2 >= levelMap14.fastSpots.length) {
@@ -177,10 +177,10 @@ class FloatingPlatform extends en.Interactive {
             flag6 = fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0;
         }
         if (!flag6) {
-            var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap15: LevelMap = this.getLevelMap();
             levelMap15.addSpot(14, this.get_rightX(), this.get_floorY() + this.chei);
         }
-        var levelMap16: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap16: LevelMap = this.getLevelMap();
         var idx3: Int = this.get_leftX() - 1 + (this.get_floorY() + this.chei) * levelMap16.wid;
         var flag7: Bool;
         if (idx3 >= levelMap16.fastSpots.length) {
@@ -191,10 +191,10 @@ class FloatingPlatform extends en.Interactive {
             flag7 = fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0;
         }
         if (!flag7) {
-            var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap17: LevelMap = this.getLevelMap();
             levelMap17.addSpot(20, this.get_leftX() - 1, this.get_floorY() + this.chei);
         }
-        var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap18: LevelMap = this.getLevelMap();
         var idx4: Int = this.get_rightX() + (this.get_floorY() + this.chei) * levelMap18.wid;
         var flag8: Bool;
         if (idx4 >= levelMap18.fastSpots.length) {
@@ -205,7 +205,7 @@ class FloatingPlatform extends en.Interactive {
             flag8 = fastSpot8 != null && (spotK8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK8 != 0;
         }
         if (!flag8) {
-            var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap19: LevelMap = this.getLevelMap();
             levelMap19.addSpot(19, this.get_rightX(), this.get_floorY() + this.chei);
         }
     }
@@ -224,11 +224,7 @@ class FloatingPlatform extends en.Interactive {
             for (dx in -1...nextCwid) {
                 var flag2: Bool;
                 if (value) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     idx = this.get_leftX() + dx + (this.lastCy + dy) * levelMap.wid;
                     var flag: Bool;
                     if (idx >= levelMap.fastSpots.length) {
@@ -243,18 +239,10 @@ class FloatingPlatform extends en.Interactive {
                     flag2 = false;
                 }
                 if (flag2) {
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     levelMap2.addSpot(23, this.get_leftX() + dx, this.lastCy + dy);
                 } else {
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     levelMap3.removeSpot(23, this.get_leftX() + dx, this.lastCy + dy);
                 }
             }
@@ -263,13 +251,13 @@ class FloatingPlatform extends en.Interactive {
 
     public function clearCol(): Void {
         for (dy in 0...(this.chei + 2)) {
-            (this._level == null ? null : this._level.map).removeSpot(15, this.get_leftX() - 1, this.lastCy + dy);
-            (this._level == null ? null : this._level.map).removeSpot(14, this.get_rightX(), this.lastCy + dy);
-            (this._level == null ? null : this._level.map).removeSpot(20, this.get_leftX() - 1, this.lastCy + dy);
-            (this._level == null ? null : this._level.map).removeSpot(19, this.get_rightX(), this.lastCy + dy);
+            this.getLevelMap().removeSpot(15, this.get_leftX() - 1, this.lastCy + dy);
+            this.getLevelMap().removeSpot(14, this.get_rightX(), this.lastCy + dy);
+            this.getLevelMap().removeSpot(20, this.get_leftX() - 1, this.lastCy + dy);
+            this.getLevelMap().removeSpot(19, this.get_rightX(), this.lastCy + dy);
             for (dx in 0...this.cwid) {
                 var cxCol: Int = this.get_leftX() + dx;
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var c: Int = levelMap.collisions[cxCol + (this.lastCy + dy + 1) * levelMap.wid];
                 if (c & 1 != 0) {
                     c = c & -3;
@@ -278,19 +266,19 @@ class FloatingPlatform extends en.Interactive {
                     c = (flag ? c | 256 : c & -257);
                     c = (flag ? c | 32 : c & -33);
                 }
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 levelMap2.collisions[cxCol + (this.lastCy + dy) * levelMap2.wid] = c;
                 if (dy == 0) {
-                    var groundYr: Array<Float> = cast (this._level == null ? null : this._level.map).groundYr;
+                    var groundYr: Array<Float> = cast this.getLevelMap().groundYr;
                     var aboveLastCy: Int = this.lastCy - 1;
-                    groundYr[cxCol + aboveLastCy * (this._level == null ? null : this._level.map).wid] = 1.0;
+                    groundYr[cxCol + aboveLastCy * this.getLevelMap().wid] = 1.0;
                 }
             }
         }
-        (this._level == null ? null : this._level.map).removeSpot(15, this.get_leftX() - 1, this.lastCy - 1);
-        (this._level == null ? null : this._level.map).removeSpot(14, this.get_rightX(), this.lastCy - 1);
-        (this._level == null ? null : this._level.map).removeSpot(20, this.get_leftX() - 1, this.lastCy - 1);
-        (this._level == null ? null : this._level.map).removeSpot(19, this.get_rightX(), this.lastCy - 1);
+        this.getLevelMap().removeSpot(15, this.get_leftX() - 1, this.lastCy - 1);
+        this.getLevelMap().removeSpot(14, this.get_rightX(), this.lastCy - 1);
+        this.getLevelMap().removeSpot(20, this.get_leftX() - 1, this.lastCy - 1);
+        this.getLevelMap().removeSpot(19, this.get_rightX(), this.lastCy - 1);
     }
 
     public function resetLastCy(): Void {

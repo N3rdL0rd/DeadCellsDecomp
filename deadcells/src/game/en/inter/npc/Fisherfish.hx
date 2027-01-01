@@ -87,15 +87,15 @@ class Fisherfish extends en.inter.Npc {
             gc.heroWalkUntilEntity(hero, fisher, cast 120, (null : Null<Float>), null);
             end("walk");
         });
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var npcProgress: Int = cast(user.story.getNpcProgress(fisher.npcId), Int);
         if (npcProgress < 2) {
             gc.cm.__add(() -> {
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         user2.story.setNpcProgress(fisher.npcId, 2);
         return;
     }, 0, null);
-            var user3: User = (this._level == null ? null : this._level.game.user);
+            var user3: User = this.getUser();
             if (user3.userStats.getReachedBiomeCount("BoatDock") <= 0) {
                 gc.cm.__add(() -> gc.heroWalkUntil(hero, (fisher.cx - 6 * fisher.dir) * 24, hero.dirTo(fisher), (null : Null<Float>), null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
@@ -173,11 +173,7 @@ class Fisherfish extends en.inter.Npc {
             var heroCellX: Float = hero.cx + hero.xr;
             dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
         }
-        var dir2: Int = (-dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir2) {
-            hero.onDirChange(dir2);
-        }
-        @:bypassAccessor hero.dir = dir2;
+        hero.dir = -dir;
         return;
     }, 0, null);
             gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null), 0, null);
@@ -195,11 +191,7 @@ class Fisherfish extends en.inter.Npc {
             var heroCellX: Float = hero.cx + hero.xr;
             dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
         }
-        var dir3: Int = (dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir3) {
-            hero.onDirChange(dir3);
-        }
-        @:bypassAccessor hero.dir = dir3;
+        hero.dir = dir;
         return;
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");

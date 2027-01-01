@@ -56,20 +56,20 @@ class Archer extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap = (this._level == null ? null : this._level.map);
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                levelMap2 = (this._level == null ? null : this._level.map);
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    levelMap3 = (this._level == null ? null : this._level.map);
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap4 = (this._level == null ? null : this._level.map);
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -77,7 +77,7 @@ class Archer extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap4 = (this._level == null ? null : this._level.map);
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -108,20 +108,20 @@ class Archer extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap = (this._level == null ? null : this._level.map);
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                levelMap2 = (this._level == null ? null : this._level.map);
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    levelMap3 = (this._level == null ? null : this._level.map);
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap4 = (this._level == null ? null : this._level.map);
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -129,7 +129,7 @@ class Archer extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap4 = (this._level == null ? null : this._level.map);
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -157,20 +157,20 @@ class Archer extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap = (this._level == null ? null : this._level.map);
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                levelMap2 = (this._level == null ? null : this._level.map);
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    levelMap3 = (this._level == null ? null : this._level.map);
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap4 = (this._level == null ? null : this._level.map);
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -178,7 +178,7 @@ class Archer extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap4 = (this._level == null ? null : this._level.map);
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -290,12 +290,7 @@ class Archer extends en.Mob {
         }
         var noColl: Bool;
         if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
             noColl = !(levelMap.hasColl(eCx, eCy));
@@ -308,12 +303,7 @@ class Archer extends en.Mob {
             var entity: Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 var eCx2: Int = e.cx;
                 var eCy2: Int = e.cy;
                 hasColl = levelMap2.hasColl(eCx2, eCy2);
@@ -335,21 +325,12 @@ class Archer extends en.Mob {
             var n7: Int = centerCy;
             var n8: Int = eCx;
             var n9: Int = eCenterCy;
-            var levelMap3: LevelMap;
-            if ((this : Entity)._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = (this : Entity)._level.map;
-            }
+            var levelMap3: LevelMap = (this : Entity).getLevelMap();
             var levelMap4: LevelMap;
             var flag3: Bool;
             if (!(cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) || levelMap3.hasColl(cx, centerCy) && levelMap3.collisions[cx + centerCy * levelMap3.wid] & 4 == 0) {
                 if (flag2) {
-                    if ((this : Entity)._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = (this : Entity)._level.map;
-                    }
+                    levelMap4 = (this : Entity).getLevelMap();
                     if (cx >= 0 && cx < levelMap4.wid && centerCy >= 0 && centerCy < levelMap4.hei) {
                         if (levelMap4.collisions[cx + centerCy * levelMap4.wid] & 8 != 0) {
                             if (levelMap4.hasColl(cx, centerCy + 1)) {
@@ -372,12 +353,7 @@ class Archer extends en.Mob {
             }
             var flag4: Bool;
             if (!flag3) {
-                var levelMap5: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = (this : Entity)._level.map;
-                }
+                var levelMap5: LevelMap = (this : Entity).getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = cx + centerCy * levelMap5.wid;
                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -391,21 +367,12 @@ class Archer extends en.Mob {
             }
             var flag5: Bool;
             if (flag4) {
-                var levelMap6: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = (this : Entity)._level.map;
-                }
+                var levelMap6: LevelMap = (this : Entity).getLevelMap();
                 var levelMap7: LevelMap;
                 var flag6: Bool;
                 if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                     if (flag2) {
-                        if ((this : Entity)._level == null) {
-                            levelMap7 = null;
-                        } else {
-                            levelMap7 = (this : Entity)._level.map;
-                        }
+                        levelMap7 = (this : Entity).getLevelMap();
                         if (eCx >= 0 && eCx < levelMap7.wid && eCenterCy >= 0 && eCenterCy < levelMap7.hei) {
                             if (levelMap7.collisions[eCx + eCenterCy * levelMap7.wid] & 8 != 0) {
                                 if (levelMap7.hasColl(eCx, eCenterCy + 1)) {
@@ -428,12 +395,7 @@ class Archer extends en.Mob {
                 }
                 var flag7: Bool;
                 if (!flag6) {
-                    var levelMap8: LevelMap;
-                    if ((this : Entity)._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = (this : Entity)._level.map;
-                    }
+                    var levelMap8: LevelMap = (this : Entity).getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
@@ -482,21 +444,12 @@ class Archer extends en.Mob {
             if (flag8) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap9: LevelMap;
-                    if (entity._level == null) {
-                        levelMap9 = null;
-                    } else {
-                        levelMap9 = entity._level.map;
-                    }
+                    var levelMap9: LevelMap = entity.getLevelMap();
                     var levelMap10: LevelMap;
                     var flag9: Bool;
                     if (!(n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) || (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei ? levelMap9.collisions[n25 + i * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[n25 + i * levelMap9.wid] & 4 == 0) {
                         if (flag2) {
-                            if (entity._level == null) {
-                                levelMap10 = null;
-                            } else {
-                                levelMap10 = entity._level.map;
-                            }
+                            levelMap10 = entity.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap10.wid && i >= 0 && i < levelMap10.hei) {
                                 if (levelMap10.collisions[n25 + i * levelMap10.wid] & 8 != 0) {
                                     if (levelMap10.hasColl(n25, i + 1)) {
@@ -519,12 +472,7 @@ class Archer extends en.Mob {
                     }
                     var flag10: Bool;
                     if (!flag9) {
-                        var levelMap11: LevelMap;
-                        if (entity._level == null) {
-                            levelMap11 = null;
-                        } else {
-                            levelMap11 = entity._level.map;
-                        }
+                        var levelMap11: LevelMap = entity.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap11.wid;
@@ -551,21 +499,12 @@ class Archer extends en.Mob {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap12: LevelMap;
-                    if (entity._level == null) {
-                        levelMap12 = null;
-                    } else {
-                        levelMap12 = entity._level.map;
-                    }
+                    var levelMap12: LevelMap = entity.getLevelMap();
                     var levelMap13: LevelMap;
                     var flag11: Bool;
                     if (!(i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) || (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei ? levelMap12.collisions[i2 + n25 * levelMap12.wid] & 1 != 0 : true) && levelMap12.collisions[i2 + n25 * levelMap12.wid] & 4 == 0) {
                         if (flag2) {
-                            if (entity._level == null) {
-                                levelMap13 = null;
-                            } else {
-                                levelMap13 = entity._level.map;
-                            }
+                            levelMap13 = entity.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap13.wid && n25 >= 0 && n25 < levelMap13.hei) {
                                 if (levelMap13.collisions[i2 + n25 * levelMap13.wid] & 8 != 0) {
                                     if (levelMap13.hasColl(i2, n25 + 1)) {
@@ -588,12 +527,7 @@ class Archer extends en.Mob {
                     }
                     var flag12: Bool;
                     if (!flag11) {
-                        var levelMap14: LevelMap;
-                        if (entity._level == null) {
-                            levelMap14 = null;
-                        } else {
-                            levelMap14 = entity._level.map;
-                        }
+                        var levelMap14: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap14.wid;
@@ -697,13 +631,13 @@ class Archer extends en.Mob {
 
     public override function behaviourAi(): Void {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

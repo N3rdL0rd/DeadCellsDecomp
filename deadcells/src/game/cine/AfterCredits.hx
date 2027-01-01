@@ -60,23 +60,11 @@ class AfterCredits extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.stomp_floorbreak, cast 1, null, null);
             pr.Game.ME.curLevel.fx.thronePileExtraction(this.hom.getFootX(), this.hom.getCenterY(), 72.0, pile.rockColor, this.hom.color);
             pr.Game.ME.curLevel.fx.flashMask(12932666, 0.3, 1);
+            pr.Game.ME.curLevel.viewport.cancelSlowDown();
+            pr.Game.ME.curLevel.viewport.track(this.hom, null);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hom, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

@@ -315,7 +315,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         for (m in roomAt.getMarkersOfType("CustomSpot")) {
@@ -324,7 +324,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
                 this.combatZoneCXMin = roomAt2.x + m.cx;
@@ -332,7 +332,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
                 this.combatZoneCYMin = roomAt3.y + m.cy;
@@ -355,18 +355,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "headMiddle", 0.5, 0.75, null, null, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
         if (!this._level.game.get_isInSubMode()) {
-            if (this._level == null) {
-                user = null;
-            } else {
-                user = this._level.game.user;
-            }
+            user = this.getUser();
             var br_numActivated: Int = user.br_numActivated();
             if (br_numActivated == 4) {
-                if (this._level == null) {
-                    user2 = null;
-                } else {
-                    user2 = this._level.game.user;
-                }
+                user2 = this.getUser();
                 if (!user2.itemMeta.hasPermanentItem("BossRune5")) {
                     var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
                     var hSprite10: HSprite = lib.h_get("rubyLeft", 0.5, 0.75, this.spr);
@@ -895,10 +887,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function fixedUpdate(): Void {
         this.moveToStep();
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
         this.curHeadOffsetX = this.curHeadOffsetX + (this.headOffsetTargetX - this.curHeadOffsetX) * 0.2;
         this.curHeadOffsetY = this.curHeadOffsetY + (this.headOffsetTargetY - this.curHeadOffsetY) * 0.2;
         super.fixedUpdate();
@@ -928,8 +917,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd2.setF("screaming", 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_shout, null, null, null);
         if (!this._level.game.hasCinematic()) {
-            var viewport: Viewport = this._level.viewport;
-            viewport.tw.createMs(viewport.zoom, 1.1, 1500.0).update(viewport.updateSizes);
+            this._level.viewport.tweenZoom(1.1, 1500.0);
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("screamBump", 0.5 * this.cd.baseFps, false);
         }
@@ -1353,7 +1341,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (e in this._level.getEntities(en.inter.door.BossDoor)) {
                 e.openAndUnlock();
             }
-            var user = this._level == null ? null : this._level.game.user;
+            var user = this.getUser();
             user.story.counters.set("giantKilled", 1);
             super.giveAchievements();
         }

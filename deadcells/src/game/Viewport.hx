@@ -328,12 +328,22 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     /** Tweens the zoom, resizing the view along the way. **/
+    extern public inline function setZoom(v: Float): Void {
+        this.set_zoom(v);
+        this.updateSizes();
+    }
+
     extern public inline function tweenZoom(target: Float, ms: Float): Void {
         this.tw.createMs(this.zoom, target, ms).update(this.updateSizes);
     }
 
     extern public inline function turbo(seconds: Float): Void {
         this.cd.setS("turbo", seconds);
+    }
+
+    extern public inline function cancelSlowDown(): Void {
+        this.customSlowSpeed = -1.0;
+        this.cd.unset("slow");
     }
 
     extern public inline function slowDown(seconds: Float, ?speed: Float): Void {
@@ -638,19 +648,9 @@ class Viewport extends Process implements hxbit.Serializable {
                                 var tracked11: Entity = this.tracked;
                                 var flag4: Bool;
                                 if (tracked11._level != null) {
-                                    var levelMap: LevelMap;
-                                    if (tracked11._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tracked11._level.map;
-                                    }
+                                    var levelMap: LevelMap = tracked11.getLevelMap();
                                     if (levelMap != null) {
-                                        var levelMap2: LevelMap;
-                                        if (tracked11._level == null) {
-                                            levelMap2 = null;
-                                        } else {
-                                            levelMap2 = tracked11._level.map;
-                                        }
+                                        var levelMap2: LevelMap = tracked11.getLevelMap();
                                         var cx2: Int = tracked11.cx;
                                         var belowTrackedCy: Int = tracked11.cy + 1;
                                         var levelMap3: LevelMap;
@@ -658,11 +658,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var cy: Int;
                                         if(!(levelMap2.hasColl(cx2,belowTrackedCy) && tracked11.yr>=(tracked11._level==null?null:tracked11._level.map).getGroundYr(tracked11.cx,tracked11.cy,tracked11.xr,tracked11.yr) && tracked11.dy==0.0)){
                                             if (!tracked11.ignoreSlopes && Math.abs(tracked11.dy) < 0.1) {
-                                                if (tracked11._level == null) {
-                                                    levelMap3 = null;
-                                                } else {
-                                                    levelMap3 = tracked11._level.map;
-                                                }
+                                                levelMap3 = tracked11.getLevelMap();
                                                 cx = tracked11.cx;
                                                 cy = tracked11.cy;
                                                 flag4 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -806,12 +802,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                 if (gameHero._level == null) {
                                     roomAt = null;
                                 } else {
-                                    var levelMap4: LevelMap;
-                                    if (gameHero._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = gameHero._level.map;
-                                    }
+                                    var levelMap4: LevelMap = gameHero.getLevelMap();
                                     roomAt = levelMap4.getRoomAt(gameHero.cx, gameHero.cy);
                                 }
                                 var flag7: Bool;
@@ -821,12 +812,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     if (gameHero2._level == null) {
                                         roomAt2 = null;
                                     } else {
-                                        var levelMap5: LevelMap;
-                                        if (gameHero2._level == null) {
-                                            levelMap5 = null;
-                                        } else {
-                                            levelMap5 = gameHero2._level.map;
-                                        }
+                                        var levelMap5: LevelMap = gameHero2.getLevelMap();
                                         roomAt2 = levelMap5.getRoomAt(gameHero2.cx, gameHero2.cy);
                                     }
                                     flag7 = roomAt2.rType == "Boss";
@@ -839,12 +825,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     if (gameHero5._level == null) {
                                         roomAt3 = null;
                                     } else {
-                                        var levelMap6: LevelMap;
-                                        if (gameHero5._level == null) {
-                                            levelMap6 = null;
-                                        } else {
-                                            levelMap6 = gameHero5._level.map;
-                                        }
+                                        var levelMap6: LevelMap = gameHero5.getLevelMap();
                                         roomAt3 = levelMap6.getRoomAt(gameHero5.cx, gameHero5.cy);
                                     }
                                     var m: tool.CRect = roomAt3.getMarkerRect("CustomEntity", "dashMode");
@@ -890,12 +871,7 @@ class Viewport extends Process implements hxbit.Serializable {
                     if (tracked14._level == null) {
                         cellToRoom2 = -1;
                     } else {
-                        var levelMap7: LevelMap;
-                        if (tracked14._level == null) {
-                            levelMap7 = null;
-                        } else {
-                            levelMap7 = tracked14._level.map;
-                        }
+                        var levelMap7: LevelMap = tracked14.getLevelMap();
                         var cx9: Int = tracked14.cx;
                         var cy6: Int = tracked14.cy;
                         var cellToRoom: Int;
@@ -910,12 +886,7 @@ class Viewport extends Process implements hxbit.Serializable {
                     if (e._level == null) {
                         cellToRoom = -1;
                     } else {
-                        var levelMap8: LevelMap;
-                        if (e._level == null) {
-                            levelMap8 = null;
-                        } else {
-                            levelMap8 = e._level.map;
-                        }
+                        var levelMap8: LevelMap = e.getLevelMap();
                         var e1Cx9: Int = e.cx;
                         var e1Cy9: Int = e.cy;
                         var cellToRoom2: Int;
@@ -987,11 +958,7 @@ class Viewport extends Process implements hxbit.Serializable {
                         var tr0_rtOwner0:Entity = tracked17;
                         var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                            if (tracked17._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tracked17._level.map;
-                            }
+                            levelMap = tracked17.getLevelMap();
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -1152,19 +1119,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr0_rtOwner0.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -1187,11 +1146,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -1217,19 +1172,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr0_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -1252,11 +1199,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1425,11 +1368,7 @@ class Viewport extends Process implements hxbit.Serializable {
                             var tr1_rtOwner0:Entity = tracked19;
                             var hasColl: Bool;
                             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                                if (tracked19._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tracked19._level.map;
-                                }
+                                levelMap = tracked19.getLevelMap();
                                 var tr1_eCx: Int = e.cx;
                                 var tr1_eCy: Int = e.cy;
                                 hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -1590,19 +1529,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var tr1_var361: Bool = true;
                                         if (tr1_var350) {
                                             for (i in tr1_var127...(tr1_var30 + 1)) {
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap8 = null;
-                                                } else {
-                                                    levelMap8 = tr1_rtOwner0._level.map;
-                                                }
+                                                levelMap8 = tr1_rtOwner0.getLevelMap();
                                                 var tr1_var58: Bool;
                                                 if (!(tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 4 == 0) {
                                                     if (tr1_rtFlag0) {
-                                                        if (tr1_rtOwner0._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = tr1_rtOwner0._level.map;
-                                                        }
+                                                        levelMap9 = tr1_rtOwner0.getLevelMap();
                                                         if (tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                             if (levelMap9.collisions[tr1_var49 + i * levelMap9.wid] & 8 != 0) {
                                                                 if (levelMap9.hasColl(tr1_var49, i + 1)) {
@@ -1625,11 +1556,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 }
                                                 var tr1_var60: Bool;
                                                 if (!tr1_var58) {
-                                                    if (tr1_rtOwner0._level == null) {
-                                                        levelMap10 = null;
-                                                    } else {
-                                                        levelMap10 = tr1_rtOwner0._level.map;
-                                                    }
+                                                    levelMap10 = tr1_rtOwner0.getLevelMap();
                                                     var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                                     var cellIdx: Int = tr1_var49 + i * levelMap10.wid;
                                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -1655,19 +1582,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                             }
                                         } else {
                                             for (i in tr1_var127...(tr1_var30 + 1)) {
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap11 = null;
-                                                } else {
-                                                    levelMap11 = tr1_rtOwner0._level.map;
-                                                }
+                                                levelMap11 = tr1_rtOwner0.getLevelMap();
                                                 var tr1_var571: Bool;
                                                 if (!(i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei ? levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 4 == 0) {
                                                     if (tr1_rtFlag0) {
-                                                        if (tr1_rtOwner0._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = tr1_rtOwner0._level.map;
-                                                        }
+                                                        levelMap12 = tr1_rtOwner0.getLevelMap();
                                                         if (i >= 0 && i < levelMap12.wid && tr1_var49 >= 0 && tr1_var49 < levelMap12.hei) {
                                                             if (levelMap12.collisions[i + tr1_var49 * levelMap12.wid] & 8 != 0) {
                                                                 if (levelMap12.hasColl(i, tr1_var49 + 1)) {
@@ -1690,11 +1609,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 }
                                                 var tr1_var581: Bool;
                                                 if (!tr1_var571) {
-                                                    if (tr1_rtOwner0._level == null) {
-                                                        levelMap13 = null;
-                                                    } else {
-                                                        levelMap13 = tr1_rtOwner0._level.map;
-                                                    }
+                                                    levelMap13 = tr1_rtOwner0.getLevelMap();
                                                     var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                                     var cellIdx: Int = i + tr1_var49 * levelMap13.wid;
                                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1859,11 +1774,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                 var tr2_rtOwner0:Entity = tracked21;
                                 var hasColl: Bool;
                                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                                    if (tracked21._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tracked21._level.map;
-                                    }
+                                    levelMap = tracked21.getLevelMap();
                                     var tr2_eCx: Int = e.cx;
                                     var tr2_eCy: Int = e.cy;
                                     hasColl = levelMap.hasColl(tr2_eCx, tr2_eCy);
@@ -2024,19 +1935,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                             var tr2_var361: Bool = true;
                                             if (tr2_var350) {
                                                 for (i in tr2_var127...(tr2_var30 + 1)) {
-                                                    if (tr2_rtOwner0._level == null) {
-                                                        levelMap8 = null;
-                                                    } else {
-                                                        levelMap8 = tr2_rtOwner0._level.map;
-                                                    }
+                                                    levelMap8 = tr2_rtOwner0.getLevelMap();
                                                     var tr2_var58: Bool;
                                                     if (!(tr2_var49 >= 0 && tr2_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr2_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr2_var49 + i * levelMap8.wid] & 4 == 0) {
                                                         if (tr2_rtFlag0) {
-                                                            if (tr2_rtOwner0._level == null) {
-                                                                levelMap9 = null;
-                                                            } else {
-                                                                levelMap9 = tr2_rtOwner0._level.map;
-                                                            }
+                                                            levelMap9 = tr2_rtOwner0.getLevelMap();
                                                             if (tr2_var49 >= 0 && tr2_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                                 if (levelMap9.collisions[tr2_var49 + i * levelMap9.wid] & 8 != 0) {
                                                                     if (levelMap9.hasColl(tr2_var49, i + 1)) {
@@ -2059,11 +1962,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     }
                                                     var tr2_var60: Bool;
                                                     if (!tr2_var58) {
-                                                        if (tr2_rtOwner0._level == null) {
-                                                            levelMap10 = null;
-                                                        } else {
-                                                            levelMap10 = tr2_rtOwner0._level.map;
-                                                        }
+                                                        levelMap10 = tr2_rtOwner0.getLevelMap();
                                                         var tr2_var453: Int = cast(tr2_rtLimit0, Int);
                                                         var cellIdx: Int = tr2_var49 + i * levelMap10.wid;
                                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -2089,19 +1988,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 }
                                             } else {
                                                 for (i in tr2_var127...(tr2_var30 + 1)) {
-                                                    if (tr2_rtOwner0._level == null) {
-                                                        levelMap11 = null;
-                                                    } else {
-                                                        levelMap11 = tr2_rtOwner0._level.map;
-                                                    }
+                                                    levelMap11 = tr2_rtOwner0.getLevelMap();
                                                     var tr2_var571: Bool;
                                                     if (!(i >= 0 && i < levelMap11.wid && tr2_var49 >= 0 && tr2_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr2_var49 >= 0 && tr2_var49 < levelMap11.hei ? levelMap11.collisions[i + tr2_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr2_var49 * levelMap11.wid] & 4 == 0) {
                                                         if (tr2_rtFlag0) {
-                                                            if (tr2_rtOwner0._level == null) {
-                                                                levelMap12 = null;
-                                                            } else {
-                                                                levelMap12 = tr2_rtOwner0._level.map;
-                                                            }
+                                                            levelMap12 = tr2_rtOwner0.getLevelMap();
                                                             if (i >= 0 && i < levelMap12.wid && tr2_var49 >= 0 && tr2_var49 < levelMap12.hei) {
                                                                 if (levelMap12.collisions[i + tr2_var49 * levelMap12.wid] & 8 != 0) {
                                                                     if (levelMap12.hasColl(i, tr2_var49 + 1)) {
@@ -2124,11 +2015,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     }
                                                     var tr2_var581: Bool;
                                                     if (!tr2_var571) {
-                                                        if (tr2_rtOwner0._level == null) {
-                                                            levelMap13 = null;
-                                                        } else {
-                                                            levelMap13 = tr2_rtOwner0._level.map;
-                                                        }
+                                                        levelMap13 = tr2_rtOwner0.getLevelMap();
                                                         var tr2_var575: Int = cast(tr2_rtLimit0, Int);
                                                         var cellIdx: Int = i + tr2_var49 * levelMap13.wid;
                                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -2293,11 +2180,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     var tr3_rtOwner0:Entity = tracked23;
                                     var hasColl: Bool;
                                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                                        if (tracked23._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tracked23._level.map;
-                                        }
+                                        levelMap = tracked23.getLevelMap();
                                         var tr3_eCx: Int = e.cx;
                                         var tr3_eCy: Int = e.cy;
                                         hasColl = levelMap.hasColl(tr3_eCx, tr3_eCy);
@@ -2458,19 +2341,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 var tr3_var361: Bool = true;
                                                 if (tr3_var350) {
                                                     for (i in tr3_var127...(tr3_var30 + 1)) {
-                                                        if (tr3_rtOwner0._level == null) {
-                                                            levelMap8 = null;
-                                                        } else {
-                                                            levelMap8 = tr3_rtOwner0._level.map;
-                                                        }
+                                                        levelMap8 = tr3_rtOwner0.getLevelMap();
                                                         var tr3_var58: Bool;
                                                         if (!(tr3_var49 >= 0 && tr3_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr3_var49 >= 0 && tr3_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr3_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr3_var49 + i * levelMap8.wid] & 4 == 0) {
                                                             if (tr3_rtFlag0) {
-                                                                if (tr3_rtOwner0._level == null) {
-                                                                    levelMap9 = null;
-                                                                } else {
-                                                                    levelMap9 = tr3_rtOwner0._level.map;
-                                                                }
+                                                                levelMap9 = tr3_rtOwner0.getLevelMap();
                                                                 if (tr3_var49 >= 0 && tr3_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                                     if (levelMap9.collisions[tr3_var49 + i * levelMap9.wid] & 8 != 0) {
                                                                         if (levelMap9.hasColl(tr3_var49, i + 1)) {
@@ -2493,11 +2368,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         }
                                                         var tr3_var60: Bool;
                                                         if (!tr3_var58) {
-                                                            if (tr3_rtOwner0._level == null) {
-                                                                levelMap10 = null;
-                                                            } else {
-                                                                levelMap10 = tr3_rtOwner0._level.map;
-                                                            }
+                                                            levelMap10 = tr3_rtOwner0.getLevelMap();
                                                             var tr3_var453: Int = cast(tr3_rtLimit0, Int);
                                                             var cellIdx: Int = tr3_var49 + i * levelMap10.wid;
                                                             if (cellIdx >= levelMap10.fastSpots.length) {
@@ -2523,19 +2394,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     }
                                                 } else {
                                                     for (i in tr3_var127...(tr3_var30 + 1)) {
-                                                        if (tr3_rtOwner0._level == null) {
-                                                            levelMap11 = null;
-                                                        } else {
-                                                            levelMap11 = tr3_rtOwner0._level.map;
-                                                        }
+                                                        levelMap11 = tr3_rtOwner0.getLevelMap();
                                                         var tr3_var571: Bool;
                                                         if (!(i >= 0 && i < levelMap11.wid && tr3_var49 >= 0 && tr3_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr3_var49 >= 0 && tr3_var49 < levelMap11.hei ? levelMap11.collisions[i + tr3_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr3_var49 * levelMap11.wid] & 4 == 0) {
                                                             if (tr3_rtFlag0) {
-                                                                if (tr3_rtOwner0._level == null) {
-                                                                    levelMap12 = null;
-                                                                } else {
-                                                                    levelMap12 = tr3_rtOwner0._level.map;
-                                                                }
+                                                                levelMap12 = tr3_rtOwner0.getLevelMap();
                                                                 if (i >= 0 && i < levelMap12.wid && tr3_var49 >= 0 && tr3_var49 < levelMap12.hei) {
                                                                     if (levelMap12.collisions[i + tr3_var49 * levelMap12.wid] & 8 != 0) {
                                                                         if (levelMap12.hasColl(i, tr3_var49 + 1)) {
@@ -2558,11 +2421,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         }
                                                         var tr3_var581: Bool;
                                                         if (!tr3_var571) {
-                                                            if (tr3_rtOwner0._level == null) {
-                                                                levelMap13 = null;
-                                                            } else {
-                                                                levelMap13 = tr3_rtOwner0._level.map;
-                                                            }
+                                                            levelMap13 = tr3_rtOwner0.getLevelMap();
                                                             var tr3_var575: Int = cast(tr3_rtLimit0, Int);
                                                             var cellIdx: Int = i + tr3_var49 * levelMap13.wid;
                                                             if (cellIdx >= levelMap13.fastSpots.length) {
@@ -2790,11 +2649,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         var tr4_rtOwner0:Entity = tracked28;
                                                         var hasColl: Bool;
                                                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                                                            if (tracked28._level == null) {
-                                                                levelMap = null;
-                                                            } else {
-                                                                levelMap = tracked28._level.map;
-                                                            }
+                                                            levelMap = tracked28.getLevelMap();
                                                             var tr4_eCx: Int = e.cx;
                                                             var tr4_eCy: Int = e.cy;
                                                             hasColl = levelMap.hasColl(tr4_eCx, tr4_eCy);
@@ -2955,19 +2810,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var tr4_var361: Bool = true;
                                                                     if (tr4_var350) {
                                                                         for (i in tr4_var127...(tr4_var30 + 1)) {
-                                                                            if (tr4_rtOwner0._level == null) {
-                                                                                levelMap8 = null;
-                                                                            } else {
-                                                                                levelMap8 = tr4_rtOwner0._level.map;
-                                                                            }
+                                                                            levelMap8 = tr4_rtOwner0.getLevelMap();
                                                                             var tr4_var58: Bool;
                                                                             if (!(tr4_var49 >= 0 && tr4_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr4_var49 >= 0 && tr4_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr4_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr4_var49 + i * levelMap8.wid] & 4 == 0) {
                                                                                 if (tr4_rtFlag0) {
-                                                                                    if (tr4_rtOwner0._level == null) {
-                                                                                        levelMap9 = null;
-                                                                                    } else {
-                                                                                        levelMap9 = tr4_rtOwner0._level.map;
-                                                                                    }
+                                                                                    levelMap9 = tr4_rtOwner0.getLevelMap();
                                                                                     if (tr4_var49 >= 0 && tr4_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                                                         if (levelMap9.collisions[tr4_var49 + i * levelMap9.wid] & 8 != 0) {
                                                                                             if (levelMap9.hasColl(tr4_var49, i + 1)) {
@@ -2990,11 +2837,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                             }
                                                                             var tr4_var60: Bool;
                                                                             if (!tr4_var58) {
-                                                                                if (tr4_rtOwner0._level == null) {
-                                                                                    levelMap10 = null;
-                                                                                } else {
-                                                                                    levelMap10 = tr4_rtOwner0._level.map;
-                                                                                }
+                                                                                levelMap10 = tr4_rtOwner0.getLevelMap();
                                                                                 var tr4_var453: Int = cast(tr4_rtLimit0, Int);
                                                                                 var cellIdx: Int = tr4_var49 + i * levelMap10.wid;
                                                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -3020,19 +2863,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                         }
                                                                     } else {
                                                                         for (i in tr4_var127...(tr4_var30 + 1)) {
-                                                                            if (tr4_rtOwner0._level == null) {
-                                                                                levelMap11 = null;
-                                                                            } else {
-                                                                                levelMap11 = tr4_rtOwner0._level.map;
-                                                                            }
+                                                                            levelMap11 = tr4_rtOwner0.getLevelMap();
                                                                             var tr4_var571: Bool;
                                                                             if (!(i >= 0 && i < levelMap11.wid && tr4_var49 >= 0 && tr4_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr4_var49 >= 0 && tr4_var49 < levelMap11.hei ? levelMap11.collisions[i + tr4_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr4_var49 * levelMap11.wid] & 4 == 0) {
                                                                                 if (tr4_rtFlag0) {
-                                                                                    if (tr4_rtOwner0._level == null) {
-                                                                                        levelMap12 = null;
-                                                                                    } else {
-                                                                                        levelMap12 = tr4_rtOwner0._level.map;
-                                                                                    }
+                                                                                    levelMap12 = tr4_rtOwner0.getLevelMap();
                                                                                     if (i >= 0 && i < levelMap12.wid && tr4_var49 >= 0 && tr4_var49 < levelMap12.hei) {
                                                                                         if (levelMap12.collisions[i + tr4_var49 * levelMap12.wid] & 8 != 0) {
                                                                                             if (levelMap12.hasColl(i, tr4_var49 + 1)) {
@@ -3055,11 +2890,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                             }
                                                                             var tr4_var581: Bool;
                                                                             if (!tr4_var571) {
-                                                                                if (tr4_rtOwner0._level == null) {
-                                                                                    levelMap13 = null;
-                                                                                } else {
-                                                                                    levelMap13 = tr4_rtOwner0._level.map;
-                                                                                }
+                                                                                levelMap13 = tr4_rtOwner0.getLevelMap();
                                                                                 var tr4_var575: Int = cast(tr4_rtLimit0, Int);
                                                                                 var cellIdx: Int = i + tr4_var49 * levelMap13.wid;
                                                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -3302,12 +3133,7 @@ class Viewport extends Process implements hxbit.Serializable {
             if (levelBoss._level == null) {
                 roomAt4 = null;
             } else {
-                var levelMap9: LevelMap;
-                if (levelBoss._level == null) {
-                    levelMap9 = null;
-                } else {
-                    levelMap9 = levelBoss._level.map;
-                }
+                var levelMap9: LevelMap = levelBoss.getLevelMap();
                 roomAt4 = levelMap9.getRoomAt(levelBoss.cx, levelBoss.cy);
             }
             hasRoomAt = roomAt4 != null;
@@ -3321,12 +3147,7 @@ class Viewport extends Process implements hxbit.Serializable {
             if (levelBoss2._level == null) {
                 roomAt5 = null;
             } else {
-                var levelMap10: LevelMap;
-                if (levelBoss2._level == null) {
-                    levelMap10 = null;
-                } else {
-                    levelMap10 = levelBoss2._level.map;
-                }
+                var levelMap10: LevelMap = levelBoss2.getLevelMap();
                 roomAt5 = levelMap10.getRoomAt(levelBoss2.cx, levelBoss2.cy);
             }
             if (tx5 < (roomAt5.x + this.level.boss.battleZone.cx) * 24 + this.wid * 0.5 - 100.0) {
@@ -3335,12 +3156,7 @@ class Viewport extends Process implements hxbit.Serializable {
                 if (levelBoss3._level == null) {
                     roomAt6 = null;
                 } else {
-                    var levelMap11: LevelMap;
-                    if (levelBoss3._level == null) {
-                        levelMap11 = null;
-                    } else {
-                        levelMap11 = levelBoss3._level.map;
-                    }
+                    var levelMap11: LevelMap = levelBoss3.getLevelMap();
                     roomAt6 = levelMap11.getRoomAt(levelBoss3.cx, levelBoss3.cy);
                 }
                 this.tx = (roomAt6.x + this.level.boss.battleZone.cx) * 24 + this.wid * 0.5 - 100.0;
@@ -3351,12 +3167,7 @@ class Viewport extends Process implements hxbit.Serializable {
                 if (levelBoss4._level == null) {
                     roomAt7 = null;
                 } else {
-                    var levelMap12: LevelMap;
-                    if (levelBoss4._level == null) {
-                        levelMap12 = null;
-                    } else {
-                        levelMap12 = levelBoss4._level.map;
-                    }
+                    var levelMap12: LevelMap = levelBoss4.getLevelMap();
                     roomAt7 = levelMap12.getRoomAt(levelBoss4.cx, levelBoss4.cy);
                 }
                 if ((roomAt7.x + this.level.boss.battleZone.cx + this.level.boss.battleZone.width) * 24 - this.wid * 0.5 + 100.0 < tx6) {
@@ -3365,12 +3176,7 @@ class Viewport extends Process implements hxbit.Serializable {
                     if (levelBoss5._level == null) {
                         roomAt8 = null;
                     } else {
-                        var levelMap13: LevelMap;
-                        if (levelBoss5._level == null) {
-                            levelMap13 = null;
-                        } else {
-                            levelMap13 = levelBoss5._level.map;
-                        }
+                        var levelMap13: LevelMap = levelBoss5.getLevelMap();
                         roomAt8 = levelMap13.getRoomAt(levelBoss5.cx, levelBoss5.cy);
                     }
                     this.tx = (roomAt8.x + this.level.boss.battleZone.cx + this.level.boss.battleZone.width) * 24 - this.wid * 0.5 + 100.0;

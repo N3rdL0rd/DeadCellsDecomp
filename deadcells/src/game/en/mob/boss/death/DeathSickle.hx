@@ -107,7 +107,7 @@ class DeathSickle extends Entity {
         super.onTouch(e);
         if (e._targetable && super.isOpponent(e) && this.canHit(e) && !this.cd.hasSetF("hit" + e.__uid, this.cd.baseFps, false)) {
             var baseDmg: Dynamic = 10;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, baseDmg, levelMap.mobDmgTier);
             tool.atk.AttackUtils.hit(atk, e);
         }

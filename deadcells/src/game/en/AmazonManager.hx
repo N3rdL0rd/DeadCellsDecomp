@@ -325,8 +325,7 @@ class AmazonManager extends Entity {
         if (this.get_allAmazonsDefeated() && !this.openedDoors) {
             tool.log.LogUtils.logInformation("Killed all amazons", cast { fileName: "src/en/AmazonManager.hx", lineNumber: 328, className: "en.AmazonManager", methodName: "fixedUpdate" });
             this.openedDoors = true;
-            var viewport: Viewport = this._level.viewport;
-            viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+            this._level.viewport.tweenZoom(1.0, 500.0);
             HUD.ME.hideBossBar();
             var hero: en.Hero = this._level.game.hero;
             var roomAt=hero._level==null?null:(hero._level==null?null:hero._level.map).getRoomAt(hero.cx,hero.cy);
@@ -990,7 +989,7 @@ class AmazonManager extends Entity {
                 this.phase = 1;
             }
             if(currentLifeRatio<this.phaseLifeRatio[2] || this.activeAmazon.length==2 && this.activeAmazon[0].amazon.inThirdBossFight)this.phase=2;
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (user.br_numActivated() >= 1) {
                 this.phase += 1;
             }
@@ -1152,7 +1151,7 @@ class AmazonManager extends Entity {
                 this.phase = 2;
             }
         }
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user.br_numActivated() >= 1) {
             this.phase += 1;
         }
@@ -1344,7 +1343,7 @@ class AmazonManager extends Entity {
         if (gameHero._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+            var levelMap: LevelMap = gameHero.getLevelMap();
             roomAt = levelMap.getRoomAt(gameHero.cx, gameHero.cy);
         }
         if (roomAt != null && !pr.Game.ME.isBossRush()) {
@@ -1353,7 +1352,7 @@ class AmazonManager extends Entity {
             if (gameHero2._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
+                var levelMap2: LevelMap = gameHero2.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(gameHero2.cx, gameHero2.cy);
             }
             var marker: Marker = roomAt2.getMarker("CustomEntity", "unlockSanic", false);
@@ -1365,7 +1364,7 @@ class AmazonManager extends Entity {
                 if (gameHero3._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap3: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
+                    var levelMap3: LevelMap = gameHero3.getLevelMap();
                     roomAt3 = levelMap3.getRoomAt(gameHero3.cx, gameHero3.cy);
                 }
                 flag = heroCx >= roomAt3.x + marker.cx;
@@ -1380,7 +1379,7 @@ class AmazonManager extends Entity {
                 if (gameHero5._level == null) {
                     roomAt4 = null;
                 } else {
-                    var levelMap4: LevelMap = (gameHero5._level == null ? null : gameHero5._level.map);
+                    var levelMap4: LevelMap = gameHero5.getLevelMap();
                     roomAt4 = levelMap4.getRoomAt(gameHero5.cx, gameHero5.cy);
                 }
                 flag2 = heroCx2 <= roomAt4.x + marker.cx + marker.width;
@@ -1395,7 +1394,7 @@ class AmazonManager extends Entity {
                 if (gameHero6._level == null) {
                     roomAt5 = null;
                 } else {
-                    var levelMap5: LevelMap = (gameHero6._level == null ? null : gameHero6._level.map);
+                    var levelMap5: LevelMap = gameHero6.getLevelMap();
                     roomAt5 = levelMap5.getRoomAt(gameHero6.cx, gameHero6.cy);
                 }
                 flag3 = heroCy >= roomAt5.y + marker.cy;
@@ -1410,7 +1409,7 @@ class AmazonManager extends Entity {
                 if (gameHero7._level == null) {
                     roomAt6 = null;
                 } else {
-                    var levelMap6: LevelMap = (gameHero7._level == null ? null : gameHero7._level.map);
+                    var levelMap6: LevelMap = gameHero7.getLevelMap();
                     roomAt6 = levelMap6.getRoomAt(gameHero7.cx, gameHero7.cy);
                 }
                 flag4 = heroCy2 <= roomAt6.y + marker.cy + marker.height;
@@ -1426,7 +1425,7 @@ class AmazonManager extends Entity {
                 if (gameHero8._level == null) {
                     roomAt7 = null;
                 } else {
-                    var levelMap7: LevelMap = (gameHero8._level == null ? null : gameHero8._level.map);
+                    var levelMap7: LevelMap = gameHero8.getLevelMap();
                     roomAt7 = levelMap7.getRoomAt(gameHero8.cx, gameHero8.cy);
                 }
                 var dropX: Int = roomAt7.x + marker.cx + 12;

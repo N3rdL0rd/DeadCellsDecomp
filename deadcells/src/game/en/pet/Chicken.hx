@@ -44,11 +44,11 @@ class Chicken extends en.Pet {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = (this._level == null ? null : this._level.map);
+                    levelMap = this.getLevelMap();
                     cx = this.cx;
                     cy = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -69,11 +69,11 @@ class Chicken extends en.Pet {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = (this._level == null ? null : this._level.map);
+                    levelMap = this.getLevelMap();
                     cx = this.cx;
                     cy = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -909,13 +909,13 @@ class Chicken extends en.Pet {
         var levelMap: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap = (this._level == null ? null : this._level.map);
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                var levelMap2: LevelMap = this.getLevelMap();
+                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                 } else {
                     flag = false;
@@ -930,9 +930,9 @@ class Chicken extends en.Pet {
             return super.get_pf();
         }
         if (super.distToGroundCase() <= 3.0) {
-            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap4: LevelMap = this.getLevelMap();
             var cx3: Int = this.cx;
-            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap5: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap5.getGroundY(this.cx, this.cy);
             return levelMap4.platformGrid[cx3 + groundY * levelMap4.wid];
         }
@@ -951,11 +951,7 @@ class Chicken extends en.Pet {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "delayedDir") {
-            var dir: Int = (this.delayedDirVal >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = this.delayedDirVal;
             this.delayedDirVal = 0;
         }
     }
@@ -1109,7 +1105,7 @@ class Chicken extends en.Pet {
                 var ray0RtOwner0:Entity = parent4;
                 var ray0Var24: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var ray0Var22: LevelMap = (parent4._level == null ? null : parent4._level.map);
+                    var ray0Var22: LevelMap = parent4.getLevelMap();
                     var ray0HCx: Int = e.cx;
                     var ray0HCy: Int = e.cy;
                     ray0Var24 = ray0Var22.hasColl(ray0HCx, ray0HCy);
@@ -1271,11 +1267,11 @@ class Chicken extends en.Pet {
                             var ray0Var397: Bool = true;
                             if (ray0Var386) {
                                 for (ray0Var398 in ray0Var163...(ray0Var35 + 1)) {
-                                    var ray0Var400: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                    var ray0Var400: LevelMap = ray0RtOwner0.getLevelMap();
                                     var ray0Var63: Bool;
                                     if (!(ray0Var54 >= 0 && ray0Var54 < ray0Var400.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var400.hei) || (ray0Var54 >= 0 && ray0Var54 < ray0Var400.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var400.hei ? ray0Var400.collisions[ray0Var54 + ray0Var398 * ray0Var400.wid] & 1 != 0 : true) && ray0Var400.collisions[ray0Var54 + ray0Var398 * ray0Var400.wid] & 4 == 0) {
                                         if (ray0RtFlag0) {
-                                            var ray0Var433: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                            var ray0Var433: LevelMap = ray0RtOwner0.getLevelMap();
                                             if (ray0Var54 >= 0 && ray0Var54 < ray0Var433.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var433.hei) {
                                                 if (ray0Var433.collisions[ray0Var54 + ray0Var398 * ray0Var433.wid] & 8 != 0) {
                                                     if (ray0Var433.hasColl(ray0Var54, ray0Var398 + 1)) {
@@ -1298,7 +1294,7 @@ class Chicken extends en.Pet {
                                     }
                                     var ray0Var65: Bool;
                                     if (!ray0Var63) {
-                                        var ray0Var487: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                        var ray0Var487: LevelMap = ray0RtOwner0.getLevelMap();
                                         var ray0Var489: Int = cast(ray0RtLimit0, Int);
                                         var ray0Var492: Int = ray0Var54 + ray0Var398 * ray0Var487.wid;
                                         if (ray0Var492 >= ray0Var487.fastSpots.length) {
@@ -1323,11 +1319,11 @@ class Chicken extends en.Pet {
                                 }
                             } else {
                                 for (ray0Var514 in ray0Var163...(ray0Var35 + 1)) {
-                                    var ray0Var516: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                    var ray0Var516: LevelMap = ray0RtOwner0.getLevelMap();
                                     var ray0Var607: Bool;
                                     if (!(ray0Var514 >= 0 && ray0Var514 < ray0Var516.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var516.hei) || (ray0Var514 >= 0 && ray0Var514 < ray0Var516.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var516.hei ? ray0Var516.collisions[ray0Var514 + ray0Var54 * ray0Var516.wid] & 1 != 0 : true) && ray0Var516.collisions[ray0Var514 + ray0Var54 * ray0Var516.wid] & 4 == 0) {
                                         if (ray0RtFlag0) {
-                                            var ray0Var552: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                            var ray0Var552: LevelMap = ray0RtOwner0.getLevelMap();
                                             if (ray0Var514 >= 0 && ray0Var514 < ray0Var552.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var552.hei) {
                                                 if (ray0Var552.collisions[ray0Var514 + ray0Var54 * ray0Var552.wid] & 8 != 0) {
                                                     if (ray0Var552.hasColl(ray0Var514, ray0Var54 + 1)) {
@@ -1350,7 +1346,7 @@ class Chicken extends en.Pet {
                                     }
                                     var ray0Var617: Bool;
                                     if (!ray0Var607) {
-                                        var ray0Var609: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                        var ray0Var609: LevelMap = ray0RtOwner0.getLevelMap();
                                         var ray0Var611: Int = cast(ray0RtLimit0, Int);
                                         var ray0Var614: Int = ray0Var514 + ray0Var54 * ray0Var609.wid;
                                         if (ray0Var614 >= ray0Var609.fastSpots.length) {
@@ -2034,12 +2030,7 @@ class Chicken extends en.Pet {
                 var tr0_rtOwner0:Entity = parent5;
                 var hasColl: Bool;
                 if (Std.is(target3, en.inter.Door) || Std.is(target3, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (parent5._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = parent5._level.map;
-                    }
+                    var levelMap: level.LevelMap = parent5.getLevelMap();
                     var tr0_eCx: Int = target3.cx;
                     var tr0_eCy: Int = target3.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -2208,21 +2199,11 @@ class Chicken extends en.Pet {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -2245,12 +2226,7 @@ class Chicken extends en.Pet {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -2276,21 +2252,11 @@ class Chicken extends en.Pet {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -2313,12 +2279,7 @@ class Chicken extends en.Pet {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -2453,7 +2414,7 @@ class Chicken extends en.Pet {
                     var noColl: Bool = value19 <= 7.0
                         && bpf != null
                         && bpf == this.parent.get_pf()
-                        && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+                        && !(this.getLevelMap().hasColl(this.cx, this.cy));
                     if (noColl) {
                         this.stopFlight();
                     } else {
@@ -2890,7 +2851,7 @@ class Chicken extends en.Pet {
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
-                var flag41: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag41: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag41) {
                     var value28: Float = this.tx - (this.cx + this.xr) * 24.0;
                     if ((value28 < 0.0 ? -value28 : value28) > 66.0) {
@@ -3098,12 +3059,7 @@ class Chicken extends en.Pet {
                 var tr1_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(target9, en.inter.Door) || Std.is(target9, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: level.LevelMap = this.getLevelMap();
                     var tr1_eCx: Int = target9.cx;
                     var tr1_eCy: Int = target9.cy;
                     hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -3122,21 +3078,11 @@ class Chicken extends en.Pet {
                         var tr1_var29: Int = centerCy;
                         var tr1_var30: Int = targetCx;
                         var tr1_var31: Int = targetCenterCy;
-                        var levelMap: level.LevelMap;
-                        if ((this : Entity)._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = (this : Entity)._level.map;
-                        }
+                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                         var tr1_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -3159,12 +3105,7 @@ class Chicken extends en.Pet {
                         }
                         var tr1_var40: Bool;
                         if (!tr1_var37) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -3179,21 +3120,11 @@ class Chicken extends en.Pet {
                         }
                         var tr1_var341: Bool;
                         if (tr1_var40) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var44: Bool;
                             if (!(targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) || levelMap.hasColl(targetCx, targetCenterCy) && levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(targetCx, targetCenterCy + 1)) {
@@ -3216,12 +3147,7 @@ class Chicken extends en.Pet {
                             }
                             var tr1_var45: Bool;
                             if (!tr1_var44) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = targetCx + targetCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -3271,21 +3197,11 @@ class Chicken extends en.Pet {
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var58: Bool;
                                     if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -3308,12 +3224,7 @@ class Chicken extends en.Pet {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -3339,21 +3250,11 @@ class Chicken extends en.Pet {
                                 }
                             } else {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -3376,12 +3277,7 @@ class Chicken extends en.Pet {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {

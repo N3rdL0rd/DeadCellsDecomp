@@ -226,7 +226,7 @@ class CellFlask extends en.deco.Pendulum {
         if (this._level == null) {
             r = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             r = levelMap.getRoomAt(cx2, this.cy);
         }

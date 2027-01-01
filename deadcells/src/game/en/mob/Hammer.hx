@@ -48,36 +48,20 @@ class Hammer extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -85,11 +69,7 @@ class Hammer extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -120,36 +100,20 @@ class Hammer extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -157,11 +121,7 @@ class Hammer extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -189,36 +149,20 @@ class Hammer extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -226,11 +170,7 @@ class Hammer extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -463,10 +403,7 @@ class Hammer extends en.Mob {
         atk2.canUse = () -> this.countChildren() <= cast(inf2.props.max, Int);
         atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
         atk2.dynOnAttackAnim = function() {
-        var play: AnimManager = this.spr.get_anim().play("atk", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.5;
-        }
+        this.spr.get_anim().play("atk", null, null).setSpeed(1.5);
     };
         atk2.dynOnChargeComplete = () -> {
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 30, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, cast 1, atk2.getCastSpeed(), null);
@@ -545,12 +482,7 @@ class Hammer extends en.Mob {
             var entity: Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -572,21 +504,12 @@ class Hammer extends en.Mob {
             var n7: Int = centerCy;
             var n8: Int = eCx;
             var n9: Int = eCenterCy;
-            var levelMap2: LevelMap;
-            if ((this : Entity)._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = (this : Entity)._level.map;
-            }
+            var levelMap2: LevelMap = (this : Entity).getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                 if (flag) {
-                    if ((this : Entity)._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = (this : Entity)._level.map;
-                    }
+                    levelMap3 = (this : Entity).getLevelMap();
                     if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                         if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -609,12 +532,7 @@ class Hammer extends en.Mob {
             }
             var flag3: Bool;
             if (!flag2) {
-                var levelMap4: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = (this : Entity)._level.map;
-                }
+                var levelMap4: LevelMap = (this : Entity).getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -628,21 +546,12 @@ class Hammer extends en.Mob {
             }
             var flag4: Bool;
             if (flag3) {
-                var levelMap5: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = (this : Entity)._level.map;
-                }
+                var levelMap5: LevelMap = (this : Entity).getLevelMap();
                 var levelMap6: LevelMap;
                 var flag5: Bool;
                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag) {
-                        if ((this : Entity)._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = (this : Entity)._level.map;
-                        }
+                        levelMap6 = (this : Entity).getLevelMap();
                         if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                             if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -665,12 +574,7 @@ class Hammer extends en.Mob {
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap7: LevelMap;
-                    if ((this : Entity)._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = (this : Entity)._level.map;
-                    }
+                    var levelMap7: LevelMap = (this : Entity).getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -719,21 +623,12 @@ class Hammer extends en.Mob {
             if (flag7) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap8: LevelMap;
-                    if (entity._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = entity._level.map;
-                    }
+                    var levelMap8: LevelMap = entity.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = entity._level.map;
-                            }
+                            levelMap9 = entity.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                     if (levelMap9.hasColl(n25, i + 1)) {
@@ -756,12 +651,7 @@ class Hammer extends en.Mob {
                     }
                     var flag9: Bool;
                     if (!flag8) {
-                        var levelMap10: LevelMap;
-                        if (entity._level == null) {
-                            levelMap10 = null;
-                        } else {
-                            levelMap10 = entity._level.map;
-                        }
+                        var levelMap10: LevelMap = entity.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -788,21 +678,12 @@ class Hammer extends en.Mob {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap11: LevelMap;
-                    if (entity._level == null) {
-                        levelMap11 = null;
-                    } else {
-                        levelMap11 = entity._level.map;
-                    }
+                    var levelMap11: LevelMap = entity.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = entity._level.map;
-                            }
+                            levelMap12 = entity.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                     if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -825,12 +706,7 @@ class Hammer extends en.Mob {
                     }
                     var flag11: Bool;
                     if (!flag10) {
-                        var levelMap13: LevelMap;
-                        if (entity._level == null) {
-                            levelMap13 = null;
-                        } else {
-                            levelMap13 = entity._level.map;
-                        }
+                        var levelMap13: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -968,12 +844,7 @@ class Hammer extends en.Mob {
                 var rtOwner:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx2: Int = aTarget2.cx;
                     var cy2: Int = aTarget2.cy;
                     hasColl = levelMap.hasColl(cx2, cy2);
@@ -993,21 +864,12 @@ class Hammer extends en.Mob {
                         var n6: Int = centerCy;
                         var n7: Int = aTargetCx;
                         var n8: Int = aTargetCenterCy;
-                        var levelMap2: LevelMap;
-                        if ((this : Entity)._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = (this : Entity)._level.map;
-                        }
+                        var levelMap2: LevelMap = (this : Entity).getLevelMap();
                         var levelMap3: LevelMap;
                         var flag2: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = (this : Entity)._level.map;
-                                }
+                                levelMap3 = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -1030,12 +892,7 @@ class Hammer extends en.Mob {
                         }
                         var flag3: Bool;
                         if (!flag2) {
-                            var levelMap4: LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = (this : Entity)._level.map;
-                            }
+                            var levelMap4: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit2: Int = cast(rtLimit, Int);
                             var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -1049,21 +906,12 @@ class Hammer extends en.Mob {
                         }
                         var flag4: Bool;
                         if (flag3) {
-                            var levelMap5: LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = (this : Entity)._level.map;
-                            }
+                            var levelMap5: LevelMap = (this : Entity).getLevelMap();
                             var levelMap6: LevelMap;
                             var flag5: Bool;
                             if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (rtFlag) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = (this : Entity)._level.map;
-                                    }
+                                    levelMap6 = (this : Entity).getLevelMap();
                                     if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -1086,12 +934,7 @@ class Hammer extends en.Mob {
                             }
                             var flag6: Bool;
                             if (!flag5) {
-                                var levelMap7: LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = (this : Entity)._level.map;
-                                }
+                                var levelMap7: LevelMap = (this : Entity).getLevelMap();
                                 var rtLimit3: Int = cast(rtLimit, Int);
                                 var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -1142,21 +985,12 @@ class Hammer extends en.Mob {
                             if (flag7) {
                                 var n24: Int;
                                 for (i in n5...(n7 + 1)) {
-                                    var levelMap8: LevelMap;
-                                    if (rtOwner._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = rtOwner._level.map;
-                                    }
+                                    var levelMap8: LevelMap = rtOwner.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag9: Bool;
                                     if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = rtOwner._level.map;
-                                            }
+                                            levelMap9 = rtOwner.getLevelMap();
                                             if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[n22 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n22, i + 1)) {
@@ -1179,12 +1013,7 @@ class Hammer extends en.Mob {
                                     }
                                     var flag10: Bool;
                                     if (!flag9) {
-                                        var levelMap10: LevelMap;
-                                        if (rtOwner._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = rtOwner._level.map;
-                                        }
+                                        var levelMap10: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
                                         var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -1211,21 +1040,12 @@ class Hammer extends en.Mob {
                             } else {
                                 var n26: Int;
                                 for (i2 in n5...(n7 + 1)) {
-                                    var levelMap11: LevelMap;
-                                    if (rtOwner._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = rtOwner._level.map;
-                                    }
+                                    var levelMap11: LevelMap = rtOwner.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag11: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = rtOwner._level.map;
-                                            }
+                                            levelMap12 = rtOwner.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i2 + n22 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i2, n22 + 1)) {
@@ -1248,12 +1068,7 @@ class Hammer extends en.Mob {
                                     }
                                     var flag12: Bool;
                                     if (!flag11) {
-                                        var levelMap13: LevelMap;
-                                        if (rtOwner._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = rtOwner._level.map;
-                                        }
+                                        var levelMap13: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
                                         var cellIdx: Int = i2 + n22 * levelMap13.wid;

@@ -49,34 +49,18 @@ class Runner extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this._level.map;
-                            }
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -84,11 +68,7 @@ class Runner extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -118,34 +98,18 @@ class Runner extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this._level.map;
-                            }
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -153,11 +117,7 @@ class Runner extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -183,34 +143,18 @@ class Runner extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this._level.map;
-                            }
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -218,11 +162,7 @@ class Runner extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -252,34 +192,18 @@ class Runner extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this._level.map;
-                            }
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -287,11 +211,7 @@ class Runner extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -466,20 +386,12 @@ class Runner extends en.Mob {
                 var infRadius: Float = inf.radius;
                 var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
                 for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(infRadius))) {
-                    if (self._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = self._level.map;
-                    }
+                    levelMap = self.getLevelMap();
                     var x2: Int = item.x;
                     var y2: Int = item.y;
                     var hasColl: Bool;
                     if (!(levelMap.hasColl(x2, y2))) {
-                        if (self._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = self._level.map;
-                        }
+                        levelMap2 = self.getLevelMap();
                         var x3: Int = item.x;
                         var belowItemY: Int = item.y + 1;
                         hasColl = levelMap2.hasColl(x3, belowItemY);
@@ -488,11 +400,7 @@ class Runner extends en.Mob {
                     }
                     var flag2: Bool;
                     if (hasColl) {
-                        if (self._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = self._level.map;
-                        }
+                        levelMap3 = self.getLevelMap();
                         var cellIdx: Int = item.x + item.y * levelMap3.wid;
                         var flag: Bool;
                         if (cellIdx >= levelMap3.fastSpots.length) {
@@ -508,28 +416,16 @@ class Runner extends en.Mob {
                     }
                     var flag3: Bool;
                     if (flag2) {
-                        if (self._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = self._level.map;
-                        }
+                        levelMap4 = self.getLevelMap();
                         flag3 = levelMap4.platformGrid[item.x + (item.y + 1) * levelMap4.wid] != null;
                     } else {
                         flag3 = false;
                     }
                     if (flag3) {
-                        if (self._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = self._level.map;
-                        }
+                        levelMap5 = self.getLevelMap();
                         var roomAt: Room = levelMap5.getRoomAt(item.x, item.y);
                         if (roomAt != null) {
-                            if (self._level == null) {
-                                levelMap6 = null;
-                            } else {
-                                levelMap6 = self._level.map;
-                            }
+                            levelMap6 = self.getLevelMap();
                             var rType: String = levelMap6.getRoomAt(item.x, item.y).rType;
                             if (rType != "SpecialPauseGameTime") {
                                 pts.push(item);

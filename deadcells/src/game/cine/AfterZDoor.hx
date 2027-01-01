@@ -30,11 +30,7 @@ class AfterZDoor extends GameCinematic {
             hasColl2 = true;
         }
         if (hasColl2) {
-            var dir: Int = (hero.dir * -1 >= 0 ? 1 : -1);
-            if (hero.onDirChange != null && hero.dir != dir) {
-                hero.onDirChange(dir);
-            }
-            @:bypassAccessor hero.dir = dir;
+            hero.dir = hero.dir * -1;
         }
         this.cm.create({
             hero.set_sprAlpha(0.0);

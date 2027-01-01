@@ -209,7 +209,7 @@ class OldMobSkill extends OldSkill {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 hasColl = false;
             } else {
-                var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                var levelMap: LevelMap = owner4.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -227,18 +227,14 @@ class OldMobSkill extends OldSkill {
                     var n6: Int = ownerCenterCy;
                     var n7: Int = eCx;
                     var n8: Int = eCenterCy;
-                    var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                    var levelMap2: LevelMap = owner4.getLevelMap();
                     var levelMap3: LevelMap;
                     var flag4: Bool;
                     if ((ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) && (!(levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0))) {
                         flag4 = true;
                     } else {
                         if (pickFlag) {
-                            if (owner4._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = owner4._level.map;
-                            }
+                            levelMap3 = owner4.getLevelMap();
                             if ((ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) && (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0)) {
                                 if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
                                     flag4 = ({ var probeY: Int = ownerCenterCy - 1; ownerCx >= 0 && ownerCx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[ownerCx + probeY * levelMap3.wid] & 512 != 0; });
@@ -254,7 +250,7 @@ class OldMobSkill extends OldSkill {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap4: LevelMap = owner4.getLevelMap();
                         var pickLimit2: Int = cast(pickLimit, Int);
                         var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -268,18 +264,14 @@ class OldMobSkill extends OldSkill {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap5: LevelMap = owner4.getLevelMap();
                         var levelMap6: LevelMap;
                         var flag7: Bool;
                         if ((eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) && (!(levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0))) {
                             flag7 = true;
                         } else {
                             if (pickFlag) {
-                                if (owner4._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = owner4._level.map;
-                                }
+                                levelMap6 = owner4.getLevelMap();
                                 if ((eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) && (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0)) {
                                     if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
                                         flag7 = ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[eCx + probeY * levelMap6.wid] & 512 != 0; });
@@ -295,7 +287,7 @@ class OldMobSkill extends OldSkill {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap7: LevelMap = owner4.getLevelMap();
                             var pickLimit3: Int = cast(pickLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -346,7 +338,7 @@ class OldMobSkill extends OldSkill {
                         if (flag9) {
                             var n24: Int = n7 + 1;
                             for (i in n5...n24) {
-                                var levelMap8: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap8: LevelMap = owner4.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var collisions: Array<Int>;
                                 var wid: Int;
@@ -365,11 +357,7 @@ class OldMobSkill extends OldSkill {
                                         var wid3: Int = levelMap8.wid;
                                         if (levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (owner4._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = owner4._level.map;
-                                                }
+                                                levelMap9 = owner4.getLevelMap();
                                                 if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     collisions = cast levelMap9.collisions;
                                                     wid = levelMap9.wid;
@@ -398,11 +386,7 @@ class OldMobSkill extends OldSkill {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (owner4._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = owner4._level.map;
-                                        }
+                                        levelMap9 = owner4.getLevelMap();
                                         if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             collisions = cast levelMap9.collisions;
                                             wid = levelMap9.wid;
@@ -426,7 +410,7 @@ class OldMobSkill extends OldSkill {
                                 }
                                 var flag13: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var levelMap10: LevelMap = owner4.getLevelMap();
                                     var pickLimit4: Int = cast(pickLimit, Int);
                                     var wid4: Int = levelMap10.wid;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -455,7 +439,7 @@ class OldMobSkill extends OldSkill {
                         } else {
                             var n28: Int = n7 + 1;
                             for (i2 in n5...n28) {
-                                var levelMap11: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap11: LevelMap = owner4.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid8: Int;
@@ -474,11 +458,7 @@ class OldMobSkill extends OldSkill {
                                         var wid6: Int = levelMap11.wid;
                                         if (levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (owner4._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = owner4._level.map;
-                                                }
+                                                levelMap12 = owner4.getLevelMap();
                                                 if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                                     collisions2 = cast levelMap12.collisions;
                                                     wid8 = levelMap12.wid;
@@ -507,11 +487,7 @@ class OldMobSkill extends OldSkill {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (owner4._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = owner4._level.map;
-                                        }
+                                        levelMap12 = owner4.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                             collisions2 = cast levelMap12.collisions;
                                             wid8 = levelMap12.wid;
@@ -535,7 +511,7 @@ class OldMobSkill extends OldSkill {
                                 }
                                 var flag16: Bool;
                                 if (!flag14) {
-                                    var levelMap13: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var levelMap13: LevelMap = owner4.getLevelMap();
                                     var pickLimit5: Int = cast(pickLimit, Int);
                                     var wid7: Int = levelMap13.wid;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -2851,7 +2827,7 @@ class OldMobSkill extends OldSkill {
             if (owner._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (owner._level == null ? null : owner._level.map);
+                var levelMap: LevelMap = owner.getLevelMap();
                 roomAt = levelMap.getRoomAt(owner.cx, owner.cy);
             }
         } else {
@@ -2861,7 +2837,7 @@ class OldMobSkill extends OldSkill {
         if (e._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+            var levelMap2: LevelMap = e.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
         }
         return roomAt != roomAt2;

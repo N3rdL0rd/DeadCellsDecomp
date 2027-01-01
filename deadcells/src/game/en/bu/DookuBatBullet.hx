@@ -53,11 +53,7 @@ class DookuBatBullet extends en.Bullet {
         this.atk = atk;
         atk.carrier = this;
         this.maxDist = 600.0;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.splatters = splatters;
         this.amplitude = amp;
         this.waveFrequency = frequency;

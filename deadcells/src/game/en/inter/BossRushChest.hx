@@ -123,7 +123,7 @@ class BossRushChest extends en.Interactive {
         var godRays: HSpriteBE = this.godRays;
         godRays.colorize(2575891);
         this.godRays.x = super.get_headX();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var value4: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = value4 * 24.0;
         this.godRays.a = 1.0;
@@ -245,7 +245,7 @@ class BossRushChest extends en.Interactive {
                     if (entitiesByCla._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: LevelMap = (entitiesByCla._level == null ? null : entitiesByCla._level.map);
+                        var levelMap: LevelMap = entitiesByCla.getLevelMap();
                         roomAt = levelMap.getRoomAt(entitiesByCla.cx, entitiesByCla.cy);
                     }
                     if (roomAt.rType == "Entrance") {
@@ -264,7 +264,7 @@ class BossRushChest extends en.Interactive {
         var data: tool.bossRush.BossRushData = pr.Game.ME.user.userStats.bossRushData;
         var length: tool.bossRush.BossRushModeLength = mode.getLength();
         var diff: tool.bossRush.BossRushModeDifficulty = mode.getDifficulty();
-        var step: Int = switch ((this._level == null ? null : this._level.game.user).br_numActivated()) {
+        var step: Int = switch (this.getUser().br_numActivated()) {
             case 0, 1, 2: 1;
             case 3, 4: 2;
             case 5: 3;
@@ -527,7 +527,7 @@ class BossRushChest extends en.Interactive {
             var rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = gameHero2.cx;
                 var cy2: Int = gameHero2.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -547,16 +547,12 @@ class BossRushChest extends en.Interactive {
                     var n6: Int = centerCy;
                     var n7: Int = gameHeroCx;
                     var n8: Int = gameHeroCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag3: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -579,7 +575,7 @@ class BossRushChest extends en.Interactive {
                     }
                     var flag4: Bool;
                     if (!flag3) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit: Int = cast(rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -593,16 +589,12 @@ class BossRushChest extends en.Interactive {
                     }
                     var flag5: Bool;
                     if (flag4) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag6: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag0) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -625,7 +617,7 @@ class BossRushChest extends en.Interactive {
                         }
                         var flag7: Bool;
                         if (!flag6) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit0, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -676,7 +668,7 @@ class BossRushChest extends en.Interactive {
                         if (flag8) {
                             var n24: Int;
                             for (i in n5...(n7 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var list: Array<Int>;
                                 var n25: Int;
@@ -685,11 +677,7 @@ class BossRushChest extends en.Interactive {
                                 var flag10: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        if (rtOwner0._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner0._level.map;
-                                        }
+                                        levelMap9 = rtOwner0.getLevelMap();
                                         if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             collision = levelMap9.collisions[n22 + i * levelMap9.wid];
                                             if (collision & 8 != 0) {
@@ -713,7 +701,7 @@ class BossRushChest extends en.Interactive {
                                 }
                                 var flag11: Bool;
                                 if (!flag10) {
-                                    var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
                                     var wid4: Int;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -742,7 +730,7 @@ class BossRushChest extends en.Interactive {
                         } else {
                             var n29: Int;
                             for (i2 in n5...(n7 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var list2: Array<Int>;
                                 var n30: Int;
@@ -751,11 +739,7 @@ class BossRushChest extends en.Interactive {
                                 var flag12: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        if (rtOwner0._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner0._level.map;
-                                        }
+                                        levelMap12 = rtOwner0.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                             collision2 = levelMap12.collisions[i2 + n22 * levelMap12.wid];
                                             if (collision2 & 8 != 0) {
@@ -779,7 +763,7 @@ class BossRushChest extends en.Interactive {
                                 }
                                 var flag13: Bool;
                                 if (!flag12) {
-                                    var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit0, Int);
                                     var wid7: Int;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -905,7 +889,7 @@ class BossRushChest extends en.Interactive {
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
             var hasColl2: Bool = (Std.is(gameHero4, en.inter.Door) || Std.is(gameHero4, en.active.EtheralDoorSocle))
-                && (this._level == null ? null : this._level.map).hasColl(gameHero4.cx, gameHero4.cy);
+                && this.getLevelMap().hasColl(gameHero4.cx, gameHero4.cy);
             if (hasColl2) {
                 flag18 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, (null : Null<Int>));
             } else {
@@ -919,16 +903,12 @@ class BossRushChest extends en.Interactive {
                     var n60: Int = centerCy;
                     var n61: Int = gameHeroCx;
                     var n62: Int = gameHeroCenterCy;
-                    var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap15: LevelMap = (this : Entity).getLevelMap();
                     var levelMap16: LevelMap;
                     var flag20: Bool;
                     if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                         if (rtFlag1) {
-                            if ((this : Entity)._level == null) {
-                                levelMap16 = null;
-                            } else {
-                                levelMap16 = (this : Entity)._level.map;
-                            }
+                            levelMap16 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                                 if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                     if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -951,7 +931,7 @@ class BossRushChest extends en.Interactive {
                     }
                     var flag21: Bool;
                     if (!flag20) {
-                        var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap17: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit6: Int = cast(rtLimit1, Int);
                         var cellIdx: Int = cx + centerCy * levelMap17.wid;
                         if (cellIdx >= levelMap17.fastSpots.length) {
@@ -965,16 +945,12 @@ class BossRushChest extends en.Interactive {
                     }
                     var flag22: Bool;
                     if (flag21) {
-                        var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap18: LevelMap = (this : Entity).getLevelMap();
                         var levelMap19: LevelMap;
                         var flag23: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap18.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap18.hei) || levelMap18.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap18.collisions[gameHeroCx + gameHeroCenterCy * levelMap18.wid] & 4 == 0) {
                             if (rtFlag1) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap19 = null;
-                                } else {
-                                    levelMap19 = (this : Entity)._level.map;
-                                }
+                                levelMap19 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap19.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap19.hei) {
                                     if (levelMap19.collisions[gameHeroCx + gameHeroCenterCy * levelMap19.wid] & 8 != 0) {
                                         if (levelMap19.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -997,7 +973,7 @@ class BossRushChest extends en.Interactive {
                         }
                         var flag24: Bool;
                         if (!flag23) {
-                            var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap20: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit7: Int = cast(rtLimit1, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap20.wid;
                             if (cellIdx >= levelMap20.fastSpots.length) {
@@ -1048,7 +1024,7 @@ class BossRushChest extends en.Interactive {
                         if (flag25) {
                             var n78: Int;
                             for (i5 in n59...(n61 + 1)) {
-                                var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap22: LevelMap;
                                 var list3: Array<Int>;
                                 var n79: Int;
@@ -1057,11 +1033,7 @@ class BossRushChest extends en.Interactive {
                                 var flag27: Bool;
                                 if (!(n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n76 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n76 + i5 * levelMap21.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        if (rtOwner1._level == null) {
-                                            levelMap22 = null;
-                                        } else {
-                                            levelMap22 = rtOwner1._level.map;
-                                        }
+                                        levelMap22 = rtOwner1.getLevelMap();
                                         if (n76 >= 0 && n76 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                             collision3 = levelMap22.collisions[n76 + i5 * levelMap22.wid];
                                             if (collision3 & 8 != 0) {
@@ -1085,7 +1057,7 @@ class BossRushChest extends en.Interactive {
                                 }
                                 var flag19: Bool;
                                 if (!flag27) {
-                                    var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit8: Int = cast(rtLimit1, Int);
                                     var wid10: Int;
                                     var cellIdx: Int = n76 + i5 * levelMap23.wid;
@@ -1114,7 +1086,7 @@ class BossRushChest extends en.Interactive {
                         } else {
                             var n83: Int;
                             for (i6 in n59...(n61 + 1)) {
-                                var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap25: LevelMap;
                                 var list4: Array<Int>;
                                 var n84: Int;
@@ -1123,11 +1095,7 @@ class BossRushChest extends en.Interactive {
                                 var flag28: Bool;
                                 if (!(i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei ? levelMap24.collisions[i6 + n76 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n76 * levelMap24.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        if (rtOwner1._level == null) {
-                                            levelMap25 = null;
-                                        } else {
-                                            levelMap25 = rtOwner1._level.map;
-                                        }
+                                        levelMap25 = rtOwner1.getLevelMap();
                                         if (i6 >= 0 && i6 < levelMap25.wid && n76 >= 0 && n76 < levelMap25.hei) {
                                             collision4 = levelMap25.collisions[i6 + n76 * levelMap25.wid];
                                             if (collision4 & 8 != 0) {
@@ -1151,7 +1119,7 @@ class BossRushChest extends en.Interactive {
                                 }
                                 var flag29: Bool;
                                 if (!flag28) {
-                                    var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit9: Int = cast(rtLimit1, Int);
                                     var wid13: Int;
                                     var cellIdx: Int = i6 + n76 * levelMap26.wid;
@@ -1254,8 +1222,7 @@ class BossRushChest extends en.Interactive {
             flag18 = false;
         }
         if (flag18 && !this.isFocused && !this.isOpen) {
-            var viewport2: Viewport = this._level.viewport;
-            viewport2.tw.createMs(viewport2.zoom, 1.25, 500.0).update(viewport2.updateSizes);
+            this._level.viewport.tweenZoom(1.25, 500.0);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;
@@ -1275,7 +1242,7 @@ class BossRushChest extends en.Interactive {
                 var rtLimit2:Null<Int> = null;
                 var rtOwner2:Entity = this;
                 var hasColl3: Bool = (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle))
-                    && (this._level == null ? null : this._level.map).hasColl(gameHero6.cx, gameHero6.cy);
+                    && this.getLevelMap().hasColl(gameHero6.cx, gameHero6.cy);
                 var flag35: Bool;
                 if (hasColl3) {
                     flag35 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
@@ -1290,16 +1257,12 @@ class BossRushChest extends en.Interactive {
                         var n114: Int = centerCy;
                         var n115: Int = gameHeroCx;
                         var n116: Int = gameHeroCenterCy;
-                        var levelMap28: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap28: LevelMap = (this : Entity).getLevelMap();
                         var levelMap29: LevelMap;
                         var flag36: Bool;
                         if (!(cx >= 0 && cx < levelMap28.wid && centerCy >= 0 && centerCy < levelMap28.hei) || levelMap28.hasColl(cx, centerCy) && levelMap28.collisions[cx + centerCy * levelMap28.wid] & 4 == 0) {
                             if (rtFlag2) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap29 = null;
-                                } else {
-                                    levelMap29 = (this : Entity)._level.map;
-                                }
+                                levelMap29 = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap29.wid && centerCy >= 0 && centerCy < levelMap29.hei) {
                                     if (levelMap29.collisions[cx + centerCy * levelMap29.wid] & 8 != 0) {
                                         if (levelMap29.hasColl(cx, centerCy + 1)) {
@@ -1322,7 +1285,7 @@ class BossRushChest extends en.Interactive {
                         }
                         var flag37: Bool;
                         if (!flag36) {
-                            var levelMap30: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap30: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit10: Int = cast(rtLimit2, Int);
                             var cellIdx: Int = cx + centerCy * levelMap30.wid;
                             if (cellIdx >= levelMap30.fastSpots.length) {
@@ -1337,16 +1300,12 @@ class BossRushChest extends en.Interactive {
                         }
                         var flag38: Bool;
                         if (flag37) {
-                            var levelMap31: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap31: LevelMap = (this : Entity).getLevelMap();
                             var levelMap32: LevelMap;
                             var flag39: Bool;
                             if (!(gameHeroCx >= 0 && gameHeroCx < levelMap31.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap31.hei) || levelMap31.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap31.collisions[gameHeroCx + gameHeroCenterCy * levelMap31.wid] & 4 == 0) {
                                 if (rtFlag2) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap32 = null;
-                                    } else {
-                                        levelMap32 = (this : Entity)._level.map;
-                                    }
+                                    levelMap32 = (this : Entity).getLevelMap();
                                     if (gameHeroCx >= 0 && gameHeroCx < levelMap32.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap32.hei) {
                                         if (levelMap32.collisions[gameHeroCx + gameHeroCenterCy * levelMap32.wid] & 8 != 0) {
                                             if (levelMap32.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -1369,7 +1328,7 @@ class BossRushChest extends en.Interactive {
                             }
                             var flag40: Bool;
                             if (!flag39) {
-                                var levelMap33: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap33: LevelMap = (this : Entity).getLevelMap();
                                 var rtLimit11: Int = cast(rtLimit2, Int);
                                 var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap33.wid;
                                 if (cellIdx >= levelMap33.fastSpots.length) {
@@ -1420,7 +1379,7 @@ class BossRushChest extends en.Interactive {
                             if (flag41) {
                                 var n132: Int;
                                 for (i9 in n113...(n115 + 1)) {
-                                    var levelMap34: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap34: LevelMap = rtOwner2.getLevelMap();
                                     var levelMap35: LevelMap;
                                     var list5: Array<Int>;
                                     var n133: Int;
@@ -1429,11 +1388,7 @@ class BossRushChest extends en.Interactive {
                                     var flag43: Bool;
                                     if (!(n130 >= 0 && n130 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei) || (n130 >= 0 && n130 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei ? levelMap34.collisions[n130 + i9 * levelMap34.wid] & 1 != 0 : true) && levelMap34.collisions[n130 + i9 * levelMap34.wid] & 4 == 0) {
                                         if (rtFlag2) {
-                                            if (rtOwner2._level == null) {
-                                                levelMap35 = null;
-                                            } else {
-                                                levelMap35 = rtOwner2._level.map;
-                                            }
+                                            levelMap35 = rtOwner2.getLevelMap();
                                             if (n130 >= 0 && n130 < levelMap35.wid && i9 >= 0 && i9 < levelMap35.hei) {
                                                 collision5 = levelMap35.collisions[n130 + i9 * levelMap35.wid];
                                                 if (collision5 & 8 != 0) {
@@ -1457,7 +1412,7 @@ class BossRushChest extends en.Interactive {
                                     }
                                     var flag44: Bool;
                                     if (!flag43) {
-                                        var levelMap36: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                        var levelMap36: LevelMap = rtOwner2.getLevelMap();
                                         var rtLimit12: Int = cast(rtLimit2, Int);
                                         var wid16: Int;
                                         var cellIdx: Int = n130 + i9 * levelMap36.wid;
@@ -1486,7 +1441,7 @@ class BossRushChest extends en.Interactive {
                             } else {
                                 var n137: Int;
                                 for (i10 in n113...(n115 + 1)) {
-                                    var levelMap37: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap37: LevelMap = rtOwner2.getLevelMap();
                                     var levelMap38: LevelMap;
                                     var list6: Array<Int>;
                                     var n138: Int;
@@ -1495,11 +1450,7 @@ class BossRushChest extends en.Interactive {
                                     var flag45: Bool;
                                     if (!(i10 >= 0 && i10 < levelMap37.wid && n130 >= 0 && n130 < levelMap37.hei) || (i10 >= 0 && i10 < levelMap37.wid && n130 >= 0 && n130 < levelMap37.hei ? levelMap37.collisions[i10 + n130 * levelMap37.wid] & 1 != 0 : true) && levelMap37.collisions[i10 + n130 * levelMap37.wid] & 4 == 0) {
                                         if (rtFlag2) {
-                                            if (rtOwner2._level == null) {
-                                                levelMap38 = null;
-                                            } else {
-                                                levelMap38 = rtOwner2._level.map;
-                                            }
+                                            levelMap38 = rtOwner2.getLevelMap();
                                             if (i10 >= 0 && i10 < levelMap38.wid && n130 >= 0 && n130 < levelMap38.hei) {
                                                 collision6 = levelMap38.collisions[i10 + n130 * levelMap38.wid];
                                                 if (collision6 & 8 != 0) {
@@ -1523,7 +1474,7 @@ class BossRushChest extends en.Interactive {
                                     }
                                     var flag46: Bool;
                                     if (!flag45) {
-                                        var levelMap39: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                        var levelMap39: LevelMap = rtOwner2.getLevelMap();
                                         var rtLimit13: Int = cast(rtLimit2, Int);
                                         var wid19: Int;
                                         var cellIdx: Int = i10 + n130 * levelMap39.wid;
@@ -1627,9 +1578,7 @@ class BossRushChest extends en.Interactive {
                 flag34 = true;
             }
             if (flag34 && this.isFocused) {
-                var viewport3: Viewport = this._level.viewport;
-
-                viewport3.tw.createMs(viewport3.zoom, 1.0, 500.0).update(viewport3.updateSizes);
+                this._level.viewport.tweenZoom(1.0, 500.0);
                 this.isFocused = false;
             }
         }
@@ -1655,8 +1604,7 @@ class BossRushChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function(): Void { FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null); }, 0.2);
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
         this.isFocused = false;
         var spr: HSprite = this.spr;
         spr.set(null, "chestBossRushOpen");

@@ -59,10 +59,10 @@ class Eye extends en.Mob {
         this.giant.rightHand.resetAction();
         this.giant.leftHand.setAffectS(5, 99999.0);
         this.giant.rightHand.setAffectS(5, 99999.0);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var br_numActivated: Int = user.br_numActivated();
         if (br_numActivated == 4) {
-            var user2: User = (this._level == null ? null : this._level.game.user);
+            var user2: User = this.getUser();
             if (!user2.itemMeta.hasPermanentItem("BossRune5") && !this._level.game.hero.inventory.hasAspect() && !this._level.game.get_isInSubMode()) {
                 new GiantDeath4(this._level.game.hero);
             } else {

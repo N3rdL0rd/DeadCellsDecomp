@@ -376,36 +376,20 @@ class HeroHead implements hxbit.Serializable {
         var collision: Int;
         var arg0Hero: en.Hero = this.hero;
         if (arg0Hero._level != null) {
-            if (arg0Hero._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = arg0Hero._level.map;
-            }
+            levelMap = arg0Hero.getLevelMap();
             if (levelMap != null) {
-                if (arg0Hero._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = arg0Hero._level.map;
-                }
+                levelMap2 = arg0Hero.getLevelMap();
                 var cx2: Int = arg0Hero.cx;
                 var belowArg0HeroCy: Int = arg0Hero.cy + 1;
                 if (levelMap2.hasColl(cx2, belowArg0HeroCy)) {
                     var yr2: Float = arg0Hero.yr;
-                    if (arg0Hero._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = arg0Hero._level.map;
-                    }
+                    levelMap3 = arg0Hero.getLevelMap();
                     if (yr2 >= levelMap3.getGroundYr(arg0Hero.cx, arg0Hero.cy, arg0Hero.xr, arg0Hero.yr) && arg0Hero.dy == 0.0) {
                         return true;
                     }
                 }
                 if (!arg0Hero.ignoreSlopes && Math.abs(arg0Hero.dy) < 0.1) {
-                    if (arg0Hero._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = arg0Hero._level.map;
-                    }
+                    levelMap4 = arg0Hero.getLevelMap();
                 } else {
                     return false;
                 }
@@ -432,7 +416,7 @@ class HeroHead implements hxbit.Serializable {
         var flag3: Bool;
         if (arg0Hero.collisionMode != CollisionMode.Ladder && arg0Hero.collisionMode != CollisionMode.WallGrab && this.hero.collisionMode != CollisionMode.Pully) {
             var arg0Hero2: en.Hero = this.hero;
-            var flag2: Bool = arg0Hero2._level != null && (arg0Hero2._level == null ? null : arg0Hero2._level.map) != null && ((arg0Hero2._level == null ? null : arg0Hero2._level.map).hasColl(arg0Hero2.cx, arg0Hero2.cy + 1) && arg0Hero2.yr >= (arg0Hero2._level == null ? null : arg0Hero2._level.map).getGroundYr(arg0Hero2.cx, arg0Hero2.cy, arg0Hero2.xr, arg0Hero2.yr) && arg0Hero2.dy == 0.0 || !arg0Hero2.ignoreSlopes && Math.abs(arg0Hero2.dy) < 0.1 && ({ var levelMap7: LevelMap = (arg0Hero2._level == null ? null : arg0Hero2._level.map); var cx: Int = arg0Hero2.cx; var cy: Int = arg0Hero2.cy; cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei && levelMap7.collisions[cx + cy * levelMap7.wid] & 512 != 0; }));
+            var flag2: Bool = arg0Hero2._level != null && arg0Hero2.getLevelMap() != null && (arg0Hero2.getLevelMap().hasColl(arg0Hero2.cx, arg0Hero2.cy + 1) && arg0Hero2.yr >= arg0Hero2.getLevelMap().getGroundYr(arg0Hero2.cx, arg0Hero2.cy, arg0Hero2.xr, arg0Hero2.yr) && arg0Hero2.dy == 0.0 || !arg0Hero2.ignoreSlopes && Math.abs(arg0Hero2.dy) < 0.1 && ({ var levelMap7: LevelMap = arg0Hero2.getLevelMap(); var cx: Int = arg0Hero2.cx; var cy: Int = arg0Hero2.cy; cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei && levelMap7.collisions[cx + cy * levelMap7.wid] & 512 != 0; }));
             flag3 = !flag2;
         } else {
             flag3 = false;
@@ -947,13 +931,13 @@ class HeroHead implements hxbit.Serializable {
             this.headNormalSb.alpha += ((Assets.checkBackFrames(this.hero.spr, 2) || this.hero.affects[48].length > 0 ? 0.0 : this.hero.spr.alpha) - this.headNormalSb.alpha) * 0.35;
             var hero: en.Hero = this.hero;
             var flag: Bool;
-            if (hero._level != null && (hero._level == null ? null : hero._level.map) != null) {
-                var groundMap: LevelMap = (hero._level == null ? null : hero._level.map);
+            if (hero._level != null && hero.getLevelMap() != null) {
+                var groundMap: LevelMap = hero.getLevelMap();
                 var groundX: Int = hero.cx;
                 var groundY: Int = hero.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0)) {
                     if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                        var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                        var slopeMap: LevelMap = hero.getLevelMap();
                         var slopeX: Int = hero.cx;
                         var slopeY: Int = hero.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

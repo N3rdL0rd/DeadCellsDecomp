@@ -40,34 +40,18 @@ class CastleKnight extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -75,11 +59,7 @@ class CastleKnight extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -109,34 +89,18 @@ class CastleKnight extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -144,11 +108,7 @@ class CastleKnight extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -228,19 +188,11 @@ class CastleKnight extends en.Mob {
             var radius3: Float = inf.radius;
             var n: Int = this.cx + Std.int(radius3);
             for (x in this.cx - Std.int(radius2)...n) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 cy2 = this.cy;
                 if (!(levelMap.hasColl(x, cy2))) {
                     max2 = cast(max, Float);
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     value2 = levelMap2.toCeilY(x, this.cy, null) + 1;
                     if (max2 < value2) {
                         value3 = max2;
@@ -745,7 +697,7 @@ class CastleKnight extends en.Mob {
                         if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                             flag12 = false;
                         } else {
-                            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap: LevelMap = this.getLevelMap();
                             var e1Cx15: Int = e2.cx;
                             var e1Cy15: Int = e2.cy;
                             if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
@@ -787,7 +739,7 @@ class CastleKnight extends en.Mob {
                                 var n: Int = y;
                                 var n2: Int = n10;
                                 var n3: Int = y2;
-                                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap2: LevelMap = this.getLevelMap();
                                 var levelMap3: LevelMap;
                                 var collisions: Array<Int>;
                                 var wid: Int;
@@ -806,11 +758,7 @@ class CastleKnight extends en.Mob {
                                         var wid5: Int = levelMap2.wid;
                                         if (levelMap2.collisions[n8 + y * levelMap2.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (this._level == null) {
-                                                    levelMap3 = null;
-                                                } else {
-                                                    levelMap3 = this._level.map;
-                                                }
+                                                levelMap3 = this.getLevelMap();
                                                 if (n8 >= 0 && n8 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                                     collisions = cast levelMap3.collisions;
                                                     wid = levelMap3.wid;
@@ -839,11 +787,7 @@ class CastleKnight extends en.Mob {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (this._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = this._level.map;
-                                        }
+                                        levelMap3 = this.getLevelMap();
                                         if (n8 >= 0 && n8 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                             collisions = cast levelMap3.collisions;
                                             wid = levelMap3.wid;
@@ -867,7 +811,7 @@ class CastleKnight extends en.Mob {
                                 }
                                 var flag8: Bool;
                                 if (!flag7) {
-                                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap4: LevelMap = this.getLevelMap();
                                     var pickLimit2: Int = cast(pickLimit, Int);
                                     var wid6: Int = levelMap4.wid;
                                     var cellIdx: Int = n8 + y * levelMap4.wid;
@@ -884,7 +828,7 @@ class CastleKnight extends en.Mob {
                                 }
                                 var flag17: Bool;
                                 if (flag8) {
-                                    var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap5: LevelMap = this.getLevelMap();
                                     var levelMap6: LevelMap;
                                     var collisions2: Array<Int>;
                                     var wid15: Int;
@@ -903,11 +847,7 @@ class CastleKnight extends en.Mob {
                                             var wid8: Int = levelMap5.wid;
                                             if (levelMap5.collisions[n10 + y2 * levelMap5.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (this._level == null) {
-                                                        levelMap6 = null;
-                                                    } else {
-                                                        levelMap6 = this._level.map;
-                                                    }
+                                                    levelMap6 = this.getLevelMap();
                                                     if (n10 >= 0 && n10 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                                         collisions2 = cast levelMap6.collisions;
                                                         wid15 = levelMap6.wid;
@@ -936,11 +876,7 @@ class CastleKnight extends en.Mob {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (this._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = this._level.map;
-                                            }
+                                            levelMap6 = this.getLevelMap();
                                             if (n10 >= 0 && n10 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                                 collisions2 = cast levelMap6.collisions;
                                                 wid15 = levelMap6.wid;
@@ -964,7 +900,7 @@ class CastleKnight extends en.Mob {
                                     }
                                     var flag19: Bool;
                                     if (!flag10) {
-                                        var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap7: LevelMap = this.getLevelMap();
                                         var pickLimit3: Int = cast(pickLimit, Int);
                                         var wid9: Int = levelMap7.wid;
                                         var cellIdx: Int = n10 + y2 * levelMap7.wid;
@@ -1017,7 +953,7 @@ class CastleKnight extends en.Mob {
                                     if (flag20) {
                                         var n6: Int = n2 + 1;
                                         for (i in n12...n6) {
-                                            var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap8: LevelMap = this.getLevelMap();
                                             var levelMap9: LevelMap;
                                             var collisions3: Array<Int>;
                                             var wid16: Int;
@@ -1036,11 +972,7 @@ class CastleKnight extends en.Mob {
                                                     var wid10: Int = levelMap8.wid;
                                                     if (levelMap8.collisions[n4 + i * levelMap8.wid] & 4 == 0) {
                                                         if (pickFlag) {
-                                                            if (this._level == null) {
-                                                                levelMap9 = null;
-                                                            } else {
-                                                                levelMap9 = this._level.map;
-                                                            }
+                                                            levelMap9 = this.getLevelMap();
                                                             if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                                 collisions3 = cast levelMap9.collisions;
                                                                 wid16 = levelMap9.wid;
@@ -1069,11 +1001,7 @@ class CastleKnight extends en.Mob {
                                                 }
                                             } else {
                                                 if (pickFlag) {
-                                                    if (this._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = this._level.map;
-                                                    }
+                                                    levelMap9 = this.getLevelMap();
                                                     if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         collisions3 = cast levelMap9.collisions;
                                                         wid16 = levelMap9.wid;
@@ -1097,7 +1025,7 @@ class CastleKnight extends en.Mob {
                                             }
                                             var flag15: Bool;
                                             if (!flag14) {
-                                                var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                                                var levelMap10: LevelMap = this.getLevelMap();
                                                 var pickLimit4: Int = cast(pickLimit, Int);
                                                 var wid11: Int = levelMap10.wid;
                                                 var cellIdx: Int = n4 + i * levelMap10.wid;
@@ -1126,7 +1054,7 @@ class CastleKnight extends en.Mob {
                                     } else {
                                         var n31: Int = n2 + 1;
                                         for (i2 in n12...n31) {
-                                            var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap11: LevelMap = this.getLevelMap();
                                             var levelMap12: LevelMap;
                                             var collisions4: Array<Int>;
                                             var wid17: Int;
@@ -1145,11 +1073,7 @@ class CastleKnight extends en.Mob {
                                                     var wid13: Int = levelMap11.wid;
                                                     if (levelMap11.collisions[i2 + n4 * levelMap11.wid] & 4 == 0) {
                                                         if (pickFlag) {
-                                                            if (this._level == null) {
-                                                                levelMap12 = null;
-                                                            } else {
-                                                                levelMap12 = this._level.map;
-                                                            }
+                                                            levelMap12 = this.getLevelMap();
                                                             if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
                                                                 collisions4 = cast levelMap12.collisions;
                                                                 wid17 = levelMap12.wid;
@@ -1178,11 +1102,7 @@ class CastleKnight extends en.Mob {
                                                 }
                                             } else {
                                                 if (pickFlag) {
-                                                    if (this._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = this._level.map;
-                                                    }
+                                                    levelMap12 = this.getLevelMap();
                                                     if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
                                                         collisions4 = cast levelMap12.collisions;
                                                         wid17 = levelMap12.wid;
@@ -1206,7 +1126,7 @@ class CastleKnight extends en.Mob {
                                             }
                                             var flag25: Bool;
                                             if (!flag23) {
-                                                var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                                                var levelMap13: LevelMap = this.getLevelMap();
                                                 var pickLimit5: Int = cast(pickLimit, Int);
                                                 var wid14: Int = levelMap13.wid;
                                                 var cellIdx: Int = i2 + n4 * levelMap13.wid;

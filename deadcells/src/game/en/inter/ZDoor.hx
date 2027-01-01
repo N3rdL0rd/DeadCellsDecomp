@@ -36,12 +36,12 @@ class ZDoor extends en.Interactive {
         this.activationPriority = 1.0;
         this.onScreenPadding = 200;
         super.setAffectS(31, 99999.0);
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx: Int = this.cx + 3;
         var cy2: Int = this.cy;
         var hasColl: Bool;
         if (!(levelMap.hasColl(cx, cy2))) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             var cx: Int = this.cx + 4;
             var cy3: Int = this.cy;
             hasColl = levelMap2.hasColl(cx, cy3);
@@ -49,10 +49,7 @@ class ZDoor extends en.Interactive {
             hasColl = true;
         }
         if (hasColl) {
-            if (this.onDirChange != null && this.dir != -1) {
-                this.onDirChange(-1);
-            }
-            @:bypassAccessor this.dir = -1;
+            this.dir = -1;
         }
         this.visited = false;
     }
@@ -109,7 +106,7 @@ class ZDoor extends en.Interactive {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         for (zl in roomAt.zLinks) {
@@ -336,7 +333,7 @@ class ZDoor extends en.Interactive {
                     var tr0RtOwner0:Entity = this;
                     var tr0Var24: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var tr0Var22: LevelMap = (this._level == null ? null : this._level.map);
+                        var tr0Var22: LevelMap = this.getLevelMap();
                         var tr0HCx: Int = e.cx;
                         var tr0HCy: Int = e.cy;
                         tr0Var24 = tr0Var22.hasColl(tr0HCx, tr0HCy);
@@ -355,19 +352,11 @@ class ZDoor extends en.Interactive {
                             var tr0Var34: Int = tr0Var140;
                             var tr0Var35: Int = tr0Var149;
                             var tr0Var36: Int = tr0Var162;
-                            if ((this : Entity)._level == null) {
-                                tr0Var165 = null;
-                            } else {
-                                tr0Var165 = (this : Entity)._level.map;
-                            }
+                            tr0Var165 = (this : Entity).getLevelMap();
                             var tr0Var42: Bool;
                             if (!(tr0Var132 >= 0 && tr0Var132 < tr0Var165.wid && tr0Var140 >= 0 && tr0Var140 < tr0Var165.hei) || tr0Var165.hasColl(tr0Var132, tr0Var140) && tr0Var165.collisions[tr0Var132 + tr0Var140 * tr0Var165.wid] & 4 == 0) {
                                 if (tr0RtFlag0) {
-                                    if ((this : Entity)._level == null) {
-                                        tr0Var27 = null;
-                                    } else {
-                                        tr0Var27 = (this : Entity)._level.map;
-                                    }
+                                    tr0Var27 = (this : Entity).getLevelMap();
                                     if (tr0Var132 >= 0 && tr0Var132 < tr0Var27.wid && tr0Var140 >= 0 && tr0Var140 < tr0Var27.hei) {
                                         if (tr0Var27.collisions[tr0Var132 + tr0Var140 * tr0Var27.wid] & 8 != 0) {
                                             if (tr0Var27.hasColl(tr0Var132, tr0Var140 + 1)) {
@@ -390,11 +379,7 @@ class ZDoor extends en.Interactive {
                             }
                             var tr0Var45: Bool;
                             if (!tr0Var42) {
-                                if ((this : Entity)._level == null) {
-                                    tr0Var251 = null;
-                                } else {
-                                    tr0Var251 = (this : Entity)._level.map;
-                                }
+                                tr0Var251 = (this : Entity).getLevelMap();
                                 var tr0Var253: Int = cast(tr0RtLimit0, Int);
                                 var tr0Var256: Int = tr0Var132 + tr0Var140 * tr0Var251.wid;
                                 if (tr0Var256 >= tr0Var251.fastSpots.length) {
@@ -409,19 +394,11 @@ class ZDoor extends en.Interactive {
                             }
                             var tr0Var377: Bool;
                             if (tr0Var45) {
-                                if ((this : Entity)._level == null) {
-                                    tr0Var267 = null;
-                                } else {
-                                    tr0Var267 = (this : Entity)._level.map;
-                                }
+                                tr0Var267 = (this : Entity).getLevelMap();
                                 var tr0Var49: Bool;
                                 if (!(tr0Var149 >= 0 && tr0Var149 < tr0Var267.wid && tr0Var162 >= 0 && tr0Var162 < tr0Var267.hei) || tr0Var267.hasColl(tr0Var149, tr0Var162) && tr0Var267.collisions[tr0Var149 + tr0Var162 * tr0Var267.wid] & 4 == 0) {
                                     if (tr0RtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            tr0Var40 = null;
-                                        } else {
-                                            tr0Var40 = (this : Entity)._level.map;
-                                        }
+                                        tr0Var40 = (this : Entity).getLevelMap();
                                         if (tr0Var149 >= 0 && tr0Var149 < tr0Var40.wid && tr0Var162 >= 0 && tr0Var162 < tr0Var40.hei) {
                                             if (tr0Var40.collisions[tr0Var149 + tr0Var162 * tr0Var40.wid] & 8 != 0) {
                                                 if (tr0Var40.hasColl(tr0Var149, tr0Var162 + 1)) {
@@ -444,11 +421,7 @@ class ZDoor extends en.Interactive {
                                 }
                                 var tr0Var50: Bool;
                                 if (!tr0Var49) {
-                                    if ((this : Entity)._level == null) {
-                                        tr0Var358 = null;
-                                    } else {
-                                        tr0Var358 = (this : Entity)._level.map;
-                                    }
+                                    tr0Var358 = (this : Entity).getLevelMap();
                                     var tr0Var360: Int = cast(tr0RtLimit0, Int);
                                     var tr0Var363: Int = tr0Var149 + tr0Var162 * tr0Var358.wid;
                                     if (tr0Var363 >= tr0Var358.fastSpots.length) {
@@ -497,11 +470,11 @@ class ZDoor extends en.Interactive {
                                 var tr0Var397: Bool = true;
                                 if (tr0Var386) {
                                     for (tr0Var398 in tr0Var163...(tr0Var35 + 1)) {
-                                        var tr0Var400: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                        var tr0Var400: LevelMap = tr0RtOwner0.getLevelMap();
                                         var tr0Var63: Bool;
                                         if (!(tr0Var54 >= 0 && tr0Var54 < tr0Var400.wid && tr0Var398 >= 0 && tr0Var398 < tr0Var400.hei) || (tr0Var54 >= 0 && tr0Var54 < tr0Var400.wid && tr0Var398 >= 0 && tr0Var398 < tr0Var400.hei ? tr0Var400.collisions[tr0Var54 + tr0Var398 * tr0Var400.wid] & 1 != 0 : true) && tr0Var400.collisions[tr0Var54 + tr0Var398 * tr0Var400.wid] & 4 == 0) {
                                             if (tr0RtFlag0) {
-                                                var tr0Var433: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                                var tr0Var433: LevelMap = tr0RtOwner0.getLevelMap();
                                                 if (tr0Var54 >= 0 && tr0Var54 < tr0Var433.wid && tr0Var398 >= 0 && tr0Var398 < tr0Var433.hei) {
                                                     if (tr0Var433.collisions[tr0Var54 + tr0Var398 * tr0Var433.wid] & 8 != 0) {
                                                         if (tr0Var433.hasColl(tr0Var54, tr0Var398 + 1)) {
@@ -524,7 +497,7 @@ class ZDoor extends en.Interactive {
                                         }
                                         var tr0Var65: Bool;
                                         if (!tr0Var63) {
-                                            var tr0Var487: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                            var tr0Var487: LevelMap = tr0RtOwner0.getLevelMap();
                                             var tr0Var489: Int = cast(tr0RtLimit0, Int);
                                             var tr0Var492: Int = tr0Var54 + tr0Var398 * tr0Var487.wid;
                                             if (tr0Var492 >= tr0Var487.fastSpots.length) {
@@ -549,11 +522,11 @@ class ZDoor extends en.Interactive {
                                     }
                                 } else {
                                     for (tr0Var514 in tr0Var163...(tr0Var35 + 1)) {
-                                        var tr0Var516: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                        var tr0Var516: LevelMap = tr0RtOwner0.getLevelMap();
                                         var tr0Var607: Bool;
                                         if (!(tr0Var514 >= 0 && tr0Var514 < tr0Var516.wid && tr0Var54 >= 0 && tr0Var54 < tr0Var516.hei) || (tr0Var514 >= 0 && tr0Var514 < tr0Var516.wid && tr0Var54 >= 0 && tr0Var54 < tr0Var516.hei ? tr0Var516.collisions[tr0Var514 + tr0Var54 * tr0Var516.wid] & 1 != 0 : true) && tr0Var516.collisions[tr0Var514 + tr0Var54 * tr0Var516.wid] & 4 == 0) {
                                             if (tr0RtFlag0) {
-                                                var tr0Var552: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                                var tr0Var552: LevelMap = tr0RtOwner0.getLevelMap();
                                                 if (tr0Var514 >= 0 && tr0Var514 < tr0Var552.wid && tr0Var54 >= 0 && tr0Var54 < tr0Var552.hei) {
                                                     if (tr0Var552.collisions[tr0Var514 + tr0Var54 * tr0Var552.wid] & 8 != 0) {
                                                         if (tr0Var552.hasColl(tr0Var514, tr0Var54 + 1)) {
@@ -576,7 +549,7 @@ class ZDoor extends en.Interactive {
                                         }
                                         var tr0Var617: Bool;
                                         if (!tr0Var607) {
-                                            var tr0Var609: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                            var tr0Var609: LevelMap = tr0RtOwner0.getLevelMap();
                                             var tr0Var611: Int = cast(tr0RtLimit0, Int);
                                             var tr0Var614: Int = tr0Var514 + tr0Var54 * tr0Var609.wid;
                                             if (tr0Var614 >= tr0Var609.fastSpots.length) {
@@ -699,23 +672,19 @@ class ZDoor extends en.Interactive {
         var flag: Bool;
         if (!this.lockZDoor && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null)) && super.canBeActivated(by)) {
             if (by._level != null) {
-                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap: LevelMap = by.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
+                    var levelMap2: LevelMap = by.getLevelMap();
                     var byCx: Int = by.cx;
                     var belowByCy: Int = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            if (by._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = by._level.map;
-                            }
+                            levelMap3 = by.getLevelMap();
                             cx = by.cx;
                             cy = by.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;

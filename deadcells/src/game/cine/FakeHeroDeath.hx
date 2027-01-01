@@ -89,11 +89,7 @@ class FakeHeroDeath extends GameCinematic {
         this.hero.setAffectS(13, 99999.0);
         if (this.queen != null && this.queen.spr != null) {
             var corpse2: en.HeroDeadCorpse = this.corpse;
-            var dir: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
-            if (corpse2.onDirChange != null && corpse2.dir != dir) {
-                corpse2.onDirChange(dir);
-            }
-            @:bypassAccessor corpse2.dir = dir;
+            corpse2.dir = -this.hero.lastAtkData.dirSourceToTarget();
             this.queen.setSpriteParent(this.container);
         }
         var homunculus: en.Homunculus = new en.Homunculus(this.hero._level, 0, 0, true, false, null);
@@ -104,11 +100,7 @@ class FakeHeroDeath extends GameCinematic {
         this.hom.disableRepellingForS(99999.0, true);
         this.hom.bodyScale = 0.0;
         var hom: en.Homunculus = this.hom;
-        var dir2: Int = (-this.corpse.dir >= 0 ? 1 : -1);
-        if (hom.onDirChange != null && hom.dir != dir2) {
-            hom.onDirChange(dir2);
-        }
-        @:bypassAccessor hom.dir = dir2;
+        hom.dir = -this.corpse.dir;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -189,23 +181,19 @@ class FakeHeroDeath extends GameCinematic {
             var corpse3: en.HeroDeadCorpse = this.corpse;
             var flag: Bool;
             if (corpse3._level != null) {
-                var levelMap: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
+                var levelMap: LevelMap = corpse3.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
+                    var levelMap2: LevelMap = corpse3.getLevelMap();
                     var cx2: Int = corpse3.cx;
                     var belowCorpseCy: Int = corpse3.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if (levelMap2.hasColl(cx2, belowCorpseCy) && corpse3.yr >= (corpse3._level == null ? null : corpse3._level.map).getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowCorpseCy) && corpse3.yr >= corpse3.getLevelMap().getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!corpse3.ignoreSlopes && Math.abs(corpse3.dy) < 0.1) {
-                            if (corpse3._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = corpse3._level.map;
-                            }
+                            levelMap3 = corpse3.getLevelMap();
                             cx = corpse3.cx;
                             cy = corpse3.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -283,17 +271,10 @@ class FakeHeroDeath extends GameCinematic {
         var arg0Hero2: en.Hero = this.hero;
         var arg0Queen: en.mob.boss.Queen = this.queen;
         var dir3: Int = arg0Hero2.dirTo(arg0Queen);
-        var dir4: Int = (dir3 >= 0 ? 1 : -1);
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != dir4) {
-            arg0Hero.onDirChange(dir4);
-        }
-        @:bypassAccessor arg0Hero.dir = dir4;
+        arg0Hero.dir = dir3;
     }, 0, null);
         this.cm.__add(function() {
-        var loop: AnimManager = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 0.5;
-        }
+        this.hero.spr.get_anim().play("Choke", null, null).loop(null).setSpeed(0.5);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.setDepth(Const.DP_ROOM_MAIN);
@@ -325,10 +306,7 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "heroBack");
         this.cm.__add(function() {
-        var anim: AnimManager = this.hero.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = 1.0;
-        }
+        this.hero.spr.get_anim().setSpeed(1.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.queen.handGlintFx();
@@ -337,11 +315,7 @@ class FakeHeroDeath extends GameCinematic {
         this.queen.grabbedHero = this.hero;
     }, 0, null);
         this.cm.__add(function() {
-        var setPlayRatio: AnimManager = this.queen.spr.get_anim().play("grab", null, null).setPlayRatio(0.66);
-        if (!setPlayRatio.destroyed && setPlayRatio.stack.length > 0) {
-            setPlayRatio.stack[setPlayRatio.stack.length - 1].speed = 0.5;
-        }
-        setPlayRatio.stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
+        this.queen.spr.get_anim().play("grab", null, null).setPlayRatio(0.66).setSpeed(0.5).stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "beheadedRisen");
@@ -400,10 +374,7 @@ class FakeHeroDeath extends GameCinematic {
         this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
     }, 0, null);
         this.cm.__add(function() {
-        var anim: AnimManager = this.hero.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = 0.0;
-        }
+        this.hero.spr.get_anim().setSpeed(0.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.flaskHeal(this.hero, 2337619);
@@ -460,10 +431,7 @@ class FakeHeroDeath extends GameCinematic {
         this.hero.removeAllAffects(13);
     }, 0, null);
         this.cm.__add(function() {
-        var anim: AnimManager = this.hero.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = 2.0;
-        }
+        this.hero.spr.get_anim().setSpeed(2.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.queen.say(Lang.t._("Now fight. For real, this time. || After Queen revived the beheaded."), null, null, null);

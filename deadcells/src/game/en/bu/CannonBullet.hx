@@ -95,7 +95,7 @@ class CannonBullet extends en.Bullet {
                 pickLimit = null;
                 var hasColl: Bool;
                 if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                    var levelMap: LevelMap = bomb.getLevelMap();
                     var e1Cx3: Int = e2.cx;
                     var e1Cy3: Int = e2.cy;
                     hasColl = levelMap.hasColl(e1Cx3, e1Cy3);
@@ -121,16 +121,12 @@ class CannonBullet extends en.Bullet {
                         var n7: Int = y;
                         var n8: Int = n4;
                         var n9: Int = y2;
-                        var levelMap2: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                        var levelMap2: LevelMap = bomb.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag2: Bool;
                         if (!(n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) || (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei ? levelMap2.collisions[n2 + y * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
-                                if (bomb._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = bomb._level.map;
-                                }
+                                levelMap3 = bomb.getLevelMap();
                                 if (n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                     if (levelMap3.collisions[n2 + y * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(n2, y + 1)) {
@@ -153,7 +149,7 @@ class CannonBullet extends en.Bullet {
                         }
                         var flag3: Bool;
                         if (!flag2) {
-                            var levelMap4: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                            var levelMap4: LevelMap = bomb.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int;
                             var cellIdx: Int = n2 + y * levelMap4.wid;
@@ -170,16 +166,12 @@ class CannonBullet extends en.Bullet {
                         }
                         var flag4: Bool;
                         if (flag3) {
-                            var levelMap5: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                            var levelMap5: LevelMap = bomb.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag5: Bool;
                             if (!(n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) || (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei ? levelMap5.collisions[n4 + y2 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
-                                    if (bomb._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = bomb._level.map;
-                                    }
+                                    levelMap6 = bomb.getLevelMap();
                                     if (n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                         if (levelMap6.collisions[n4 + y2 * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(n4, y2 + 1)) {
@@ -202,7 +194,7 @@ class CannonBullet extends en.Bullet {
                             }
                             var flag6: Bool;
                             if (!flag5) {
-                                var levelMap7: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                                var levelMap7: LevelMap = bomb.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int;
                                 var cellIdx: Int = n4 + y2 * levelMap7.wid;
@@ -255,16 +247,12 @@ class CannonBullet extends en.Bullet {
                             if (flag7) {
                                 var n25: Int;
                                 for (i in n6...(n8 + 1)) {
-                                    var levelMap8: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                                    var levelMap8: LevelMap = bomb.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag9: Bool;
                                     if (!(n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n23 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n23 + i * levelMap8.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (bomb._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = bomb._level.map;
-                                            }
+                                            levelMap9 = bomb.getLevelMap();
                                             if (n23 >= 0 && n23 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[n23 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n23, i + 1)) {
@@ -287,7 +275,7 @@ class CannonBullet extends en.Bullet {
                                     }
                                     var flag10: Bool;
                                     if (!flag9) {
-                                        var levelMap10: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                                        var levelMap10: LevelMap = bomb.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int;
                                         var cellIdx: Int = n23 + i * levelMap10.wid;
@@ -316,16 +304,12 @@ class CannonBullet extends en.Bullet {
                             } else {
                                 var n28: Int;
                                 for (i2 in n6...(n8 + 1)) {
-                                    var levelMap11: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                                    var levelMap11: LevelMap = bomb.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag11: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei ? levelMap11.collisions[i2 + n23 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n23 * levelMap11.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (bomb._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = bomb._level.map;
-                                            }
+                                            levelMap12 = bomb.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i2 + n23 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i2, n23 + 1)) {
@@ -348,7 +332,7 @@ class CannonBullet extends en.Bullet {
                                     }
                                     var flag12: Bool;
                                     if (!flag11) {
-                                        var levelMap13: LevelMap = (bomb._level == null ? null : bomb._level.map);
+                                        var levelMap13: LevelMap = bomb.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int;
                                         var cellIdx: Int = i2 + n23 * levelMap13.wid;
@@ -516,11 +500,7 @@ class CannonBullet extends en.Bullet {
         }
         var g: en.gr.RollingBomb = new en.gr.RollingBomb(this.parent, cast(this.weaponProps.duration2, Float), isFromHero, dx, frict);
         g.init();
-        var dir: Int = (this.dir >= 0 ? 1 : -1);
-        if (g.onDirChange != null && g.dir != dir) {
-            g.onDirChange(dir);
-        }
-        @:bypassAccessor g.dir = dir;
+        g.dir = this.dir;
         g.spr.pivot.copyFrom(this.spr.pivot);
         g.setPosPixel(this.spr.x, this.spr.y + 12.0);
         var gSpr: HSprite = g.spr;
@@ -541,7 +521,7 @@ class CannonBullet extends en.Bullet {
         super.onStep();
         var hasColl: Bool;
         if (this.yr > 0.45) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var belowCy: Int = this.cy + 1;
             hasColl = levelMap.hasColl(cx2, belowCy);

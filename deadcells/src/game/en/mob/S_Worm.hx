@@ -65,36 +65,20 @@ class S_Worm extends en.Mob {
         var arg0Cy: Int;
         var collision: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     if (arg0Yr >= levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         return true;
                     }
                 }
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    levelMap4 = this.getLevelMap();
                 } else {
                     return false;
                 }
@@ -174,11 +158,7 @@ class S_Worm extends en.Mob {
                 dir = this.dir;
             }
         }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     });
@@ -271,23 +251,19 @@ class S_Worm extends en.Mob {
         }
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -344,7 +320,7 @@ class S_Worm extends en.Mob {
         var rpOwner = this;
         var flag: Bool;
         if (super.get_pf() != null) {
-            var flag2: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             flag = !flag2;
         } else {
             flag = true;
@@ -353,7 +329,7 @@ class S_Worm extends en.Mob {
             if (this.aTarget == null) {
                 super.behaviour_platformPatrol();
             } else {
-                var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var inRange: Bool;
                 if (flag3 && super.get_mvWalk().curJump == null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
                     var aTarget3: Entity = this.aTarget;
@@ -472,7 +448,7 @@ class S_Worm extends en.Mob {
                         return;
                     }
                 }
-                var flag9: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag9: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var flag10: Bool;
                 if (flag9) {
                     var aTarget8: Entity = this.aTarget;
@@ -496,7 +472,7 @@ class S_Worm extends en.Mob {
                 if (flag11) {
                     super.getOldSkill("jumpAbove").prepare(null);
                 } else {
-                    var flag12: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var flag12: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     var flag13: Bool;
                     if (flag12) {
                         var aTarget9: Entity = this.aTarget;
@@ -508,7 +484,7 @@ class S_Worm extends en.Mob {
                     }
                     var hasColl: Bool;
                     if (flag13) {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx + this.dir;
                         var cy2: Int = this.cy;
                         hasColl = levelMap.hasColl(cx, cy2);
@@ -517,7 +493,7 @@ class S_Worm extends en.Mob {
                     }
                     var flag14: Bool;
                     if (hasColl) {
-                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap2: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx + this.dir;
                         var aboveCy: Int = this.cy - 1;
                         flag14 = !(levelMap2.hasColl(cx, aboveCy));
@@ -527,7 +503,7 @@ class S_Worm extends en.Mob {
                     if (flag14 && !this.cd.hasSetF("stepJump", this.cd.baseFps, false)) {
                         super.bump(this.dir * 0.3, -0.5, null);
                     } else {
-                        var flag15: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var flag15: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         var flag16: Bool;
                         if (flag15) {
                             var aTarget10: Entity = this.aTarget;
@@ -539,7 +515,7 @@ class S_Worm extends en.Mob {
                         }
                         var noColl: Bool;
                         if (flag16) {
-                            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap3: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx + this.dir;
                             var belowCy: Int = this.cy + 1;
                             noColl = !(levelMap3.hasColl(cx, belowCy));
@@ -548,7 +524,7 @@ class S_Worm extends en.Mob {
                         }
                         var hasColl2: Bool;
                         if (noColl) {
-                            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap4: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx + this.dir;
                             var cy: Int = this.cy + 2;
                             hasColl2 = levelMap4.hasColl(cx, cy);

@@ -106,7 +106,7 @@ class Lava extends en.LevelTrap {
         for (x in this.cx...n) {
             var n2: Int = this.cy + this.chei;
             for (y in this.cy...n2) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 levelMap.addSpot(23, x, y);
             }
         }
@@ -118,16 +118,16 @@ class Lava extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "lavaBg", cast 0, cast 0, Const.DP_ROOM_BACK, null, null, null);
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var lavaBg: Null<Int>;
         if (levelMap != null) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             if (levelMap2.biome != null) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 if (levelMap3.biome.lavaBg == null) {
                     lavaBg = 9115141;
                 } else {
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     lavaBg = levelMap4.biome.lavaBg;
                 }
             } else {
@@ -140,16 +140,16 @@ class Lava extends en.LevelTrap {
         var hSprite: HSprite = Assets.gameElements.h_get("lavaSurface");
         this.surface = hSprite;
         this._level.scroller.addChildAt(this.surface, Const.DP_ROOM_BACK);
-        var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap5: LevelMap = this.getLevelMap();
         var lavaSurface: Null<Int>;
         if (levelMap5 != null) {
-            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap6: LevelMap = this.getLevelMap();
             if (levelMap6.biome != null) {
-                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap7: LevelMap = this.getLevelMap();
                 if (levelMap7.biome.lavaBg == null) {
                     lavaSurface = 16567075;
                 } else {
-                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap8: LevelMap = this.getLevelMap();
                     lavaSurface = levelMap8.biome.lavaSurface;
                 }
             } else {
@@ -293,7 +293,7 @@ class Lava extends en.LevelTrap {
         surface4.rawTile.dy = iPoint3.y;
         surface3.scaleX = cwidPx2 / surface4.rawTile.width;
         if (!this.cd.hasSetS("lavaFx", 0.1, false)) {
-            this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 16567075 : ((this._level == null ? null : this._level.map)).biome.lavaSurface) : 16567075) : 16567075)), Int), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 9115141 : ((this._level == null ? null : this._level.map)).biome.lavaBg) : 9115141) : 9115141)), Int));
+            this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast((((this.getLevelMap()) != null ? ((this.getLevelMap()).biome != null ? ((this.getLevelMap()).biome.lavaBg == null ? 16567075 : (this.getLevelMap()).biome.lavaSurface) : 16567075) : 16567075)), Int), cast((((this.getLevelMap()) != null ? ((this.getLevelMap()).biome != null ? ((this.getLevelMap()).biome.lavaBg == null ? 9115141 : (this.getLevelMap()).biome.lavaBg) : 9115141) : 9115141)), Int));
         }
     }
 
@@ -325,7 +325,7 @@ class Lava extends en.LevelTrap {
         var dy: Float = ref.cy - this.cy;
         if ((dy < 0.0 ? -dy : dy) <= 2.0) {
             while (true) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var refCx: Int = ref.cx;
                 var aboveRefCy: Int = ref.cy - 1;
                 if (levelMap.hasColl(refCx, aboveRefCy)) {
@@ -338,17 +338,17 @@ class Lava extends en.LevelTrap {
         dh.keepOnly(function(element1) {
             var hasColl: Bool;
             if (element1.y < this.cy) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var x3: Int = element1.x;
                 var belowElementY: Int = element1.y + 1;
                 hasColl = levelMap2.hasColl(x3, belowElementY);
             } else {
                 hasColl = false;
             }
-            var flag: Bool = hasColl && !((this._level == null ? null : this._level.map).hasColl(element1.x, element1.y));
+            var flag: Bool = hasColl && !(this.getLevelMap().hasColl(element1.x, element1.y));
             var result: Bool;
             if (flag) {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 var cellIdx: Int = element1.x + element1.y * levelMap4.wid;
                 var notResult: Bool;
                 if (cellIdx >= levelMap4.fastSpots.length) {

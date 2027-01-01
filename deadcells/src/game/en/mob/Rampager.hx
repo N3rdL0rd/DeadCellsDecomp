@@ -66,7 +66,7 @@ class Rampager extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -84,7 +84,7 @@ class Rampager extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -118,10 +118,7 @@ class Rampager extends en.Mob {
         this.jumpBackSkl.addSurroundingCircle(inf.radius);
         this.jumpBackSkl.dynOnChargeStart = () -> {
         this.spr.get_anim().stopWithStateAnims();
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         return;
     };
         this.jumpBackSkl.dynOnExecute = (this_) -> {
@@ -136,11 +133,7 @@ class Rampager extends en.Mob {
             var cellX: Float = this.cx + this.xr;
             dir = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
         }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.spr.get_anim().stopWithStateAnims();
         this.jumpBackSkl.playReleaseSfx(null, null);
         var negDir: Int = -this.dir;
@@ -221,19 +214,12 @@ class Rampager extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         atk.playReleaseSfx(null, null);
         var p: HParticle = this._level.fx.playMobAttackAnim(this, fxId, 16777215, null, null);
         p.animSpd = atk.getCastSpeed();
@@ -370,31 +356,16 @@ class Rampager extends en.Mob {
         super.behaviourAi();
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: level.LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: level.LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: level.LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: level.LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        var levelMap3: level.LevelMap = this.getLevelMap();
                         var cx3: Int = this.cx;
                         var cy2: Int = this.cy;
                         flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
@@ -412,31 +383,16 @@ class Rampager extends en.Mob {
         if (flag && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget2: Entity = this.aTarget;
             if (aTarget2._level != null) {
-                var levelMap4: level.LevelMap;
-                if (aTarget2._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = aTarget2._level.map;
-                }
+                var levelMap4: level.LevelMap = aTarget2.getLevelMap();
                 if (levelMap4 != null) {
-                    var levelMap5: level.LevelMap;
-                    if (aTarget2._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = aTarget2._level.map;
-                    }
+                    var levelMap5: level.LevelMap = aTarget2.getLevelMap();
                     var cx4: Int = aTarget2.cx;
                     var belowATargetCy: Int = aTarget2.cy + 1;
-                    if ((cx4 >= 0 && cx4 < levelMap5.wid && belowATargetCy >= 0 && belowATargetCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowATargetCy * levelMap5.wid] & 1 != 0 : true) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
+                    if ((cx4 >= 0 && cx4 < levelMap5.wid && belowATargetCy >= 0 && belowATargetCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowATargetCy * levelMap5.wid] & 1 != 0 : true) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                            var levelMap6: level.LevelMap;
-                            if (aTarget2._level == null) {
-                                levelMap6 = null;
-                            } else {
-                                levelMap6 = aTarget2._level.map;
-                            }
+                            var levelMap6: level.LevelMap = aTarget2.getLevelMap();
                             var cx5: Int = aTarget2.cx;
                             var cy3: Int = aTarget2.cy;
                             flag2 = cx5 >= 0 && cx5 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei && levelMap6.collisions[cx5 + cy3 * levelMap6.wid] & 512 != 0;
@@ -485,31 +441,16 @@ class Rampager extends en.Mob {
             var flag5: Bool;
             if (flag4) {
                 if (this._level != null) {
-                    var levelMap7: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = this._level.map;
-                    }
+                    var levelMap7: level.LevelMap = this.getLevelMap();
                     if (levelMap7 != null) {
-                        var levelMap8: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap8 = null;
-                        } else {
-                            levelMap8 = this._level.map;
-                        }
+                        var levelMap8: level.LevelMap = this.getLevelMap();
                         var cx6: Int = this.cx;
                         var belowCy: Int = this.cy + 1;
-                        if ((cx6 >= 0 && cx6 < levelMap8.wid && belowCy >= 0 && belowCy < levelMap8.hei ? levelMap8.collisions[cx6 + belowCy * levelMap8.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        if ((cx6 >= 0 && cx6 < levelMap8.wid && belowCy >= 0 && belowCy < levelMap8.hei ? levelMap8.collisions[cx6 + belowCy * levelMap8.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             flag5 = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var levelMap9: level.LevelMap;
-                                if (this._level == null) {
-                                    levelMap9 = null;
-                                } else {
-                                    levelMap9 = this._level.map;
-                                }
+                                var levelMap9: level.LevelMap = this.getLevelMap();
                                 var cx7: Int = this.cx;
                                 var cy4: Int = this.cy;
                                 flag5 = cx7 >= 0 && cx7 < levelMap9.wid && cy4 >= 0 && cy4 < levelMap9.hei && levelMap9.collisions[cx7 + cy4 * levelMap9.wid] & 512 != 0;
@@ -537,12 +478,7 @@ class Rampager extends en.Mob {
                 if (this._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap10: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap10 = null;
-                    } else {
-                        levelMap10 = this._level.map;
-                    }
+                    var levelMap10: level.LevelMap = this.getLevelMap();
                     roomAt = levelMap10.getRoomAt(this.cx, this.cy);
                 }
                 var aTarget3: Entity = this.aTarget;
@@ -550,12 +486,7 @@ class Rampager extends en.Mob {
                 if (aTarget3._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap11: level.LevelMap;
-                    if (aTarget3._level == null) {
-                        levelMap11 = null;
-                    } else {
-                        levelMap11 = aTarget3._level.map;
-                    }
+                    var levelMap11: level.LevelMap = aTarget3.getLevelMap();
                     roomAt2 = levelMap11.getRoomAt(aTarget3.cx, aTarget3.cy);
                 }
                 flag6 = roomAt == roomAt2;
@@ -631,7 +562,7 @@ class Rampager extends en.Mob {
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
             if (Std.is(aTarget3, en.inter.Door) || Std.is(aTarget3, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = aTarget3.cx;
                 var cy2: Int = aTarget3.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -651,16 +582,12 @@ class Rampager extends en.Mob {
                     var n7: Int = centerCy;
                     var n8: Int = aTargetCx;
                     var n9: Int = aTargetCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag4: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -683,7 +610,7 @@ class Rampager extends en.Mob {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -697,16 +624,12 @@ class Rampager extends en.Mob {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag7: Bool;
                         if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                             if (flag3) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -729,7 +652,7 @@ class Rampager extends en.Mob {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -778,16 +701,12 @@ class Rampager extends en.Mob {
                         var flag10: Bool = true;
                         if (flag9) {
                             for (i in n6...(n8 + 1)) {
-                                var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap8: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag11: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap9 = roundtripReceiver.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n25, i + 1)) {
@@ -810,7 +729,7 @@ class Rampager extends en.Mob {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap10: LevelMap = roundtripReceiver.getLevelMap();
                                     var n27: Int = cast(n, Int);
                                     var cellIdx: Int = n25 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -835,16 +754,12 @@ class Rampager extends en.Mob {
                             }
                         } else {
                             for (i2 in n6...(n8 + 1)) {
-                                var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap11: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap12 = roundtripReceiver.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -867,7 +782,7 @@ class Rampager extends en.Mob {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap13: LevelMap = roundtripReceiver.getLevelMap();
                                     var n30: Int = cast(n, Int);
                                     var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {

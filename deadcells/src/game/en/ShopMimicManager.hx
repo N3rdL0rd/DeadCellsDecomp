@@ -48,14 +48,14 @@ class ShopMimicManager extends Entity {
             if (e._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap: LevelMap = e.getLevelMap();
                 roomAt = levelMap.getRoomAt(e.cx, e.cy);
             }
             var roomAt2: Room;
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt == roomAt2) {
@@ -67,14 +67,14 @@ class ShopMimicManager extends Entity {
             if (e._level == null) {
                 roomAt3 = null;
             } else {
-                var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap3: LevelMap = e.getLevelMap();
                 roomAt3 = levelMap3.getRoomAt(e.cx, e.cy);
             }
             var roomAt4: Room;
             if (this._level == null) {
                 roomAt4 = null;
             } else {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
             }
             if (roomAt3 == roomAt4) {
@@ -87,14 +87,14 @@ class ShopMimicManager extends Entity {
             if (e._level == null) {
                 roomAt5 = null;
             } else {
-                var levelMap5: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap5: LevelMap = e.getLevelMap();
                 roomAt5 = levelMap5.getRoomAt(e.cx, e.cy);
             }
             var roomAt6: Room;
             if (this._level == null) {
                 roomAt6 = null;
             } else {
-                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap6: LevelMap = this.getLevelMap();
                 roomAt6 = levelMap6.getRoomAt(this.cx, this.cy);
             }
             if (roomAt5 == roomAt6) {
@@ -117,10 +117,10 @@ class ShopMimicManager extends Entity {
         var dmgTier: Int = this._level.map.mobDmgTier;
         var lifeTier: Int = this._level.map.mobLifeTier;
         var mapId: String = this._level.map.id;
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(mapId, user.br_getDifficulty());
         var mapId2: String = this._level.map.id;
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         var extraLife: Null<Int> = Cdb.getExtraMobTierValue(mapId2, user2.br_getDifficulty(), true);
         var extraDmg2: Float = cast(extraDmg, Int);
         dmgTier += Std.int((extraDmg2 > 0.0 ? extraDmg2 + 0.5 : (extraDmg2 < 0.0 ? extraDmg2 - 0.5 : 0.0)));

@@ -68,7 +68,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var levelMap2: LevelMap;
         var n2: Int;
         var n3: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
@@ -99,7 +99,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var levelMap2: LevelMap;
         var n2: Int;
         var n3: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
             return this.cd.has("land");
         }
@@ -172,11 +172,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             });
             dh.score(function(element2) {
                 item3 = element2;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var platformGrid: Platform = levelMap.platformGrid[item3.x + (item3.y + 1) * levelMap.wid];
                 if (platformGrid == null) {
                     result = 0.0;
@@ -208,11 +204,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             if (parent._level == null) {
                 room = null;
             } else {
-                if (parent._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = parent._level.map;
-                }
+                levelMap2 = parent.getLevelMap();
                 room = levelMap2.getRoomAt(parent.cx, parent.cy);
             }
             if (pt == null && room != null && room.rTemplate == "SwampAltar") {
@@ -424,16 +416,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 return;
             }
             this.aTarget = this.chargingTarget;
-            var play: AnimManager = this.spr.get_anim().play(this.chargingSkillInf.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(this.chargingSkillInf.chargeAnimSpd, Float);
-            }
-            play.stopOnLastFrame();
-            var dir: Int = (this.chargingDir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.spr.get_anim().play(this.chargingSkillInf.chargeAnim, null, null).setSpeed(cast(this.chargingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
+            this.dir = this.chargingDir;
             this.chargingSkill.playChargeSfx(null, null);
             this._level.fx.wakeUp(this);
             var startX2: Array<Float> = startX;
@@ -449,11 +433,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 } else {
                     var px=(this.cx+this.xr)*24.0;            dir2 = ((arg0ChargingTarget.cx + arg0ChargingTarget.xr) * 24.0 < px ? -1 : 1);
                 }
-                var dir3: Int = (dir2 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir3) {
-                    this.onDirChange(dir3);
-                }
-                @:bypassAccessor this.dir = dir3;
+                this.dir = dir2;
                 this.move.goto(this.chargingTarget.cx + this.dir, this.chargingTarget.cy);
                 this.cd.setS("charging", 99999.0, false);
                 this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
@@ -616,11 +596,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var tr0_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(target, en.inter.Door) || Std.is(target, en.active.EtheralDoorSocle)) {
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        levelMap = this.getLevelMap();
                         var tr0_eCx: Int = target.cx;
                         var tr0_eCy: Int = target.cy;
                         hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -639,18 +615,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                             var tr0_var29: Int = centerCy;
                             var tr0_var30: Int = targetCx;
                             var tr0_var31: Int = targetCenterCy;
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap2 = null;
-                            } else {
-                                levelMap2 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap2 = tr0_rtOwner0.getLevelMap();
                             var tr0_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap3 = tr0_rtOwner0.getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -670,11 +638,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap4 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -689,18 +653,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap5 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var44: Bool;
                                 if (!(targetCx >= 0 && targetCx < levelMap5.wid && targetCenterCy >= 0 && targetCenterCy < levelMap5.hei) || levelMap5.hasColl(targetCx, targetCenterCy) && levelMap5.collisions[targetCx + targetCenterCy * levelMap5.wid] & 4 == 0) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap6 = tr0_rtOwner0.getLevelMap();
                                     if (targetCx >= 0 && targetCx < levelMap6.wid && targetCenterCy >= 0 && targetCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[targetCx + targetCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(targetCx, targetCenterCy + 1)) {
@@ -720,11 +676,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap7 = null;
-                                    } else {
-                                        levelMap7 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap7 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = targetCx + targetCenterCy * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -773,18 +725,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap8 = null;
-                                        } else {
-                                            levelMap8 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap8 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var58: Bool;
                                         if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap9 = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -804,11 +748,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap10 = null;
-                                            } else {
-                                                levelMap10 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap10 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
@@ -834,18 +774,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                     }
                                 } else {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap11 = null;
-                                        } else {
-                                            levelMap11 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap11 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var571: Bool;
                                         if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap12 = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -865,11 +797,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap13 = null;
-                                            } else {
-                                                levelMap13 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap13 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {

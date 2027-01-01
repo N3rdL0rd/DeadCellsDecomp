@@ -122,7 +122,7 @@ class PressurePlate extends en.Interactive {
             if (item._level == null) {
                 cellToRoom2 = -1;
             } else {
-                var levelMap: LevelMap = (item._level == null ? null : item._level.map);
+                var levelMap: LevelMap = item.getLevelMap();
                 var cx2: Int = item.cx;
                 var cy2: Int = item.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
@@ -132,7 +132,7 @@ class PressurePlate extends en.Interactive {
             if (self._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap2: LevelMap = self.getLevelMap();
                 var cx3: Int = self.cx;
                 var cy3: Int = self.cy;
                 var cellToRoom2: Int = (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei ? levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid] : -1);
@@ -204,7 +204,7 @@ class PressurePlate extends en.Interactive {
                 if (item._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap: LevelMap = (item._level == null ? null : item._level.map);
+                    var levelMap: LevelMap = item.getLevelMap();
                     var cx2: Int = item.cx;
                     var cy2: Int = item.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
@@ -214,7 +214,7 @@ class PressurePlate extends en.Interactive {
                 if (pe._level == null) {
                     cellToRoom = -1;
                 } else {
-                    var levelMap2: LevelMap = (pe._level == null ? null : pe._level.map);
+                    var levelMap2: LevelMap = pe.getLevelMap();
                     var peCx: Int = pe.cx;
                     var peCy: Int = pe.cy;
                     var cellToRoom2: Int = (peCx >= 0 && peCx < levelMap2.wid && peCy >= 0 && peCy < levelMap2.hei ? levelMap2.cellToRoom[peCx + peCy * levelMap2.wid] : -1);
@@ -255,7 +255,7 @@ class PressurePlate extends en.Interactive {
                 if (item2._level == null) {
                     cellToRoom = -1;
                 } else {
-                    var levelMap3: LevelMap = (item2._level == null ? null : item2._level.map);
+                    var levelMap3: LevelMap = item2.getLevelMap();
                     var cx3: Int = item2.cx;
                     var cy3: Int = item2.cy;
                     var cellToRoom3: Int = (cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.cellToRoom[cx3 + cy3 * levelMap3.wid] : -1);
@@ -265,7 +265,7 @@ class PressurePlate extends en.Interactive {
                 if (pe._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap4: LevelMap = (pe._level == null ? null : pe._level.map);
+                    var levelMap4: LevelMap = pe.getLevelMap();
                     var pe1Cx: Int = pe.cx;
                     var pe1Cy: Int = pe.cy;
                     var cellToRoom4: Int = (pe1Cx >= 0 && pe1Cx < levelMap4.wid && pe1Cy >= 0 && pe1Cy < levelMap4.hei ? levelMap4.cellToRoom[pe1Cx + pe1Cy * levelMap4.wid] : -1);
@@ -302,7 +302,7 @@ class PressurePlate extends en.Interactive {
         if (!this.cd.has("lock")) {
             var onIt: Entity = null;
             for (e in this._level.getEntities(en.Hero)) {
-                var value = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var inRange: Bool;
                 if (value) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
@@ -316,12 +316,7 @@ class PressurePlate extends en.Interactive {
                     var tr0_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var levelMap: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        var levelMap: level.LevelMap = this.getLevelMap();
                         var tr0_eCx: Int = e.cx;
                         var tr0_eCy: Int = e.cy;
                         hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -340,21 +335,11 @@ class PressurePlate extends en.Interactive {
                             var tr0_var29: Int = centerCy;
                             var tr0_var30: Int = eCx;
                             var tr0_var31: Int = eCenterCy;
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr0_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                         if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -377,12 +362,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -397,21 +377,11 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr0_var44: Bool;
                                 if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if ((this : Entity)._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = (this : Entity)._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                         if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                             if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -434,12 +404,7 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -489,21 +454,11 @@ class PressurePlate extends en.Interactive {
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var58: Bool;
                                         if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                     if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -526,12 +481,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -557,21 +507,11 @@ class PressurePlate extends en.Interactive {
                                     }
                                 } else {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var571: Bool;
                                         if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                     if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -594,12 +534,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -703,7 +638,7 @@ class PressurePlate extends en.Interactive {
                 }
             }
             for (e in this._level.getEntities(en.Homunculus)) {
-                var value2 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value2 = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var inRange: Bool;
                 if (value2) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
@@ -717,12 +652,7 @@ class PressurePlate extends en.Interactive {
                     var tr1_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var levelMap: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        var levelMap: level.LevelMap = this.getLevelMap();
                         var tr1_eCx: Int = e.cx;
                         var tr1_eCy: Int = e.cy;
                         hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -741,21 +671,11 @@ class PressurePlate extends en.Interactive {
                             var tr1_var29: Int = centerCy;
                             var tr1_var30: Int = eCx;
                             var tr1_var31: Int = eCenterCy;
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                         if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -778,12 +698,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr1_var40: Bool;
                             if (!tr1_var37) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -798,21 +713,11 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr1_var341: Bool;
                             if (tr1_var40) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr1_var44: Bool;
                                 if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if ((this : Entity)._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = (this : Entity)._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                         if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                             if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -835,12 +740,7 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var tr1_var45: Bool;
                                 if (!tr1_var44) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                     var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -890,21 +790,11 @@ class PressurePlate extends en.Interactive {
                                 var tr1_var361: Bool = true;
                                 if (tr1_var350) {
                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var58: Bool;
                                         if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr1_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                 if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                     if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -927,12 +817,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr1_var60: Bool;
                                         if (!tr1_var58) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                             var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -958,21 +843,11 @@ class PressurePlate extends en.Interactive {
                                     }
                                 } else {
                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var571: Bool;
                                         if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr1_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                     if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -995,12 +870,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr1_var581: Bool;
                                         if (!tr1_var571) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                             var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -1104,7 +974,7 @@ class PressurePlate extends en.Interactive {
                 }
             }
             for (e in this._level.getEntities(pow.PolloPower)) {
-                var value3 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value3 = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var inRange: Bool;
                 if (value3) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
@@ -1118,12 +988,7 @@ class PressurePlate extends en.Interactive {
                     var tr2_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var levelMap: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        var levelMap: level.LevelMap = this.getLevelMap();
                         var tr2_eCx: Int = e.cx;
                         var tr2_eCy: Int = e.cy;
                         hasColl = levelMap.hasColl(tr2_eCx, tr2_eCy);
@@ -1142,21 +1007,11 @@ class PressurePlate extends en.Interactive {
                             var tr2_var29: Int = centerCy;
                             var tr2_var30: Int = eCx;
                             var tr2_var31: Int = eCenterCy;
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr2_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                 if (tr2_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                         if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -1179,12 +1034,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr2_var40: Bool;
                             if (!tr2_var37) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr2_var217: Int = cast(tr2_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -1199,21 +1049,11 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr2_var341: Bool;
                             if (tr2_var40) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr2_var44: Bool;
                                 if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr2_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if ((this : Entity)._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = (this : Entity)._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                         if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                             if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -1236,12 +1076,7 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var tr2_var45: Bool;
                                 if (!tr2_var44) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     var tr2_var324: Int = cast(tr2_rtLimit0, Int);
                                     var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -1291,21 +1126,11 @@ class PressurePlate extends en.Interactive {
                                 var tr2_var361: Bool = true;
                                 if (tr2_var350) {
                                     for (i in tr2_var127...(tr2_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr2_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr2_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr2_rtOwner0.getLevelMap();
                                         var tr2_var58: Bool;
                                         if (!(tr2_var49 >= 0 && tr2_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr2_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr2_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr2_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr2_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr2_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr2_rtOwner0.getLevelMap();
                                                 if (tr2_var49 >= 0 && tr2_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                     if (levelMap.collisions[tr2_var49 + i * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(tr2_var49, i + 1)) {
@@ -1328,12 +1153,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr2_var60: Bool;
                                         if (!tr2_var58) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr2_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr2_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr2_rtOwner0.getLevelMap();
                                             var tr2_var453: Int = cast(tr2_rtLimit0, Int);
                                             var cellIdx: Int = tr2_var49 + i * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -1359,21 +1179,11 @@ class PressurePlate extends en.Interactive {
                                     }
                                 } else {
                                     for (i in tr2_var127...(tr2_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr2_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr2_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr2_rtOwner0.getLevelMap();
                                         var tr2_var571: Bool;
                                         if (!(i >= 0 && i < levelMap.wid && tr2_var49 >= 0 && tr2_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr2_var49 >= 0 && tr2_var49 < levelMap.hei ? levelMap.collisions[i + tr2_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr2_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr2_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr2_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr2_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr2_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap.wid && tr2_var49 >= 0 && tr2_var49 < levelMap.hei) {
                                                     if (levelMap.collisions[i + tr2_var49 * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(i, tr2_var49 + 1)) {
@@ -1396,12 +1206,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr2_var581: Bool;
                                         if (!tr2_var571) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr2_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr2_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr2_rtOwner0.getLevelMap();
                                             var tr2_var575: Int = cast(tr2_rtLimit0, Int);
                                             var cellIdx: Int = i + tr2_var49 * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {

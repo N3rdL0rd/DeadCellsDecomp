@@ -118,10 +118,10 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             atk.onHit = function(b: Entity, e: Entity) {
         e.setAffectS(9, e.getDiminishingFactor(29, 10, 30, null) * 0.06);
         var flag: Bool;
-        if (e._level != null && (e._level == null ? null : e._level.map) != null) {
-            if (!(((e._level == null ? null : e._level.map)).hasColl(e.cx, (e.cy + 1)) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) {
+        if (e._level != null && e.getLevelMap() != null) {
+            if (!((e.getLevelMap()).hasColl(e.cx, (e.cy + 1)) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) {
                 if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                    var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap: LevelMap = e.getLevelMap();
                     var cx: Int = e.cx;
                     var cy: Int = e.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -163,12 +163,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var curCx: Int = this.owner.cx;
         while (true) {
             var owner3: en.Hero = this.owner;
-            var levelMap2: LevelMap;
-            if (owner3._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = owner3._level.map;
-            }
+            var levelMap2: LevelMap = owner3.getLevelMap();
             var flag3: Bool;
             if (!(levelMap2.hasColl(curCx, (this.owner.cy - 1)))) {
                 var diff: Int = curCx - this.owner.cx;

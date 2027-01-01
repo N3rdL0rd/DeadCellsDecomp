@@ -61,7 +61,7 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public override function init(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.progress = cast(user.story.getNpcProgress(NpcId.AlucardNpc), Int);
         super.init();
         this.rseed = new Rand(this._level.game.data.gameSeed);
@@ -522,9 +522,9 @@ class AlucardNpc extends en.inter.Npc {
         if (!cd2.has("greet")) {
             cd2.setF("greet", frames, false);
         }
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.incNpcProgress(NpcId.AlucardNpc);
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         this.progress = cast(user2.story.getNpcProgress(NpcId.AlucardNpc), Int);
         if (popup) {
             var p: ModalPopUp = new ModalPopUp(true, null);
@@ -552,7 +552,7 @@ class AlucardNpc extends en.inter.Npc {
         }
         var flag: Bool;
         if (this.progress == 3 && this._level.map.id == "TopClockTower" && tool.utils.GameUtils.haveVisitedPurpleBiome()) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var story: tool.StoryManager = user.story;
             var counter: Null<Int> = (story.counters.exists("alucardInClockTowerWithoutDoor") ? story.counters.get("alucardInClockTowerWithoutDoor") : 0);
             flag = counter != 1;
@@ -611,9 +611,7 @@ class AlucardNpc extends en.inter.Npc {
         }
         if (flag) {
             var play: AnimManager = this.spr.get_anim().play("alucardMorphBat", null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = 0.4;
-            }
+            play.setSpeed(0.4);
             var onEnd: AnimManager = play.onEnd(function() {
         if (!this._level.game.user.itemMeta.hasRevealedItem("TPSword") && !this._level.game.hero.hasBlueprint("TPSword")) {
             (new en.loot.Blueprint(this._level, this.cx, this.cy, "TPSword")).init();

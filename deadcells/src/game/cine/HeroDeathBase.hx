@@ -75,11 +75,7 @@ class HeroDeathBase extends GameCinematic {
         }
         if (this.attacker != null && this.attacker.spr != null) {
             var corpse: en.HeroDeadCorpse = this.corpse;
-            var dir: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
-            if (corpse.onDirChange != null && corpse.dir != dir) {
-                corpse.onDirChange(dir);
-            }
-            @:bypassAccessor corpse.dir = dir;
+            corpse.dir = -this.hero.lastAtkData.dirSourceToTarget();
             this.attacker.setSpriteParent(this.container);
         }
         for (e in this.hero._level.entities) {
@@ -105,11 +101,7 @@ class HeroDeathBase extends GameCinematic {
         this.hom.disableRepellingForS(99999.0, true);
         this.hom.bodyScale = 0.0;
         var hom: en.Homunculus = this.hom;
-        var dir: Int = (-this.corpse.dir >= 0 ? 1 : -1);
-        if (hom.onDirChange != null && hom.dir != dir) {
-            hom.onDirChange(dir);
-        }
-        @:bypassAccessor hom.dir = dir;
+        hom.dir = -this.corpse.dir;
     }
 
     public function gameOverTitle(): Void {

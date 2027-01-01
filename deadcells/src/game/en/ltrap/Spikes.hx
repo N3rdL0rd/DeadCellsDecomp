@@ -34,7 +34,7 @@ class Spikes extends en.LevelTrap {
         this.hei = 24.0;
         this.radius = 6.0;
         this.blood = false;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         levelMap.addPlatformOccupation(this.cx, this.cy, 1);
         this.onScreenPadding = 24;
     }
@@ -52,7 +52,7 @@ class Spikes extends en.LevelTrap {
             this.variant = "";
         }
         super.init();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cosVal: Float = Math.cos(this.ang - 1.57);
         var cx: Int = cx2 + Std.int((cosVal > 0.0 ? cosVal + 0.5 : (cosVal < 0.0 ? cosVal - 0.5 : 0.0)));
@@ -108,11 +108,11 @@ class Spikes extends en.LevelTrap {
             flag = true;
         }
         if (flag) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             levelMap2.addSpot(21, this.cx, this.cy);
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             levelMap3.addSpot(21, this.cx, this.cy + 1);
-            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap4: LevelMap = this.getLevelMap();
             levelMap4.addSpot(21, this.cx, this.cy + 2);
         }
     }

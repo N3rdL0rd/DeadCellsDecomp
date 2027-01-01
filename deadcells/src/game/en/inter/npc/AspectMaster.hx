@@ -67,11 +67,7 @@ class AspectMaster extends en.inter.Npc {
         var cd4: tool.Cooldown;
         var frames: Float;
         super.onActivate(by, lp);
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        user = this.getUser();
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 3, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.locked) {
@@ -99,11 +95,7 @@ class AspectMaster extends en.inter.Npc {
         this.closeAllSays();
         this.stopTalking();
         this._level.viewport.track(this.h, null);
-        if (this._level == null) {
-            user2 = null;
-        } else {
-            user2 = this._level.game.user;
-        }
+        user2 = this.getUser();
         user2.story.incNpcProgress(this.npcId);
         this.cd.setF("hasChatted", 99999.0 * this.cd.baseFps, false);
         if (hasJustUnlockedGuillainHead) {

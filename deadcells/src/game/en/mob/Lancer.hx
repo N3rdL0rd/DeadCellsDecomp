@@ -59,15 +59,15 @@ class Lancer extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
             var flag: Bool;
             if (this._level != null) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
-                    if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx;
                         var cy: Int = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -88,15 +88,15 @@ class Lancer extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
             var flag: Bool;
             if (this._level != null) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
-                    if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx;
                         var cy: Int = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -445,7 +445,7 @@ class Lancer extends en.Mob {
             }
             var n4: Int = Std.int(value28 + areaHor3.widPx * 0.5);
             for (e2 in rpStart...n4) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx: Int = Std.int(e2 / 24);
                 var areaHor4: tool.Area = this.areaHor;
                 var value30: Float;
@@ -516,10 +516,7 @@ class Lancer extends en.Mob {
     };
         atk1.dynOnCharging = (r) -> {};
         atk1.dynOnAttackAnim = function() {
-        var play: AnimManager = this.spr.get_anim().play("atk", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 2.0;
-        }
+        this.spr.get_anim().play("atk", null, null).setSpeed(2.0);
         this.atkFx = this._level.fx.playEnmAnimTop("lancerFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, cast 2, null);
     };
         atk1.dynOnExecute = (r) -> {
@@ -1124,11 +1121,7 @@ class Lancer extends en.Mob {
         }
         var n7: Int = Std.int(value41 + areaHor3.widPx * 0.5);
         for (i in rpStart...n7) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             var e2 = Std.int(i / 24);
             areaHor4 = this.areaHor;
             var value42: Float;
@@ -1902,14 +1895,14 @@ class Lancer extends en.Mob {
                     if (this._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     var roomAt2: Room;
                     if (o2._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap2: LevelMap = (o2._level == null ? null : o2._level.map);
+                        var levelMap2: LevelMap = o2.getLevelMap();
                         roomAt2 = levelMap2.getRoomAt(o2.cx, o2.cy);
                     }
                     if (roomAt != roomAt2) {

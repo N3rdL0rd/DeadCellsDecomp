@@ -51,11 +51,7 @@ class DiverseDeckLightningBall extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var dir: Int = (this.get_parentHero().dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.get_parentHero().dir;
     }
 
     public override function postUpdate(): Void {

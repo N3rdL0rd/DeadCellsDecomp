@@ -112,7 +112,7 @@ class Wings extends Power {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
-                    var levelMap: LevelMap = (target._level == null ? null : target._level.map);
+                    var levelMap: LevelMap = target.getLevelMap();
                     var e1Cx3: Int = e.cx;
                     var e1Cy3: Int = e.cy;
                     flag3 = !(e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei)
@@ -131,17 +131,13 @@ class Wings extends Power {
                         var n6: Int = targetCenterCy;
                         var n7: Int = eCx;
                         var n8: Int = eCenterCy;
-                        var levelMap2: LevelMap = (target._level == null ? null : target._level.map);
+                        var levelMap2: LevelMap = target.getLevelMap();
                         var levelMap3: LevelMap;
                         var collision: Int;
                         var flag5: Bool;
                         if (!(targetCx >= 0 && targetCx < levelMap2.wid && targetCenterCy >= 0 && targetCenterCy < levelMap2.hei) || (targetCx >= 0 && targetCx < levelMap2.wid && targetCenterCy >= 0 && targetCenterCy < levelMap2.hei ? levelMap2.collisions[targetCx + targetCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[targetCx + targetCenterCy * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
-                                if (target._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = target._level.map;
-                                }
+                                levelMap3 = target.getLevelMap();
                                 if (targetCx >= 0 && targetCx < levelMap3.wid && targetCenterCy >= 0 && targetCenterCy < levelMap3.hei) {
                                     collision = levelMap3.collisions[targetCx + targetCenterCy * levelMap3.wid];
                                     if (collision & 8 != 0) {
@@ -164,7 +160,7 @@ class Wings extends Power {
                         }
                         var flag6: Bool;
                         if (!flag5) {
-                            var levelMap4: LevelMap = (target._level == null ? null : target._level.map);
+                            var levelMap4: LevelMap = target.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var cellIdx: Int = targetCx + targetCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -179,17 +175,13 @@ class Wings extends Power {
                         }
                         var flag7: Bool;
                         if (flag6) {
-                            var levelMap5: LevelMap = (target._level == null ? null : target._level.map);
+                            var levelMap5: LevelMap = target.getLevelMap();
                             var levelMap6: LevelMap;
                             var collision2: Int;
                             var flag8: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
-                                    if (target._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = target._level.map;
-                                    }
+                                    levelMap6 = target.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         collision2 = levelMap6.collisions[eCx + eCenterCy * levelMap6.wid];
                                         if (collision2 & 8 != 0) {
@@ -212,7 +204,7 @@ class Wings extends Power {
                             }
                             var flag9: Bool;
                             if (!flag8) {
-                                var levelMap7: LevelMap = (target._level == null ? null : target._level.map);
+                                var levelMap7: LevelMap = target.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -258,17 +250,13 @@ class Wings extends Power {
                             var flag11: Bool = true;
                             if (flag10) {
                                 for (i in n5...n7 + 1) {
-                                    var levelMap8: LevelMap = (target._level == null ? null : target._level.map);
+                                    var levelMap8: LevelMap = target.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var collision3: Int;
                                     var flag12: Bool;
                                     if (!(n21 >= 0 && n21 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n21 >= 0 && n21 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n21 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n21 + i * levelMap8.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (target._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = target._level.map;
-                                            }
+                                            levelMap9 = target.getLevelMap();
                                             if (n21 >= 0 && n21 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 collision3 = levelMap9.collisions[n21 + i * levelMap9.wid];
                                                 if (collision3 & 8 != 0) {
@@ -291,7 +279,7 @@ class Wings extends Power {
                                     }
                                     var flag13: Bool;
                                     if (!flag12) {
-                                        var levelMap10: LevelMap = (target._level == null ? null : target._level.map);
+                                        var levelMap10: LevelMap = target.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = n21 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -317,17 +305,13 @@ class Wings extends Power {
                                 }
                             } else {
                                 for (i2 in n5...n7 + 1) {
-                                    var levelMap11: LevelMap = (target._level == null ? null : target._level.map);
+                                    var levelMap11: LevelMap = target.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var collision4: Int;
                                     var flag14: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n21 >= 0 && n21 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n21 >= 0 && n21 < levelMap11.hei ? levelMap11.collisions[i2 + n21 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n21 * levelMap11.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (target._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = target._level.map;
-                                            }
+                                            levelMap12 = target.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n21 >= 0 && n21 < levelMap12.hei) {
                                                 collision4 = levelMap12.collisions[i2 + n21 * levelMap12.wid];
                                                 if (collision4 & 8 != 0) {
@@ -350,7 +334,7 @@ class Wings extends Power {
                                     }
                                     var flag15: Bool;
                                     if (!flag14) {
-                                        var levelMap13: LevelMap = (target._level == null ? null : target._level.map);
+                                        var levelMap13: LevelMap = target.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = i2 + n21 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -541,7 +525,7 @@ class Wings extends Power {
                 var owner4: Entity = tmpOwner;
                 var is2: Bool = Std.is(e, en.inter.Door);
                 var flag3: Bool = (is2 || Std.is(e, en.active.EtheralDoorSocle)) && ({
-                    var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                    var levelMap: LevelMap = owner4.getLevelMap();
                     var e1Cx3: Int = e.cx;
                     var e1Cy: Int = e.cy;
                     e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei ? levelMap.collisions[e1Cx3 + e1Cy * levelMap.wid] & 1 != 0 : true;
@@ -566,12 +550,12 @@ class Wings extends Power {
                         var n7: Int = cy;
                         var n8: Int = cx2;
                         var n9: Int = cy2;
-                        var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap2: LevelMap = owner4.getLevelMap();
                         var flag5: Bool = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0))
-                            || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            || (pickFlag && ({ var probeMap: LevelMap = owner4.getLevelMap(); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                         var flag6: Bool;
                         if (!flag5) {
-                            var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap3: LevelMap = owner4.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var cellIdx: Int = cx + cy * levelMap3.wid;
                             if (cellIdx >= levelMap3.fastSpots.length) {
@@ -586,12 +570,12 @@ class Wings extends Power {
                         }
                         var flag7: Bool;
                         if (flag6) {
-                            var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap4: LevelMap = owner4.getLevelMap();
                             var flag8: Bool = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0))
-                                || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                || (pickFlag && ({ var probeMap: LevelMap = owner4.getLevelMap(); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag9: Bool;
                             if (!flag8) {
-                                var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap5: LevelMap = owner4.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var cellIdx: Int = cx2 + cy2 * levelMap5.wid;
                                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -639,12 +623,12 @@ class Wings extends Power {
                             var flag11: Bool = true;
                             if (steep) {
                                 for (i in n6...n8 + 1) {
-                                    var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var levelMap6: LevelMap = owner4.getLevelMap();
                                     var flag12: Bool = (n22 >= 0 && n22 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n22, i) && levelMap6.collisions[n22 + i * levelMap6.wid] & 4 == 0))
-                                        || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); n22 >= 0 && n22 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n22 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n22, i + 1)) || ({ var probeY: Int = i - 1; n22 >= 0 && n22 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n22 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        || (pickFlag && ({ var probeMap: LevelMap = owner4.getLevelMap(); n22 >= 0 && n22 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n22 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n22, i + 1)) || ({ var probeY: Int = i - 1; n22 >= 0 && n22 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n22 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                     var flag13: Bool;
                                     if (!flag12) {
-                                        var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap7: LevelMap = owner4.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = n22 + i * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -670,12 +654,12 @@ class Wings extends Power {
                                 }
                             } else {
                                 for (i2 in n6...n8 + 1) {
-                                    var levelMap8: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var levelMap8: LevelMap = owner4.getLevelMap();
                                     var flag14: Bool = (i2 >= 0 && i2 < levelMap8.wid && n22 >= 0 && n22 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n22) && levelMap8.collisions[i2 + n22 * levelMap8.wid] & 4 == 0))
-                                        || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); i2 >= 0 && i2 < probeMap.wid && n22 >= 0 && n22 < probeMap.hei && (probeMap.collisions[i2 + n22 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n22 + 1)) || ({ var probeY: Int = n22 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        || (pickFlag && ({ var probeMap: LevelMap = owner4.getLevelMap(); i2 >= 0 && i2 < probeMap.wid && n22 >= 0 && n22 < probeMap.hei && (probeMap.collisions[i2 + n22 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n22 + 1)) || ({ var probeY: Int = n22 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                     var flag15: Bool;
                                     if (!flag14) {
-                                        var levelMap9: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap9: LevelMap = owner4.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = i2 + n22 * levelMap9.wid;
                                         if (cellIdx >= levelMap9.fastSpots.length) {
@@ -946,7 +930,7 @@ class Wings extends Power {
             var rtOwner:Entity = arg0Owner2;
             var hasColl: Bool;
             hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
-                && (arg0Owner2._level == null ? null : arg0Owner2._level.map).hasColl((e.cx), (e.cy));
+                && arg0Owner2.getLevelMap().hasColl((e.cx), (e.cy));
             var flag: Bool;
             if (hasColl) {
                 flag = arg0Owner2.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || arg0Owner2.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
@@ -960,11 +944,11 @@ class Wings extends Power {
                     var n12: Int = arg0OwnerCenterCy;
                     var n3: Int = eCx;
                     var n13: Int = eCenterCy;
-                    var levelMap: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                    var levelMap: LevelMap = arg0Owner2.getLevelMap();
                     var flag2: Bool;
                     if (!(arg0OwnerCx >= 0 && arg0OwnerCx < levelMap.wid && arg0OwnerCenterCy >= 0 && arg0OwnerCenterCy < levelMap.hei) || levelMap.hasColl(arg0OwnerCx, arg0OwnerCenterCy) && levelMap.collisions[arg0OwnerCx + arg0OwnerCenterCy * levelMap.wid] & 4 == 0) {
                         if (rtFlag) {
-                            var levelMap2: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                            var levelMap2: LevelMap = arg0Owner2.getLevelMap();
                             if (arg0OwnerCx >= 0 && arg0OwnerCx < levelMap2.wid && arg0OwnerCenterCy >= 0 && arg0OwnerCenterCy < levelMap2.hei) {
                                 if (levelMap2.collisions[arg0OwnerCx + arg0OwnerCenterCy * levelMap2.wid] & 8 != 0) {
                                     if (levelMap2.hasColl(arg0OwnerCx, arg0OwnerCenterCy + 1)) {
@@ -987,7 +971,7 @@ class Wings extends Power {
                     }
                     var itemData: Bool;
                     if (!flag2) {
-                        var levelMap3: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                        var levelMap3: LevelMap = arg0Owner2.getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var kind5: Int = arg0OwnerCx + arg0OwnerCenterCy * levelMap3.wid;
                         if (kind5 >= levelMap3.fastSpots.length) {
@@ -1001,11 +985,11 @@ class Wings extends Power {
                     }
                     var flag4: Bool;
                     if (itemData) {
-                        var levelMap4: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                        var levelMap4: LevelMap = arg0Owner2.getLevelMap();
                         var flag3: Bool;
                         if (!(eCx >= 0 && eCx < levelMap4.wid && eCenterCy >= 0 && eCenterCy < levelMap4.hei) || levelMap4.hasColl(eCx, eCenterCy) && levelMap4.collisions[eCx + eCenterCy * levelMap4.wid] & 4 == 0) {
                             if (rtFlag) {
-                                var propsDps2: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                                var propsDps2: LevelMap = arg0Owner2.getLevelMap();
                                 if (eCx >= 0 && eCx < propsDps2.wid && eCenterCy >= 0 && eCenterCy < propsDps2.hei) {
                                     if (propsDps2.collisions[eCx + eCenterCy * propsDps2.wid] & 8 != 0) {
                                         if (propsDps2.hasColl(eCx, eCenterCy + 1)) {
@@ -1028,7 +1012,7 @@ class Wings extends Power {
                         }
                         var eCd: Bool;
                         if (!flag3) {
-                            var levelMap5: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                            var levelMap5: LevelMap = arg0Owner2.getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap5.wid;
                             if (cellIdx >= levelMap5.fastSpots.length) {
@@ -1075,11 +1059,11 @@ class Wings extends Power {
                         var flag13: Bool = true;
                         if (flag12) {
                             for (i2 in n11...(n3 + 1)) {
-                                var levelMap6: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap6: LevelMap = rtOwner.getLevelMap();
                                 var flag6: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap6.wid && i2 >= 0 && i2 < levelMap6.hei) || (n25 >= 0 && n25 < levelMap6.wid && i2 >= 0 && i2 < levelMap6.hei ? levelMap6.collisions[n25 + i2 * levelMap6.wid] & 1 != 0 : true) && levelMap6.collisions[n25 + i2 * levelMap6.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        var levelMap7: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap7: LevelMap = rtOwner.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap7.wid && i2 >= 0 && i2 < levelMap7.hei) {
                                             if (levelMap7.collisions[n25 + i2 * levelMap7.wid] & 8 != 0) {
                                                 if (levelMap7.hasColl(n25, i2 + 1)) {
@@ -1102,7 +1086,7 @@ class Wings extends Power {
                                 }
                                 var flag7: Bool;
                                 if (!flag6) {
-                                    var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap8: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n25 + i2 * levelMap8.wid;
                                     if (cellIdx >= levelMap8.fastSpots.length) {
@@ -1127,11 +1111,11 @@ class Wings extends Power {
                             }
                         } else {
                             for (i3 in n11...(n3 + 1)) {
-                                var levelMap9: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap9: LevelMap = rtOwner.getLevelMap();
                                 var flag9: Bool;
                                 if (!(i3 >= 0 && i3 < levelMap9.wid && n25 >= 0 && n25 < levelMap9.hei) || (i3 >= 0 && i3 < levelMap9.wid && n25 >= 0 && n25 < levelMap9.hei ? levelMap9.collisions[i3 + n25 * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[i3 + n25 * levelMap9.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap10: LevelMap = rtOwner.getLevelMap();
                                         if (i3 >= 0 && i3 < levelMap10.wid && n25 >= 0 && n25 < levelMap10.hei) {
                                             if (levelMap10.collisions[i3 + n25 * levelMap10.wid] & 8 != 0) {
                                                 if (levelMap10.hasColl(i3, n25 + 1)) {
@@ -1154,7 +1138,7 @@ class Wings extends Power {
                                 }
                                 var flag10: Bool;
                                 if (!flag9) {
-                                    var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap11: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i3 + n25 * levelMap11.wid;
                                     if (cellIdx >= levelMap11.fastSpots.length) {

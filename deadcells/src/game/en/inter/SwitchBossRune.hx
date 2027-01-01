@@ -475,7 +475,7 @@ class SwitchBossRune extends en.Interactive {
         this.mask = hSprite;
         super.setNormal(this.mask, this._level.norm, 0.76, "MainBackWalls");
         this._level.scroller.addChildAt(this.mask, Const.DP_ROOM_BACK_FX);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var max: Int = user.br_numActivated();
         var i: Int = 0;
         for (c in this.cells) {
@@ -523,8 +523,7 @@ class SwitchBossRune extends en.Interactive {
         this.isActivated = true;
         this.needToDropStick = true;
         this.needToDropValidate = false;
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.25, 200.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.25, 200.0);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 100.0);
         HUD.ME.hide(null);
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);
@@ -536,8 +535,7 @@ class SwitchBossRune extends en.Interactive {
 
     public function close(): Void {
         this.isActivated = false;
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
         this._level.viewport.closeFocus();
         this._level.viewport.track(pr.Game.ME.hero, null);
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
@@ -546,19 +544,19 @@ class SwitchBossRune extends en.Interactive {
         if (this.controller != null) {
             this.controller.dispose();
         }
-        if (this.previousBossRuneActivated != (this._level == null ? null : this._level.game.user).br_numActivated()) {
+        if (this.previousBossRuneActivated != this.getUser().br_numActivated()) {
             var userStory: tool.StoryManager = this._level.game.user.story;
             var counter: Null<Int> = (userStory.counters.exists("1BCPopUp") ? userStory.counters.get("1BCPopUp") : 0);
             if (counter == 1) {
-                if ((this._level == null ? null : this._level.game.user).br_numActivated() >= 1) {
+                if (this.getUser().br_numActivated() >= 1) {
                     this._level.game.user.story.counters.set("1BCPopUp", 0);
                 }
             }
             var lt: cine.LevelTransition;
             if (this._level.game.user.activeMods != null && this._level.game.user.activeMods.length > 0) {
-                lt = cine.LevelTransition.reloadAfterBossRuneModif(this._level.map.id, this._level.game.hero.cx - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x, this._level.game.hero.cy - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y);
+                lt = cine.LevelTransition.reloadAfterBossRuneModif(this._level.map.id, this._level.game.hero.cx - this.getRoom().x, this._level.game.hero.cy - this.getRoom().y);
             } else {
-                lt = cine.LevelTransition.reloadAfterBossRuneModif("PrisonStart", this._level.game.hero.cx - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x, this._level.game.hero.cy - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y);
+                lt = cine.LevelTransition.reloadAfterBossRuneModif("PrisonStart", this._level.game.hero.cx - this.getRoom().x, this._level.game.hero.cy - this.getRoom().y);
             }
         }
         if (this.ttbr != null) {
@@ -582,7 +580,7 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public function updateCells(add: Bool): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var max: Int = user.br_numActivated();
         var i: Int = 0;
         for (c in this.cells) {
@@ -621,8 +619,8 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public function updateLight(): Void {
-        this.tw.createMs(this.lightOn.globalAlpha, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 1.0 : 0.0), 300.0);
-        this.tw.createMs(this.lightOff.globalAlpha, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 0.0 : 1.0), 300.0);
+        this.tw.createMs(this.lightOn.globalAlpha, (this.getUser().br_numActivated() > 0 ? 1.0 : 0.0), 300.0);
+        this.tw.createMs(this.lightOff.globalAlpha, (this.getUser().br_numActivated() > 0 ? 0.0 : 1.0), 300.0);
     }
 
     public function lock(): Void {
@@ -664,9 +662,9 @@ class SwitchBossRune extends en.Interactive {
             isDownDir = value >= 0.9 || this.controller.isDownDir(13);
             var isDown: Bool;
             isDown = isDownDir || this.controller.isDown(23);
-            if (isDown && !this.needToDropStick && (this._level == null ? null : this._level.game.user).br_numActivated() < (this._level == null ? null : this._level.game.user).br_numGot()) {
+            if (isDown && !this.needToDropStick && this.getUser().br_numActivated() < this.getUser().br_numGot()) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.inter.bosscells_select, 0.5);
-                var user: User = (this._level == null ? null : this._level.game.user);
+                var user: User = this.getUser();
                 user.br_enableOne();
                 if (this.ttbr != null) {
                     this.ttbr.updateDetails(true);
@@ -699,21 +697,11 @@ class SwitchBossRune extends en.Interactive {
                 var isDownDir2: Bool = value3 <= -0.9 || this.controller.isDownDir(11);
                 var isDown2: Bool = isDownDir2 || this.controller.isDown(22);
                 if (isDown2 && !this.needToDropStick) {
-                    var user2: User;
-                    if (this._level == null) {
-                        user2 = null;
-                    } else {
-                        user2 = this._level.game.user;
-                    }
+                    var user2: User = this.getUser();
                     var br_numActivated = user2.br_numActivated();
                     if (br_numActivated > 0) {
                         Audio.ME.playUIEvent(hxd.Res.sfx.inter.bosscells_select, 0.5);
-                        var user3: User;
-                        if (this._level == null) {
-                            user3 = null;
-                        } else {
-                            user3 = this._level.game.user;
-                        }
+                        var user3: User = this.getUser();
                         user3.br_disableOne();
                         if (this.ttbr != null) {
                             this.ttbr.updateDetails(false);
@@ -874,7 +862,7 @@ class SwitchBossRune extends en.Interactive {
             var fx2: Fx = this._level.fx;
             var cellX: Float = this.cx + this.xr;
             var cellY: Float = this.cy + this.yr;
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var value6: Float = user.br_numActivated() / 3.0;
             fx2.runeTube(cellX * 24.0 - 72.0, cellY * 24.0 - 76.80000000000001, 146.39999999999998, 24.0, (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6)));
         }

@@ -192,9 +192,7 @@ class GiantDeath extends GameCinematic {
         this.onSkip = function() {
         this.boss.kill();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         this.destroyed = true;
     };
     }
@@ -213,15 +211,15 @@ class GiantDeath extends GameCinematic {
         if (!this.heroLanded) {
             var h: en.Hero = this.hero;
             if (h._level != null) {
-                var m: LevelMap = h._level == null ? null : h._level.map;
+                var m: LevelMap = h.getLevelMap();
                 if (m != null) {
-                    var m2: LevelMap = h._level == null ? null : h._level.map;
+                    var m2: LevelMap = h.getLevelMap();
                     var cx:Int = h.cx;
                     var cy:Int = h.cy + 1;
-                    if (m2.hasColl(cx, cy) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                    if (m2.hasColl(cx, cy) && h.yr >= h.getLevelMap().getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
                         landed = true;
                     } else if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                        var m3: LevelMap = h._level == null ? null : h._level.map;
+                        var m3: LevelMap = h.getLevelMap();
                         var x:Int = h.cx;
                         var y:Int = h.cy;
                         landed = x >= 0 && x < m3.wid && y >= 0 && y < m3.hei && m3.collisions[x + y * m3.wid] & 512 != 0;

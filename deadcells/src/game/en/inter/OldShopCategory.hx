@@ -73,7 +73,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.merchant == null) {
@@ -83,7 +83,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             switch (Type.enumIndex(roomAt2.merchant.type)) {
@@ -132,7 +132,7 @@ class OldShopCategory extends en.Interactive {
             var by2: Entity = by;
             var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap: LevelMap = by.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -154,16 +154,12 @@ class OldShopCategory extends en.Interactive {
             var n7: Int = byCenterCy;
             var n8: Int = cx;
             var n9: Int = centerCy;
-            var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
+            var levelMap2: LevelMap = by.getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(byCx >= 0 && byCx < levelMap2.wid && byCenterCy >= 0 && byCenterCy < levelMap2.hei) || levelMap2.hasColl(byCx, byCenterCy) && levelMap2.collisions[byCx + byCenterCy * levelMap2.wid] & 4 == 0) {
                 if (flag) {
-                    if (by._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = by._level.map;
-                    }
+                    levelMap3 = by.getLevelMap();
                     if (byCx >= 0 && byCx < levelMap3.wid && byCenterCy >= 0 && byCenterCy < levelMap3.hei) {
                         if (levelMap3.collisions[byCx + byCenterCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(byCx, byCenterCy + 1)) {
@@ -186,7 +182,7 @@ class OldShopCategory extends en.Interactive {
             }
             var flag3: Bool;
             if (!flag2) {
-                var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap4: LevelMap = by.getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -200,16 +196,12 @@ class OldShopCategory extends en.Interactive {
             }
             var flag4: Bool;
             if (flag3) {
-                var levelMap5: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap5: LevelMap = by.getLevelMap();
                 var levelMap6: LevelMap;
                 var flag5: Bool;
                 if (!(cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei) || levelMap5.hasColl(cx, centerCy) && levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 == 0) {
                     if (flag) {
-                        if (by._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = by._level.map;
-                        }
+                        levelMap6 = by.getLevelMap();
                         if (cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) {
                             if (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(cx, centerCy + 1)) {
@@ -232,7 +224,7 @@ class OldShopCategory extends en.Interactive {
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap7: LevelMap = (by._level == null ? null : by._level.map);
+                    var levelMap7: LevelMap = by.getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = cx + centerCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -281,16 +273,12 @@ class OldShopCategory extends en.Interactive {
             if (flag7) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap8: LevelMap = (by2._level == null ? null : by2._level.map);
+                    var levelMap8: LevelMap = by2.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag) {
-                            if (by2._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = by2._level.map;
-                            }
+                            levelMap9 = by2.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                     if (levelMap9.hasColl(n25, i + 1)) {
@@ -313,7 +301,7 @@ class OldShopCategory extends en.Interactive {
                     }
                     var flag9: Bool;
                     if (!flag8) {
-                        var levelMap10: LevelMap = (by2._level == null ? null : by2._level.map);
+                        var levelMap10: LevelMap = by2.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -340,16 +328,12 @@ class OldShopCategory extends en.Interactive {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap11: LevelMap = (by2._level == null ? null : by2._level.map);
+                    var levelMap11: LevelMap = by2.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag) {
-                            if (by2._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = by2._level.map;
-                            }
+                            levelMap12 = by2.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                     if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -372,7 +356,7 @@ class OldShopCategory extends en.Interactive {
                     }
                     var flag11: Bool;
                     if (!flag10) {
-                        var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
+                        var levelMap13: LevelMap = by2.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -483,12 +467,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt2.merchant == null) {
@@ -497,11 +476,7 @@ class OldShopCategory extends en.Interactive {
                 if (this._level == null) {
                     roomAt = null;
                 } else {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     roomAt = levelMap.getRoomAt(this.cx, this.cy);
                 }
                 switch (roomAt.merchant.type) {
@@ -553,7 +528,7 @@ class OldShopCategory extends en.Interactive {
             if (e._level == null) {
                 n2 = -1;
             } else {
-                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap: LevelMap = e.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
@@ -563,7 +538,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 n3 = -1;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
@@ -583,7 +558,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 roomAt = levelMap3.getRoomAt(this.cx, this.cy);
             }
             if (i >= roomAt.merchant.items.length) {
@@ -593,7 +568,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap4.getRoomAt(this.cx, this.cy);
             }
             var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; } = roomAt2.merchant.items[i];
@@ -619,7 +594,7 @@ class OldShopCategory extends en.Interactive {
                 if (this._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap5: LevelMap = this.getLevelMap();
                     roomAt3 = levelMap5.getRoomAt(this.cx, this.cy);
                 }
                 roomAt3.merchant.items.splice(i, 1);
@@ -630,7 +605,7 @@ class OldShopCategory extends en.Interactive {
             if (e2._level == null) {
                 n4 = -1;
             } else {
-                var levelMap6: LevelMap = (e2._level == null ? null : e2._level.map);
+                var levelMap6: LevelMap = e2.getLevelMap();
                 var e2Cx: Int = e2.cx;
                 var e2Cy: Int = e2.cy;
                 var cellToRoom3: Int = (e2Cx >= 0 && e2Cx < levelMap6.wid && e2Cy >= 0 && e2Cy < levelMap6.hei ? levelMap6.cellToRoom[e2Cx + e2Cy * levelMap6.wid] : -1);
@@ -640,7 +615,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 n5 = -1;
             } else {
-                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap7: LevelMap = this.getLevelMap();
                 var cx3: Int = this.cx;
                 var cy3: Int = this.cy;
                 var cellToRoom4: Int = (cx3 >= 0 && cx3 < levelMap7.wid && cy3 >= 0 && cy3 < levelMap7.hei ? levelMap7.cellToRoom[cx3 + cy3 * levelMap7.wid] : -1);
@@ -656,7 +631,7 @@ class OldShopCategory extends en.Interactive {
             if (e._level == null) {
                 n6 = -1;
             } else {
-                var levelMap8: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap8: LevelMap = e.getLevelMap();
                 var eCx3: Int = e.cx;
                 var eCy2: Int = e.cy;
                 var cellToRoom5: Int = (eCx3 >= 0 && eCx3 < levelMap8.wid && eCy2 >= 0 && eCy2 < levelMap8.hei ? levelMap8.cellToRoom[eCx3 + eCy2 * levelMap8.wid] : -1);
@@ -666,7 +641,7 @@ class OldShopCategory extends en.Interactive {
             if (this._level == null) {
                 n7 = -1;
             } else {
-                var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap9: LevelMap = this.getLevelMap();
                 var cx4: Int = this.cx;
                 var cy4: Int = this.cy;
                 var cellToRoom6: Int = (cx4 >= 0 && cx4 < levelMap9.wid && cy4 >= 0 && cy4 < levelMap9.hei ? levelMap9.cellToRoom[cx4 + cy4 * levelMap9.wid] : -1);

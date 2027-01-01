@@ -148,11 +148,7 @@ class ScoringDoor extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         super.onActivate(by, longPress);
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        user = this.getUser();
         if (user.itemMeta.hasPermanentItem("ScoringKey")) {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
@@ -213,17 +209,7 @@ class ScoringDoor extends en.Interactive {
     };
         } else {
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-            var text: String = Lang.t._("Impossible de l'ouvrir...");
-            if (by.life > 0 && !by.destroyed) {
-                by.say(text, null, null, null);
-                if (by.lastSay != null) {
-                    byCd = by.cd;
-                    byCd2 = by.cd;
-                    byCd.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                    by.lastSay.hideBg();
-                    by.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            by.sayAside(Lang.t._("Impossible de l'ouvrir..."));
         }
     }
 

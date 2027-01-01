@@ -143,11 +143,7 @@ class CrossEntity extends Entity {
         this.infos = (item.getItemData());
         super.setPosPixel(shootX, shootY);
         this.initDir = shootDir;
-        var dir: Int = (shootDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = shootDir;
         this.isReturning = false;
         this.targetX = this.cx + this.xr + cast(this.infos.props.range, Float) * this.dir;
         this.dx = cast(this.infos.props.speed, Float) * this.dir;
@@ -383,11 +379,7 @@ class CrossEntity extends Entity {
 
     public function beginReturn(): Void {
         this.returnBeginCounter = this.counter;
-        var dir: Int = (-this.initDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = -this.initDir;
         this.dx = 0.05 * this.dir;
         this.isReturning = true;
         var cd2: tool.Cooldown = this.cd;

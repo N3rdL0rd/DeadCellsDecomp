@@ -48,7 +48,7 @@ class Teleport extends en.Interactive {
         this.tLight = super.createConfLight("TeleportClosed");
         this.tLight.l.visibilityGroup = 1;
         this.tLight.globalAlpha = 0.0;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
@@ -171,32 +171,18 @@ class Teleport extends en.Interactive {
 		var flag: Bool;
 		if (super.canBeActivated(by)) {
 			if (by._level != null) {
-				var levelMap: LevelMap;
-				if (by._level == null) {
-					levelMap = null;
-				} else {
-					levelMap = by._level.map;
-				}
+				var levelMap: LevelMap = by.getLevelMap();
 				if (levelMap != null) {
-					var levelMap2: LevelMap;
-					if (by._level == null) {
-						levelMap2 = null;
-					} else {
-						levelMap2 = by._level.map;
-					}
+					var levelMap2: LevelMap = by.getLevelMap();
 					var byCx: Int = by.cx;
 					var belowByCy: Int = by.cy + 1;
 					var levelMap3: LevelMap;
 					var cx: Int;
 					var cy: Int;
-					if (levelMap2.hasColl(byCx, belowByCy) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+					if (levelMap2.hasColl(byCx, belowByCy) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
 						flag = true;
 					} else if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-						if (by._level == null) {
-							levelMap3 = null;
-						} else {
-							levelMap3 = by._level.map;
-						}
+						levelMap3 = by.getLevelMap();
 						cx = by.cx;
 						cy = by.cy;
 						flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -228,7 +214,7 @@ class Teleport extends en.Interactive {
             if (this._level == null) {
                 cellToRoom2 = -1;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
@@ -238,7 +224,7 @@ class Teleport extends en.Interactive {
             if (e._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = e.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
@@ -328,7 +314,7 @@ class Teleport extends en.Interactive {
         super.fixedUpdate();
         if (!this.opened) {
             for (e in this._level.getEntities(en.Hero)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 var flag: Bool;
@@ -362,7 +348,7 @@ class Teleport extends en.Interactive {
                         var rtOwner:Entity = this;
                         var hasColl: Bool;
                         hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
-                            && (this._level == null ? null : this._level.map).hasColl(e.cx, e.cy);
+                            && this.getLevelMap().hasColl(e.cx, e.cy);
                         if (hasColl) {
                             flag3 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
@@ -376,12 +362,12 @@ class Teleport extends en.Interactive {
                                 var n6: Int = centerCy;
                                 var n7: Int = eCx;
                                 var n8: Int = eCenterCy;
-                                var levelMap3: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap3: LevelMap = (this : Entity).getLevelMap();
                                 var levelMap4: LevelMap;
                                 var flag4: Bool;
                                 if (!(cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) || levelMap3.hasColl(cx, centerCy) && levelMap3.collisions[cx + centerCy * levelMap3.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        levelMap4 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                        levelMap4 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap4.wid && centerCy >= 0 && centerCy < levelMap4.hei) {
                                             if (levelMap4.collisions[cx + centerCy * levelMap4.wid] & 8 != 0) {
                                                 if (levelMap4.hasColl(cx, centerCy + 1)) {
@@ -404,7 +390,7 @@ class Teleport extends en.Interactive {
                                 }
                                 var flag5: Bool;
                                 if (!flag4) {
-                                    var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap5: LevelMap = (this : Entity).getLevelMap();
                                     var rtLimit2: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap5.wid;
                                     if (cellIdx >= levelMap5.fastSpots.length) {
@@ -419,12 +405,12 @@ class Teleport extends en.Interactive {
                                 }
                                 var flag6: Bool;
                                 if (flag5) {
-                                    var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap6: LevelMap = (this : Entity).getLevelMap();
                                     var levelMap7: LevelMap;
                                     var flag7: Bool;
                                     if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            levelMap7 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                            levelMap7 = (this : Entity).getLevelMap();
                                             if (eCx >= 0 && eCx < levelMap7.wid && eCenterCy >= 0 && eCenterCy < levelMap7.hei) {
                                                 if (levelMap7.collisions[eCx + eCenterCy * levelMap7.wid] & 8 != 0) {
                                                     if (levelMap7.hasColl(eCx, eCenterCy + 1)) {
@@ -447,7 +433,7 @@ class Teleport extends en.Interactive {
                                     }
                                     var flag8: Bool;
                                     if (!flag7) {
-                                        var levelMap8: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                        var levelMap8: LevelMap = (this : Entity).getLevelMap();
                                         var rtLimit3: Int = cast(rtLimit, Int);
                                         var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                                         if (cellIdx >= levelMap8.fastSpots.length) {
@@ -497,12 +483,12 @@ class Teleport extends en.Interactive {
                                     var flag10: Bool = true;
                                     if (flag9) {
                                         for (i in n5...n7 + 1) {
-                                            var levelMap9: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            var levelMap9: LevelMap = rtOwner.getLevelMap();
                                             var levelMap10: LevelMap;
                                             var flag11: Bool;
                                             if (!(n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) || (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei ? levelMap9.collisions[n22 + i * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[n22 + i * levelMap9.wid] & 4 == 0) {
                                                 if (rtFlag) {
-                                                    levelMap10 = (rtOwner._level == null ? null : rtOwner._level.map);
+                                                    levelMap10 = rtOwner.getLevelMap();
                                                     if (n22 >= 0 && n22 < levelMap10.wid && i >= 0 && i < levelMap10.hei) {
                                                         if (levelMap10.collisions[n22 + i * levelMap10.wid] & 8 != 0) {
                                                             if (levelMap10.hasColl(n22, i + 1)) {
@@ -525,7 +511,7 @@ class Teleport extends en.Interactive {
                                             }
                                             var flag12: Bool;
                                             if (!flag11) {
-                                                var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                                var levelMap11: LevelMap = rtOwner.getLevelMap();
                                                 var rtLimit4: Int = cast(rtLimit, Int);
                                                 var wid4: Int;
                                                 var cellIdx: Int = n22 + i * levelMap11.wid;
@@ -551,12 +537,12 @@ class Teleport extends en.Interactive {
                                         }
                                     } else {
                                         for (i2 in n5...n7 + 1) {
-                                            var levelMap12: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            var levelMap12: LevelMap = rtOwner.getLevelMap();
                                             var levelMap13: LevelMap;
                                             var flag13: Bool;
                                             if (!(i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) || (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei ? levelMap12.collisions[i2 + n22 * levelMap12.wid] & 1 != 0 : true) && levelMap12.collisions[i2 + n22 * levelMap12.wid] & 4 == 0) {
                                                 if (rtFlag) {
-                                                    levelMap13 = (rtOwner._level == null ? null : rtOwner._level.map);
+                                                    levelMap13 = rtOwner.getLevelMap();
                                                     if (i2 >= 0 && i2 < levelMap13.wid && n22 >= 0 && n22 < levelMap13.hei) {
                                                         if (levelMap13.collisions[i2 + n22 * levelMap13.wid] & 8 != 0) {
                                                             if (levelMap13.hasColl(i2, n22 + 1)) {
@@ -579,7 +565,7 @@ class Teleport extends en.Interactive {
                                             }
                                             var flag14: Bool;
                                             if (!flag13) {
-                                                var levelMap14: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                                var levelMap14: LevelMap = rtOwner.getLevelMap();
                                                 var rtLimit5: Int = cast(rtLimit, Int);
                                                 var wid7: Int;
                                                 var cellIdx: Int = i2 + n22 * levelMap14.wid;
@@ -697,7 +683,7 @@ class Teleport extends en.Interactive {
                             if (this._level == null) {
                                 cellToRoom2 = -1;
                             } else {
-                                var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap15: LevelMap = this.getLevelMap();
                                 var cx8: Int = this.cx;
                                 var cy8: Int = this.cy;
                                 var cellToRoom: Int;
@@ -713,7 +699,7 @@ class Teleport extends en.Interactive {
                             if (e._level == null) {
                                 cellToRoom = -1;
                             } else {
-                                var levelMap16: LevelMap = (e._level == null ? null : e._level.map);
+                                var levelMap16: LevelMap = e.getLevelMap();
                                 var eCx10: Int = e.cx;
                                 var eCy10: Int = e.cy;
                                 var cellToRoom2: Int;
@@ -754,12 +740,7 @@ class Teleport extends en.Interactive {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap:LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var verticalOffset:Int;
@@ -773,12 +754,7 @@ class Teleport extends en.Interactive {
                     if (hero._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap2:LevelMap;
-                        if (hero._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = hero._level.map;
-                        }
+                        var levelMap2: LevelMap = hero.getLevelMap();
                         roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
                     }
                     if (roomAt2 != null) {
@@ -786,12 +762,7 @@ class Teleport extends en.Interactive {
                         if (hero._level == null) {
                             roomAt3 = null;
                         } else {
-                            var levelMap3:LevelMap;
-                            if (hero._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = hero._level.map;
-                            }
+                            var levelMap3: LevelMap = hero.getLevelMap();
                             roomAt3 = levelMap3.getRoomAt(hero.cx, hero.cy);
                         }
                         if (roomAt3.rGroup != 87) {
@@ -799,12 +770,7 @@ class Teleport extends en.Interactive {
                             if (hero._level == null) {
                                 roomAt4 = null;
                             } else {
-                                var levelMap4:LevelMap;
-                                if (hero._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = hero._level.map;
-                                }
+                                var levelMap4: LevelMap = hero.getLevelMap();
                                 roomAt4 = levelMap4.getRoomAt(hero.cx, hero.cy);
                             }
                             if (roomAt4.rGroup != 86) {
@@ -819,12 +785,7 @@ class Teleport extends en.Interactive {
         }
         if (this.isHeroShouldRevealTeleporter(verticalOffset)) {
             this.open();
-            var levelMap5:LevelMap;
-            if (this._level == null) {
-                levelMap5 = null;
-            } else {
-                levelMap5 = this._level.map;
-            }
+            var levelMap5: LevelMap = this.getLevelMap();
             levelMap5.revealRoomAt(this.cx, this.cy);
         }
     }
@@ -833,13 +794,13 @@ class Teleport extends en.Interactive {
         var hero: en.Hero = this._level.game.hero;
         if (hero != null) {
             if (verticalOffset >= hero.cy - this.cy
-                && (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)) != null
+                && hero.getRoom() != null
                 && (({
                 var id: Int;
                 if (this._level == null) {
                     id = -1;
                 } else {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     id = (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
@@ -850,26 +811,26 @@ class Teleport extends en.Interactive {
                 if (hero._level == null) {
                     id = -1;
                 } else {
-                    var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                    var levelMap: LevelMap = hero.getLevelMap();
                     var cx: Int = hero.cx;
                     var cy: Int = hero.cy;
                     id = (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
                 }
                 id;
             })
-                    || ((hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).parent != null && (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).parent.id == ({
+                    || (hero.getRoom().parent != null && hero.getRoom().parent.id == ({
                 var id: Int;
                 if (this._level == null) {
                     id = -1;
                 } else {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     id = (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
                 }
                 id;
             }))
-                    || ((hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).children != null && (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).children.indexOf((this._level == null ? null : ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy)), null) > -1))) {
+                    || (hero.getRoom().children != null && hero.getRoom().children.indexOf(this.getRoom(), null) > -1))) {
                 return true;
             }
         }

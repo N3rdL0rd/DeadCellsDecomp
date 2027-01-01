@@ -142,22 +142,18 @@ class AnchorGuy extends en.Mob {
         }
         var flag: Bool = false;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     cx = this.cx;
                     cy = this.cy;
                     flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -179,23 +175,19 @@ class AnchorGuy extends en.Mob {
     public function isFalling(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -338,10 +330,7 @@ class AnchorGuy extends en.Mob {
         atk.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
         atk.canUse = this.isAnchorMode;
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
         oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
@@ -353,10 +342,7 @@ class AnchorGuy extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -403,7 +389,7 @@ class AnchorGuy extends en.Mob {
         var this2: Entity = this;
         var doorBlocked: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-            var doorMap: LevelMap = (this._level == null ? null : this._level.map);
+            var doorMap: LevelMap = this.getLevelMap();
             var doorCx: Int = inf.cx;
             var doorCy: Int = inf.cy;
             doorBlocked = doorMap.hasColl(doorCx, doorCy);
@@ -424,12 +410,12 @@ class AnchorGuy extends en.Mob {
             var n12: Int = centerCy;
             var n13: Int = infCx;
             var n2: Int = infCenterCy;
-            var levelMap15: LevelMap = (this2._level == null ? null : this2._level.map);
+            var levelMap15: LevelMap = this2.getLevelMap();
             var levelMap16: LevelMap;
             var flag6: Bool;
             if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    levelMap16 = (this2._level == null ? null : this2._level.map);
+                    levelMap16 = this2.getLevelMap();
                     flag6 = cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei && (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(cx, centerCy + 1)) || ({ var rtIndex = centerCy - 1; cx >= 0 && cx < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[cx + (rtIndex) * levelMap16.wid] & 512 != 0; })));
                 } else {
                     flag6 = false;
@@ -439,7 +425,7 @@ class AnchorGuy extends en.Mob {
             }
             var flag11: Bool;
             if (!flag6) {
-                var levelMap17: LevelMap = (this2._level == null ? null : this2._level.map);
+                var levelMap17: LevelMap = this2.getLevelMap();
                 var sightSpot2: Int = cast(sightSpot, Int);
                 var levelMap4: Int = cx + centerCy * levelMap17.wid;
                 if (levelMap4 >= levelMap17.fastSpots.length) {
@@ -453,12 +439,12 @@ class AnchorGuy extends en.Mob {
             }
             var n3: Bool;
             if (flag11) {
-                var levelMap18: LevelMap = (this2._level == null ? null : this2._level.map);
+                var levelMap18: LevelMap = this2.getLevelMap();
                 var levelMap9: LevelMap;
                 var flag12: Bool;
                 if (!(infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) || levelMap18.hasColl(infCx, infCenterCy) && levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 4 == 0) {
                     if (sightOneWay) {
-                        levelMap9 = (this2._level == null ? null : this2._level.map);
+                        levelMap9 = this2.getLevelMap();
                         flag12 = infCx >= 0 && infCx < levelMap9.wid && infCenterCy >= 0 && infCenterCy < levelMap9.hei && (levelMap9.collisions[infCx + infCenterCy * levelMap9.wid] & 8 != 0 && (!(levelMap9.hasColl(infCx, infCenterCy + 1)) || ({ var rtIndex = infCenterCy - 1; infCx >= 0 && infCx < levelMap9.wid && rtIndex >= 0 && rtIndex < levelMap9.hei && levelMap9.collisions[infCx + (rtIndex) * levelMap9.wid] & 512 != 0; })));
                     } else {
                         flag12 = false;
@@ -469,7 +455,7 @@ class AnchorGuy extends en.Mob {
                 var flag3: Bool;
                 var flag3: Bool;
                 if (!flag12) {
-                    var levelMap19: LevelMap = (this2._level == null ? null : this2._level.map);
+                    var levelMap19: LevelMap = this2.getLevelMap();
                     var sightSpot3: Int = cast(sightSpot, Int);
                     var levelMap7: Int = infCx + infCenterCy * levelMap19.wid;
                     if (levelMap7 >= levelMap19.fastSpots.length) {
@@ -516,12 +502,12 @@ class AnchorGuy extends en.Mob {
             var probeResult2: Bool = true;
             if (flag13) {
                 for (i in n11...n13 + 1) {
-                    var levelMap20: LevelMap = (this2._level == null ? null : this2._level.map);
+                    var levelMap20: LevelMap = this2.getLevelMap();
                     var levelMap21: LevelMap;
                     var flag10: Bool;
                     if (!(n24 >= 0 && n24 < levelMap20.wid && i >= 0 && i < levelMap20.hei) || (n24 >= 0 && n24 < levelMap20.wid && i >= 0 && i < levelMap20.hei ? levelMap20.collisions[n24 + i * levelMap20.wid] & 1 != 0 : true) && levelMap20.collisions[n24 + i * levelMap20.wid] & 4 == 0) {
                         if (sightOneWay) {
-                            levelMap21 = (this2._level == null ? null : this2._level.map);
+                            levelMap21 = this2.getLevelMap();
                             flag10 = n24 >= 0 && n24 < levelMap21.wid && i >= 0 && i < levelMap21.hei && (levelMap21.collisions[n24 + i * levelMap21.wid] & 8 != 0 && (!(levelMap21.hasColl(n24, i + 1)) || ({ var rtIndex = i - 1; n24 >= 0 && n24 < levelMap21.wid && rtIndex >= 0 && rtIndex < levelMap21.hei && levelMap21.collisions[n24 + (rtIndex) * levelMap21.wid] & 512 != 0; })));
                         } else {
                             flag10 = false;
@@ -532,7 +518,7 @@ class AnchorGuy extends en.Mob {
                     var flag7: Bool;
                     var flag7: Bool;
                     if (!flag10) {
-                        var levelMap22: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var levelMap22: LevelMap = this2.getLevelMap();
                         var sightSpot4: Int = cast(sightSpot, Int);
                         var wid4: Int;
                         var levelMap11: Int = n24 + i * levelMap22.wid;
@@ -559,12 +545,12 @@ class AnchorGuy extends en.Mob {
                 }
             } else {
                 for (i2 in n11...n13 + 1) {
-                    var levelMap23: LevelMap = (this2._level == null ? null : this2._level.map);
+                    var levelMap23: LevelMap = this2.getLevelMap();
                     var levelMap24: LevelMap;
                     var flag15: Bool;
                     if (!(i2 >= 0 && i2 < levelMap23.wid && n24 >= 0 && n24 < levelMap23.hei) || (i2 >= 0 && i2 < levelMap23.wid && n24 >= 0 && n24 < levelMap23.hei ? levelMap23.collisions[i2 + n24 * levelMap23.wid] & 1 != 0 : true) && levelMap23.collisions[i2 + n24 * levelMap23.wid] & 4 == 0) {
                         if (sightOneWay) {
-                            levelMap24 = (this2._level == null ? null : this2._level.map);
+                            levelMap24 = this2.getLevelMap();
                             flag15 = i2 >= 0 && i2 < levelMap24.wid && n24 >= 0 && n24 < levelMap24.hei && (levelMap24.collisions[i2 + n24 * levelMap24.wid] & 8 != 0 && (!(levelMap24.hasColl(i2, n24 + 1)) || ({ var rtIndex = n24 - 1; i2 >= 0 && i2 < levelMap24.wid && rtIndex >= 0 && rtIndex < levelMap24.hei && levelMap24.collisions[i2 + (rtIndex) * levelMap24.wid] & 512 != 0; })));
                         } else {
                             flag15 = false;
@@ -574,7 +560,7 @@ class AnchorGuy extends en.Mob {
                     }
                     var flag16: Bool;
                     if (!flag15) {
-                        var levelMap25: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var levelMap25: LevelMap = this2.getLevelMap();
                         var sightSpot5: Int = cast(sightSpot, Int);
                         var wid7: Int;
                         var levelMap14: Int = i2 + n24 * levelMap25.wid;
@@ -688,7 +674,7 @@ class AnchorGuy extends en.Mob {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var flag: Bool;
@@ -697,7 +683,7 @@ class AnchorGuy extends en.Mob {
             if (e._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap3: LevelMap = e.getLevelMap();
                 roomAt2 = levelMap3.getRoomAt(e.cx, e.cy);
             }
             if (roomAt2 != null) {
@@ -705,7 +691,7 @@ class AnchorGuy extends en.Mob {
                 if (this._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei ? levelMap4.cellToRoom[cx2 + cy2 * levelMap4.wid] : -1);
@@ -715,13 +701,13 @@ class AnchorGuy extends en.Mob {
                 if (e._level == null) {
                     cellToRoom = -1;
                 } else {
-                    var levelMap5: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap5: LevelMap = e.getLevelMap();
                     var eCx: Int = e.cx;
                     var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap5.wid && eCy >= 0 && eCy < levelMap5.hei ? levelMap5.cellToRoom[eCx + eCy * levelMap5.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
-                flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected(e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy));
+                flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());
             } else {
                 flag = false;
             }
@@ -756,7 +742,7 @@ class AnchorGuy extends en.Mob {
             entity = this;
             var hasColl: Bool;
             hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
-                && (this._level == null ? null : this._level.map).hasColl(e.cx, e.cy);
+                && this.getLevelMap().hasColl(e.cx, e.cy);
         if (hasColl) {
             if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
@@ -772,18 +758,18 @@ class AnchorGuy extends en.Mob {
             var n9: Int = centerCy;
             var n10: Int = eCx;
             var n11: Int = eCenterCy;
-            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+            var levelMap7: LevelMap = (this : Entity).getLevelMap();
             var levelMap2: LevelMap;
             var flag3: Bool;
             if (!(cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei) || levelMap7.hasColl(cx, centerCy) && levelMap7.collisions[cx + centerCy * levelMap7.wid] & 4 == 0) {
-                levelMap2 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                levelMap2 = (this : Entity).getLevelMap();
                 flag3 = cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei && (levelMap2.collisions[cx + centerCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx + probeY * levelMap2.wid] & 512 != 0; })));
             } else {
                 flag3 = true;
             }
             var flag4: Bool;
             if (!flag3) {
-                var levelMap8: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap8: LevelMap = (this : Entity).getLevelMap();
                 var n12: Int = cast(n3, Int);
                 var cellIdx: Int = cx + centerCy * levelMap8.wid;
                 if (cellIdx >= levelMap8.fastSpots.length) {
@@ -797,18 +783,18 @@ class AnchorGuy extends en.Mob {
             }
             var flag5: Bool;
             if (flag4) {
-                var levelMap9: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap9: LevelMap = (this : Entity).getLevelMap();
                 var levelMap10: LevelMap;
                 var flag6: Bool;
                 if (!(eCx >= 0 && eCx < levelMap9.wid && eCenterCy >= 0 && eCenterCy < levelMap9.hei) || levelMap9.hasColl(eCx, eCenterCy) && levelMap9.collisions[eCx + eCenterCy * levelMap9.wid] & 4 == 0) {
-                    levelMap10 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    levelMap10 = (this : Entity).getLevelMap();
                     flag6 = eCx >= 0 && eCx < levelMap10.wid && eCenterCy >= 0 && eCenterCy < levelMap10.hei && (levelMap10.collisions[eCx + eCenterCy * levelMap10.wid] & 8 != 0 && (!(levelMap10.hasColl(eCx, eCenterCy + 1)) || ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap10.wid && probeY >= 0 && probeY < levelMap10.hei && levelMap10.collisions[eCx + probeY * levelMap10.wid] & 512 != 0; })));
                 } else {
                     flag6 = true;
                 }
                 var flag7: Bool;
                 if (!flag6) {
-                    var levelMap11: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap11: LevelMap = (this : Entity).getLevelMap();
                     var n14: Int = cast(n3, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap11.wid;
                     if (cellIdx >= levelMap11.fastSpots.length) {
@@ -856,18 +842,18 @@ class AnchorGuy extends en.Mob {
             var result: Bool = true;
             if (flag8) {
                 for (i in n8...n10 + 1) {
-                    var levelMap12: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap12: LevelMap = entity.getLevelMap();
                     var levelMap13: LevelMap;
                     var flag9: Bool;
                     if (!(n27 >= 0 && n27 < levelMap12.wid && i >= 0 && i < levelMap12.hei) || levelMap12.hasColl(n27, i) && levelMap12.collisions[n27 + i * levelMap12.wid] & 4 == 0) {
-                        levelMap13 = (entity._level == null ? null : entity._level.map);
+                        levelMap13 = entity.getLevelMap();
                         flag9 = n27 >= 0 && n27 < levelMap13.wid && i >= 0 && i < levelMap13.hei && (levelMap13.collisions[n27 + i * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(n27, i + 1)) || ({ var probeY: Int = i - 1; n27 >= 0 && n27 < levelMap13.wid && probeY >= 0 && probeY < levelMap13.hei && levelMap13.collisions[n27 + probeY * levelMap13.wid] & 512 != 0; })));
                     } else {
                             flag9 = true;
                         }
                     var flag10: Bool;
                     if (!flag9) {
-                        var levelMap14: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap14: LevelMap = entity.getLevelMap();
                         var n29: Int = cast(n3, Int);
                         var wid4: Int;
                         var cellIdx: Int = n27 + i * levelMap14.wid;
@@ -893,18 +879,18 @@ class AnchorGuy extends en.Mob {
                 }
             } else {
                 for (i2 in n8...n10 + 1) {
-                    var levelMap15: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap15: LevelMap = entity.getLevelMap();
                     var levelMap16: LevelMap;
                     var flag11: Bool;
                     if (!(i2 >= 0 && i2 < levelMap15.wid && n27 >= 0 && n27 < levelMap15.hei) || levelMap15.hasColl(i2, n27) && levelMap15.collisions[i2 + n27 * levelMap15.wid] & 4 == 0) {
-                        levelMap16 = (entity._level == null ? null : entity._level.map);
+                        levelMap16 = entity.getLevelMap();
                         flag11 = i2 >= 0 && i2 < levelMap16.wid && n27 >= 0 && n27 < levelMap16.hei && (levelMap16.collisions[i2 + n27 * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(i2, n27 + 1)) || ({ var probeY: Int = n27 - 1; i2 >= 0 && i2 < levelMap16.wid && probeY >= 0 && probeY < levelMap16.hei && levelMap16.collisions[i2 + probeY * levelMap16.wid] & 512 != 0; })));
                     } else {
                             flag11 = true;
                         }
                     var flag12: Bool;
                     if (!flag11) {
-                        var levelMap17: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap17: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n3, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n27 * levelMap17.wid;
@@ -1026,18 +1012,18 @@ class AnchorGuy extends en.Mob {
 		}
 		var canJump: Bool;
 		if (this._level != null) {
-			if ((this._level == null ? null : this._level.map) != null) {
-				if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-					if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+			if (this.getLevelMap() != null) {
+				if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+					if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
 						canJump = true;
 					} else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-						var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+						var levelMap: LevelMap = this.getLevelMap();
 						canJump = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
 					} else {
 						canJump = false;
 					}
 				} else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-					var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+					var levelMap: LevelMap = this.getLevelMap();
 					canJump = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
 				} else {
 					canJump = false;
@@ -1059,23 +1045,19 @@ class AnchorGuy extends en.Mob {
     public function canRunToAnchorAmmo(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -1196,7 +1178,7 @@ class AnchorGuy extends en.Mob {
 
     public override function outOfGameUpdate(): Void {
         super.outOfGameUpdate();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx2, cy2)) {

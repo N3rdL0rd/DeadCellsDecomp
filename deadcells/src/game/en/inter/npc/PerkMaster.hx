@@ -92,7 +92,7 @@ class PerkMaster extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 0, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
@@ -201,14 +201,14 @@ class PerkMaster extends en.inter.Npc {
             if (e._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap: LevelMap = e.getLevelMap();
                 roomAt = levelMap.getRoomAt(e.cx, e.cy);
             }
             var roomAt2: Room;
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt == roomAt2 && !e.broken) {

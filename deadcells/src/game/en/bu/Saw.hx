@@ -37,7 +37,7 @@ class Saw extends en.Bullet {
         super.onStep();
         var flag: Bool;
         if (this.ignoreWalls) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             flag = !(levelMap.hasColl(cx2, cy2));

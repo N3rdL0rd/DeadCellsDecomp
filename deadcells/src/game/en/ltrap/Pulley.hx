@@ -428,10 +428,7 @@ class Pulley extends en.LevelTrap {
             this.heroXOnRope = heroXOnRope;
             pr.Game.ME.hero.setPosPixel(this.heroXOnRope, cy * 24);
             var hero: en.Hero = pr.Game.ME.hero;
-            if (hero.onDirChange != null && hero.dir != 1) {
-                hero.onDirChange(1);
-            }
-            @:bypassAccessor hero.dir = 1;
+            hero.dir = 1;
             pr.Game.ME.hero.startHoldPull();
         }
     }
@@ -718,7 +715,7 @@ class Pulley extends en.LevelTrap {
             var rtOwner:Entity = hero3;
             var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                var levelMap: LevelMap = hero3.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -738,16 +735,12 @@ class Pulley extends en.LevelTrap {
                     var n7: Int = heroCenterCy;
                     var n8: Int = cx;
                     var n9: Int = centerCy;
-                    var levelMap2: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                    var levelMap2: LevelMap = hero3.getLevelMap();
                     var levelMap3: LevelMap;
                     var flag6: Bool;
                     if (!(heroCx >= 0 && heroCx < levelMap2.wid && heroCenterCy >= 0 && heroCenterCy < levelMap2.hei) || levelMap2.hasColl(heroCx, heroCenterCy) && levelMap2.collisions[heroCx + heroCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if (hero3._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = hero3._level.map;
-                            }
+                            levelMap3 = hero3.getLevelMap();
                             if (heroCx >= 0 && heroCx < levelMap3.wid && heroCenterCy >= 0 && heroCenterCy < levelMap3.hei) {
                                 if (levelMap3.collisions[heroCx + heroCenterCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(heroCx, heroCenterCy + 1)) {
@@ -770,7 +763,7 @@ class Pulley extends en.LevelTrap {
                     }
                     var flag10: Bool;
                     if (!flag6) {
-                        var levelMap4: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                        var levelMap4: LevelMap = hero3.getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = heroCx + heroCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -784,16 +777,12 @@ class Pulley extends en.LevelTrap {
                     }
                     var flag11: Bool;
                     if (flag10) {
-                        var levelMap5: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                        var levelMap5: LevelMap = hero3.getLevelMap();
                         var levelMap6: LevelMap;
                         var flag12: Bool;
                         if (!(cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei) || levelMap5.hasColl(cx, centerCy) && levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if (hero3._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = hero3._level.map;
-                                }
+                                levelMap6 = hero3.getLevelMap();
                                 if (cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) {
                                     if (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(cx, centerCy + 1)) {
@@ -816,7 +805,7 @@ class Pulley extends en.LevelTrap {
                         }
                         var flag13: Bool;
                         if (!flag12) {
-                            var levelMap7: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                            var levelMap7: LevelMap = hero3.getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = cx + centerCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -867,16 +856,12 @@ class Pulley extends en.LevelTrap {
                         if (flag14) {
                             var n24: Int;
                             for (i in n6...(n8 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap8: LevelMap = rtOwner.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag16: Bool;
                                 if (!(n >= 0 && n < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n >= 0 && n < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n >= 0 && n < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n, i + 1)) {
@@ -899,7 +884,7 @@ class Pulley extends en.LevelTrap {
                                 }
                                 var flag17: Bool;
                                 if (!flag16) {
-                                    var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap10: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var wid4: Int;
                                     var cellIdx: Int = n + i * levelMap10.wid;
@@ -928,16 +913,12 @@ class Pulley extends en.LevelTrap {
                         } else {
                             var n27: Int;
                             for (i2 in n6...(n8 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap11: LevelMap = rtOwner.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag18: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n >= 0 && n < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n >= 0 && n < levelMap11.hei ? levelMap11.collisions[i2 + n * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n >= 0 && n < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n + 1)) {
@@ -960,7 +941,7 @@ class Pulley extends en.LevelTrap {
                                 }
                                 var flag19: Bool;
                                 if (!flag18) {
-                                    var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap13: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var wid7: Int;
                                     var cellIdx: Int = i2 + n * levelMap13.wid;

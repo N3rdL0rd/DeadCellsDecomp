@@ -2182,7 +2182,7 @@ class HUD extends Process {
                     if (hero3._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                        var levelMap: LevelMap = hero3.getLevelMap();
                         roomAt = levelMap.getRoomAt(hero3.cx, hero3.cy);
                     }
                     hasRoomAt = roomAt != null;
@@ -2192,7 +2192,7 @@ class HUD extends Process {
                 var str2: String;
                 if (hasRoomAt) {
                     var hero4: en.Hero = game.hero;
-                    str2 = "." + (hero4._level == null ? null : (hero4._level == null ? null : hero4._level.map).getRoomAt(hero4.cx, hero4.cy)).getShortTplName();
+                    str2 = "." + hero4.getRoom().getShortTplName();
                 } else {
                     str2 = "";
                 }

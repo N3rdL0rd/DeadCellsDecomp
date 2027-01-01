@@ -130,11 +130,7 @@ class Shark extends en.Bullet {
     }
 
     public override function initAmmo(a: en.loot.Ammo): Void {
-        var dir: Int = (this.dir >= 0 ? 1 : -1);
-        if (a.onDirChange != null && a.dir != dir) {
-            a.onDirChange(dir);
-        }
-        @:bypassAccessor a.dir = dir;
+        a.dir = this.dir;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;

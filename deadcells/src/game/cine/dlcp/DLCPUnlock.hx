@@ -52,10 +52,7 @@ class DLCPUnlock extends GameCinematic {
         }, 0, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
-        }
-        @:bypassAccessor arg0Hero.dir = 1;
+        arg0Hero.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
@@ -136,19 +133,13 @@ class DLCPUnlock extends GameCinematic {
         }, 0, "next");
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != -1) {
-            arg0Hero.onDirChange(-1);
-        }
-        @:bypassAccessor arg0Hero.dir = -1;
+        arg0Hero.dir = -1;
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
-        }
-        @:bypassAccessor arg0Hero.dir = 1;
+        arg0Hero.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);

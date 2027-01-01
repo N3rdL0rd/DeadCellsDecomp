@@ -18,17 +18,13 @@ class DeadCultist extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int, deadCultistID: Int, dir: Int) {
         super(lvl, x, y);
         super.disableAllPhysics();
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.deadCultistID = deadCultistID;
     }
 
     public override function init(): Void {
         super.init();
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.hasBlueprintToDrop = !user.itemMeta.hasRevealedItem("Cultist");
     }
 
@@ -53,7 +49,7 @@ class DeadCultist extends en.Interactive {
         if (this.hasBeenActivated || !this.hasBlueprintToDrop) {
             return;
         }
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.hasBlueprintToDrop = !user.itemMeta.hasRevealedItem("Cultist");
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;

@@ -55,7 +55,7 @@ class Harpy extends en.Mob {
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (!flag) {
             return this.isUnconscious();
         }
@@ -72,7 +72,7 @@ class Harpy extends en.Mob {
         var cx: LevelMap;
         var cx2: Int;
         var cy2: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = (this._level == null ? null : this._level.map); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = this.getLevelMap(); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -108,11 +108,7 @@ class Harpy extends en.Mob {
         atk.canUseOn = function(e: Entity): Bool {
             var levelMap: LevelMap;
             if (!this.charging && !this.cd.has("wokeUp")) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 return !levelMap.hasColl(this.cx, this.cy);
             }
             return false;
@@ -136,11 +132,7 @@ class Harpy extends en.Mob {
                 if (framesToSec > 0.35) {
                     var aTarget: Entity = this.aTarget;
                     var dir: Int = aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1);
-                    var dir2: Int = (dir >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir2) {
-                        this.onDirChange(dir2);
-                    }
-                    @:bypassAccessor this.dir = dir2;
+                    this.dir = dir;
                 }
             }
         };
@@ -274,11 +266,7 @@ class Harpy extends en.Mob {
         }
         var aTarget6: Entity = this.aTarget;
         var dir2: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir3: Int = (dir2 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir3) {
-            this.onDirChange(dir3);
-        }
-        @:bypassAccessor this.dir = dir3;
+        this.dir = dir2;
         this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.chargeAng, 240.0, 0.3, 12877850, null);
     }
 
@@ -322,12 +310,7 @@ class Harpy extends en.Mob {
             var entity: Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -349,21 +332,12 @@ class Harpy extends en.Mob {
             var n7: Int = centerCy;
             var n8: Int = eCx;
             var n9: Int = eCenterCy;
-            var levelMap2: LevelMap;
-            if ((this : Entity)._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = (this : Entity)._level.map;
-            }
+            var levelMap2: LevelMap = (this : Entity).getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                 if (flag) {
-                    if ((this : Entity)._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = (this : Entity)._level.map;
-                    }
+                    levelMap3 = (this : Entity).getLevelMap();
                     if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                         if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -386,12 +360,7 @@ class Harpy extends en.Mob {
             }
             var flag3: Bool;
             if (!flag2) {
-                var levelMap4: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = (this : Entity)._level.map;
-                }
+                var levelMap4: LevelMap = (this : Entity).getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -405,21 +374,12 @@ class Harpy extends en.Mob {
             }
             var flag4: Bool;
             if (flag3) {
-                var levelMap5: LevelMap;
-                if ((this : Entity)._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = (this : Entity)._level.map;
-                }
+                var levelMap5: LevelMap = (this : Entity).getLevelMap();
                 var levelMap6: LevelMap;
                 var flag5: Bool;
                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag) {
-                        if ((this : Entity)._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = (this : Entity)._level.map;
-                        }
+                        levelMap6 = (this : Entity).getLevelMap();
                         if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                             if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -442,12 +402,7 @@ class Harpy extends en.Mob {
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap7: LevelMap;
-                    if ((this : Entity)._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = (this : Entity)._level.map;
-                    }
+                    var levelMap7: LevelMap = (this : Entity).getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -496,21 +451,12 @@ class Harpy extends en.Mob {
             if (flag7) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap8: LevelMap;
-                    if (entity._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = entity._level.map;
-                    }
+                    var levelMap8: LevelMap = entity.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = entity._level.map;
-                            }
+                            levelMap9 = entity.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                     if (levelMap9.hasColl(n25, i + 1)) {
@@ -533,12 +479,7 @@ class Harpy extends en.Mob {
                     }
                     var flag9: Bool;
                     if (!flag8) {
-                        var levelMap10: LevelMap;
-                        if (entity._level == null) {
-                            levelMap10 = null;
-                        } else {
-                            levelMap10 = entity._level.map;
-                        }
+                        var levelMap10: LevelMap = entity.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -565,21 +506,12 @@ class Harpy extends en.Mob {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap11: LevelMap;
-                    if (entity._level == null) {
-                        levelMap11 = null;
-                    } else {
-                        levelMap11 = entity._level.map;
-                    }
+                    var levelMap11: LevelMap = entity.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = entity._level.map;
-                            }
+                            levelMap12 = entity.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                     if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -602,12 +534,7 @@ class Harpy extends en.Mob {
                     }
                     var flag11: Bool;
                     if (!flag10) {
-                        var levelMap13: LevelMap;
-                        if (entity._level == null) {
-                            levelMap13 = null;
-                        } else {
-                            levelMap13 = entity._level.map;
-                        }
+                        var levelMap13: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -843,12 +770,12 @@ class Harpy extends en.Mob {
                 var cellY: Float = this.attach.y / 24.0;
                 var cs: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
                 for (item in Bresenham.getDisc(cellX, Std.int(cellY), 4)) {
-                    var levelMap: LevelMap = (self._level == null ? null : self._level.map);
+                    var levelMap: LevelMap = self.getLevelMap();
                     var x2: Int = item.x;
                     var y2: Int = item.y;
                     var noColl: Bool;
                     if (!(levelMap.hasColl(x2, y2))) {
-                        var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
+                        var levelMap2: LevelMap = self.getLevelMap();
                         var x3: Int = item.x;
                         var belowItemY: Int = item.y + 1;
                         noColl = !(levelMap2.hasColl(x3, belowItemY));
@@ -857,7 +784,7 @@ class Harpy extends en.Mob {
                     }
                     var noColl2: Bool;
                     if (noColl) {
-                        var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                        var levelMap3: LevelMap = self.getLevelMap();
                         var leftItemX: Int = item.x - 1;
                         var y3: Int = item.y;
                         noColl2 = !(levelMap3.hasColl(leftItemX, y3));
@@ -866,7 +793,7 @@ class Harpy extends en.Mob {
                     }
                     var flag4: Bool;
                     if (noColl2) {
-                        var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+                        var levelMap4: LevelMap = self.getLevelMap();
                         var rightItemX: Int = item.x + 1;
                         var y4: Int = item.y;
                         flag4 = !(levelMap4.hasColl(rightItemX, y4));
@@ -875,7 +802,7 @@ class Harpy extends en.Mob {
                     }
                     var flag5: Bool;
                     if (flag4) {
-                        var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
+                        var levelMap5: LevelMap = self.getLevelMap();
                         var spotK: Int = 17;
                         var cellIdx: Int = item.x + item.y * levelMap5.wid;
                         var flag6: Bool;
@@ -1002,31 +929,16 @@ class Harpy extends en.Mob {
     public override function fixedUpdate(): Void {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: level.LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: level.LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: level.LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: level.LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap3: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        var levelMap3: level.LevelMap = this.getLevelMap();
                         var cx3: Int = this.cx;
                         var cy2: Int = this.cy;
                         flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
@@ -1047,22 +959,12 @@ class Harpy extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             this.baseWeight = cast(this._infos.weight, Float);
-            var levelMap4: level.LevelMap;
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            var levelMap4: level.LevelMap = this.getLevelMap();
             var cx4: Int = this.cx;
             var cy3: Int = this.cy;
             var flag2: Bool;
             if ((cx4 >= 0 && cx4 < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei ? levelMap4.collisions[cx4 + cy3 * levelMap4.wid] & 1 != 0 : true)) {
-                var levelMap5: level.LevelMap;
-                if (this._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = this._level.map;
-                }
+                var levelMap5: level.LevelMap = this.getLevelMap();
                 var cx5: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
                 flag2 = !(cx5 < 0 || cx5 >= levelMap5.wid || aboveCy < 0 || aboveCy >= levelMap5.hei || levelMap5.collisions[cx5 + aboveCy * levelMap5.wid] & 1 != 0);
@@ -1075,31 +977,16 @@ class Harpy extends en.Mob {
         } else {
             var flag3: Bool;
             if (this._level != null) {
-                var levelMap6: level.LevelMap;
-                if (this._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = this._level.map;
-                }
+                var levelMap6: level.LevelMap = this.getLevelMap();
                 if (levelMap6 != null) {
-                    var levelMap7: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = this._level.map;
-                    }
+                    var levelMap7: level.LevelMap = this.getLevelMap();
                     var cx6: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
-                    if ((cx6 >= 0 && cx6 < levelMap7.wid && belowCy >= 0 && belowCy < levelMap7.hei ? levelMap7.collisions[cx6 + belowCy * levelMap7.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((cx6 >= 0 && cx6 < levelMap7.wid && belowCy >= 0 && belowCy < levelMap7.hei ? levelMap7.collisions[cx6 + belowCy * levelMap7.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag3 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap8: level.LevelMap;
-                            if (this._level == null) {
-                                levelMap8 = null;
-                            } else {
-                                levelMap8 = this._level.map;
-                            }
+                            var levelMap8: level.LevelMap = this.getLevelMap();
                             var cx7: Int = this.cx;
                             var cy4: Int = this.cy;
                             flag3 = cx7 >= 0 && cx7 < levelMap8.wid && cy4 >= 0 && cy4 < levelMap8.hei && levelMap8.collisions[cx7 + cy4 * levelMap8.wid] & 512 != 0;
@@ -1119,12 +1006,7 @@ class Harpy extends en.Mob {
         }
         var flag4: Bool;
         if (super.isUnconscious() && !this.cd.has("skillHooked")) {
-            var levelMap9: level.LevelMap;
-            if (this._level == null) {
-                levelMap9 = null;
-            } else {
-                levelMap9 = this._level.map;
-            }
+            var levelMap9: level.LevelMap = this.getLevelMap();
             var cx8: Int = this.cx;
             var belowCy: Int = this.cy + 1;
             flag4 = cx8 < 0 || cx8 >= levelMap9.wid || belowCy < 0 || belowCy >= levelMap9.hei || levelMap9.collisions[cx8 + belowCy * levelMap9.wid] & 1 != 0;
@@ -1133,12 +1015,7 @@ class Harpy extends en.Mob {
         }
         var flag5: Bool;
         if (flag4) {
-            var levelMap10: level.LevelMap;
-            if (this._level == null) {
-                levelMap10 = null;
-            } else {
-                levelMap10 = this._level.map;
-            }
+            var levelMap10: level.LevelMap = this.getLevelMap();
             var cx9: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             flag5 = cx9 < 0 || cx9 >= levelMap10.wid || aboveCy < 0 || aboveCy >= levelMap10.hei || levelMap10.collisions[cx9 + aboveCy * levelMap10.wid] & 1 != 0;
@@ -1147,12 +1024,7 @@ class Harpy extends en.Mob {
         }
         var flag6: Bool;
         if (flag5) {
-            var levelMap11: level.LevelMap;
-            if (this._level == null) {
-                levelMap11 = null;
-            } else {
-                levelMap11 = this._level.map;
-            }
+            var levelMap11: level.LevelMap = this.getLevelMap();
             var cx10: Int = this.cx;
             var cy5: Int = this.cy;
             flag6 = cx10 < 0 || cx10 >= levelMap11.wid || cy5 < 0 || cy5 >= levelMap11.hei || levelMap11.collisions[cx10 + cy5 * levelMap11.wid] & 1 != 0;

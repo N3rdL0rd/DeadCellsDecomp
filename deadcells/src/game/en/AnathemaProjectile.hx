@@ -36,11 +36,7 @@ class AnathemaProjectile extends Entity {
         this.lastCx = this.originCx = this.cx;
         this.lastCy = this.originCy = this.cy;
         this.updateStatus();
-        var dir: Int = (from.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = from.dir;
         this.set_canTouch(true);
         var speed: Null<Float> = this.infos.props.speed;
         this.dx = Math.cos(angle) * 0.9 * cast(speed, Float) * this.dir;
@@ -80,20 +76,16 @@ class AnathemaProjectile extends Entity {
         var lastCy = this.lastCy;
         var cx = this.cx;
         var cy = this.cy;
-        var levelMap: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+        var levelMap: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
         var flag: Bool;
         if (levelMap == null) {
             flag = true;
         } else {
-            var levelMap2: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+            var levelMap2: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(lastCx >= 0 && lastCx < levelMap2.wid && lastCy >= 0 && lastCy < levelMap2.hei && (!levelMap2.hasColl(lastCx, lastCy) || levelMap2.collisions[lastCx + lastCy * levelMap2.wid] & 4 != 0))) {
-                if ((this : en.AnathemaProjectile)._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = (this : en.AnathemaProjectile)._level.map;
-                }
+                levelMap3 = (this : en.AnathemaProjectile).getLevelMap();
                 if (lastCx >= 0 && lastCx < levelMap3.wid && lastCy >= 0 && lastCy < levelMap3.hei) {
                     if (levelMap3.collisions[lastCx + lastCy * levelMap3.wid] & 8 != 0) {
                         if (levelMap3.hasColl(lastCx, lastCy + 1)) {
@@ -111,7 +103,7 @@ class AnathemaProjectile extends Entity {
             } else flag2 = true;
             if (!flag2) {
                 if (spot != null) {
-                    var levelMap4: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                    var levelMap4: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                     var spot2: Int = cast(spot, Int);
                     var cellIdx: Int = lastCx + lastCy * levelMap4.wid;
                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -129,20 +121,16 @@ class AnathemaProjectile extends Entity {
         }
         var flag4: Bool;
         if (flag) {
-            var levelMap5: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+            var levelMap5: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
             var flag5: Bool;
             if (levelMap5 == null) {
                 flag5 = true;
             } else {
-                var levelMap6: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                var levelMap6: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                 var levelMap7: LevelMap;
                 var flag6: Bool;
                 if (!(cx >= 0 && cx < levelMap6.wid && cy >= 0 && cy < levelMap6.hei && (!levelMap6.hasColl(cx, cy) || levelMap6.collisions[cx + cy * levelMap6.wid] & 4 != 0))) {
-                    if ((this : en.AnathemaProjectile)._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = (this : en.AnathemaProjectile)._level.map;
-                    }
+                    levelMap7 = (this : en.AnathemaProjectile).getLevelMap();
                     if (cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei) {
                         if (levelMap7.collisions[cx + cy * levelMap7.wid] & 8 != 0) {
                             if (levelMap7.hasColl(cx, cy + 1)) {
@@ -160,7 +148,7 @@ class AnathemaProjectile extends Entity {
                 } else flag6 = true;
                 if (!flag6) {
                     if (spot != null) {
-                        var levelMap8: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                        var levelMap8: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                         var spot3: Int = cast(spot, Int);
                         var cellIdx: Int = cx + cy * levelMap8.wid;
                         if (cellIdx >= levelMap8.fastSpots.length) {
@@ -215,20 +203,16 @@ class AnathemaProjectile extends Entity {
             var flag10: Bool = true;
             if (flag9) {
                 for (i in lastCx...(cx + 1)) {
-                    var levelMap9: LevelMap = (caster._level == null ? null : caster._level.map);
+                    var levelMap9: LevelMap = caster.getLevelMap();
                     var flag11: Bool;
                     if (levelMap9 == null) {
                         flag11 = true;
                     } else {
-                        var levelMap10: LevelMap = (caster._level == null ? null : caster._level.map);
+                        var levelMap10: LevelMap = caster.getLevelMap();
                         var levelMap11: LevelMap;
                         var flag12: Bool;
                         if (!(lastCy3 >= 0 && lastCy3 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (!levelMap10.hasColl(lastCy3, i) || levelMap10.collisions[lastCy3 + i * levelMap10.wid] & 4 != 0))) {
-                            if (caster._level == null) {
-                                levelMap11 = null;
-                            } else {
-                                levelMap11 = caster._level.map;
-                            }
+                            levelMap11 = caster.getLevelMap();
                             if (lastCy3 >= 0 && lastCy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei) {
                                 if (levelMap11.collisions[lastCy3 + i * levelMap11.wid] & 8 != 0) {
                                     if (levelMap11.hasColl(lastCy3, i + 1)) {
@@ -246,7 +230,7 @@ class AnathemaProjectile extends Entity {
                         } else flag12 = true;
                         if (!flag12) {
                             if (spot != null) {
-                                var levelMap12: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap12: LevelMap = caster.getLevelMap();
                                 var spot4: Int = cast(spot, Int);
                                 var cellIdx: Int = lastCy3 + i * levelMap12.wid;
                                 if (cellIdx >= levelMap12.fastSpots.length) {
@@ -275,20 +259,16 @@ class AnathemaProjectile extends Entity {
                 }
             } else {
                 for (i2 in lastCx...(cx + 1)) {
-                    var levelMap13: LevelMap = (caster._level == null ? null : caster._level.map);
+                    var levelMap13: LevelMap = caster.getLevelMap();
                     var flag14: Bool;
                     if (levelMap13 == null) {
                         flag14 = true;
                     } else {
-                        var levelMap14: LevelMap = (caster._level == null ? null : caster._level.map);
+                        var levelMap14: LevelMap = caster.getLevelMap();
                         var levelMap15: LevelMap;
                         var flag15: Bool;
                         if (!(i2 >= 0 && i2 < levelMap14.wid && lastCy3 >= 0 && lastCy3 < levelMap14.hei && (!levelMap14.hasColl(i2, lastCy3) || levelMap14.collisions[i2 + lastCy3 * levelMap14.wid] & 4 != 0))) {
-                            if (caster._level == null) {
-                                levelMap15 = null;
-                            } else {
-                                levelMap15 = caster._level.map;
-                            }
+                            levelMap15 = caster.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap15.wid && lastCy3 >= 0 && lastCy3 < levelMap15.hei) {
                                 if (levelMap15.collisions[i2 + lastCy3 * levelMap15.wid] & 8 != 0) {
                                     if (levelMap15.hasColl(i2, lastCy3 + 1)) {
@@ -306,7 +286,7 @@ class AnathemaProjectile extends Entity {
                         } else flag15 = true;
                         if (!flag15) {
                             if (spot != null) {
-                                var levelMap16: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap16: LevelMap = caster.getLevelMap();
                                 var spot5: Int = cast(spot, Int);
                                 var cellIdx: Int = i2 + lastCy3 * levelMap16.wid;
                                 if (cellIdx >= levelMap16.fastSpots.length) {
@@ -349,20 +329,16 @@ class AnathemaProjectile extends Entity {
                 var lastCy = this.originCy;
                 var cx = this.cx;
                 var cy = this.cy;
-                var levelMap: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                var levelMap: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                 var flag: Bool;
                 if (levelMap == null) {
                     flag = true;
                 } else {
-                    var levelMap2: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                    var levelMap2: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag2: Bool;
                     if (!(lastCx >= 0 && lastCx < levelMap2.wid && lastCy >= 0 && lastCy < levelMap2.hei && (!levelMap2.hasColl(lastCx, lastCy) || levelMap2.collisions[lastCx + lastCy * levelMap2.wid] & 4 != 0))) {
-                        if ((this : en.AnathemaProjectile)._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = (this : en.AnathemaProjectile)._level.map;
-                        }
+                        levelMap3 = (this : en.AnathemaProjectile).getLevelMap();
                         if (lastCx >= 0 && lastCx < levelMap3.wid && lastCy >= 0 && lastCy < levelMap3.hei) {
                             if (levelMap3.collisions[lastCx + lastCy * levelMap3.wid] & 8 != 0) {
                                 if (levelMap3.hasColl(lastCx, lastCy + 1)) {
@@ -380,7 +356,7 @@ class AnathemaProjectile extends Entity {
                     } else flag2 = true;
                     if (!flag2) {
                         if (spot != null) {
-                            var levelMap4: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                            var levelMap4: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                             var spot2: Int = cast(spot, Int);
                             var cellIdx: Int = lastCx + lastCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -398,20 +374,16 @@ class AnathemaProjectile extends Entity {
                 }
                 var flag4: Bool;
                 if (flag) {
-                    var levelMap5: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                    var levelMap5: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                     var flag5: Bool;
                     if (levelMap5 == null) {
                         flag5 = true;
                     } else {
-                        var levelMap6: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                        var levelMap6: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                         var levelMap7: LevelMap;
                         var flag6: Bool;
                         if (!(cx >= 0 && cx < levelMap6.wid && cy >= 0 && cy < levelMap6.hei && (!levelMap6.hasColl(cx, cy) || levelMap6.collisions[cx + cy * levelMap6.wid] & 4 != 0))) {
-                            if ((this : en.AnathemaProjectile)._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = (this : en.AnathemaProjectile)._level.map;
-                            }
+                            levelMap7 = (this : en.AnathemaProjectile).getLevelMap();
                             if (cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei) {
                                 if (levelMap7.collisions[cx + cy * levelMap7.wid] & 8 != 0) {
                                     if (levelMap7.hasColl(cx, cy + 1)) {
@@ -429,7 +401,7 @@ class AnathemaProjectile extends Entity {
                         } else flag6 = true;
                         if (!flag6) {
                             if (spot != null) {
-                                var levelMap8: LevelMap = ((this : en.AnathemaProjectile)._level == null ? null : (this : en.AnathemaProjectile)._level.map);
+                                var levelMap8: LevelMap = (this : en.AnathemaProjectile).getLevelMap();
                                 var spot3: Int = cast(spot, Int);
                                 var cellIdx: Int = cx + cy * levelMap8.wid;
                                 if (cellIdx >= levelMap8.fastSpots.length) {
@@ -484,20 +456,16 @@ class AnathemaProjectile extends Entity {
                     var flag10: Bool = true;
                     if (flag9) {
                         for (i in lastCx...(cx + 1)) {
-                            var levelMap9: LevelMap = (caster._level == null ? null : caster._level.map);
+                            var levelMap9: LevelMap = caster.getLevelMap();
                             var flag11: Bool;
                             if (levelMap9 == null) {
                                 flag11 = true;
                             } else {
-                                var levelMap10: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap10: LevelMap = caster.getLevelMap();
                                 var levelMap11: LevelMap;
                                 var flag12: Bool;
                                 if (!(lastCy3 >= 0 && lastCy3 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (!levelMap10.hasColl(lastCy3, i) || levelMap10.collisions[lastCy3 + i * levelMap10.wid] & 4 != 0))) {
-                                    if (caster._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = caster._level.map;
-                                    }
+                                    levelMap11 = caster.getLevelMap();
                                     if (lastCy3 >= 0 && lastCy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei) {
                                         if (levelMap11.collisions[lastCy3 + i * levelMap11.wid] & 8 != 0) {
                                             if (levelMap11.hasColl(lastCy3, i + 1)) {
@@ -515,7 +483,7 @@ class AnathemaProjectile extends Entity {
                                 } else flag12 = true;
                                 if (!flag12) {
                                     if (spot != null) {
-                                        var levelMap12: LevelMap = (caster._level == null ? null : caster._level.map);
+                                        var levelMap12: LevelMap = caster.getLevelMap();
                                         var spot4: Int = cast(spot, Int);
                                         var cellIdx: Int = lastCy3 + i * levelMap12.wid;
                                         if (cellIdx >= levelMap12.fastSpots.length) {
@@ -545,20 +513,16 @@ class AnathemaProjectile extends Entity {
                         }
                     } else {
                         for (i2 in lastCx...(cx + 1)) {
-                            var levelMap13: LevelMap = (caster._level == null ? null : caster._level.map);
+                            var levelMap13: LevelMap = caster.getLevelMap();
                             var flag14: Bool;
                             if (levelMap13 == null) {
                                 flag14 = true;
                             } else {
-                                var levelMap14: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap14: LevelMap = caster.getLevelMap();
                                 var levelMap15: LevelMap;
                                 var flag15: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap14.wid && lastCy3 >= 0 && lastCy3 < levelMap14.hei && (!levelMap14.hasColl(i2, lastCy3) || levelMap14.collisions[i2 + lastCy3 * levelMap14.wid] & 4 != 0))) {
-                                    if (caster._level == null) {
-                                        levelMap15 = null;
-                                    } else {
-                                        levelMap15 = caster._level.map;
-                                    }
+                                    levelMap15 = caster.getLevelMap();
                                     if (i2 >= 0 && i2 < levelMap15.wid && lastCy3 >= 0 && lastCy3 < levelMap15.hei) {
                                         if (levelMap15.collisions[i2 + lastCy3 * levelMap15.wid] & 8 != 0) {
                                             if (levelMap15.hasColl(i2, lastCy3 + 1)) {
@@ -576,7 +540,7 @@ class AnathemaProjectile extends Entity {
                                 } else flag15 = true;
                                 if (!flag15) {
                                     if (spot != null) {
-                                        var levelMap16: LevelMap = (caster._level == null ? null : caster._level.map);
+                                        var levelMap16: LevelMap = caster.getLevelMap();
                                         var spot5: Int = cast(spot, Int);
                                         var cellIdx: Int = i2 + lastCy3 * levelMap16.wid;
                                         if (cellIdx >= levelMap16.fastSpots.length) {
@@ -697,11 +661,7 @@ class AnathemaProjectile extends Entity {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -720,19 +680,11 @@ class AnathemaProjectile extends Entity {
                     var n17: Int = centerCy;
                     var n18: Int = eCx;
                     var n19: Int = eCenterCy;
-                    if ((this : Entity)._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = (this : Entity)._level.map;
-                    }
+                    levelMap2 = (this : Entity).getLevelMap();
                     var flag6: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -755,11 +707,7 @@ class AnathemaProjectile extends Entity {
                     }
                     var flag7: Bool;
                     if (!flag6) {
-                        if ((this : Entity)._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = (this : Entity)._level.map;
-                        }
+                        levelMap4 = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -773,19 +721,11 @@ class AnathemaProjectile extends Entity {
                     }
                     var flag8: Bool;
                     if (flag7) {
-                        if ((this : Entity)._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = (this : Entity)._level.map;
-                        }
+                        levelMap5 = (this : Entity).getLevelMap();
                         var flag9: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -808,11 +748,7 @@ class AnathemaProjectile extends Entity {
                         }
                         var flag3: Bool;
                         if (!flag9) {
-                            if ((this : Entity)._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = (this : Entity)._level.map;
-                            }
+                            levelMap7 = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -861,19 +797,11 @@ class AnathemaProjectile extends Entity {
                         var flag11: Bool = true;
                         if (flag10) {
                             for (i in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag5: Bool;
                                 if (!(n32 >= 0 && n32 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n32 >= 0 && n32 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n32 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n32 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n32 >= 0 && n32 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n32 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n32, i + 1)) {
@@ -896,11 +824,7 @@ class AnathemaProjectile extends Entity {
                                 }
                                 var flag12: Bool;
                                 if (!flag5) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n32 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -926,19 +850,11 @@ class AnathemaProjectile extends Entity {
                             }
                         } else {
                             for (i2 in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n32 >= 0 && n32 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n32 >= 0 && n32 < levelMap11.hei ? levelMap11.collisions[i2 + n32 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n32 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n32 >= 0 && n32 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n32 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n32 + 1)) {
@@ -961,11 +877,7 @@ class AnathemaProjectile extends Entity {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n32 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {

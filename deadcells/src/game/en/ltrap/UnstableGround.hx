@@ -91,24 +91,14 @@ class UnstableGround extends en.LevelTrap {
         for (i in 0...width) {
             var cx: Int;
             cx = this.cx + i;
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             var c: Int = levelMap.collisions[cx + this.cy * levelMap.wid];
             c = c | 4;
             c = c | 32;
             c = c | 8;
             c = (closed ? c | 2 : c & -3);
             c = (closed ? c | 1 : c & -2);
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             var collisions: Array<Int>;
             collisions = cast levelMap2.collisions;
             var cellIdx: Int = cx + this.cy * levelMap2.wid;
@@ -119,158 +109,68 @@ class UnstableGround extends en.LevelTrap {
                 continue;
             }
             if (leftEdge) {
-                var levelMap3: LevelMap;
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                var levelMap3: LevelMap = this.getLevelMap();
                 levelMap3.addSpot(15, cx - 1, this.cy);
                 if (closed) {
-                    var levelMap4: LevelMap;
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    var levelMap4: LevelMap = this.getLevelMap();
                     levelMap4.removeSpot(21, cx - 1, this.cy);
                 } else {
-                    var levelMap5: LevelMap;
-                    if (this._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = this._level.map;
-                    }
+                    var levelMap5: LevelMap = this.getLevelMap();
                     levelMap5.addSpot(21, cx - 1, this.cy);
                 }
             }
             if (rightEdge) {
-                var levelMap6: LevelMap;
-                if (this._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = this._level.map;
-                }
+                var levelMap6: LevelMap = this.getLevelMap();
                 levelMap6.addSpot(14, cx + 1, this.cy);
                 if (closed) {
-                    var levelMap7: LevelMap;
-                    if (this._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = this._level.map;
-                    }
+                    var levelMap7: LevelMap = this.getLevelMap();
                     levelMap7.removeSpot(21, cx + 1, this.cy);
                 } else {
-                    var levelMap8: LevelMap;
-                    if (this._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = this._level.map;
-                    }
+                    var levelMap8: LevelMap = this.getLevelMap();
                     levelMap8.addSpot(21, cx + 1, this.cy);
                 }
             }
             if (leftEdge) {
-                var levelMap9: LevelMap;
-                if (this._level == null) {
-                    levelMap9 = null;
-                } else {
-                    levelMap9 = this._level.map;
-                }
+                var levelMap9: LevelMap = this.getLevelMap();
                 levelMap9.addSpot(15, cx - 1, this.cy + 1);
                 if (closed) {
-                    var levelMap10: LevelMap;
-                    if (this._level == null) {
-                        levelMap10 = null;
-                    } else {
-                        levelMap10 = this._level.map;
-                    }
+                    var levelMap10: LevelMap = this.getLevelMap();
                     levelMap10.removeSpot(21, cx - 1, this.cy + 1);
                 } else {
-                    var levelMap11: LevelMap;
-                    if (this._level == null) {
-                        levelMap11 = null;
-                    } else {
-                        levelMap11 = this._level.map;
-                    }
+                    var levelMap11: LevelMap = this.getLevelMap();
                     levelMap11.addSpot(21, cx - 1, this.cy + 1);
                 }
             }
             if (rightEdge) {
-                var levelMap12: LevelMap;
-                if (this._level == null) {
-                    levelMap12 = null;
-                } else {
-                    levelMap12 = this._level.map;
-                }
+                var levelMap12: LevelMap = this.getLevelMap();
                 levelMap12.addSpot(14, cx + 1, this.cy + 1);
                 if (closed) {
-                    var levelMap13: LevelMap;
-                    if (this._level == null) {
-                        levelMap13 = null;
-                    } else {
-                        levelMap13 = this._level.map;
-                    }
+                    var levelMap13: LevelMap = this.getLevelMap();
                     levelMap13.removeSpot(21, cx + 1, this.cy + 1);
                 } else {
-                    var levelMap14: LevelMap;
-                    if (this._level == null) {
-                        levelMap14 = null;
-                    } else {
-                        levelMap14 = this._level.map;
-                    }
+                    var levelMap14: LevelMap = this.getLevelMap();
                     levelMap14.addSpot(21, cx + 1, this.cy + 1);
                 }
             }
             if (leftEdge) {
-                var levelMap15: LevelMap;
-                if (this._level == null) {
-                    levelMap15 = null;
-                } else {
-                    levelMap15 = this._level.map;
-                }
+                var levelMap15: LevelMap = this.getLevelMap();
                 levelMap15.addSpot(15, cx - 1, this.cy + 2);
                 if (closed) {
-                    var levelMap16: LevelMap;
-                    if (this._level == null) {
-                        levelMap16 = null;
-                    } else {
-                        levelMap16 = this._level.map;
-                    }
+                    var levelMap16: LevelMap = this.getLevelMap();
                     levelMap16.removeSpot(21, cx - 1, this.cy + 2);
                 } else {
-                    var levelMap17: LevelMap;
-                    if (this._level == null) {
-                        levelMap17 = null;
-                    } else {
-                        levelMap17 = this._level.map;
-                    }
+                    var levelMap17: LevelMap = this.getLevelMap();
                     levelMap17.addSpot(21, cx - 1, this.cy + 2);
                 }
             }
             if (rightEdge) {
-                var levelMap18: LevelMap;
-                if (this._level == null) {
-                    levelMap18 = null;
-                } else {
-                    levelMap18 = this._level.map;
-                }
+                var levelMap18: LevelMap = this.getLevelMap();
                 levelMap18.addSpot(14, cx + 1, this.cy + 2);
                 if (closed) {
-                    var levelMap19: LevelMap;
-                    if (this._level == null) {
-                        levelMap19 = null;
-                    } else {
-                        levelMap19 = this._level.map;
-                    }
+                    var levelMap19: LevelMap = this.getLevelMap();
                     levelMap19.removeSpot(21, cx + 1, this.cy + 2);
                 } else {
-                    var levelMap20: LevelMap;
-                    if (this._level == null) {
-                        levelMap20 = null;
-                    } else {
-                        levelMap20 = this._level.map;
-                    }
+                    var levelMap20: LevelMap = this.getLevelMap();
                     levelMap20.addSpot(21, cx + 1, this.cy + 2);
                 }
             }

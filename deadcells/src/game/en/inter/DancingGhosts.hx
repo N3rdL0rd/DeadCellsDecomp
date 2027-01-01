@@ -31,10 +31,7 @@ class DancingGhosts extends en.Interactive {
         super.initGfx();
         super.initSprite(this._level.lDisp.level.slib, "dancingGhosts", 0.5, 0.5, null, null, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
-        var loop: AnimManager = this.spr.get_anim().play("dancingGhosts", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 0.1;
-        }
+        this.spr.get_anim().play("dancingGhosts", null, null).loop(null).setSpeed(0.1);
     }
 
     public override function postUpdate(): Void {

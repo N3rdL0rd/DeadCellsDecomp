@@ -165,14 +165,14 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (entitiesByCla._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (entitiesByCla._level == null ? null : entitiesByCla._level.map);
+                var levelMap: LevelMap = entitiesByCla.getLevelMap();
                 roomAt = levelMap.getRoomAt(entitiesByCla.cx, entitiesByCla.cy);
             }
             var roomAt2: Room;
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt == roomAt2) {
@@ -208,10 +208,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     });
         this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+        if (this._level != null && this.getLevelMap() != null) {
+            if (!(this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -241,10 +241,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     });
         this.spr.get_anim().registerStateAnim("run", 1, cast 1, function(): Bool {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+        if (this._level != null && this.getLevelMap() != null) {
+            if (!(this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var levelMap: Int = this.cx;
                     var cy2: Int = this.cy;
                     flag = levelMap >= 0 && levelMap < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[levelMap + cy2 * levelMap2.wid] & 512 != 0;
@@ -424,8 +424,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.bossLevel == 2) {
                 this.cd.setS("stopLU", 1., false);
             }
-            var viewport: Viewport = this._level.viewport;
-            viewport.tw.createMs(viewport.zoom, 0.85, 1000).update(viewport.updateSizes);
+            this._level.viewport.tweenZoom(0.85, 1000);
             this.lockAiS(99999.0);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_berserk_lvluploop, null, null, null).holdWhile(function(): Bool {
                 if (!this.destroyed) {
@@ -1324,11 +1323,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashAttk.dynOnChargeStart = () -> {
             this.spr.get_anim().play("dashLoad", null, null).loop(null);
             this.dashAttk.playChargeSfx(null, null);
-            var dir4: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir4) {
-                this.onDirChange(dir4);
-            }
-            @:bypassAccessor this.dir = dir4;
+            this.dir = -this.dir;
             distance=99.0;
             announced3 = false;
             while (true) {
@@ -1458,11 +1453,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.curDashAttk = nDashAttk + roll;
         var nemesisTarget: Entity = this.nemesisTarget;
         var dir: Int = (nemesisTarget == null ? this.dir : ((nemesisTarget.cx + nemesisTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (-dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = -dir;
         this.dashAttk.prepare(null);
     }
 
@@ -1504,8 +1495,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.unlockAi();
         this.initSkills();
         this.levelUpRadiusAttk.playReleaseSfx(null, null);
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
         super.setAffectResist(8, this.resistStun);
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("castIdle", null, null);
@@ -1908,8 +1898,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var flag: Bool = this._level != null
-            && (this._level == null ? null : this._level.map) != null
-            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && this.getLevelMap() != null
+            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag && !super.aiLocked() && this.aTarget != null && this.aTarget.life > 0 && !super.hasSkillCharging() && !this.circleShurikenAreVisible() && !this.isDashing && !this.cd.has("levelUpRadius") && !this.cd.has("shuriken")) {
             var flag2: Bool;
             if (!(this.smokeBombAttk != null && this.smokeBombAttk.isReady())) {
@@ -2444,7 +2434,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (b in this._level.getEntities(en.mob.boss.TimeKeeperSword)) {
             b.destroy();
         }
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var groundY: Int = levelMap.getGroundY(cx2, this.cy);
         var tpf: Platform = levelMap.platformGrid[cx2 + groundY * levelMap.wid];
@@ -2512,9 +2502,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return true;
         }
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void {
-        }, 700, null);
+        gc.cm.create({
+            700;
+        });
         var nemesisTarget5: Entity = this.nemesisTarget;
         var dist2: Float;
         if (nemesisTarget5 == null) {
@@ -3015,7 +3005,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var flag13: Bool;
@@ -3025,7 +3015,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             var cx16: Int = this.cx;

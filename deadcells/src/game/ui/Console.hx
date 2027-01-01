@@ -475,10 +475,7 @@ class Console extends h2d.Console {
                 return;
             }
             var speed: Null<Float> = (s == null ? 1.0 : s);
-            var play: AnimManager = pr.Game.ME.hero.spr.get_anim().play(n, dur, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(speed, Float);
-            }
+            pr.Game.ME.hero.spr.get_anim().play(n, dur, null).setSpeed(cast(speed, Float));
         });
         super.addCommand("toggleAllCursedLevels", "All next levels will be cursed", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
             if (this.flags.exists("allCursedLevels")) {

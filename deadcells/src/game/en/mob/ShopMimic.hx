@@ -192,36 +192,20 @@ class ShopMimic extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this._level.map;
-                            }
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -229,11 +213,7 @@ class ShopMimic extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -264,36 +244,20 @@ class ShopMimic extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this._level.map;
-                            }
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -301,11 +265,7 @@ class ShopMimic extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -334,36 +294,20 @@ class ShopMimic extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this._level.map;
-                            }
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -371,11 +315,7 @@ class ShopMimic extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -1553,22 +1493,14 @@ class ShopMimic extends en.Mob {
             this.bAtkRanged.dynOnExecute = function(r:Float):Void {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.bAtkRangedInf.power, null);
                 var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
-                var dir4: Int = (shootDir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir4) {
-                    this.onDirChange(dir4);
-                }
-                @:bypassAccessor this.dir = dir4;
+                this.dir = shootDir;
                 var shootProjectile: ((Int) -> Void) = (i) -> {
                     var currentGroup4: LibGroup;
                     var pivot: SpritePivot;
                     var libGroup: LibGroup;
                     var libGroup2: LibGroup;
                     var frameData: FrameData;
-                    var dir5: Int = (shootDir >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir5) {
-                        this.onDirChange(dir5);
-                    }
-                    @:bypassAccessor this.dir = dir5;
+                    this.dir = shootDir;
                     var trueAng: Float = ang - cast(this.bAtkRangedInf.props.ang, Float) * 0.017453292519943295 * i * this.dir;
                     var b: en.Bullet = en.Bullet.shoot(this, a, trueAng, this.bAtkRangedInf.props.speed, "smallArrow");
                     var sprGroup: String = (this.merchantType == MerchantType.Heals ? "shopMimicProjectilesHeal" : "shopMimicProjectiles");
@@ -1641,11 +1573,7 @@ class ShopMimic extends en.Mob {
             this.bAtkShield.useMobSkillInfos(this.bAtkShieldInf, 1.0);
             this.bAtkShield.dynOnChargeStart = function() {
                 var framesToSec: Float;
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkShieldInf.chargeAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(this.bAtkShieldInf.chargeAnimSpd, Float);
-                }
-                play.play("shield", 99999, true);
+                this.spr.get_anim().play(this.bAtkShieldInf.chargeAnim, null, null).setSpeed(cast(this.bAtkShieldInf.chargeAnimSpd, Float)).play("shield", 99999, true);
                 this.bAtkShield.playChargeSfx(null, null);
                 Boot.ME.slowMo(0.25, 0.75, false, true);
                 this._level.fx.shieldParryStart(this, 4480637, null);
@@ -1656,11 +1584,7 @@ class ShopMimic extends en.Mob {
                 } else {
                     dir = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
-                var dir2: Int = (dir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir2) {
-                    this.onDirChange(dir2);
-                }
-                @:bypassAccessor this.dir = dir2;
+                this.dir = dir;
                 var arg0BAtkShield: OldSkill = this.bAtkShield;
                 if (arg0BAtkShield.chargeF > 0.0) {
                     framesToSec = arg0BAtkShield.framesToSec(arg0BAtkShield.chargeF);
@@ -2187,11 +2111,11 @@ class ShopMimic extends en.Mob {
             return;
         }
         super.behaviourAi();
-        if ((this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; })))) {
+        if ((this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; })))) {
             var flag: Bool;
             if (this.aTarget != null && !super.moveBlocked() && !this.cd.has("tJumpLock") && !this.cd.has("teleJumping") && this.teleJump.isReady()) {
                 var aTarget2: Entity = this.aTarget;
-                flag = aTarget2._level != null && (aTarget2._level == null ? null : aTarget2._level.map) != null && ((aTarget2._level == null ? null : aTarget2._level.map).hasColl(aTarget2.cx, aTarget2.cy + 1) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0 || !aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map); var slopeX: Int = aTarget2.cx; var slopeY: Int = aTarget2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag = aTarget2._level != null && aTarget2.getLevelMap() != null && (aTarget2.getLevelMap().hasColl(aTarget2.cx, aTarget2.cy + 1) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0 || !aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget2.getLevelMap(); var slopeX: Int = aTarget2.cx; var slopeY: Int = aTarget2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag = false;
             }
@@ -2498,19 +2422,11 @@ class ShopMimic extends en.Mob {
         }
         var all: Array<Data.Mob_blueprints> = ([] : Array<Data.Mob_blueprints>);
         for (blueprint in this._infos.blueprints.castArray()) {
-            if (checkedSelf._level == null) {
-                user = null;
-            } else {
-                user = checkedSelf._level.game.user;
-            }
+            user = checkedSelf.getUser();
             var hasUnlockedItem: Bool;
             hasUnlockedItem = user.itemMeta.hasUnlockedItem(blueprint.itemId.toString());
             if (!hasUnlockedItem) {
-                if (checkedSelf._level == null) {
-                    user2 = null;
-                } else {
-                    user2 = checkedSelf._level.game.user;
-                }
+                user2 = checkedSelf.getUser();
                 if (!user2.itemMeta.hasRevealedItem(blueprint.itemId.toString())) {
                     all.push(blueprint);
                 }

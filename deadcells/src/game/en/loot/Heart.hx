@@ -116,11 +116,7 @@ class Heart extends en.Loot {
                 var tr0_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     var tr0_eCx: Int = h.cx;
                     var tr0_eCy: Int = h.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -139,19 +135,11 @@ class Heart extends en.Loot {
                         var tr0_var29: Int = centerCy;
                         var tr0_var30: Int = hCx;
                         var tr0_var31: Int = hCenterCy;
-                        if ((this : Entity)._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = (this : Entity)._level.map;
-                        }
+                        levelMap2 = (this : Entity).getLevelMap();
                         var tr0_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = (this : Entity)._level.map;
-                                }
+                                levelMap3 = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -174,11 +162,7 @@ class Heart extends en.Loot {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            if ((this : Entity)._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = (this : Entity)._level.map;
-                            }
+                            levelMap4 = (this : Entity).getLevelMap();
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -193,19 +177,11 @@ class Heart extends en.Loot {
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            if ((this : Entity)._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = (this : Entity)._level.map;
-                            }
+                            levelMap5 = (this : Entity).getLevelMap();
                             var tr0_var44: Bool;
                             if (!(hCx >= 0 && hCx < levelMap5.wid && hCenterCy >= 0 && hCenterCy < levelMap5.hei) || levelMap5.hasColl(hCx, hCenterCy) && levelMap5.collisions[hCx + hCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = (this : Entity)._level.map;
-                                    }
+                                    levelMap6 = (this : Entity).getLevelMap();
                                     if (hCx >= 0 && hCx < levelMap6.wid && hCenterCy >= 0 && hCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[hCx + hCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(hCx, hCenterCy + 1)) {
@@ -228,11 +204,7 @@ class Heart extends en.Loot {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = (this : Entity)._level.map;
-                                }
+                                levelMap7 = (this : Entity).getLevelMap();
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = hCx + hCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -281,19 +253,11 @@ class Heart extends en.Loot {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap8 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap9 = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -316,11 +280,7 @@ class Heart extends en.Loot {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap10 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -346,19 +306,11 @@ class Heart extends en.Loot {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap11 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap12 = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -381,11 +333,7 @@ class Heart extends en.Loot {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap13 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {

@@ -15,10 +15,7 @@ class JumpBack extends tool.skill.OldMobSkill {
 
     public override dynamic function dynOnExecute(ratio: Float): Void {
         if (this.infos.execAnim != null) {
-            var play: AnimManager = this.owner.spr.get_anim().play(this.infos.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(this.infos.execAnimSpd, Float);
-            }
+            this.owner.spr.get_anim().play(this.infos.execAnim, null, null).setSpeed(cast(this.infos.execAnimSpd, Float));
         }
         (cast this.owner : en.Mob).get_mvWalk().hJump(-this.owner.dir * cast(this.infos.props.distance, Float), 0.5, cast(this.infos.props.speed, Float), false);
         var owner3: Entity = this.owner;

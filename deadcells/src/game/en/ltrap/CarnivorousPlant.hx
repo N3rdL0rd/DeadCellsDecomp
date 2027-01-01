@@ -46,7 +46,7 @@ class CarnivorousPlant extends en.LevelTrap {
         this.open();
         this.hitArea = new tool.Area(72.0, cast 48);
         this.hitArea.setRelativePos(this, 0.0, -12.0);
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var belowCy: Int = this.cy + 1;
         var placedOnGround: Bool = cx2 >= 0
@@ -889,7 +889,7 @@ class CarnivorousPlant extends en.LevelTrap {
     }
 
     public function setCollisionState(opened: Bool): Void {
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var c: Int = levelMap.collisions[this.cx + this.cy * levelMap.wid];
         c = c | 4;
         c = c | 32;
@@ -900,30 +900,30 @@ class CarnivorousPlant extends en.LevelTrap {
         c = open ? c | 2 : c & -3;
         open = opened || this.placedOnGround;
         c = open ? c | 1 : c & -2;
-        var levelMap2: Null<LevelMap> = this._level == null ? null : this._level.map;
+        var levelMap2: Null<LevelMap> = this.getLevelMap();
         levelMap2.collisions[this.cx + this.cy * levelMap2.wid] = c;
-        levelMap2 = this._level == null ? null : this._level.map;
+        levelMap2 = this.getLevelMap();
         levelMap2.collisions[this.cx + 1 + this.cy * levelMap2.wid] = c;
-        levelMap2 = this._level == null ? null : this._level.map;
+        levelMap2 = this.getLevelMap();
         levelMap2.collisions[this.cx - 1 + this.cy * levelMap2.wid] = c;
         if (this.roomSide == 0) {
-            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2 = this.getLevelMap();
             levelMap2.addSpot(15, this.cx - 2, this.cy);
-            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2 = this.getLevelMap();
             levelMap2.addSpot(14, this.cx + 2, this.cy);
-            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2 = this.getLevelMap();
             levelMap2.addSpot(15, this.cx - 2, this.cy + 1);
-            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2 = this.getLevelMap();
             levelMap2.addSpot(14, this.cx + 2, this.cy + 1);
-            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2 = this.getLevelMap();
             levelMap2.addSpot(15, this.cx - 2, this.cy + 2);
-            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2 = this.getLevelMap();
             levelMap2.addSpot(14, this.cx + 2, this.cy + 2);
         }
     }
 
     public function removeCollision(): Void {
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var c: Int = levelMap.collisions[this.cx + this.cy * levelMap.wid];
         c = c | 4;
         c = c | 32;
@@ -931,23 +931,23 @@ class CarnivorousPlant extends en.LevelTrap {
         c = c | 256;
         c = c & -3;
         c = c & -2;
-        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap2: LevelMap = this.getLevelMap();
         levelMap2.collisions[this.cx + this.cy * levelMap2.wid] = c;
-        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap3: LevelMap = this.getLevelMap();
         levelMap3.collisions[this.cx + 1 + this.cy * levelMap3.wid] = c;
-        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap4: LevelMap = this.getLevelMap();
         levelMap4.collisions[this.cx - 1 + this.cy * levelMap4.wid] = c;
-        var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap5: LevelMap = this.getLevelMap();
         levelMap5.removeSpot(15, this.cx - 2, this.cy);
-        var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap6: LevelMap = this.getLevelMap();
         levelMap6.removeSpot(14, this.cx + 2, this.cy);
-        var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap7: LevelMap = this.getLevelMap();
         levelMap7.removeSpot(15, this.cx - 2, this.cy + 1);
-        var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap8: LevelMap = this.getLevelMap();
         levelMap8.removeSpot(14, this.cx + 2, this.cy + 1);
-        var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap9: LevelMap = this.getLevelMap();
         levelMap9.removeSpot(15, this.cx - 2, this.cy + 2);
-        var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap10: LevelMap = this.getLevelMap();
         levelMap10.removeSpot(14, this.cx + 2, this.cy + 2);
     }
 
@@ -973,33 +973,19 @@ class CarnivorousPlant extends en.LevelTrap {
         var flag: Bool;
         if (!this.cd.has("open")) {
             if (e._level != null) {
-                var levelMap: LevelMap;
-                if (e._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = e._level.map;
-                }
+                var levelMap: LevelMap = e.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (e._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = e._level.map;
-                    }
+                    var levelMap2: LevelMap = e.getLevelMap();
                     var eCx: Int = e.cx;
                     var belowECy: Int = e.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(eCx, belowECy)) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                    if ((levelMap2.hasColl(eCx, belowECy)) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = e._level.map;
-                            }
+                            levelMap3 = e.getLevelMap();
                             cx = e.cx;
                             cy = e.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -1075,7 +1061,7 @@ class CarnivorousPlant extends en.LevelTrap {
             var flag: Bool;
             if (hits2) {
                 var hero3: en.Hero = pr.Game.ME.hero;
-                flag = hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null && ((hero3._level == null ? null : hero3._level.map).hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero3._level == null ? null : hero3._level.map); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag = hero3._level != null && hero3.getLevelMap() != null && (hero3.getLevelMap().hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= hero3.getLevelMap().getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = hero3.getLevelMap(); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag = false;
             }

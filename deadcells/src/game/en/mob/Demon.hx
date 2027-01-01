@@ -57,7 +57,7 @@ class Demon extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (!flag) {
             return this.isUnconscious();
         }
@@ -75,7 +75,7 @@ class Demon extends en.Mob {
         var cx: LevelMap;
         var cx2: Int;
         var cy2: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = (this._level == null ? null : this._level.map); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = this.getLevelMap(); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -109,18 +109,12 @@ class Demon extends en.Mob {
         atk.canUse = () -> !this.cd.has("recentAtkLock");
         atk.addFrontRect(inf.radius, 3.0, 0.75, null, null);
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -154,18 +148,12 @@ class Demon extends en.Mob {
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk4.addFrontRect(inf1.radius, 3.0, 0.75, null, null);
         atk4.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
         atk4.playChargeSfx(null, null);
         return;
     };
         atk4.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
         atk4.playReleaseSfx(null, null);
         return;
     };
@@ -189,18 +177,12 @@ class Demon extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, 0.75, null, null);
         atk2.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -229,10 +211,7 @@ class Demon extends en.Mob {
         atk3.areas.push(a);
         atk3.dynOnAttackAnim = () -> {
         atk3.playChargeSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
         this.lookAt(this.aTarget);
         return;
     };
@@ -394,7 +373,7 @@ class Demon extends en.Mob {
         super.onDamage(a);
         var flag: Bool;
         if (this.isFlying) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             flag = !(levelMap.hasColl(cx2, cy2));
@@ -419,13 +398,13 @@ class Demon extends en.Mob {
             var levelMap: LevelMap;
         }
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -530,7 +509,7 @@ class Demon extends en.Mob {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
         } else {
@@ -540,7 +519,7 @@ class Demon extends en.Mob {
         if (e._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+            var levelMap2: LevelMap = e.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
         }
         var dist: Float;
@@ -580,21 +559,17 @@ class Demon extends en.Mob {
                 var cx: Int = aTarget4.cx;
                 var aTarget5: Entity = this.aTarget;
                 var cy: Int = aTarget5.cy;
-                var levelMap: LevelMap = ((this : en.mob.Demon)._level == null ? null : (this : en.mob.Demon)._level.map);
+                var levelMap: LevelMap = (this : en.mob.Demon).getLevelMap();
                 var flag2: Bool;
                 if (levelMap == null) {
                     flag2 = true;
                 } else {
-                    var levelMap2: LevelMap = ((this : en.mob.Demon)._level == null ? null : (this : en.mob.Demon)._level.map);
+                    var levelMap2: LevelMap = (this : en.mob.Demon).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag3: Bool;
                     if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei && (!levelMap2.hasColl(n, n2) || levelMap2.collisions[n + n2 * levelMap2.wid] & 4 != 0))) {
                         if (allowSlope) {
-                            if ((this : en.mob.Demon)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : en.mob.Demon)._level.map;
-                            }
+                            levelMap3 = (this : en.mob.Demon).getLevelMap();
                             if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
                                 if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(n, n2 + 1)) {
@@ -615,7 +590,7 @@ class Demon extends en.Mob {
                     } else flag3 = true;
                     if (!flag3) {
                         if (spot != null) {
-                            var levelMap4: LevelMap = ((this : en.mob.Demon)._level == null ? null : (this : en.mob.Demon)._level.map);
+                            var levelMap4: LevelMap = (this : en.mob.Demon).getLevelMap();
                             var spot2: Int = cast(spot, Int);
                             var cellIdx: Int = n + n2 * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -633,21 +608,17 @@ class Demon extends en.Mob {
                 }
                 var flag5: Bool;
                 if (flag2) {
-                    var levelMap5: LevelMap = ((this : en.mob.Demon)._level == null ? null : (this : en.mob.Demon)._level.map);
+                    var levelMap5: LevelMap = (this : en.mob.Demon).getLevelMap();
                     var flag6: Bool;
                     if (levelMap5 == null) {
                         flag6 = true;
                     } else {
-                        var levelMap6: LevelMap = ((this : en.mob.Demon)._level == null ? null : (this : en.mob.Demon)._level.map);
+                        var levelMap6: LevelMap = (this : en.mob.Demon).getLevelMap();
                         var levelMap7: LevelMap;
                         var flag7: Bool;
                         if (!(cx >= 0 && cx < levelMap6.wid && cy >= 0 && cy < levelMap6.hei && (!levelMap6.hasColl(cx, cy) || levelMap6.collisions[cx + cy * levelMap6.wid] & 4 != 0))) {
                             if (allowSlope) {
-                                if ((this : en.mob.Demon)._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = (this : en.mob.Demon)._level.map;
-                                }
+                                levelMap7 = (this : en.mob.Demon).getLevelMap();
                                 if (cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei) {
                                     if (levelMap7.collisions[cx + cy * levelMap7.wid] & 8 != 0) {
                                         if (levelMap7.hasColl(cx, cy + 1)) {
@@ -668,7 +639,7 @@ class Demon extends en.Mob {
                         } else flag7 = true;
                         if (!flag7) {
                             if (spot != null) {
-                                var levelMap8: LevelMap = ((this : en.mob.Demon)._level == null ? null : (this : en.mob.Demon)._level.map);
+                                var levelMap8: LevelMap = (this : en.mob.Demon).getLevelMap();
                                 var spot3: Int = cast(spot, Int);
                                 var cellIdx: Int = cx + cy * levelMap8.wid;
                                 if (cellIdx >= levelMap8.fastSpots.length) {
@@ -723,21 +694,17 @@ class Demon extends en.Mob {
                     var flag11: Bool = true;
                     if (flag10) {
                         for (i in n...(cx + 1)) {
-                            var levelMap9: LevelMap = (caster._level == null ? null : caster._level.map);
+                            var levelMap9: LevelMap = caster.getLevelMap();
                             var flag12: Bool;
                             if (levelMap9 == null) {
                                 flag12 = true;
                             } else {
-                                var levelMap10: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap10: LevelMap = caster.getLevelMap();
                                 var levelMap11: LevelMap;
                                 var flag13: Bool;
                                 if (!(n17 >= 0 && n17 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (!levelMap10.hasColl(n17, i) || levelMap10.collisions[n17 + i * levelMap10.wid] & 4 != 0))) {
                                     if (allowSlope) {
-                                        if (caster._level == null) {
-                                            levelMap11 = null;
-                                        } else {
-                                            levelMap11 = caster._level.map;
-                                        }
+                                        levelMap11 = caster.getLevelMap();
                                         if (n17 >= 0 && n17 < levelMap11.wid && i >= 0 && i < levelMap11.hei) {
                                             if (levelMap11.collisions[n17 + i * levelMap11.wid] & 8 != 0) {
                                                 if (levelMap11.hasColl(n17, i + 1)) {
@@ -758,7 +725,7 @@ class Demon extends en.Mob {
                                 } else flag13 = true;
                                 if (!flag13) {
                                     if (spot != null) {
-                                        var levelMap12: LevelMap = (caster._level == null ? null : caster._level.map);
+                                        var levelMap12: LevelMap = caster.getLevelMap();
                                         var spot4: Int = cast(spot, Int);
                                         var cellIdx: Int = n17 + i * levelMap12.wid;
                                         if (cellIdx >= levelMap12.fastSpots.length) {
@@ -788,21 +755,17 @@ class Demon extends en.Mob {
                         }
                     } else {
                         for (i2 in n...(cx + 1)) {
-                            var levelMap13: LevelMap = (caster._level == null ? null : caster._level.map);
+                            var levelMap13: LevelMap = caster.getLevelMap();
                             var flag15: Bool;
                             if (levelMap13 == null) {
                                 flag15 = true;
                             } else {
-                                var levelMap14: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap14: LevelMap = caster.getLevelMap();
                                 var levelMap15: LevelMap;
                                 var flag16: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap14.wid && n17 >= 0 && n17 < levelMap14.hei && (!levelMap14.hasColl(i2, n17) || levelMap14.collisions[i2 + n17 * levelMap14.wid] & 4 != 0))) {
                                     if (allowSlope) {
-                                        if (caster._level == null) {
-                                            levelMap15 = null;
-                                        } else {
-                                            levelMap15 = caster._level.map;
-                                        }
+                                        levelMap15 = caster.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap15.wid && n17 >= 0 && n17 < levelMap15.hei) {
                                             if (levelMap15.collisions[i2 + n17 * levelMap15.wid] & 8 != 0) {
                                                 if (levelMap15.hasColl(i2, n17 + 1)) {
@@ -823,7 +786,7 @@ class Demon extends en.Mob {
                                 } else flag16 = true;
                                 if (!flag16) {
                                     if (spot != null) {
-                                        var levelMap16: LevelMap = (caster._level == null ? null : caster._level.map);
+                                        var levelMap16: LevelMap = caster.getLevelMap();
                                         var spot5: Int = cast(spot, Int);
                                         var cellIdx: Int = i2 + n17 * levelMap16.wid;
                                         if (cellIdx >= levelMap16.fastSpots.length) {
@@ -902,17 +865,17 @@ class Demon extends en.Mob {
                         if (!dh.all[i].out) {
                             var all2: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i];
                             var item2: h2d.col.IPoint = all2.item;
-                            var levelMap: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap: LevelMap = owner.getLevelMap();
                             var x2: Int = item2.x;
                             var y2: Int = item2.y;
                             var flag3: Bool = x2 >= 0
                                 && x2 < levelMap.wid
                                 && y2 >= 0
                                 && y2 < levelMap.hei ? levelMap.collisions[x2 + y2 * levelMap.wid] & 1 != 0 : true;
-                            var noColl: Bool = !flag3 ? !(owner._level == null ? null : owner._level.map).hasColl(item2.x, item2.y + 1) : false;
+                            var noColl: Bool = !flag3 ? !owner.getLevelMap().hasColl(item2.x, item2.y + 1) : false;
                             var flag5: Bool;
                             if (noColl) {
-                                var levelMap2: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var levelMap2: LevelMap = owner.getLevelMap();
                                 var x4: Int = item2.x;
                                 var y4: Int = item2.y;
                                 var n: Int = y4 + 2;
@@ -974,7 +937,7 @@ class Demon extends en.Mob {
                 var flag7: Bool;
                 if (this.remainingShots <= 0) {
                     var aTarget5: Entity = this.aTarget;
-                    flag7 = aTarget5._level != null && (aTarget5._level == null ? null : aTarget5._level.map) != null && ((aTarget5._level == null ? null : aTarget5._level.map).hasColl(aTarget5.cx, aTarget5.cy + 1) && aTarget5.yr >= (aTarget5._level == null ? null : aTarget5._level.map).getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0 || !aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map); var slopeX: Int = aTarget5.cx; var slopeY: Int = aTarget5.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    flag7 = aTarget5._level != null && aTarget5.getLevelMap() != null && (aTarget5.getLevelMap().hasColl(aTarget5.cx, aTarget5.cy + 1) && aTarget5.yr >= aTarget5.getLevelMap().getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0 || !aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget5.getLevelMap(); var slopeX: Int = aTarget5.cx; var slopeY: Int = aTarget5.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 } else {
                     flag7 = false;
                 }
@@ -988,19 +951,19 @@ class Demon extends en.Mob {
                         if (!dh.all[i4].out) {
                             var all7: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i4];
                             var item8: h2d.col.IPoint = all7.item;
-                            var levelMap3: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap3: LevelMap = owner.getLevelMap();
                             var x6: Int = item8.x;
                             var y6: Int = item8.y;
                             var flag10: Bool = x6 >= 0
                                 && x6 < levelMap3.wid
                                 && y6 >= 0
                                 && y6 < levelMap3.hei ? levelMap3.collisions[x6 + y6 * levelMap3.wid] & 1 != 0 : true;
-                            var noColl: Bool = !flag10 ? !(owner._level == null ? null : owner._level.map).hasColl(item8.x, item8.y - 1) : false;
-                            var noColl2: Bool = noColl ? !(owner._level == null ? null : owner._level.map).hasColl(item8.x, item8.y + 1) : false;
-                            var flag13: Bool = noColl2 ? !(owner._level == null ? null : owner._level.map).hasColl(item8.x, item8.y + 2) : false;
+                            var noColl: Bool = !flag10 ? !owner.getLevelMap().hasColl(item8.x, item8.y - 1) : false;
+                            var noColl2: Bool = noColl ? !owner.getLevelMap().hasColl(item8.x, item8.y + 1) : false;
+                            var flag13: Bool = noColl2 ? !owner.getLevelMap().hasColl(item8.x, item8.y + 2) : false;
                             var flag14: Bool;
                             if (flag13) {
-                                var levelMap4: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var levelMap4: LevelMap = owner.getLevelMap();
                                 var x10: Int = item8.x;
                                 var y10: Int = item8.y;
                                 var n2: Int = y10 + 3;
@@ -1036,7 +999,7 @@ class Demon extends en.Mob {
                         if (!dh.all[i6].out) {
                             var all9: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
                             var item12: h2d.col.IPoint = all9.item;
-                            var levelMap5: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap5: LevelMap = owner.getLevelMap();
                             var all10: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
                             all10.score += (levelMap5.platformGrid[item12.x + (item12.y + 3) * levelMap5.wid] == owner.aTarget.get_pf() ? 20.0 : 0.0);
                         }
@@ -1080,7 +1043,7 @@ class Demon extends en.Mob {
                             var item20: h2d.col.IPoint = all18.item;
                             var y15: Int = item20.y;
                             var all19: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i10];
-                            all19.score += ((owner._level == null ? null : owner._level.map).getGroundY(item20.x, y15) - y15 <= 3 ? 3.0 : 0.0);
+                            all19.score += (owner.getLevelMap().getGroundY(item20.x, y15) - y15 <= 3 ? 3.0 : 0.0);
                         }
                     }
                     for (i11 in 0...dh.elementsCount) {
@@ -1089,7 +1052,7 @@ class Demon extends en.Mob {
                             var score: Float = all20.score;
                             var all14: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i11];
                             var item22: h2d.col.IPoint = all14.item;
-                            var levelMap6: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap6: LevelMap = owner.getLevelMap();
                             var x14: Int = item22.x;
                             var y16: Int = item22.y;
                             var n3: Int = y16 + 2;
@@ -1099,7 +1062,7 @@ class Demon extends en.Mob {
                                 && n3 < levelMap6.hei ? levelMap6.collisions[x14 + n3 * levelMap6.wid] & 1 != 0 : true;
                             var flag17: Bool;
                             if (flag16) {
-                                var levelMap7: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var levelMap7: LevelMap = owner.getLevelMap();
                                 var platformGrid: Platform = levelMap7.platformGrid[item22.x + (item22.y + 2) * levelMap7.wid];
                                 var aTarget9: Entity = owner.aTarget;
                                 flag17 = platformGrid == aTarget9.get_pf();
@@ -1165,7 +1128,7 @@ class Demon extends en.Mob {
             }
             var noColl: Bool;
             if (inRange && super.distToGroundCase() <= 3.0) {
-                var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap8: LevelMap = this.getLevelMap();
                 var cx8: Int = this.cx;
                 var cy6: Int = this.cy;
                 noColl = !(levelMap8.hasColl(cx8, cy6));
@@ -1175,9 +1138,9 @@ class Demon extends en.Mob {
             var flag21: Bool;
             if (noColl) {
                 var pf2: Platform = this.aTarget.get_pf();
-                var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap9: LevelMap = this.getLevelMap();
                 var cx9: Int = this.cx;
-                var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap10: LevelMap = this.getLevelMap();
                 var groundY2: Int = levelMap10.getGroundY(this.cx, this.cy);
                 flag21 = pf2 == levelMap9.platformGrid[cx9 + groundY2 * levelMap9.wid];
             } else {
@@ -1188,7 +1151,7 @@ class Demon extends en.Mob {
             }
             var noColl2: Bool;
             if (this.aTarget == null && super.distToGroundCase() <= 2.0) {
-                var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap11: LevelMap = this.getLevelMap();
                 var cx10: Int = this.cx;
                 var cy7: Int = this.cy;
                 noColl2 = !(levelMap11.hasColl(cx10, cy7));
@@ -1201,12 +1164,12 @@ class Demon extends en.Mob {
         } else {
             super.behaviourAi();
             if (this.flySkill.isReady() && !this.cd.has("alliesFlightLock")) {
-                var flag23: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag23: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (!flag23 && super.distToGroundCase() >= 4.0) {
                     this.dy *= 0.7;
                     this.flySkill.prepare(0);
                 } else {
-                    var flag24: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var flag24: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     var flag25: Bool;
                     if (flag24 && this.aTarget != null) {
                         var aTarget13: Entity = this.aTarget;
@@ -1231,7 +1194,7 @@ class Demon extends en.Mob {
                     }
                     if (flag25) {
                         var aTarget14: Entity = this.aTarget;
-                        var flag26: Bool = aTarget14._level != null && (aTarget14._level == null ? null : aTarget14._level.map) != null && ((aTarget14._level == null ? null : aTarget14._level.map).hasColl(aTarget14.cx, aTarget14.cy + 1) && aTarget14.yr >= (aTarget14._level == null ? null : aTarget14._level.map).getGroundYr(aTarget14.cx, aTarget14.cy, aTarget14.xr, aTarget14.yr) && aTarget14.dy == 0.0 || !aTarget14.ignoreSlopes && Math.abs(aTarget14.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget14._level == null ? null : aTarget14._level.map); var slopeX: Int = aTarget14.cx; var slopeY: Int = aTarget14.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var flag26: Bool = aTarget14._level != null && aTarget14.getLevelMap() != null && (aTarget14.getLevelMap().hasColl(aTarget14.cx, aTarget14.cy + 1) && aTarget14.yr >= aTarget14.getLevelMap().getGroundYr(aTarget14.cx, aTarget14.cy, aTarget14.xr, aTarget14.yr) && aTarget14.dy == 0.0 || !aTarget14.ignoreSlopes && Math.abs(aTarget14.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget14.getLevelMap(); var slopeX: Int = aTarget14.cx; var slopeY: Int = aTarget14.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         var flag27: Bool;
                         if (!flag26) {
                             var aTarget15: Entity = this.aTarget;

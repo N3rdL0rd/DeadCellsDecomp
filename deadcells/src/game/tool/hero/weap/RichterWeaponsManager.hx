@@ -31,12 +31,7 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
         super.onWeaponUse(w, slot);
         if (slot == 0) {
             var hero2: en.Hero = this.hero;
-            var user: User;
-            if (hero2._level == null) {
-                user = null;
-            } else {
-                user = hero2._level.game.user;
-            }
+            var user: User = hero2.getUser();
             if (user.tutorial.complete("attackRichter") && hero2.tutoTip != null) {
                 hero2.tutoTip.hide();
             }

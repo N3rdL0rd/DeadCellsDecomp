@@ -55,11 +55,7 @@ class EncounterAlucard extends GameCinematic {
             var npcCellX: Float = npc.cx + npc.xr;
             dir = ((hero.cx + hero.xr) * 24.0 < npcCellX * 24.0 ? -1 : 1);
         }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (npc.onDirChange != null && npc.dir != dir2) {
-            npc.onDirChange(dir2);
-        }
-        @:bypassAccessor npc.dir = dir2;
+        npc.dir = dir;
         }, 0, null);
         this.cm.__add(function(): Void {
         npc.cy += 3;
@@ -70,11 +66,7 @@ class EncounterAlucard extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_alucard_coffin_close, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.4;
-        }
-        play.onEnd(() -> this.cm.signal("next2"));
+        npc.spr.get_anim().play("alucardCoffinTP", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next2"));
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);

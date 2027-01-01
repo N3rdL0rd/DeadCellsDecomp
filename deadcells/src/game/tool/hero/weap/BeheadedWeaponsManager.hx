@@ -643,7 +643,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag17 = false;
                     } else {
-                        var levelMap: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                        var levelMap: LevelMap = hero12.getLevelMap();
                         var e1Cx20: Int = e2.cx;
                         var e1Cy20: Int = e2.cy;
                         flag17 = e1Cx20 >= 0
@@ -672,12 +672,12 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             var n7: Int = n4;
                             var n: Int = cx;
                             var n8: Int = cy;
-                            var levelMap2: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                            var levelMap2: LevelMap = hero12.getLevelMap();
                             var flag18: Bool = (cx2 >= 0 && cx2 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) && (!(levelMap2.hasColl(cx2, n4) && levelMap2.collisions[cx2 + n4 * levelMap2.wid] & 4 == 0))
-                                || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); cx2 >= 0 && cx2 < probeMap.wid && n4 >= 0 && n4 < probeMap.hei && (probeMap.collisions[cx2 + n4 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, n4 + 1)) || ({ var probeY: Int = n4 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                || (pickFlag && ({ var probeMap: LevelMap = hero12.getLevelMap(); cx2 >= 0 && cx2 < probeMap.wid && n4 >= 0 && n4 < probeMap.hei && (probeMap.collisions[cx2 + n4 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, n4 + 1)) || ({ var probeY: Int = n4 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag19: Bool;
                             if (!flag18) {
-                                var levelMap3: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                                var levelMap3: LevelMap = hero12.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var cellIdx: Int = cx2 + n4 * levelMap3.wid;
                                 if (cellIdx >= levelMap3.fastSpots.length) {
@@ -692,12 +692,12 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             }
                             var flag20: Bool;
                             if (flag19) {
-                                var levelMap4: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                                var levelMap4: LevelMap = hero12.getLevelMap();
                                 var flag11: Bool = (cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei) && (!(levelMap4.hasColl(cx, cy) && levelMap4.collisions[cx + cy * levelMap4.wid] & 4 == 0))
-                                    || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                    || (pickFlag && ({ var probeMap: LevelMap = hero12.getLevelMap(); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                                 var flag21: Bool;
                                 if (!flag11) {
-                                    var levelMap5: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                                    var levelMap5: LevelMap = hero12.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var cellIdx: Int = cx + cy * levelMap5.wid;
                                     if (cellIdx >= levelMap5.fastSpots.length) {
@@ -747,12 +747,12 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 var flag23: Bool = true;
                                 if (flag22) {
                                     for (i in cx3...n + 1) {
-                                        var levelMap6: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                                        var levelMap6: LevelMap = hero12.getLevelMap();
                                         var flag13: Bool = (n2 >= 0 && n2 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n2, i) && levelMap6.collisions[n2 + i * levelMap6.wid] & 4 == 0))
-                                            || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); n2 >= 0 && n2 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n2 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n2, i + 1)) || ({ var probeY: Int = i - 1; n2 >= 0 && n2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                            || (pickFlag && ({ var probeMap: LevelMap = hero12.getLevelMap(); n2 >= 0 && n2 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n2 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n2, i + 1)) || ({ var probeY: Int = i - 1; n2 >= 0 && n2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                         var flag16: Bool;
                                         if (!flag13) {
-                                            var levelMap7: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                                            var levelMap7: LevelMap = hero12.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var cellIdx: Int = n2 + i * levelMap7.wid;
                                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -778,12 +778,12 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     }
                                 } else {
                                     for (i2 in cx3...n + 1) {
-                                        var levelMap8: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                                        var levelMap8: LevelMap = hero12.getLevelMap();
                                         var flag24: Bool = (i2 >= 0 && i2 < levelMap8.wid && n2 >= 0 && n2 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n2) && levelMap8.collisions[i2 + n2 * levelMap8.wid] & 4 == 0))
-                                            || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); i2 >= 0 && i2 < probeMap.wid && n2 >= 0 && n2 < probeMap.hei && (probeMap.collisions[i2 + n2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n2 + 1)) || ({ var probeY: Int = n2 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                            || (pickFlag && ({ var probeMap: LevelMap = hero12.getLevelMap(); i2 >= 0 && i2 < probeMap.wid && n2 >= 0 && n2 < probeMap.hei && (probeMap.collisions[i2 + n2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n2 + 1)) || ({ var probeY: Int = n2 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                         var flag25: Bool;
                                         if (!flag24) {
-                                            var levelMap9: LevelMap = (hero12._level == null ? null : hero12._level.map);
+                                            var levelMap9: LevelMap = hero12.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var cellIdx: Int = i2 + n2 * levelMap9.wid;
                                             if (cellIdx >= levelMap9.fastSpots.length) {
@@ -929,14 +929,14 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.onWeaponUse(w, slot);
         if (slot == 0) {
             var hero2: en.Hero = this.hero;
-            var user: User = (hero2._level == null ? null : hero2._level.game.user);
+            var user: User = hero2.getUser();
             if (user.tutorial.complete("attackM") && hero2.tutoTip != null) {
                 hero2.tutoTip.hide();
             }
         }
         if (slot == 1) {
             var hero3: en.Hero = this.hero;
-            var user2: User = (hero3._level == null ? null : hero3._level.game.user);
+            var user2: User = hero3.getUser();
             if (user2.tutorial.complete("attackS") && hero3.tutoTip != null) {
                 hero3.tutoTip.hide();
             }

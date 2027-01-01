@@ -20,11 +20,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         this.useOnChallenge = useOnChallenge;
         super.overrideOnScreenPadding(Std.int(100.0 * (cast(radiusCase, Float) / 5.0)));
         if (forcedDir != null) {
-            var dir: Int = (cast(forcedDir, Int) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = cast(forcedDir, Int);
         }
         this.speed = cast(newSpeed, Float);
         this.angOffset = 0.0;

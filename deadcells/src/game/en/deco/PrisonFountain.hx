@@ -15,21 +15,17 @@ class PrisonFountain extends en.Deco {
         super(lvl, cx, cy);
         this.xr = xr;
         this.yr = cast(yr, Float);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         var roomAt: Room;
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var n: Int = roomAt.y + roomAt.hei;
         for (y in cy...n) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             var cellIdx: Int = cx + y * levelMap2.wid;
             var flag: Bool;
             if (cellIdx >= levelMap2.fastSpots.length) {
@@ -40,7 +36,7 @@ class PrisonFountain extends en.Deco {
                 flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (flag) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 this.waterSurfaceY = levelMap3.getWaterSurfaceY(cx, y);
                 break;
             }

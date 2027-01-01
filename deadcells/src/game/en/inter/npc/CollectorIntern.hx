@@ -95,7 +95,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function onPanelClose(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 5, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");

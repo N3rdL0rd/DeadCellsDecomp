@@ -148,14 +148,14 @@ class Shielder extends en.Mob {
                             if (this._level == null) {
                                 roomAt = null;
                             } else {
-                                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap: LevelMap = this.getLevelMap();
                                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
                             }
                             var roomAt2: Room;
                             if (e._level == null) {
                                 roomAt2 = null;
                             } else {
-                                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                                var levelMap2: LevelMap = e.getLevelMap();
                                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
                             }
                             if (roomAt == roomAt2 && Std.is(e, en.Mob)) {

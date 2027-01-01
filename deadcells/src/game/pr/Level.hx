@@ -1881,19 +1881,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         this.viewport.track(this.game.hero, true);
         this.viewport.shakeS(0.0, 1.0, 2.0);
         var gameHero: en.Hero = this.game.hero;
-        var text: String = Lang.t._("On dirait que quelque chose a changé...");
-        if (gameHero.life > 0 && !gameHero.destroyed) {
-            gameHero.say(text, null, null, null);
-            if (gameHero.lastSay != null) {
-                var cd2: tool.Cooldown = gameHero.cd;
-                var cd3: tool.Cooldown = gameHero.cd;
-                var frames: Float = gameHero.cd.getF("keepSaying");
-                var value: Float;
-                cd2.setF("keepSaying", frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
-                gameHero.lastSay.hideBg();
-                gameHero.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        gameHero.sayAside(Lang.t._("On dirait que quelque chose a changé..."));
     }
 
     public function quitBossRush(failed: Bool): Void {
@@ -1994,11 +1982,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
         var e: en.Mob = en.Mob.create(m.kind, this, m.cx, m.cy, m.dmgTier, m.lifeTier);
         if (m.dir != null) {
-            var dir: Int = (cast(m.dir, Int) >= 0 ? 1 : -1);
-            if (e.onDirChange != null && e.dir != dir) {
-                e.onDirChange(dir);
-            }
-            @:bypassAccessor e.dir = dir;
+            e.dir = cast(m.dir, Int);
         }
         if (m.elite) {
             e.setElite(m.disableEliteSkill);
@@ -2018,10 +2002,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             if (flag) {
                 var boss: en.mob.Boss;
                 boss = this.boss;
-                if (boss.onDirChange != null && boss.dir != -1) {
-                    boss.onDirChange(-1);
-                }
-                @:bypassAccessor boss.dir = -1;
+                boss.dir = -1;
                 var cm: en.inter.CureMachine = this.getEntities(en.inter.CureMachine)[0];
                 this.boss.setPosCase(cm.cx - 8, cm.cy, null, null);
             }
@@ -2291,12 +2272,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             if (e._level == null) {
                                 n7 = -1;
                             } else {
-                                var levelMap: LevelMap;
-                                if (e._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = e._level.map;
-                                }
+                                var levelMap: LevelMap = e.getLevelMap();
                                 var eCx: Int = e.cx;
                                 var eCy: Int = e.cy;
                                 var cellToRoom: Int;
@@ -2347,12 +2323,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             if (e._level == null) {
                                 n12 = -1;
                             } else {
-                                var levelMap2: LevelMap;
-                                if (e._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = e._level.map;
-                                }
+                                var levelMap2: LevelMap = e.getLevelMap();
                                 var e1Cx: Int = e.cx;
                                 var e1Cy: Int = e.cy;
                                 var cellToRoom2: Int;
@@ -2388,12 +2359,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             if (e._level == null) {
                                 n15 = -1;
                             } else {
-                                var levelMap3: LevelMap;
-                                if (e._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = e._level.map;
-                                }
+                                var levelMap3: LevelMap = e.getLevelMap();
                                 var e2Cx: Int = e.cx;
                                 var e2Cy: Int = e.cy;
                                 var cellToRoom3: Int;
@@ -2438,12 +2404,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             if (e._level == null) {
                                 n18 = -1;
                             } else {
-                                var levelMap4: LevelMap;
-                                if (e._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = e._level.map;
-                                }
+                                var levelMap4: LevelMap = e.getLevelMap();
                                 var e3Cx: Int = e.cx;
                                 var e3Cy: Int = e.cy;
                                 var cellToRoom4: Int;
@@ -4043,10 +4004,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     if (counter != 1) {
                         var c: en.inter.npc.Collector = new en.inter.npc.Collector(this, r);
                         c.init();
-                        if (c.onDirChange != null && c.dir != 1) {
-                            c.onDirChange(1);
-                        }
-                        @:bypassAccessor c.dir = 1;
+                        c.dir = 1;
                         c.setPosPixel((cm.cx + cm.xr) * 24.0 - 192.0 - 4.0, (cm.cy + cm.yr) * 24.0);
                     }
                 case "dancingGhosts":
@@ -4586,7 +4544,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         if (d._level == null) {
                             roomAt = null;
                         } else {
-                            roomAt = ((d._level == null ? null : d._level.map)).getRoomAt(d.cx, d.cy);
+                            roomAt = (d.getLevelMap()).getRoomAt(d.cx, d.cy);
                         }
                         d.openAndUnlock(roomAt.parent.rGroup==71 && (d._level==null?null:(d._level==null?null:d._level.map).getRoomAt(d.cx,d.cy)).parent.rType=="Combat"?1:-1);
                     }            case "BossRushDoor":
@@ -5409,11 +5367,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 }
                             }
                             if (e != null) {
-                                var dir2: Int = (m.dir >= 0 ? 1 : -1);
-                                if (e.onDirChange != null && e.dir != dir2) {
-                                    e.onDirChange(dir2);
-                                }
-                                @:bypassAccessor e.dir = dir2;
+                                e.dir = m.dir;
                             }
                         }
                     }
@@ -5529,11 +5483,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 e.lock();
                             }
                             if (canFlip) {
-                                var dir3: Int = (m.dir >= 0 ? 1 : -1);
-                                if (e.onDirChange != null && e.dir != dir3) {
-                                    e.onDirChange(dir3);
-                                }
-                                @:bypassAccessor e.dir = dir3;
+                                e.dir = m.dir;
                             }
                             this.map.addPlatformOccupation(e.cx, e.cy, 5);
                         }

@@ -23,7 +23,7 @@ class RichterNpc extends en.inter.Npc {
         super.autoPlace(r, "richternpc", 1);
         this.radius = 12.0;
         this.hei = 72.0;
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.progress = cast(user.story.getNpcProgress(NpcId.RichterNpc), Int);
     }
 
@@ -258,9 +258,9 @@ class RichterNpc extends en.inter.Npc {
         if (!cd2.has("greet")) {
             cd2.setF("greet", frames, false);
         }
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.incNpcProgress(NpcId.RichterNpc);
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         this.progress = cast(user2.story.getNpcProgress(NpcId.RichterNpc), Int);
     }
 

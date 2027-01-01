@@ -32,7 +32,7 @@ class TriggeredDoor extends en.inter.Door {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         if (roomAt.rTemplate == "CemCavernExit") {
@@ -46,14 +46,14 @@ class TriggeredDoor extends en.inter.Door {
         if (this._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
         if (roomAt2.rType == "Collector") {
             super.initLife(Std.int(cast 2), null);
             super.setAffectS(26, 99999.0);
             super.set_breakable(true);
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (user.br_numActivated() == 5) {
                 this.broken = true;
                 super.set_closed(false);
@@ -65,7 +65,7 @@ class TriggeredDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this._closed) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 14300965, "minimapMagicGate", null, null, null, null, null);
             }
@@ -104,12 +104,7 @@ class TriggeredDoor extends en.inter.Door {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         msg = roomAt.rType;
@@ -130,12 +125,7 @@ class TriggeredDoor extends en.inter.Door {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             msg = roomAt2.rTemplate;
@@ -156,12 +146,7 @@ class TriggeredDoor extends en.inter.Door {
                 if (this._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap3: LevelMap;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    var levelMap3: LevelMap = this.getLevelMap();
                     roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
                 msg = roomAt3.rTemplate;

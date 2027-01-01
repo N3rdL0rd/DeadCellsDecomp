@@ -78,13 +78,13 @@ class Tick extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                var levelMap2: LevelMap = this.getLevelMap();
+                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -109,13 +109,13 @@ class Tick extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                var levelMap2: LevelMap = this.getLevelMap();
+                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -183,11 +183,7 @@ class Tick extends en.Mob {
         a.setRelativePos(this, w * 0.5 + cast(inf.props.x, Float) * 24.0, this.hei * 0.5 - h * 0.5);
         atk.areas.push(a);
         atk.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         if (canTurn) {
             if (this.delayedVolte != null) {
                 this.onDelayedVolteCancel();
@@ -199,10 +195,7 @@ class Tick extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -257,21 +250,14 @@ class Tick extends en.Mob {
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         this.shotRatio = 1.0 / (cast(inf.props.count, Int) + 1) * cast(inf.props.tick, Float);
         atk.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         this.lookAt(this.aTarget);
         this.setAffectS(63, 99999.0);
         this._level.lAudio.playEvent(sfx, null, null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -372,11 +358,7 @@ class Tick extends en.Mob {
             } else {
                 dir = ((revealer.cx + revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
             super.addThreat(this.revealer, 100.0);
         }
         this.visible = true;
@@ -396,19 +378,19 @@ class Tick extends en.Mob {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             var children: Array<Room>;
             children = roomAt.children;
             var indexOf: Int;
-            indexOf = children.indexOf((d._level == null ? null : (d._level == null ? null : d._level.map).getRoomAt(d.cx, d.cy)), null);
+            indexOf = children.indexOf(d.getRoom(), null);
             if (indexOf == -1) {
                 var roomAt2: Room;
                 if (this._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
                 var parent: Room;
@@ -417,7 +399,7 @@ class Tick extends en.Mob {
                 if (d._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap3: LevelMap = (d._level == null ? null : d._level.map);
+                    var levelMap3: LevelMap = d.getLevelMap();
                     roomAt3 = levelMap3.getRoomAt(d.cx, d.cy);
                 }
                 if (parent != roomAt3) {
@@ -455,10 +437,10 @@ class Tick extends en.Mob {
             if (d._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (d._level == null ? null : d._level.map);
+                var levelMap: LevelMap = d.getLevelMap();
                 roomAt = levelMap.getRoomAt(d.cx, d.cy);
             }
-            d.openAndUnlock(roomAt.parent.rGroup == 71 && (d._level == null ? null : (d._level == null ? null : d._level.map).getRoomAt(d.cx, d.cy)).parent.rType == "Combat" ? 1 : -1);
+            d.openAndUnlock(roomAt.parent.rGroup == 71 && d.getRoom().parent.rType == "Combat" ? 1 : -1);
         }
     }
 

@@ -807,10 +807,8 @@ class DookuArena extends DynamicBiomeDisp {
             var posX: Int = Math.round((x1 - x0) * this.candleAnchorPoint.scrollX + x0);
             var posY: Int = Math.round((y1 - y0) * this.candleAnchorPoint.scrollY + y0);
             var dookuCandle: HSprite = this.dookuCandle;
-            dookuCandle.posChanged = true;
-            @:bypassAccessor dookuCandle.x = posX;
-            dookuCandle.posChanged = true;
-            @:bypassAccessor dookuCandle.y = posY;
+            dookuCandle.x = posX;
+            dookuCandle.y = posY;
         }
     }
 

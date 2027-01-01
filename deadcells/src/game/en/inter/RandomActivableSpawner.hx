@@ -14,9 +14,9 @@ class RandomActivableSpawner extends en.inter.RandomWeaponSpawner {
         var filteredWeapons: Array<Data.Item> = ([] : Array<Data.Item>);
         for (allWeapon in allWeapons) {
             if (allWeapon.droppable && (allWeapon.group == Data.Item_group.DeployedTrap || allWeapon.group == Data.Item_group.Grenade || allWeapon.group == Data.Item_group.Power) && (allWeapon.tier1 == self.getTargetTier(self.tier) || allWeapon.tier2 == self.getTargetTier(self.tier) || allWeapon.tier1 == null && allWeapon.tier2 == null)) {
-                var user: User = (self._level == null ? null : self._level.game.user);
+                var user: User = self.getUser();
                 if (user != null) {
-                    var user2: User = (self._level == null ? null : self._level.game.user);
+                    var user2: User = self.getUser();
                     if (!user2.itemMeta.hasUnlockedItem(allWeapon.id.toString()) && !self._level.game.isScoring()) {
                         continue;
                     }

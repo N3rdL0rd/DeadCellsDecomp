@@ -76,9 +76,7 @@ class Revealed extends GameCinematic {
             this.destroyed = true;
         });
         this.onDisposeCb = function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         };
     }
 
@@ -99,30 +97,15 @@ class Revealed extends GameCinematic {
         if (this.cd.has("waitForGround")) {
             var hero: en.Hero = this.hero;
             if (hero._level != null) {
-                var levelMap: LevelMap;
-                if (hero._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = hero._level.map;
-                }
+                var levelMap: LevelMap = hero.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (hero._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = hero._level.map;
-                    }
+                    var levelMap2: LevelMap = hero.getLevelMap();
                     var cx2: Int = hero.cx;
                     var belowHeroCy: Int = hero.cy + 1;
-                    if (levelMap2.hasColl(cx2, belowHeroCy) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowHeroCy) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                         flag = true;
                     } else if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                        var levelMap3: LevelMap;
-                        if (hero._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = hero._level.map;
-                        }
+                        var levelMap3: LevelMap = hero.getLevelMap();
                         var cx: Int;
                         cx = hero.cx;
                         var cy: Int;

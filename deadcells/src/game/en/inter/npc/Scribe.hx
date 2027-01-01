@@ -13,10 +13,7 @@ class Scribe extends en.inter.Npc {
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.Scribe);
         super.autoPlace(r, "scribe", null);
-        if (this.onDirChange != null && this.dir != -1) {
-            this.onDirChange(-1);
-        }
-        @:bypassAccessor this.dir = -1;
+        this.dir = -1;
         this.greetDistance = 10;
         this.hei = 72.0;
     }

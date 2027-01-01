@@ -95,11 +95,7 @@ class Anchor extends en.Bullet {
     }
 
     public function initAnchorAmmo(a: en.bu.AnchorAmmo): Void {
-        var dir: Int = (this.dir >= 0 ? 1 : -1);
-        if (a.onDirChange != null && a.dir != dir) {
-            a.onDirChange(dir);
-        }
-        @:bypassAccessor a.dir = dir;
+        a.dir = this.dir;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;
@@ -237,11 +233,11 @@ class Anchor extends en.Bullet {
         if (this.useFakePhysics) {
             var flag: Bool;
             if (!(this.getProgress() >= 0.95)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 if (levelMap.hasColl(cx2, belowCy)) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx3: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     flag = !(cx3 >= 0
@@ -258,12 +254,12 @@ class Anchor extends en.Bullet {
             }
             var flag3: Bool;
             if (!flag) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var cx: Int;
                 cx = this.cx + this.dir;
                 var cy2: Int = this.cy;
                 if (levelMap3.hasColl(cx, cy2)) {
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     var cx: Int;
                     cx = this.cx + this.dir;
                     var cy3: Int = this.cy;

@@ -51,7 +51,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (hero._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap: LevelMap = hero.getLevelMap();
                 roomAt = levelMap.getRoomAt(hero.cx, hero.cy);
             }
             var m: Marker = roomAt.getMarker("BossSpot", null, false);
@@ -59,7 +59,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (hero._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap2: LevelMap = hero.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
             }
             var moveDestX: Int = roomAt2.x + m.cx;
@@ -67,7 +67,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (hero._level == null) {
                 roomAt3 = null;
             } else {
-                var levelMap3: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap3: LevelMap = hero.getLevelMap();
                 roomAt3 = levelMap3.getRoomAt(hero.cx, hero.cy);
             }
             var moveDestY: Int = roomAt3.y + m.cy;
@@ -217,9 +217,7 @@ class EnterRoomDeathBoss extends GameCinematic {
         boss.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        var viewport: Viewport = boss._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        boss._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         boss.setReady();

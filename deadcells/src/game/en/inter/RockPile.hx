@@ -93,7 +93,7 @@ class RockPile extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-    var story: tool.StoryManager = (this._level == null ? null : this._level.game.user).story;
+    var story: tool.StoryManager = this.getUser().story;
     var counter: Null<Int>;
     if (story.counters.exists("kingKilled")) {
         counter = story.counters.get("kingKilled");
@@ -101,7 +101,7 @@ class RockPile extends en.Interactive {
         counter = 0;
     }
     var visible: Bool = counter == 1
-        && ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault") ? false : true);
+        && (this.getUser().itemMeta.hasUnlockedItem("KingDefault") ? false : true);
     this.visible = visible;
     super.postUpdate();
     var spr2: HSprite = this.spr;
@@ -136,7 +136,7 @@ class RockPile extends en.Interactive {
             if (e.fixed) {
                 continue;
             }
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cellX: Int = Std.int(e.x / 24.0);
             var cy: Int = Std.int((e.y + 2.0) / 24.0);
             if (!(levelMap.hasColl(cellX, cy))) {
@@ -154,20 +154,20 @@ class RockPile extends en.Interactive {
             var value: Float = e.dx * 0.03;
             var flag: Bool;
             if (this._level != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 if (levelMap2 != null) {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     if (levelMap3.hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             flag = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap4: LevelMap = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
                         }
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap4: LevelMap = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -181,7 +181,7 @@ class RockPile extends en.Interactive {
             eE.rotation = rotation + (value < 0.0 ? -value : value) * (flag ? 1.0 : 0.5);
             var hasColl: Bool;
             if (!e.onGround) {
-                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap5: LevelMap = this.getLevelMap();
                 var cellX: Int = Std.int(e.x / 24.0);
                 var cy: Int = Std.int((e.y + 2.0) / 24.0);
                 hasColl = levelMap5.hasColl(cellX, cy);

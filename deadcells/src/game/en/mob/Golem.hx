@@ -61,12 +61,12 @@ class Golem extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx;
                         var cy: Int = this.cy;
                         flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -74,7 +74,7 @@ class Golem extends en.Mob {
                         flag = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
                     flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
@@ -98,12 +98,12 @@ class Golem extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx;
                         var cy: Int = this.cy;
                         flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -111,7 +111,7 @@ class Golem extends en.Mob {
                         flag = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
                     flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
@@ -479,25 +479,17 @@ class Golem extends en.Mob {
         var n3: Int;
         var n4: Int;
         for (i in 1...999) {
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             var this4: en.mob.Golem = this;
-            if (!(levelMap2.hasColl((this4.cx + i), (this.cy + 1)) ? !((this._level == null ? null : this._level.map).hasColl((this.cx + i), this.cy)) : false)) {
+            if (!(levelMap2.hasColl((this4.cx + i), (this.cy + 1)) ? !(this.getLevelMap().hasColl((this.cx + i), this.cy)) : false)) {
                 break;
             }
             this.addOrgue(this.cx + i, this.cy);
         }
         for (i in 0...999) {
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            levelMap3 = this.getLevelMap();
             var this5: en.mob.Golem = this;
-            if (!(levelMap3.hasColl((this5.cx - i), (this.cy + 1)) ? !((this._level == null ? null : this._level.map).hasColl((this.cx - i), this.cy)) : false)) {
+            if (!(levelMap3.hasColl((this5.cx - i), (this.cy + 1)) ? !(this.getLevelMap().hasColl((this.cx - i), this.cy)) : false)) {
                 break;
             }
             this.addOrgue(this.cx - i, this.cy);
@@ -514,9 +506,9 @@ class Golem extends en.Mob {
             var flag9: Bool;
             if (o.get_pf() == this.get_pf()) {
                 if (o._level != null) {
-                    if ((o._level == null ? null : o._level.map) != null) {
-                        flag9 = (o._level == null ? null : o._level.map).hasColl(o.cx, (o.cy + 1)) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({
-                            var slopeMap: LevelMap = (o._level == null ? null : o._level.map);
+                    if (o.getLevelMap() != null) {
+                        flag9 = o.getLevelMap().hasColl(o.cx, (o.cy + 1)) && o.yr >= o.getLevelMap().getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({
+                            var slopeMap: LevelMap = o.getLevelMap();
                             var slopeX: Int = o.cx;
                             var slopeY: Int = o.cy;
                             slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -567,9 +559,9 @@ class Golem extends en.Mob {
         var nemesisTarget4: Entity = this.nemesisTarget;
         var flag5: Bool;
         if (nemesisTarget4._level != null) {
-            if ((nemesisTarget4._level == null ? null : nemesisTarget4._level.map) != null) {
-                flag5 = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map).hasColl(nemesisTarget4.cx, (nemesisTarget4.cy + 1)) && nemesisTarget4.yr >= (nemesisTarget4._level == null ? null : nemesisTarget4._level.map).getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
+            if (nemesisTarget4.getLevelMap() != null) {
+                flag5 = nemesisTarget4.getLevelMap().hasColl(nemesisTarget4.cx, (nemesisTarget4.cy + 1)) && nemesisTarget4.yr >= nemesisTarget4.getLevelMap().getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
+                    var slopeMap: LevelMap = nemesisTarget4.getLevelMap();
                     var slopeX: Int = nemesisTarget4.cx;
                     var slopeY: Int = nemesisTarget4.cy;
                     slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -932,12 +924,12 @@ class Golem extends en.Mob {
         var flag3: Bool;
         if (!super.hasSkillCharging() && super.getOldSkill("teleport").isReady() && this.nemesisTarget != null) {
             var nemesisTarget4: Entity = this.nemesisTarget;
-            if ((nemesisTarget4._level != null) && (((nemesisTarget4._level == null ? null : nemesisTarget4._level.map)) != null)) {
-                var levelMap: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
+            if ((nemesisTarget4._level != null) && ((nemesisTarget4.getLevelMap()) != null)) {
+                var levelMap: LevelMap = nemesisTarget4.getLevelMap();
                 var cx2: Int = nemesisTarget4.cx;
                 var belowNemesisTargetCy: Int = nemesisTarget4.cy + 1;
-                flag3 = levelMap.hasColl(cx2, belowNemesisTargetCy) && nemesisTarget4.yr >= (nemesisTarget4._level == null ? null : nemesisTarget4._level.map).getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
-                    var levelMap2: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
+                flag3 = levelMap.hasColl(cx2, belowNemesisTargetCy) && nemesisTarget4.yr >= nemesisTarget4.getLevelMap().getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
+                    var levelMap2: LevelMap = nemesisTarget4.getLevelMap();
                     var cx: Int = nemesisTarget4.cx;
                     var cy: Int = nemesisTarget4.cy;
                     cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
@@ -949,14 +941,14 @@ class Golem extends en.Mob {
             flag3 = false;
         }
         if (flag3 && this.nemesisTarget.canBeDetected() && super.get_pf() != null && this.nemesisTarget.get_pf() != super.get_pf()) {
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             var cx: Int = this.cx + this.dir * 2;
             var cy2: Int = this.cy;
             var flag4: Bool = !levelMap3.hasColl(cx, cy2) && (this.dir == 1 && this.cx + this.dir * 2 < ({ var pf: Platform = super.get_pf(); pf.left + pf.wid - 1; }) || this.dir == -1 && this.cx + this.dir * 2 > super.get_pf().left);
             if (flag4) {
                 this.tcx = this.cx + this.dir * 2;
             } else {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 var cx: Int = this.cx - this.dir * 2;
                 var cy3: Int = this.cy;
                 var flag5: Bool = !levelMap4.hasColl(cx, cy3) && (this.dir == 1 && this.cx + this.dir * 2 > super.get_pf().left || this.dir == -1 && this.cx + this.dir * 2 < ({ var pf: Platform = super.get_pf(); pf.left + pf.wid - 1; }));

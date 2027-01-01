@@ -28,7 +28,7 @@ class PipeFall extends en.Deco {
             this.heiWater = h * 24;
             this.forCastle = true;
         }
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         this.waterSurfaceY = levelMap.getWaterSurfaceY(this.cx, this.cy);
     }
 
@@ -42,7 +42,7 @@ class PipeFall extends en.Deco {
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var tileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
         this.widWater = tileWater.width;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var color: Int = levelMap.biome.water;
         this.cont = new h2d.Object(null);
         var cont2: h2d.Object = this.cont;

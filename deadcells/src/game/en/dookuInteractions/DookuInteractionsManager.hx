@@ -150,11 +150,7 @@ class DookuInteractionsManager extends Entity {
         cd2.setS("interactionCooldown", Data.dookuInteraction.byId.get(this.type).globalCd, false);
         var pos: h2d.col.IPoint = toTrigger.getDookuPos();
         super.setPosCase(pos.x, pos.y, null, null);
-        var dir: Int = (toTrigger.getDookuDir() >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = toTrigger.getDookuDir();
         this.uses++;
         this.dookuAppear();
     }

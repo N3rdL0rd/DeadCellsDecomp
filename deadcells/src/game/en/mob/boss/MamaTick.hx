@@ -99,18 +99,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         skl.startCooldown(null);
         skl.playReleaseSfx(null, null, (null : Null<Bool>), (null : Null<Float>), null);
         this._level.viewport.minZoom = 0.9;
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 0.9, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(0.9, 500.0);
     }
 
     public override function init(): Void {
         if (this.battleZone == null) {
-            this.battleZone = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "battleZone", false);
+            this.battleZone = this.getRoom().getMarker("CustomSpot", "battleZone", false);
         }
         this.rseed = new Rand(this._level.map.seed);
         var battleground: Array<Int> = ([] : Array<Int>);
         for (x in 1...this.battleZone.width - 1) {
-            battleground.push((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + x);
+            battleground.push(this.getRoom().x + this.battleZone.cx + x);
         }
         this.battleground = battleground;
         this.leftSide = this.battleground[0];
@@ -608,12 +607,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (super.isReady()) {
             return;
         }
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         this.lastWaterY = levelMap.getWaterSurfaceY(this.cx, this.cy);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("craycrayEyes", 2.0 * this.cd.baseFps, false);
@@ -1029,18 +1023,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         harvestInfProps2 = harvestInf4.props;
                         var bump: Null<Float> = harvestInfProps2.bump;
                         var bump2: Float = cast(bump, Float) * this.dir;
-                        var value7 = if (e._level != null && (e._level == null ? null : e._level.map) != null){
-                                if (!(({ var levelMap: LevelMap;
-                                if (e._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = e._level.map;
-                                }
+                        var value7 = if (e._level != null && e.getLevelMap() != null){
+                                if (!(({ var levelMap: LevelMap = e.getLevelMap();
                                 var e1Cx10: Int = e.cx;
                                 var e1Cy13: Int = e.cy;
                                 var nextE1Cy: Int = e1Cy13 + 1;
                                 !(e1Cx10 >= 0 && e1Cx10 < levelMap.wid && nextE1Cy >= 0 && nextE1Cy < levelMap.hei)
-                                    || levelMap.collisions[e1Cx10 + nextE1Cy * levelMap.wid] & 1 != 0; }) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) { if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) { var value8 = (e._level == null ? null : e._level.map); var cx = e.cx; var cy = e.cy; cx >= 0 && cx < value8.wid && cy >= 0 && cy < value8.hei && value8.collisions[cx + cy * value8.wid] & 512 != 0; } else { false; } } else { true; }
+                                    || levelMap.collisions[e1Cx10 + nextE1Cy * levelMap.wid] & 1 != 0; }) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) { if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) { var value8 = e.getLevelMap(); var cx = e.cx; var cy = e.cy; cx >= 0 && cx < value8.wid && cy >= 0 && cy < value8.hei && value8.collisions[cx + cy * value8.wid] & 512 != 0; } else { false; } } else { true; }
                         } else {
                             false;
                         };
@@ -1058,18 +1047,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 dir = ((this.cx + this.xr) * 24.0 > (hero3.cx + hero3.xr) * 24.0 ? -1 : 1);
             }
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
         }
         if (this.isOnSide) {
-            var dir3: Int = (curDir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir3) {
-                this.onDirChange(dir3);
-            }
-            @:bypassAccessor this.dir = dir3;
+            this.dir = curDir;
             var hero: en.Hero = pr.Game.ME.hero;
             var hLeft: Float = (hero.cx + hero.xr) * 24.0 - hero.radius;
             var hRight: Float = (hero.cx + hero.xr) * 24.0 + hero.radius;
@@ -1220,11 +1201,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd2: tool.Cooldown = this.cd;
                 cd2.setF("fury", 99999.0 * this.cd.baseFps, false);
             case 3:
-                var dir: Int = (-this.dir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir) {
-                    this.onDirChange(dir);
-                }
-                @:bypassAccessor this.dir = dir;
+                this.dir = -this.dir;
                 this.goToSide();
                 super.getOldSkill("change side").startCooldown(null);
             case 4:
@@ -1233,11 +1210,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd3: tool.Cooldown = this.cd;
                 cd3.setF("fury", 99999.0 * this.cd.baseFps, false);
             case 5:
-                var dir2: Int = (-this.dir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir2) {
-                    this.onDirChange(dir2);
-                }
-                @:bypassAccessor this.dir = dir2;
+                this.dir = -this.dir;
                 this.goToSide();
                 super.getOldSkill("change side").startCooldown(null);
         }
@@ -1576,11 +1549,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd3.unset("blinkSocket");
         var cd4: tool.Cooldown = this.cd;
         cd4.unset("hitSocket");
-        var dir: Int = (-side >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = -side;
         var rightSide: Int = (side == 1 ? this.rightSide : this.leftSide);
         super.setPosCase(rightSide, this.cy, null, null);
         this.sprOffsetX = -this.dir * 96.0;
@@ -1841,10 +1810,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var atk: tool.skill.OldMobSkill = this.initFury(duration, delays);
         var fn: (Void -> Int) = function(): Int {
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
         return 1;
     };
         var fn2: (Void -> Void) = fn;
@@ -1861,10 +1827,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var atk: tool.skill.OldMobSkill = this.initFury(duration, delays);
         var fn: (Void -> Int) = function(): Int {
-        if (this.onDirChange != null && this.dir != -1) {
-            this.onDirChange(-1);
-        }
-        @:bypassAccessor this.dir = -1;
+        this.dir = -1;
         return -1;
     };
         var fn2: (Void -> Void) = fn;

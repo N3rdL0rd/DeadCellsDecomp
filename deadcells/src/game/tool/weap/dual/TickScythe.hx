@@ -335,7 +335,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             owner = owner3;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap: LevelMap = owner3.getLevelMap();
                 var eCx16: Int = e.cx;
                 var eCy16: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx16, eCy16);
@@ -358,17 +358,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             var n8: Int = ownerCenterCy;
             var n9: Int = eCx;
             var n: Int = eCenterCy;
-            var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
+            var levelMap2: LevelMap = owner3.getLevelMap();
             var levelMap3: LevelMap;
             var flag5: Bool;
             if (ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) {
                 if (levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                     if (flag12) {
-                        if (owner3._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = owner3._level.map;
-                        }
+                        levelMap3 = owner3.getLevelMap();
                         if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                             if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                                 var rtIndex = ownerCenterCy - 1;
@@ -387,11 +383,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 }
             } else {
                 if (flag12) {
-                    if (owner3._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = owner3._level.map;
-                    }
+                    levelMap3 = owner3.getLevelMap();
                     if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                         if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -412,7 +404,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             var flag6: Bool;
             if (!flag5) {
-                var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap4: LevelMap = owner3.getLevelMap();
                 var n10: Int = cast(n2, Int);
                 var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -426,16 +418,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             var flag13: Bool;
             if (flag6) {
-                var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap5: LevelMap = owner3.getLevelMap();
                 var levelMap6: LevelMap;
                 var flag14: Bool;
                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag12) {
-                        if (owner3._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = owner3._level.map;
-                        }
+                        levelMap6 = owner3.getLevelMap();
                         if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                             if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -458,7 +446,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 }
                 var flag8: Bool;
                 if (!flag14) {
-                    var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                    var levelMap7: LevelMap = owner3.getLevelMap();
                     var n12: Int = cast(n2, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -506,7 +494,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             var result: Bool = true;
             if (flag15) {
                 for (i in n7...n9 + 1) {
-                    var levelMap8: LevelMap = (owner._level == null ? null : owner._level.map);
+                    var levelMap8: LevelMap = owner.getLevelMap();
                     var levelMap9: LevelMap;
                     var list: Array<Int>;
                     var n27: Int;
@@ -515,11 +503,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     var flag10: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag12) {
-                            if (owner._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = owner._level.map;
-                            }
+                            levelMap9 = owner.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 collision = levelMap9.collisions[n25 + i * levelMap9.wid];
                                 if (collision & 8 != 0) {
@@ -543,7 +527,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     }
                     var flag16: Bool;
                     if (!flag10) {
-                        var levelMap10: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var levelMap10: LevelMap = owner.getLevelMap();
                         var n29: Int = cast(n2, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -570,7 +554,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 }
             } else {
                 for (i2 in n7...n9 + 1) {
-                    var levelMap11: LevelMap = (owner._level == null ? null : owner._level.map);
+                    var levelMap11: LevelMap = owner.getLevelMap();
                     var levelMap12: LevelMap;
                     var list2: Array<Int>;
                     var n32: Int;
@@ -579,11 +563,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     var flag17: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag12) {
-                            if (owner._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = owner._level.map;
-                            }
+                            levelMap12 = owner.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 collision2 = levelMap12.collisions[i2 + n25 * levelMap12.wid];
                                 if (collision2 & 8 != 0) {
@@ -607,7 +587,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     }
                     var flag18: Bool;
                     if (!flag17) {
-                        var levelMap13: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var levelMap13: LevelMap = owner.getLevelMap();
                         var n34: Int = cast(n2, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -802,7 +782,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 var owner7: en.Hero = sightSelf;
                 var flag5: Bool;
                 if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                    var levelMap: LevelMap = owner7.getLevelMap();
                     var e2Cx5: Int = e2.cx;
                     var e2Cy4: Int = e2.cy;
                     if (e2Cx5 >= 0 && e2Cx5 < levelMap.wid && e2Cy4 >= 0 && e2Cy4 < levelMap.hei) {
@@ -826,12 +806,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         var n6: Int = ownerCenterCy;
                         var n7: Int = eCx;
                         var n8: Int = eCenterCy;
-                        var levelMap2: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                        var levelMap2: LevelMap = owner7.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag6: Bool;
                         if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || (ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei ? levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
-                                levelMap3 = (owner7._level == null ? null : owner7._level.map);
+                                levelMap3 = owner7.getLevelMap();
                                 if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                                     if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -854,7 +834,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         }
                         var flag7: Bool;
                         if (!flag6) {
-                            var levelMap4: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                            var levelMap4: LevelMap = owner7.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int;
                             var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
@@ -871,12 +851,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         }
                         var flag8: Bool;
                         if (flag7) {
-                            var levelMap5: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                            var levelMap5: LevelMap = owner7.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag9: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
-                                    levelMap6 = (owner7._level == null ? null : owner7._level.map);
+                                    levelMap6 = owner7.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -899,7 +879,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             }
                             var flag10: Bool;
                             if (!flag9) {
-                                var levelMap7: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                var levelMap7: LevelMap = owner7.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int;
                                 var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
@@ -949,12 +929,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             var flag12: Bool = true;
                             if (flag11) {
                                 for (i in n5...n7 + 1) {
-                                    var levelMap8: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                    var levelMap8: LevelMap = owner7.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag13: Bool;
                                     if (!(n16 >= 0 && n16 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n16 >= 0 && n16 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n16 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n16 + i * levelMap8.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            levelMap9 = (owner7._level == null ? null : owner7._level.map);
+                                            levelMap9 = owner7.getLevelMap();
                                             if (n16 >= 0 && n16 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[n16 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n16, i + 1)) {
@@ -977,7 +957,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     }
                                     var flag14: Bool;
                                     if (!flag13) {
-                                        var levelMap10: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                        var levelMap10: LevelMap = owner7.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int;
                                         var cellIdx: Int = n16 + i * levelMap10.wid;
@@ -1005,12 +985,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 }
                             } else {
                                 for (i2 in n5...n7 + 1) {
-                                    var levelMap11: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                    var levelMap11: LevelMap = owner7.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag15: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n16 >= 0 && n16 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n16 >= 0 && n16 < levelMap11.hei ? levelMap11.collisions[i2 + n16 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n16 * levelMap11.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            levelMap12 = (owner7._level == null ? null : owner7._level.map);
+                                            levelMap12 = owner7.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n16 >= 0 && n16 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i2 + n16 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i2, n16 + 1)) {
@@ -1033,7 +1013,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     }
                                     var flag16: Bool;
                                     if (!flag15) {
-                                        var levelMap13: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                        var levelMap13: LevelMap = owner7.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int;
                                         var cellIdx: Int = i2 + n16 * levelMap13.wid;
@@ -1172,7 +1152,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                 dist = 5;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
                 var owner3: en.Hero = this.owner;
-                var flag: Bool = owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null && ((owner3._level == null ? null : owner3._level.map).hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag: Bool = owner3._level != null && owner3.getLevelMap() != null && (owner3.getLevelMap().hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = owner3.getLevelMap(); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag) {
                     var nextDist: Int = dist + 1;
                     for (x in 1...nextDist) {
@@ -1202,7 +1182,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                 dist = 4;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
                 var owner8: en.Hero = this.owner;
-                var flag2: Bool = owner8._level != null && (owner8._level == null ? null : owner8._level.map) != null && ((owner8._level == null ? null : owner8._level.map).hasColl(owner8.cx, owner8.cy + 1) && owner8.yr >= (owner8._level == null ? null : owner8._level.map).getGroundYr(owner8.cx, owner8.cy, owner8.xr, owner8.yr) && owner8.dy == 0.0 || !owner8.ignoreSlopes && Math.abs(owner8.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner8._level == null ? null : owner8._level.map); var slopeX: Int = owner8.cx; var slopeY: Int = owner8.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag2: Bool = owner8._level != null && owner8.getLevelMap() != null && (owner8.getLevelMap().hasColl(owner8.cx, owner8.cy + 1) && owner8.yr >= owner8.getLevelMap().getGroundYr(owner8.cx, owner8.cy, owner8.xr, owner8.yr) && owner8.dy == 0.0 || !owner8.ignoreSlopes && Math.abs(owner8.dy) < 0.1 && ({ var slopeMap: LevelMap = owner8.getLevelMap(); var slopeX: Int = owner8.cx; var slopeY: Int = owner8.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag2 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
                     var owner9: en.Hero = this.owner;
                     var owner10: en.Hero = this.owner;
@@ -1315,23 +1295,19 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
             var owner2: en.Hero = this.owner;
             var flag: Bool;
             if (owner2._level != null) {
-                var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                var levelMap: LevelMap = owner2.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                    var levelMap2: LevelMap = owner2.getLevelMap();
                     var cx2: Int = owner2.cx;
                     var belowOwnerCy: Int = owner2.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowOwnerCy)) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowOwnerCy)) && owner2.yr >= owner2.getLevelMap().getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                            if (owner2._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = owner2._level.map;
-                            }
+                            levelMap3 = owner2.getLevelMap();
                             cx = owner2.cx;
                             cy = owner2.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;

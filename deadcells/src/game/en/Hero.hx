@@ -449,7 +449,7 @@ class Hero extends Entity {
         this.initSFXArrays();
         this.initSpeechDeck();
         super.init();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
         var infosFlagsProps2: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var hasFlag: Bool;
@@ -475,11 +475,7 @@ class Hero extends Entity {
         var levelMap2: LevelMap;
         var hasFlag: Bool;
         if (this.life > 0 && !this.destroyed && this._level != null) {
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             var n2: Null<Int> = 3;
             var infosFlagsProps: Data.Level_flagsProps = levelMap2.infos.flagsProps;
             if (null != null) {
@@ -515,8 +511,8 @@ class Hero extends Entity {
             this.setAffectS(32, 99999.0);
         }
         this.oldTime = -1.0;
-        if (((this._level == null ? null : this._level.game.user)).userStats.bossRushData != null) {
-            (((this._level == null ? null : this._level.game.user)).userStats.bossRushData).giveMissingBlueprints(this, ((this._level == null ? null : this._level.game.user)).itemMeta);
+        if ((this.getUser()).userStats.bossRushData != null) {
+            ((this.getUser()).userStats.bossRushData).giveMissingBlueprints(this, (this.getUser()).itemMeta);
         }
         this.onSprAlphaChanged = this.onHeroAlphaChanged;
         if (this._level.game.hud != null) {
@@ -878,7 +874,7 @@ class Hero extends Entity {
 
     public function addInfection(n: Float, notify: Null<Bool> = true, forced: Null<Bool> = false): Void {
         if (cast(forced, Bool) || !(0.0 >= n) && !this._level.game.infection.isLessThanTenPrctMobsLeft) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (user.br_hasInfection()) {
                 var infectionMax3: Float = this._level.game.data.heroInfection + n;
                 var infectionMax: Float = this.getInfectionMax();
@@ -1024,7 +1020,7 @@ class Hero extends Entity {
             var flag: Bool;
             if (this.inventory.countItemKind("Pokebomb") > 0) {
                 var user: User;
-                user = this._level == null ? null : this._level.game.user;
+                user = this.getUser();
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
@@ -1223,9 +1219,9 @@ class Hero extends Entity {
     }
 
     public function getSkinInfo(): Data.Skin {
-        var user: User = this._level == null ? null : this._level.game.user;
+        var user: User = this.getUser();
         if (user != null) {
-            var user2: User = this._level == null ? null : this._level.game.user;
+            var user2: User = this.getUser();
             return (user2.getHeroSkinInfos());
         }
         if (pr.Game.ME != null && pr.Game.ME.user != null) {
@@ -1235,7 +1231,7 @@ class Hero extends Entity {
     }
 
     public function applySkin(skinId: String): Void {
-        var user: User = this._level == null ? null : this._level.game.user;
+        var user: User = this.getUser();
         var oldLib: SpriteLib;
         var skinId2: String = skinId;
         if (skinId == null) {
@@ -1272,12 +1268,7 @@ class Hero extends Entity {
     }
 
     public function getGlowColorsData(): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
-        var user: User;
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        var user: User = this.getUser();
         var skinInfo: Data.Skin = (user.getHeroSkinInfos());
         return tool.CdbTypeConverter.getGlowData(cast skinInfo);
     }
@@ -1354,7 +1345,7 @@ class Hero extends Entity {
     }
 
     public function hasSkin(model: String, itemId: String): Bool {
-        var user: User = this._level == null ? null : this._level.game.user;
+        var user: User = this.getUser();
         if (user == null || this.getSkinInfo() == null) {
             return false;
         }
@@ -1384,11 +1375,11 @@ class Hero extends Entity {
         gameData.money += v;
         this.hudSetMoney(this._level.game.data.money);
         if (!noStats) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var userStats: UserStats = user.userStats;
             userStats.goldEarned += v;
         }
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         user2.userStats.checkGreaterQuantityGold();
     }
 
@@ -1405,11 +1396,11 @@ class Hero extends Entity {
         gameData.money -= v;
         this.hudSetMoney(this._level.game.data.money);
         if (!noStats) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var userStats: UserStats = user.userStats;
             userStats.goldSpent += v;
         }
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         user2.userStats.checkGreaterQuantityGold();
     }
 
@@ -1475,12 +1466,12 @@ class Hero extends Entity {
         this.cells += v;
         this.hudSetCells(this.cells);
         if (!noStats) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var userStats: UserStats = user.userStats;
             userStats.cellsEarned += v;
             this._level.game.incrStatsEarnedCells(v);
         }
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         user2.userStats.checkGreaterQuantityCell();
 #if deadcells_windows
         pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.cellCollectEffect);
@@ -1494,11 +1485,11 @@ class Hero extends Entity {
         this.cells -= v;
         this.hudSetCells(this.cells);
         if (!noStats) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var userStats: UserStats = user.userStats;
             userStats.cellsSpent += v;
         }
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         user2.userStats.checkGreaterQuantityCell();
     }
 
@@ -1758,7 +1749,7 @@ class Hero extends Entity {
                         break;
                     }
                     mob = reset2.next();
-                    var user: User = (this._level == null ? null : this._level.game.user);
+                    var user: User = this.getUser();
                     if (mob._infos == null) {
                         mob._infos = Data.mob.byId.get(mob.type);
                     }
@@ -1845,17 +1836,17 @@ class Hero extends Entity {
     }
 
     public function pickBlueprint(k: String): Bool {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user.itemMeta.hasRevealedItemOrInCollector(k) || this.hasBlueprint(k)) {
             return false;
         }
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
         if (i.hasTag("InstantBlueprint")) {
-            var user2: User = (this._level == null ? null : this._level.game.user);
+            var user2: User = this.getUser();
             user2.itemMeta.revealItem(k, true);
         } else {
             if (i.hasTag("UnlockOnPick")) {
-                var user3: User = (this._level == null ? null : this._level.game.user);
+                var user3: User = this.getUser();
                 user3.itemMeta.unlockItem(k);
             } else {
                 this.blueprints.push(k);
@@ -1874,12 +1865,7 @@ class Hero extends Entity {
         var user4: User;
         var userStats2: UserStats;
         for (k in this.blueprints) {
-            var user2: User;
-            if (this._level == null) {
-                user2 = null;
-            } else {
-                user2 = this._level.game.user;
-            }
+            var user2: User = this.getUser();
             var revealItem: Bool;
             revealItem = user2.itemMeta.revealItem(k, true);
             if (revealItem) {
@@ -1889,29 +1875,17 @@ class Hero extends Entity {
                     itemData2 = (ii.getItemData());
                     if (itemData2.group != Data.Item_group.DeployedTrap && itemData2.group != Data.Item_group.Grenade && itemData2.group != Data.Item_group.SideKick && itemData2.group != Data.Item_group.Power) {
                         if (ii.getItemData().group == Data.Item_group.Perk) {
-                            if (this._level == null) {
-                                user = null;
-                            } else {
-                                user = this._level.game.user;
-                            }
+                            user = this.getUser();
                             userStats4 = user.userStats;
                             userStats4.perksBlueprintBring++;
                         }
                     } else {
-                        if (this._level == null) {
-                            user3 = null;
-                        } else {
-                            user3 = this._level.game.user;
-                        }
+                        user3 = this.getUser();
                         userStats3 = user3.userStats;
                         userStats3.activeBlueprintBring++;
                     }
                 } else {
-                    if (this._level == null) {
-                        user4 = null;
-                    } else {
-                        user4 = this._level.game.user;
-                    }
+                    user4 = this.getUser();
                     userStats2 = user4.userStats;
                     userStats2.weaponBlueprintBring++;
                 }
@@ -1920,13 +1894,13 @@ class Hero extends Entity {
     }
 
     public function removeRevealedBlueprints(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user != null) {
-            var user2: User = (this._level == null ? null : this._level.game.user);
+            var user2: User = this.getUser();
             if (user2.itemMeta != null) {
                 var bps: Array<String> = cast this.blueprints.copy();
                 for (k in bps) {
-                    var user3: User = (this._level == null ? null : this._level.game.user);
+                    var user3: User = this.getUser();
                     if (user3.itemMeta.hasRevealedItem(k)) {
                         this.blueprints.remove(k);
                     }
@@ -1997,9 +1971,9 @@ class Hero extends Entity {
                         }
                     case "STSAltarKey", "STSEliteKey", "STSMerchantKey":
                         if (this.inventory.countItemKind("STSMerchantKey") > 0 && this.inventory.countItemKind("STSEliteKey") > 0 && this.inventory.countItemKind("STSAltarKey") > 0) {
-                            var user: User = (this._level == null ? null : this._level.game.user);
+                            var user: User = this.getUser();
                             if (!user.itemMeta.hasRevealedItem("SlayTheSpire") && !this.hasBlueprint("SlayTheSpire")) {
-                                var user2: User = (this._level == null ? null : this._level.game.user);
+                                var user2: User = this.getUser();
                                 user2.itemMeta.unlockItem("SlayTheSpire");
                                 var gameLog: LogManager = this._level.game.log;
                                 gameLog.blueprint("SlayTheSpire", "Enigma", true, false);
@@ -2677,12 +2651,7 @@ class Hero extends Entity {
                 if (this._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap: LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: LevelMap = this.getLevelMap();
                     roomAt = levelMap.getRoomAt(this.cx, this.cy);
                 }
                 enumParam = "Entrance";
@@ -2874,11 +2843,11 @@ class Hero extends Entity {
                 switch (var6) {
                     case "STSAltarKey", "STSEliteKey", "STSMerchantKey":
                         if (this.inventory.countItemKind("STSMerchantKey") > 0 && this.inventory.countItemKind("STSEliteKey") > 0 && this.inventory.countItemKind("STSAltarKey") > 0) {
-                            var user: User = (this._level == null ? null : this._level.game.user);
+                            var user: User = this.getUser();
                             var hasRevealedItem: Bool;
                             hasRevealedItem = user.itemMeta.hasRevealedItem("SlayTheSpire");
                             if (!hasRevealedItem && !this.hasBlueprint("SlayTheSpire")) {
-                                var user2: User = (this._level == null ? null : this._level.game.user);
+                                var user2: User = this.getUser();
                                 user2.itemMeta.unlockItem("SlayTheSpire");
                                 this._level.game.log.blueprint("SlayTheSpire", "Enigma", true, false);
                                 this._level.viewport.shakeS(0.4, 0.4, 0.4);
@@ -2924,7 +2893,7 @@ class Hero extends Entity {
         var value4: String;
         var unlockItem: Bool;
         if (i.hasAffix("BlueprintOnPick")) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(var140):
@@ -3997,7 +3966,7 @@ class Hero extends Entity {
                                     }
                                     var ig: ItemGen = new ItemGen(this._level.map.seed, pr.Game.ME.isScoring());
                                     if (!this.inventory.hasTalisman()) {
-                                        var lootgen: level.LootGen = new level.LootGen((this._level == null ? null : this._level.game.user), [this._level.map], this._level.map.seed, new tool.TierDistribution(), this, false, true);
+                                        var lootgen: level.LootGen = new level.LootGen(this.getUser(), [this._level.map], this._level.map.seed, new tool.TierDistribution(), this, false, true);
                                         var i2 = tool.InventItem.fromItem("Talisman1", null);
                                         lootgen.finalizeItem(i2, 0, (null : Room), (null : Array<String>));
                                         this.inventory.add(i2);
@@ -4043,12 +4012,7 @@ class Hero extends Entity {
                         case "CellBonus":
                             new pow.CellBonus(this, i);
                         case "DeathCells":
-                            var user2: User;
-                            if (this._level == null) {
-                                user2 = null;
-                            } else {
-                                user2 = this._level.game.user;
-                            }
+                            var user2: User = this.getUser();
                             var v = user2.pickDeathCells();
                             if (v == 1) {
                                 value4 = Lang.t._("::n:: Cellule retrouvée",{ n: v });
@@ -4059,12 +4023,7 @@ class Hero extends Entity {
                             this.addCells(v, true);
                             Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_precious, null);
                         case "DeathMoney":
-                            var user3: User;
-                            if (this._level == null) {
-                                user3 = null;
-                            } else {
-                                user3 = this._level.game.user;
-                            }
+                            var user3: User = this.getUser();
                             var v = user3.pickDeathMoney();
                             super.popText(Lang.t._("::n:: {iconCoin@img} retrouvé",{ n: v }), 16760576);
                             this.addMoney(v, true);
@@ -4348,12 +4307,7 @@ class Hero extends Entity {
                 this._level.fx.pickUpMoney((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
                 Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_precious, null);
             case Meta(_):
-                var user4: User;
-                if (this._level == null) {
-                    user4 = null;
-                } else {
-                    user4 = this._level.game.user;
-                }
+                var user4: User = this.getUser();
                 var iKind35: tool.InventItemKind = i.kind;
                 switch (iKind35) {
                     case Weapon(id):
@@ -4703,65 +4657,30 @@ class Hero extends Entity {
                             kindId = id;
                     }
                     if (Cdb.itemHasTag(Data.item.byId.get(kindId), Cdb.BOSS_RUNE)) {
-                        var user5: User;
-                        if (this._level == null) {
-                            user5 = null;
-                        } else {
-                            user5 = this._level.game.user;
-                        }
+                        var user5: User = this.getUser();
                         if (user5.br_numGot() >= 1) {
                             Achievements.setAchievement(EAchievement.EXPLO_GETBOSSRUNE_FIRST);
                         }
-                        var user6: User;
-                        if (this._level == null) {
-                            user6 = null;
-                        } else {
-                            user6 = this._level.game.user;
-                        }
+                        var user6: User = this.getUser();
                         if (user6.br_numGot() >= 2) {
                             Achievements.setAchievement(EAchievement.EXPLO_GETBOSSRUNE_SECOND);
                         }
-                        var user7: User;
-                        if (this._level == null) {
-                            user7 = null;
-                        } else {
-                            user7 = this._level.game.user;
-                        }
+                        var user7: User = this.getUser();
                         if (user7.br_numGot() >= 3) {
                             Achievements.setAchievement(EAchievement.EXPLO_GETBOSSRUNE_THIRD);
                         }
-                        var user8: User;
-                        if (this._level == null) {
-                            user8 = null;
-                        } else {
-                            user8 = this._level.game.user;
-                        }
+                        var user8: User = this.getUser();
                         if (user8.br_numGot() >= 4) {
                             Achievements.setAchievement(EAchievement.EXPLO_GETBOSSRUNE_FOURTH);
                         }
-                        var user9: User;
-                        if (this._level == null) {
-                            user9 = null;
-                        } else {
-                            user9 = this._level.game.user;
-                        }
+                        var user9: User = this.getUser();
                         if (user9.br_numGot() >= 5) {
                             Achievements.setAchievement(EAchievement.EXPLO_GETBOSSRUNE_FIFTH);
                         }
-                        var user10: User;
-                        if (this._level == null) {
-                            user10 = null;
-                        } else {
-                            user10 = this._level.game.user;
-                        }
+                        var user10: User = this.getUser();
                         var br_numGot: Int = user10.br_numGot();
                         if (br_numGot == 1) {
-                            var user11: User;
-                            if (this._level == null) {
-                                user11 = null;
-                            } else {
-                                user11 = this._level.game.user;
-                            }
+                            var user11: User = this.getUser();
                             user11.story.counters.set("1BCPopUp", 1);
                         }
                     }
@@ -4968,12 +4887,7 @@ class Hero extends Entity {
         var n3: Null<Int> = null;
         var n4: Null<Int> = 0;
         var n5: Null<Int> = null;
-        var levelMap: level.LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: level.LevelMap = this.getLevelMap();
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var hasFlag: Bool;
         if (n != null) {
@@ -5300,7 +5214,7 @@ class Hero extends Entity {
         cd2.setF("curseEndSound", 15.0 * this.cd.baseFps, false);
         super.removeAllAffects(32);
         Achievements.setAchievement(EAchievement.FEAT_SURVIVE_CURSE);
-        var userStats: UserStats = (this._level == null ? null : this._level.game.user).userStats;
+        var userStats: UserStats = this.getUser().userStats;
         userStats.set_curseSurvived(userStats.curseSurvived + 1);
         if (this._level.game.isScoring()) {
             this._level.game.addScore(this, Std.int(cast 25) * this._level.game.scoring.curseMult);
@@ -5662,11 +5576,7 @@ class Hero extends Entity {
                         var tr0_rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            levelMap = this.getLevelMap();
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -5685,19 +5595,11 @@ class Hero extends Entity {
                                 var tr0_var29: Int = centerCy;
                                 var tr0_var30: Int = eCx;
                                 var tr0_var31: Int = eCenterCy;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap2 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var37: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap3 = tr0_rtOwner0.getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -5720,11 +5622,7 @@ class Hero extends Entity {
                                 }
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap4 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -5739,19 +5637,11 @@ class Hero extends Entity {
                                 }
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap5 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var44: Bool;
                                     if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap6 = tr0_rtOwner0.getLevelMap();
                                             if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -5774,11 +5664,7 @@ class Hero extends Entity {
                                     }
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap7 = null;
-                                        } else {
-                                            levelMap7 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap7 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -5827,19 +5713,11 @@ class Hero extends Entity {
                                     var hasLevels2: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr0_rtOwner0.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -5862,11 +5740,7 @@ class Hero extends Entity {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -5892,19 +5766,11 @@ class Hero extends Entity {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr0_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -5927,11 +5793,7 @@ class Hero extends Entity {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -6420,22 +6282,12 @@ class Hero extends Entity {
                     itemToLeg = newItem;
                 }
                 var ig: ItemGen = new ItemGen(this._level.map.seed, pr.Game.ME.isScoring());
-                var user: User;
-                if (this._level == null) {
-                    user = null;
-                } else {
-                    user = this._level.game.user;
-                }
+                var user: User = this.getUser();
                 ig.generateStats(itemToLeg, user, true, true, (null:Array<String>));
                 ig.finalizeLegendary(itemToLeg);
                 if (itemToLeg.hasTag("DualWeaponBase") && itemToLeg.get_pairedItem() != null) {
                     var offhand: tool.InventItem = itemToLeg.get_pairedItem();
-                    var user2: User;
-                    if (this._level == null) {
-                        user2 = null;
-                    } else {
-                        user2 = this._level.game.user;
-                    }
+                    var user2: User = this.getUser();
                     ig.generateStats(offhand, user2, true, true, (null:Array<String>));
                     ig.finalizeLegendary(offhand);
                 }
@@ -6645,31 +6497,16 @@ class Hero extends Entity {
         var flag: Bool;
         if (dir == -1) {
             if (this._level != null) {
-                var levelMap: level.LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: level.LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: level.LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: level.LevelMap;
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            var levelMap3: level.LevelMap = this.getLevelMap();
                             var cx3: Int = this.cx;
                             var cy2: Int = this.cy;
                             flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
@@ -6713,31 +6550,16 @@ class Hero extends Entity {
         var flag3: Bool;
         if (dir2 == 1) {
             if (this._level != null) {
-                var levelMap4: level.LevelMap;
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                var levelMap4: level.LevelMap = this.getLevelMap();
                 if (levelMap4 != null) {
-                    var levelMap5: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = this._level.map;
-                    }
+                    var levelMap5: level.LevelMap = this.getLevelMap();
                     var cx4: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
-                    if ((cx4 >= 0 && cx4 < levelMap5.wid && belowCy >= 0 && belowCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowCy * levelMap5.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((cx4 >= 0 && cx4 < levelMap5.wid && belowCy >= 0 && belowCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowCy * levelMap5.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag3 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap6: level.LevelMap;
-                            if (this._level == null) {
-                                levelMap6 = null;
-                            } else {
-                                levelMap6 = this._level.map;
-                            }
+                            var levelMap6: level.LevelMap = this.getLevelMap();
                             var cx5: Int = this.cx;
                             var cy3: Int = this.cy;
                             flag3 = cx5 >= 0 && cx5 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei && levelMap6.collisions[cx5 + cy3 * levelMap6.wid] & 512 != 0;
@@ -6822,7 +6644,7 @@ class Hero extends Entity {
         var any: Bool = false;
         for (e in this._level.getEntities(en.inter.BreakableGround)) {
             if (e.cy == y + 1 && x >= e.cx && e.cx + e.cwid >= x) {
-                var user: User = (this._level == null ? null : this._level.game.user);
+                var user: User = this.getUser();
                 if (user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
                     any = true;
                     e.kill();
@@ -6978,12 +6800,7 @@ class Hero extends Entity {
         var rx: Int = this.cx;
         if (!this.cd.has("shouldFatalFallTpHigher")) {
             while (true) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                  var bit_var76: Int = 12;
                 var idx: Int = lx - 1 + this.cy * levelMap.wid;
                 var flag: Bool;
@@ -6999,12 +6816,7 @@ class Hero extends Entity {
                 lx--;
             }
             while (true) {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 var bit_var101: Int = 12;
                 var idx: Int = rx + 1 + this.cy * levelMap2.wid;
                 var flag2: Bool;
@@ -7032,32 +6844,17 @@ class Hero extends Entity {
         for (x in lx - 1...(rx + 2)) {
             var y: Int = this.cy;
             while (y > 0) {
-                var levelMap3: LevelMap;
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                var levelMap3: LevelMap = this.getLevelMap();
                 var flag3: Bool;
                 if (levelMap3.hasColl(x, y)) {
-                    var levelMap4: LevelMap;
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    var levelMap4: LevelMap = this.getLevelMap();
                     flag3 = !(levelMap4.hasColl(x, y - 1));
                 } else {
                     flag3 = false;
                 }
                 var flag4: Bool;
                 if (flag3) {
-                    var levelMap5: LevelMap;
-                    if (this._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = this._level.map;
-                    }
+                    var levelMap5: LevelMap = this.getLevelMap();
                     var bit_var175: Int = 23;
                     var cellIdx: Int = x + y * levelMap5.wid;
                     var flag5: Bool;
@@ -7133,22 +6930,12 @@ class Hero extends Entity {
             return result;
         });
         dh.score(function(element3) {
-            var levelMap6: LevelMap;
-            if (this._level == null) {
-                levelMap6 = null;
-            } else {
-                levelMap6 = this._level.map;
-            }
+            var levelMap6: LevelMap = this.getLevelMap();
             var leftElementCx: Int = element3.cx - 1;
             var belowElementCy: Int = element3.cy + 1;
             var noColl: Bool;
             if (levelMap6.hasColl(leftElementCx, belowElementCy)) {
-                var levelMap7: LevelMap;
-                if (this._level == null) {
-                    levelMap7 = null;
-                } else {
-                    levelMap7 = this._level.map;
-                }
+                var levelMap7: LevelMap = this.getLevelMap();
                 var rightElementCx: Int = element3.cx + 1;
                 var belowElementCy: Int = element3.cy + 1;
                 noColl = !(levelMap7.hasColl(rightElementCx, belowElementCy));
@@ -7161,12 +6948,7 @@ class Hero extends Entity {
             dh.score(function(element4) return element4.cy < this.cy - 6 ? 20.0 : 0.0);
         }
         dh.score(function(element5) {
-            var levelMap8: LevelMap;
-            if (this._level == null) {
-                levelMap8 = null;
-            } else {
-                levelMap8 = this._level.map;
-            }
+            var levelMap8: LevelMap = this.getLevelMap();
             var platformGrid: Platform = levelMap8.platformGrid[element5.cx + element5.cy * levelMap8.wid];
             return platformGrid != null && platformGrid.wid > 2 ? 2.0 : 0.0;
         });
@@ -7179,7 +6961,7 @@ class Hero extends Entity {
         super.removeAllAffects(22);
         if (this._level.map.infos.id != Data.LevelKind.T_Queen) {
             var d: Float = cast 30;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, d, levelMap.mobDmgTier);
             a.dmgType = DamageType.Fall;
             a.addTag(3);
@@ -7197,17 +6979,12 @@ class Hero extends Entity {
 
     public function respawnOnLastStable(hasClimbAnim: Bool, immunityS: Float): Void {
         var owner = this;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var lastStablePtCx: Int = this.lastStablePt.cx;
         var lastStablePtCy: Int = this.lastStablePt.cy;
         var flag: Bool;
         if (!(levelMap.hasColl(lastStablePtCx, lastStablePtCy))) {
-            var y: LevelMap;
-            if (this._level == null) {
-                y = null;
-            } else {
-                y = this._level.map;
-            }
+            var y: LevelMap = this.getLevelMap();
             var lastStablePtCx2: Int = this.lastStablePt.cx;
             var belowLastStablePtCy: Int = this.lastStablePt.cy + 1;
             flag = !(y.hasColl(lastStablePtCx2, belowLastStablePtCy));
@@ -7221,9 +6998,9 @@ class Hero extends Entity {
                 if (!dh.all[i].out) {
                     var all: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i];
                     var item2: h2d.col.IPoint = all.item;
-                    var hasColl = (owner._level == null ? null : owner._level.map).hasColl(item2.x, item2.y);
+                    var hasColl = owner.getLevelMap().hasColl(item2.x, item2.y);
                     var hasColl2: Bool = !hasColl
-                        && (owner._level == null ? null : owner._level.map).hasColl(item2.x, item2.y + 1);
+                        && owner.getLevelMap().hasColl(item2.x, item2.y + 1);
                     flag2 = !hasColl2;
                 } else {
                     flag2 = false;
@@ -7272,21 +7049,17 @@ class Hero extends Entity {
                     var cy = owner.lastStablePt.cy;
                     var x = item7.x;
                     var y = item7.y;
-                    var levelMap2: LevelMap = (owner._level == null ? null : owner._level.map);
+                    var levelMap2: LevelMap = owner.getLevelMap();
                     var flag4: Bool;
                     if (levelMap2 == null) {
                         flag4 = true;
                     } else {
-                        var levelMap3: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var levelMap3: LevelMap = owner.getLevelMap();
                         var levelMap4: LevelMap;
                         var flag3: Bool;
                         if (!(cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && (!levelMap3.hasColl(cx, cy) || levelMap3.collisions[cx + cy * levelMap3.wid] & 4 != 0))) {
                             if (allowSlope) {
-                                if (owner._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = owner._level.map;
-                                }
+                                levelMap4 = owner.getLevelMap();
                                 if (cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei) {
                                     if (levelMap4.collisions[cx + cy * levelMap4.wid] & 8 != 0) {
                                         if (levelMap4.hasColl(cx, cy + 1)) {
@@ -7307,7 +7080,7 @@ class Hero extends Entity {
                         } else flag3 = true;
                         if (!flag3) {
                             if (spot != null) {
-                                var levelMap5: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var levelMap5: LevelMap = owner.getLevelMap();
                                 var spot2: Int = cast(spot, Int);
                                 var cellIdx: Int = cx + cy * levelMap5.wid;
                                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -7325,21 +7098,17 @@ class Hero extends Entity {
                     }
                     var flag6: Bool;
                     if (flag4) {
-                        var levelMap6: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var levelMap6: LevelMap = owner.getLevelMap();
                         var flag7: Bool;
                         if (levelMap6 == null) {
                             flag7 = true;
                         } else {
-                            var levelMap7: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap7: LevelMap = owner.getLevelMap();
                             var levelMap8: LevelMap;
                             var hasColl2: Bool;
                             if (!(x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei && (!levelMap7.hasColl(x, y) || levelMap7.collisions[x + y * levelMap7.wid] & 4 != 0))) {
                                 if (allowSlope) {
-                                    if (owner._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = owner._level.map;
-                                    }
+                                    levelMap8 = owner.getLevelMap();
                                     if (x >= 0 && x < levelMap8.wid && y >= 0 && y < levelMap8.hei) {
                                         if (levelMap8.collisions[x + y * levelMap8.wid] & 8 != 0) {
                                             if (levelMap8.hasColl(x, y + 1)) {
@@ -7360,7 +7129,7 @@ class Hero extends Entity {
                             } else hasColl2 = true;
                             if (!hasColl2) {
                                 if (spot != null) {
-                                    var levelMap9: LevelMap = (owner._level == null ? null : owner._level.map);
+                                    var levelMap9: LevelMap = owner.getLevelMap();
                                     var spot3: Int = cast(spot, Int);
                                     var cellIdx: Int = x + y * levelMap9.wid;
                                     if (cellIdx >= levelMap9.fastSpots.length) {
@@ -7416,21 +7185,17 @@ class Hero extends Entity {
                         var flag11: Bool = true;
                         if (steep) {
                             for (i4 in cx...(x + 1)) {
-                                var levelMap10: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap10: LevelMap = caster.getLevelMap();
                                 var flag12: Bool;
                                 if (levelMap10 == null) {
                                     flag12 = true;
                                 } else {
-                                    var levelMap11: LevelMap = (caster._level == null ? null : caster._level.map);
+                                    var levelMap11: LevelMap = caster.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag13: Bool;
                                     if (!(cy5 >= 0 && cy5 < levelMap11.wid && i4 >= 0 && i4 < levelMap11.hei && (!levelMap11.hasColl(cy5, i4) || levelMap11.collisions[cy5 + i4 * levelMap11.wid] & 4 != 0))) {
                                         if (allowSlope) {
-                                            if (caster._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = caster._level.map;
-                                            }
+                                            levelMap12 = caster.getLevelMap();
                                             if (cy5 >= 0 && cy5 < levelMap12.wid && i4 >= 0 && i4 < levelMap12.hei) {
                                                 if (levelMap12.collisions[cy5 + i4 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(cy5, i4 + 1)) {
@@ -7451,7 +7216,7 @@ class Hero extends Entity {
                                     } else flag13 = true;
                                     if (!flag13) {
                                         if (spot != null) {
-                                            var levelMap13: LevelMap = (caster._level == null ? null : caster._level.map);
+                                            var levelMap13: LevelMap = caster.getLevelMap();
                                             var spot4: Int = cast(spot, Int);
                                             var cellIdx: Int = cy5 + i4 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {
@@ -7481,21 +7246,17 @@ class Hero extends Entity {
                             }
                         } else {
                             for (i5 in cx...(x + 1)) {
-                                var levelMap14: LevelMap = (caster._level == null ? null : caster._level.map);
+                                var levelMap14: LevelMap = caster.getLevelMap();
                                 var flag15: Bool;
                                 if (levelMap14 == null) {
                                     flag15 = true;
                                 } else {
-                                    var levelMap15: LevelMap = (caster._level == null ? null : caster._level.map);
+                                    var levelMap15: LevelMap = caster.getLevelMap();
                                     var levelMap16: LevelMap;
                                     var flag16: Bool;
                                     if (!(i5 >= 0 && i5 < levelMap15.wid && cy5 >= 0 && cy5 < levelMap15.hei && (!levelMap15.hasColl(i5, cy5) || levelMap15.collisions[i5 + cy5 * levelMap15.wid] & 4 != 0))) {
                                         if (allowSlope) {
-                                            if (caster._level == null) {
-                                                levelMap16 = null;
-                                            } else {
-                                                levelMap16 = caster._level.map;
-                                            }
+                                            levelMap16 = caster.getLevelMap();
                                             if (i5 >= 0 && i5 < levelMap16.wid && cy5 >= 0 && cy5 < levelMap16.hei) {
                                                 if (levelMap16.collisions[i5 + cy5 * levelMap16.wid] & 8 != 0) {
                                                     if (levelMap16.hasColl(i5, cy5 + 1)) {
@@ -7516,7 +7277,7 @@ class Hero extends Entity {
                                     } else flag16 = true;
                                     if (!flag16) {
                                         if (spot != null) {
-                                            var levelMap17: LevelMap = (caster._level == null ? null : caster._level.map);
+                                            var levelMap17: LevelMap = caster.getLevelMap();
                                             var spot5: Int = cast(spot, Int);
                                             var cellIdx: Int = i5 + cy5 * levelMap17.wid;
                                             if (cellIdx >= levelMap17.fastSpots.length) {
@@ -7588,43 +7349,21 @@ class Hero extends Entity {
         this._level.viewport.track(this, null);
         if (hasClimbAnim) {
             this.lockControlsS(1.0);
-            var levelMap18: LevelMap;
-            if (this._level == null) {
-                levelMap18 = null;
-            } else {
-                levelMap18 = this._level.map;
-            }
+            var levelMap18: LevelMap = this.getLevelMap();
             var leftCx: Int = this.cx - 1;
             var belowCy: Int = this.cy + 1;
             if (!(levelMap18.hasColl(leftCx, belowCy))) {
-                if (this.onDirChange != null && this.dir != 1) {
-                    this.onDirChange(1);
-                }
-                @:bypassAccessor this.dir = 1;
+                this.dir = 1;
             }
-            var levelMap19: LevelMap;
-            if (this._level == null) {
-                levelMap19 = null;
-            } else {
-                levelMap19 = this._level.map;
-            }
+            var levelMap19: LevelMap = this.getLevelMap();
             var rightCx: Int = this.cx + 1;
             var belowCy2: Int = this.cy + 1;
             if (!(levelMap19.hasColl(rightCx, belowCy2))) {
-                if (this.onDirChange != null && this.dir != -1) {
-                    this.onDirChange(-1);
-                }
-                @:bypassAccessor this.dir = -1;
+                this.dir = -1;
             }
-            var play2: AnimManager = this.spr.get_anim().play("endClimb", null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = 0.3;
-            }
+            this.spr.get_anim().play("endClimb", null, null).setSpeed(0.3);
         } else {
-            var play3: AnimManager = this.spr.get_anim().play("rise", null, null);
-            if (!play3.destroyed && play3.stack.length > 0) {
-                play3.stack[play3.stack.length - 1].speed = 0.75;
-            }
+            this.spr.get_anim().play("rise", null, null).setSpeed(0.75);
             this.lockControlsS(0.5);
         }
     }
@@ -7634,29 +7373,14 @@ class Hero extends Entity {
             if (e.parent != null && e.life > 0 && !e.destroyed) {
                 var flag: Bool;
                 if (e._level != null) {
-                    var levelMap: LevelMap;
-                    if (e._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = e._level.map;
-                    }
+                    var levelMap: LevelMap = e.getLevelMap();
                     if (levelMap != null) {
-                        var levelMap2: LevelMap;
-                        if (e._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = e._level.map;
-                        }
-                        if (levelMap2.hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                        var levelMap2: LevelMap = e.getLevelMap();
+                        if (levelMap2.hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                var levelMap3: LevelMap;
-                                if (e._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = e._level.map;
-                                }
+                                var levelMap3: LevelMap = e.getLevelMap();
                                 flag = e.cx >= 0 && e.cx < levelMap3.wid && e.cy >= 0 && e.cy < levelMap3.hei && levelMap3.collisions[e.cx + e.cy * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
@@ -8092,7 +7816,7 @@ class Hero extends Entity {
                         }
                         var flag8: Bool;
                         if (flag7) {
-                            flag8 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                            flag8 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         } else {
                             flag8 = false;
                         }
@@ -8224,7 +7948,7 @@ class Hero extends Entity {
                         var cd8: tool.Cooldown = this.cd;
                         cd8.setF("longPressed", 99999.0 * this.cd.baseFps, false);
                         var bpItem: tool.InventItem = this.dropAndUpdateItem(this.inventory.getBackpackWeapon());
-                        var user: User = (this._level == null ? null : this._level.game.user);
+                        var user: User = this.getUser();
                         if (user.tutorial.complete("dropBackpack") && this.tutoTip != null) {
                             this.tutoTip.hide();
                         }
@@ -8274,11 +7998,7 @@ class Hero extends Entity {
         if (!flag && !super.isUnconscious()) {
             var levelMap: LevelMap;
             if (!isMenu) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
             } else {
                 return false;
             }
@@ -8352,11 +8072,7 @@ class Hero extends Entity {
                 }
             }
         }
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        user = this.getUser();
         user.consecutiveCompletedRuns = 0;
         this.clearFocus();
         var cd2: tool.Cooldown = this.cd;
@@ -8538,31 +8254,16 @@ class Hero extends Entity {
         if (this.affects[1].length <= 0) {
             var flag2: Bool;
             if (this._level != null) {
-                var levelMap: level.LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: level.LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: level.LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: level.LevelMap;
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            var levelMap3: level.LevelMap = this.getLevelMap();
                             var cx3: Int = this.cx;
                             var cy2: Int = this.cy;
                             flag2 = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
@@ -8584,31 +8285,16 @@ class Hero extends Entity {
             var flag3: Bool;
             if (this.smallHitbox) {
                 if (this._level != null) {
-                    var levelMap4: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    var levelMap4: level.LevelMap = this.getLevelMap();
                     if (levelMap4 != null) {
-                        var levelMap5: level.LevelMap;
-                        if (this._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = this._level.map;
-                        }
+                        var levelMap5: level.LevelMap = this.getLevelMap();
                         var cx4: Int = this.cx;
                         var belowCy: Int = this.cy + 1;
-                        if ((cx4 >= 0 && cx4 < levelMap5.wid && belowCy >= 0 && belowCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowCy * levelMap5.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        if ((cx4 >= 0 && cx4 < levelMap5.wid && belowCy >= 0 && belowCy < levelMap5.hei ? levelMap5.collisions[cx4 + belowCy * levelMap5.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             flag3 = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var levelMap6: level.LevelMap;
-                                if (this._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = this._level.map;
-                                }
+                                var levelMap6: level.LevelMap = this.getLevelMap();
                                 var cx5: Int = this.cx;
                                 var cy3: Int = this.cy;
                                 flag3 = cx5 >= 0 && cx5 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei && levelMap6.collisions[cx5 + cy3 * levelMap6.wid] & 512 != 0;
@@ -8689,20 +8375,10 @@ class Hero extends Entity {
     flagVisual = null;
     var noFlag: Bool;
     if (!r.revealed && !pr.Game.ME.isScoring()) {
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         var infosGroup: Int = levelMap.infos.group.toInt();
         if (infosGroup != 1) {
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             var infosFlagsProps: Data.Level_flagsProps = levelMap2.infos.flagsProps;
             var hasFlag: Bool = flagGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(flagGen, Int) != 0 : flagLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(flagLoot, Int) != 0 : flagGameplay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(flagGameplay, Int) != 0 : flagMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(flagMeta, Int) != 0 : flagVisual == null
                 || infosFlagsProps.visualFlags.toInt() & 1 << cast(flagVisual, Int) != 0;
@@ -8714,19 +8390,9 @@ class Hero extends Entity {
         noFlag = false;
     }
     if (noFlag) {
-        var levelMap3: LevelMap;
-        if (this._level == null) {
-            levelMap3 = null;
-        } else {
-            levelMap3 = this._level.map;
-        }
+        var levelMap3: LevelMap = this.getLevelMap();
         if (levelMap3.infos.id != Data.LevelKind.Challenge) {
-            var user: User;
-            if (this._level == null) {
-                user = null;
-            } else {
-                user = this._level.game.user;
-            }
+            var user: User = this.getUser();
             if (user.itemMeta.hasPermanentItem("ExploKey") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked("ExploKey"))) {
                 r.revealed = true;
                 if (this.isExplorersInstinctActive()) {
@@ -8741,25 +8407,25 @@ class Hero extends Entity {
         if (merchant != null) {
             switch (merchant.type) {
                 case Mini, Actives:
-                    if ((this._level == null ? null : this._level.map).infos.props.defaultShopMusic != null) {
-                        return tool.MusicManager.get((this._level == null ? null : this._level.map).infos.props.defaultShopMusic, null);
+                    if (this.getLevelMap().infos.props.defaultShopMusic != null) {
+                        return tool.MusicManager.get(this.getLevelMap().infos.props.defaultShopMusic, null);
                     }
                     return tool.MusicManager.get("shop_loop1", null);
                 case Heals:
-                    if ((this._level == null ? null : this._level.map).infos.props.healShopMusic != null) {
-                        return tool.MusicManager.get((this._level == null ? null : this._level.map).infos.props.healShopMusic, null);
+                    if (this.getLevelMap().infos.props.healShopMusic != null) {
+                        return tool.MusicManager.get(this.getLevelMap().infos.props.healShopMusic, null);
                     }
                     return tool.MusicManager.get("shop_loop_food", null);
                 case Weapons:
-                    if ((this._level == null ? null : this._level.map).infos.props.weaponShopMusic != null) {
-                        return tool.MusicManager.get((this._level == null ? null : this._level.map).infos.props.weaponShopMusic, null);
+                    if (this.getLevelMap().infos.props.weaponShopMusic != null) {
+                        return tool.MusicManager.get(this.getLevelMap().infos.props.weaponShopMusic, null);
                     }
                     return tool.MusicManager.get("shop_loop_forge", null);
                 default:
             }
         }
-        if ((this._level == null ? null : this._level.map).infos.props.defaultShopMusic != null) {
-            return tool.MusicManager.get((this._level == null ? null : this._level.map).infos.props.defaultShopMusic, null);
+        if (this.getLevelMap().infos.props.defaultShopMusic != null) {
+            return tool.MusicManager.get(this.getLevelMap().infos.props.defaultShopMusic, null);
         }
         return tool.MusicManager.get("shop_loop1", null);
     }
@@ -8770,7 +8436,7 @@ class Hero extends Entity {
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 240.0, null, null);
             this._level.game.log.text(Lang.t._("Instinct de l'explorateur"), null, null, null);
         }
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         for (r in levelMap.rooms) {
             r.revealed = true;
         }
@@ -8853,7 +8519,7 @@ class Hero extends Entity {
         if (i.hasAffix("OilAndFireOnUse")) {
             var inf2 = Data.affix.byId.get("OilAndFireOnUse");
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, y2) -> this._level.addAreaAffectS(inf, y2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null));
-            this._level.addTickAreaAffectS(this.cx, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy), 88, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()));
+            this._level.addTickAreaAffectS(this.cx, this.getLevelMap().getGroundY(this.cx, this.cy), 88, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()));
         }
         if (i.hasAffix("LightningAoe")) {
             var inf = Data.affix.byId.get("LightningAoe");
@@ -8924,7 +8590,7 @@ class Hero extends Entity {
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         flag2 = false;
                     } else {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var e1Cx3: Int = e1.cx;
                         var e1Cy: Int = e1.cy;
                         if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
@@ -8965,7 +8631,7 @@ class Hero extends Entity {
                             var n7: Int = y;
                             var n8: Int = n4;
                             var n9: Int = y2;
-                            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap2: LevelMap = this.getLevelMap();
                             var levelMap3: LevelMap;
                             var collisions: Array<Int>;
                             var wid: Int;
@@ -8984,11 +8650,7 @@ class Hero extends Entity {
                                     var wid5: Int = levelMap2.wid;
                                     if (levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap3 = null;
-                                            } else {
-                                                levelMap3 = this._level.map;
-                                            }
+                                            levelMap3 = this.getLevelMap();
                                             if (n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                                 collisions = cast levelMap3.collisions;
                                                 wid = levelMap3.wid;
@@ -9017,11 +8679,7 @@ class Hero extends Entity {
                                 }
                             } else {
                                 if (pickFlag0) {
-                                    if (this._level == null) {
-                                        levelMap3 = null;
-                                    } else {
-                                        levelMap3 = this._level.map;
-                                    }
+                                    levelMap3 = this.getLevelMap();
                                     if (n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                         collisions = cast levelMap3.collisions;
                                         wid = levelMap3.wid;
@@ -9045,7 +8703,7 @@ class Hero extends Entity {
                             }
                             var flag5: Bool;
                             if (!flag3) {
-                                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap4: LevelMap = this.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid6: Int = levelMap4.wid;
                                 var cellIdx: Int = n2 + y * levelMap4.wid;
@@ -9062,7 +8720,7 @@ class Hero extends Entity {
                             }
                             var flag6: Bool;
                             if (flag5) {
-                                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap5: LevelMap = this.getLevelMap();
                                 var levelMap6: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid28: Int;
@@ -9081,11 +8739,7 @@ class Hero extends Entity {
                                         var wid8: Int = levelMap5.wid;
                                         if (levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                             if (pickFlag0) {
-                                                if (this._level == null) {
-                                                    levelMap6 = null;
-                                                } else {
-                                                    levelMap6 = this._level.map;
-                                                }
+                                                levelMap6 = this.getLevelMap();
                                                 if (n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                                     collisions2 = cast levelMap6.collisions;
                                                     wid28 = levelMap6.wid;
@@ -9114,11 +8768,7 @@ class Hero extends Entity {
                                     }
                                 } else {
                                     if (pickFlag0) {
-                                        if (this._level == null) {
-                                            levelMap6 = null;
-                                        } else {
-                                            levelMap6 = this._level.map;
-                                        }
+                                        levelMap6 = this.getLevelMap();
                                         if (n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                             collisions2 = cast levelMap6.collisions;
                                             wid28 = levelMap6.wid;
@@ -9142,7 +8792,7 @@ class Hero extends Entity {
                                 }
                                 var flag9: Bool;
                                 if (!flag7) {
-                                    var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap7: LevelMap = this.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid9: Int = levelMap7.wid;
                                     var cellIdx: Int = n4 + y2 * levelMap7.wid;
@@ -9195,7 +8845,7 @@ class Hero extends Entity {
                                 if (flag10) {
                                     var n27: Int = n8 + 1;
                                     for (i2 in n6...n27) {
-                                        var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap8: LevelMap = this.getLevelMap();
                                         var levelMap9: LevelMap;
                                         var collisions3: Array<Int>;
                                         var wid29: Int;
@@ -9214,11 +8864,7 @@ class Hero extends Entity {
                                                 var wid10: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n25 + i2 * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag0) {
-                                                        if (this._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = this._level.map;
-                                                        }
+                                                        levelMap9 = this.getLevelMap();
                                                         if (n25 >= 0 && n25 < levelMap9.wid && i2 >= 0 && i2 < levelMap9.hei) {
                                                             collisions3 = cast levelMap9.collisions;
                                                             wid29 = levelMap9.wid;
@@ -9247,11 +8893,7 @@ class Hero extends Entity {
                                             }
                                         } else {
                                             if (pickFlag0) {
-                                                if (this._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = this._level.map;
-                                                }
+                                                levelMap9 = this.getLevelMap();
                                                 if (n25 >= 0 && n25 < levelMap9.wid && i2 >= 0 && i2 < levelMap9.hei) {
                                                     collisions3 = cast levelMap9.collisions;
                                                     wid29 = levelMap9.wid;
@@ -9275,7 +8917,7 @@ class Hero extends Entity {
                                         }
                                         var flag14: Bool;
                                         if (!flag12) {
-                                            var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap10: LevelMap = this.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid11: Int = levelMap10.wid;
                                             var cellIdx: Int = n25 + i2 * levelMap10.wid;
@@ -9304,7 +8946,7 @@ class Hero extends Entity {
                                 } else {
                                     var n31: Int = n8 + 1;
                                     for (i3 in n6...n31) {
-                                        var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap11: LevelMap = this.getLevelMap();
                                         var levelMap12: LevelMap;
                                         var collisions4: Array<Int>;
                                         var wid30: Int;
@@ -9323,11 +8965,7 @@ class Hero extends Entity {
                                                 var wid13: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i3 + n25 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag0) {
-                                                        if (this._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = this._level.map;
-                                                        }
+                                                        levelMap12 = this.getLevelMap();
                                                         if (i3 >= 0 && i3 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                                             collisions4 = cast levelMap12.collisions;
                                                             wid30 = levelMap12.wid;
@@ -9356,11 +8994,7 @@ class Hero extends Entity {
                                             }
                                         } else {
                                             if (pickFlag0) {
-                                                if (this._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = this._level.map;
-                                                }
+                                                levelMap12 = this.getLevelMap();
                                                 if (i3 >= 0 && i3 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                                     collisions4 = cast levelMap12.collisions;
                                                     wid30 = levelMap12.wid;
@@ -9384,7 +9018,7 @@ class Hero extends Entity {
                                         }
                                         var flag17: Bool;
                                         if (!flag15) {
-                                            var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap13: LevelMap = this.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid14: Int = levelMap13.wid;
                                             var cellIdx: Int = i3 + n25 * levelMap13.wid;
@@ -9575,7 +9209,7 @@ class Hero extends Entity {
                     if (!is3 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         flag23 = false;
                     } else {
-                        var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap14: LevelMap = this.getLevelMap();
                         var e1Cx9: Int = e1.cx;
                         var e1Cy9: Int = e1.cy;
                         if (e1Cx9 >= 0 && e1Cx9 < levelMap14.wid && e1Cy9 >= 0 && e1Cy9 < levelMap14.hei) {
@@ -9616,7 +9250,7 @@ class Hero extends Entity {
                             var n62: Int = n58;
                             var n63: Int = cx2;
                             var n64: Int = n60;
-                            var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap15: LevelMap = this.getLevelMap();
                             var levelMap16: LevelMap;
                             var collisions5: Array<Int>;
                             var wid31: Int;
@@ -9635,11 +9269,7 @@ class Hero extends Entity {
                                     var wid17: Int = levelMap15.wid;
                                     if (levelMap15.collisions[cx + n58 * levelMap15.wid] & 4 == 0) {
                                         if (pickFlag0) {
-                                            if (this._level == null) {
-                                                levelMap16 = null;
-                                            } else {
-                                                levelMap16 = this._level.map;
-                                            }
+                                            levelMap16 = this.getLevelMap();
                                             if (cx >= 0 && cx < levelMap16.wid && n58 >= 0 && n58 < levelMap16.hei) {
                                                 collisions5 = cast levelMap16.collisions;
                                                 wid31 = levelMap16.wid;
@@ -9668,11 +9298,7 @@ class Hero extends Entity {
                                 }
                             } else {
                                 if (pickFlag0) {
-                                    if (this._level == null) {
-                                        levelMap16 = null;
-                                    } else {
-                                        levelMap16 = this._level.map;
-                                    }
+                                    levelMap16 = this.getLevelMap();
                                     if (cx >= 0 && cx < levelMap16.wid && n58 >= 0 && n58 < levelMap16.hei) {
                                         collisions5 = cast levelMap16.collisions;
                                         wid31 = levelMap16.wid;
@@ -9696,7 +9322,7 @@ class Hero extends Entity {
                             }
                             var flag26: Bool;
                             if (!flag24) {
-                                var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap17: LevelMap = this.getLevelMap();
                                 var pickLimit6: Int = cast(pickLimit, Int);
                                 var wid18: Int = levelMap17.wid;
                                 var cellIdx: Int = cx + n58 * levelMap17.wid;
@@ -9713,7 +9339,7 @@ class Hero extends Entity {
                             }
                             var flag27: Bool;
                             if (flag26) {
-                                var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap18: LevelMap = this.getLevelMap();
                                 var levelMap19: LevelMap;
                                 var collisions6: Array<Int>;
                                 var wid32: Int;
@@ -9732,11 +9358,7 @@ class Hero extends Entity {
                                         var wid20: Int = levelMap18.wid;
                                         if (levelMap18.collisions[cx2 + n60 * levelMap18.wid] & 4 == 0) {
                                             if (pickFlag0) {
-                                                if (this._level == null) {
-                                                    levelMap19 = null;
-                                                } else {
-                                                    levelMap19 = this._level.map;
-                                                }
+                                                levelMap19 = this.getLevelMap();
                                                 if (cx2 >= 0 && cx2 < levelMap19.wid && n60 >= 0 && n60 < levelMap19.hei) {
                                                     collisions6 = cast levelMap19.collisions;
                                                     wid32 = levelMap19.wid;
@@ -9765,11 +9387,7 @@ class Hero extends Entity {
                                     }
                                 } else {
                                     if (pickFlag0) {
-                                        if (this._level == null) {
-                                            levelMap19 = null;
-                                        } else {
-                                            levelMap19 = this._level.map;
-                                        }
+                                        levelMap19 = this.getLevelMap();
                                         if (cx2 >= 0 && cx2 < levelMap19.wid && n60 >= 0 && n60 < levelMap19.hei) {
                                             collisions6 = cast levelMap19.collisions;
                                             wid32 = levelMap19.wid;
@@ -9793,7 +9411,7 @@ class Hero extends Entity {
                                 }
                                 var flag30: Bool;
                                 if (!flag28) {
-                                    var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap20: LevelMap = this.getLevelMap();
                                     var pickLimit7: Int = cast(pickLimit, Int);
                                     var wid21: Int = levelMap20.wid;
                                     var cellIdx: Int = cx2 + n60 * levelMap20.wid;
@@ -9846,7 +9464,7 @@ class Hero extends Entity {
                                 if (flag31) {
                                     var n82: Int = n63 + 1;
                                     for (i6 in n61...n82) {
-                                        var levelMap21: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap21: LevelMap = this.getLevelMap();
                                         var levelMap22: LevelMap;
                                         var collisions7: Array<Int>;
                                         var wid33: Int;
@@ -9865,11 +9483,7 @@ class Hero extends Entity {
                                                 var wid23: Int = levelMap21.wid;
                                                 if (levelMap21.collisions[n80 + i6 * levelMap21.wid] & 4 == 0) {
                                                     if (pickFlag0) {
-                                                        if (this._level == null) {
-                                                            levelMap22 = null;
-                                                        } else {
-                                                            levelMap22 = this._level.map;
-                                                        }
+                                                        levelMap22 = this.getLevelMap();
                                                         if (n80 >= 0 && n80 < levelMap22.wid && i6 >= 0 && i6 < levelMap22.hei) {
                                                             collisions7 = cast levelMap22.collisions;
                                                             wid33 = levelMap22.wid;
@@ -9898,11 +9512,7 @@ class Hero extends Entity {
                                             }
                                         } else {
                                             if (pickFlag0) {
-                                                if (this._level == null) {
-                                                    levelMap22 = null;
-                                                } else {
-                                                    levelMap22 = this._level.map;
-                                                }
+                                                levelMap22 = this.getLevelMap();
                                                 if (n80 >= 0 && n80 < levelMap22.wid && i6 >= 0 && i6 < levelMap22.hei) {
                                                     collisions7 = cast levelMap22.collisions;
                                                     wid33 = levelMap22.wid;
@@ -9926,7 +9536,7 @@ class Hero extends Entity {
                                         }
                                         var flag35: Bool;
                                         if (!flag33) {
-                                            var levelMap23: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap23: LevelMap = this.getLevelMap();
                                             var pickLimit8: Int = cast(pickLimit, Int);
                                             var wid24: Int = levelMap23.wid;
                                             var cellIdx: Int = n80 + i6 * levelMap23.wid;
@@ -9955,7 +9565,7 @@ class Hero extends Entity {
                                 } else {
                                     var n86: Int = n63 + 1;
                                     for (i7 in n61...n86) {
-                                        var levelMap24: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap24: LevelMap = this.getLevelMap();
                                         var levelMap25: LevelMap;
                                         var collisions8: Array<Int>;
                                         var wid34: Int;
@@ -9974,11 +9584,7 @@ class Hero extends Entity {
                                                 var wid26: Int = levelMap24.wid;
                                                 if (levelMap24.collisions[i7 + n80 * levelMap24.wid] & 4 == 0) {
                                                     if (pickFlag0) {
-                                                        if (this._level == null) {
-                                                            levelMap25 = null;
-                                                        } else {
-                                                            levelMap25 = this._level.map;
-                                                        }
+                                                        levelMap25 = this.getLevelMap();
                                                         if (i7 >= 0 && i7 < levelMap25.wid && n80 >= 0 && n80 < levelMap25.hei) {
                                                             collisions8 = cast levelMap25.collisions;
                                                             wid34 = levelMap25.wid;
@@ -10007,11 +9613,7 @@ class Hero extends Entity {
                                             }
                                         } else {
                                             if (pickFlag0) {
-                                                if (this._level == null) {
-                                                    levelMap25 = null;
-                                                } else {
-                                                    levelMap25 = this._level.map;
-                                                }
+                                                levelMap25 = this.getLevelMap();
                                                 if (i7 >= 0 && i7 < levelMap25.wid && n80 >= 0 && n80 < levelMap25.hei) {
                                                     collisions8 = cast levelMap25.collisions;
                                                     wid34 = levelMap25.wid;
@@ -10035,7 +9637,7 @@ class Hero extends Entity {
                                         }
                                         var flag38: Bool;
                                         if (!flag36) {
-                                            var levelMap26: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap26: LevelMap = this.getLevelMap();
                                             var pickLimit9: Int = cast(pickLimit, Int);
                                             var wid27: Int = levelMap26.wid;
                                             var cellIdx: Int = i7 + n80 * levelMap26.wid;
@@ -10328,12 +9930,7 @@ class Hero extends Entity {
     }
 
     public function canWallGrab(): Bool {
-        var user: User;
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        var user: User = this.getUser();
         var flag: Bool;
         if (user.itemMeta.hasPermanentItem("WallJumpKey")) {
             if (this.affects[61].length <= 0) {
@@ -10341,33 +9938,19 @@ class Hero extends Entity {
                     if (this.affects[11].length <= 0 && this.mainSkillsManager.canWallGrab() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                         var flag2: Bool;
                         if (this._level != null) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             if (levelMap != null) {
-                                var levelMap2: LevelMap;
-                                if (this._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = this._level.map;
-                                }
+                                var levelMap2: LevelMap = this.getLevelMap();
                                 var cx2: Int = this.cx;
                                 var belowCy: Int = this.cy + 1;
                                 var levelMap3: LevelMap;
                                 var cx: Int;
                                 var cy: Int;
-                                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                                     flag2 = true;
                                 } else {
                                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = this._level.map;
-                                        }
+                                        levelMap3 = this.getLevelMap();
                                         cx = this.cx;
                                         cy = this.cy;
                                         flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -10472,33 +10055,19 @@ class Hero extends Entity {
         if (this.cd.has("airControlAvail") && !this.cd.has("airControlBlocker")) {
             var flag2: Bool;
             if (this._level != null) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -10517,12 +10086,7 @@ class Hero extends Entity {
             flag = false;
         }
         if (flag) {
-            var levelMap4: LevelMap;
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            var levelMap4: LevelMap = this.getLevelMap();
             if (levelMap4.getGroundY(this.cx, this.cy) - this.cy >= 1) {
                 var f: Float = super.getDiminishingFactor(0, 5, 10, null);
                 this.setAffectS(4, 0.25 * f);
@@ -10606,17 +10170,12 @@ class Hero extends Entity {
             }
             var flag4: Bool;
             if (flag3) {
-                if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null && (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) != null) {
+                if (this.getRoom() != null && e.getRoom() != null) {
                     var cellToRoom2: Int;
                     if (this._level == null) {
                         cellToRoom2 = -1;
                     } else {
-                        var levelMap: LevelMap;
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        var levelMap: LevelMap = this.getLevelMap();
                         var cx2: Int = this.cx;
                         var cy2: Int = this.cy;
                         var cellToRoom: Int;
@@ -10631,12 +10190,7 @@ class Hero extends Entity {
                     if (e._level == null) {
                         cellToRoom = -1;
                     } else {
-                        var levelMap2: LevelMap;
-                        if (e._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = e._level.map;
-                        }
+                        var levelMap2: LevelMap = e.getLevelMap();
                         var e1Cx2: Int = e.cx;
                         var e1Cy2: Int = e.cy;
                         var cellToRoom2: Int;
@@ -10647,7 +10201,7 @@ class Hero extends Entity {
                         }
                         cellToRoom = cellToRoom2;
                     }
-                    flag4 = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                    flag4 = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());
                 } else {
                     flag4 = false;
                 }
@@ -10657,12 +10211,7 @@ class Hero extends Entity {
             var tr0_var361_2: Bool;
             if (flag4) {
                 if ((cast e : en.Mob).aTarget != this) {
-                    var levelMap3: LevelMap;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx3: Int = this.cx;
                     var cy3: Int = this.cy;
                     if (!(cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.collisions[cx3 + cy3 * levelMap3.wid] & 1 != 0 : true)) {
@@ -10691,11 +10240,7 @@ class Hero extends Entity {
                         var tr0_rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            levelMap = this.getLevelMap();
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -10714,19 +10259,11 @@ class Hero extends Entity {
                                 var tr0_var29: Int = centerCy;
                                 var tr0_var30: Int = eCx;
                                 var tr0_var31: Int = eCenterCy;
-                                if ((this : Entity)._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = (this : Entity)._level.map;
-                                }
+                                levelMap2 = (this : Entity).getLevelMap();
                                 var tr0_var37: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = (this : Entity)._level.map;
-                                        }
+                                        levelMap3 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -10749,11 +10286,7 @@ class Hero extends Entity {
                                 }
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = (this : Entity)._level.map;
-                                    }
+                                    levelMap4 = (this : Entity).getLevelMap();
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -10768,19 +10301,11 @@ class Hero extends Entity {
                                 }
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = (this : Entity)._level.map;
-                                    }
+                                    levelMap5 = (this : Entity).getLevelMap();
                                     var tr0_var44: Bool;
                                     if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = (this : Entity)._level.map;
-                                            }
+                                            levelMap6 = (this : Entity).getLevelMap();
                                             if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -10803,11 +10328,7 @@ class Hero extends Entity {
                                     }
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap7 = null;
-                                        } else {
-                                            levelMap7 = (this : Entity)._level.map;
-                                        }
+                                        levelMap7 = (this : Entity).getLevelMap();
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -10856,19 +10377,11 @@ class Hero extends Entity {
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr0_rtOwner0.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -10891,11 +10404,7 @@ class Hero extends Entity {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -10921,19 +10430,11 @@ class Hero extends Entity {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr0_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -10956,11 +10457,7 @@ class Hero extends Entity {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -11170,7 +10667,7 @@ class Hero extends Entity {
             if (this.affects[68].length <= 0) {
                 var y: Int = this.cy;
                 while (true) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var n: Int = (this.dir == 1 ? 15 : 14);
                     var cellIdx: Int = this.cx + y * levelMap.wid;
                     var flag: Bool;
@@ -11185,7 +10682,7 @@ class Hero extends Entity {
                     }
                     y--;
                 }
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var idx: Int = this.cx + this.dir + (y - 1) * levelMap2.wid;
                 var flag2: Bool;
                 if (idx >= levelMap2.fastSpots.length) {
@@ -11198,12 +10695,12 @@ class Hero extends Entity {
                 if (flag2) {
                     return;
                 }
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var cx: Int;
                 cx = this.cx + this.dir;
                 var noColl: Bool;
                 if (!(levelMap3.hasColl(cx, y))) {
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     var cx: Int;
                     cx = this.cx + this.dir;
                     noColl = !(levelMap4.hasColl(cx, y - 1));
@@ -11212,7 +10709,7 @@ class Hero extends Entity {
                 }
                 var hasColl: Bool;
                 if (noColl) {
-                    var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap5: LevelMap = this.getLevelMap();
                     var cx: Int;
                     cx = this.cx + this.dir;
                     hasColl = levelMap5.hasColl(cx, y + 1);
@@ -11222,7 +10719,7 @@ class Hero extends Entity {
                 if (hasColl) {
                     var flag4: Bool;
                     if (this.cy - y <= 1) {
-                        var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap6: LevelMap = this.getLevelMap();
                         var cx2: Int = this.cx;
                         var belowCy: Int = this.cy + 1;
                         flag4 = !(levelMap6.hasColl(cx2, belowCy));
@@ -11241,10 +10738,7 @@ class Hero extends Entity {
                             this.setAffectS(1, 0.24);
                             if (this.affects[3].length <= 0) {
                                 this.spr.get_anim().stopWithStateAnims();
-                                var play2: AnimManager = this.spr.get_anim().play("rise", null, null);
-                                if (!play2.destroyed && play2.stack.length > 0) {
-                                    play2.stack[play2.stack.length - 1].speed = 1.5;
-                                }
+                                this.spr.get_anim().play("rise", null, null).setSpeed(1.5);
                             }
                             this.lockControlsS(0.1);
                             this.setAffectS(5, 0.08);
@@ -11257,10 +10751,7 @@ class Hero extends Entity {
                                 this.setAffectS(1, 0.24);
                                 if (this.affects[3].length <= 0) {
                                     this.spr.get_anim().stopWithStateAnims();
-                                    var play3: AnimManager = this.spr.get_anim().play("rise", null, null);
-                                    if (!play3.destroyed && play3.stack.length > 0) {
-                                        play3.stack[play3.stack.length - 1].speed = 1.5;
-                                    }
+                                    this.spr.get_anim().play("rise", null, null).setSpeed(1.5);
                                 }
                                 this.lockControlsS(0.1);
                                 this.setAffectS(5, 0.08);
@@ -11268,7 +10759,7 @@ class Hero extends Entity {
                             }
                         }
                     } else {
-                        var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap7: LevelMap = this.getLevelMap();
                         var cellIdx: Int = this.cx + this.cy * levelMap7.wid;
                         var flag5: Bool;
                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -11288,10 +10779,7 @@ class Hero extends Entity {
                             this._level.fx.grabClimb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
                             this.bdx = this.bdy = this.dx = this.dy = 0.0;
                             this.setAffectS(1, 0.4);
-                            var play4: AnimManager = this.spr.get_anim().play("endClimb", null, null);
-                            if (!play4.destroyed && play4.stack.length > 0) {
-                                play4.stack[play4.stack.length - 1].speed = 0.7;
-                            }
+                            this.spr.get_anim().play("endClimb", null, null).setSpeed(0.7);
                             var cd3: tool.Cooldown = this.cd;
                             cd3.setF("cliffClimbing", 0.25 * this.cd.baseFps, false);
                             this.lockControlsS(0.25);
@@ -11311,7 +10799,7 @@ class Hero extends Entity {
         var fastSpot: SpotFlags;
         var n2: Int;
         var arr: Array<hxd.res.Sound>;
-        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap2: LevelMap = this.getLevelMap();
         var cellIdx: Int = this.cx + this.cy * levelMap2.wid;
         var flag: Bool;
         if (cellIdx >= levelMap2.fastSpots.length) {
@@ -11323,11 +10811,7 @@ class Hero extends Entity {
         }
         var flag2: Bool;
         if (!flag) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             var cellIdx: Int = this.cx + (this.cy + 1) * levelMap.wid;
             if (cellIdx >= levelMap.fastSpots.length) {
                 flag2 = false;
@@ -11402,13 +10886,13 @@ class Hero extends Entity {
             cd3.setF("jumpLock", 0.1 * this.cd.baseFps, false);
         }
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -11455,10 +10939,7 @@ class Hero extends Entity {
         super.cancelVelocities();
         this.setPosCase(this.cx, tcy, this.xr, cast 1);
         if (!this.isChargingSkill()) {
-            var play: AnimManager = this.spr.get_anim().play("endClimb", null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = 1.0;
-            }
+            this.spr.get_anim().play("endClimb", null, null).setSpeed(1.0);
         }
         this.setAffectS(1, 0.55);
         this.lockControlsS(0.22);
@@ -11753,8 +11234,8 @@ class Hero extends Entity {
                     if (this.dir != -1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
                         var flag: Bool = this._level != null
-                            && (this._level == null ? null : this._level.map) != null
-                            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                            && this.getLevelMap() != null
+                            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         if (flag) {
                             if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
                                 this.spr.get_anim().play("volte", null, null);
@@ -11784,8 +11265,8 @@ class Hero extends Entity {
                     if (this.dir != 1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
                         var flag2: Bool = this._level != null
-                            && (this._level == null ? null : this._level.map) != null
-                            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                            && this.getLevelMap() != null
+                            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         if (flag2) {
                             if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
                                 this.spr.get_anim().play("volte", null, null);
@@ -11837,7 +11318,7 @@ class Hero extends Entity {
         if (!this.isChargingSkill() || this.chargingSkillAllowCrouch()) {
             var flag5: Bool;
             if (!this.controlsLocked()) {
-                flag5 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag5 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag5 = false;
             }
@@ -11856,7 +11337,7 @@ class Hero extends Entity {
             }
             var flag7: Bool;
             if (this.controlsLocked() && this._level != null) {
-                flag7 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag7 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag7 = false;
             }
@@ -11867,14 +11348,14 @@ class Hero extends Entity {
             }
         }
         var flag8: Bool = this._level != null
-            && (this._level == null ? null : this._level.map) != null
-            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && this.getLevelMap() != null
+            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag8) {
             {var cd=this.cd; var fps=this.cd; cd.setF("wasOnGround", this.get_infos().props.coyoteTime*fps.baseFps, false);}
         }
         var flag9: Bool;
         if (!super.moveBlocked()) {
-            flag9 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag9 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag9 = false;
         }
@@ -11900,12 +11381,7 @@ class Hero extends Entity {
         }
         var flag12: Bool;
         if(inRange && this.affects[13].length<=0){
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             var cellIdx: Int = this.cx + this.cy * levelMap2.wid;
             if (cellIdx >= levelMap2.fastSpots.length) {
                 flag12 = false;
@@ -11923,8 +11399,8 @@ class Hero extends Entity {
         var flag14: Bool;
         if (!super.moveBlocked()) {
             var flag15: Bool = this._level != null
-                && (this._level == null ? null : this._level.map) != null
-                && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                && this.getLevelMap() != null
+                && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             flag14 = !flag15;
         } else {
             flag14 = false;
@@ -11963,12 +11439,7 @@ class Hero extends Entity {
                 inRange = false;
             }
             if (inRange) {
-                var levelMap3: LevelMap;
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                var levelMap3: LevelMap = this.getLevelMap();
                 var cellIdx: Int = this.cx + this.cy * levelMap3.wid;
                 var flag18: Bool;
                 if (cellIdx >= levelMap3.fastSpots.length) {
@@ -11981,12 +11452,7 @@ class Hero extends Entity {
                 if (flag18) {
                     this.startClimbing(true);
                 } else {
-                    var levelMap4: LevelMap;
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    var levelMap4: LevelMap = this.getLevelMap();
                     var idx: Int = this.cx + 1 + this.cy * levelMap4.wid;
                     var flag19: Bool;
                     if (idx >= levelMap4.fastSpots.length) {
@@ -11998,12 +11464,7 @@ class Hero extends Entity {
                     }
                     var noColl: Bool;
                     if (flag19) {
-                        var levelMap5: LevelMap;
-                        if (this._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = this._level.map;
-                        }
+                        var levelMap5: LevelMap = this.getLevelMap();
                         var rightCx: Int = this.cx + 1;
                         var cy2: Int = this.cy;
                         noColl = !(levelMap5.hasColl(rightCx, cy2));
@@ -12015,12 +11476,7 @@ class Hero extends Entity {
                         this.setPosCase(rightCx, this.cy, 0.25, this.yr);
                         this.startClimbing(true);
                     } else {
-                        var levelMap: LevelMap;
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        var levelMap: LevelMap = this.getLevelMap();
                         var idx: Int = this.cx - 1 + this.cy * levelMap.wid;
                         var flag3: Bool;
                         if (idx >= levelMap.fastSpots.length) {
@@ -12032,12 +11488,7 @@ class Hero extends Entity {
                         }
                         var noColl: Bool;
                         if (flag3) {
-                            var levelMap6: LevelMap;
-                            if (this._level == null) {
-                                levelMap6 = null;
-                            } else {
-                                levelMap6 = this._level.map;
-                            }
+                            var levelMap6: LevelMap = this.getLevelMap();
                             var leftCx: Int = this.cx - 1;
                             var cy3: Int = this.cy;
                             noColl = !(levelMap6.hasColl(leftCx, cy3));
@@ -12049,12 +11500,7 @@ class Hero extends Entity {
                             this.setPosCase(leftCx, this.cy, 0.75, this.yr);
                             this.startClimbing(true);
                         } else {
-                            var levelMap7: LevelMap;
-                            if (this._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = this._level.map;
-                            }
+                            var levelMap7: LevelMap = this.getLevelMap();
                             var cellIdx: Int = this.cx + (this.cy - 1) * levelMap7.wid;
                             var flag21: Bool;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -12067,12 +11513,7 @@ class Hero extends Entity {
                             if (flag21) {
                                 this.startClimbing(true);
                             } else {
-                                var levelMap8: LevelMap;
-                                if (this._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = this._level.map;
-                                }
+                                var levelMap8: LevelMap = this.getLevelMap();
                                 var idx: Int = this.cx + 1 + (this.cy - 1) * levelMap8.wid;
                                 var flag22: Bool;
                                 if (idx >= levelMap8.fastSpots.length) {
@@ -12085,12 +11526,7 @@ class Hero extends Entity {
                                 }
                                 var noColl: Bool;
                                 if (flag22) {
-                                    var levelMap9: LevelMap;
-                                    if (this._level == null) {
-                                        levelMap9 = null;
-                                    } else {
-                                        levelMap9 = this._level.map;
-                                    }
+                                    var levelMap9: LevelMap = this.getLevelMap();
                                     var rightCx: Int = this.cx + 1;
                                     var aboveCy: Int = this.cy - 1;
                                     noColl = !(levelMap9.hasColl(rightCx, aboveCy));
@@ -12099,12 +11535,7 @@ class Hero extends Entity {
                                 }
                                 var ladderFeetHasColl: Bool;
                                 if (noColl) {
-                                    var levelMap10: LevelMap;
-                                    if (this._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = this._level.map;
-                                    }
+                                    var levelMap10: LevelMap = this.getLevelMap();
                                     var rightCx: Int = this.cx + 1;
                                     var cy4: Int = this.cy;
                                     ladderFeetHasColl = levelMap10.hasColl(rightCx, cy4);
@@ -12127,12 +11558,7 @@ class Hero extends Entity {
                                     this.setPosCase(rightCx2, cy, xr, value13);
                                     this.startClimbing(true);
                                 } else {
-                                    var levelMap11: LevelMap;
-                                    if (this._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = this._level.map;
-                                    }
+                                    var levelMap11: LevelMap = this.getLevelMap();
                                     var idx: Int = this.cx - 1 + (this.cy - 1) * levelMap11.wid;
                                     var flag24: Bool;
                                     if (idx >= levelMap11.fastSpots.length) {
@@ -12145,12 +11571,7 @@ class Hero extends Entity {
                                     }
                                     var noColl: Bool;
                                     if (flag24) {
-                                        var levelMap: LevelMap;
-                                        if (this._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = this._level.map;
-                                        }
+                                        var levelMap: LevelMap = this.getLevelMap();
                                         var leftCx: Int = this.cx - 1;
                                         var aboveCy: Int = this.cy - 1;
                                         noColl = !(levelMap.hasColl(leftCx, aboveCy));
@@ -12158,12 +11579,7 @@ class Hero extends Entity {
                                         noColl = false;
                                     }
                                     if (noColl) {
-                                        var levelMap12: LevelMap;
-                                        if (this._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = this._level.map;
-                                        }
+                                        var levelMap12: LevelMap = this.getLevelMap();
                                         var leftCx: Int = this.cx - 1;
                                         var cy5: Int = this.cy;
                                         ladderFeetHasColl = levelMap12.hasColl(leftCx, cy5);
@@ -12207,12 +11623,7 @@ class Hero extends Entity {
                     inRange = false;
                 }
                 if (inRange) {
-                    var levelMap13: LevelMap;
-                    if (this._level == null) {
-                        levelMap13 = null;
-                    } else {
-                        levelMap13 = this._level.map;
-                    }
+                    var levelMap13: LevelMap = this.getLevelMap();
                     var cellIdx: Int = this.cx + this.cy * levelMap13.wid;
                     var flag27: Bool;
                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -12224,12 +11635,7 @@ class Hero extends Entity {
                     }
                     var flag28: Bool;
                     if (flag27) {
-                        var levelMap14: LevelMap;
-                        if (this._level == null) {
-                            levelMap14 = null;
-                        } else {
-                            levelMap14 = this._level.map;
-                        }
+                        var levelMap14: LevelMap = this.getLevelMap();
                         var cellIdx: Int = this.cx + (this.cy - 2) * levelMap14.wid;
                         if (cellIdx >= levelMap14.fastSpots.length) {
                             flag28 = false;
@@ -12243,12 +11649,7 @@ class Hero extends Entity {
                     }
                     var flag29: Bool;
                     if (flag28) {
-                        var levelMap15: LevelMap;
-                        if (this._level == null) {
-                            levelMap15 = null;
-                        } else {
-                            levelMap15 = this._level.map;
-                        }
+                        var levelMap15: LevelMap = this.getLevelMap();
                         var cellIdx: Int = this.cx + (this.cy + 2) * levelMap15.wid;
                         if (cellIdx >= levelMap15.fastSpots.length) {
                             flag29 = false;
@@ -12263,12 +11664,7 @@ class Hero extends Entity {
                     if (flag29) {
                         this.startClimbing(true);
                     } else {
-                        var levelMap16: LevelMap;
-                        if (this._level == null) {
-                            levelMap16 = null;
-                        } else {
-                            levelMap16 = this._level.map;
-                        }
+                        var levelMap16: LevelMap = this.getLevelMap();
                         var idx: Int = this.cx + 1 + this.cy * levelMap16.wid;
                         var flag30: Bool;
                         if (idx >= levelMap16.fastSpots.length) {
@@ -12280,12 +11676,7 @@ class Hero extends Entity {
                         }
                         var flag31: Bool;
                         if (flag30) {
-                            var levelMap17: LevelMap;
-                            if (this._level == null) {
-                                levelMap17 = null;
-                            } else {
-                                levelMap17 = this._level.map;
-                            }
+                            var levelMap17: LevelMap = this.getLevelMap();
                             var idx: Int = this.cx + 1 + (this.cy - 2) * levelMap17.wid;
                             if (idx >= levelMap17.fastSpots.length) {
                                 flag31 = false;
@@ -12300,12 +11691,7 @@ class Hero extends Entity {
                         }
                         var flag32: Bool;
                         if (flag31) {
-                            var levelMap18: LevelMap;
-                            if (this._level == null) {
-                                levelMap18 = null;
-                            } else {
-                                levelMap18 = this._level.map;
-                            }
+                            var levelMap18: LevelMap = this.getLevelMap();
                             var idx: Int = this.cx + 1 + (this.cy + 2) * levelMap18.wid;
                             if (idx >= levelMap18.fastSpots.length) {
                                 flag32 = false;
@@ -12320,12 +11706,7 @@ class Hero extends Entity {
                         }
                         var noColl: Bool;
                         if (flag32) {
-                            var levelMap19: LevelMap;
-                            if (this._level == null) {
-                                levelMap19 = null;
-                            } else {
-                                levelMap19 = this._level.map;
-                            }
+                            var levelMap19: LevelMap = this.getLevelMap();
                             var rightCx: Int = this.cx + 1;
                             var cy: Int = this.cy + 2;
                             noColl = !(levelMap19.hasColl(rightCx, cy));
@@ -12336,12 +11717,7 @@ class Hero extends Entity {
                             this.setPosCase(this.cx + 1, this.cy, 0.25, this.yr);
                             this.startClimbing(true);
                         } else {
-                            var levelMap20: LevelMap;
-                            if (this._level == null) {
-                                levelMap20 = null;
-                            } else {
-                                levelMap20 = this._level.map;
-                            }
+                            var levelMap20: LevelMap = this.getLevelMap();
                             var idx: Int = this.cx - 1 + this.cy * levelMap20.wid;
                             var flag34: Bool;
                             if (idx >= levelMap20.fastSpots.length) {
@@ -12354,12 +11730,7 @@ class Hero extends Entity {
                             }
                             var flag35: Bool;
                             if (flag34) {
-                                var levelMap21: LevelMap;
-                                if (this._level == null) {
-                                    levelMap21 = null;
-                                } else {
-                                    levelMap21 = this._level.map;
-                                }
+                                var levelMap21: LevelMap = this.getLevelMap();
                                 var idx: Int = this.cx - 1 + (this.cy - 2) * levelMap21.wid;
                                 if (idx >= levelMap21.fastSpots.length) {
                                     flag35 = false;
@@ -12374,12 +11745,7 @@ class Hero extends Entity {
                             }
                             var flag36: Bool;
                             if (flag35) {
-                                var levelMap22: LevelMap;
-                                if (this._level == null) {
-                                    levelMap22 = null;
-                                } else {
-                                    levelMap22 = this._level.map;
-                                }
+                                var levelMap22: LevelMap = this.getLevelMap();
                                 var idx: Int = this.cx - 1 + (this.cy + 2) * levelMap22.wid;
                                 if (idx >= levelMap22.fastSpots.length) {
                                     flag36 = false;
@@ -12394,12 +11760,7 @@ class Hero extends Entity {
                             }
                             var noColl: Bool;
                             if (flag36) {
-                                var levelMap23: LevelMap;
-                                if (this._level == null) {
-                                    levelMap23 = null;
-                                } else {
-                                    levelMap23 = this._level.map;
-                                }
+                                var levelMap23: LevelMap = this.getLevelMap();
                                 var leftCx: Int = this.cx - 1;
                                 var cy: Int = this.cy + 2;
                                 noColl = !(levelMap23.hasColl(leftCx, cy));
@@ -12423,12 +11784,7 @@ class Hero extends Entity {
                 flag38 = value18 > 0.0;
             }else flag38=false;
             if (flag38) {
-                var levelMap24: LevelMap;
-                if (this._level == null) {
-                    levelMap24 = null;
-                } else {
-                    levelMap24 = this._level.map;
-                }
+                var levelMap24: LevelMap = this.getLevelMap();
                 var cellIdx: Int = this.cx + (this.cy - 1) * levelMap24.wid;
                 var flag39: Bool;
                 if (cellIdx >= levelMap24.fastSpots.length) {
@@ -12441,12 +11797,7 @@ class Hero extends Entity {
                 if (!flag39) {
                     this.exitLadderTop(this.cy - 1);
                 } else {
-                    var levelMap25: LevelMap;
-                    if (this._level == null) {
-                        levelMap25 = null;
-                    } else {
-                        levelMap25 = this._level.map;
-                    }
+                    var levelMap25: LevelMap = this.getLevelMap();
                     var cellIdx: Int = this.cx + (this.cy - 2) * levelMap25.wid;
                     var flag40: Bool;
                     if (cellIdx >= levelMap25.fastSpots.length) {
@@ -12480,7 +11831,7 @@ class Hero extends Entity {
         }
         var flag41: Bool;
         if (!super.moveBlocked() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !this.controlsLocked()) {
-            flag41 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag41 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag41 = false;
         }
@@ -12506,12 +11857,7 @@ class Hero extends Entity {
         }
         if (inRange2) {
             if (this.affects[13].length <= 0) {
-                var levelMap26: LevelMap;
-                if (this._level == null) {
-                    levelMap26 = null;
-                } else {
-                    levelMap26 = this._level.map;
-                }
+                var levelMap26: LevelMap = this.getLevelMap();
                 var idx: Int = this.cx - 1 + this.cy * levelMap26.wid;
                 var flag44: Bool;
                 if (idx >= levelMap26.fastSpots.length) {
@@ -12524,12 +11870,7 @@ class Hero extends Entity {
                 if (flag44) {
                     this.setPosCase(this.cx - 1, this.cy, cast 1, this.yr);
                 }
-                var levelMap27: LevelMap;
-                if (this._level == null) {
-                    levelMap27 = null;
-                } else {
-                    levelMap27 = this._level.map;
-                }
+                var levelMap27: LevelMap = this.getLevelMap();
                 var idx2: Int = this.cx + 1 + this.cy * levelMap27.wid;
                 var flag45: Bool;
                 if (idx2 >= levelMap27.fastSpots.length) {
@@ -12542,12 +11883,7 @@ class Hero extends Entity {
                 if (flag45) {
                     this.setPosCase(this.cx + 1, this.cy, cast 0, this.yr);
                 }
-                var levelMap28: LevelMap;
-                if (this._level == null) {
-                    levelMap28 = null;
-                } else {
-                    levelMap28 = this._level.map;
-                }
+                var levelMap28: LevelMap = this.getLevelMap();
                 var cellIdx: Int = this.cx + this.cy * levelMap28.wid;
                 var flag46: Bool;
                 if (cellIdx >= levelMap28.fastSpots.length) {
@@ -12558,11 +11894,7 @@ class Hero extends Entity {
                     flag46 = fastSpot21 != null && (spotK28 > 31 ? fastSpot21.high : fastSpot21.low) & 1 << spotK28 != 0;
                 }
                 if (flag46) {
-                    var play: AnimManager = this.spr.get_anim().play("endClimb", null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = 1.5;
-                    }
-                    play.reverse();
+                    this.spr.get_anim().play("endClimb", null, null).setSpeed(1.5).reverse();
                     this.cancelMainSkills(null);
                     super.cancelVelocities();
                     this.setAffectS(1, 0.25);
@@ -12578,12 +11910,7 @@ class Hero extends Entity {
                         var n93: Int;
                         var flag47: Bool;
                         if (!this.isUnconscious()) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cellIdx: Int = this.cx + this.cy * levelMap.wid;
                             var flag13: Bool;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -12616,27 +11943,16 @@ class Hero extends Entity {
             var movementSticks11: Array<Int> = controller22.getMovementSticks(null);
             var value22: Float = ({var neg=11;var pos=13;var zone=controller22.leftDeadZone;if(controller22.isInputLocked()){0.;}else if(controller22.parent.isHeld(neg)){-1.*n94;}else if(controller22.parent.isHeld(pos)){1.*n94;}else if(controller22.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks11){var gp=controller22.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n94;}});
             if (value22 < 0.0) {
-                if (this.onDirChange != null && this.dir != -1) {
-                    this.onDirChange(-1);
-                }
-                @:bypassAccessor this.dir = -1;
+                this.dir = -1;
             }
             var controller23: tool.Controller.ControllerAccess = this.controller;
             var n95: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks12: Array<Int> = controller23.getMovementSticks(null);
             var value23: Float = ({var neg=11;var pos=13;var zone=controller23.leftDeadZone;if(controller23.isInputLocked()){0.;}else if(controller23.parent.isHeld(neg)){-1.*n95;}else if(controller23.parent.isHeld(pos)){1.*n95;}else if(controller23.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks12){var gp=controller23.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n95;}});
             if (value23 > 0.0) {
-                if (this.onDirChange != null && this.dir != 1) {
-                    this.onDirChange(1);
-                }
-                @:bypassAccessor this.dir = 1;
+                this.dir = 1;
             }
-            var levelMap29: LevelMap;
-            if (this._level == null) {
-                levelMap29 = null;
-            } else {
-                levelMap29 = this._level.map;
-            }
+            var levelMap29: LevelMap = this.getLevelMap();
             var cellIdx: Int = this.cx + (this.cy - 2) * levelMap29.wid;
             var flag48: Bool;
             if (cellIdx >= levelMap29.fastSpots.length) {
@@ -12648,12 +11964,7 @@ class Hero extends Entity {
             }
             var flag49: Bool;
             if (flag48) {
-                var levelMap30: LevelMap;
-                if (this._level == null) {
-                    levelMap30 = null;
-                } else {
-                    levelMap30 = this._level.map;
-                }
+                var levelMap30: LevelMap = this.getLevelMap();
                 var cellIdx: Int = this.cx + (this.cy - 2) * levelMap30.wid;
                 var flag50: Bool;
                 if (cellIdx >= levelMap30.fastSpots.length) {
@@ -12680,12 +11991,7 @@ class Hero extends Entity {
             if (flag51) {
                 this.exitLadderTop(this.cy - 2);
             }
-            var levelMap31: LevelMap;
-            if (this._level == null) {
-                levelMap31 = null;
-            } else {
-                levelMap31 = this._level.map;
-            }
+            var levelMap31: LevelMap = this.getLevelMap();
             var cellIdx2: Int = this.cx + this.cy * levelMap31.wid;
             var flag52: Bool;
             if (cellIdx2 >= levelMap31.fastSpots.length) {
@@ -12697,12 +12003,7 @@ class Hero extends Entity {
             }
             var flag53: Bool;
             if (!flag52) {
-                var levelMap32: LevelMap;
-                if (this._level == null) {
-                    levelMap32 = null;
-                } else {
-                    levelMap32 = this._level.map;
-                }
+                var levelMap32: LevelMap = this.getLevelMap();
                 var cellIdx: Int = this.cx + (this.cy + 1) * levelMap32.wid;
                 var flag54: Bool;
                 if (cellIdx >= levelMap32.fastSpots.length) {
@@ -12734,12 +12035,7 @@ class Hero extends Entity {
         }
         var flag56: Bool;
         if (this.collisionMode == CollisionMode.Ladder) {
-            var levelMap33: LevelMap;
-            if (this._level == null) {
-                levelMap33 = null;
-            } else {
-                levelMap33 = this._level.map;
-            }
+            var levelMap33: LevelMap = this.getLevelMap();
             var cellIdx: Int = this.cx + this.cy * levelMap33.wid;
             var flag57: Bool;
             if (cellIdx >= levelMap33.fastSpots.length) {
@@ -12755,12 +12051,7 @@ class Hero extends Entity {
         }
         var flag58: Bool;
         if (flag56) {
-            var levelMap34: LevelMap;
-            if (this._level == null) {
-                levelMap34 = null;
-            } else {
-                levelMap34 = this._level.map;
-            }
+            var levelMap34: LevelMap = this.getLevelMap();
             var cellIdx: Int = this.cx + (this.cy - 1) * levelMap34.wid;
             var flag59: Bool;
             if (cellIdx >= levelMap34.fastSpots.length) {
@@ -12827,10 +12118,10 @@ class Hero extends Entity {
                             var n110: Int = n106;
                             var n111: Int = n107;
                             var n112: Int = n108;
-                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value28 = (n105 >= 0 && n105 < cellMap.wid && n106 >= 0 && n106 < cellMap.hei) && (!(cellMap.hasColl(n105, n106) && cellMap.collisions[n105 + n106 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n105 >= 0 && n105 < extraMap.wid && n106 >= 0 && n106 < extraMap.hei && (extraMap.collisions[n105 + n106 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n105, n106 + 1)) || ({ var probeY: Int = n106 - 1; n105 >= 0 && n105 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n105 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value28 = (n105 >= 0 && n105 < cellMap.wid && n106 >= 0 && n106 < cellMap.hei) && (!(cellMap.hasColl(n105, n106) && cellMap.collisions[n105 + n106 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); n105 >= 0 && n105 < extraMap.wid && n106 >= 0 && n106 < extraMap.hei && (extraMap.collisions[n105 + n106 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n105, n106 + 1)) || ({ var probeY: Int = n106 - 1; n105 >= 0 && n105 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n105 + probeY * extraMap.wid] & 512 != 0; }))); }));
                             var flag60: Bool;
                             if (!value28) {
-                                var levelMap35: LevelMap = (host._level == null ? null : host._level.map);
+                                var levelMap35: LevelMap = host.getLevelMap();
                                 var spot2: Int = cast(spot, Int);
                                 var wid12: Int = levelMap35.wid;
                                 var idx: Int = n105 + n106 * wid12;
@@ -12846,10 +12137,10 @@ class Hero extends Entity {
                             }
                             var n46: Bool;
                             if (flag60) {
-                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value29 = (n107 >= 0 && n107 < cellMap.wid && n108 >= 0 && n108 < cellMap.hei) && (!(cellMap.hasColl(n107, n108) && cellMap.collisions[n107 + n108 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n107 >= 0 && n107 < extraMap.wid && n108 >= 0 && n108 < extraMap.hei && (extraMap.collisions[n107 + n108 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n107, n108 + 1)) || ({ var probeY: Int = n108 - 1; n107 >= 0 && n107 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n107 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value29 = (n107 >= 0 && n107 < cellMap.wid && n108 >= 0 && n108 < cellMap.hei) && (!(cellMap.hasColl(n107, n108) && cellMap.collisions[n107 + n108 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); n107 >= 0 && n107 < extraMap.wid && n108 >= 0 && n108 < extraMap.hei && (extraMap.collisions[n107 + n108 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n107, n108 + 1)) || ({ var probeY: Int = n108 - 1; n107 >= 0 && n107 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n107 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                 var flag61: Bool;
                                 if (!value29) {
-                                    var levelMap36: LevelMap = (host._level == null ? null : host._level.map);
+                                    var levelMap36: LevelMap = host.getLevelMap();
                                     var spot3: Int = cast(spot, Int);
                                     var wid15: Int = levelMap36.wid;
                                     var idx: Int = n107 + n108 * wid15;
@@ -12900,10 +12191,10 @@ class Hero extends Entity {
                                 if (flag62) {
                                     var value30=n111+1;
                                     for (i in n109...value30) {
-                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value31 = (n63 >= 0 && n63 < cellMap.wid && i >= 0 && i < cellMap.hei) && (!(cellMap.hasColl(n63, i) && cellMap.collisions[n63 + i * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n63 >= 0 && n63 < extraMap.wid && i >= 0 && i < extraMap.hei && (extraMap.collisions[n63 + i * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n63, i + 1)) || ({ var probeY: Int = i - 1; n63 >= 0 && n63 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n63 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value31 = (n63 >= 0 && n63 < cellMap.wid && i >= 0 && i < cellMap.hei) && (!(cellMap.hasColl(n63, i) && cellMap.collisions[n63 + i * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); n63 >= 0 && n63 < extraMap.wid && i >= 0 && i < extraMap.hei && (extraMap.collisions[n63 + i * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n63, i + 1)) || ({ var probeY: Int = i - 1; n63 >= 0 && n63 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n63 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                         var flag64: Bool;
                                         if (!value31) {
-                                            var levelMap37: LevelMap = (host._level == null ? null : host._level.map);
+                                            var levelMap37: LevelMap = host.getLevelMap();
                                             var spot4: Int = cast(spot, Int);
                                             var wid17: Int = levelMap37.wid;
                                             var idx: Int = n63 + i * wid17;
@@ -12931,10 +12222,10 @@ class Hero extends Entity {
                                 } else {
                                     var n129: Int = n111 + 1;
                                     for (i2 in n109...n129) {
-                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value32 = (i2 >= 0 && i2 < cellMap.wid && n63 >= 0 && n63 < cellMap.hei) && (!(cellMap.hasColl(i2, n63) && cellMap.collisions[i2 + n63 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); i2 >= 0 && i2 < extraMap.wid && n63 >= 0 && n63 < extraMap.hei && (extraMap.collisions[i2 + n63 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(i2, n63 + 1)) || ({ var probeY: Int = n63 - 1; i2 >= 0 && i2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[i2 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value32 = (i2 >= 0 && i2 < cellMap.wid && n63 >= 0 && n63 < cellMap.hei) && (!(cellMap.hasColl(i2, n63) && cellMap.collisions[i2 + n63 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); i2 >= 0 && i2 < extraMap.wid && n63 >= 0 && n63 < extraMap.hei && (extraMap.collisions[i2 + n63 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(i2, n63 + 1)) || ({ var probeY: Int = n63 - 1; i2 >= 0 && i2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[i2 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                         var flag65: Bool;
                                         if (!value32) {
-                                            var levelMap38: LevelMap = (host._level == null ? null : host._level.map);
+                                            var levelMap38: LevelMap = host.getLevelMap();
                                             var spot5: Int = cast(spot, Int);
                                             var wid20: Int = levelMap38.wid;
                                             var idx: Int = i2 + n63 * wid20;
@@ -13101,7 +12392,7 @@ class Hero extends Entity {
 
     public function playStepSound(): Void {
         var deck: Array<hxd.res.Sound> = cast this.footStepStoneSounds;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var belowCy: Int = this.cy + 1;
         var flag: Bool;
@@ -13198,10 +12489,7 @@ class Hero extends Entity {
             flag = false;
         }
         if (flag) {
-            var anim5: AnimManager = this.spr.get_anim();
-            if (!anim5.destroyed && anim5.stack.length > 0) {
-                anim5.stack[anim5.stack.length - 1].speed = 0.6;
-            }
+            this.spr.get_anim().setSpeed(0.6);
         }
         var anim6: AnimManager = this.spr.get_anim();
         if (!anim6.destroyed && anim6.stack.length > 0) {
@@ -13331,12 +12619,7 @@ class Hero extends Entity {
         this.mainSkillsManager.postUpdate();
         this.activeSkillsManager.postUpdate();
         this.weaponsManager.postUpdate();
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         var rpGen2: Null<Int> = null;
         var rpLoot2: Null<Int> = null;
         var n2: Null<Int> = 3;
@@ -13391,12 +12674,7 @@ class Hero extends Entity {
                 s.rotation = rotation4;
                 this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * 4.0 * (3 % 2 == 0 ? -1 : 1), scale:0.3999999999999999});}
         }
-        var levelMap2: LevelMap;
-        if (this._level == null) {
-            levelMap2 = null;
-        } else {
-            levelMap2 = this._level.map;
-        }
+        var levelMap2: LevelMap = this.getLevelMap();
         var rpGen: Null<Int> = null;
         var rpLoot: Null<Int> = null;
         var n3: Null<Int> = 3;
@@ -13644,28 +12922,13 @@ class Hero extends Entity {
             if (this.inventory.hasEquipedAffix("MarioJump") && this.dy + this.bdy >= -0.1) {
                 var flag2: Bool;
                 if (this._level != null) {
-                    var levelMap: LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: LevelMap = this.getLevelMap();
                     if (levelMap != null) {
-                        var levelMap2: LevelMap;
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
-                        if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var levelMap2: LevelMap = this.getLevelMap();
+                        if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             flag2 = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: LevelMap;
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            var levelMap3: LevelMap = this.getLevelMap();
                             var cx: Int;
                             cx = this.cx;
                             var cy: Int;
@@ -13767,27 +13030,12 @@ class Hero extends Entity {
     }
 
     public function cancelTuto(): Void {
-        var user: User;
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        var user: User = this.getUser();
         var flag: Bool;
         if (user != null) {
-            var user2: User;
-            if (this._level == null) {
-                user2 = null;
-            } else {
-                user2 = this._level.game.user;
-            }
+            var user2: User = this.getUser();
             if (user2.tutorial != null) {
-                var user3: User;
-                if (this._level == null) {
-                    user3 = null;
-                } else {
-                    user3 = this._level.game.user;
-                }
+                var user3: User = this.getUser();
                 var tutorial: tool.Tutorial;
                 tutorial = user3.tutorial;
                 var only: String = null;
@@ -13804,12 +13052,7 @@ class Hero extends Entity {
         if (this.tutoTip != null) {
             this.tutoTip.hide();
         }
-        var user4: User;
-        if (this._level == null) {
-            user4 = null;
-        } else {
-            user4 = this._level.game.user;
-        }
+        var user4: User = this.getUser();
         user4.tutorial.cancel(null);
     }
 
@@ -13817,9 +13060,9 @@ class Hero extends Entity {
         if (this.affects[3].length <= 0) {
             return false;
         }
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei && levelMap.collisions[x + y * levelMap.wid] & 64 != 0) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei) {
@@ -13827,7 +13070,7 @@ class Hero extends Entity {
                     return true;
                 }
             }
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             var cx3: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             return !(levelMap3.hasColl(cx3, aboveCy));
@@ -13997,12 +13240,7 @@ class Hero extends Entity {
             if (flag5) {
                 var noColl: Bool;
                 if (this.dir == -1) {
-                    var levelMap: LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: LevelMap = this.getLevelMap();
                     var probeX = this.cx - 1;
                     var cy2: Int = this.cy;
                     noColl = !(levelMap.hasColl(probeX, cy2));
@@ -14011,12 +13249,7 @@ class Hero extends Entity {
                 }
                 var flag8: Bool;
                 if (noColl) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var spotK36: Int = 19;                var n37: Int = this.cx + this.cy * levelMap2.wid;
                     var flag9: Bool;
                     if (n37 >= levelMap2.fastSpots.length) {
@@ -14031,12 +13264,7 @@ class Hero extends Entity {
                 }
                 var flag10: Bool;
                 if (flag8) {
-                    var levelMap3: LevelMap;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var spotK37: Int = 19;                var n38: Int = this.cx + (this.cy - 1) * levelMap3.wid;
                     if (n38 >= levelMap3.fastSpots.length) {
                         flag10 = false;
@@ -14049,12 +13277,7 @@ class Hero extends Entity {
                 }
                 var flag11: Bool;
                 if (flag10) {
-                    var levelMap4: LevelMap;
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    var levelMap4: LevelMap = this.getLevelMap();
                     var spotK38: Int = 21;                var n39: Int = this.cx + (this.cy - 1) * levelMap4.wid;
                     var flag: Bool;
                     if (n39 >= levelMap4.fastSpots.length) {
@@ -14072,12 +13295,7 @@ class Hero extends Entity {
                 }
                 var noColl2: Bool;
                 if (this.dir == 1) {
-                    var levelMap5: LevelMap;
-                    if (this._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = this._level.map;
-                    }
+                    var levelMap5: LevelMap = this.getLevelMap();
                     var probeX = this.cx + 1;
                     var cy3: Int = this.cy;
                     noColl2 = !(levelMap5.hasColl(probeX, cy3));
@@ -14086,12 +13304,7 @@ class Hero extends Entity {
                 }
                 var flag13: Bool;
                 if (noColl2) {
-                    var levelMap6: LevelMap;
-                    if (this._level == null) {
-                        levelMap6 = null;
-                    } else {
-                        levelMap6 = this._level.map;
-                    }
+                    var levelMap6: LevelMap = this.getLevelMap();
                     var spotK39: Int = 20;                var n40: Int = this.cx + this.cy * levelMap6.wid;
                     var flag2: Bool;
                     if (n40 >= levelMap6.fastSpots.length) {
@@ -14106,12 +13319,7 @@ class Hero extends Entity {
                 }
                 var flag14: Bool;
                 if (flag13) {
-                    var levelMap7: LevelMap;
-                    if (this._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = this._level.map;
-                    }
+                    var levelMap7: LevelMap = this.getLevelMap();
                     var spotK40: Int = 20;                var n41: Int = this.cx + (this.cy - 1) * levelMap7.wid;
                     if (n41 >= levelMap7.fastSpots.length) {
                         flag14 = false;
@@ -14124,12 +13332,7 @@ class Hero extends Entity {
                 }
                 var flag15: Bool;
                 if (flag14) {
-                    var levelMap8: LevelMap;
-                    if (this._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = this._level.map;
-                    }
+                    var levelMap8: LevelMap = this.getLevelMap();
                     var spotK41: Int = 21;                var n42: Int = this.cx + (this.cy - 1) * levelMap8.wid;
                     var flag16: Bool;
                     if (n42 >= levelMap8.fastSpots.length) {
@@ -14145,12 +13348,7 @@ class Hero extends Entity {
                 if (flag15) {
                     this.setPosCase(this.cx, this.cy - 1, 0.6, 0.8);
                 }
-                var levelMap9: LevelMap;
-                if (this._level == null) {
-                    levelMap9 = null;
-                } else {
-                    levelMap9 = this._level.map;
-                }
+                var levelMap9: LevelMap = this.getLevelMap();
                 var spotK42: Int = 21;            var n43: Int = this.cx + this.cy * levelMap9.wid;
                 var flag17: Bool;
                 if (n43 >= levelMap9.fastSpots.length) {
@@ -14163,12 +13361,7 @@ class Hero extends Entity {
                 if (!flag17) {
                     var flag19: Bool;
                     if (this.dir == -1) {
-                        var levelMap10: LevelMap;
-                        if (this._level == null) {
-                            levelMap10 = null;
-                        } else {
-                            levelMap10 = this._level.map;
-                        }
+                        var levelMap10: LevelMap = this.getLevelMap();
                         var spotK43: Int = 19;                    var n44: Int = this.cx + this.cy * levelMap10.wid;
                         if (n44 >= levelMap10.fastSpots.length) {
                             flag19 = false;
@@ -14181,12 +13374,7 @@ class Hero extends Entity {
                     }
                     if (!flag19) {
                         if (this.dir == 1) {
-                            var levelMap11: LevelMap;
-                            if (this._level == null) {
-                                levelMap11 = null;
-                            } else {
-                                levelMap11 = this._level.map;
-                            }
+                            var levelMap11: LevelMap = this.getLevelMap();
                             var spotK44: Int = 20;                        var n45: Int = this.cx + this.cy * levelMap11.wid;
                             if (n45 >= levelMap11.fastSpots.length) {
                                 flag18 = false;
@@ -14218,20 +13406,10 @@ class Hero extends Entity {
                     var verticalAxis:Float;var neg=12;var pos=10;var dz=controller6.leftDeadZone;     if(controller6.isInputLocked())verticalAxis=0.0;     else if(controller6.parent.isHeld(neg))verticalAxis=-1.0*n46;     else if(controller6.parent.isHeld(pos))verticalAxis=1.0*n46;     else verticalAxis=0.0;
                     var flag21: Bool;
                     if (!(verticalAxis < 0.0) && this.dy + this.bdy < 0.25 && super.distToCeilCase(true) > 4.0) {
-                        var levelMap12: LevelMap;
-                        if (this._level == null) {
-                            levelMap12 = null;
-                        } else {
-                            levelMap12 = this._level.map;
-                        }
+                        var levelMap12: LevelMap = this.getLevelMap();
                         var spotBit=19; var index=this.cx+(this.cy-1)*levelMap12.wid; var flag22:Bool;if(index>=levelMap12.fastSpots.length)flag22=false;else{var spot=levelMap12.fastSpots[index];if(spot!=null&&(spotBit>31?spot.high:spot.low)&1<<spotBit!=0)flag22=true;else flag22=false;}
                         if (!flag22) {
-                            var levelMap13: LevelMap;
-                            if (this._level == null) {
-                                levelMap13 = null;
-                            } else {
-                                levelMap13 = this._level.map;
-                            }
+                            var levelMap13: LevelMap = this.getLevelMap();
                             var spotK45: Int = 20;                        var n47: Int = this.cx + (this.cy - 1) * levelMap13.wid;
                             if (n47 >= levelMap13.fastSpots.length) {
                                 flag21 = false;
@@ -14287,12 +13465,7 @@ class Hero extends Entity {
         }
         var flag24: Bool;
         if (this.collisionMode == CollisionMode.WallGrab && this.dir == -1) {
-            var levelMap14: LevelMap;
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            var levelMap14: LevelMap = this.getLevelMap();
             var spotK46: Int = 14;        var n48: Int = this.cx + this.cy * levelMap14.wid;
             if (n48 >= levelMap14.fastSpots.length) {
                 flag24 = false;
@@ -14305,12 +13478,7 @@ class Hero extends Entity {
         }
         var flag25: Bool;
         if (flag24) {
-            var levelMap15: LevelMap;
-            if (this._level == null) {
-                levelMap15 = null;
-            } else {
-                levelMap15 = this._level.map;
-            }
+            var levelMap15: LevelMap = this.getLevelMap();
             var spotK47: Int = 21;        var n49: Int = this.cx + this.cy * levelMap15.wid;
             var flag26: Bool;
             if (n49 >= levelMap15.fastSpots.length) {
@@ -14329,12 +13497,7 @@ class Hero extends Entity {
         }
         var flag27: Bool;
         if (this.collisionMode == CollisionMode.WallGrab && this.dir == 1) {
-            var levelMap16: LevelMap;
-            if (this._level == null) {
-                levelMap16 = null;
-            } else {
-                levelMap16 = this._level.map;
-            }
+            var levelMap16: LevelMap = this.getLevelMap();
             var spotK48: Int = 15;        var n50: Int = this.cx + this.cy * levelMap16.wid;
             if (n50 >= levelMap16.fastSpots.length) {
                 flag27 = false;
@@ -14347,12 +13510,7 @@ class Hero extends Entity {
         }
         var flag28: Bool;
         if (flag27) {
-            var levelMap17: LevelMap;
-            if (this._level == null) {
-                levelMap17 = null;
-            } else {
-                levelMap17 = this._level.map;
-            }
+            var levelMap17: LevelMap = this.getLevelMap();
             var spotK49: Int = 21;        var n51: Int = this.cx + this.cy * levelMap17.wid;
             var flag29: Bool;
             if (n51 >= levelMap17.fastSpots.length) {
@@ -14371,12 +13529,7 @@ class Hero extends Entity {
         }
         var flag30: Bool;
         if (this.collisionMode == CollisionMode.WallGrab) {
-            var levelMap18: LevelMap;
-            if (this._level == null) {
-                levelMap18 = null;
-            } else {
-                levelMap18 = this._level.map;
-            }
+            var levelMap18: LevelMap = this.getLevelMap();
             var probeCX = this.cx;
             var n52: Int = this.cy - 2;
             if (probeCX >= 0 && probeCX < levelMap18.wid && n52 >= 0 && n52 < levelMap18.hei) {
@@ -14401,12 +13554,7 @@ class Hero extends Entity {
         }
         var flag31: Bool;
         if (this.collisionMode == CollisionMode.WallGrab) {
-            var levelMap19: LevelMap;
-            if (this._level == null) {
-                levelMap19 = null;
-            } else {
-                levelMap19 = this._level.map;
-            }
+            var levelMap19: LevelMap = this.getLevelMap();
             var spotK50: Int = 19;        var n53: Int = this.cx + this.cy * levelMap19.wid;
             var flag32: Bool;
             if (n53 >= levelMap19.fastSpots.length) {
@@ -14421,12 +13569,7 @@ class Hero extends Entity {
         }
         var flag33: Bool;
         if (flag31) {
-            var levelMap20: LevelMap;
-            if (this._level == null) {
-                levelMap20 = null;
-            } else {
-                levelMap20 = this._level.map;
-            }
+            var levelMap20: LevelMap = this.getLevelMap();
             var spotK51: Int = 20;        var n54: Int = this.cx + this.cy * levelMap20.wid;
             var flag34: Bool;
             if (n54 >= levelMap20.fastSpots.length) {
@@ -14484,12 +13627,7 @@ class Hero extends Entity {
             }
             this.dx+=this.runSpd*this.accelFactor*this.dir*this.frameWalkSpd*(1.0+this.speedComboRun*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+(this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getRunSpeedMul())*(this.affects[0].length>0?0:1)*(this.cd.has("walking")?0.75+0.25*Math.sin(this.walkCycle*0.55):1.0)*(this.cd.has("inDeepWater")?0.6:(this.cd.has("inWater")?0.8:1.0));
             if (this.cd.has("inWater")) {
-                var levelMap21: LevelMap;
-                if (this._level == null) {
-                    levelMap21 = null;
-                } else {
-                    levelMap21 = this._level.map;
-                }
+                var levelMap21: LevelMap = this.getLevelMap();
                 if (levelMap21.infos.id == Data.LevelKind.SwampHeart) {
                     this._level.fx.waterWaveSurface((cast this._level.lDisp : SwampHeart).sbWaterFx, (this.cx + this.xr) * 24.0, this.lastWaterY, 0.0, null);
                 }
@@ -14523,12 +13661,7 @@ class Hero extends Entity {
         if(this._level!=null && (this._level==null?null:this._level.map)!=null){       var ground:LevelMap=(this._level==null?null:this._level.map);       var sx=this.cx;var sy=this.cy+1;       if(!(ground.hasColl(sx,sy) && this.yr>=(this._level==null?null:this._level.map).getGroundYr(this.cx,this.cy,this.xr,this.yr) && this.dy==0.0)){         if(!this.ignoreSlopes && Math.abs(this.dy)<0.1){           var slope:LevelMap=(this._level==null?null:this._level.map);           var mx=this.cx;var my=this.cy;           flag36=mx>=0 && mx<slope.wid && my>=0 && my<slope.hei && slope.collisions[mx+my*slope.wid]&512!=0;         }else flag36=false;       }else flag36=true;     }else flag36=false;
         var flag37: Bool;
         if (flag36 && !this.controlsLocked() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.dx != 0.0 && !super.isUnconscious() && this.affects[13].length<=0){
-            var levelMap22: LevelMap;
-            if (this._level == null) {
-                levelMap22 = null;
-            } else {
-                levelMap22 = this._level.map;
-            }
+            var levelMap22: LevelMap = this.getLevelMap();
             var localX = (this.dir == 1 ? 10 : 9);
             var n55: Int = this.cx + this.cy * levelMap22.wid;
             if (n55 >= levelMap22.fastSpots.length) {
@@ -14542,12 +13675,7 @@ class Hero extends Entity {
         }
         var flag38: Bool;
         if (flag37) {
-            var levelMap23: LevelMap;
-            if (this._level == null) {
-                levelMap23 = null;
-            } else {
-                levelMap23 = this._level.map;
-            }
+            var levelMap23: LevelMap = this.getLevelMap();
             var spotK52: Int = 17;        var n56: Int = this.cx + this.dir + (this.cy - 1) * levelMap23.wid;
             var flag39: Bool;
             if (n56 >= levelMap23.fastSpots.length) {
@@ -14568,10 +13696,7 @@ class Hero extends Entity {
             this.dy -= 0.33;
             this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
             this.spr.get_anim().stopWithStateAnims();
-            var play4: AnimManager = this.spr.get_anim().play("rise", null, null);
-            if (!play4.destroyed && play4.stack.length > 0) {
-                play4.stack[play4.stack.length - 1].speed = 1.5;
-            }
+            this.spr.get_anim().play("rise", null, null).setSpeed(1.5);
             var cd15: tool.Cooldown = this.cd;
             cd15.setF("forceRunAnim", 0.35 * this.cd.baseFps, false);
             super.disableRepellingForS(0.5, null);
@@ -14602,12 +13727,7 @@ class Hero extends Entity {
                         }
                         var hasColl3: Bool;
                         if (hasColl) {
-                            var levelMap24: LevelMap;
-                            if (this._level == null) {
-                                levelMap24 = null;
-                            } else {
-                                levelMap24 = this._level.map;
-                            }
+                            var levelMap24: LevelMap = this.getLevelMap();
                             var spotK53: Int = 14;                        var n57: Int = this.cx + this.cy * levelMap24.wid;
                             if (n57 >= levelMap24.fastSpots.length) {
                                 hasColl3 = false;
@@ -14619,12 +13739,7 @@ class Hero extends Entity {
                             hasColl3 = false;
                         }
                         if (hasColl3) {
-                            var levelMap25: LevelMap;
-                            if (this._level == null) {
-                                levelMap25 = null;
-                            } else {
-                                levelMap25 = this._level.map;
-                            }
+                            var levelMap25: LevelMap = this.getLevelMap();
                             var spotK54: Int = 9;                        var n58: Int = this.cx + (this.cy + 1) * levelMap25.wid;
                             var flag42: Bool;
                             if (n58 >= levelMap25.fastSpots.length) {
@@ -14635,12 +13750,7 @@ class Hero extends Entity {
                             }
                             var flag43: Bool;
                             if (!flag42) {
-                                var levelMap26: LevelMap;
-                                if (this._level == null) {
-                                    levelMap26 = null;
-                                } else {
-                                    levelMap26 = this._level.map;
-                                }
+                                var levelMap26: LevelMap = this.getLevelMap();
                                 var spotK55: Int = 10;                            var n59: Int = this.cx + (this.cy + 1) * levelMap26.wid;
                                 var flag44: Bool;
                                 if (n59 >= levelMap26.fastSpots.length) {
@@ -14677,12 +13787,7 @@ class Hero extends Entity {
                         }
                         var hasColl4: Bool;
                         if (hasColl2) {
-                            var levelMap27: LevelMap;
-                            if (this._level == null) {
-                                levelMap27 = null;
-                            } else {
-                                levelMap27 = this._level.map;
-                            }
+                            var levelMap27: LevelMap = this.getLevelMap();
                             var spotK56: Int = 15;                        var n60: Int = this.cx + this.cy * levelMap27.wid;
                             if (n60 >= levelMap27.fastSpots.length) {
                                 hasColl4 = false;
@@ -14694,12 +13799,7 @@ class Hero extends Entity {
                             hasColl4 = false;
                         }
                         if (hasColl4) {
-                            var levelMap28: LevelMap;
-                            if (this._level == null) {
-                                levelMap28 = null;
-                            } else {
-                                levelMap28 = this._level.map;
-                            }
+                            var levelMap28: LevelMap = this.getLevelMap();
                             var spotK57: Int = 9;                        var n61: Int = this.cx + (this.cy + 1) * levelMap28.wid;
                             var spotB:Bool;                        if (n61 >= levelMap28.fastSpots.length) {
                                 spotB = false;
@@ -14709,12 +13809,7 @@ class Hero extends Entity {
                             }
                             var flag46: Bool;
                             if (!spotB) {
-                                var levelMap29: LevelMap;
-                                if (this._level == null) {
-                                    levelMap29 = null;
-                                } else {
-                                    levelMap29 = this._level.map;
-                                }
+                                var levelMap29: LevelMap = this.getLevelMap();
                                 var spotK58: Int = 10;                            var n62: Int = this.cx + (this.cy + 1) * levelMap29.wid;
                                 var flag47: Bool;
                                 if (n62 >= levelMap29.fastSpots.length) {
@@ -14734,12 +13829,7 @@ class Hero extends Entity {
                     }
                     var flag48: Bool;
                     if (this.canJumpThroughUp()) {
-                        var levelMap30: LevelMap;
-                        if (this._level == null) {
-                            levelMap30 = null;
-                        } else {
-                            levelMap30 = this._level.map;
-                        }
+                        var levelMap30: LevelMap = this.getLevelMap();
                         var localX = this.cx;
                         var n63: Int = this.cy + 1;
                         flag48 = !(levelMap30.hasColl(localX, n63));
@@ -14748,20 +13838,10 @@ class Hero extends Entity {
                     }
                     if (flag48) {
                         var current=1;var reachLimit=3;while(current<reachLimit){var d=current++;
-                            var levelMap31: LevelMap;
-                            if (this._level == null) {
-                                levelMap31 = null;
-                            } else {
-                                levelMap31 = this._level.map;
-                            }
+                            var levelMap31: LevelMap = this.getLevelMap();
                             var cx3=this.cx;var diff=this.cy-d;
                             var flag49:Bool=if(levelMap31.hasColl(cx3,diff)){
-                                var levelMap32: LevelMap;
-                                if (this._level == null) {
-                                    levelMap32 = null;
-                                } else {
-                                    levelMap32 = this._level.map;
-                                }
+                                var levelMap32: LevelMap = this.getLevelMap();
                                 var cx4: Int = this.cx;
                                 var py=this.cy-d;if(cx4>=0 && cx4<levelMap32.wid && py>=0 && py<levelMap32.hei){if(levelMap32.collisions[cx4+py*levelMap32.wid]&8!=0){
                                         if(levelMap32.hasColl(cx4,py+1)){
@@ -14780,24 +13860,14 @@ class Hero extends Entity {
                             };
                             var flag50: Bool;
                             if (flag49 && this.ignoreGround == null && !this.cd.has("jumpThroughUp")) {
-                                var levelMap33: LevelMap;
-                                if (this._level == null) {
-                                    levelMap33 = null;
-                                } else {
-                                    levelMap33 = this._level.map;
-                                }
+                                var levelMap33: LevelMap = this.getLevelMap();
                                 var cx5: Int = this.cx;
                                 var iy=this.cy-d-1;flag50=!(cx5>=0 && cx5<levelMap33.wid && iy>=0 && iy<levelMap33.hei && levelMap33.collisions[cx5+iy*levelMap33.wid]&512!=0);
                             } else {
                                 flag50 = false;
                             }
                             if (flag50) {
-                                var levelMap34: LevelMap;
-                                if (this._level == null) {
-                                    levelMap34 = null;
-                                } else {
-                                    levelMap34 = this._level.map;
-                                }
+                                var levelMap34: LevelMap = this.getLevelMap();
                                 var cx6: Int = this.cx;
                                 var jy=this.cy-d-1;
                                 if(!levelMap34.hasColl(cx6,jy)){
@@ -15068,12 +14138,7 @@ class Hero extends Entity {
                 cd31.setF("upTilt", this.cameraTiltDelay * this.cd.baseFps, false);
             }}
         var flag3426_0:Null<Int>=null;var flag3426_1:Null<Int>=null;    var n65: Null<Int> = 0;var flag3426_2:Null<Int>=null;var flag3426_3:Null<Int>=null;
-        var levelMap35: LevelMap;
-        if (this._level == null) {
-            levelMap35 = null;
-        } else {
-            levelMap35 = this._level.map;
-        }
+        var levelMap35: LevelMap = this.getLevelMap();
         var infosFlagsProps: Data.Level_flagsProps = levelMap35.infos.flagsProps;
         var isToxic:Bool;    if (flag3426_0 != null) {
             isToxic = infosFlagsProps.genFlags.toInt() & 1 << cast(flag3426_0, Int) != 0;
@@ -15110,12 +14175,7 @@ class Hero extends Entity {
             }
         }
         {var flag3472_0:Null<Int>=null;var flag3472_1:Null<Int>=null;    var n66: Null<Int> = 4;var flag3472_2:Null<Int>=null;var flag3472_3:Null<Int>=null;
-            var levelMap36: LevelMap;
-            if (this._level == null) {
-                levelMap36 = null;
-            } else {
-                levelMap36 = this._level.map;
-            }
+            var levelMap36: LevelMap = this.getLevelMap();
             var infosFlagsProps2: Data.Level_flagsProps = levelMap36.infos.flagsProps;
             var flag58: Bool;
             if (flag3472_0 != null) {
@@ -15247,11 +14307,7 @@ class Hero extends Entity {
                     var tr0_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        levelMap = this.getLevelMap();
                         var tr0_eCx: Int = e.cx;
                         var tr0_eCy: Int = e.cy;
                         hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -15271,19 +14327,11 @@ class Hero extends Entity {
                             var tr0_var29: Int = centerCy;
                             var tr0_var30: Int = eCx;
                             var tr0_var31: Int = eCenterCy;
-                            if ((this : Entity)._level == null) {
-                                levelMap2 = null;
-                            } else {
-                                levelMap2 = (this : Entity)._level.map;
-                            }
+                            levelMap2 = (this : Entity).getLevelMap();
                             var tr0_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap3 = null;
-                                    } else {
-                                        levelMap3 = (this : Entity)._level.map;
-                                    }
+                                    levelMap3 = (this : Entity).getLevelMap();
                                     if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                         if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                             if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -15306,11 +14354,7 @@ class Hero extends Entity {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = (this : Entity)._level.map;
-                                }
+                                levelMap4 = (this : Entity).getLevelMap();
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -15324,19 +14368,11 @@ class Hero extends Entity {
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = (this : Entity)._level.map;
-                                }
+                                levelMap5 = (this : Entity).getLevelMap();
                                 var tr0_var44: Bool;
                                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap6 = null;
-                                        } else {
-                                            levelMap6 = (this : Entity)._level.map;
-                                        }
+                                        levelMap6 = (this : Entity).getLevelMap();
                                         if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                             if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                                 if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -15359,11 +14395,7 @@ class Hero extends Entity {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap7 = null;
-                                    } else {
-                                        levelMap7 = (this : Entity)._level.map;
-                                    }
+                                    levelMap7 = (this : Entity).getLevelMap();
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -15411,19 +14443,11 @@ class Hero extends Entity {
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap8 = null;
-                                        } else {
-                                            levelMap8 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap8 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var58: Bool;
                                         if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap9 = tr0_rtOwner0.getLevelMap();
                                                 if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                         if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -15446,11 +14470,7 @@ class Hero extends Entity {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap10 = null;
-                                            } else {
-                                                levelMap10 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap10 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
@@ -15475,19 +14495,11 @@ class Hero extends Entity {
                                     }
                                 } else {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap11 = null;
-                                        } else {
-                                            levelMap11 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap11 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var571: Bool;
                                         if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap12 = tr0_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                     if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                         if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -15510,11 +14522,7 @@ class Hero extends Entity {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap13 = null;
-                                            } else {
-                                                levelMap13 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap13 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {
@@ -15627,12 +14635,7 @@ class Hero extends Entity {
         }
         var hasColl3: Bool;
         if (this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls && !this.cd.has("fatalFalling")) {
-            var levelMap37: LevelMap;
-            if (this._level == null) {
-                levelMap37 = null;
-            } else {
-                levelMap37 = this._level.map;
-            }
+            var levelMap37: LevelMap = this.getLevelMap();
             var cx12: Int = this.cx;
             var cy17: Int = this.cy;
             hasColl3 = levelMap37.hasColl(cx12, cy17);
@@ -15641,12 +14644,7 @@ class Hero extends Entity {
         }
         var flag61: Bool;
         if (hasColl3) {
-            var levelMap38: LevelMap;
-            if (this._level == null) {
-                levelMap38 = null;
-            } else {
-                levelMap38 = this._level.map;
-            }
+            var levelMap38: LevelMap = this.getLevelMap();
             var cx13: Int = this.cx;
             var cy18: Int = this.cy;
             var flag62: Bool;
@@ -15690,12 +14688,7 @@ class Hero extends Entity {
             }
         }
         var moved:Bool;    if (this.cd.has("inWall")) {
-            var levelMap39: LevelMap;
-            if (this._level == null) {
-                levelMap39 = null;
-            } else {
-                levelMap39 = this._level.map;
-            }
+            var levelMap39: LevelMap = this.getLevelMap();
             var cx14: Int = this.cx;
             var cy19: Int = this.cy;
             moved = !(levelMap39.hasColl(cx14, cy19));
@@ -15765,11 +14758,7 @@ class Hero extends Entity {
                     var tr1_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        levelMap = this.getLevelMap();
                         var tr1_eCx: Int = e.cx;
                         var tr1_eCy: Int = e.cy;
                         hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -15788,19 +14777,11 @@ class Hero extends Entity {
                             var tr1_var29: Int = centerCy;
                             var tr1_var30: Int = eCx;
                             var tr1_var31: Int = eCenterCy;
-                            if ((this : Entity)._level == null) {
-                                levelMap2 = null;
-                            } else {
-                                levelMap2 = (this : Entity)._level.map;
-                            }
+                            levelMap2 = (this : Entity).getLevelMap();
                             var tr1_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap3 = null;
-                                    } else {
-                                        levelMap3 = (this : Entity)._level.map;
-                                    }
+                                    levelMap3 = (this : Entity).getLevelMap();
                                     if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                         if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                             if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -15823,11 +14804,7 @@ class Hero extends Entity {
                             }
                             var tr1_var40: Bool;
                             if (!tr1_var37) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = (this : Entity)._level.map;
-                                }
+                                levelMap4 = (this : Entity).getLevelMap();
                                 var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -15841,19 +14818,11 @@ class Hero extends Entity {
                             }
                             var tr1_var341: Bool;
                             if (tr1_var40) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = (this : Entity)._level.map;
-                                }
+                                levelMap5 = (this : Entity).getLevelMap();
                                 var tr1_var44: Bool;
                                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap6 = null;
-                                        } else {
-                                            levelMap6 = (this : Entity)._level.map;
-                                        }
+                                        levelMap6 = (this : Entity).getLevelMap();
                                         if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                             if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                                 if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -15876,11 +14845,7 @@ class Hero extends Entity {
                                 }
                                 var tr1_var45: Bool;
                                 if (!tr1_var44) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap7 = null;
-                                    } else {
-                                        levelMap7 = (this : Entity)._level.map;
-                                    }
+                                    levelMap7 = (this : Entity).getLevelMap();
                                     var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -15928,19 +14893,11 @@ class Hero extends Entity {
                                 var tr1_var361: Bool = true;
                                 if (tr1_var350) {
                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap8 = null;
-                                        } else {
-                                            levelMap8 = tr1_rtOwner0._level.map;
-                                        }
+                                        levelMap8 = tr1_rtOwner0.getLevelMap();
                                         var tr1_var58: Bool;
                                         if (!(tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = tr1_rtOwner0._level.map;
-                                                }
+                                                levelMap9 = tr1_rtOwner0.getLevelMap();
                                                 if (tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     if (levelMap9.collisions[tr1_var49 + i * levelMap9.wid] & 8 != 0) {
                                                         if (levelMap9.hasColl(tr1_var49, i + 1)) {
@@ -15963,11 +14920,7 @@ class Hero extends Entity {
                                         }
                                         var tr1_var60: Bool;
                                         if (!tr1_var58) {
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap10 = null;
-                                            } else {
-                                                levelMap10 = tr1_rtOwner0._level.map;
-                                            }
+                                            levelMap10 = tr1_rtOwner0.getLevelMap();
                                             var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                             var cellIdx: Int = tr1_var49 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
@@ -15992,19 +14945,11 @@ class Hero extends Entity {
                                     }
                                 } else {
                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap11 = null;
-                                        } else {
-                                            levelMap11 = tr1_rtOwner0._level.map;
-                                        }
+                                        levelMap11 = tr1_rtOwner0.getLevelMap();
                                         var tr1_var571: Bool;
                                         if (!(i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei ? levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = tr1_rtOwner0._level.map;
-                                                }
+                                                levelMap12 = tr1_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap12.wid && tr1_var49 >= 0 && tr1_var49 < levelMap12.hei) {
                                                     if (levelMap12.collisions[i + tr1_var49 * levelMap12.wid] & 8 != 0) {
                                                         if (levelMap12.hasColl(i, tr1_var49 + 1)) {
@@ -16027,11 +14972,7 @@ class Hero extends Entity {
                                         }
                                         var tr1_var581: Bool;
                                         if (!tr1_var571) {
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap13 = null;
-                                            } else {
-                                                levelMap13 = tr1_rtOwner0._level.map;
-                                            }
+                                            levelMap13 = tr1_rtOwner0.getLevelMap();
                                             var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                             var cellIdx: Int = i + tr1_var49 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {
@@ -16191,12 +15132,7 @@ class Hero extends Entity {
                 }
             }
         }
-        var levelMap40: LevelMap;
-        if (this._level == null) {
-            levelMap40 = null;
-        } else {
-            levelMap40 = this._level.map;
-        }
+        var levelMap40: LevelMap = this.getLevelMap();
         var flag4703_0:Null<Int>=null;var flag4703_1:Null<Int>=null;    var n72: Null<Int> = 3;var flag4703_2:Null<Int>=null;var flag4703_3:Null<Int>=null;
         var infosFlagsProps3: Data.Level_flagsProps = levelMap40.infos.flagsProps;
         var flag63: Bool;
@@ -16223,12 +15159,7 @@ class Hero extends Entity {
                 var overflowRatio: Float = (value29 < 0.0 ? 0.0 : (value29 > 1.0 ? 1.0 : value29));
                 var dmg: Float = this.darknessHitPowerMin + overflowRatio * (this.darknessHitPowerMax - this.darknessHitPowerMin);
                 var attacker:Entity=null;            var dmg2: Dynamic = dmg;
-                var levelMap41: LevelMap;
-                if (this._level == null) {
-                    levelMap41 = null;
-                } else {
-                    levelMap41 = this._level.map;
-                }
+                var levelMap41: LevelMap = this.getLevelMap();
                 a = tool.atk.AttackUtils.createFromMob(attacker, Const.scaleMobValueToTier(dmg2, levelMap41.mobDmgTier), null);
                 a.addTag(9);
                 a.addTag(7);
@@ -16264,11 +15195,7 @@ class Hero extends Entity {
         var infosFlagsProps2: Data.Level_flagsProps;
         var infectionToRemove: Float;
         var newInfectionValue: Float;
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        user = this.getUser();
         if (user.br_hasInfection() && this.oldTime > 0.0 && !this.pauseInfection) {
             var deltaTime: Float = this._level.game.data.gameTimeS - this.oldTime;
             if (this._level.get_totalMobCount() == 0) {
@@ -16279,11 +15206,7 @@ class Hero extends Entity {
             var noFlag: Bool;
             if (normPercentMobsLeft < this.infectionMobLeftPercentage) {
                 n = 0;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 infosFlagsProps = levelMap.infos.flagsProps;
                 var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
                     || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
@@ -16295,11 +15218,7 @@ class Hero extends Entity {
             if (!noFlag) {
                 if (normPercentMobsLeft == 0.0) {
                     n2 = 0;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     infosFlagsProps2 = levelMap2.infos.flagsProps;
                     flag3 = null != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(n2, Int) != 0 : null == null
                         || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
@@ -16842,11 +15761,7 @@ while (e.hasNext()) {
         var tr0_rtOwner0:Entity = g;
         var hasColl: Bool;
         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-            if (g._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = g._level.map;
-            }
+            levelMap = g.getLevelMap();
             var tr0_eCx: Int = e.cx;
             var tr0_eCy: Int = e.cy;
             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -17006,19 +15921,11 @@ while (e.hasNext()) {
                     var tr0_var361: Bool = true;
                     if (tr0_var350) {
                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap8 = null;
-                            } else {
-                                levelMap8 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap8 = tr0_rtOwner0.getLevelMap();
                             var tr0_var58: Bool;
                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap9 = null;
-                                    } else {
-                                        levelMap9 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap9 = tr0_rtOwner0.getLevelMap();
                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -17041,11 +15948,7 @@ while (e.hasNext()) {
                             }
                             var tr0_var60: Bool;
                             if (!tr0_var58) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap10 = null;
-                                } else {
-                                    levelMap10 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap10 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -17071,19 +15974,11 @@ while (e.hasNext()) {
                         }
                     } else {
                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap11 = null;
-                            } else {
-                                levelMap11 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap11 = tr0_rtOwner0.getLevelMap();
                             var tr0_var571: Bool;
                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap12 = null;
-                                    } else {
-                                        levelMap12 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap12 = tr0_rtOwner0.getLevelMap();
                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -17106,11 +16001,7 @@ while (e.hasNext()) {
                             }
                             var tr0_var581: Bool;
                             if (!tr0_var571) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap13 = null;
-                                } else {
-                                    levelMap13 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap13 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                 if (cellIdx >= levelMap13.fastSpots.length) {

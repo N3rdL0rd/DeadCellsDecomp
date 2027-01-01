@@ -77,7 +77,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cd.has("unlockedSomething") && !this._level.game.hasCinematic()) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (user.story.getNpcProgress(this.npcId) == 1) {
                 var cd2: tool.Cooldown = this.cd;
                 cd2.unset("unlockedSomething");

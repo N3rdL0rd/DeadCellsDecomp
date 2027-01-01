@@ -66,11 +66,7 @@ class EnterDualBehemoth extends GameCinematic {
         if (boss2._level == null) {
             roomAt = null;
         } else {
-            if (boss2._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = boss2._level.map;
-            }
+            levelMap = boss2.getLevelMap();
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         var value: Float = this.boss.battleZone.width / 2.0;
@@ -103,11 +99,7 @@ class EnterDualBehemoth extends GameCinematic {
         if (boss2._level == null) {
             roomAt = null;
         } else {
-            if (boss2._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = boss2._level.map;
-            }
+            levelMap = boss2.getLevelMap();
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.heroWalkUntil(hero, (roomAt.x + this.boss.battleZone.cx + this.boss.battleZone.width / 3.0) * 24.0, 1, (null : (Void -> Void)));
@@ -126,8 +118,7 @@ class EnterDualBehemoth extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(hero, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 0.8, 300.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(0.8, 300.0);
         }, 0, null);
                 this.cm.__add(function() {
         var room: Room;
@@ -176,8 +167,7 @@ class EnterDualBehemoth extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.secondBoss.spr.get_anim().play("behemothRise", null, null).play("behemothWalkIdleB", 1, true);

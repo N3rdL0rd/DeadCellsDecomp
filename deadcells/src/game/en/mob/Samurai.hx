@@ -45,7 +45,7 @@ class Samurai extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -63,7 +63,7 @@ class Samurai extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -90,10 +90,7 @@ class Samurai extends en.Mob {
         return false;
         };
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         var baseX: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
         var endX: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
@@ -106,11 +103,7 @@ class Samurai extends en.Mob {
         this._level.fx.tailLineFree(baseX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, endX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16768256, 1.0, 1.0, 0.5);
         };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         atk.playReleaseSfx(null, null);
         return;
         };
@@ -168,11 +161,7 @@ class Samurai extends en.Mob {
                 var this2: Entity = this;
                 var flag: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     var e1Cx: Int = e.cx;
                     var e1Cy: Int = e.cy;
                     flag = !(e1Cx >= 0 && e1Cx < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei)
@@ -199,22 +188,14 @@ class Samurai extends en.Mob {
                         var n4: Int = n8;
                         var n5: Int = n9;
                         var n12: Int = n10;
-                        if (this2._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this2._level.map;
-                        }
+                        levelMap2 = this2.getLevelMap();
                         var flag3: Bool = cx >= 0 && cx < levelMap2.wid && n8 >= 0 && n8 < levelMap2.hei && (!levelMap2.hasColl(cx, n8) || levelMap2.collisions[cx + n8 * levelMap2.wid] & 4 != 0) || rtFlag && ({
-                            var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
+                            var oneWayMap: LevelMap = this2.getLevelMap();
                             cx >= 0 && cx < oneWayMap.wid && n8 >= 0 && n8 < oneWayMap.hei && oneWayMap.collisions[cx + n8 * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(cx, n8 + 1) || ({ var probeY: Int = n8 - 1; cx >= 0 && cx < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[cx + probeY * oneWayMap.wid] & 512 != 0; }));
                         });
                         var flag4: Bool;
                         if (!flag3) {
-                            if (this2._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = this2._level.map;
-                            }
+                            levelMap4 = this2.getLevelMap();
                             var rtLimit2: Int = cast(rtLimit, Int);
                             var cellIdx: Int = cx + n8 * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -228,22 +209,14 @@ class Samurai extends en.Mob {
                         }
                         var flag8: Bool;
                         if (flag4) {
-                            if (this2._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = this2._level.map;
-                            }
+                            levelMap5 = this2.getLevelMap();
                             var flag6: Bool = n9 >= 0 && n9 < levelMap5.wid && n10 >= 0 && n10 < levelMap5.hei && (!levelMap5.hasColl(n9, n10) || levelMap5.collisions[n9 + n10 * levelMap5.wid] & 4 != 0) || rtFlag && ({
-                                var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var oneWayMap: LevelMap = this2.getLevelMap();
                                 n9 >= 0 && n9 < oneWayMap.wid && n10 >= 0 && n10 < oneWayMap.hei && oneWayMap.collisions[n9 + n10 * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(n9, n10 + 1) || ({ var probeY: Int = n10 - 1; n9 >= 0 && n9 < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[n9 + probeY * oneWayMap.wid] & 512 != 0; }));
                             });
                             var flag7: Bool;
                             if (!flag6) {
-                                if (this2._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = this2._level.map;
-                                }
+                                levelMap7 = this2.getLevelMap();
                                 var rtLimit3: Int = cast(rtLimit, Int);
                                 var cellIdx: Int = n9 + n10 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -291,22 +264,14 @@ class Samurai extends en.Mob {
                             var sightCheckCase2: Bool = true;
                             if (flag16) {
                                 for (i in n11...n5 + 1) {
-                                    if (this2._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = this2._level.map;
-                                    }
+                                    levelMap8 = this2.getLevelMap();
                                     var flag10: Bool = n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (!levelMap8.hasColl(n25, i) || levelMap8.collisions[n25 + i * levelMap8.wid] & 4 != 0) || rtFlag && ({
-                                        var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
+                                        var oneWayMap: LevelMap = this2.getLevelMap();
                                         n25 >= 0 && n25 < oneWayMap.wid && i >= 0 && i < oneWayMap.hei && oneWayMap.collisions[n25 + i * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(n25, i + 1) || ({ var probeY: Int = i - 1; n25 >= 0 && n25 < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[n25 + probeY * oneWayMap.wid] & 512 != 0; }));
                                     });
                                     var flag11: Bool;
                                     if (!flag10) {
-                                        if (this2._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = this2._level.map;
-                                        }
+                                        levelMap10 = this2.getLevelMap();
                                         var rtLimit4: Int = cast(rtLimit, Int);
                                         var cellIdx: Int = n25 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -332,22 +297,14 @@ class Samurai extends en.Mob {
                                 }
                             } else {
                                 for (i2 in n11...n5 + 1) {
-                                    if (this2._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = this2._level.map;
-                                    }
+                                    levelMap11 = this2.getLevelMap();
                                     var flag13: Bool = i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei && (!levelMap11.hasColl(i2, n25) || levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 != 0) || rtFlag && ({
-                                        var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
+                                        var oneWayMap: LevelMap = this2.getLevelMap();
                                         i2 >= 0 && i2 < oneWayMap.wid && n25 >= 0 && n25 < oneWayMap.hei && oneWayMap.collisions[i2 + n25 * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(i2, n25 + 1) || ({ var probeY: Int = n25 - 1; i2 >= 0 && i2 < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[i2 + probeY * oneWayMap.wid] & 512 != 0; }));
                                     });
                                     var flag14: Bool;
                                     if (!flag13) {
-                                        if (this2._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = this2._level.map;
-                                        }
+                                        levelMap13 = this2.getLevelMap();
                                         var rtLimit5: Int = cast(rtLimit, Int);
                                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -576,11 +533,7 @@ class Samurai extends en.Mob {
                                 }
                                 this.bulletProtec = b;
                                 var dirToBullet: Int = (b == null ? this.dir : ((this.cx + this.xr) * 24.0 > (b.cx + b.xr) * 24.0 ? -1 : 1));
-                                var newDir: Int = (dirToBullet >= 0 ? 1 : -1);
-                                if (this.onDirChange != null && this.dir != newDir) {
-                                    this.onDirChange(newDir);
-                                }
-                                @:bypassAccessor this.dir = newDir;
+                                this.dir = dirToBullet;
                                 this.spr.get_anim().stopWithStateAnims();
                                 super.setAffectS(6, this.stanceInf.coolDown);
                                 super.lockAiS(this.stanceInf.coolDown);
@@ -596,11 +549,7 @@ class Samurai extends en.Mob {
                 var bulletProtec: en.Bullet;
                 bulletProtec = this.bulletProtec;
                 var dirToBullet2: Int = (bulletProtec == null ? this.dir : ((this.cx + this.xr) * 24.0 > (bulletProtec.cx + bulletProtec.xr) * 24.0 ? -1 : 1));
-                var newDir2: Int = (dirToBullet2 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != newDir2) {
-                    this.onDirChange(newDir2);
-                }
-                @:bypassAccessor this.dir = newDir2;
+                this.dir = dirToBullet2;
             }
         }
         var flag3: Bool;
@@ -685,11 +634,7 @@ class Samurai extends en.Mob {
             inRange = false;
         }
         if (inRange) {
-            var dir2: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = -this.dir;
         }
     }
 

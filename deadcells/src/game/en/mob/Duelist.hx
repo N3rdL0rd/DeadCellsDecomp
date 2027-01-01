@@ -42,15 +42,15 @@ class Duelist extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -72,15 +72,15 @@ class Duelist extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -129,7 +129,7 @@ class Duelist extends en.Mob {
         if (!this.moveBlocked()) {
             var dx: Float = -this.dir * cast(this.backDashInf.props.distance, Float) * 24.0;
             while (true) {
-                if (!(!((this._level == null ? null : this._level.map).hasColl(this.cx + Std.int(dx / 24.0), this.cy)) ? !((this._level == null ? null : this._level.map).hasColl(this.cx + Std.int(dx / 24.0), this.cy + 1)) : true)) {
+                if (!(!(this.getLevelMap().hasColl(this.cx + Std.int(dx / 24.0), this.cy)) ? !(this.getLevelMap().hasColl(this.cx + Std.int(dx / 24.0), this.cy + 1)) : true)) {
                     break;
                 }
                 dx += this.dir * 24;
@@ -210,7 +210,7 @@ class Duelist extends en.Mob {
             }
             var rtMotionDefault2: Bool;
             if (flag2) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var spotK: Int = 17;
                 var idx: Int = this.aTarget.cx + dirTo * distBehind + this.get_pf().walkY * levelMap2.wid;
                 if (idx >= levelMap2.fastSpots.length) {
@@ -225,7 +225,7 @@ class Duelist extends en.Mob {
                 rtMotionDefault2 = rtMotionDefault;
             }
             if (rtMotionDefault2) {
-                levelMap = (this._level == null ? null : this._level.map);
+                levelMap = this.getLevelMap();
             } else {
                 return false;
             }
@@ -276,19 +276,13 @@ class Duelist extends en.Mob {
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
                 atk.addFrontRect(inf.radius, 2.0, null, null, null);
                 atk.dynOnChargeStart = () -> {
-                var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float));
                 atk.playChargeSfx(null, null);
                 this.cancelVelocities();
                 return;
             };
                 atk.dynOnAttackAnim = () -> {
-                var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
                 if (followUp != null) {
                     this.spr.get_anim().stopOnLastFrame();
                 }
@@ -424,13 +418,13 @@ class Duelist extends en.Mob {
             super.setPosPixel(this.backDashX, (this.cy + this.yr) * 24.0 - 1e-06);
         } else {
             var flag: Bool;
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var groundMap: LevelMap = this.getLevelMap();
                 var groundX: Int = this.cx;
                 var groundY: Int = this.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeMap: LevelMap = this.getLevelMap();
                         var slopeX: Int = this.cx;
                         var slopeY: Int = this.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

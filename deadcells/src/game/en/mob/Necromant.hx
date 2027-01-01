@@ -45,34 +45,18 @@ class Necromant extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -80,11 +64,7 @@ class Necromant extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -114,34 +94,18 @@ class Necromant extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -149,11 +113,7 @@ class Necromant extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -182,18 +142,12 @@ class Necromant extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, true, null);
         atk.dynOnChargeStart = function(): Void {
-            var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             this.isFleeing = false;
         };
         atk.dynOnAttackAnim = function(): Void {
-            var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnChargeComplete = function(): Void {
@@ -218,18 +172,12 @@ class Necromant extends en.Mob {
             this.reviveSkill.interrupt();
             return;
         }
-        var loop: AnimManager = this.spr.get_anim().play(this.reviveSkillInf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(this.reviveSkillInf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(this.reviveSkillInf.chargeAnim, null, null).loop(null).setSpeed(cast(this.reviveSkillInf.chargeAnimSpd, Float));
         this.reviveSkill.playChargeSfx(null, null);
         return;
     };
         this.reviveSkill.dynOnAttackAnim = function() {
-        var play: AnimManager = this.spr.get_anim().play(this.reviveSkillInf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(this.reviveSkillInf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(this.reviveSkillInf.execAnim, null, null).setSpeed(cast(this.reviveSkillInf.execAnimSpd, Float));
     };
         this.reviveSkill.dynOnChargeComplete = () -> {
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, this.reviveSkill.getCastSpeed(), null);
@@ -263,18 +211,12 @@ class Necromant extends en.Mob {
             return false;
     };
         atk2.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -485,13 +427,13 @@ class Necromant extends en.Mob {
         this.isFleeing = false;
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
             var flag: Bool;
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                if (!(levelMap.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(levelMap.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap2: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx;
                         var cy: Int = this.cy;
                         flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
@@ -539,20 +481,12 @@ class Necromant extends en.Mob {
     public override function postUpdate(): Void {
         var hasChanged: Bool = false;
         if (this.isFleeing && !super.hasSkillCharging()) {
-            var dir: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = -this.dir;
             hasChanged = true;
         }
         super.postUpdate();
         if (hasChanged) {
-            var dir2: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = -this.dir;
         }
     }
 

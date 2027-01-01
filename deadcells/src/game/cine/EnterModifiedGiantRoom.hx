@@ -169,8 +169,7 @@ class EnterModifiedGiantRoom extends GameCinematic {
         }
         this.boss.setLeftFloorState(false);
         this.boss.setRightFloorState(false);
-        var viewport: Viewport = this.boss._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this.boss._level.viewport.tweenZoom(1.0, 500.0);
         this.boss.unlockAi();
         this.boss.setReady();
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);

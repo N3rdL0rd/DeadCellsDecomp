@@ -22,25 +22,25 @@ class FlipPF extends en.LevelTrap {
         this.xr = (width % 2 == 0 ? 0.0 : 0.5);
         this.yr = 0.5;
         this.closed = true;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         levelMap.removeSpot(14, this.xLeft, cy);
-        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap2: LevelMap = this.getLevelMap();
         levelMap2.removeSpot(15, this.xRight, cy);
         var spY: Int = cy + 1;
-        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap3: LevelMap = this.getLevelMap();
         levelMap3.removeSpot(14, this.xLeft, spY);
-        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap4: LevelMap = this.getLevelMap();
         levelMap4.removeSpot(15, this.xRight, spY);
         spY = cy + 2;
-        var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap5: LevelMap = this.getLevelMap();
         levelMap5.removeSpot(14, this.xLeft, spY);
-        var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap6: LevelMap = this.getLevelMap();
         levelMap6.removeSpot(15, this.xRight, spY);
         var nextXRight: Int = this.xRight + 1;
         for (x in this.xLeft...nextXRight) {
-            var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap7: LevelMap = this.getLevelMap();
             levelMap7.addSpot(25, x, cy - 1);
-            var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap8: LevelMap = this.getLevelMap();
             levelMap8.addSpot(25, x, cy);
         }
         this.setCollisionState(true);
@@ -115,7 +115,7 @@ class FlipPF extends en.LevelTrap {
 
     public function setCollisionState(closed: Bool): Void {
     for (x in 0...this.get_width()) {
-        var m:LevelMap = this._level == null ? null : this._level.map;
+        var m:LevelMap = this.getLevelMap();
         var c:Int = m.collisions[this.xLeft + x + this.cy * m.wid];
         var nc:Bool = !closed;
         var c2:Int = nc ? c | 4 : c & -5;
@@ -129,27 +129,27 @@ class FlipPF extends en.LevelTrap {
             c2 = c2 & -2;
             c = c2;
         }
-        var m2:LevelMap = this._level == null ? null : this._level.map;
+        var m2:LevelMap = this.getLevelMap();
         m2.collisions[this.xLeft + x + this.cy * m2.wid] = c;
     }
     if (closed) {
-        if (!((this._level == null ? null : this._level.map)).hasColl(this.xLeft - 1, this.cy)) {
-            (this._level == null ? null : this._level.map).addSpot(15, this.xLeft - 1, this.cy);
-            (this._level == null ? null : this._level.map).addSpot(15, this.xLeft - 1, this.cy + 1);
-            (this._level == null ? null : this._level.map).addSpot(15, this.xLeft - 1, this.cy + 2);
+        if (!(this.getLevelMap()).hasColl(this.xLeft - 1, this.cy)) {
+            this.getLevelMap().addSpot(15, this.xLeft - 1, this.cy);
+            this.getLevelMap().addSpot(15, this.xLeft - 1, this.cy + 1);
+            this.getLevelMap().addSpot(15, this.xLeft - 1, this.cy + 2);
         }
-        if (!((this._level == null ? null : this._level.map)).hasColl(this.xRight + 1, this.cy)) {
-            (this._level == null ? null : this._level.map).addSpot(14, this.xRight + 1, this.cy);
-            (this._level == null ? null : this._level.map).addSpot(14, this.xRight + 1, this.cy + 1);
-            (this._level == null ? null : this._level.map).addSpot(14, this.xRight + 1, this.cy + 2);
+        if (!(this.getLevelMap()).hasColl(this.xRight + 1, this.cy)) {
+            this.getLevelMap().addSpot(14, this.xRight + 1, this.cy);
+            this.getLevelMap().addSpot(14, this.xRight + 1, this.cy + 1);
+            this.getLevelMap().addSpot(14, this.xRight + 1, this.cy + 2);
         }
     } else {
-        (this._level == null ? null : this._level.map).removeSpot(14, this.xLeft - 1, this.cy);
-        (this._level == null ? null : this._level.map).removeSpot(15, this.xRight + 1, this.cy);
-        (this._level == null ? null : this._level.map).removeSpot(14, this.xLeft - 1, this.cy + 1);
-        (this._level == null ? null : this._level.map).removeSpot(15, this.xRight + 1, this.cy + 1);
-        (this._level == null ? null : this._level.map).removeSpot(14, this.xLeft - 1, this.cy + 2);
-        (this._level == null ? null : this._level.map).removeSpot(15, this.xRight + 1, this.cy + 2);
+        this.getLevelMap().removeSpot(14, this.xLeft - 1, this.cy);
+        this.getLevelMap().removeSpot(15, this.xRight + 1, this.cy);
+        this.getLevelMap().removeSpot(14, this.xLeft - 1, this.cy + 1);
+        this.getLevelMap().removeSpot(15, this.xRight + 1, this.cy + 1);
+        this.getLevelMap().removeSpot(14, this.xLeft - 1, this.cy + 2);
+        this.getLevelMap().removeSpot(15, this.xRight + 1, this.cy + 2);
     }
 }
 

@@ -26,11 +26,7 @@ class RollingBomb extends en.Grenade {
         this.triggerDelay = triggerDelay;
         this.isFromHero = cast(isFromHero, Bool);
         this.friction = cast(friction, Float);
-        var dir: Int = (parent.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = parent.dir;
         this.dx = cast(initSpeed, Float);
         var friction2: Float = (Math.abs(this.dx) > 0.25 ? cast(friction, Float) : 1.0);
         this.frict = friction2;
@@ -67,7 +63,7 @@ class RollingBomb extends en.Grenade {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         var target: Float = (flag ? 1.0 : 0.0);
         chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
     });

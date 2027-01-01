@@ -862,7 +862,7 @@ class LoreManager implements hxbit.Serializable {
                 if (e._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap: LevelMap = e.getLevelMap();
                     roomAt = levelMap.getRoomAt(e.cx, e.cy);
                 }
                 if (roomAt == this.r && !this.allEvents.exists(e.customId)) {
@@ -1016,11 +1016,7 @@ class LoreManager implements hxbit.Serializable {
         var n3: Int = (opp ? -1 : 1);
         var examinable: en.inter.Examinable = this.getExaminable(at);
         var dir = examinable == null ? by.dir : ((by.cx + by.xr) * 24.0 > (examinable.cx + examinable.xr) * 24.0 ? -1 : 1);
-        var lMap2: Int = (n3 * dir >= 0 ? 1 : -1);
-        if (by.onDirChange != null && by.dir != lMap2) {
-            by.onDirChange(lMap2);
-        }
-        @:bypassAccessor by.dir = lMap2;
+        by.dir = n3 * dir;
         return;
     }, 0, null);
                             }
@@ -1029,11 +1025,7 @@ class LoreManager implements hxbit.Serializable {
                         this.gc.cm.__add(() -> {
         var n3: Int = (opp ? -1 : 1);
         var dir2 = e == null ? by.dir : ((by.cx + by.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
-        var lMap2: Int = (n3 * dir2 >= 0 ? 1 : -1);
-        if (by.onDirChange != null && by.dir != lMap2) {
-            by.onDirChange(lMap2);
-        }
-        @:bypassAccessor by.dir = lMap2;
+        by.dir = n3 * dir2;
         return;
     }, 0, null);
                     }
@@ -1084,28 +1076,18 @@ class LoreManager implements hxbit.Serializable {
                 case LE_Anim(id, spd, loop, stop):
                     if (loop) {
                         this.gc.cm.__add(() -> {
-        var loop2: AnimManager = by.spr.get_anim().play(id, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = spd;
-        }
+        by.spr.get_anim().play(id, null, null).loop(null).setSpeed(spd);
         return;
     }, 0, null);
                     } else {
                         if (stop) {
                             this.gc.cm.__add(() -> {
-        var play: AnimManager = by.spr.get_anim().play(id, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = spd;
-        }
-        play.stopOnLastFrame();
+        by.spr.get_anim().play(id, null, null).setSpeed(spd).stopOnLastFrame();
         return;
     }, 0, null);
                         } else {
                             this.gc.cm.__add(() -> {
-        var play: AnimManager = by.spr.get_anim().play(id, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = spd;
-        }
+        by.spr.get_anim().play(id, null, null).setSpeed(spd);
         return;
     }, 0, null);
                         }
@@ -1493,7 +1475,7 @@ class LoreManager implements hxbit.Serializable {
             if (e._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap: LevelMap = e.getLevelMap();
                 roomAt = levelMap.getRoomAt(e.cx, e.cy);
             }
             if (roomAt == this.r && e.customId == custId) {

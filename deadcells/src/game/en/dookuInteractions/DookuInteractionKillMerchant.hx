@@ -125,7 +125,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopBooth._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (shopBooth._level == null ? null : shopBooth._level.map);
+                var levelMap: LevelMap = shopBooth.getLevelMap();
                 roomAt = levelMap.getRoomAt(shopBooth.cx, shopBooth.cy);
             }
             var curMerchant2: en.inter.Merchant = this.curMerchant;
@@ -133,7 +133,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant2._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (curMerchant2._level == null ? null : curMerchant2._level.map);
+                var levelMap2: LevelMap = curMerchant2.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(curMerchant2.cx, curMerchant2.cy);
             }
             if (roomAt == roomAt2) {
@@ -146,7 +146,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopReroll._level == null) {
                 roomAt3 = null;
             } else {
-                var levelMap3: LevelMap = (shopReroll._level == null ? null : shopReroll._level.map);
+                var levelMap3: LevelMap = shopReroll.getLevelMap();
                 roomAt3 = levelMap3.getRoomAt(shopReroll.cx, shopReroll.cy);
             }
             var curMerchant3: en.inter.Merchant = this.curMerchant;
@@ -154,7 +154,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant3._level == null) {
                 roomAt4 = null;
             } else {
-                var levelMap4: LevelMap = (curMerchant3._level == null ? null : curMerchant3._level.map);
+                var levelMap4: LevelMap = curMerchant3.getLevelMap();
                 roomAt4 = levelMap4.getRoomAt(curMerchant3.cx, curMerchant3.cy);
             }
             if (roomAt3 == roomAt4) {
@@ -167,7 +167,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopCategory._level == null) {
                 roomAt5 = null;
             } else {
-                var levelMap5: LevelMap = (shopCategory._level == null ? null : shopCategory._level.map);
+                var levelMap5: LevelMap = shopCategory.getLevelMap();
                 roomAt5 = levelMap5.getRoomAt(shopCategory.cx, shopCategory.cy);
             }
             var curMerchant4: en.inter.Merchant = this.curMerchant;
@@ -175,7 +175,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant4._level == null) {
                 roomAt6 = null;
             } else {
-                var levelMap6: LevelMap = (curMerchant4._level == null ? null : curMerchant4._level.map);
+                var levelMap6: LevelMap = curMerchant4.getLevelMap();
                 roomAt6 = levelMap6.getRoomAt(curMerchant4.cx, curMerchant4.cy);
             }
             if (roomAt5 == roomAt6) {
@@ -188,7 +188,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopCategory._level == null) {
                 roomAt7 = null;
             } else {
-                var levelMap7: LevelMap = (shopCategory._level == null ? null : shopCategory._level.map);
+                var levelMap7: LevelMap = shopCategory.getLevelMap();
                 roomAt7 = levelMap7.getRoomAt(shopCategory.cx, shopCategory.cy);
             }
             var curMerchant5: en.inter.Merchant = this.curMerchant;
@@ -196,7 +196,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant5._level == null) {
                 roomAt8 = null;
             } else {
-                var levelMap8: LevelMap = (curMerchant5._level == null ? null : curMerchant5._level.map);
+                var levelMap8: LevelMap = curMerchant5.getLevelMap();
                 roomAt8 = levelMap8.getRoomAt(curMerchant5.cx, curMerchant5.cy);
             }
             if (roomAt7 == roomAt8) {

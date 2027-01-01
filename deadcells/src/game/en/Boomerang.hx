@@ -40,11 +40,7 @@ class Boomerang extends Entity {
         this.frict = cast(this.inf.props.frict, Float);
         this.hei = 24.0;
         this.radius = this.hei * 0.5;
-        var dir: Int = (this.parent.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.parent.dir;
         this.isAlwaysUpdated = true;
         super.setPosPixel(from.get_shootX(), from.get_shootY());
         this.origin = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
@@ -100,7 +96,7 @@ class Boomerang extends Entity {
 
     public override function onStep(): Void {
         super.onStep();
-        var levelMap: LevelMap = this._level == null ? null : this._level.map;
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var b: Bool = cx2 < 0 || cx2 >= levelMap.wid || cy2 < 0 || cy2 >= levelMap.hei || (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1) != 0;
@@ -295,7 +291,7 @@ this.ang += ({
                 this.comeBack(false);
             }
         }
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx: Int = this.cx + this.dir;
         var cy2: Int = this.cy;
         var flag2: Bool;
@@ -308,7 +304,7 @@ this.ang += ({
         if ((flag2 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd.hasSetS("hitWall", 99999.0, false)) {
             this.comeBack(true);
         }
-        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap2: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy3: Int = this.cy;
         var flag3: Bool;

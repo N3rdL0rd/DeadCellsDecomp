@@ -73,13 +73,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             if (flag2) {
                 super.cancel();
                 var hero = this.hero;
-                var value3 = hero._level != null && (hero._level == null ? null : hero._level.map) != null && ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var value3 = hero._level != null && hero.getLevelMap() != null && (hero.getLevelMap().hasColl(hero.cx, hero.cy + 1) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = hero.getLevelMap(); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (value3) {
                     this.hero.cd.setF("noVolte", 0.3 * this.hero.cd.baseFps, false);
-                    var play = this.hero.spr.get_anim().play("rollRun", null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = 0.6;
-                    }
+                    this.hero.spr.get_anim().play("rollRun", null, null).setSpeed(0.6);
                 }
             } else {
                 var flag3:Bool;
@@ -122,13 +119,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 if (flag4) {
                     super.cancel();
                     var hero2 = this.hero;
-                    var value6 = hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null && ((hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var value6 = hero2._level != null && hero2.getLevelMap() != null && (hero2.getLevelMap().hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = hero2.getLevelMap(); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     if (value6) {
                         this.hero.cd.setF("noVolte", 0.3 * this.hero.cd.baseFps, false);
-                        var play2 = this.hero.spr.get_anim().play("rollRun", null, null);
-                        if (!play2.destroyed && play2.stack.length > 0) {
-                            play2.stack[play2.stack.length - 1].speed = 0.6;
-                        }
+                        this.hero.spr.get_anim().play("rollRun", null, null).setSpeed(0.6);
                     }
                 }
             }
@@ -160,13 +154,13 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var hero: en.Hero = this.hero;
             var flag3: Bool;
             if (hero._level != null) {
-                if ((hero._level == null ? null : hero._level.map) != null) {
-                    if ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1)) {
-                        if (hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                if (hero.getLevelMap() != null) {
+                    if (hero.getLevelMap().hasColl(hero.cx, hero.cy + 1)) {
+                        if (hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                             flag3 = true;
                         } else {
                             if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                                var lmap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                                var lmap2: LevelMap = hero.getLevelMap();
                                 var cx2: Int = hero.cx;
                                 var cy2: Int = hero.cy;
                                 flag3 = cx2 >= 0 && cx2 < lmap2.wid && cy2 >= 0 && cy2 < lmap2.hei && lmap2.collisions[cx2 + cy2 * lmap2.wid] & 512 != 0;
@@ -176,7 +170,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                         }
                     } else {
                         if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                            var lmap3: LevelMap = (hero._level == null ? null : hero._level.map);
+                            var lmap3: LevelMap = hero.getLevelMap();
                             var cx3: Int = hero.cx;
                             var cy3: Int = hero.cy;
                             flag3 = cx3 >= 0 && cx3 < lmap3.wid && cy3 >= 0 && cy3 < lmap3.hei && lmap3.collisions[cx3 + cy3 * lmap3.wid] & 512 != 0;
@@ -191,10 +185,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 flag3 = false;
             }
             if (flag3) {
-                var play: AnimManager = this.hero.spr.get_anim().play("rollIdle", null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = 0.6;
-                }
+                this.hero.spr.get_anim().play("rollIdle", null, null).setSpeed(0.6);
             }
         }
         this.applyDodgeMovement();
@@ -216,22 +207,12 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     public override function onStart(): Void {
         super.onStart();
         var hero2: en.Hero = this.hero;
-        var user: User;
-        if (hero2._level == null) {
-            user = null;
-        } else {
-            user = hero2._level.game.user;
-        }
+        var user: User = hero2.getUser();
         if (user.tutorial.complete("dodge1") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
         var hero5: en.Hero = this.hero;
-        var user2: User;
-        if (hero5._level == null) {
-            user2 = null;
-        } else {
-            user2 = hero5._level.game.user;
-        }
+        var user2: User = hero5.getUser();
         if (user2.tutorial.complete("dodge2") && hero5.tutoTip != null) {
             hero5.tutoTip.hide();
         }
@@ -310,7 +291,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.stopClimbing();
         this.dodgeCancelCpt = 0.0;
         var hero10: en.Hero = this.hero;
-        var flag4: Bool = hero10._level != null && (hero10._level == null ? null : hero10._level.map) != null && ((hero10._level == null ? null : hero10._level.map).hasColl(hero10.cx, hero10.cy + 1) && hero10.yr >= (hero10._level == null ? null : hero10._level.map).getGroundYr(hero10.cx, hero10.cy, hero10.xr, hero10.yr) && hero10.dy == 0.0 || !hero10.ignoreSlopes && Math.abs(hero10.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero10._level == null ? null : hero10._level.map); var slopeX: Int = hero10.cx; var slopeY: Int = hero10.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag4: Bool = hero10._level != null && hero10.getLevelMap() != null && (hero10.getLevelMap().hasColl(hero10.cx, hero10.cy + 1) && hero10.yr >= hero10.getLevelMap().getGroundYr(hero10.cx, hero10.cy, hero10.xr, hero10.yr) && hero10.dy == 0.0 || !hero10.ignoreSlopes && Math.abs(hero10.dy) < 0.1 && ({ var slopeMap: LevelMap = hero10.getLevelMap(); var slopeX: Int = hero10.cx; var slopeY: Int = hero10.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag4) {
             var hero11: en.Hero = this.hero;
             var hero4: en.Hero = this.hero;
@@ -501,11 +482,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         }
         if (flag3) {
             var hero4: en.Hero = this.hero;
-            var dir: Int = (-this.hero.dir >= 0 ? 1 : -1);
-            if (hero4.onDirChange != null && hero4.dir != dir) {
-                hero4.onDirChange(dir);
-            }
-            @:bypassAccessor hero4.dir = dir;
+            hero4.dir = -this.hero.dir;
         }
     }
 
@@ -539,13 +516,13 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var heroDx: Float = skill.hero.dx;
             var hero2: en.Hero = this.hero;
             var flag: Bool;
-            if (hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null) {
-                var groundMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
+            if (hero2._level != null && hero2.getLevelMap() != null) {
+                var groundMap: LevelMap = hero2.getLevelMap();
                 var groundX: Int = hero2.cx;
                 var groundY: Int = hero2.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0)) {
                     if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                        var slopeMap: LevelMap = hero2.getLevelMap();
                         var slopeX: Int = hero2.cx;
                         var slopeY: Int = hero2.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

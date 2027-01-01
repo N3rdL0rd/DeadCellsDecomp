@@ -160,7 +160,7 @@ class Portal extends en.Interactive {
                 if (this._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     roomAt = levelMap.getRoomAt(this.cx, this.cy);
                 }
                 if (roomAt.rType == "Exit") {

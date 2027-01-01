@@ -19,23 +19,19 @@ class Rod extends Entity {
         this.isLastRod = isLastRod;
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -59,7 +55,7 @@ class Rod extends Entity {
         super.onReload();
     }
 
-    public override function initGfx(): Void {var enumParam: String; super.initGfx(); super.initSprite(Assets.gameElements, "lightningRod", 0.5, cast 1, null, false, null, null); var flag: Bool; if (this._level != null) { if ((this._level == null ? null : this._level.map) != null) { if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) { if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { flag = true; } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap: LevelMap = (this._level == null ? null : this._level.map); var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; } else { flag = false; } } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap2: LevelMap = (this._level == null ? null : this._level.map); var cx2: Int = this.cx; var cy2: Int = this.cy; flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0; } else { flag = false; } } else { flag = false; } } else { flag = false; } if (flag) { var spr: HSprite = this.spr; var rotation: Float = spr.rotation + Math.PI * (Math.random() * 0.05 * (Std.random(2) * 2 - 1)); spr.rotation = rotation; this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 72.0, 6507316, 6451334); } var powerItem: tool.InventItem = this.power.item; var info: Data.Item = (powerItem.getItemData()); super.setGlowColor(cast(info.props.color, Int), info.props.color2, null, null); }
+    public override function initGfx(): Void {var enumParam: String; super.initGfx(); super.initSprite(Assets.gameElements, "lightningRod", 0.5, cast 1, null, false, null, null); var flag: Bool; if (this._level != null) { if (this.getLevelMap() != null) { if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) { if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { flag = true; } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap: LevelMap = this.getLevelMap(); var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; } else { flag = false; } } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap2: LevelMap = this.getLevelMap(); var cx2: Int = this.cx; var cy2: Int = this.cy; flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0; } else { flag = false; } } else { flag = false; } } else { flag = false; } if (flag) { var spr: HSprite = this.spr; var rotation: Float = spr.rotation + Math.PI * (Math.random() * 0.05 * (Std.random(2) * 2 - 1)); spr.rotation = rotation; this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 72.0, 6507316, 6451334); } var powerItem: tool.InventItem = this.power.item; var info: Data.Item = (powerItem.getItemData()); super.setGlowColor(cast(info.props.color, Int), info.props.color2, null, null); }
 
     public override function onTouchGround(): Void {
         super.onTouchGround();

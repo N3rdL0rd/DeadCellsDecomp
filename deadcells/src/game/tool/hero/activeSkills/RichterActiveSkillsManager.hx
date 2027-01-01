@@ -81,7 +81,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
         super.useSkillItem(id, i);
         var hero: en.Hero = this.hero;
-        var user = hero._level == null ? null : hero._level.game.user;
+        var user = hero.getUser();
         if (user.tutorial.complete("RichterSkill") && hero.tutoTip != null) {
             hero.tutoTip.hide();
         }

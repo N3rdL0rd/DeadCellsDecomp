@@ -142,7 +142,7 @@ class ChickenGrenade extends en.Grenade {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (cx2 >= 0

@@ -117,17 +117,12 @@ class PullBomb extends en.LevelTrap {
         var value: Float = Math.cos(a) * pow * dr;
         var flag: Bool;
         if (e._level != null) {
-            if ((e._level == null ? null : e._level.map) != null) {
-                if ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+            if (e.getLevelMap() != null) {
+                if (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                        var levelMap: LevelMap;
-                        if (e._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = e._level.map;
-                        }
+                        var levelMap: LevelMap = e.getLevelMap();
                         var cx: Int = e.cx;
                         var cy: Int = e.cy;
                         flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -232,7 +227,7 @@ class PullBomb extends en.LevelTrap {
                         var ray0RtOwner0:Entity = this;
                         var ray0Var24: Bool;
                         if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
-                            var ray0Var22: LevelMap = (this._level == null ? null : this._level.map);
+                            var ray0Var22: LevelMap = this.getLevelMap();
                             var ray0HCx: Int = e2.cx;
                             var ray0HCy: Int = e2.cy;
                             ray0Var24 = ray0Var22.hasColl(ray0HCx, ray0HCy);
@@ -252,19 +247,11 @@ class PullBomb extends en.LevelTrap {
                                 var ray0Var34: Int = ray0Var140;
                                 var ray0Var35: Int = ray0Var149;
                                 var ray0Var36: Int = ray0Var162;
-                                if ((this : Entity)._level == null) {
-                                    ray0Var165 = null;
-                                } else {
-                                    ray0Var165 = (this : Entity)._level.map;
-                                }
+                                ray0Var165 = (this : Entity).getLevelMap();
                                 var ray0Var42: Bool;
                                 if (!(ray0Var132 >= 0 && ray0Var132 < ray0Var165.wid && ray0Var140 >= 0 && ray0Var140 < ray0Var165.hei) || ray0Var165.hasColl(ray0Var132, ray0Var140) && ray0Var165.collisions[ray0Var132 + ray0Var140 * ray0Var165.wid] & 4 == 0) {
                                     if (ray0RtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            ray0Var27 = null;
-                                        } else {
-                                            ray0Var27 = (this : Entity)._level.map;
-                                        }
+                                        ray0Var27 = (this : Entity).getLevelMap();
                                         if (ray0Var132 >= 0 && ray0Var132 < ray0Var27.wid && ray0Var140 >= 0 && ray0Var140 < ray0Var27.hei) {
                                             if (ray0Var27.collisions[ray0Var132 + ray0Var140 * ray0Var27.wid] & 8 != 0) {
                                                 if (ray0Var27.hasColl(ray0Var132, ray0Var140 + 1)) {
@@ -287,11 +274,7 @@ class PullBomb extends en.LevelTrap {
                                 }
                                 var ray0Var45: Bool;
                                 if (!ray0Var42) {
-                                    if ((this : Entity)._level == null) {
-                                        ray0Var251 = null;
-                                    } else {
-                                        ray0Var251 = (this : Entity)._level.map;
-                                    }
+                                    ray0Var251 = (this : Entity).getLevelMap();
                                     var ray0Var253: Int = cast(ray0RtLimit0, Int);
                                     var ray0Var256: Int = ray0Var132 + ray0Var140 * ray0Var251.wid;
                                     if (ray0Var256 >= ray0Var251.fastSpots.length) {
@@ -306,19 +289,11 @@ class PullBomb extends en.LevelTrap {
                                 }
                                 var ray0Var377: Bool;
                                 if (ray0Var45) {
-                                    if ((this : Entity)._level == null) {
-                                        ray0Var267 = null;
-                                    } else {
-                                        ray0Var267 = (this : Entity)._level.map;
-                                    }
+                                    ray0Var267 = (this : Entity).getLevelMap();
                                     var ray0Var49: Bool;
                                     if (!(ray0Var149 >= 0 && ray0Var149 < ray0Var267.wid && ray0Var162 >= 0 && ray0Var162 < ray0Var267.hei) || ray0Var267.hasColl(ray0Var149, ray0Var162) && ray0Var267.collisions[ray0Var149 + ray0Var162 * ray0Var267.wid] & 4 == 0) {
                                         if (ray0RtFlag0) {
-                                            if ((this : Entity)._level == null) {
-                                                ray0Var40 = null;
-                                            } else {
-                                                ray0Var40 = (this : Entity)._level.map;
-                                            }
+                                            ray0Var40 = (this : Entity).getLevelMap();
                                             if (ray0Var149 >= 0 && ray0Var149 < ray0Var40.wid && ray0Var162 >= 0 && ray0Var162 < ray0Var40.hei) {
                                                 if (ray0Var40.collisions[ray0Var149 + ray0Var162 * ray0Var40.wid] & 8 != 0) {
                                                     if (ray0Var40.hasColl(ray0Var149, ray0Var162 + 1)) {
@@ -341,11 +316,7 @@ class PullBomb extends en.LevelTrap {
                                     }
                                     var ray0Var50: Bool;
                                     if (!ray0Var49) {
-                                        if ((this : Entity)._level == null) {
-                                            ray0Var358 = null;
-                                        } else {
-                                            ray0Var358 = (this : Entity)._level.map;
-                                        }
+                                        ray0Var358 = (this : Entity).getLevelMap();
                                         var ray0Var360: Int = cast(ray0RtLimit0, Int);
                                         var ray0Var363: Int = ray0Var149 + ray0Var162 * ray0Var358.wid;
                                         if (ray0Var363 >= ray0Var358.fastSpots.length) {
@@ -394,11 +365,11 @@ class PullBomb extends en.LevelTrap {
                                     var ray0Var397: Bool = true;
                                     if (ray0Var386) {
                                         for (ray0Var398 in ray0Var163...(ray0Var35 + 1)) {
-                                            var ray0Var400: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                            var ray0Var400: LevelMap = ray0RtOwner0.getLevelMap();
                                             var ray0Var63: Bool;
                                             if (!(ray0Var54 >= 0 && ray0Var54 < ray0Var400.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var400.hei) || (ray0Var54 >= 0 && ray0Var54 < ray0Var400.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var400.hei ? ray0Var400.collisions[ray0Var54 + ray0Var398 * ray0Var400.wid] & 1 != 0 : true) && ray0Var400.collisions[ray0Var54 + ray0Var398 * ray0Var400.wid] & 4 == 0) {
                                                 if (ray0RtFlag0) {
-                                                    var ray0Var433: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                    var ray0Var433: LevelMap = ray0RtOwner0.getLevelMap();
                                                     if (ray0Var54 >= 0 && ray0Var54 < ray0Var433.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var433.hei) {
                                                         if (ray0Var433.collisions[ray0Var54 + ray0Var398 * ray0Var433.wid] & 8 != 0) {
                                                             if (ray0Var433.hasColl(ray0Var54, ray0Var398 + 1)) {
@@ -421,7 +392,7 @@ class PullBomb extends en.LevelTrap {
                                             }
                                             var ray0Var65: Bool;
                                             if (!ray0Var63) {
-                                                var ray0Var487: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                var ray0Var487: LevelMap = ray0RtOwner0.getLevelMap();
                                                 var ray0Var489: Int = cast(ray0RtLimit0, Int);
                                                 var ray0Var492: Int = ray0Var54 + ray0Var398 * ray0Var487.wid;
                                                 if (ray0Var492 >= ray0Var487.fastSpots.length) {
@@ -446,11 +417,11 @@ class PullBomb extends en.LevelTrap {
                                         }
                                     } else {
                                         for (ray0Var514 in ray0Var163...(ray0Var35 + 1)) {
-                                            var ray0Var516: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                            var ray0Var516: LevelMap = ray0RtOwner0.getLevelMap();
                                             var ray0Var607: Bool;
                                             if (!(ray0Var514 >= 0 && ray0Var514 < ray0Var516.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var516.hei) || (ray0Var514 >= 0 && ray0Var514 < ray0Var516.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var516.hei ? ray0Var516.collisions[ray0Var514 + ray0Var54 * ray0Var516.wid] & 1 != 0 : true) && ray0Var516.collisions[ray0Var514 + ray0Var54 * ray0Var516.wid] & 4 == 0) {
                                                 if (ray0RtFlag0) {
-                                                    var ray0Var552: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                    var ray0Var552: LevelMap = ray0RtOwner0.getLevelMap();
                                                     if (ray0Var514 >= 0 && ray0Var514 < ray0Var552.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var552.hei) {
                                                         if (ray0Var552.collisions[ray0Var514 + ray0Var54 * ray0Var552.wid] & 8 != 0) {
                                                             if (ray0Var552.hasColl(ray0Var514, ray0Var54 + 1)) {
@@ -473,7 +444,7 @@ class PullBomb extends en.LevelTrap {
                                             }
                                             var ray0Var617: Bool;
                                             if (!ray0Var607) {
-                                                var ray0Var609: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                var ray0Var609: LevelMap = ray0RtOwner0.getLevelMap();
                                                 var ray0Var611: Int = cast(ray0RtLimit0, Int);
                                                 var ray0Var614: Int = ray0Var514 + ray0Var54 * ray0Var609.wid;
                                                 if (ray0Var614 >= ray0Var609.fastSpots.length) {

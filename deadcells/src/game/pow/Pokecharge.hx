@@ -25,7 +25,7 @@ class Pokecharge extends Power {
                 var pickLimit: Null<Int> = null;
                 var is2: Bool = Std.is(item6, en.inter.Door);
                 var flag2: Bool = (is2 || Std.is(item6, en.active.EtheralDoorSocle))
-                    && ({ var levelMap: LevelMap = (owner._level == null ? null : owner._level.map); var cx2: Int = item6.cx; var cy2: Int = item6.cy; cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1 != 0 : true; });
+                    && ({ var levelMap: LevelMap = owner.getLevelMap(); var cx2: Int = item6.cx; var cy2: Int = item6.cy; cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1 != 0 : true; });
                 var flag3: Bool;
                 if (flag2) {
                     flag3 = owner.sightCheckCase((item6.cx - 1), item6.cy, (null : Null<Int>)) || owner.sightCheckCase(item6.cx + 1, item6.cy, (null : Null<Int>));
@@ -45,12 +45,12 @@ class Pokecharge extends Power {
                         var n6: Int = cy;
                         var n7: Int = cx2;
                         var n8: Int = cy2;
-                        var levelMap2: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var levelMap2: LevelMap = owner.getLevelMap();
                         var flag4: Bool = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0))
-                            || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            || (pickFlag && ({ var probeMap: LevelMap = owner.getLevelMap(); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                         var flag5: Bool;
                         if (!flag4) {
-                            var levelMap3: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap3: LevelMap = owner.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var cellIdx: Int = cx + cy * levelMap3.wid;
                             if (cellIdx >= levelMap3.fastSpots.length) {
@@ -65,12 +65,12 @@ class Pokecharge extends Power {
                         }
                         var flag6: Bool;
                         if (flag5) {
-                            var levelMap4: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap4: LevelMap = owner.getLevelMap();
                             var flag7: Bool = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0))
-                                || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                || (pickFlag && ({ var probeMap: LevelMap = owner.getLevelMap(); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag8: Bool;
                             if (!flag7) {
-                                var levelMap5: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var levelMap5: LevelMap = owner.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var cellIdx: Int = cx2 + cy2 * levelMap5.wid;
                                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -120,12 +120,12 @@ class Pokecharge extends Power {
                             var flag10: Bool = true;
                             if (steep) {
                                 for (i3 in n5...n7 + 1) {
-                                    var levelMap6: LevelMap = (owner._level == null ? null : owner._level.map);
+                                    var levelMap6: LevelMap = owner.getLevelMap();
                                     var flag11: Bool = (n22 >= 0 && n22 < levelMap6.wid && i3 >= 0 && i3 < levelMap6.hei) && (!(levelMap6.hasColl(n22, i3) && levelMap6.collisions[n22 + i3 * levelMap6.wid] & 4 == 0))
-                                        || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); n22 >= 0 && n22 < probeMap.wid && i3 >= 0 && i3 < probeMap.hei && (probeMap.collisions[n22 + i3 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n22, i3 + 1)) || ({ var probeY: Int = i3 - 1; n22 >= 0 && n22 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n22 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        || (pickFlag && ({ var probeMap: LevelMap = owner.getLevelMap(); n22 >= 0 && n22 < probeMap.wid && i3 >= 0 && i3 < probeMap.hei && (probeMap.collisions[n22 + i3 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n22, i3 + 1)) || ({ var probeY: Int = i3 - 1; n22 >= 0 && n22 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n22 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                     var flag12: Bool;
                                     if (!flag11) {
-                                        var levelMap7: LevelMap = (owner._level == null ? null : owner._level.map);
+                                        var levelMap7: LevelMap = owner.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = n22 + i3 * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -151,12 +151,12 @@ class Pokecharge extends Power {
                                 }
                             } else {
                                 for (i4 in n5...n7 + 1) {
-                                    var levelMap8: LevelMap = (owner._level == null ? null : owner._level.map);
+                                    var levelMap8: LevelMap = owner.getLevelMap();
                                     var flag13: Bool = (i4 >= 0 && i4 < levelMap8.wid && n22 >= 0 && n22 < levelMap8.hei) && (!(levelMap8.hasColl(i4, n22) && levelMap8.collisions[i4 + n22 * levelMap8.wid] & 4 == 0))
-                                        || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); i4 >= 0 && i4 < probeMap.wid && n22 >= 0 && n22 < probeMap.hei && (probeMap.collisions[i4 + n22 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i4, n22 + 1)) || ({ var probeY: Int = n22 - 1; i4 >= 0 && i4 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i4 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        || (pickFlag && ({ var probeMap: LevelMap = owner.getLevelMap(); i4 >= 0 && i4 < probeMap.wid && n22 >= 0 && n22 < probeMap.hei && (probeMap.collisions[i4 + n22 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i4, n22 + 1)) || ({ var probeY: Int = n22 - 1; i4 >= 0 && i4 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i4 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                     var flag14: Bool;
                                     if (!flag13) {
-                                        var levelMap9: LevelMap = (owner._level == null ? null : owner._level.map);
+                                        var levelMap9: LevelMap = owner.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = i4 + n22 * levelMap9.wid;
                                         if (cellIdx >= levelMap9.fastSpots.length) {

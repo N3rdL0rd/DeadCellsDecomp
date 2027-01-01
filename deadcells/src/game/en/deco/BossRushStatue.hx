@@ -143,7 +143,7 @@ class BossRushStatue extends Entity {
     }
 
     public function updateSprites(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var statueState: tool.bossRush.BossRushData = user.userStats.bossRushData;
         this.basement.setFrame(statueState.basement);
         this.basementFireLeft.set_visible(statueState.basement == 3);

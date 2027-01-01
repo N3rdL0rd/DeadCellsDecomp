@@ -89,7 +89,7 @@ class TrainingKnight extends en.inter.Npc {
     }
 
     public function onCompleteProgress(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.incNpcProgress(this.npcId);
         this.onComplete();
     }

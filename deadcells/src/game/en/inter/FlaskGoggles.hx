@@ -45,8 +45,8 @@ class FlaskGoggles extends en.Interactive {
         var arrC: Array<Marker> = this.flaskMarkers;
         var arrD: Array<Marker> = this.flaskMarkers;
         var bottomRightY: Int = arrC[arrC.length - 1].cy + arrD[arrD.length - 1].height - 1;
-        var centerX: Float = (topLeftX + bottomRightX) / 2.0 * 24.0 + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x * 24;
-        var centerY: Float = (topLeftY + bottomRightY) / 2.0 * 24.0 + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y * 24;
+        var centerX: Float = (topLeftX + bottomRightX) / 2.0 * 24.0 + this.getRoom().x * 24;
+        var centerY: Float = (topLeftY + bottomRightY) / 2.0 * 24.0 + this.getRoom().y * 24;
         var widPx: Int = (bottomRightX - topLeftX) * 24;
         var heiPx: Int = (bottomRightY - topLeftY) * 24;
         this.camBounds = new tool.Area(widPx, (heiPx : Float));
@@ -272,8 +272,7 @@ class FlaskGoggles extends en.Interactive {
             }
         }
         this._level.viewport.showFocus(value3, value4 + 36.0, 0.5);
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.4, 200.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.4, 200.0);
         this.ui = new FlaskGogglesUI();
     }
 
@@ -285,8 +284,7 @@ class FlaskGoggles extends en.Interactive {
         this._level.game.hero.toggleFullInvincibility(false);
         this._level.viewport.track(this._level.game.hero, null);
         this._level.viewport.closeFocus();
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
         if (this.ui != null) {
             this.ui.destroyed = true;
         }

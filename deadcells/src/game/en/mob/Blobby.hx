@@ -42,18 +42,18 @@ class Blobby extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 11, 0.5, function(): Bool {
         var onSlope: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         onSlope = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = (this._level == null ? null : this._level.map);
+                        var m1: LevelMap = this.getLevelMap();
                         onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
                     } else {
                         onSlope = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = (this._level == null ? null : this._level.map);
+                    var m2: LevelMap = this.getLevelMap();
                     onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
                 } else {
                     onSlope = false;
@@ -73,18 +73,18 @@ class Blobby extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, 0.5, function(): Bool {
         var onSlope: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         onSlope = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = (this._level == null ? null : this._level.map);
+                        var m1: LevelMap = this.getLevelMap();
                         onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
                     } else {
                         onSlope = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = (this._level == null ? null : this._level.map);
+                    var m2: LevelMap = this.getLevelMap();
                     onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
                 } else {
                     onSlope = false;
@@ -175,7 +175,7 @@ class Blobby extends en.Mob {
                     var all: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
                     all = dh.all[i2];
                     var item2: h2d.col.IPoint = all.item;
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var spotK2:Int=17;                var cellIdx: Int = item2.x + item2.y * levelMap.wid;
                     var flag3: Bool;
                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -186,7 +186,7 @@ class Blobby extends en.Mob {
                     }
                     var flag4: Bool;
                     if (!flag3) {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var x2: Int = item2.x;
                         var aboveItemY: Int = item2.y - 1;
                         flag4 = !(!(x2 >= 0 && x2 < levelMap.wid && aboveItemY >= 0 && aboveItemY < levelMap.hei)
@@ -196,7 +196,7 @@ class Blobby extends en.Mob {
                     }
                     var flag7: Bool;
                     if (flag4) {
-                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap2: LevelMap = this.getLevelMap();
                         var x3: Int = item2.x;
                         var y3: Int = item2.y;
                         flag7 = !(!(x3 >= 0 && x3 < levelMap2.wid && y3 >= 0 && y3 < levelMap2.hei)
@@ -206,7 +206,7 @@ class Blobby extends en.Mob {
                     }
                     var fn: Bool;
                     if (flag7) {
-                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = this.getLevelMap();
                         var x4: Int = item2.x;
                         var belowItemY: Int = item2.y + 1;
                         fn = !(x4 >= 0 && x4 < levelMap3.wid && belowItemY >= 0 && belowItemY < levelMap3.hei)
@@ -227,7 +227,7 @@ class Blobby extends en.Mob {
                 if (!dh.all[i3].out) {
                     var all2: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i3];
                     var item5: h2d.col.IPoint = all2.item;
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     var platformGrid:Platform=levelMap4.platformGrid[item5.x+(item5.y+1)*levelMap4.wid];
                     flag9 = platformGrid == null || platformGrid.wid < 3 || item5.x - platformGrid.left < 2 || platformGrid.left + platformGrid.wid - 1 - item5.x < 2;
                 } else {
@@ -250,12 +250,12 @@ class Blobby extends en.Mob {
                     cx = this.aTarget.cx;
                     var cy: Int;
                     cy = this.aTarget.cy;
-                    var levelMap6: LevelMap = (this2._level == null ? null : this2._level.map);
+                    var levelMap6: LevelMap = this2.getLevelMap();
                     var flag10: Bool;
                     if (levelMap6 == null) {
                         flag10 = true;
                     } else {
-                        var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var levelMap7: LevelMap = this2.getLevelMap();
                         var levelMap8: LevelMap;
                         var list: Array<Int>;
                         var n6: Int;
@@ -264,11 +264,7 @@ class Blobby extends en.Mob {
                         var flag11: Bool;
                         if (!(n4 >= 0 && n4 < levelMap7.wid && n5 >= 0 && n5 < levelMap7.hei && (!levelMap7.hasColl(n4,n5) || levelMap7.collisions[n4 + n5 * levelMap7.wid] & 4 != 0))){
                             if(checkSpecial){
-                                if (this2._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = this2._level.map;
-                                }
+                                levelMap8 = this2.getLevelMap();
                                 if (n4 >= 0 && n4 < levelMap8.wid && n5 >= 0 && n5 < levelMap8.hei) {
                                     collision =levelMap8.collisions[n4+n5*levelMap8.wid];
                                     if (collision & 8 != 0) {
@@ -289,7 +285,7 @@ class Blobby extends en.Mob {
                         }else{flag11=true;}
                         if (!flag11) {
                             if (flag != null) {
-                                var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var levelMap9: LevelMap = this2.getLevelMap();
                                 var flag12: Int = cast(flag,Int);
                                 var cellIdx: Int = n4 + n5 * levelMap9.wid;
                                 if (cellIdx >= levelMap9.fastSpots.length) {
@@ -308,12 +304,12 @@ class Blobby extends en.Mob {
                     }
                     var flag14: Bool;
                     if (flag10) {
-                        var levelMap10: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var levelMap10: LevelMap = this2.getLevelMap();
                         var flag16: Bool;
                         if (levelMap10 == null) {
                             flag16 = true;
                         } else {
-                            var levelMap11: LevelMap = (this2._level == null ? null : this2._level.map);
+                            var levelMap11: LevelMap = this2.getLevelMap();
                             var levelMap12: LevelMap;
                             var list2: Array<Int>;
                             var n9: Int;
@@ -322,11 +318,7 @@ class Blobby extends en.Mob {
                             var flag17: Bool;
                             if (!(cx >= 0 && cx < levelMap11.wid && cy >= 0 && cy < levelMap11.hei && (!levelMap11.hasColl(cx,cy) || levelMap11.collisions[cx + cy * levelMap11.wid] & 4 != 0))){
                                 if(checkSpecial){
-                                    if (this2._level == null) {
-                                        levelMap12 = null;
-                                    } else {
-                                        levelMap12 = this2._level.map;
-                                    }
+                                    levelMap12 = this2.getLevelMap();
                                     if (cx >= 0 && cx < levelMap12.wid && cy >= 0 && cy < levelMap12.hei) {
                                         collision2 =levelMap12.collisions[cx+cy*levelMap12.wid];
                                         if (collision2 & 8 != 0) {
@@ -347,7 +339,7 @@ class Blobby extends en.Mob {
                             }else{flag17=true;}
                             if (!flag17) {
                                 if (flag != null) {
-                                    var levelMap13: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap13: LevelMap = this2.getLevelMap();
                                     var flag18: Int = cast(flag,Int);
                                     var cellIdx: Int = cx + cy * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -405,12 +397,12 @@ class Blobby extends en.Mob {
                         if (flag21) {
                             var rightCx: Int = cx + 1;
                             for (i5 in n4...rightCx) {
-                                var levelMap14: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var levelMap14: LevelMap = this2.getLevelMap();
                                 var flag15: Bool;
                                 if (levelMap14 == null) {
                                     flag15 = true;
                                 } else {
-                                    var levelMap15: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap15: LevelMap = this2.getLevelMap();
                                     var levelMap16: LevelMap;
                                     var list3: Array<Int>;
                                     var n27: Int;
@@ -419,11 +411,7 @@ class Blobby extends en.Mob {
                                     var flag23: Bool;
                                     if (!(n11 >= 0 && n11 < levelMap15.wid && i5 >= 0 && i5 < levelMap15.hei && (!levelMap15.hasColl(n11,i5) || levelMap15.collisions[n11 + i5 * levelMap15.wid] & 4 != 0))){
                                         if(checkSpecial){
-                                            if (this2._level == null) {
-                                                levelMap16 = null;
-                                            } else {
-                                                levelMap16 = this2._level.map;
-                                            }
+                                            levelMap16 = this2.getLevelMap();
                                             if (n11 >= 0 && n11 < levelMap16.wid && i5 >= 0 && i5 < levelMap16.hei) {
                                                 collision3 =levelMap16.collisions[n11+i5*levelMap16.wid];
                                                 if (collision3 & 8 != 0) {
@@ -444,7 +432,7 @@ class Blobby extends en.Mob {
                                     }else{flag23=true;}
                                     if (!flag23) {
                                         if (flag != null) {
-                                            var levelMap17: LevelMap = (this2._level == null ? null : this2._level.map);
+                                            var levelMap17: LevelMap = this2.getLevelMap();
                                             var flag24: Int = cast(flag,Int);
                                             var cellIdx: Int = n11 + i5 * levelMap17.wid;
                                             if (cellIdx >= levelMap17.fastSpots.length) {
@@ -475,12 +463,12 @@ class Blobby extends en.Mob {
                         } else {
                             var rightCx: Int = cx + 1;
                             for (i6 in n4...rightCx) {
-                                var levelMap18: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var levelMap18: LevelMap = this2.getLevelMap();
                                 var flag26: Bool;
                                 if (levelMap18 == null) {
                                     flag26 = true;
                                 } else {
-                                    var levelMap19: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap19: LevelMap = this2.getLevelMap();
                                     var levelMap20: LevelMap;
                                     var list4: Array<Int>;
                                     var n32: Int;
@@ -489,11 +477,7 @@ class Blobby extends en.Mob {
                                     var flag27: Bool;
                                     if (!(i6 >= 0 && i6 < levelMap19.wid && n11 >= 0 && n11 < levelMap19.hei && (!levelMap19.hasColl(i6,n11) || levelMap19.collisions[i6 + n11 * levelMap19.wid] & 4 != 0))){
                                         if(checkSpecial){
-                                            if (this2._level == null) {
-                                                levelMap20 = null;
-                                            } else {
-                                                levelMap20 = this2._level.map;
-                                            }
+                                            levelMap20 = this2.getLevelMap();
                                             if (i6 >= 0 && i6 < levelMap20.wid && n11 >= 0 && n11 < levelMap20.hei) {
                                                 collision4 =levelMap20.collisions[i6+n11*levelMap20.wid];
                                                 if (collision4 & 8 != 0) {
@@ -514,7 +498,7 @@ class Blobby extends en.Mob {
                                     }else{flag27=true;}
                                     if (!flag27) {
                                         if (flag != null) {
-                                            var levelMap21: LevelMap = (this2._level == null ? null : this2._level.map);
+                                            var levelMap21: LevelMap = this2.getLevelMap();
                                             var flag28: Int = cast(flag,Int);
                                             var cellIdx: Int = i6 + n11 * levelMap21.wid;
                                             if (cellIdx >= levelMap21.fastSpots.length) {
@@ -621,11 +605,7 @@ class Blobby extends en.Mob {
                 var cellX: Float = this.cx + this.xr;
                 dir3 = ((aTarget9.cx + aTarget9.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
             }
-            var dir4: Int = (dir3 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir4) {
-                this.onDirChange(dir4);
-            }
-            @:bypassAccessor this.dir = dir4;
+            this.dir = dir3;
             var fx2: Fx = this._level.fx;
             var cellX: Float = this.cx + this.xr;
             var cellY: Float = this.cy + this.yr;
@@ -651,11 +631,7 @@ class Blobby extends en.Mob {
         var offset: Float = -18.0;
         atk3.addSurroundingCircle(inf3.radius, offset);
         atk3.dynOnChargeStart = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-            }
-            play.stopOnLastFrame();
+            this.spr.get_anim().play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float)).stopOnLastFrame();
             atk3.playChargeSfx(null, null);
             return;
         };
@@ -671,10 +647,7 @@ class Blobby extends en.Mob {
             var mob: Data.Mob;
             var mobData2: Data.Mob;
             var mob2: Data.Mob;
-            var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
             atk3.playReleaseSfx(null, null);
             var start: Int = -3;
             var stop: Int = 6;
@@ -740,11 +713,7 @@ class Blobby extends en.Mob {
             var tr0_rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var tr0_eCx: Int = inf.cx;
                 var tr0_eCy: Int = inf.cy;
                 hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -764,19 +733,11 @@ class Blobby extends en.Mob {
                     var tr0_var29: Int = centerCy;
                     var tr0_var30: Int = infCx;
                     var tr0_var31: Int = infCenterCy;
-                    if (tr0_rtOwner0._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = tr0_rtOwner0._level.map;
-                    }
+                    levelMap2 = tr0_rtOwner0.getLevelMap();
                     var tr0_var37: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap3 = tr0_rtOwner0.getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -799,11 +760,7 @@ class Blobby extends en.Mob {
                     }
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap4 = tr0_rtOwner0.getLevelMap();
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -818,19 +775,11 @@ class Blobby extends en.Mob {
                     }
                     var tr0_var341: Bool;
                     if (tr0_var40) {
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap5 = tr0_rtOwner0.getLevelMap();
                         var tr0_var44: Bool;
                         if (!(infCx >= 0 && infCx < levelMap5.wid && infCenterCy >= 0 && infCenterCy < levelMap5.hei) || levelMap5.hasColl(infCx, infCenterCy) && levelMap5.collisions[infCx + infCenterCy * levelMap5.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap6 = tr0_rtOwner0.getLevelMap();
                                 if (infCx >= 0 && infCx < levelMap6.wid && infCenterCy >= 0 && infCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[infCx + infCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(infCx, infCenterCy + 1)) {
@@ -853,11 +802,7 @@ class Blobby extends en.Mob {
                         }
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap7 = tr0_rtOwner0.getLevelMap();
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = infCx + infCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -906,19 +851,11 @@ class Blobby extends en.Mob {
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap8 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var58: Bool;
                                 if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap9 = tr0_rtOwner0.getLevelMap();
                                         if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -941,11 +878,7 @@ class Blobby extends en.Mob {
                                 }
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap10 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -971,19 +904,11 @@ class Blobby extends en.Mob {
                             }
                         } else {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap11 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var571: Bool;
                                 if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap12 = tr0_rtOwner0.getLevelMap();
                                         if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                             if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -1006,11 +931,7 @@ class Blobby extends en.Mob {
                                 }
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap13 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1140,15 +1061,11 @@ class Blobby extends en.Mob {
             var dynOnChargeComplete: LevelMap;
             var n17: Int;
             var n26: Int;
-            var flag32: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag32: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             return flag32 && this.aTarget != null;
         };
         atk2.dynOnChargeStart = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-            }
-            play.stopOnLastFrame();
+            this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).stopOnLastFrame();
             atk2.playChargeSfx(null, null);
             return;
         };
@@ -1156,10 +1073,7 @@ class Blobby extends en.Mob {
             var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
         };
         atk2.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
             atk2.playReleaseSfx(null, null);
             return;
         };
@@ -1241,12 +1155,12 @@ class Blobby extends en.Mob {
             while (maxX >= x) {
                 var y: Float = (this.cy + this.yr) * 24.0;
                 var caseX: Int = Std.int(x / 24.0);
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cy2: Int = this.cy;
                 var hasColl: Bool = levelMap.hasColl(caseX, cy2);
                 var flag2: Bool;
                 if (!hasColl) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var belowCy: Int = this.cy + 1;
                     if (caseX >= 0 && caseX < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei) {
 if (caseX >= 0 && caseX < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei) {
@@ -1297,8 +1211,8 @@ if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
             }
         }
         var flag5: Bool = this._level != null
-            && (this._level == null ? null : this._level.map) != null
-            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && this.getLevelMap() != null
+            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag5 && super.isWalking() && this.spr != null && this.spr.get_anim() != null) {
             var stack: AnimInstance = this.spr.get_anim().stack[0];
             if (stack != null) {

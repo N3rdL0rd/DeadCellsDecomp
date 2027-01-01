@@ -19,11 +19,7 @@ class LeechBuff extends PassivePower {
 
     public override function doActive(): Void {
         var spd: Float = 3.0;
-        var play: AnimManager = this.owner.spr.get_anim().play("headPopStart", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = spd;
-        }
-        play.stopOnLastFrame();
+        this.owner.spr.get_anim().play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
         var cd2: tool.Cooldown = this.cd;

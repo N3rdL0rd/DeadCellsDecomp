@@ -81,7 +81,7 @@ class Screamer extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -99,7 +99,7 @@ class Screamer extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -141,14 +141,14 @@ class Screamer extends en.Mob {
                 atk.playChargeSfx(null, null);
                 left = right = this.cx;
                 for (i in 0...Std.int(inf.radius)) {
-                    if (!(this._level == null ? null : this._level.map).hasColl(this.cx - (i + 1), this.cy)
-                        && (this._level == null ? null : this._level.map).hasColl(this.cx - (i + 1), this.cy + 1)) {
+                    if (!this.getLevelMap().hasColl(this.cx - (i + 1), this.cy)
+                        && this.getLevelMap().hasColl(this.cx - (i + 1), this.cy + 1)) {
                         left--;
                     }
                 }
                 for (i in 0...Std.int(inf.radius)) {
-                    if (!(this._level == null ? null : this._level.map).hasColl(this.cx + i + 1, this.cy)
-                        && (this._level == null ? null : this._level.map).hasColl(this.cx + i + 1, this.cy + 1)) {
+                    if (!this.getLevelMap().hasColl(this.cx + i + 1, this.cy)
+                        && this.getLevelMap().hasColl(this.cx + i + 1, this.cy + 1)) {
                         right++;
                     }
                 }
@@ -181,20 +181,12 @@ class Screamer extends en.Mob {
             var right: Bool = true;
             var radius: Int = Std.int(inf.radius);
             for (i in 0...radius) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 cx = this.cx + i + 1;
                 cy2 = this.cy;
                 var flag: Bool;
                 if (!(levelMap.hasColl(cx, cy2))) {
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     cx2 = this.cx + i + 1;
                     belowCy = this.cy + 1;
                     flag = !(levelMap2.hasColl(cx2, belowCy));
@@ -204,20 +196,12 @@ class Screamer extends en.Mob {
                 if (flag) {
                     left = false;
                 }
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 cx3 = this.cx - (i + 1);
                 cy3 = this.cy;
                 var flag2: Bool;
                 if (!(levelMap3.hasColl(cx3, cy3))) {
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    levelMap4 = this.getLevelMap();
                     cx4 = this.cx - (i + 1);
                     belowCy2 = this.cy + 1;
                     flag2 = !(levelMap4.hasColl(cx4, belowCy2));
@@ -333,11 +317,7 @@ class Screamer extends en.Mob {
                     dir = this.dir;
                 }
             }
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
             this.setPosCase(cast(this.tcx, Int), cast(this.tcy, Int), null, null);
             atk.playReleaseSfx(null, null);
             this.tcx = this.tcy = null;
@@ -422,22 +402,12 @@ class Screamer extends en.Mob {
             var flag: Bool;
             if (!h.all[i].out) {
                 var item2: h2d.col.IPoint = untyped h.all[i].item;
-                var levelMap: LevelMap;
-                if (s._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = s._level.map;
-                }
+                var levelMap: LevelMap = s.getLevelMap();
                 var x2: Int = item2.x;
                 var y2: Int = item2.y;
                 var flag2: Bool;
                 if (!(levelMap.hasColl(x2, y2))) {
-                    var levelMap2: LevelMap;
-                    if (s._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = s._level.map;
-                    }
+                    var levelMap2: LevelMap = s.getLevelMap();
                     var x3: Int = item2.x;
                     var belowItemY: Int = item2.y + 1;
                     flag2 = !(levelMap2.hasColl(x3, belowItemY));
@@ -445,12 +415,7 @@ class Screamer extends en.Mob {
                     flag2 = true;
                 }
                 if (!flag2) {
-                    var levelMap3: LevelMap;
-                    if (s._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = s._level.map;
-                    }
+                    var levelMap3: LevelMap = s.getLevelMap();
                     var cellIdx: Int = item2.x + item2.y * levelMap3.wid;
                     if (cellIdx >= levelMap3.fastSpots.length) {
                         flag = false;
@@ -473,19 +438,9 @@ class Screamer extends en.Mob {
             var flag4: Bool;
             if (!h.all[i2].out) {
                 var item3: h2d.col.IPoint = untyped h.all[i2].item;
-                var levelMap4: LevelMap;
-                if (s._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = s._level.map;
-                }
+                var levelMap4: LevelMap = s.getLevelMap();
                 if (levelMap4.platformGrid[item3.x + item3.y * levelMap4.wid] != null) {
-                    var levelMap5: LevelMap;
-                    if (s._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = s._level.map;
-                    }
+                    var levelMap5: LevelMap = s.getLevelMap();
                     flag4 = levelMap5.platformGrid[item3.x + item3.y * levelMap5.wid].wid < 3;
                 } else {
                     flag4 = true;
@@ -501,12 +456,7 @@ class Screamer extends en.Mob {
             var flag5: Bool;
             if (!h.all[i3].out) {
                 var item4: h2d.col.IPoint = untyped h.all[i3].item;
-                var levelMap6: LevelMap;
-                if (s._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = s._level.map;
-                }
+                var levelMap6: LevelMap = s.getLevelMap();
                 var roomAt: Room = levelMap6.getRoomAt(item4.x, item4.y);
                 flag5 = roomAt != null && (roomAt.rType == "Trap_1" || roomAt.rType == "Trap_2" || roomAt.rType == "Trap_3");
             } else {
@@ -532,12 +482,7 @@ class Screamer extends en.Mob {
         for (i5 in 0...(h.elementsCount)) {
             if (!h.all[i5].out) {
                 var item5: h2d.col.IPoint = untyped h.all[i5].item;
-                var levelMap7: LevelMap;
-                if (s._level == null) {
-                    levelMap7 = null;
-                } else {
-                    levelMap7 = s._level.map;
-                }
+                var levelMap7: LevelMap = s.getLevelMap();
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = h.all[i5];
                 all.score += (levelMap7.platformGrid[item5.x + item5.y * levelMap7.wid] != s.aTarget.get_pf() ? 10.0 : 0.0);
@@ -562,12 +507,7 @@ class Screamer extends en.Mob {
                 var score: Float;
                 score = all3.score;
                 var item7: h2d.col.IPoint = untyped h.all[i7].item;
-                var levelMap8: LevelMap;
-                if (s._level == null) {
-                    levelMap8 = null;
-                } else {
-                    levelMap8 = s._level.map;
-                }
+                var levelMap8: LevelMap = s.getLevelMap();
                 var roomAt2: Room = levelMap8.getRoomAt(item7.x, item7.y);
                 all3.score = score + (roomAt2 != null && roomAt2.rType != "Combat" && roomAt2.rType != "Corridor" ? -100.0 : 0.0);
             }

@@ -49,7 +49,7 @@ class SmallBlacksmith extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 2, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.cd.has("talked")) {
@@ -63,7 +63,7 @@ class SmallBlacksmith extends en.inter.Npc {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.rType != "Blacksmith") {
@@ -116,7 +116,7 @@ class SmallBlacksmith extends en.inter.Npc {
             var rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(gameHero, en.inter.Door) || Std.is(gameHero, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = gameHero.cx;
                 var cy2: Int = gameHero.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -136,16 +136,12 @@ class SmallBlacksmith extends en.inter.Npc {
                     var sightY3: Int = sightY2;
                     var n5: Int = gameHeroCx;
                     var n6: Int = gameHeroCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag2: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && sightY2 >= 0 && sightY2 < levelMap2.hei) || levelMap2.hasColl(cx, sightY2) && levelMap2.collisions[cx + sightY2 * levelMap2.wid] & 4 == 0) {
                         if (rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && sightY2 >= 0 && sightY2 < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + sightY2 * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, sightY2 + 1)) {
@@ -168,7 +164,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var flag3: Bool;
                     if (!flag2) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit: Int = cast(rtLimit0, Int);
                         var cellIdx: Int = cx + sightY2 * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -182,16 +178,12 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var flag4: Bool;
                     if (flag3) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag5: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag0) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -214,7 +206,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         }
                         var flag6: Bool;
                         if (!flag5) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit2: Int = cast(rtLimit0, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -263,12 +255,12 @@ class SmallBlacksmith extends en.inter.Npc {
                         var flag8: Bool = true;
                         if (flag7) {
                             for (i in n4...(n5 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                 var list: Array<Int>;
                                 var flag9: Bool;
                                 if (!(sightY5 >= 0 && sightY5 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (sightY5 >= 0 && sightY5 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[sightY5 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[sightY5 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        var levelMap9: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                        var levelMap9: LevelMap = rtOwner0.getLevelMap();
                                         if (sightY5 >= 0 && sightY5 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             var collision: Int = levelMap9.collisions[sightY5 + i * levelMap9.wid];
                                             if (collision & 8 != 0) {
@@ -292,7 +284,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var flag10: Bool;
                                 if (!flag9) {
-                                    var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit3: Int = cast(rtLimit0, Int);
                                     var cellIdx: Int = sightY5 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -318,12 +310,12 @@ class SmallBlacksmith extends en.inter.Npc {
                             }
                         } else {
                             for (i2 in n4...(n5 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                 var list2: Array<Int>;
                                 var flag11: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && sightY5 >= 0 && sightY5 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && sightY5 >= 0 && sightY5 < levelMap11.hei ? levelMap11.collisions[i2 + sightY5 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + sightY5 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        var levelMap12: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                        var levelMap12: LevelMap = rtOwner0.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && sightY5 >= 0 && sightY5 < levelMap12.hei) {
                                             var collision2: Int = levelMap12.collisions[i2 + sightY5 * levelMap12.wid];
                                             if (collision2 & 8 != 0) {
@@ -347,7 +339,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
                                     var cellIdx: Int = i2 + sightY5 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -469,13 +461,13 @@ class SmallBlacksmith extends en.inter.Npc {
         var flag18: Bool;
         if (inRange) {
             var gameHero3: en.Hero = this._level.game.hero;
-            if (gameHero3._level != null && (gameHero3._level == null ? null : gameHero3._level.map) != null) {
-                var groundMap: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
+            if (gameHero3._level != null && gameHero3.getLevelMap() != null) {
+                var groundMap: LevelMap = gameHero3.getLevelMap();
                 var groundX: Int = gameHero3.cx;
                 var groundY: Int = gameHero3.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && gameHero3.yr >= (gameHero3._level == null ? null : gameHero3._level.map).getGroundYr(gameHero3.cx, gameHero3.cy, gameHero3.xr, gameHero3.yr) && gameHero3.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && gameHero3.yr >= gameHero3.getLevelMap().getGroundYr(gameHero3.cx, gameHero3.cy, gameHero3.xr, gameHero3.yr) && gameHero3.dy == 0.0)) {
                     if (!gameHero3.ignoreSlopes && Math.abs(gameHero3.dy) < 0.1) {
-                        var slopeMap: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
+                        var slopeMap: LevelMap = gameHero3.getLevelMap();
                         var slopeX: Int = gameHero3.cx;
                         var slopeY: Int = gameHero3.cy;
                         flag18 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -511,7 +503,7 @@ class SmallBlacksmith extends en.inter.Npc {
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
             var hasColl2: Bool = (Std.is(gameHero5, en.inter.Door) || Std.is(gameHero5, en.active.EtheralDoorSocle))
-                && (this._level == null ? null : this._level.map).hasColl(gameHero5.cx, gameHero5.cy);
+                && this.getLevelMap().hasColl(gameHero5.cx, gameHero5.cy);
             if (hasColl2) {
                 flag19 = super.sightCheckCase(gameHero5.cx - 1, gameHero5.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero5.cx + 1, gameHero5.cy, (null : Null<Int>));
             } else {
@@ -524,16 +516,12 @@ class SmallBlacksmith extends en.inter.Npc {
                     var n41: Int = centerCy;
                     var n42: Int = gameHeroCx;
                     var n43: Int = gameHeroCenterCy;
-                    var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap15: LevelMap = (this : Entity).getLevelMap();
                     var levelMap16: LevelMap;
                     var flag20: Bool;
                     if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                         if (rtFlag1) {
-                            if ((this : Entity)._level == null) {
-                                levelMap16 = null;
-                            } else {
-                                levelMap16 = (this : Entity)._level.map;
-                            }
+                            levelMap16 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                                 if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                     if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -556,7 +544,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var flag21: Bool;
                     if (!flag20) {
-                        var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap17: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit5: Int = cast(rtLimit1, Int);
                         var cellIdx: Int = cx + centerCy * levelMap17.wid;
                         if (cellIdx >= levelMap17.fastSpots.length) {
@@ -570,16 +558,12 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var flag22: Bool;
                     if (flag21) {
-                        var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap18: LevelMap = (this : Entity).getLevelMap();
                         var levelMap19: LevelMap;
                         var flag23: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap18.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap18.hei) || levelMap18.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap18.collisions[gameHeroCx + gameHeroCenterCy * levelMap18.wid] & 4 == 0) {
                             if (rtFlag1) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap19 = null;
-                                } else {
-                                    levelMap19 = (this : Entity)._level.map;
-                                }
+                                levelMap19 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap19.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap19.hei) {
                                     if (levelMap19.collisions[gameHeroCx + gameHeroCenterCy * levelMap19.wid] & 8 != 0) {
                                         if (levelMap19.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -602,7 +586,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         }
                         var flag24: Bool;
                         if (!flag23) {
-                            var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap20: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit6: Int = cast(rtLimit1, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap20.wid;
                             if (cellIdx >= levelMap20.fastSpots.length) {
@@ -651,12 +635,12 @@ class SmallBlacksmith extends en.inter.Npc {
                         var flag26: Bool = true;
                         if (flag25) {
                             for (i5 in n40...(n42 + 1)) {
-                                var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                 var list3: Array<Int>;
                                 var flag27: Bool;
                                 if (!(n57 >= 0 && n57 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n57 >= 0 && n57 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n57 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n57 + i5 * levelMap21.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        var levelMap22: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap22: LevelMap = rtOwner1.getLevelMap();
                                         if (n57 >= 0 && n57 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                             var collision3: Int = levelMap22.collisions[n57 + i5 * levelMap22.wid];
                                             if (collision3 & 8 != 0) {
@@ -680,7 +664,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var flag28: Bool;
                                 if (!flag27) {
-                                    var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit7: Int = cast(rtLimit1, Int);
                                     var cellIdx: Int = n57 + i5 * levelMap23.wid;
                                     if (cellIdx >= levelMap23.fastSpots.length) {
@@ -706,12 +690,12 @@ class SmallBlacksmith extends en.inter.Npc {
                             }
                         } else {
                             for (i6 in n40...(n42 + 1)) {
-                                var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                 var list4: Array<Int>;
                                 var flag29: Bool;
                                 if (!(i6 >= 0 && i6 < levelMap24.wid && n57 >= 0 && n57 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n57 >= 0 && n57 < levelMap24.hei ? levelMap24.collisions[i6 + n57 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n57 * levelMap24.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        var levelMap25: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap25: LevelMap = rtOwner1.getLevelMap();
                                         if (i6 >= 0 && i6 < levelMap25.wid && n57 >= 0 && n57 < levelMap25.hei) {
                                             var collision4: Int = levelMap25.collisions[i6 + n57 * levelMap25.wid];
                                             if (collision4 & 8 != 0) {
@@ -735,7 +719,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var flag30: Bool;
                                 if (!flag29) {
-                                    var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit8: Int = cast(rtLimit1, Int);
                                     var cellIdx: Int = i6 + n57 * levelMap26.wid;
                                     if (cellIdx >= levelMap26.fastSpots.length) {

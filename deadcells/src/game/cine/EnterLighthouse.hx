@@ -39,10 +39,7 @@ class EnterLighthouse extends GameCinematic {
         }
         this.entranceRoom = rooms[0];
         var servanteTactic: en.mob.AmazonTactic = this.servanteTactic;
-        if (servanteTactic.onDirChange != null && servanteTactic.dir != -1) {
-            servanteTactic.onDirChange(-1);
-        }
-        @:bypassAccessor servanteTactic.dir = -1;
+        servanteTactic.dir = -1;
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();

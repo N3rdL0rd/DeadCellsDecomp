@@ -69,11 +69,7 @@ class HeroDeathRespawn extends GameCinematic {
         }
         if (this.attacker != null && this.attacker.spr != null) {
             var corpse: en.HeroDeadCorpse = this.corpse;
-            var dir: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
-            if (corpse.onDirChange != null && corpse.dir != dir) {
-                corpse.onDirChange(dir);
-            }
-            @:bypassAccessor corpse.dir = dir;
+            corpse.dir = -this.hero.lastAtkData.dirSourceToTarget();
             this.attacker.setSpriteParent(this.containerBack);
         }
         var assetsFx: SpriteLib = Assets.fx;
@@ -126,7 +122,7 @@ class HeroDeathRespawn extends GameCinematic {
                 if (corpse._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap: LevelMap = (corpse._level == null ? null : corpse._level.map);
+                    var levelMap: LevelMap = corpse.getLevelMap();
                     roomAt = levelMap.getRoomAt(corpse.cx, corpse.cy);
                 }
                 var rTemplate: String;

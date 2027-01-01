@@ -15,17 +15,13 @@ class ElevatorDoor extends en.inter.Door {
         super(lvl, cx, cy);
         this.hei = 96.0;
         this.radius = 24.0;
-        var dir: Int = (this.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.dir;
         this.autoClose = false;
         super.set_closed(true);
         this.locked = true;
     }
 
-    public override function init(): Void { var door: en.inter.door.ElevatorDoor = this; super.init(); this.openSfx = hxd.Res.sfx.inter.door_iron1; this.light = super.createLight(16711735, cast 0, cast 8, null); var elevators: Array<en.inter.Elevator> = ([] : Array<en.inter.Elevator>); for (item in this._level.getEntities(en.inter.Elevator)) { var cellToRoom3: Int; var levelMap: LevelMap; var cx2: Int; var cy2: Int; var cellToRoom: Int; var cellToRoom4: Int; var levelMap2: LevelMap; var cx3: Int; var cy3: Int; var cellToRoom2: Int; if (item._level == null) { cellToRoom3 = -1; } else { if (item._level == null) { levelMap = null; } else { levelMap = item._level.map; } cx2 = item.cx; cy2 = item.cy; if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) { cellToRoom = levelMap.cellToRoom[cx2 + cy2 * levelMap.wid]; } else { cellToRoom = -1; } cellToRoom3 = cellToRoom; } if (door._level == null) { cellToRoom4 = -1; } else { if (door._level == null) { levelMap2 = null; } else { levelMap2 = door._level.map; } cx3 = door.cx; cy3 = door.cy; if (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) { cellToRoom2 = levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid]; } else { cellToRoom2 = -1; } cellToRoom4 = cellToRoom2; } if (cellToRoom3 == cellToRoom4) { elevators.push(item); } } this.elevator = elevators[0]; }
+    public override function init(): Void { var door: en.inter.door.ElevatorDoor = this; super.init(); this.openSfx = hxd.Res.sfx.inter.door_iron1; this.light = super.createLight(16711735, cast 0, cast 8, null); var elevators: Array<en.inter.Elevator> = ([] : Array<en.inter.Elevator>); for (item in this._level.getEntities(en.inter.Elevator)) { var cellToRoom3: Int; var levelMap: LevelMap; var cx2: Int; var cy2: Int; var cellToRoom: Int; var cellToRoom4: Int; var levelMap2: LevelMap; var cx3: Int; var cy3: Int; var cellToRoom2: Int; if (item._level == null) { cellToRoom3 = -1; } else { levelMap = item.getLevelMap(); cx2 = item.cx; cy2 = item.cy; if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) { cellToRoom = levelMap.cellToRoom[cx2 + cy2 * levelMap.wid]; } else { cellToRoom = -1; } cellToRoom3 = cellToRoom; } if (door._level == null) { cellToRoom4 = -1; } else { levelMap2 = door.getLevelMap(); cx3 = door.cx; cy3 = door.cy; if (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) { cellToRoom2 = levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid]; } else { cellToRoom2 = -1; } cellToRoom4 = cellToRoom2; } if (cellToRoom3 == cellToRoom4) { elevators.push(item); } } this.elevator = elevators[0]; }
 
     public override function initGfx(): Void {
         super.initGfx();

@@ -24,19 +24,12 @@ class CultistStatue extends Entity {
         super.initSprite(lib, "Lock", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CultistStatue0_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
-        var loop: AnimManager = this.spr.get_anim().play("Lock", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 1.0;
-        }
+        this.spr.get_anim().play("Lock", null, null).loop(null).setSpeed(1.0);
     }
 
     public function open(speed: Null<Int> = 1): Void {
         this.lock = false;
-        var play: AnimManager = this.spr.get_anim().play("Unlock", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(speed, Int);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play("Unlock", null, null).setSpeed(cast(speed, Int)).stopOnLastFrame();
     }
 
     public override function postUpdate(): Void {

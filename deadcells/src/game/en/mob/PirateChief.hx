@@ -53,34 +53,18 @@ class PirateChief extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -88,11 +72,7 @@ class PirateChief extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -121,34 +101,18 @@ class PirateChief extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -156,11 +120,7 @@ class PirateChief extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -186,34 +146,18 @@ class PirateChief extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -221,11 +165,7 @@ class PirateChief extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -409,11 +349,7 @@ class PirateChief extends en.Mob {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(source, en.inter.Door) || Std.is(source, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var sourceCx: Int = source.cx;
                 var sourceCy: Int = source.cy;
                 hasColl = levelMap.hasColl(sourceCx, sourceCy);
@@ -432,19 +368,11 @@ class PirateChief extends en.Mob {
                     var n2: Int = centerCy;
                     var n3: Int = sourceCx;
                     var n18: Int = sourceCenterCy;
-                    if ((this : Entity)._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = (this : Entity)._level.map;
-                    }
+                    levelMap2 = (this : Entity).getLevelMap();
                     var flag3: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -467,11 +395,7 @@ class PirateChief extends en.Mob {
                     }
                     var flag8: Bool;
                     if (!flag3) {
-                        if ((this : Entity)._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = (this : Entity)._level.map;
-                        }
+                        levelMap4 = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -485,19 +409,11 @@ class PirateChief extends en.Mob {
                     }
                     var flag9: Bool;
                     if (flag8) {
-                        if ((this : Entity)._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = (this : Entity)._level.map;
-                        }
+                        levelMap5 = (this : Entity).getLevelMap();
                         var flag10: Bool;
                         if (!(sourceCx >= 0 && sourceCx < levelMap5.wid && sourceCenterCy >= 0 && sourceCenterCy < levelMap5.hei) || levelMap5.hasColl(sourceCx, sourceCenterCy) && levelMap5.collisions[sourceCx + sourceCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (sourceCx >= 0 && sourceCx < levelMap6.wid && sourceCenterCy >= 0 && sourceCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[sourceCx + sourceCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(sourceCx, sourceCenterCy + 1)) {
@@ -520,11 +436,7 @@ class PirateChief extends en.Mob {
                         }
                         var flag4: Bool;
                         if (!flag10) {
-                            if ((this : Entity)._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = (this : Entity)._level.map;
-                            }
+                            levelMap7 = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = sourceCx + sourceCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -573,19 +485,11 @@ class PirateChief extends en.Mob {
                         var flag12: Bool = true;
                         if (flag11) {
                             for (i in n17...(n3 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag6: Bool;
                                 if (!(n31 >= 0 && n31 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n31 >= 0 && n31 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n31 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n31 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n31 >= 0 && n31 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n31 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n31, i + 1)) {
@@ -608,11 +512,7 @@ class PirateChief extends en.Mob {
                                 }
                                 var flag7: Bool;
                                 if (!flag6) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n31 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -638,19 +538,11 @@ class PirateChief extends en.Mob {
                             }
                         } else {
                             for (i2 in n17...(n3 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n31 >= 0 && n31 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n31 >= 0 && n31 < levelMap11.hei ? levelMap11.collisions[i2 + n31 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n31 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n31 >= 0 && n31 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n31 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n31 + 1)) {
@@ -673,11 +565,7 @@ class PirateChief extends en.Mob {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n31 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -839,11 +727,7 @@ class PirateChief extends en.Mob {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -862,19 +746,11 @@ class PirateChief extends en.Mob {
                     var n17: Int = centerCy;
                     var n18: Int = eCx;
                     var n19: Int = eCenterCy;
-                    if ((this : Entity)._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = (this : Entity)._level.map;
-                    }
+                    levelMap2 = (this : Entity).getLevelMap();
                     var flag2: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -897,11 +773,7 @@ class PirateChief extends en.Mob {
                     }
                     var flag4: Bool;
                     if (!flag2) {
-                        if ((this : Entity)._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = (this : Entity)._level.map;
-                        }
+                        levelMap4 = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -915,19 +787,11 @@ class PirateChief extends en.Mob {
                     }
                     var flag7: Bool;
                     if (flag4) {
-                        if ((this : Entity)._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = (this : Entity)._level.map;
-                        }
+                        levelMap5 = (this : Entity).getLevelMap();
                         var flag8: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -950,11 +814,7 @@ class PirateChief extends en.Mob {
                         }
                         var flag9: Bool;
                         if (!flag8) {
-                            if ((this : Entity)._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = (this : Entity)._level.map;
-                            }
+                            levelMap7 = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -1003,19 +863,11 @@ class PirateChief extends en.Mob {
                         var flag11: Bool = true;
                         if (flag10) {
                             for (i in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag12: Bool;
                                 if (!(n32 >= 0 && n32 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n32 >= 0 && n32 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n32 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n32 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n32 >= 0 && n32 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n32 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n32, i + 1)) {
@@ -1038,11 +890,7 @@ class PirateChief extends en.Mob {
                                 }
                                 var flag6: Bool;
                                 if (!flag12) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n32 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -1068,19 +916,11 @@ class PirateChief extends en.Mob {
                             }
                         } else {
                             for (i2 in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n32 >= 0 && n32 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n32 >= 0 && n32 < levelMap11.hei ? levelMap11.collisions[i2 + n32 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n32 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n32 >= 0 && n32 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n32 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n32 + 1)) {
@@ -1103,11 +943,7 @@ class PirateChief extends en.Mob {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n32 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1205,11 +1041,7 @@ class PirateChief extends en.Mob {
             flag = false;
         }
         if (flag) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
         } else {
             return false;
         }
@@ -1253,7 +1085,7 @@ class PirateChief extends en.Mob {
                 if (!Std.is(e2, en.inter.Door) && !Std.is(e2, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
-                    var levelMap: LevelMap = (g._level == null ? null : g._level.map);
+                    var levelMap: LevelMap = g.getLevelMap();
                     var e1Cx3: Int = e2.cx;
                     var e1Cy3: Int = e2.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
@@ -1275,16 +1107,12 @@ class PirateChief extends en.Mob {
                         var n6: Int = gCenterCy;
                         var n7: Int = eCx;
                         var n8: Int = eCenterCy;
-                        var levelMap2: LevelMap = (g._level == null ? null : g._level.map);
+                        var levelMap2: LevelMap = g.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag3: Bool;
                         if (!(gCx >= 0 && gCx < levelMap2.wid && gCenterCy >= 0 && gCenterCy < levelMap2.hei) || (gCx >= 0 && gCx < levelMap2.wid && gCenterCy >= 0 && gCenterCy < levelMap2.hei ? levelMap2.collisions[gCx + gCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[gCx + gCenterCy * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
-                                if (g._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = g._level.map;
-                                }
+                                levelMap3 = g.getLevelMap();
                                 if (gCx >= 0 && gCx < levelMap3.wid && gCenterCy >= 0 && gCenterCy < levelMap3.hei) {
                                     if (levelMap3.collisions[gCx + gCenterCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(gCx, gCenterCy + 1)) {
@@ -1307,7 +1135,7 @@ class PirateChief extends en.Mob {
                         }
                         var flag4: Bool;
                         if (!flag3) {
-                            var levelMap4: LevelMap = (g._level == null ? null : g._level.map);
+                            var levelMap4: LevelMap = g.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int;
                             var cellIdx: Int = gCx + gCenterCy * levelMap4.wid;
@@ -1324,16 +1152,12 @@ class PirateChief extends en.Mob {
                         }
                         var flag5: Bool;
                         if (flag4) {
-                            var levelMap5: LevelMap = (g._level == null ? null : g._level.map);
+                            var levelMap5: LevelMap = g.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag6: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
-                                    if (g._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = g._level.map;
-                                    }
+                                    levelMap6 = g.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -1356,7 +1180,7 @@ class PirateChief extends en.Mob {
                             }
                             var flag7: Bool;
                             if (!flag6) {
-                                var levelMap7: LevelMap = (g._level == null ? null : g._level.map);
+                                var levelMap7: LevelMap = g.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int;
                                 var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
@@ -1406,16 +1230,12 @@ class PirateChief extends en.Mob {
                             var flag9: Bool = true;
                             if (flag8) {
                                 for (i in n5...n7 + 1) {
-                                    var levelMap8: LevelMap = (g._level == null ? null : g._level.map);
+                                    var levelMap8: LevelMap = g.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag10: Bool;
                                     if (!(n19 >= 0 && n19 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n19 >= 0 && n19 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n19 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n19 + i * levelMap8.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (g._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = g._level.map;
-                                            }
+                                            levelMap9 = g.getLevelMap();
                                             if (n19 >= 0 && n19 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[n19 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n19, i + 1)) {
@@ -1438,7 +1258,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var flag11: Bool;
                                     if (!flag10) {
-                                        var levelMap10: LevelMap = (g._level == null ? null : g._level.map);
+                                        var levelMap10: LevelMap = g.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int;
                                         var cellIdx: Int = n19 + i * levelMap10.wid;
@@ -1466,16 +1286,12 @@ class PirateChief extends en.Mob {
                                 }
                             } else {
                                 for (i2 in n5...n7 + 1) {
-                                    var levelMap11: LevelMap = (g._level == null ? null : g._level.map);
+                                    var levelMap11: LevelMap = g.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag12: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n19 >= 0 && n19 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n19 >= 0 && n19 < levelMap11.hei ? levelMap11.collisions[i2 + n19 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n19 * levelMap11.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (g._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = g._level.map;
-                                            }
+                                            levelMap12 = g.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n19 >= 0 && n19 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i2 + n19 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i2, n19 + 1)) {
@@ -1498,7 +1314,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var flag13: Bool;
                                     if (!flag12) {
-                                        var levelMap13: LevelMap = (g._level == null ? null : g._level.map);
+                                        var levelMap13: LevelMap = g.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int;
                                         var cellIdx: Int = i2 + n19 * levelMap13.wid;
@@ -2156,7 +1972,7 @@ class PirateChief extends en.Mob {
                 if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag13 = false;
                 } else {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var e1Cx15: Int = e.cx;
                     var e1Cy15: Int = e.cy;
                     if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
@@ -2197,7 +2013,7 @@ class PirateChief extends en.Mob {
                         var n: Int = y;
                         var n2: Int = n9;
                         var n3: Int = y2;
-                        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap4: LevelMap = this.getLevelMap();
                         var levelMap2: LevelMap;
                         var collisions: Array<Int>;
                         var wid: Int;
@@ -2216,11 +2032,7 @@ class PirateChief extends en.Mob {
                                 var wid5: Int = levelMap4.wid;
                                 if (levelMap4.collisions[n7 + y * levelMap4.wid] & 4 == 0) {
                                     if (pickFlag) {
-                                        if (this._level == null) {
-                                            levelMap2 = null;
-                                        } else {
-                                            levelMap2 = this._level.map;
-                                        }
+                                        levelMap2 = this.getLevelMap();
                                         if (n7 >= 0 && n7 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                                             collisions = cast levelMap2.collisions;
                                             wid = levelMap2.wid;
@@ -2249,11 +2061,7 @@ class PirateChief extends en.Mob {
                             }
                         } else {
                             if (pickFlag) {
-                                if (this._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = this._level.map;
-                                }
+                                levelMap2 = this.getLevelMap();
                                 if (n7 >= 0 && n7 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                                     collisions = cast levelMap2.collisions;
                                     wid = levelMap2.wid;
@@ -2277,7 +2085,7 @@ class PirateChief extends en.Mob {
                         }
                         var flag9: Bool;
                         if (!flag7) {
-                            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap5: LevelMap = this.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int = levelMap5.wid;
                             var cellIdx: Int = n7 + y * levelMap5.wid;
@@ -2294,7 +2102,7 @@ class PirateChief extends en.Mob {
                         }
                         var flag17: Bool;
                         if (flag9) {
-                            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap6: LevelMap = this.getLevelMap();
                             var levelMap3: LevelMap;
                             var collisions2: Array<Int>;
                             var wid15: Int;
@@ -2313,11 +2121,7 @@ class PirateChief extends en.Mob {
                                     var wid8: Int = levelMap6.wid;
                                     if (levelMap6.collisions[n9 + y2 * levelMap6.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (this._level == null) {
-                                                levelMap3 = null;
-                                            } else {
-                                                levelMap3 = this._level.map;
-                                            }
+                                            levelMap3 = this.getLevelMap();
                                             if (n9 >= 0 && n9 < levelMap3.wid && y2 >= 0 && y2 < levelMap3.hei) {
                                                 collisions2 = cast levelMap3.collisions;
                                                 wid15 = levelMap3.wid;
@@ -2346,11 +2150,7 @@ class PirateChief extends en.Mob {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (this._level == null) {
-                                        levelMap3 = null;
-                                    } else {
-                                        levelMap3 = this._level.map;
-                                    }
+                                    levelMap3 = this.getLevelMap();
                                     if (n9 >= 0 && n9 < levelMap3.wid && y2 >= 0 && y2 < levelMap3.hei) {
                                         collisions2 = cast levelMap3.collisions;
                                         wid15 = levelMap3.wid;
@@ -2374,7 +2174,7 @@ class PirateChief extends en.Mob {
                             }
                             var flag11: Bool;
                             if (!flag10) {
-                                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap7: LevelMap = this.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int = levelMap7.wid;
                                 var cellIdx: Int = n9 + y2 * levelMap7.wid;
@@ -2427,7 +2227,7 @@ class PirateChief extends en.Mob {
                             if (flag19) {
                                 var n5: Int = n2 + 1;
                                 for (i in n11...n5) {
-                                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap8: LevelMap = this.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var collisions3: Array<Int>;
                                     var wid16: Int;
@@ -2446,11 +2246,7 @@ class PirateChief extends en.Mob {
                                             var wid10: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n27 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (this._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = this._level.map;
-                                                    }
+                                                    levelMap9 = this.getLevelMap();
                                                     if (n27 >= 0 && n27 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         collisions3 = cast levelMap9.collisions;
                                                         wid16 = levelMap9.wid;
@@ -2479,11 +2275,7 @@ class PirateChief extends en.Mob {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (this._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = this._level.map;
-                                            }
+                                            levelMap9 = this.getLevelMap();
                                             if (n27 >= 0 && n27 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 collisions3 = cast levelMap9.collisions;
                                                 wid16 = levelMap9.wid;
@@ -2507,7 +2299,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var flag15: Bool;
                                     if (!flag14) {
-                                        var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap10: LevelMap = this.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int = levelMap10.wid;
                                         var cellIdx: Int = n27 + i * levelMap10.wid;
@@ -2536,7 +2328,7 @@ class PirateChief extends en.Mob {
                             } else {
                                 var n31: Int = n2 + 1;
                                 for (i2 in n11...n31) {
-                                    var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap11: LevelMap = this.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var collisions4: Array<Int>;
                                     var wid17: Int;
@@ -2555,11 +2347,7 @@ class PirateChief extends en.Mob {
                                             var wid13: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n27 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (this._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = this._level.map;
-                                                    }
+                                                    levelMap12 = this.getLevelMap();
                                                     if (i2 >= 0 && i2 < levelMap12.wid && n27 >= 0 && n27 < levelMap12.hei) {
                                                         collisions4 = cast levelMap12.collisions;
                                                         wid17 = levelMap12.wid;
@@ -2588,11 +2376,7 @@ class PirateChief extends en.Mob {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (this._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = this._level.map;
-                                            }
+                                            levelMap12 = this.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n27 >= 0 && n27 < levelMap12.hei) {
                                                 collisions4 = cast levelMap12.collisions;
                                                 wid17 = levelMap12.wid;
@@ -2616,7 +2400,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var flag24: Bool;
                                     if (!flag22) {
-                                        var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap13: LevelMap = this.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int = levelMap13.wid;
                                         var cellIdx: Int = i2 + n27 * levelMap13.wid;
@@ -2740,8 +2524,8 @@ class PirateChief extends en.Mob {
 
     public override function behaviourAi(): Void {
         var flag: Bool = this._level != null
-            && (this._level == null ? null : this._level.map) != null
-            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && this.getLevelMap() != null
+            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag) {
             return;
         }
@@ -2793,11 +2577,7 @@ class PirateChief extends en.Mob {
                     var tr0_rtOwner0:Entity = this;
                     var hasColl: Bool;
                     if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        levelMap = this.getLevelMap();
                         var tr0_eCx: Int = aTarget2.cx;
                         var tr0_eCy: Int = aTarget2.cy;
                         hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -2816,19 +2596,11 @@ class PirateChief extends en.Mob {
                             var tr0_var29: Int = centerCy;
                             var tr0_var30: Int = aTargetCx;
                             var tr0_var31: Int = aTargetCenterCy;
-                            if ((this : Entity)._level == null) {
-                                levelMap2 = null;
-                            } else {
-                                levelMap2 = (this : Entity)._level.map;
-                            }
+                            levelMap2 = (this : Entity).getLevelMap();
                             var tr0_var37: Bool;
                             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap3 = null;
-                                    } else {
-                                        levelMap3 = (this : Entity)._level.map;
-                                    }
+                                    levelMap3 = (this : Entity).getLevelMap();
                                     if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                         if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                             if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -2851,11 +2623,7 @@ class PirateChief extends en.Mob {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = (this : Entity)._level.map;
-                                }
+                                levelMap4 = (this : Entity).getLevelMap();
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -2870,19 +2638,11 @@ class PirateChief extends en.Mob {
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = (this : Entity)._level.map;
-                                }
+                                levelMap5 = (this : Entity).getLevelMap();
                                 var tr0_var44: Bool;
                                 if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap6 = null;
-                                        } else {
-                                            levelMap6 = (this : Entity)._level.map;
-                                        }
+                                        levelMap6 = (this : Entity).getLevelMap();
                                         if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
                                             if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
                                                 if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -2905,11 +2665,7 @@ class PirateChief extends en.Mob {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap7 = null;
-                                    } else {
-                                        levelMap7 = (this : Entity)._level.map;
-                                    }
+                                    levelMap7 = (this : Entity).getLevelMap();
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -2958,19 +2714,11 @@ class PirateChief extends en.Mob {
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap8 = null;
-                                        } else {
-                                            levelMap8 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap8 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var58: Bool;
                                         if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap9 = tr0_rtOwner0.getLevelMap();
                                                 if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                         if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -2993,11 +2741,7 @@ class PirateChief extends en.Mob {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap10 = null;
-                                            } else {
-                                                levelMap10 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap10 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
@@ -3023,19 +2767,11 @@ class PirateChief extends en.Mob {
                                     }
                                 } else {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap11 = null;
-                                        } else {
-                                            levelMap11 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap11 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var571: Bool;
                                         if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap12 = tr0_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                     if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                         if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -3058,11 +2794,7 @@ class PirateChief extends en.Mob {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap13 = null;
-                                            } else {
-                                                levelMap13 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap13 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {
@@ -3212,7 +2944,7 @@ class PirateChief extends en.Mob {
         }
         var flag3: Bool;
         if (!super.hasSkillCharging()) {
-            flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag3 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag3 = false;
         }

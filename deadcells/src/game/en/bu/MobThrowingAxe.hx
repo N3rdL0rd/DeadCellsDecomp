@@ -30,11 +30,7 @@ class MobThrowingAxe extends en.Bullet {
         this.frict = 0.94;
         this.hitFrequency = 0.1;
         this.autoSetDir = false;
-        var dir: Int = (throwDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = throwDir;
         this.rotDir = throwDir;
         this.switchToMagicOnPierce = false;
         super.initOrigin(from.get_shootX(), from.get_shootY());
@@ -102,12 +98,7 @@ class MobThrowingAxe extends en.Bullet {
         this.dx = 0.0;
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_blade, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, 0.5, null, null);
         while (true) {
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if (!(levelMap.hasColl(cx2, cy2))) {
@@ -123,11 +114,7 @@ class MobThrowingAxe extends en.Bullet {
             return;
         }
         var mob: en.bu.MobThrowingAxe = this;
-        var dir: Int = (mob.dir * -1 >= 0 ? 1 : -1);
-        if (mob.onDirChange != null && mob.dir != dir) {
-            mob.onDirChange(dir);
-        }
-        @:bypassAccessor mob.dir = dir;
+        mob.dir = mob.dir * -1;
         var cd2: tool.Cooldown = mob.cd;
         cd2.setF("wallKill", 0.25 * mob.cd.baseFps, false);
         this.comingBack = true;

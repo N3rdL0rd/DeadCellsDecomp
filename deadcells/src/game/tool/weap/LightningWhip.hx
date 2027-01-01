@@ -92,11 +92,7 @@ class LightningWhip extends tool.Weapon {
         }
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
-        var dir: Int = (((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
-        if (owner3.onDirChange != null && owner3.dir != dir) {
-            owner3.onDirChange(dir);
-        }
-        @:bypassAccessor owner3.dir = dir;
+        owner3.dir = (e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
         var owner4: en.Hero = this.owner;
         var dist: Float;
         if (e == null) {

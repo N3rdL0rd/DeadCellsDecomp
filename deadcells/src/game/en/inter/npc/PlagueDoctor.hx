@@ -18,10 +18,7 @@ class PlagueDoctor extends en.inter.Npc {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/doctor.atlas"), "DoctorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("DoctorIdle", 0, 0.2, null);
-        if (this.onDirChange != null && this.dir != -1) {
-            this.onDirChange(-1);
-        }
-        @:bypassAccessor this.dir = -1;
+        this.dir = -1;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -79,7 +76,7 @@ class PlagueDoctor extends en.inter.Npc {
                 end;
                 this.closeAllSays();
                 if (this.progress == 0) {
-                    (this._level == null ? null : this._level.game.user).story.incNpcProgress(this.npcId);
+                    this.getUser().story.incNpcProgress(this.npcId);
                 }
                 this._level.viewport.track(this.h, null);
                 gc.destroyed = true;

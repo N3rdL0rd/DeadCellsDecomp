@@ -149,7 +149,7 @@ class MariaCat extends en.Mob {
         var maxJumpDistance: Float = this.maxJumpDistance;
         var fleeCandidatePositions: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
         for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(maxJumpDistance))) {
-            var levelMap: LevelMap = (self._level == null ? null : self._level.map);
+            var levelMap: LevelMap = self.getLevelMap();
             var spotK: Int = cast 5;
             var cellIdx: Int = item.x + item.y * levelMap.wid;
             var flag: Bool;
@@ -161,17 +161,17 @@ class MariaCat extends en.Mob {
             }
             var noColl: Bool;
             if (!flag) {
-                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap2: LevelMap = self.getLevelMap();
                 var x3: Int = item.x;
                 var aboveItemY: Int = item.y - 1;
                 noColl = !(levelMap2.hasColl(x3, aboveItemY));
             } else {
                 noColl = false;
             }
-            var noColl2: Bool = noColl && !((self._level == null ? null : self._level.map).hasColl(item.x, item.y));
+            var noColl2: Bool = noColl && !(self.getLevelMap().hasColl(item.x, item.y));
             var flag4: Bool;
             if (noColl2) {
-                var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap4: LevelMap = self.getLevelMap();
                 var x5: Int = item.x;
                 var y4: Int = item.y;
                 flag4 = !(x5 >= 0 && x5 < levelMap4.wid && y4 >= 0 && y4 < levelMap4.hei && levelMap4.collisions[x5 + y4 * levelMap4.wid] & 512 != 0);
@@ -180,7 +180,7 @@ class MariaCat extends en.Mob {
             }
             var hasColl: Bool;
             if (flag4) {
-                var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap5: LevelMap = self.getLevelMap();
                 var x6: Int = item.x;
                 var belowItemY: Int = item.y + 1;
                 hasColl = levelMap5.hasColl(x6, belowItemY);
@@ -188,7 +188,7 @@ class MariaCat extends en.Mob {
                 hasColl = false;
             }
             if (hasColl) {
-                var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap6: LevelMap = self.getLevelMap();
                 if (levelMap6.getRoomAt(item.x, item.y) != null) {
                     fleeCandidatePositions.push(item);
                 }
@@ -220,11 +220,11 @@ class MariaCat extends en.Mob {
             });
         }
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item4) {
-            var levelMap7: LevelMap = (self._level == null ? null : self._level.map);
+            var levelMap7: LevelMap = self.getLevelMap();
             return (levelMap7.platformGrid[item4.x + (item4.y + 1) * levelMap7.wid] != self.get_pf() ? 35.0 : 0.0);
         });
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item5) {
-            return ((self._level == null ? null : self._level.map).getRoomAt(item5.x, item5.y).rType == "Lore" ? -10000.0 : 0.0);
+            return (self.getLevelMap().getRoomAt(item5.x, item5.y).rType == "Lore" ? -10000.0 : 0.0);
         });
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item6) return Math.random() * 40.0);
         var pos: h2d.col.IPoint = (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).getBest();
@@ -298,13 +298,13 @@ class MariaCat extends en.Mob {
             this._level.fx.attackAnnounce(this);
         }
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -382,11 +382,7 @@ class MariaCat extends en.Mob {
         }
         var gameHero: en.Hero = this._level.game.hero;
         var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         if (this.delayedVolte != null) {
             super.onDelayedVolteCancel();
             this.delayedVolte = null;

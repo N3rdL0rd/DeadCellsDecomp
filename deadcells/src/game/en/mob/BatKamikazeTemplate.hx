@@ -56,7 +56,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
-                    var levelMap: LevelMap = (source._level == null ? null : source._level.map);
+                    var levelMap: LevelMap = source.getLevelMap();
                     var e1Cx3: Int = e.cx;
                     var e1Cy: Int = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
@@ -97,7 +97,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                         var n7: Int = y;
                         var n8: Int = n4;
                         var n9: Int = y2;
-                        var levelMap2: LevelMap = (source._level == null ? null : source._level.map);
+                        var levelMap2: LevelMap = source.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag3: Bool;
                         if (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
@@ -112,11 +112,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                 var wid5: Int = levelMap2.wid;
                                 if (levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
-                                        if (source._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = source._level.map;
-                                        }
+                                        levelMap3 = source.getLevelMap();
                                         if ((n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) && (levelMap3.collisions[n2 + y * levelMap3.wid] & 8 != 0)) {
                                             if (levelMap3.hasColl(n2, y + 1)) {
                                                 flag3 = ({ var probeY: Int = y - 1; n2 >= 0 && n2 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n2 + probeY * levelMap3.wid] & 512 != 0; });
@@ -137,11 +133,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                             }
                         } else {
                             if (pickFlag) {
-                                if (source._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = source._level.map;
-                                }
+                                levelMap3 = source.getLevelMap();
                                 if ((n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) && (levelMap3.collisions[n2 + y * levelMap3.wid] & 8 != 0)) {
                                     if (levelMap3.hasColl(n2, y + 1)) {
                                         flag3 = ({ var probeY: Int = y - 1; n2 >= 0 && n2 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n2 + probeY * levelMap3.wid] & 512 != 0; });
@@ -157,7 +149,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                         }
                         var flag5: Bool;
                         if (!flag3) {
-                            var levelMap4: LevelMap = (source._level == null ? null : source._level.map);
+                            var levelMap4: LevelMap = source.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int = levelMap4.wid;
                             var cellIdx: Int = n2 + y * levelMap4.wid;
@@ -173,7 +165,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                         }
                         var flag6: Bool;
                         if (flag5) {
-                            var levelMap5: LevelMap = (source._level == null ? null : source._level.map);
+                            var levelMap5: LevelMap = source.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag7: Bool;
                             if (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
@@ -188,11 +180,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                     var wid8: Int = levelMap5.wid;
                                     if (levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (source._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = source._level.map;
-                                            }
+                                            levelMap6 = source.getLevelMap();
                                             if ((n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) && (levelMap6.collisions[n4 + y2 * levelMap6.wid] & 8 != 0)) {
                                                 if (levelMap6.hasColl(n4, y2 + 1)) {
                                                     flag7 = ({ var probeY: Int = y2 - 1; n4 >= 0 && n4 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n4 + probeY * levelMap6.wid] & 512 != 0; });
@@ -213,11 +201,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (source._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = source._level.map;
-                                    }
+                                    levelMap6 = source.getLevelMap();
                                     if ((n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) && (levelMap6.collisions[n4 + y2 * levelMap6.wid] & 8 != 0)) {
                                         if (levelMap6.hasColl(n4, y2 + 1)) {
                                             flag7 = ({ var probeY: Int = y2 - 1; n4 >= 0 && n4 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n4 + probeY * levelMap6.wid] & 512 != 0; });
@@ -233,7 +217,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                             }
                             var flag9: Bool;
                             if (!flag7) {
-                                var levelMap7: LevelMap = (source._level == null ? null : source._level.map);
+                                var levelMap7: LevelMap = source.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int = levelMap7.wid;
                                 var cellIdx: Int = n4 + y2 * levelMap7.wid;
@@ -285,7 +269,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                             if (flag10) {
                                 var n25: Int = n8 + 1;
                                 for (i in n6...n25) {
-                                    var levelMap8: LevelMap = (source._level == null ? null : source._level.map);
+                                    var levelMap8: LevelMap = source.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag12: Bool;
                                     if (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
@@ -300,11 +284,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                             var wid10: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n23 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (source._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = source._level.map;
-                                                    }
+                                                    levelMap9 = source.getLevelMap();
                                                     if ((n23 >= 0 && n23 < levelMap9.wid && i >= 0 && i < levelMap9.hei) && (levelMap9.collisions[n23 + i * levelMap9.wid] & 8 != 0)) {
                                                         if (levelMap9.hasColl(n23, i + 1)) {
                                                             flag12 = ({ var probeY: Int = i - 1; n23 >= 0 && n23 < levelMap9.wid && probeY >= 0 && probeY < levelMap9.hei && levelMap9.collisions[n23 + probeY * levelMap9.wid] & 512 != 0; });
@@ -325,11 +305,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (source._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = source._level.map;
-                                            }
+                                            levelMap9 = source.getLevelMap();
                                             if ((n23 >= 0 && n23 < levelMap9.wid && i >= 0 && i < levelMap9.hei) && (levelMap9.collisions[n23 + i * levelMap9.wid] & 8 != 0)) {
                                                 if (levelMap9.hasColl(n23, i + 1)) {
                                                     flag12 = ({ var probeY: Int = i - 1; n23 >= 0 && n23 < levelMap9.wid && probeY >= 0 && probeY < levelMap9.hei && levelMap9.collisions[n23 + probeY * levelMap9.wid] & 512 != 0; });
@@ -345,7 +321,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                     }
                                     var flag14: Bool;
                                     if (!flag12) {
-                                        var levelMap10: LevelMap = (source._level == null ? null : source._level.map);
+                                        var levelMap10: LevelMap = source.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int = levelMap10.wid;
                                         var cellIdx: Int = n23 + i * levelMap10.wid;
@@ -373,7 +349,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                             } else {
                                 var n28: Int = n8 + 1;
                                 for (i2 in n6...n28) {
-                                    var levelMap11: LevelMap = (source._level == null ? null : source._level.map);
+                                    var levelMap11: LevelMap = source.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag15: Bool;
                                     if (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) {
@@ -388,11 +364,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                             var wid13: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n23 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (source._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = source._level.map;
-                                                    }
+                                                    levelMap12 = source.getLevelMap();
                                                     if ((i2 >= 0 && i2 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) && (levelMap12.collisions[i2 + n23 * levelMap12.wid] & 8 != 0)) {
                                                         if (levelMap12.hasColl(i2, n23 + 1)) {
                                                             flag15 = ({ var probeY: Int = n23 - 1; i2 >= 0 && i2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[i2 + probeY * levelMap12.wid] & 512 != 0; });
@@ -413,11 +385,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (source._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = source._level.map;
-                                            }
+                                            levelMap12 = source.getLevelMap();
                                             if ((i2 >= 0 && i2 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) && (levelMap12.collisions[i2 + n23 * levelMap12.wid] & 8 != 0)) {
                                                 if (levelMap12.hasColl(i2, n23 + 1)) {
                                                     flag15 = ({ var probeY: Int = n23 - 1; i2 >= 0 && i2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[i2 + probeY * levelMap12.wid] & 512 != 0; });
@@ -433,7 +401,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                     }
                                     var flag17: Bool;
                                     if (!flag15) {
-                                        var levelMap13: LevelMap = (source._level == null ? null : source._level.map);
+                                        var levelMap13: LevelMap = source.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int = levelMap13.wid;
                                         var cellIdx: Int = i2 + n23 * levelMap13.wid;
@@ -706,13 +674,13 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 }
                 if (flag) {
                     var a: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var leftCx: Int = this.cx - 1;
                     var cy2: Int = this.cy;
                     if (!(levelMap.hasColl(leftCx, cy2))) {
                         this.dx -= Math.cos(a) * 0.1;
                     }
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var rightECx: Int = e.cx + 1;
                     var eCy: Int = e.cy;
                     if (!(levelMap2.hasColl(rightECx, eCy))) {

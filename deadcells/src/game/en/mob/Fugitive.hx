@@ -45,14 +45,14 @@ class Fugitive extends en.Mob {
                 other.friend = this;
                 if (!this.setAmbush()) {
                     var cx2: Int = this.cx;
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx3: Int = this.cx;
                     var groundY: Int = levelMap.getGroundY(cx3, this.cy);
                     super.setPosCase(cx2, levelMap.platformGrid[cx3 + groundY * levelMap.wid].walkY, null, null);
                     var friend: en.mob.Fugitive;
                     friend = this.friend;
                     var friendCx: Int = this.friend.cx;
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var friendCx2: Int = this.friend.cx;
                     var groundY2: Int = levelMap2.getGroundY(friendCx2, this.friend.cy);
                     friend.setPosCase(friendCx, levelMap2.platformGrid[friendCx2 + groundY2 * levelMap2.wid].walkY, null, null);
@@ -64,12 +64,7 @@ class Fugitive extends en.Mob {
 
     public function setAmbush(): Bool {
         var self = this;
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var groundY: Int = levelMap.getGroundY(cx2, this.cy);
         var pf: Platform = levelMap.platformGrid[cx2 + groundY * levelMap.wid];
@@ -77,7 +72,7 @@ class Fugitive extends en.Mob {
         var right: Int = pf.left + pf.wid - 1;
         var list: Array<{ var cx: Int; var cy: Int; var walkY: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var walkY: Int; }>);
         for (i in left...right) {
-            list.push({ cx: i, cy: ((this._level == null ? null : this._level.map)).getCeilY(i, pf.walkY, null, null), walkY: pf.walkY });
+            list.push({ cx: i, cy: (this.getLevelMap()).getCeilY(i, pf.walkY, null, null), walkY: pf.walkY });
         }
         var points: Array<{ var cx: Int; var cy: Int; var walkY: Int; }> = list;
         var pairs: Array<{ var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; }> = ([] : Array<{ var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; }>);
@@ -106,12 +101,7 @@ class Fugitive extends en.Mob {
             var flag2: Bool;
             if (!dh.all[i3].out) {
                 var item3: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i3].item;
-                var levelMap2: LevelMap;
-                if (self._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = self._level.map;
-                }
+                var levelMap2: LevelMap = self.getLevelMap();
                 var aCx: Int = item3.a.cx;
                 var aboveACy: Int = item3.a.cy - 1;
                 var flag3: Bool;
@@ -133,12 +123,7 @@ class Fugitive extends en.Mob {
                     flag3 = false;
                 }
                 if (!flag3) {
-                    var levelMap3: LevelMap;
-                    if (self._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = self._level.map;
-                    }
+                    var levelMap3: LevelMap = self.getLevelMap();
                     var bCx: Int = item3.b.cx;
                     var aboveBCy: Int = item3.b.cy - 1;
                     if (bCx >= 0 && bCx < levelMap3.wid && aboveBCy >= 0 && aboveBCy < levelMap3.hei) {
@@ -189,12 +174,7 @@ class Fugitive extends en.Mob {
             var flag5: Bool;
             if (!dh.all[i5].out) {
                 var item5: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i5].item;
-                var levelMap4: LevelMap;
-                if (self._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = self._level.map;
-                }
+                var levelMap4: LevelMap = self.getLevelMap();
                 var leftACx: Int = item5.a.cx - 1;
                 var aboveACy: Int = item5.a.cy - 1;
                 var flag6: Bool;
@@ -223,12 +203,7 @@ class Fugitive extends en.Mob {
                 }
                 var flag8: Bool;
                 if (flag6) {
-                    var levelMap5: LevelMap;
-                    if (self._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = self._level.map;
-                    }
+                    var levelMap5: LevelMap = self.getLevelMap();
                     var rightACx: Int = item5.a.cx + 1;
                     var aboveACy: Int = item5.a.cy - 1;
                     var flag9: Bool;
@@ -261,12 +236,7 @@ class Fugitive extends en.Mob {
                 }
                 var flag11: Bool;
                 if (!flag8) {
-                    var levelMap6: LevelMap;
-                    if (self._level == null) {
-                        levelMap6 = null;
-                    } else {
-                        levelMap6 = self._level.map;
-                    }
+                    var levelMap6: LevelMap = self.getLevelMap();
                     var leftBCx: Int = item5.b.cx - 1;
                     var aboveBCy: Int = item5.b.cy - 1;
                     var flag12: Bool;
@@ -298,12 +268,7 @@ class Fugitive extends en.Mob {
                     flag11 = true;
                 }
                 if (!flag11) {
-                    var levelMap7: LevelMap;
-                    if (self._level == null) {
-                        levelMap7 = null;
-                    } else {
-                        levelMap7 = self._level.map;
-                    }
+                    var levelMap7: LevelMap = self.getLevelMap();
                     var rightBCx: Int = item5.b.cx + 1;
                     var aboveBCy: Int = item5.b.cy - 1;
                     var flag14: Bool;
@@ -364,21 +329,13 @@ class Fugitive extends en.Mob {
             this.setPosCase(positions.a.cx, positions.a.cy, null, null);
             var dx: Float = positions.b.cx - positions.a.cx;
             signDx = (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
-            var dir: Int = (signDx >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = signDx;
             this.hasGravity = false;
             this.sprYOffset = 60.0;
             this.setAffectS(63, 99999.0);
             this.friend.setPosCase(positions.b.cx, positions.b.cy, null, null);
             var friend2: en.mob.Fugitive = this.friend;
-            var dir2: Int = (-this.dir >= 0 ? 1 : -1);
-            if (friend2.onDirChange != null && friend2.dir != dir2) {
-                friend2.onDirChange(dir2);
-            }
-            @:bypassAccessor friend2.dir = dir2;
+            friend2.dir = -this.dir;
             var friend3: en.mob.Fugitive = this.friend;
             friend3.hasGravity = false;
             friend3.sprYOffset = 60.0;
@@ -396,17 +353,12 @@ class Fugitive extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
             var grounded: Bool;
             if (this._level != null) {
-                if ((this._level == null ? null : this._level.map) != null) {
-                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap() != null) {
+                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -415,12 +367,7 @@ class Fugitive extends en.Mob {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -446,17 +393,12 @@ class Fugitive extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
             var grounded: Bool;
             if (this._level != null) {
-                if ((this._level == null ? null : this._level.map) != null) {
-                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap() != null) {
+                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -465,12 +407,7 @@ class Fugitive extends en.Mob {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -544,10 +481,7 @@ class Fugitive extends en.Mob {
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.canUse = () -> !this.charged;
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         this.lookAt(this.aTarget);
         this.charged = true;
         atk.playChargeSfx(null, null);
@@ -562,10 +496,7 @@ class Fugitive extends en.Mob {
                 var pf: Platform = this.get_pf();
                 this.destX = fn(n, (this.dir == -1 ? pf.left : pf.left + pf.wid - 1));
                 this.cd.setF("charging", 99999.0 * this.cd.baseFps, false);
-                var loop: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
-                if (!loop.destroyed && loop.stack.length > 0) {
-                    loop.stack[loop.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.execAnim, null, null).loop(null).setSpeed(cast(inf.execAnimSpd, Float));
                 atk.playReleaseSfx(null, () -> this.cd.has("charging"));
                 this.delayer.addS(null, function() {
                 this.move.goto(this.destX, this.cy);
@@ -584,19 +515,13 @@ class Fugitive extends en.Mob {
         atk2.addFrontRect(inf2.radius, 1.0, null, null, null);
         atk2.canUse = () -> !this.cd.has("charging");
         atk2.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("fxFugitiveAtk/fxFugitiveAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
         return;
@@ -976,7 +901,7 @@ class Fugitive extends en.Mob {
         if (!this.hasGravity && e.cx >= x - 2 && x + 2 >= e.cx && this.cy < e.cy) {
             var cy2: Int = this.cy;
             var dy: Int = e.cy - this.cy;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             flag = dy <= levelMap.getGroundY(this.cx, cy2) - cy2;
         } else {
             flag = false;

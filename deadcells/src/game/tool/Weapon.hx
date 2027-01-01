@@ -806,11 +806,7 @@ class Weapon {
             }
         }
         var owner5: en.Hero = this.owner;
-        var dir4: Int = (owner5.dir * -1 >= 0 ? 1 : -1);
-        if (owner5.onDirChange != null && owner5.dir != dir4) {
-            owner5.onDirChange(dir4);
-        }
-        @:bypassAccessor owner5.dir = dir4;
+        owner5.dir = owner5.dir * -1;
         var owner6: en.Hero = this.owner;
         if (owner6._team == null) {
             e = null;
@@ -827,11 +823,7 @@ class Weapon {
             }
         }
         var owner7: en.Hero = this.owner;
-        var dir5: Int = (owner7.dir * -1 >= 0 ? 1 : -1);
-        if (owner7.onDirChange != null && owner7.dir != dir5) {
-            owner7.onDirChange(dir5);
-        }
-        @:bypassAccessor owner7.dir = dir5;
+        owner7.dir = owner7.dir * -1;
         return false;
     }
 
@@ -1150,11 +1142,7 @@ class Weapon {
         }
         if (!cast(doorsOnly, Bool)) {
             var owner9: en.Hero = this.owner;
-            var dir8: Int = (owner9.dir * -1 >= 0 ? 1 : -1);
-            if (owner9.onDirChange != null && owner9.dir != dir8) {
-                owner9.onDirChange(dir8);
-            }
-            @:bypassAccessor owner9.dir = dir8;
+            owner9.dir = owner9.dir * -1;
             var owner10: en.Hero = this.owner;
             if (owner10._team == null) {
                 e = null;
@@ -1169,11 +1157,7 @@ class Weapon {
                 }
             }
             var owner11: en.Hero = this.owner;
-            var dir9: Int = (owner11.dir * -1 >= 0 ? 1 : -1);
-            if (owner11.onDirChange != null && owner11.dir != dir9) {
-                owner11.onDirChange(dir9);
-            }
-            @:bypassAccessor owner11.dir = dir9;
+            owner11.dir = owner11.dir * -1;
         }
         var rpGen: Null<Int> = null;
         var rpLoot: Null<Int> = null;
@@ -1460,7 +1444,7 @@ class Weapon {
                 var rtOwner:Entity = owner3;
                 var hasColl2: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                    var levelMap: LevelMap = owner3.getLevelMap();
                     var eCx2: Int = e.cx;
                     var eCy2: Int = e.cy;
                     hasColl2 = levelMap.hasColl(eCx2, eCy2);
@@ -1479,16 +1463,12 @@ class Weapon {
                         var n7: Int = ownerCenterCy;
                         var n8: Int = eCx;
                         var n: Int = eCenterCy;
-                        var levelMap3: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                        var levelMap3: LevelMap = owner3.getLevelMap();
                         var levelMap2: LevelMap;
                         var flag7: Bool;
                         if (!(ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) || levelMap3.hasColl(ownerCx, ownerCenterCy) && levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if (owner3._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = owner3._level.map;
-                                }
+                                levelMap2 = owner3.getLevelMap();
                                 if (ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) {
                                     if (levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 8 != 0) {
                                         if (levelMap2.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -1511,7 +1491,7 @@ class Weapon {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                            var levelMap4: LevelMap = owner3.getLevelMap();
                             var rtLimit2: Int = cast(rtLimit, Int);
                             var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -1525,16 +1505,12 @@ class Weapon {
                         }
                         var flag13: Bool;
                         if (flag8) {
-                            var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                            var levelMap5: LevelMap = owner3.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag14: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (rtFlag) {
-                                    if (owner3._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = owner3._level.map;
-                                    }
+                                    levelMap6 = owner3.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -1557,7 +1533,7 @@ class Weapon {
                             }
                             var flag10: Bool;
                             if (!flag14) {
-                                var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                var levelMap7: LevelMap = owner3.getLevelMap();
                                 var rtLimit3: Int = cast(rtLimit, Int);
                                 var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -1608,7 +1584,7 @@ class Weapon {
                             if (flag15) {
                                 var n24: Int;
                                 for (i in n6...(n8 + 1)) {
-                                    var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap8: LevelMap = rtOwner.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var list: Array<Int>;
                                     var n25: Int;
@@ -1617,11 +1593,7 @@ class Weapon {
                                     var flag17: Bool;
                                     if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = rtOwner._level.map;
-                                            }
+                                            levelMap9 = rtOwner.getLevelMap();
                                             if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 collision = levelMap9.collisions[n22 + i * levelMap9.wid];
                                                 if (collision & 8 != 0) {
@@ -1645,7 +1617,7 @@ class Weapon {
                                     }
                                     var flag18: Bool;
                                     if (!flag17) {
-                                        var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap10: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
                                         var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -1674,7 +1646,7 @@ class Weapon {
                             } else {
                                 var n29: Int;
                                 for (i2 in n6...(n8 + 1)) {
-                                    var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap11: LevelMap = rtOwner.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var list2: Array<Int>;
                                     var n30: Int;
@@ -1683,11 +1655,7 @@ class Weapon {
                                     var flag19: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = rtOwner._level.map;
-                                            }
+                                            levelMap12 = rtOwner.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                                 collision2 = levelMap12.collisions[i2 + n22 * levelMap12.wid];
                                                 if (collision2 & 8 != 0) {
@@ -1711,7 +1679,7 @@ class Weapon {
                                     }
                                     var flag20: Bool;
                                     if (!flag19) {
-                                        var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap13: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
                                         var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -2473,7 +2441,7 @@ class Weapon {
             var rtOwner0:Entity = owner2;
             var hasColl: Bool;
             if (Std.is(b, en.inter.Door) || Std.is(b, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                var levelMap: LevelMap = owner2.getLevelMap();
                 var cx2: Int = bullet.cx;
                 var cy2: Int = bullet.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -2493,16 +2461,12 @@ class Weapon {
                     var n6: Int = ownerCenterCy;
                     var n7: Int = bulletCx;
                     var n8: Int = bulletCenterCy;
-                    var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                    var levelMap2: LevelMap = owner2.getLevelMap();
                     var levelMap3: LevelMap;
                     var flag2: Bool;
                     if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag0) {
-                            if (owner2._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = owner2._level.map;
-                            }
+                            levelMap3 = owner2.getLevelMap();
                             if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                                 if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -2525,7 +2489,7 @@ class Weapon {
                     }
                     var flag3: Bool;
                     if (!flag2) {
-                        var levelMap4: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                        var levelMap4: LevelMap = owner2.getLevelMap();
                         var rtLimit: Int = cast(rtLimit0, Int);
                         var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -2539,16 +2503,12 @@ class Weapon {
                     }
                     var flag4: Bool;
                     if (flag3) {
-                        var levelMap5: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                        var levelMap5: LevelMap = owner2.getLevelMap();
                         var levelMap6: LevelMap;
                         var flag5: Bool;
                         if (!(bulletCx >= 0 && bulletCx < levelMap5.wid && bulletCenterCy >= 0 && bulletCenterCy < levelMap5.hei) || levelMap5.hasColl(bulletCx, bulletCenterCy) && levelMap5.collisions[bulletCx + bulletCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag0) {
-                                if (owner2._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = owner2._level.map;
-                                }
+                                levelMap6 = owner2.getLevelMap();
                                 if (bulletCx >= 0 && bulletCx < levelMap6.wid && bulletCenterCy >= 0 && bulletCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[bulletCx + bulletCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(bulletCx, bulletCenterCy + 1)) {
@@ -2571,7 +2531,7 @@ class Weapon {
                         }
                         var flag6: Bool;
                         if (!flag5) {
-                            var levelMap7: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                            var levelMap7: LevelMap = owner2.getLevelMap();
                             var rtLimit3: Int = cast(rtLimit0, Int);
                             var cellIdx: Int = bulletCx + bulletCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -2622,7 +2582,7 @@ class Weapon {
                         if (flag7) {
                             var n24: Int;
                             for (i in n5...(n7 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var list: Array<Int>;
                                 var n25: Int;
@@ -2631,11 +2591,7 @@ class Weapon {
                                 var flag9: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        if (rtOwner0._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner0._level.map;
-                                        }
+                                        levelMap9 = rtOwner0.getLevelMap();
                                         if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             collision = levelMap9.collisions[n22 + i * levelMap9.wid];
                                             if (collision & 8 != 0) {
@@ -2659,7 +2615,7 @@ class Weapon {
                                 }
                                 var flag10: Bool;
                                 if (!flag9) {
-                                    var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
                                     var wid4: Int;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -2687,7 +2643,7 @@ class Weapon {
                         } else {
                             var n28: Int;
                             for (i2 in n5...(n7 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var list2: Array<Int>;
                                 var n29: Int;
@@ -2696,11 +2652,7 @@ class Weapon {
                                 var flag11: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        if (rtOwner0._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner0._level.map;
-                                        }
+                                        levelMap12 = rtOwner0.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                             collision2 = levelMap12.collisions[i2 + n22 * levelMap12.wid];
                                             if (collision2 & 8 != 0) {
@@ -2724,7 +2676,7 @@ class Weapon {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit0, Int);
                                     var wid7: Int;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -2903,7 +2855,7 @@ class Weapon {
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = owner3;
             var hasColl2: Bool = (Std.is(b, en.inter.Door) || Std.is(b, en.active.EtheralDoorSocle))
-                && (owner3._level == null ? null : owner3._level.map).hasColl(bullet2.cx, bullet2.cy);
+                && owner3.getLevelMap().hasColl(bullet2.cx, bullet2.cy);
             var flag17: Bool;
             if (hasColl2) {
                 flag17 = (cast owner3 : Entity).sightCheckCase(bullet2.cx - 1, bullet2.cy, (null : Null<Int>)) || (cast owner3 : Entity).sightCheckCase(bullet2.cx + 1, bullet2.cy, (null : Null<Int>));
@@ -2917,16 +2869,12 @@ class Weapon {
                     var n56: Int = ownerCenterCy;
                     var n57: Int = bulletCx;
                     var n58: Int = bulletCenterCy;
-                    var levelMap15: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                    var levelMap15: LevelMap = owner3.getLevelMap();
                     var levelMap16: LevelMap;
                     var flag19: Bool;
                     if (!(ownerCx >= 0 && ownerCx < levelMap15.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap15.hei) || levelMap15.hasColl(ownerCx, ownerCenterCy) && levelMap15.collisions[ownerCx + ownerCenterCy * levelMap15.wid] & 4 == 0) {
                         if (rtFlag1) {
-                            if (owner3._level == null) {
-                                levelMap16 = null;
-                            } else {
-                                levelMap16 = owner3._level.map;
-                            }
+                            levelMap16 = owner3.getLevelMap();
                             if (ownerCx >= 0 && ownerCx < levelMap16.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap16.hei) {
                                 if (levelMap16.collisions[ownerCx + ownerCenterCy * levelMap16.wid] & 8 != 0) {
                                     if (levelMap16.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -2949,7 +2897,7 @@ class Weapon {
                     }
                     var flag20: Bool;
                     if (!flag19) {
-                        var levelMap17: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                        var levelMap17: LevelMap = owner3.getLevelMap();
                         var rtLimit6: Int = cast(rtLimit1, Int);
                         var cellIdx: Int = ownerCx + ownerCenterCy * levelMap17.wid;
                         if (cellIdx >= levelMap17.fastSpots.length) {
@@ -2963,16 +2911,12 @@ class Weapon {
                     }
                     var flag21: Bool;
                     if (flag20) {
-                        var levelMap18: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                        var levelMap18: LevelMap = owner3.getLevelMap();
                         var levelMap19: LevelMap;
                         var flag22: Bool;
                         if (!(bulletCx >= 0 && bulletCx < levelMap18.wid && bulletCenterCy >= 0 && bulletCenterCy < levelMap18.hei) || levelMap18.hasColl(bulletCx, bulletCenterCy) && levelMap18.collisions[bulletCx + bulletCenterCy * levelMap18.wid] & 4 == 0) {
                             if (rtFlag1) {
-                                if (owner3._level == null) {
-                                    levelMap19 = null;
-                                } else {
-                                    levelMap19 = owner3._level.map;
-                                }
+                                levelMap19 = owner3.getLevelMap();
                                 if (bulletCx >= 0 && bulletCx < levelMap19.wid && bulletCenterCy >= 0 && bulletCenterCy < levelMap19.hei) {
                                     if (levelMap19.collisions[bulletCx + bulletCenterCy * levelMap19.wid] & 8 != 0) {
                                         if (levelMap19.hasColl(bulletCx, bulletCenterCy + 1)) {
@@ -2995,7 +2939,7 @@ class Weapon {
                         }
                         var flag23: Bool;
                         if (!flag22) {
-                            var levelMap20: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                            var levelMap20: LevelMap = owner3.getLevelMap();
                             var rtLimit7: Int = cast(rtLimit1, Int);
                             var cellIdx: Int = bulletCx + bulletCenterCy * levelMap20.wid;
                             if (cellIdx >= levelMap20.fastSpots.length) {
@@ -3046,7 +2990,7 @@ class Weapon {
                         if (flag24) {
                             var n74: Int;
                             for (i5 in n55...(n57 + 1)) {
-                                var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap22: LevelMap;
                                 var list3: Array<Int>;
                                 var n75: Int;
@@ -3055,11 +2999,7 @@ class Weapon {
                                 var flag26: Bool;
                                 if (!(n72 >= 0 && n72 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n72 >= 0 && n72 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n72 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n72 + i5 * levelMap21.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        if (rtOwner1._level == null) {
-                                            levelMap22 = null;
-                                        } else {
-                                            levelMap22 = rtOwner1._level.map;
-                                        }
+                                        levelMap22 = rtOwner1.getLevelMap();
                                         if (n72 >= 0 && n72 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                             collision3 = levelMap22.collisions[n72 + i5 * levelMap22.wid];
                                             if (collision3 & 8 != 0) {
@@ -3083,7 +3023,7 @@ class Weapon {
                                 }
                                 var flag18: Bool;
                                 if (!flag26) {
-                                    var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit8: Int = cast(rtLimit1, Int);
                                     var wid10: Int;
                                     var cellIdx: Int = n72 + i5 * levelMap23.wid;
@@ -3111,7 +3051,7 @@ class Weapon {
                         } else {
                             var n78: Int;
                             for (i6 in n55...(n57 + 1)) {
-                                var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap25: LevelMap;
                                 var list4: Array<Int>;
                                 var n79: Int;
@@ -3120,11 +3060,7 @@ class Weapon {
                                 var flag27: Bool;
                                 if (!(i6 >= 0 && i6 < levelMap24.wid && n72 >= 0 && n72 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n72 >= 0 && n72 < levelMap24.hei ? levelMap24.collisions[i6 + n72 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n72 * levelMap24.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        if (rtOwner1._level == null) {
-                                            levelMap25 = null;
-                                        } else {
-                                            levelMap25 = rtOwner1._level.map;
-                                        }
+                                        levelMap25 = rtOwner1.getLevelMap();
                                         if (i6 >= 0 && i6 < levelMap25.wid && n72 >= 0 && n72 < levelMap25.hei) {
                                             collision4 = levelMap25.collisions[i6 + n72 * levelMap25.wid];
                                             if (collision4 & 8 != 0) {
@@ -3148,7 +3084,7 @@ class Weapon {
                                 }
                                 var flag28: Bool;
                                 if (!flag27) {
-                                    var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit9: Int = cast(rtLimit1, Int);
                                     var wid13: Int;
                                     var cellIdx: Int = i6 + n72 * levelMap26.wid;
@@ -3321,7 +3257,7 @@ class Weapon {
             var rtLimit2:Null<Int> = null;
             var rtOwner2:Entity = owner4;
             var hasColl3: Bool = (Std.is(b, en.inter.Door) || Std.is(b, en.active.EtheralDoorSocle))
-                && (owner4._level == null ? null : owner4._level.map).hasColl(bullet3.cx, bullet3.cy);
+                && owner4.getLevelMap().hasColl(bullet3.cx, bullet3.cy);
             var flag33: Bool;
             if (hasColl3) {
                 flag33 = (cast owner4 : Entity).sightCheckCase(bullet3.cx - 1, bullet3.cy, (null : Null<Int>)) || (cast owner4 : Entity).sightCheckCase(bullet3.cx + 1, bullet3.cy, (null : Null<Int>));
@@ -3335,16 +3271,12 @@ class Weapon {
                     var n106: Int = ownerCenterCy;
                     var n107: Int = bulletCx;
                     var n108: Int = bulletCenterCy;
-                    var levelMap28: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                    var levelMap28: LevelMap = owner4.getLevelMap();
                     var levelMap29: LevelMap;
                     var flag34: Bool;
                     if (!(ownerCx >= 0 && ownerCx < levelMap28.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap28.hei) || levelMap28.hasColl(ownerCx, ownerCenterCy) && levelMap28.collisions[ownerCx + ownerCenterCy * levelMap28.wid] & 4 == 0) {
                         if (rtFlag2) {
-                            if (owner4._level == null) {
-                                levelMap29 = null;
-                            } else {
-                                levelMap29 = owner4._level.map;
-                            }
+                            levelMap29 = owner4.getLevelMap();
                             if (ownerCx >= 0 && ownerCx < levelMap29.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap29.hei) {
                                 if (levelMap29.collisions[ownerCx + ownerCenterCy * levelMap29.wid] & 8 != 0) {
                                     if (levelMap29.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -3367,7 +3299,7 @@ class Weapon {
                     }
                     var flag35: Bool;
                     if (!flag34) {
-                        var levelMap30: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap30: LevelMap = owner4.getLevelMap();
                         var rtLimit10: Int = cast(rtLimit2, Int);
                         var cellIdx: Int = ownerCx + ownerCenterCy * levelMap30.wid;
                         if (cellIdx >= levelMap30.fastSpots.length) {
@@ -3381,16 +3313,12 @@ class Weapon {
                     }
                     var flag36: Bool;
                     if (flag35) {
-                        var levelMap31: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap31: LevelMap = owner4.getLevelMap();
                         var levelMap32: LevelMap;
                         var flag37: Bool;
                         if (!(bulletCx >= 0 && bulletCx < levelMap31.wid && bulletCenterCy >= 0 && bulletCenterCy < levelMap31.hei) || levelMap31.hasColl(bulletCx, bulletCenterCy) && levelMap31.collisions[bulletCx + bulletCenterCy * levelMap31.wid] & 4 == 0) {
                             if (rtFlag2) {
-                                if (owner4._level == null) {
-                                    levelMap32 = null;
-                                } else {
-                                    levelMap32 = owner4._level.map;
-                                }
+                                levelMap32 = owner4.getLevelMap();
                                 if (bulletCx >= 0 && bulletCx < levelMap32.wid && bulletCenterCy >= 0 && bulletCenterCy < levelMap32.hei) {
                                     if (levelMap32.collisions[bulletCx + bulletCenterCy * levelMap32.wid] & 8 != 0) {
                                         if (levelMap32.hasColl(bulletCx, bulletCenterCy + 1)) {
@@ -3413,7 +3341,7 @@ class Weapon {
                         }
                         var flag38: Bool;
                         if (!flag37) {
-                            var levelMap33: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap33: LevelMap = owner4.getLevelMap();
                             var rtLimit11: Int = cast(rtLimit2, Int);
                             var cellIdx: Int = bulletCx + bulletCenterCy * levelMap33.wid;
                             if (cellIdx >= levelMap33.fastSpots.length) {
@@ -3464,7 +3392,7 @@ class Weapon {
                         if (flag39) {
                             var n124: Int;
                             for (i9 in n105...(n107 + 1)) {
-                                var levelMap34: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                var levelMap34: LevelMap = rtOwner2.getLevelMap();
                                 var levelMap35: LevelMap;
                                 var list5: Array<Int>;
                                 var n125: Int;
@@ -3473,11 +3401,7 @@ class Weapon {
                                 var flag41: Bool;
                                 if (!(n122 >= 0 && n122 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei) || (n122 >= 0 && n122 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei ? levelMap34.collisions[n122 + i9 * levelMap34.wid] & 1 != 0 : true) && levelMap34.collisions[n122 + i9 * levelMap34.wid] & 4 == 0) {
                                     if (rtFlag2) {
-                                        if (rtOwner2._level == null) {
-                                            levelMap35 = null;
-                                        } else {
-                                            levelMap35 = rtOwner2._level.map;
-                                        }
+                                        levelMap35 = rtOwner2.getLevelMap();
                                         if (n122 >= 0 && n122 < levelMap35.wid && i9 >= 0 && i9 < levelMap35.hei) {
                                             collision5 = levelMap35.collisions[n122 + i9 * levelMap35.wid];
                                             if (collision5 & 8 != 0) {
@@ -3501,7 +3425,7 @@ class Weapon {
                                 }
                                 var flag42: Bool;
                                 if (!flag41) {
-                                    var levelMap36: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap36: LevelMap = rtOwner2.getLevelMap();
                                     var rtLimit12: Int = cast(rtLimit2, Int);
                                     var wid16: Int;
                                     var cellIdx: Int = n122 + i9 * levelMap36.wid;
@@ -3529,7 +3453,7 @@ class Weapon {
                         } else {
                             var n128: Int;
                             for (i10 in n105...(n107 + 1)) {
-                                var levelMap37: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                var levelMap37: LevelMap = rtOwner2.getLevelMap();
                                 var levelMap38: LevelMap;
                                 var list6: Array<Int>;
                                 var n129: Int;
@@ -3538,11 +3462,7 @@ class Weapon {
                                 var flag43: Bool;
                                 if (!(i10 >= 0 && i10 < levelMap37.wid && n122 >= 0 && n122 < levelMap37.hei) || (i10 >= 0 && i10 < levelMap37.wid && n122 >= 0 && n122 < levelMap37.hei ? levelMap37.collisions[i10 + n122 * levelMap37.wid] & 1 != 0 : true) && levelMap37.collisions[i10 + n122 * levelMap37.wid] & 4 == 0) {
                                     if (rtFlag2) {
-                                        if (rtOwner2._level == null) {
-                                            levelMap38 = null;
-                                        } else {
-                                            levelMap38 = rtOwner2._level.map;
-                                        }
+                                        levelMap38 = rtOwner2.getLevelMap();
                                         if (i10 >= 0 && i10 < levelMap38.wid && n122 >= 0 && n122 < levelMap38.hei) {
                                             collision6 = levelMap38.collisions[i10 + n122 * levelMap38.wid];
                                             if (collision6 & 8 != 0) {
@@ -3566,7 +3486,7 @@ class Weapon {
                                 }
                                 var flag44: Bool;
                                 if (!flag43) {
-                                    var levelMap39: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap39: LevelMap = rtOwner2.getLevelMap();
                                     var rtLimit13: Int = cast(rtLimit2, Int);
                                     var wid19: Int;
                                     var cellIdx: Int = i10 + n122 * levelMap39.wid;

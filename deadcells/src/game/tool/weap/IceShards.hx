@@ -118,12 +118,7 @@ class IceShards extends tool.Weapon {
                     var tr0_rtOwner0:Entity = b;
                     var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var levelMap: level.LevelMap;
-                        if (b._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = b._level.map;
-                        }
+                        var levelMap: level.LevelMap = b.getLevelMap();
                         var tr0_eCx: Int = e.cx;
                         var tr0_eCy: Int = e.cy;
                         hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -142,21 +137,11 @@ class IceShards extends tool.Weapon {
                             var tr0_var29: Int = bCenterCy;
                             var tr0_var30: Int = eCx;
                             var tr0_var31: Int = eCenterCy;
-                            var levelMap: level.LevelMap;
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tr0_rtOwner0._level.map;
-                            }
+                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                             var tr0_var37: Bool;
                             if (!(bCx >= 0 && bCx < levelMap.wid && bCenterCy >= 0 && bCenterCy < levelMap.hei) || levelMap.hasColl(bCx, bCenterCy) && levelMap.collisions[bCx + bCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     if (bCx >= 0 && bCx < levelMap.wid && bCenterCy >= 0 && bCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[bCx + bCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(bCx, bCenterCy + 1)) {
@@ -179,12 +164,7 @@ class IceShards extends tool.Weapon {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = bCx + bCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -199,21 +179,11 @@ class IceShards extends tool.Weapon {
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 var tr0_var44: Bool;
                                 if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                             if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -236,12 +206,7 @@ class IceShards extends tool.Weapon {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -291,21 +256,11 @@ class IceShards extends tool.Weapon {
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var58: Bool;
                                         if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                     if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -328,12 +283,7 @@ class IceShards extends tool.Weapon {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -359,21 +309,11 @@ class IceShards extends tool.Weapon {
                                     }
                                 } else {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var571: Bool;
                                         if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                     if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -396,12 +336,7 @@ class IceShards extends tool.Weapon {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {

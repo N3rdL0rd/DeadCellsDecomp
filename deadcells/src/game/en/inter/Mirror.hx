@@ -85,18 +85,7 @@ class Mirror extends en.Interactive {
         var frames: Float;
         var value2: Float;
         var gameHero: en.Hero = this._level.game.hero;
-        var text: String = Lang.t._("C'est comme si je devais encore faire quelque chose avec cette créature...");
-        if (gameHero.life > 0 && !gameHero.destroyed) {
-            gameHero.say(text, null, null, null);
-            if (gameHero.lastSay != null) {
-                cd2 = gameHero.cd;
-                cd3 = gameHero.cd;
-                frames = gameHero.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
-                gameHero.lastSay.hideBg();
-                gameHero.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        gameHero.sayAside(Lang.t._("C'est comme si je devais encore faire quelque chose avec cette créature..."));
     };
             }
             this.root.addChild(this.mobSprite);
@@ -182,24 +171,13 @@ class Mirror extends en.Interactive {
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
         super.onActivate(by, longPress);
-        var mobs: Array<String> = this._level.game.user.listLootableMonstersOnDifficulty((this._level == null ? null : this._level.game.user).br_numActivated(), by.blueprints);
+        var mobs: Array<String> = this._level.game.user.listLootableMonstersOnDifficulty(this.getUser().br_numActivated(), by.blueprints);
         var rseed: Rand = new Rand(this._level.game.user.userId);
         this.mobId = rseed.arrayPick(cast mobs);
         if (this.mobId != null) {
             this.showMob();
         } else {
-            var text: String = Lang.t._("On dirait que ce miroir n'a plus rien à me montrer...");
-            if (by.life > 0 && !by.destroyed) {
-                by.say(text, null, null, null);
-                if (by.lastSay != null) {
-                    var byCd: tool.Cooldown = by.cd;
-                    var byCd2: tool.Cooldown = by.cd;
-                    var frames: Float = by.cd.getF("keepSaying");
-                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                    by.lastSay.hideBg();
-                    by.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            by.sayAside(Lang.t._("On dirait que ce miroir n'a plus rien à me montrer..."));
         }
     }
 

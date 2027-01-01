@@ -59,18 +59,18 @@ class Stomper extends en.Mob {
         var levelMap: LevelMap;
         var flag2: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap = (this._level == null ? null : this._level.map);
+                        levelMap = this.getLevelMap();
                         flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
                         flag2 = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = (this._level == null ? null : this._level.map);
+                    levelMap = this.getLevelMap();
                     flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                 } else {
                     flag2 = false;
@@ -90,18 +90,18 @@ class Stomper extends en.Mob {
         var levelMap: LevelMap;
         var flag2: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap = (this._level == null ? null : this._level.map);
+                        levelMap = this.getLevelMap();
                         flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
                         flag2 = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = (this._level == null ? null : this._level.map);
+                    levelMap = this.getLevelMap();
                     flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                 } else {
                     flag2 = false;
@@ -122,18 +122,18 @@ class Stomper extends en.Mob {
         var levelMap: LevelMap;
         var flag2: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap = (this._level == null ? null : this._level.map);
+                        levelMap = this.getLevelMap();
                         flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
                         flag2 = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    levelMap = (this._level == null ? null : this._level.map);
+                    levelMap = this.getLevelMap();
                     flag2 = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                 } else {
                     flag2 = false;
@@ -206,7 +206,7 @@ class Stomper extends en.Mob {
         var levelMap4: LevelMap;
         var n2: Int;
         var n3: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
             return !this.cd.has("jumping");
         }
@@ -218,19 +218,12 @@ class Stomper extends en.Mob {
                 count = cast(inf.props.count, Int);
             } else {
                 var this2: en.mob.Stomper = this;
-                var dir3: Int = (this2.dir * -1 >= 0 ? 1 : -1);
-                if (this2.onDirChange != null && this2.dir != dir3) {
-                    this2.onDirChange(dir3);
-                }
-                @:bypassAccessor this2.dir = dir3;
+                this2.dir = this2.dir * -1;
             }
-            var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             var tcx: Int = this.getStompTcx(cast(inf.props.distance, Float));
-            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap5: LevelMap = this.getLevelMap();
             var y: Int = levelMap5.getGroundY(this.cx, this.cy);
             var d: Float = inf.charge;
             var propsMove: Float = cast(inf.props.move, Float);
@@ -256,10 +249,7 @@ class Stomper extends en.Mob {
         var cellX: Float;
         var left: Int;
         var pf: Platform;
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         var bump: Float = cast(inf.props.bump, Float) * this.dir;
         var life: Int = this.life;
@@ -290,7 +280,7 @@ class Stomper extends en.Mob {
             var stomp: tool.CPoint = this.stomp;
             var propsMove: Float = cast(inf.props.move, Float);
             var cx: Int = this.cx + this.dir * Std.int(propsMove);
-            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap6: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap6.getGroundY(this.cx, this.cy);
             stomp.cx = cx;
             stomp.cy = groundY;
@@ -311,10 +301,7 @@ class Stomper extends en.Mob {
         s.setTimers(inf2.charge, inf2.coolDown, null);
         s.useSoundsFromMob(inf2);
         s.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         s.playChargeSfx(null, null);
         return;
     };
@@ -411,13 +398,13 @@ class Stomper extends en.Mob {
         } else {
             var flag: Bool;
             if (!super.hasSkillCharging()) {
-                if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                    var groundMap3: LevelMap = (this._level == null ? null : this._level.map);
+                if (this._level != null && this.getLevelMap() != null) {
+                    var groundMap3: LevelMap = this.getLevelMap();
                     var groundX: Int = this.cx;
                     var groundY: Int = this.cy + 1;
-                    if (!(groundMap3.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!(groundMap3.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                            var slopeMap: LevelMap = this.getLevelMap();
                             var slopeX: Int = this.cx;
                             var slopeY: Int = this.cy;
                             flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -441,7 +428,7 @@ class Stomper extends en.Mob {
                 var rtOwner:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx3: Int = aTarget2.cx;
                     var cy2: Int = aTarget2.cy;
                     hasColl = levelMap.hasColl(cx3, cy2);
@@ -460,21 +447,12 @@ class Stomper extends en.Mob {
                         var n6: Int = centerCy;
                         var n7: Int = aTargetCx;
                         var n8: Int = aTargetCenterCy;
-                        var levelMap2: LevelMap;
-                        if ((this : Entity)._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = (this : Entity)._level.map;
-                        }
+                        var levelMap2: LevelMap = (this : Entity).getLevelMap();
                         var levelMap3: LevelMap;
                         var flag3: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = (this : Entity)._level.map;
-                                }
+                                levelMap3 = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -497,12 +475,7 @@ class Stomper extends en.Mob {
                         }
                         var flag4: Bool;
                         if (!flag3) {
-                            var levelMap4: LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = (this : Entity)._level.map;
-                            }
+                            var levelMap4: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit2: Int = cast(rtLimit, Int);
                             var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -516,21 +489,12 @@ class Stomper extends en.Mob {
                         }
                         var flag5: Bool;
                         if (flag4) {
-                            var levelMap5: LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = (this : Entity)._level.map;
-                            }
+                            var levelMap5: LevelMap = (this : Entity).getLevelMap();
                             var levelMap6: LevelMap;
                             var flag6: Bool;
                             if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (rtFlag) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = (this : Entity)._level.map;
-                                    }
+                                    levelMap6 = (this : Entity).getLevelMap();
                                     if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -553,12 +517,7 @@ class Stomper extends en.Mob {
                             }
                             var flag7: Bool;
                             if (!flag6) {
-                                var levelMap7: LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = (this : Entity)._level.map;
-                                }
+                                var levelMap7: LevelMap = (this : Entity).getLevelMap();
                                 var rtLimit3: Int = cast(rtLimit, Int);
                                 var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -607,11 +566,11 @@ class Stomper extends en.Mob {
                             var flag9: Bool = true;
                             if (flag8) {
                                 for (i in n5...(n7 + 1)) {
-                                    var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap8: LevelMap = rtOwner.getLevelMap();
                                     var flag10: Bool;
                                     if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            var levelMap9: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            var levelMap9: LevelMap = rtOwner.getLevelMap();
                                             if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[n22 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n22, i + 1)) {
@@ -634,7 +593,7 @@ class Stomper extends en.Mob {
                                     }
                                     var flag11: Bool;
                                     if (!flag10) {
-                                        var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap10: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit4: Int = cast(rtLimit, Int);
                                         var cellIdx: Int = n22 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -660,11 +619,11 @@ class Stomper extends en.Mob {
                                 }
                             } else {
                                 for (i2 in n5...(n7 + 1)) {
-                                    var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap11: LevelMap = rtOwner.getLevelMap();
                                     var flag12: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            var levelMap12: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            var levelMap12: LevelMap = rtOwner.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i2 + n22 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i2, n22 + 1)) {
@@ -687,7 +646,7 @@ class Stomper extends en.Mob {
                                     }
                                     var flag13: Bool;
                                     if (!flag12) {
-                                        var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap13: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit5: Int = cast(rtLimit, Int);
                                         var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -816,13 +775,13 @@ class Stomper extends en.Mob {
                 super.getOldSkill("jump").prepare(null);
             } else {
                 var flag18: Bool;
-                if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                    var groundMap2: LevelMap = (this._level == null ? null : this._level.map);
+                if (this._level != null && this.getLevelMap() != null) {
+                    var groundMap2: LevelMap = this.getLevelMap();
                     var groundX: Int = this.cx;
                     var groundY: Int = this.cy + 1;
-                    if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                            var slopeMap: LevelMap = this.getLevelMap();
                             var slopeX: Int = this.cx;
                             var slopeY: Int = this.cy;
                             flag18 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -840,13 +799,13 @@ class Stomper extends en.Mob {
                     var flag19: Bool;
                     if (!super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
                         var aTarget4: Entity = this.aTarget;
-                        if (aTarget4._level != null && (aTarget4._level == null ? null : aTarget4._level.map) != null) {
-                            var groundMap: LevelMap = (aTarget4._level == null ? null : aTarget4._level.map);
+                        if (aTarget4._level != null && aTarget4.getLevelMap() != null) {
+                            var groundMap: LevelMap = aTarget4.getLevelMap();
                             var groundX: Int = aTarget4.cx;
                             var groundY: Int = aTarget4.cy + 1;
-                            if (!(groundMap.hasColl(groundX, groundY) && aTarget4.yr >= (aTarget4._level == null ? null : aTarget4._level.map).getGroundYr(aTarget4.cx, aTarget4.cy, aTarget4.xr, aTarget4.yr) && aTarget4.dy == 0.0)) {
+                            if (!(groundMap.hasColl(groundX, groundY) && aTarget4.yr >= aTarget4.getLevelMap().getGroundYr(aTarget4.cx, aTarget4.cy, aTarget4.xr, aTarget4.yr) && aTarget4.dy == 0.0)) {
                                 if (!aTarget4.ignoreSlopes && Math.abs(aTarget4.dy) < 0.1) {
-                                    var slopeMap: LevelMap = (aTarget4._level == null ? null : aTarget4._level.map);
+                                    var slopeMap: LevelMap = aTarget4.getLevelMap();
                                     var slopeX: Int = aTarget4.cx;
                                     var slopeY: Int = aTarget4.cy;
                                     flag19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -899,13 +858,13 @@ class Stomper extends en.Mob {
         super.fixedUpdate();
         var flag: Bool;
         if (this.aTarget == null) {
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var groundMap: LevelMap = this.getLevelMap();
                 var groundX: Int = this.cx;
                 var groundY: Int = this.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeMap: LevelMap = this.getLevelMap();
                         var slopeX: Int = this.cx;
                         var slopeY: Int = this.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

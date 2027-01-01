@@ -226,27 +226,17 @@ class LevelTransition extends GameCinematic {
                     lastTw[0].update(function() {
                         var flag: Bool;
                         if (hero2._level != null) {
-                            var levelMap: LevelMap;
-                            if (hero2._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = hero2._level.map;
-                            }
+                            var levelMap: LevelMap = hero2.getLevelMap();
                             if (levelMap != null) {
-                                var levelMap2: LevelMap;
-                                if (hero2._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = hero2._level.map;
-                                }
+                                var levelMap2: LevelMap = hero2.getLevelMap();
                                 var cx2: Int = hero2.cx;
                                 var belowHeroCy: Int = hero2.cy + 1;
                                 var levelMap3: LevelMap;
                                 var n2: Int;
                                 var n3: Int;
                                 flag = (levelMap2.hasColl(cx2,belowHeroCy) &&
-                                hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx,hero2.cy,hero2.xr,hero2.yr) && hero2.dy == 0.0) || (!hero2.ignoreSlopes && Math.abs(hero2.dy)<0.1 && {
-                                    var map = hero2._level == null ? null : hero2._level.map;
+                                hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx,hero2.cy,hero2.xr,hero2.yr) && hero2.dy == 0.0) || (!hero2.ignoreSlopes && Math.abs(hero2.dy)<0.1 && {
+                                    var map = hero2.getLevelMap();
                                     var x = hero2.cx;
                                     var y = hero2.cy;
                                     x >= 0 && x < map.wid && y >= 0 && y < map.hei && map.collisions[x+y*map.wid] & 512 != 0;
@@ -281,10 +271,7 @@ class LevelTransition extends GameCinematic {
                 this.cm.__add(function(): Void {
                 }, 500, null);
                 this.cm.__add(function(): Void {
-                    var play: AnimManager = (hero2).spr.get_anim().play("rise", null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = 0.75;
-                    }
+                    (hero2).spr.get_anim().play("rise", null, null).setSpeed(0.75);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     setIsAlwaysUpdated(false);
@@ -315,9 +302,7 @@ class LevelTransition extends GameCinematic {
                     });
                     this.cm.__add(() -> {
                         var play: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
-                        if (!play.destroyed && play.stack.length > 0) {
-                            play.stack[play.stack.length - 1].speed = 0.5;
-                        }
+                        play.setSpeed(0.5);
                         var f = this.cm.signal;
                         play.onEnd(function(): Void {
                             f("climb");
@@ -328,9 +313,7 @@ class LevelTransition extends GameCinematic {
                     }, 0, "climb");
                     this.cm.__add(() -> {
                         var play: AnimManager = hero2.spr.get_anim().play("rise", null, null);
-                        if (!play.destroyed && play.stack.length > 0) {
-                            play.stack[play.stack.length - 1].speed = 0.5;
-                        }
+                        play.setSpeed(0.5);
                         var f = this.cm.signal;
                         play.onEnd(function(): Void {
                             f("rise");

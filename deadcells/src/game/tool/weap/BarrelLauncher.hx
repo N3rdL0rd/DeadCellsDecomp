@@ -44,11 +44,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var barrelSpr: HSprite = barrel.spr;
         barrelSpr.rotation = Math.PI * 0.45;
         barrel.activate();
-        var dir: Int = (this.owner.dir >= 0 ? 1 : -1);
-        if (barrel.onDirChange != null && barrel.dir != dir) {
-            barrel.onDirChange(dir);
-        }
-        @:bypassAccessor barrel.dir = dir;
+        barrel.dir = this.owner.dir;
         barrel.bounce(true, false);
         barrel.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, 0.2, null);
         barrel.setAffectS(5, 0.1);
@@ -62,7 +58,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var px: Float = super.get_shootX() + this.owner.dir * 12;
         var cx: Int = Std.int(px / 24.0);
         var owner2: en.Hero = this.owner;
-        var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
+        var levelMap: LevelMap = owner2.getLevelMap();
         var cy: Int = this.owner.cy - 2;
         var throughWall: Bool = levelMap.hasColl(cx, cy) || !this.owner.sightCheckCase(cx, this.owner.cy - 2, false, (null : Null<Int>));
         if (throughWall) {

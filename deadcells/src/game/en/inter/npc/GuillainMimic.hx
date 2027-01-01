@@ -15,10 +15,7 @@ class GuillainMimic extends en.inter.Npc {
         super.autoPlace(r, "GuillainMimic", 1);
         this.radius = 24.0;
         this.hei = 60.0;
-        if (this.onDirChange != null && this.dir != -1) {
-            this.onDirChange(-1);
-        }
-        @:bypassAccessor this.dir = -1;
+        this.dir = -1;
     }
 
     public override function initSpeechDeck(): Void {

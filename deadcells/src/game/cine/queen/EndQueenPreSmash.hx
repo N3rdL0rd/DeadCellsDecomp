@@ -19,34 +19,14 @@ class EndQueenPreSmash extends GameCinematic {
         this.cm.create({
             this.walkUntil(this.hero, this.queen.getFootX() + 24 * this.queen.dir * 2, null, 0.15, true, 2.0, null);
             end("walk");
+            this.hero.dir = this.hero.dirTo(this.queen);
+            lt.show();
+            lt.setDelayS(1.5);
+            1500;
+            end;
+            lt.hide();
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        var dir: Int = arg0Hero2.dirTo(arg0Queen);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != dir2) {
-            arg0Hero.onDirChange(dir2);
-        }
-        @:bypassAccessor arg0Hero.dir = dir2;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lt.show();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lt.setDelayS(1.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        lt.hide();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onDisposeCb = function() {
         this.queen.ambiantChannel.stop();
         this.disableBars();

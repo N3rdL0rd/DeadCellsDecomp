@@ -355,11 +355,7 @@ class Homunculus extends Entity {
     }
 
     public function dash(dir: Int): Void {
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("dashing", 0.2 * this.cd.baseFps, false);
     }
@@ -505,7 +501,7 @@ class Homunculus extends Entity {
     }
 
     public override function canCrawlThrought(x: Int, y: Int): Bool {
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var collision: Int;
         if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei) {
             collision = levelMap.collisions[x + y * levelMap.wid];
@@ -660,7 +656,7 @@ class Homunculus extends Entity {
             isPressed = flag2 && this.controller.isPressed(0);
             var hasColl: Bool;
             if (isPressed) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 hasColl = levelMap2.hasColl(cx2, belowCy);
@@ -669,7 +665,7 @@ class Homunculus extends Entity {
             }
             var flag3: Bool;
             if (hasColl) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var cx3: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 if (cx3 >= 0 && cx3 < levelMap3.wid && belowCy >= 0 && belowCy < levelMap3.hei) {
@@ -691,8 +687,8 @@ class Homunculus extends Entity {
             if (flag3) {
                 super.cancelVelocities();
                 var flag4: Bool = this._level != null
-                    && (this._level == null ? null : this._level.map) != null
-                    && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    && this.getLevelMap() != null
+                    && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag4) {
                     this.dy = -0.1;
                 } else {
@@ -706,8 +702,8 @@ class Homunculus extends Entity {
                 }
             }
             var flag5: Bool = this._level != null
-                && (this._level == null ? null : this._level.map) != null
-                && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                && this.getLevelMap() != null
+                && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag5 || this.wallClimbing) {
                 {var cooldown=this.cd;var fpsSource=this.cd;cooldown.setF("wasOnGround", this._level.game.hero.get_infos().props.coyoteTime*fpsSource.baseFps, false);}
             }
@@ -715,8 +711,8 @@ class Homunculus extends Entity {
                 var flag6: Bool;
                 if (this.isUsingJumpInputs()) {
                     var flag7: Bool = this._level != null
-                        && (this._level == null ? null : this._level.map) != null
-                        && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        && this.getLevelMap() != null
+                        && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     flag6 = flag7 || this.cd.has("wasOnGround");
                 } else {
                     flag6 = false;
@@ -734,11 +730,7 @@ class Homunculus extends Entity {
                             cd2.setF("turbo", 0.4 * viewport2.cd.baseFps, true, null);
                         } else {
                             super.bump(-this.dir * 0.25, 0.0, null);
-                            var host=this;                        var dir: Int = (host.dir * -1 >= 0 ? 1 : -1);
-                            if (host.onDirChange != null && host.dir != dir) {
-                                host.onDirChange(dir);
-                            }
-                            @:bypassAccessor host.dir = dir;
+                            var host=this;                        host.dir = host.dir * -1;
                         }
                         this.accelFactor = 1.0;
                     }
@@ -758,8 +750,8 @@ class Homunculus extends Entity {
                 var flag8: Bool;
                 if (this.ignoreGround == null && !this.wallClimbing) {
                     var flag9: Bool = this._level != null
-                        && (this._level == null ? null : this._level.map) != null
-                        && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        && this.getLevelMap() != null
+                        && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     flag8 = !flag9;
                 } else {
                     flag8 = false;
@@ -783,15 +775,15 @@ class Homunculus extends Entity {
                 }
             }
             var flag11: Bool = this._level != null
-                && (this._level == null ? null : this._level.map) != null
-                && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                && this.getLevelMap() != null
+                && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag11 && this.cd.has("doubleJump")) {
                 var cd10: tool.Cooldown = this.cd;
                 cd10.unset("doubleJump");
             }
             var flag12: Bool = this._level != null
-                && (this._level == null ? null : this._level.map) != null
-                && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                && this.getLevelMap() != null
+                && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag13: Bool;
             if (!flag12 && !this.cd.has("jumpLock") && !this.cd.has("dive")) {
                 var controller11: tool.Controller.ControllerAccess = this.controller;
@@ -811,14 +803,14 @@ class Homunculus extends Entity {
                 cd12.setF("turbo", 0.5*viewport3.cd.baseFps, true, null);
             }
             var flag14: Bool = this._level != null
-                && (this._level == null ? null : this._level.map) != null
-                && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                && this.getLevelMap() != null
+                && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag14 && this.cd.has("dive")) {
                 var cd13: tool.Cooldown = this.cd;
                 cd13.unset("dive");
             }
             var noColl: Bool = !this.cd.has("comingBack")
-                && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+                && !(this.getLevelMap().hasColl(this.cx, this.cy));
             var isPressed3: Bool;
             if (noColl && this.item != null) {
                 var controller13: tool.Controller.ControllerAccess = this.controller;
@@ -832,12 +824,12 @@ class Homunculus extends Entity {
             }
             var noColl2: Bool = !this.cd.has("climbLock")
                 && !this.wallClimbing
-                && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+                && !(this.getLevelMap().hasColl(this.cx, this.cy));
             var flag17: Bool;
             if (noColl2) {
                 var flag18: Bool = this._level != null
-                    && (this._level == null ? null : this._level.map) != null
-                    && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    && this.getLevelMap() != null
+                    && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag18) {
                     var controller15: tool.Controller.ControllerAccess = this.controller;
                     var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -857,7 +849,7 @@ class Homunculus extends Entity {
                 var value10=({var neg=11;var pos=13;var zone=controller16.leftDeadZone;if(controller16.isInputLocked()){0.;}else if(controller16.parent.isHeld(neg)){-1.*n12;}else if(controller16.parent.isHeld(pos)){1.*n12;}else if(controller16.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks10){var gp=controller16.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n12;}});
                 var hasColl2: Bool;
                 if (value10 < 0.0) {
-                    var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap6: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx + this.dir;
                     var cy4: Int = this.cy;
                     hasColl2 = levelMap6.hasColl(cx, cy4);
@@ -866,7 +858,7 @@ class Homunculus extends Entity {
                 }
                 var flag19: Bool;
                 if (hasColl2) {
-                    var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap7: LevelMap = this.getLevelMap();
                     var n14: Int = this.cx + this.dir;
                     var cy5: Int = this.cy;
                     flag19 = !(n14 >= 0 && n14 < levelMap7.wid && cy5 >= 0 && cy5 < levelMap7.hei && levelMap7.collisions[n14 + cy5 * levelMap7.wid] & 64 != 0);
@@ -876,8 +868,8 @@ class Homunculus extends Entity {
                 if (flag19 && this.xr <= 0.5) {
                     this.startClimbing();
                     var flag20: Bool = this._level != null
-                        && (this._level == null ? null : this._level.map) != null
-                        && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        && this.getLevelMap() != null
+                        && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     if (flag20) {
                         this.dy = -0.2;
                     }
@@ -888,7 +880,7 @@ class Homunculus extends Entity {
                     var value11 = ({var neg=11;var pos=13;var zone=controller17.leftDeadZone;if(controller17.isInputLocked()){0.;}else if(controller17.parent.isHeld(neg)){-1.*n15;}else if(controller17.parent.isHeld(pos)){1.*n15;}else if(controller17.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks11){var gp=controller17.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n15;}});
                     var hasColl3: Bool;
                     if (value11 > 0.0) {
-                        var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap8: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx + this.dir;
                         var cy6: Int = this.cy;
                         hasColl3 = levelMap8.hasColl(cx, cy6);
@@ -897,7 +889,7 @@ class Homunculus extends Entity {
                     }
                     var flag21: Bool;
                     if (hasColl3) {
-                        var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap9: LevelMap = this.getLevelMap();
                         var n17: Int = this.cx + this.dir;
                         var cy7: Int = this.cy;
                         flag21 = !(n17 >= 0 && n17 < levelMap9.wid && cy7 >= 0 && cy7 < levelMap9.hei && levelMap9.collisions[n17 + cy7 * levelMap9.wid] & 64 != 0);
@@ -907,8 +899,8 @@ class Homunculus extends Entity {
                     if (flag21 && this.xr >= 0.5) {
                         this.startClimbing();
                         var flag22: Bool = this._level != null
-                            && (this._level == null ? null : this._level.map) != null
-                            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                            && this.getLevelMap() != null
+                            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         if (flag22) {
                             this.dy = -0.2;
                         }
@@ -926,7 +918,7 @@ class Homunculus extends Entity {
                 flag23 = false;
             }
             if (flag23) {
-                var levelMap10: LevelMap = (this._level == null ? null : this._level.map);                var spotK: Int = 0;
+                var levelMap10: LevelMap = this.getLevelMap();                var spotK: Int = 0;
                 var idx: Int = this.cx + -1 + this.cy * levelMap10.wid;
                 var flag24: Bool;
                 if (idx >= levelMap10.fastSpots.length) {
@@ -939,7 +931,7 @@ class Homunculus extends Entity {
                     this.cx += -1;
                     this.startClimbing();
                 }
-                var levelMap11: LevelMap = (this._level == null ? null : this._level.map);                var spotK2: Int = 0;
+                var levelMap11: LevelMap = this.getLevelMap();                var spotK2: Int = 0;
                 var cellIdx: Int = this.cx + this.cy * levelMap11.wid;
                 var flag25: Bool;
                 if (cellIdx >= levelMap11.fastSpots.length) {
@@ -952,7 +944,7 @@ class Homunculus extends Entity {
                     this.cx += 0;
                     this.startClimbing();
                 }
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);                var spotK3: Int = 0;
+                var levelMap: LevelMap = this.getLevelMap();                var spotK3: Int = 0;
                 var idx2: Int = this.cx + 1 + this.cy * levelMap.wid;
                 var flag26: Bool;
                 if (idx2 >= levelMap.fastSpots.length) {
@@ -977,7 +969,7 @@ class Homunculus extends Entity {
                 flag27 = false;
             }
             if (flag27) {
-                var levelMap12: LevelMap = (this._level == null ? null : this._level.map);                var spotK4: Int = 1;
+                var levelMap12: LevelMap = this.getLevelMap();                var spotK4: Int = 1;
                 var idx: Int = this.cx + -1 + this.cy * levelMap12.wid;
                 var flag28: Bool;
                 if (idx >= levelMap12.fastSpots.length) {
@@ -995,7 +987,7 @@ class Homunculus extends Entity {
                     this.cd.setF("ctrlLock", 0.15*this.cd.baseFps, false);
                     this.startClimbing();
                 }
-                var levelMap13: LevelMap = (this._level == null ? null : this._level.map);                var spotK5: Int = 1;
+                var levelMap13: LevelMap = this.getLevelMap();                var spotK5: Int = 1;
                 var cellIdx: Int = this.cx + this.cy * levelMap13.wid;
                 var flag29: Bool;
                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1013,7 +1005,7 @@ class Homunculus extends Entity {
                     this.cd.setF("ctrlLock", 0.15*this.cd.baseFps, false);
                     this.startClimbing();
                 }
-                var levelMap14: LevelMap = (this._level == null ? null : this._level.map);                var spotK6: Int = 1;
+                var levelMap14: LevelMap = this.getLevelMap();                var spotK6: Int = 1;
                 var idx2: Int = this.cx + 1 + this.cy * levelMap14.wid;
                 var flag30: Bool;
                 if (idx2 >= levelMap14.fastSpots.length) {
@@ -1034,7 +1026,7 @@ class Homunculus extends Entity {
             }
             var wallClimbing: Bool;
             if (this.wallClimbing) {
-                var levelMap15: LevelMap = (this._level == null ? null : this._level.map);                var spotK7: Int = 1;
+                var levelMap15: LevelMap = this.getLevelMap();                var spotK7: Int = 1;
                 var cellIdx: Int = this.cx + (this.cy - 2) * levelMap15.wid;
                 if (cellIdx >= levelMap15.fastSpots.length) {
                     wallClimbing = false;
@@ -1063,7 +1055,7 @@ class Homunculus extends Entity {
             }
             var wallClimbing2: Bool;
             if (this.wallClimbing) {
-                var levelMap16: LevelMap = (this._level == null ? null : this._level.map);                var spotK8: Int = 0;
+                var levelMap16: LevelMap = this.getLevelMap();                var spotK8: Int = 0;
                 var cellIdx: Int = this.cx + this.cy * levelMap16.wid;
                 if (cellIdx >= levelMap16.fastSpots.length) {
                     wallClimbing2 = false;
@@ -1078,16 +1070,16 @@ class Homunculus extends Entity {
                 this.xr = 0.5;
             }
             if (this.wallClimbing) {
-                var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap17: LevelMap = this.getLevelMap();
                 var cx16: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
                 var flag34: Bool;
                 if (!(levelMap17.hasColl(cx16, aboveCy))) {
-                    var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap18: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx + this.dir;
                     var aboveCy: Int = this.cy - 1;
                     if (!(levelMap18.hasColl(cx, aboveCy))) {
-                        var levelMap19: LevelMap = (this._level == null ? null : this._level.map);                        var spotK9: Int = 0;
+                        var levelMap19: LevelMap = this.getLevelMap();                        var spotK9: Int = 0;
                         var cellIdx: Int = this.cx + this.cy * levelMap19.wid;
                         if (cellIdx >= levelMap19.fastSpots.length) {
                             flag34 = false;
@@ -1153,11 +1145,11 @@ class Homunculus extends Entity {
                 var value17=({var neg=12;var pos=10;var zone=controller26.leftDeadZone;if(controller26.isInputLocked()){0.;}else if(controller26.parent.isHeld(neg)){-1.*n38;}else if(controller26.parent.isHeld(pos)){1.*n38;}else if(controller26.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks20){var gp=controller26.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n38;}});
                 var hasColl: Bool;
                 if (value17 < 0.0) {
-                    var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap20: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx + this.dir;
                     var belowCy: Int = this.cy + 1;
                     if (!(levelMap20.hasColl(cx, belowCy))) {
-                        var levelMap21: LevelMap = (this._level == null ? null : this._level.map);                        var spotK10: Int = 0;
+                        var levelMap21: LevelMap = this.getLevelMap();                        var spotK10: Int = 0;
                         var cellIdx: Int = this.cx + this.cy * levelMap21.wid;
                         if (cellIdx >= levelMap21.fastSpots.length) {
                             hasColl = false;
@@ -1181,7 +1173,7 @@ class Homunculus extends Entity {
             }
             var flag38: Bool;
             if (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
-                flag38 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag38 =this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag38 = false;
             }
@@ -1253,11 +1245,7 @@ class Homunculus extends Entity {
         }
         this.ligaments = ([] : Array<tool.HomunculusLigament>);
         var e: en.UsableBody = en.UsableBody.createFromExistingHero(this._level.game.hero);
-        var reverse: AnimManager = e.spr.get_anim().play("rebirth", null, null).reverse();
-        if (!reverse.destroyed && reverse.stack.length > 0) {
-            reverse.stack[reverse.stack.length - 1].speed = 2.0;
-        }
-        reverse.stopOnLastFrame();
+        e.spr.get_anim().play("rebirth", null, null).reverse().setSpeed(2.0).stopOnLastFrame();
         this._level.game.hero.visible = false;
         return e;
     }
@@ -1314,7 +1302,7 @@ class Homunculus extends Entity {
         }
         var flag2: Bool;
         if (this.visible) {
-            flag2 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag2 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag2 = false;
         }
@@ -1402,7 +1390,7 @@ class Homunculus extends Entity {
         }
         var flag4: Bool;
         if (this.hasMoveSounds) {
-            flag4 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag4 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag4 = false;
         }
@@ -1500,7 +1488,7 @@ class Homunculus extends Entity {
         }
         var flag9: Bool;
         if (this.visible && this.hasMoveSounds) {
-            flag9 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag9 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag9 = false;
         }
@@ -1528,7 +1516,7 @@ class Homunculus extends Entity {
                 } else {
                     flag6 = false;
                 }
-                if(flag6)return this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return false;
+                if(flag6)return this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return false;
             }, true, (null : Null<(hxd.snd.Channel) -> Void>));
         }
         var flag11: Bool;
@@ -1543,12 +1531,12 @@ class Homunculus extends Entity {
             cd6.unset("loop");
         }
         if (this.wallClimbing) {
-            @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
+            @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this.forCinematic?(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
         } else {
-            @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
+            @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this.forCinematic?(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
         }
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
-            var a=this.rotation+6.28*i/this.parts.length;var notGround:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));notGround=!ground;}else notGround=false;var fallStretch=notGround&&this.bodyScale>=0.9;
+            var a=this.rotation+6.28*i/this.parts.length;var notGround:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));notGround=!ground;}else notGround=false;var fallStretch=notGround&&this.bodyScale>=0.9;
             var e: HSprite = this.parts[i];
             e.set_visible(this.visible);
             var spr4: HSprite = this.spr;
@@ -1806,7 +1794,7 @@ class Homunculus extends Entity {
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -1827,16 +1815,12 @@ class Homunculus extends Entity {
                     var n7: Int = centerCy;
                     var n8: Int = eCx;
                     var n9: Int = eCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag5: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -1859,7 +1843,7 @@ class Homunculus extends Entity {
                     }
                     var flag6: Bool;
                     if (!flag5) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -1873,16 +1857,12 @@ class Homunculus extends Entity {
                     }
                     var flag7: Bool;
                     if (flag6) {
-                        var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap6: LevelMap = (this : Entity).getLevelMap();
                         var levelMap5: LevelMap;
                         var flag8: Bool;
                         if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                             if (flag3) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = (this : Entity)._level.map;
-                                }
+                                levelMap5 = (this : Entity).getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) {
                                     if (levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 8 != 0) {
                                         if (levelMap5.hasColl(eCx, eCenterCy + 1)) {
@@ -1905,7 +1885,7 @@ class Homunculus extends Entity {
                         }
                         var flag9: Bool;
                         if (!flag8) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -1954,16 +1934,12 @@ class Homunculus extends Entity {
                         var flag11: Bool = true;
                         if (flag10) {
                             for (i in n6...(n8 + 1)) {
-                                var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap8: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag12: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap9 = roundtripReceiver.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n25, i + 1)) {
@@ -1986,7 +1962,7 @@ class Homunculus extends Entity {
                                 }
                                 var flag13: Bool;
                                 if (!flag12) {
-                                    var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap10: LevelMap = roundtripReceiver.getLevelMap();
                                     var n27: Int = cast(n, Int);
                                     var cellIdx: Int = n25 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -2011,16 +1987,12 @@ class Homunculus extends Entity {
                             }
                         } else {
                             for (i2 in n6...(n8 + 1)) {
-                                var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap11: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag14: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap12 = roundtripReceiver.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -2043,7 +2015,7 @@ class Homunculus extends Entity {
                                 }
                                 var flag15: Bool;
                                 if (!flag14) {
-                                    var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap13: LevelMap = roundtripReceiver.getLevelMap();
                                     var n30: Int = cast(n, Int);
                                     var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -2223,7 +2195,7 @@ class Homunculus extends Entity {
         }
         var flag: Bool;
         if (this.focused != null) {
-            var value4 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var value4 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             flag = !value4 || this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             flag = false;
@@ -2268,7 +2240,7 @@ class Homunculus extends Entity {
             }
             var flag5: Bool;
             if (this.jumpExtra > 0) {
-                flag5 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag5 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag5 = false;
             }
@@ -2277,11 +2249,11 @@ class Homunculus extends Entity {
             }
             if (this.frameWalkSpd > 0.0) {
                 this.accelFactor+=(1.-this.accelFactor)*(this.forCinematic?0.15:0.6);
-                this.dx+=(this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.dir * this.frameWalkSpd*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.));
+                this.dx+=(this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.dir * this.frameWalkSpd*(this.forCinematic?(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.));
             }
             if (this.frameClimbSpeed != 0.0) {
                 this.accelFactor+=(1.-this.accelFactor)*(this.forCinematic?0.15:0.6);
-                this.dy+=(this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.frameClimbSpeed*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.));
+                this.dy+=(this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.frameClimbSpeed*(this.forCinematic?(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.));
             }
             this.moveCos += 1.0;
             if (this.wallClimbing && super.distToGroundCase() <= 1.5 && this.dy > 0.0) {
@@ -2290,7 +2262,7 @@ class Homunculus extends Entity {
             }
             var flag6: Bool;
             if (this.wallClimbing) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx: Int = this.cx + this.dir;
                 flag6 = !(levelMap2.hasColl(cx, ((this.cy + 1) : Int)));
             } else {
@@ -2298,7 +2270,7 @@ class Homunculus extends Entity {
             }
             var flag7: Bool;
             if (flag6) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var spotK11: Int = 0;            var cellIdx: Int = this.cx + this.cy * levelMap3.wid;
                 var flag8: Bool;
                 if (cellIdx >= levelMap3.fastSpots.length) {
@@ -2317,7 +2289,7 @@ class Homunculus extends Entity {
             }
             var flag9: Bool;
             if (this.wallClimbing) {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 var cx: Int = this.cx + this.dir;
                 var cy2: Int = this.cy;
                 flag9 = !(levelMap4.hasColl(cx, cy2));
@@ -2326,7 +2298,7 @@ class Homunculus extends Entity {
             }
             var flag10: Bool;
             if (flag9) {
-                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap5: LevelMap = this.getLevelMap();
                 var spotK12: Int = 0;            var cellIdx: Int = this.cx + this.cy * levelMap5.wid;
                 var flag11: Bool;
                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -2342,7 +2314,7 @@ class Homunculus extends Entity {
             if (flag10) {
                 this.stopClimbing();
             }
-            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap6: LevelMap = this.getLevelMap();
             var spotK13: Int = 0;        var cellIdx: Int = this.cx + this.cy * levelMap6.wid;
             var flag12: Bool;
             if (cellIdx >= levelMap6.fastSpots.length) {
@@ -2354,10 +2326,10 @@ class Homunculus extends Entity {
             var hasColl: Bool;
             hasColl = (!flag12||!this.wallClimbing)
                 &&this.ignoreGround==null
-                && (this._level == null ? null : this._level.map).hasColl(this.cx, ((this.cy - 1) : Int));
+                && this.getLevelMap().hasColl(this.cx, ((this.cy - 1) : Int));
             var flag13: Bool;
             if (hasColl) {
-                var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap8: LevelMap = this.getLevelMap();
                 var cx9: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
                 if (cx9 >= 0 && cx9 < levelMap8.wid && aboveCy >= 0 && aboveCy < levelMap8.hei) {
@@ -2393,7 +2365,7 @@ class Homunculus extends Entity {
                 var value6: Float = ({var neg=11;var pos=13;var zone=controller5.leftDeadZone;if(controller5.isInputLocked()){0.;}else if(controller5.parent.isHeld(neg)){-1.*n7;}else if(controller5.parent.isHeld(pos)){1.*n7;}else if(controller5.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks)total+=controller5.parent.gc.stickValue(stick,zone);total*n7;}});
                 var tileTest: Bool;
                 if (value6 < 0.0) {
-                    var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap9: LevelMap = this.getLevelMap();
                     var leftCx: Int = this.cx - 1;
                     var cy3: Int = this.cy;
                     tileTest = leftCx >= 0 && leftCx < levelMap9.wid && cy3 >= 0 && cy3 < levelMap9.hei && levelMap9.collisions[leftCx + cy3 * levelMap9.wid] & 64 != 0;
@@ -2405,7 +2377,7 @@ class Homunculus extends Entity {
                     var n9: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
                     if (((({var neg=11;var pos=13;var zone=controller3.leftDeadZone;if(controller3.isInputLocked()){0.;}else if(controller3.parent.isHeld(neg)){-1.*n9;}else if(controller3.parent.isHeld(pos)){1.*n9;}else if(controller3.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks2)total+=controller3.parent.gc.stickValue(stick,zone);total*n9;}})) : Float) > 0.0) {
-                        var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap10: LevelMap = this.getLevelMap();
                         var rightCx: Int = this.cx + 1;
                         var cy4: Int = this.cy;
                         flag14 = rightCx >= 0 && rightCx < levelMap10.wid && cy4 >= 0 && cy4 < levelMap10.hei && levelMap10.collisions[rightCx + cy4 * levelMap10.wid] & 64 != 0;
@@ -2424,12 +2396,12 @@ class Homunculus extends Entity {
                 this.xr = (this.dir == 1 ? 0.1 : 0.9);
                 this.yr = 1.0;
             }
-            var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap11: LevelMap = this.getLevelMap();
             var cx10: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             var flag16: Bool;
             if (levelMap11.hasColl(cx10, aboveCy)) {
-                levelMap = (this._level == null ? null : this._level.map);
+                levelMap = this.getLevelMap();
                 var cx: Int = this.cx + this.dir;
                 flag16 = !(levelMap.hasColl(cx, ((this.cy - 1) : Int)));
             } else {
@@ -2437,7 +2409,7 @@ class Homunculus extends Entity {
             }
             var hasColl2: Bool;
             if (flag16) {
-                var levelMap12: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap12: LevelMap = this.getLevelMap();
                 var cx: Int = this.cx + this.dir * 2;
                 hasColl2 = levelMap12.hasColl(cx, ((this.cy - 1) : Int));
             } else {
@@ -2451,7 +2423,7 @@ class Homunculus extends Entity {
             }
             var flag17: Bool;
             if (this.wallClimbing) {
-                var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap13: LevelMap = this.getLevelMap();
                 var spotK14: Int = 15;            var cellIdx: Int = this.cx + this.cy * levelMap13.wid;
                 var flag18: Bool;
                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -2462,7 +2434,7 @@ class Homunculus extends Entity {
                 }
                 var flag19: Bool;
                 if (flag18) {
-                    var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap14: LevelMap = this.getLevelMap();
                     var spotK15: Int = 7;                var idx: Int = this.cx + this.dir + (this.cy - 1) * levelMap14.wid;
                     if (idx >= levelMap14.fastSpots.length) {
                         flag19 = false;
@@ -2474,7 +2446,7 @@ class Homunculus extends Entity {
                     flag19 = false;
                 }
                 if (!flag19) {
-                    var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap15: LevelMap = this.getLevelMap();
                     var spotK16: Int = 14;                var cellIdx: Int = this.cx + this.cy * levelMap15.wid;
                     var value5: Bool;
                     if (cellIdx >= levelMap15.fastSpots.length) {
@@ -2484,7 +2456,7 @@ class Homunculus extends Entity {
                         value5 = fastSpot6 != null && (spotK16 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK16 != 0;
                     }
                     if (value5) {
-                        var levelMap16: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap16: LevelMap = this.getLevelMap();
                         var spotK17: Int = 8;                    var idx: Int = this.cx + this.dir + (this.cy - 1) * levelMap16.wid;
                         if (idx >= levelMap16.fastSpots.length) {
                             flag17 = false;
@@ -2518,7 +2490,7 @@ class Homunculus extends Entity {
                 var value7: Float = ({var neg=11;var pos=13;var zone=controller6.leftDeadZone;if(controller6.isInputLocked()){0.;}else if(controller6.parent.isHeld(neg)){-1.*n18;}else if(controller6.parent.isHeld(pos)){1.*n18;}else if(controller6.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks3)total+=controller6.parent.gc.stickValue(stick,zone);total*n18;}});
                 var flag21: Bool;
                 if (value7 > 0.0 && this.dir == 1 && this.xr >= 0.55 && this.yr >= 0.6) {
-                    var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap17: LevelMap = this.getLevelMap();
                     var spotK18: Int = 7;                var idx: Int = this.cx + this.dir + this.cy * levelMap17.wid;
                     if (idx >= levelMap17.fastSpots.length) {
                         flag21 = false;
@@ -2542,7 +2514,7 @@ class Homunculus extends Entity {
                 var value8: Float = ({var neg=11;var pos=13;var zone=controller7.leftDeadZone;if(controller7.isInputLocked()){0.;}else if(controller7.parent.isHeld(neg)){-1.*n20;}else if(controller7.parent.isHeld(pos)){1.*n20;}else if(controller7.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks4)total+=controller7.parent.gc.stickValue(stick,zone);total*n20;}});
                 var flag22: Bool;
                 if (value8 < 0.0 && this.dir == -1 && this.xr <= 0.45 && this.yr >= 0.6) {
-                    var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap18: LevelMap = this.getLevelMap();
                     var spotK19: Int = 8;                var idx: Int = this.cx + this.dir + this.cy * levelMap18.wid;
                     if (idx >= levelMap18.fastSpots.length) {
                         flag22 = false;
@@ -2719,10 +2691,10 @@ class Homunculus extends Entity {
                                 var n27: Int = cy;
                                 var n28: Int = cx2;
                                 var n29: Int = cy2;
-                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (cx >= 0 && cx < cellMap.wid && cy >= 0 && cy < cellMap.hei) && (!(cellMap.hasColl(cx, cy) && cellMap.collisions[cx + cy * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx >= 0 && cx < extraMap.wid && cy >= 0 && cy < extraMap.hei && (extraMap.collisions[cx + cy * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (cx >= 0 && cx < cellMap.wid && cy >= 0 && cy < cellMap.hei) && (!(cellMap.hasColl(cx, cy) && cellMap.collisions[cx + cy * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); cx >= 0 && cx < extraMap.wid && cy >= 0 && cy < extraMap.hei && (extraMap.collisions[cx + cy * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx + probeY * extraMap.wid] & 512 != 0; }))); }));
                                 var flag29: Bool;
                                 if (!value24) {
-                                    var levelMap19: LevelMap = (host._level == null ? null : host._level.map);
+                                    var levelMap19: LevelMap = host.getLevelMap();
                                     var spot2: Int = cast(spot, Int);
                                     var wid12: Int = levelMap19.wid;
                                     var idx: Int = cx + cy * wid12;
@@ -2738,10 +2710,10 @@ class Homunculus extends Entity {
                                 }
                                 var flag30: Bool;
                                 if (flag29) {
-                                    var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (cx2 >= 0 && cx2 < cellMap.wid && cy2 >= 0 && cy2 < cellMap.hei) && (!(cellMap.hasColl(cx2, cy2) && cellMap.collisions[cx2 + cy2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx2 >= 0 && cx2 < extraMap.wid && cy2 >= 0 && cy2 < extraMap.hei && (extraMap.collisions[cx2 + cy2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx2 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                    var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (cx2 >= 0 && cx2 < cellMap.wid && cy2 >= 0 && cy2 < cellMap.hei) && (!(cellMap.hasColl(cx2, cy2) && cellMap.collisions[cx2 + cy2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); cx2 >= 0 && cx2 < extraMap.wid && cy2 >= 0 && cy2 < extraMap.hei && (extraMap.collisions[cx2 + cy2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx2 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                     var flag31: Bool;
                                     if (!value25) {
-                                        var levelMap20: LevelMap = (host._level == null ? null : host._level.map);
+                                        var levelMap20: LevelMap = host.getLevelMap();
                                         var spot3: Int = cast(spot, Int);
                                         var wid15: Int = levelMap20.wid;
                                         var idx: Int = cx2 + cy2 * wid15;
@@ -2792,10 +2764,10 @@ class Homunculus extends Entity {
                                     if (steep) {
                                         var value19=n28+1;
                                         for (i2 in n26...value19) {
-                                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value26 = (n43 >= 0 && n43 < cellMap.wid && i2 >= 0 && i2 < cellMap.hei) && (!(cellMap.hasColl(n43, i2) && cellMap.collisions[n43 + i2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n43 >= 0 && n43 < extraMap.wid && i2 >= 0 && i2 < extraMap.hei && (extraMap.collisions[n43 + i2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n43, i2 + 1)) || ({ var probeY: Int = i2 - 1; n43 >= 0 && n43 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n43 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value26 = (n43 >= 0 && n43 < cellMap.wid && i2 >= 0 && i2 < cellMap.hei) && (!(cellMap.hasColl(n43, i2) && cellMap.collisions[n43 + i2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); n43 >= 0 && n43 < extraMap.wid && i2 >= 0 && i2 < extraMap.hei && (extraMap.collisions[n43 + i2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n43, i2 + 1)) || ({ var probeY: Int = i2 - 1; n43 >= 0 && n43 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n43 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                             var flag34: Bool;
                                             if (!value26) {
-                                                var levelMap21: LevelMap = (host._level == null ? null : host._level.map);
+                                                var levelMap21: LevelMap = host.getLevelMap();
                                                 var spot4: Int = cast(spot, Int);
                                                 var wid17: Int = levelMap21.wid;
                                                 var idx: Int = n43 + i2 * wid17;
@@ -2822,10 +2794,10 @@ class Homunculus extends Entity {
                                         }
                                     } else {
                                         for (i3 in n26...(n28 + 1)) {
-                                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value27 = (i3 >= 0 && i3 < cellMap.wid && n43 >= 0 && n43 < cellMap.hei) && (!(cellMap.hasColl(i3, n43) && cellMap.collisions[i3 + n43 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); i3 >= 0 && i3 < extraMap.wid && n43 >= 0 && n43 < extraMap.hei && (extraMap.collisions[i3 + n43 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(i3, n43 + 1)) || ({ var probeY: Int = n43 - 1; i3 >= 0 && i3 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[i3 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value27 = (i3 >= 0 && i3 < cellMap.wid && n43 >= 0 && n43 < cellMap.hei) && (!(cellMap.hasColl(i3, n43) && cellMap.collisions[i3 + n43 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); i3 >= 0 && i3 < extraMap.wid && n43 >= 0 && n43 < extraMap.hei && (extraMap.collisions[i3 + n43 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(i3, n43 + 1)) || ({ var probeY: Int = n43 - 1; i3 >= 0 && i3 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[i3 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                             var flag35: Bool;
                                             if (!value27) {
-                                                var levelMap22: LevelMap = (host._level == null ? null : host._level.map);
+                                                var levelMap22: LevelMap = host.getLevelMap();
                                                 var spot5: Int = cast(spot, Int);
                                                 var wid20: Int = levelMap22.wid;
                                                 var idx: Int = i3 + n43 * wid20;
@@ -3029,10 +3001,10 @@ class Homunculus extends Entity {
                             var n27: Int = cy;
                             var n28: Int = cx2;
                             var n29: Int = cy2;
-                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (cx >= 0 && cx < cellMap.wid && cy >= 0 && cy < cellMap.hei) && (!(cellMap.hasColl(cx, cy) && cellMap.collisions[cx + cy * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx >= 0 && cx < extraMap.wid && cy >= 0 && cy < extraMap.hei && (extraMap.collisions[cx + cy * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx + probeY * extraMap.wid] & 512 != 0; }))); }));
+                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (cx >= 0 && cx < cellMap.wid && cy >= 0 && cy < cellMap.hei) && (!(cellMap.hasColl(cx, cy) && cellMap.collisions[cx + cy * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); cx >= 0 && cx < extraMap.wid && cy >= 0 && cy < extraMap.hei && (extraMap.collisions[cx + cy * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx + probeY * extraMap.wid] & 512 != 0; }))); }));
                             var flag29: Bool;
                             if (!value24) {
-                                var levelMap19: LevelMap = (host._level == null ? null : host._level.map);
+                                var levelMap19: LevelMap = host.getLevelMap();
                                 var spot2: Int = cast(spot, Int);
                                 var wid12: Int = levelMap19.wid;
                                 var idx: Int = cx + cy * wid12;
@@ -3048,10 +3020,10 @@ class Homunculus extends Entity {
                             }
                             var flag30: Bool;
                             if (flag29) {
-                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (cx2 >= 0 && cx2 < cellMap.wid && cy2 >= 0 && cy2 < cellMap.hei) && (!(cellMap.hasColl(cx2, cy2) && cellMap.collisions[cx2 + cy2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx2 >= 0 && cx2 < extraMap.wid && cy2 >= 0 && cy2 < extraMap.hei && (extraMap.collisions[cx2 + cy2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx2 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (cx2 >= 0 && cx2 < cellMap.wid && cy2 >= 0 && cy2 < cellMap.hei) && (!(cellMap.hasColl(cx2, cy2) && cellMap.collisions[cx2 + cy2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); cx2 >= 0 && cx2 < extraMap.wid && cy2 >= 0 && cy2 < extraMap.hei && (extraMap.collisions[cx2 + cy2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx2 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                 var flag31: Bool;
                                 if (!value25) {
-                                    var levelMap20: LevelMap = (host._level == null ? null : host._level.map);
+                                    var levelMap20: LevelMap = host.getLevelMap();
                                     var spot3: Int = cast(spot, Int);
                                     var wid15: Int = levelMap20.wid;
                                     var idx: Int = cx2 + cy2 * wid15;
@@ -3102,10 +3074,10 @@ class Homunculus extends Entity {
                                 if (steep) {
                                     var value19=n28+1;
                                     for (i2 in n26...value19) {
-                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value26 = (n43 >= 0 && n43 < cellMap.wid && i2 >= 0 && i2 < cellMap.hei) && (!(cellMap.hasColl(n43, i2) && cellMap.collisions[n43 + i2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n43 >= 0 && n43 < extraMap.wid && i2 >= 0 && i2 < extraMap.hei && (extraMap.collisions[n43 + i2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n43, i2 + 1)) || ({ var probeY: Int = i2 - 1; n43 >= 0 && n43 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n43 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value26 = (n43 >= 0 && n43 < cellMap.wid && i2 >= 0 && i2 < cellMap.hei) && (!(cellMap.hasColl(n43, i2) && cellMap.collisions[n43 + i2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); n43 >= 0 && n43 < extraMap.wid && i2 >= 0 && i2 < extraMap.hei && (extraMap.collisions[n43 + i2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n43, i2 + 1)) || ({ var probeY: Int = i2 - 1; n43 >= 0 && n43 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n43 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                         var flag34: Bool;
                                         if (!value26) {
-                                            var levelMap21: LevelMap = (host._level == null ? null : host._level.map);
+                                            var levelMap21: LevelMap = host.getLevelMap();
                                             var spot4: Int = cast(spot, Int);
                                             var wid17: Int = levelMap21.wid;
                                             var idx: Int = n43 + i2 * wid17;
@@ -3132,10 +3104,10 @@ class Homunculus extends Entity {
                                     }
                                 } else {
                                     for (i3 in n26...(n28 + 1)) {
-                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value27 = (i3 >= 0 && i3 < cellMap.wid && n43 >= 0 && n43 < cellMap.hei) && (!(cellMap.hasColl(i3, n43) && cellMap.collisions[i3 + n43 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); i3 >= 0 && i3 < extraMap.wid && n43 >= 0 && n43 < extraMap.hei && (extraMap.collisions[i3 + n43 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(i3, n43 + 1)) || ({ var probeY: Int = n43 - 1; i3 >= 0 && i3 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[i3 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value27 = (i3 >= 0 && i3 < cellMap.wid && n43 >= 0 && n43 < cellMap.hei) && (!(cellMap.hasColl(i3, n43) && cellMap.collisions[i3 + n43 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = host.getLevelMap(); i3 >= 0 && i3 < extraMap.wid && n43 >= 0 && n43 < extraMap.hei && (extraMap.collisions[i3 + n43 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(i3, n43 + 1)) || ({ var probeY: Int = n43 - 1; i3 >= 0 && i3 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[i3 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                         var flag35: Bool;
                                         if (!value27) {
-                                            var levelMap22: LevelMap = (host._level == null ? null : host._level.map);
+                                            var levelMap22: LevelMap = host.getLevelMap();
                                             var spot5: Int = cast(spot, Int);
                                             var wid20: Int = levelMap22.wid;
                                             var idx: Int = i3 + n43 * wid20;

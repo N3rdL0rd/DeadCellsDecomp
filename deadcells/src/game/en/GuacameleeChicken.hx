@@ -14,11 +14,7 @@ class GuacameleeChicken extends Entity {
         this.hasGravity = true;
         this.radius = 24.0;
         this.hasItem = cast(hasItem, Bool);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         var dy: Float = (cast(hasItem, Bool) ? -0.5 : -(0.4 + Math.random() * 0.6));
         this.dy = dy;
         var speed: Float = (cast(hasItem, Bool) ? 0.75 : 0.3 + Math.random() * 0.7);
@@ -51,11 +47,7 @@ class GuacameleeChicken extends Entity {
             this.jumpOffScreen();
         } else {
             var self = this;
-            var dir: Int = (self.dir * -1 >= 0 ? 1 : -1);
-            if (self.onDirChange != null && self.dir != dir) {
-                self.onDirChange(dir);
-            }
-            @:bypassAccessor self.dir = dir;
+            self.dir = self.dir * -1;
             var dy: Float;
             if (this.hasItem) {
                 dy = -0.5;

@@ -11,11 +11,7 @@ class ToxicCloud extends Power {
             (cast this.owner : en.Hero).airControl();
         }
         var spd: Float = 6.0;
-        var play: AnimManager = owner.spr.get_anim().play("headPopStart", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = spd;
-        }
-        play.stopOnLastFrame();
+        owner.spr.get_anim().play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
         var d: Float = owner.spr.get_anim().getDurationS(30.0) / spd + 0.03;
         super.setDurationS(d);
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);

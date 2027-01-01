@@ -66,10 +66,7 @@ class Werewolf extends en.mob.Rampager {
     };
         } else {
             atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         var p: HParticle = this._level.fx.playMobAttackAnim(this, fxId, 16777215, null, null);
         p.animSpd = atk.getCastSpeed();

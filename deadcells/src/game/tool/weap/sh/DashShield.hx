@@ -467,7 +467,7 @@ class DashShield extends tool.weap.BaseShield {
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag6 = false;
                     } else {
-                        var levelMap: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                        var levelMap: LevelMap = owner7.getLevelMap();
                         var e2Cx7: Int = e2.cx;
                         var e2Cy3: Int = e2.cy;
                         flag6 = !(e2Cx7 >= 0 && e2Cx7 < levelMap.wid && e2Cy3 >= 0 && e2Cy3 < levelMap.hei)
@@ -492,7 +492,7 @@ class DashShield extends tool.weap.BaseShield {
                             var n: Int = n9;
                             var n2: Int = cx2;
                             var n3: Int = n11;
-                            var levelMap4: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                            var levelMap4: LevelMap = owner7.getLevelMap();
                             var levelMap2: LevelMap;
                             var collisions: Array<Int>;
                             var wid: Int;
@@ -504,11 +504,7 @@ class DashShield extends tool.weap.BaseShield {
                                     || levelMap4.collisions[cx + n9 * levelMap4.wid] & 1 != 0) {
                                     if (levelMap4.collisions[cx + n9 * levelMap4.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner7._level == null) {
-                                                levelMap2 = null;
-                                            } else {
-                                                levelMap2 = owner7._level.map;
-                                            }
+                                            levelMap2 = owner7.getLevelMap();
                                             if (cx >= 0 && cx < levelMap2.wid && n9 >= 0 && n9 < levelMap2.hei) {
                                                 collisions = cast levelMap2.collisions;
                                                 wid = levelMap2.wid;
@@ -530,11 +526,7 @@ class DashShield extends tool.weap.BaseShield {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner7._level == null) {
-                                        levelMap2 = null;
-                                    } else {
-                                        levelMap2 = owner7._level.map;
-                                    }
+                                    levelMap2 = owner7.getLevelMap();
                                     if (cx >= 0 && cx < levelMap2.wid && n9 >= 0 && n9 < levelMap2.hei) {
                                         collisions = cast levelMap2.collisions;
                                         wid = levelMap2.wid;
@@ -551,7 +543,7 @@ class DashShield extends tool.weap.BaseShield {
                             }
                             var flag11: Bool;
                             if (!flag10) {
-                                var levelMap5: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                var levelMap5: LevelMap = owner7.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var cellIdx: Int = cx + n9 * levelMap5.wid;
                                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -567,7 +559,7 @@ class DashShield extends tool.weap.BaseShield {
                             }
                             var flag20: Bool;
                             if (flag11) {
-                                var levelMap6: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                var levelMap6: LevelMap = owner7.getLevelMap();
                                 var levelMap3: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid2: Int;
@@ -579,11 +571,7 @@ class DashShield extends tool.weap.BaseShield {
                                         || levelMap6.collisions[cx2 + n11 * levelMap6.wid] & 1 != 0) {
                                         if (levelMap6.collisions[cx2 + n11 * levelMap6.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (owner7._level == null) {
-                                                    levelMap3 = null;
-                                                } else {
-                                                    levelMap3 = owner7._level.map;
-                                                }
+                                                levelMap3 = owner7.getLevelMap();
                                                 if (cx2 >= 0 && cx2 < levelMap3.wid && n11 >= 0 && n11 < levelMap3.hei) {
                                                     collisions2 = cast levelMap3.collisions;
                                                     wid2 = levelMap3.wid;
@@ -605,11 +593,7 @@ class DashShield extends tool.weap.BaseShield {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (owner7._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = owner7._level.map;
-                                        }
+                                        levelMap3 = owner7.getLevelMap();
                                         if (cx2 >= 0 && cx2 < levelMap3.wid && n11 >= 0 && n11 < levelMap3.hei) {
                                             collisions2 = cast levelMap3.collisions;
                                             wid2 = levelMap3.wid;
@@ -626,7 +610,7 @@ class DashShield extends tool.weap.BaseShield {
                                 }
                                 var flag12: Bool;
                                 if (!flag9) {
-                                    var levelMap7: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                    var levelMap7: LevelMap = owner7.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var cellIdx: Int = cx2 + n11 * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -678,7 +662,7 @@ class DashShield extends tool.weap.BaseShield {
                                 if (flag22) {
                                     var n6: Int = n2 + 1;
                                     for (i in n12...n6) {
-                                        var levelMap8: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                        var levelMap8: LevelMap = owner7.getLevelMap();
                                         var levelMap9: LevelMap;
                                         var collisions3: Array<Int>;
                                         var wid3: Int;
@@ -690,11 +674,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 || levelMap8.collisions[n4 + i * levelMap8.wid] & 1 != 0) {
                                                 if (levelMap8.collisions[n4 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner7._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = owner7._level.map;
-                                                        }
+                                                        levelMap9 = owner7.getLevelMap();
                                                         if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                             collisions3 = cast levelMap9.collisions;
                                                             wid3 = levelMap9.wid;
@@ -716,11 +696,7 @@ class DashShield extends tool.weap.BaseShield {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner7._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = owner7._level.map;
-                                                }
+                                                levelMap9 = owner7.getLevelMap();
                                                 if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     collisions3 = cast levelMap9.collisions;
                                                     wid3 = levelMap9.wid;
@@ -737,7 +713,7 @@ class DashShield extends tool.weap.BaseShield {
                                         }
                                         var flag16: Bool;
                                         if (!flag17) {
-                                            var levelMap10: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                            var levelMap10: LevelMap = owner7.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var cellIdx: Int = n4 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
@@ -765,7 +741,7 @@ class DashShield extends tool.weap.BaseShield {
                                 } else {
                                     var n31: Int = n2 + 1;
                                     for (i2 in n12...n31) {
-                                        var levelMap11: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                        var levelMap11: LevelMap = owner7.getLevelMap();
                                         var levelMap12: LevelMap;
                                         var collisions4: Array<Int>;
                                         var wid4: Int;
@@ -777,11 +753,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 || levelMap11.collisions[i2 + n4 * levelMap11.wid] & 1 != 0) {
                                                 if (levelMap11.collisions[i2 + n4 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner7._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = owner7._level.map;
-                                                        }
+                                                        levelMap12 = owner7.getLevelMap();
                                                         if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
                                                             collisions4 = cast levelMap12.collisions;
                                                             wid4 = levelMap12.wid;
@@ -803,11 +775,7 @@ class DashShield extends tool.weap.BaseShield {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner7._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = owner7._level.map;
-                                                }
+                                                levelMap12 = owner7.getLevelMap();
                                                 if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
                                                     collisions4 = cast levelMap12.collisions;
                                                     wid4 = levelMap12.wid;
@@ -824,7 +792,7 @@ class DashShield extends tool.weap.BaseShield {
                                         }
                                         var flag27: Bool;
                                         if (!flag25) {
-                                            var levelMap13: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                            var levelMap13: LevelMap = owner7.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var cellIdx: Int = i2 + n4 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {

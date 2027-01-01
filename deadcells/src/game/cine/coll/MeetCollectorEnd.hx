@@ -68,12 +68,8 @@ class MeetCollectorEnd extends GameCinematic {
         curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realX; }, function(realX: Dynamic): Void { curLevelViewport.realX = cast(realX, Float); }, false);
         curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realY; }, function(realX: Dynamic): Void { curLevelViewport.realY = cast(realX, Float); }, false);
         curLevelViewport.cd.unset("linearMovement");
-        var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport2.customSlowSpeed = -1.0;
-        curLevelViewport2.cd.unset("slow");
-        var curLevelViewport3: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport3.tw.createMs(curLevelViewport3.zoom, 1.0, 0).update(curLevelViewport3.updateSizes);
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 0);
         var curLevelViewport4: Viewport = pr.Game.ME.curLevel.viewport;
         var hero3: en.Hero = this.hero;
         var hero2: en.Hero = this.hero;
@@ -100,25 +96,19 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0.3);
         };
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 500.0);
+        });
         var hero2: en.Hero = this.hero;
         var levelMap2: LevelMap;
         var flag: Bool;
         if (hero2._level != null) {
-            if (hero2._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = hero2._level.map;
-            }
+            levelMap2 = hero2.getLevelMap();
             if (levelMap2 != null) {
                 var levelMap3: LevelMap;
                 var n3: Int;
                 var n4: Int;
-                flag = (hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var sx: Int = hero2.cx; var sy: Int = hero2.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; });
+                flag = hero2.getLevelMap().hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = hero2.getLevelMap(); var sx: Int = hero2.cx; var sy: Int = hero2.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; });
             } else {
                 flag = false;
             }
@@ -224,9 +214,7 @@ class MeetCollectorEnd extends GameCinematic {
         curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(1.5);
-        curLevelViewport.updateSizes();
+        pr.Game.ME.curLevel.viewport.setZoom(1.5);
         }, 0, null);
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -266,8 +254,7 @@ class MeetCollectorEnd extends GameCinematic {
         curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 1500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1500.0);
         }, 0, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -280,9 +267,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 2500, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
         this.collector.say(Lang.t._("Combien d'aberrations avez-vous fait disparaître cette fois ? Combien de Cellules m’avez-vous amenées ?"), null, null, null);
@@ -368,9 +353,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 700, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -456,8 +439,7 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((cureMachineFocusHole.cx + cureMachineFocusHole.xr) * 24.0, (cureMachineFocusHole2.cy + cureMachineFocusHole2.yr) * 24.0 - cureMachineFocusHole2.hei * 0.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 1000).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 1000);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 4.0);
@@ -488,9 +470,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
         this.collector.lookAt(this.hero);
@@ -531,8 +511,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.5, 3000).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.5, 3000);
         }, 0, null);
         this.cm.__add(function(): Void {
         var cdInst: CdInst;
@@ -590,9 +569,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "endCellsTransfert");
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
         var value2: Float;
@@ -723,11 +700,7 @@ class MeetCollectorEnd extends GameCinematic {
         potionAudio.playEventAt(potionSound, (potionA.cx + potionA.xr) * 24.0, (potionB.cy + potionB.yr) * 24.0 - potionB.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
     }, 0, null);
         this.cm.__add(function() {
-        var play: AnimManager = this.collector.spr.get_anim().play("npcCollectorTake", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.25;
-        }
-        play.onEnd(() -> this.cm.signal("anim"));
+        this.collector.spr.get_anim().play("npcCollectorTake", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -767,14 +740,10 @@ class MeetCollectorEnd extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function() {
-        var loop: AnimManager = this.collector.spr.get_anim().play("npcCollectorIdlePotion", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 0.25;
-        }
+        this.collector.spr.get_anim().play("npcCollectorIdlePotion", null, null).loop(null).setSpeed(0.25);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         this.collector.lookAt(this.hero);
@@ -800,10 +769,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function() {
-        var loop: AnimManager = this.collector.spr.get_anim().play("npcCollectorIdlePotionUp", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 0.25;
-        }
+        this.collector.spr.get_anim().play("npcCollectorIdlePotionUp", null, null).loop(null).setSpeed(0.25);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1000, null);
@@ -829,11 +795,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function() {
-        var play: AnimManager = this.collector.spr.get_anim().play("npcCollectorDrink", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.25;
-        }
-        play.stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
+        this.collector.spr.get_anim().play("npcCollectorDrink", null, null).setSpeed(0.25).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_drink, this.collector.get_headX(), this.collector.get_headY(), null, null, null);
@@ -854,9 +816,7 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var play: AnimManager = this.collector.spr.get_anim().play("npcCollectorFall", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.25;
-        }
+        play.setSpeed(0.25);
         play.play("npcCollectorFallIdle", 99999, true);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.15;
@@ -917,7 +877,7 @@ class MeetCollectorEnd extends GameCinematic {
         var flag: Bool;
         if (this.cd.has("waitForGround")) {
             var hero: en.Hero = this.hero;
-            flag = hero._level != null && (hero._level == null ? null : hero._level.map) != null && ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = hero._level != null && hero.getLevelMap() != null && (hero.getLevelMap().hasColl(hero.cx, hero.cy + 1) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = hero.getLevelMap(); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag = false;
         }

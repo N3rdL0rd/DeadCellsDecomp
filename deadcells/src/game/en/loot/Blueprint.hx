@@ -96,11 +96,7 @@ class Blueprint extends en.Loot {
             var rtOwner:Entity = by;
             var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                if (by._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = by._level.map;
-                }
+                levelMap = by.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -119,19 +115,11 @@ class Blueprint extends en.Loot {
                     var n16: Int = byCenterCy;
                     var n17: Int = cx;
                     var n18: Int = centerCy;
-                    if (by._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = by._level.map;
-                    }
+                    levelMap2 = by.getLevelMap();
                     var flag2: Bool;
                     if (!(byCx >= 0 && byCx < levelMap2.wid && byCenterCy >= 0 && byCenterCy < levelMap2.hei) || levelMap2.hasColl(byCx, byCenterCy) && levelMap2.collisions[byCx + byCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if (by._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = by._level.map;
-                            }
+                            levelMap3 = by.getLevelMap();
                             if (byCx >= 0 && byCx < levelMap3.wid && byCenterCy >= 0 && byCenterCy < levelMap3.hei) {
                                 if (levelMap3.collisions[byCx + byCenterCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(byCx, byCenterCy + 1)) {
@@ -154,11 +142,7 @@ class Blueprint extends en.Loot {
                     }
                     var flag4: Bool;
                     if (!flag2) {
-                        if (by._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = by._level.map;
-                        }
+                        levelMap4 = by.getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -172,19 +156,11 @@ class Blueprint extends en.Loot {
                     }
                     var flag8: Bool;
                     if (flag4) {
-                        if (by._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = by._level.map;
-                        }
+                        levelMap5 = by.getLevelMap();
                         var flag9: Bool;
                         if (!(cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei) || levelMap5.hasColl(cx, centerCy) && levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if (by._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = by._level.map;
-                                }
+                                levelMap6 = by.getLevelMap();
                                 if (cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) {
                                     if (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(cx, centerCy + 1)) {
@@ -207,11 +183,7 @@ class Blueprint extends en.Loot {
                         }
                         var flag10: Bool;
                         if (!flag9) {
-                            if (by._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = by._level.map;
-                            }
+                            levelMap7 = by.getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = cx + centerCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -260,19 +232,11 @@ class Blueprint extends en.Loot {
                         var flag12: Bool = true;
                         if (flag11) {
                             for (i in n15...(n17 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag6: Bool;
                                 if (!(n31 >= 0 && n31 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n31 >= 0 && n31 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n31 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n31 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n31 >= 0 && n31 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n31 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n31, i + 1)) {
@@ -295,11 +259,7 @@ class Blueprint extends en.Loot {
                                 }
                                 var flag13: Bool;
                                 if (!flag6) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n31 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -325,19 +285,11 @@ class Blueprint extends en.Loot {
                             }
                         } else {
                             for (i2 in n15...(n17 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag14: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n31 >= 0 && n31 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n31 >= 0 && n31 < levelMap11.hei ? levelMap11.collisions[i2 + n31 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n31 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n31 >= 0 && n31 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n31 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n31 + 1)) {
@@ -360,11 +312,7 @@ class Blueprint extends en.Loot {
                                 }
                                 var flag15: Bool;
                                 if (!flag14) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n31 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -463,11 +411,7 @@ class Blueprint extends en.Loot {
         }
         var noColl: Bool;
         if (flag) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
             var byCx: Int = by.cx;
             var byCy: Int = by.cy;
             noColl = !(levelMap14.hasColl(byCx, byCy));
@@ -540,11 +484,11 @@ class Blueprint extends en.Loot {
             HUD.ME.onBlueprintPick(this.itemId, super.get_globalSprX(), super.get_globalSprY());
             Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_blueprint, null);
             var ii: tool.InventItem = tool.InventItem.fromItem(this.itemId, null);
-            this._level.game.log.blueprint(this.itemId, this.rarity, ii.hasTag("InstantBlueprint"), this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss");
+            this._level.game.log.blueprint(this.itemId, this.rarity, ii.hasTag("InstantBlueprint"), this._level.game.isScoring() && this.getRoom().rType == "Boss");
         } else {
             h.popError(Lang.t._("Schéma déjà obtenu (::name::)",{ name: Lang.t.get(Data.item.byId.get(this.itemId).name, null) }), null);
         }
-        if (this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss") {
+        if (this._level.game.isScoring() && this.getRoom().rType == "Boss") {
             this._level.game.cd.setS("showEndScoreMode", 3.0, true, null);
         }
         super.destroy();
@@ -560,7 +504,7 @@ class Blueprint extends en.Loot {
         icon2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 3.0;
         var flag: Bool;
         if (this.active) {
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag = false;
         }
@@ -574,11 +518,11 @@ class Blueprint extends en.Loot {
         var value: Float;
         var value2: Float;
         var pt: h2d.col.IPoint;
-        if (((this._level == null ? null : this._level.map)).hasColl(this.cx, this.cy) && !this.cd.has("unstuck")) {
+        if ((this.getLevelMap()).hasColl(this.cx, this.cy) && !this.cd.has("unstuck")) {
             this.cd.setF("unstuck", this.cd.baseFps, false);
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, 15) : Array<h2d.col.IPoint>));
-            dh.remove(function(element1) return !!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y)));
-            dh.score(function(element2) return ((this._level == null ? null : this._level.map)).hasColl(element2.x, (element2.y + 1)) ? 5.0 : 0.0);
+            dh.remove(function(element1) return !!((this.getLevelMap()).hasColl(element1.x, element1.y)));
+            dh.score(function(element2) return (this.getLevelMap()).hasColl(element2.x, (element2.y + 1)) ? 5.0 : 0.0);
             dh.score(function(element3) {
                 var cellX: Float = this.cx + this.xr;
                 var y1: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
@@ -596,12 +540,12 @@ class Blueprint extends en.Loot {
                 }
             }
         }
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
         if (flag && !this.cd.hasSetS("deinterlace", 0.35, false)) {
             for (e in this._level.getEntities(en.Interactive)) {
                 var flag2: Bool;
                 if (this.cx == e.cx && this.cy == e.cy) {
-                    var flag3: Bool = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var sx: Int = e.cx; var sy: Int = e.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
+                    var flag3: Bool = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var sx: Int = e.cx; var sy: Int = e.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
                     flag2 = !flag3;
                 } else {
                     flag2 = true;
@@ -616,7 +560,7 @@ class Blueprint extends en.Loot {
                 }
             }
         }
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var spotK: Int = 12;
         var cellIdx: Int = this.cx + (this.cy - 8) * levelMap.wid;
         var flag4: Bool;
@@ -628,7 +572,7 @@ class Blueprint extends en.Loot {
         }
         if (flag4) {
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));
-            dh.remove(function(element1) return !!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y)));
+            dh.remove(function(element1) return !!((this.getLevelMap()).hasColl(element1.x, element1.y)));
             dh.score(function(element2) {
                 var cellX: Float = this.cx + this.xr;
                 var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
@@ -636,7 +580,7 @@ class Blueprint extends en.Loot {
                 var value8: Float = element2.y + 0.5;
                 return -Math.sqrt((cellX - value7) * (cellX - value7) + (centerY - value8) * (centerY - value8));
             });
-            dh.score(function(element3) return ((this._level == null ? null : this._level.map)).hasColl(element3.x, (element3.y + 1)) ? 10.0 : 0.0);
+            dh.score(function(element3) return (this.getLevelMap()).hasColl(element3.x, (element3.y + 1)) ? 10.0 : 0.0);
             dh.score(function(element4) {
                 element4;
                 return Math.random() * 2.0;
@@ -644,11 +588,7 @@ class Blueprint extends en.Loot {
             pt = dh.getBest();
             if (pt != null) {
                 var rtMotionSelf = this;
-                var dir: Int = (rtMotionSelf.dir * -1 >= 0 ? 1 : -1);
-                if (rtMotionSelf.onDirChange != null && rtMotionSelf.dir != dir) {
-                    rtMotionSelf.onDirChange(dir);
-                }
-                @:bypassAccessor rtMotionSelf.dir = dir;
+                rtMotionSelf.dir = rtMotionSelf.dir * -1;
                 super.setPosCase(pt.x, pt.y, null, null);
             } else {
                 super.destroy();

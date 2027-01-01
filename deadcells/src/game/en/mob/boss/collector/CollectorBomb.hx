@@ -25,7 +25,7 @@ class CollectorBomb extends en.Grenade {
         this.triggerOnGround = true;
         this.triggerOnTouchOpponent = false;
         super.setPosCase(x, y, null, null);
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         this.distGround = (levelMap.getGroundY(this.cx, this.cy) + 1) * 24 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
         super.disableFakePhysics();
     }
@@ -99,7 +99,7 @@ class CollectorBomb extends en.Grenade {
                 var pickFlag: Bool = false;
                     var pickLimit: Null<Int> = null;
                     var this2: Entity = this;
-                    if ((Std.is(o, en.inter.Door) || Std.is(o, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(o.cx, o.cy)) {
+                    if ((Std.is(o, en.inter.Door) || Std.is(o, en.active.EtheralDoorSocle)) && (this.getLevelMap()).hasColl(o.cx, o.cy)) {
                         sightCheckCase = (!(this.sightCheckCase((o.cx - 1), o.cy, (null : Null<Int>))) ? this.sightCheckCase((o.cx + 1), o.cy, (null : Null<Int>)) : true);
                     } else {
                         var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -111,12 +111,12 @@ class CollectorBomb extends en.Grenade {
                             var n3: Int = centerCy;
                             var swapA2: Int = oCx;
                             var n11: Int = oCenterCy;
-                            var levelMap5: LevelMap = (this2._level == null ? null : this2._level.map);
-                            var flag14: Bool = cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei && (!(levelMap5.hasColl(cx, centerCy)) || levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 != 0) || pickFlag && ({ var levelMap6: LevelMap = (this2._level == null ? null : this2._level.map); cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei && (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx + probeY * levelMap6.wid] & 512 != 0; }))); });
+                            var levelMap5: LevelMap = this2.getLevelMap();
+                            var flag14: Bool = cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei && (!(levelMap5.hasColl(cx, centerCy)) || levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 != 0) || pickFlag && ({ var levelMap6: LevelMap = this2.getLevelMap(); cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei && (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx + probeY * levelMap6.wid] & 512 != 0; }))); });
                             var flag6: Bool;
                             var flag6: Bool;
                             if (!flag14) {
-                                var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var levelMap7: LevelMap = this2.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid6: Int;
                                 var cellIdx: Int = cx + centerCy * levelMap7.wid;
@@ -133,11 +133,11 @@ class CollectorBomb extends en.Grenade {
                             }
                             var flag15: Bool;
                             if (flag6) {
-                                var levelMap8: LevelMap = (this2._level == null ? null : this2._level.map);
-                                var flag16: Bool = oCx >= 0 && oCx < levelMap8.wid && oCenterCy >= 0 && oCenterCy < levelMap8.hei && (!(levelMap8.hasColl(oCx, oCenterCy)) || levelMap8.collisions[oCx + oCenterCy * levelMap8.wid] & 4 != 0) || pickFlag && ({ var levelMap2: LevelMap = (this2._level == null ? null : this2._level.map); oCx >= 0 && oCx < levelMap2.wid && oCenterCy >= 0 && oCenterCy < levelMap2.hei && (levelMap2.collisions[oCx + oCenterCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(oCx, oCenterCy + 1)) || ({ var probeY: Int = oCenterCy - 1; oCx >= 0 && oCx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[oCx + probeY * levelMap2.wid] & 512 != 0; }))); });
+                                var levelMap8: LevelMap = this2.getLevelMap();
+                                var flag16: Bool = oCx >= 0 && oCx < levelMap8.wid && oCenterCy >= 0 && oCenterCy < levelMap8.hei && (!(levelMap8.hasColl(oCx, oCenterCy)) || levelMap8.collisions[oCx + oCenterCy * levelMap8.wid] & 4 != 0) || pickFlag && ({ var levelMap2: LevelMap = this2.getLevelMap(); oCx >= 0 && oCx < levelMap2.wid && oCenterCy >= 0 && oCenterCy < levelMap2.hei && (levelMap2.collisions[oCx + oCenterCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(oCx, oCenterCy + 1)) || ({ var probeY: Int = oCenterCy - 1; oCx >= 0 && oCx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[oCx + probeY * levelMap2.wid] & 512 != 0; }))); });
                                 var flag17: Bool;
                                 if (!flag16) {
-                                    var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap9: LevelMap = this2.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid9: Int;
                                     var cellIdx: Int = oCx + oCenterCy * levelMap9.wid;
@@ -187,11 +187,11 @@ class CollectorBomb extends en.Grenade {
                                 var sightCheckCase2: Bool = true;
                                 if (flag18) {
                                     for (i in n10...(swapA2 + 1)) {
-                                        var levelMap10: LevelMap = (this2._level == null ? null : this2._level.map);
-                                        var flag20: Bool = n22 >= 0 && n22 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (!(levelMap10.hasColl(n22, i)) || levelMap10.collisions[n22 + i * levelMap10.wid] & 4 != 0) || pickFlag && ({ var levelMap11: LevelMap = (this2._level == null ? null : this2._level.map); n22 >= 0 && n22 < levelMap11.wid && i >= 0 && i < levelMap11.hei && (levelMap11.collisions[n22 + i * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(n22, i + 1)) || ({ var probeY: Int = i - 1; n22 >= 0 && n22 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[n22 + probeY * levelMap11.wid] & 512 != 0; }))); });
+                                        var levelMap10: LevelMap = this2.getLevelMap();
+                                        var flag20: Bool = n22 >= 0 && n22 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (!(levelMap10.hasColl(n22, i)) || levelMap10.collisions[n22 + i * levelMap10.wid] & 4 != 0) || pickFlag && ({ var levelMap11: LevelMap = this2.getLevelMap(); n22 >= 0 && n22 < levelMap11.wid && i >= 0 && i < levelMap11.hei && (levelMap11.collisions[n22 + i * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(n22, i + 1)) || ({ var probeY: Int = i - 1; n22 >= 0 && n22 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[n22 + probeY * levelMap11.wid] & 512 != 0; }))); });
                                         var flag21: Bool;
                                         if (!flag20) {
-                                            var levelMap12: LevelMap = (this2._level == null ? null : this2._level.map);
+                                            var levelMap12: LevelMap = this2.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid11: Int;
                                             var cellIdx: Int = n22 + i * levelMap12.wid;
@@ -219,11 +219,11 @@ class CollectorBomb extends en.Grenade {
                                     }
                                 } else {
                                     for (i2 in n10...(swapA2 + 1)) {
-                                        var levelMap13: LevelMap = (this2._level == null ? null : this2._level.map);
-                                        var flag22: Bool = i2 >= 0 && i2 < levelMap13.wid && n22 >= 0 && n22 < levelMap13.hei && (!(levelMap13.hasColl(i2, n22)) || levelMap13.collisions[i2 + n22 * levelMap13.wid] & 4 != 0) || pickFlag && ({ var levelMap14: LevelMap = (this2._level == null ? null : this2._level.map); i2 >= 0 && i2 < levelMap14.wid && n22 >= 0 && n22 < levelMap14.hei && (levelMap14.collisions[i2 + n22 * levelMap14.wid] & 8 != 0 && (!(levelMap14.hasColl(i2, n22 + 1)) || ({ var probeY: Int = n22 - 1; i2 >= 0 && i2 < levelMap14.wid && probeY >= 0 && probeY < levelMap14.hei && levelMap14.collisions[i2 + probeY * levelMap14.wid] & 512 != 0; }))); });
+                                        var levelMap13: LevelMap = this2.getLevelMap();
+                                        var flag22: Bool = i2 >= 0 && i2 < levelMap13.wid && n22 >= 0 && n22 < levelMap13.hei && (!(levelMap13.hasColl(i2, n22)) || levelMap13.collisions[i2 + n22 * levelMap13.wid] & 4 != 0) || pickFlag && ({ var levelMap14: LevelMap = this2.getLevelMap(); i2 >= 0 && i2 < levelMap14.wid && n22 >= 0 && n22 < levelMap14.hei && (levelMap14.collisions[i2 + n22 * levelMap14.wid] & 8 != 0 && (!(levelMap14.hasColl(i2, n22 + 1)) || ({ var probeY: Int = n22 - 1; i2 >= 0 && i2 < levelMap14.wid && probeY >= 0 && probeY < levelMap14.hei && levelMap14.collisions[i2 + probeY * levelMap14.wid] & 512 != 0; }))); });
                                         var flag23: Bool;
                                         if (!flag22) {
-                                            var levelMap15: LevelMap = (this2._level == null ? null : this2._level.map);
+                                            var levelMap15: LevelMap = this2.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid14: Int;
                                             var cellIdx: Int = i2 + n22 * levelMap15.wid;
@@ -470,7 +470,7 @@ class CollectorBomb extends en.Grenade {
         this.glow.alpha = 0.7 + Math.random() * 0.30000000000000004;
         if (!this.cd.hasSetS("fxTick", 0.2, false)) {
             if (this.target == null) {
-                this._level.fx.showGrenadeTarget(this, (this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24 + 24, this.explosionRadius);
+                this._level.fx.showGrenadeTarget(this, (this.cx + this.xr) * 24.0, this.getLevelMap().getGroundY(this.cx, this.cy) * 24 + 24, this.explosionRadius);
             } else {
                 this._level.fx.showGrenadeTarget(this, this.target.x, this.target.y, this.explosionRadius);
             }

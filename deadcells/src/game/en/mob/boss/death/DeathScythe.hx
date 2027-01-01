@@ -85,7 +85,7 @@ class DeathScythe extends Entity {
             var e2: Entity = e.next();
             if (e2._targetable && this.canHit(e2) && !this.cd.hasSetF("hit" + e2.__uid, this.cd.baseFps, false)) {
                 var power: Dynamic = this.power;
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, levelMap.mobDmgTier);
                 atk.addTag(7);
                 tool.atk.AttackUtils.hit(atk, e2);

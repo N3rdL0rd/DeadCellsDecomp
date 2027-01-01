@@ -625,23 +625,19 @@ class GardenerStage extends Cliff {
             var flag: Bool;
             if (dist <= 16.0 && Math.abs(hero.dx) > 0.0) {
                 if (hero._level != null) {
-                    var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                    var levelMap: LevelMap = hero.getLevelMap();
                     if (levelMap != null) {
-                        var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                        var levelMap2: LevelMap = hero.getLevelMap();
                         var heroCx: Int = hero.cx;
                         var belowHeroCy: Int = hero.cy + 1;
                         var levelMap3: LevelMap;
                         var cx2: Int;
                         var cy2: Int;
-                        if ((levelMap2.hasColl(heroCx, belowHeroCy)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                        if ((levelMap2.hasColl(heroCx, belowHeroCy)) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                                if (hero._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = hero._level.map;
-                                }
+                                levelMap3 = hero.getLevelMap();
                                 cx2 = hero.cx;
                                 cy2 = hero.cy;
                                 flag = cx2 >= 0
@@ -682,7 +678,7 @@ class GardenerStage extends Cliff {
         if (hero._level == null) {
             roomAt = null;
         } else {
-            var levelMap4: LevelMap = (hero._level == null ? null : hero._level.map);
+            var levelMap4: LevelMap = hero.getLevelMap();
             roomAt = levelMap4.getRoomAt(hero.cx, hero.cy);
         }
         if (roomAt == null) {
@@ -692,7 +688,7 @@ class GardenerStage extends Cliff {
         if (hero._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap5: LevelMap = (hero._level == null ? null : hero._level.map);
+            var levelMap5: LevelMap = hero.getLevelMap();
             roomAt2 = levelMap5.getRoomAt(hero.cx, hero.cy);
         }
         var isInside: Bool = roomAt2.hasMarker("BossSpot", null);
@@ -700,7 +696,7 @@ class GardenerStage extends Cliff {
         if (hero._level == null) {
             roomAt3 = null;
         } else {
-            var levelMap6: LevelMap = (hero._level == null ? null : hero._level.map);
+            var levelMap6: LevelMap = hero.getLevelMap();
             roomAt3 = levelMap6.getRoomAt(hero.cx, hero.cy);
         }
         if (roomAt3.hasMarker("HiddenTrigger", null)) {

@@ -92,11 +92,7 @@ class GroundSaw extends en.Active {
             var diff: Float = this.left - this.cx;
             var noColl: Bool;
             if ((diff < 0.0 ? -diff : diff) < (d : Float)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var prevLeft: Int = this.left - 1;
                 var cy2: Int = this.cy;
                 noColl = !(levelMap.hasColl(prevLeft, cy2));
@@ -105,11 +101,7 @@ class GroundSaw extends en.Active {
             }
             var hasColl: Bool;
             if (noColl) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 var prevLeft: Int = this.left - 1;
                 var belowCy: Int = this.cy + 1;
                 hasColl = levelMap2.hasColl(prevLeft, belowCy);
@@ -126,11 +118,7 @@ class GroundSaw extends en.Active {
             var diff: Float = this.right - this.cx;
             var noColl2: Bool;
             if ((diff < 0.0 ? -diff : diff) < (d : Float)) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 var nextRight: Int = this.right + 1;
                 var cy3: Int = this.cy;
                 noColl2 = !(levelMap3.hasColl(nextRight, cy3));
@@ -139,11 +127,7 @@ class GroundSaw extends en.Active {
             }
             var hasColl2: Bool;
             if (noColl2) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 var nextRight: Int = this.right + 1;
                 var belowCy: Int = this.cy + 1;
                 hasColl2 = levelMap4.hasColl(nextRight, belowCy);

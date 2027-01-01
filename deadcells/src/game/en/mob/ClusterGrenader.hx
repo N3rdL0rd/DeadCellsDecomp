@@ -42,34 +42,18 @@ class ClusterGrenader extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -77,11 +61,7 @@ class ClusterGrenader extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -104,34 +84,18 @@ class ClusterGrenader extends en.Mob {
         var levelMap5: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 if (levelMap4.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = this._level.map;
-                            }
+                            levelMap5 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap5.wid && this.cy >= 0 && this.cy < levelMap5.hei && levelMap5.collisions[this.cx + this.cy * levelMap5.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -139,11 +103,7 @@ class ClusterGrenader extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = this._level.map;
-                        }
+                        levelMap5 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap5.wid && this.cy >= 0 && this.cy < levelMap5.hei && levelMap5.collisions[this.cx + this.cy * levelMap5.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -169,34 +129,18 @@ class ClusterGrenader extends en.Mob {
         var levelMap5: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 if (levelMap4.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = this._level.map;
-                            }
+                            levelMap5 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap5.wid && this.cy >= 0 && this.cy < levelMap5.hei && levelMap5.collisions[this.cx + this.cy * levelMap5.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -204,11 +148,7 @@ class ClusterGrenader extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = this._level.map;
-                        }
+                        levelMap5 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap5.wid && this.cy >= 0 && this.cy < levelMap5.hei && levelMap5.collisions[this.cx + this.cy * levelMap5.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -261,26 +201,14 @@ class ClusterGrenader extends en.Mob {
         var arg0Cy: Int;
         var collision: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 rtCellY2 = this.cy + 1;
-                if (!levelMap2.hasColl(arg0Cx, rtCellY2) || !(this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr)) || this.dy != 0.0) {
+                if (!levelMap2.hasColl(arg0Cx, rtCellY2) || !(this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr)) || this.dy != 0.0) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    levelMap4 = this.getLevelMap();
                 arg0Cx2 = this.cx;
                 arg0Cy = this.cy;
                 if (arg0Cx2 >= 0 && arg0Cx2 < levelMap4.wid && arg0Cy >= 0 && arg0Cy < levelMap4.hei) {
@@ -419,26 +347,14 @@ class ClusterGrenader extends en.Mob {
         var cdInst: tool.Cooldown.ToolCdInst;
         var flag: Bool;
         if (g._level != null) {
-            if (g._level == null) {
-                levelMap5 = null;
-            } else {
-                levelMap5 = g._level.map;
-            }
+            levelMap5 = g.getLevelMap();
             if (levelMap5 != null) {
-                if (g._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = g._level.map;
-                }
+                levelMap6 = g.getLevelMap();
                 cx2 = g.cx;
                 belowGCy = g.cy + 1;
-                if (!levelMap6.hasColl(cx2, belowGCy) || !(g.yr >= (g._level == null ? null : g._level.map).getGroundYr(g.cx, g.cy, g.xr, g.yr)) || g.dy != 0.0) {
+                if (!levelMap6.hasColl(cx2, belowGCy) || !(g.yr >= g.getLevelMap().getGroundYr(g.cx, g.cy, g.xr, g.yr)) || g.dy != 0.0) {
                     if (!g.ignoreSlopes && Math.abs(g.dy) < 0.1) {
-                        if (g._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = g._level.map;
-                        }
+                        levelMap = g.getLevelMap();
                         cx = g.cx;
                         cy = g.cy;
                         flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -561,13 +477,13 @@ class ClusterGrenader extends en.Mob {
                 throw "Not a OldMobSkill: " + "mainGrenade";
             }
             if (Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) == null) return false;
-            if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) == null) return false;
-            if ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == null) return false;
+            if (this.getRoom() == null) return false;
+            if (e.getRoom() == null) return false;
             var id1: Int;
             if (this._level == null) {
                 id1 = -1;
             } else {
-                var m1: LevelMap = this._level == null ? null : this._level.map;
+                var m1: LevelMap = this.getLevelMap();
                 var cx1: Int = this.cx;
                 var cy1: Int = this.cy;
                 id1 = (cx1 >= 0 && cx1 < m1.wid && cy1 >= 0 && cy1 < m1.hei) ? m1.cellToRoom[cx1 + cy1 * m1.wid] : -1;
@@ -576,13 +492,13 @@ class ClusterGrenader extends en.Mob {
             if (e._level == null) {
                 id2 = -1;
             } else {
-                var m2: LevelMap = e._level == null ? null : e._level.map;
+                var m2: LevelMap = e.getLevelMap();
                 var cx2: Int = e.cx;
                 var cy2: Int = e.cy;
                 id2 = (cx2 >= 0 && cx2 < m2.wid && cy2 >= 0 && cy2 < m2.hei) ? m2.cellToRoom[cx2 + cy2 * m2.wid] : -1;
             }
             if (id1 == id2) return true;
-            return (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected(e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy));
+            return this.getRoom().isConnected(e.getRoom());
         }
         return true;
     }

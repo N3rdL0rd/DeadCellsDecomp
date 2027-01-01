@@ -1037,7 +1037,7 @@ class HandBase extends en.Mob {
                 for (d in 0...this.giant.combatZoneCWid) {
                     var cxL = this.cx + d * -1;
                     var cxR = this.cx + d;
-                    if (keepLeft && (this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1)) {
+                    if (keepLeft && this.getLevelMap().hasColl(cxL, this.giant.combatZoneCYMax - 1 + 1) && !this.getLevelMap().hasColl(cxL, this.giant.combatZoneCYMax - 1)) {
                         var f2 = this.shockWaveHit;
                         var x = (cxL + 0.5) * 24.0;
                         var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
@@ -1047,7 +1047,7 @@ class HandBase extends en.Mob {
                     } else {
                         keepLeft = false;
                     }
-                    if (keepRight && (this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1)) {
+                    if (keepRight && this.getLevelMap().hasColl(cxR, this.giant.combatZoneCYMax - 1 + 1) && !this.getLevelMap().hasColl(cxR, this.giant.combatZoneCYMax - 1)) {
                         var f = this.shockWaveHit;
                         var x = (cxR + 0.5) * 24.0;
                         var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;

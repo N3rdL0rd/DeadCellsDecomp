@@ -93,12 +93,8 @@ class DoubleHero extends GameCinematic {
         this.cm.create({
             this.tw.createMs(this.blackMask.alpha, 1>0.0, 2000);
             pr.Game.ME.curLevel.viewport.stopTracking();
+            pr.Game.ME.curLevel.viewport.setZoom(1.3);
         });
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(1.3);
-        curLevelViewport.updateSizes();
-        }, 0, null);
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var ty: Float = (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0;
@@ -111,14 +107,7 @@ class DoubleHero extends GameCinematic {
         curLevelViewport.oldRealY = curLevelViewport.realY;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.25;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setS("slow", 99999.0, true, null);
+        pr.Game.ME.curLevel.viewport.slowDown(99999.0, 0.25);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0 - 48.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0, null);
@@ -152,19 +141,10 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.5;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setS("slow", 2.0, true, null);
+        pr.Game.ME.curLevel.viewport.slowDown(2.0, 0.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 72.0, pr.Game.ME.curLevel.viewport.y, null);
@@ -351,22 +331,14 @@ class DoubleHero extends GameCinematic {
         }, 2000, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
-        var dir: Int = (-this.hero.dir >= 0 ? 1 : -1);
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != dir) {
-            arg0Hero.onDirChange(dir);
-        }
-        @:bypassAccessor arg0Hero.dir = dir;
+        arg0Hero.dir = -this.hero.dir;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idleWineRetreat", null, null).play("wineRetreat", 99999, true);
     }, 0, null);
         this.cm.__add(function() {
         var arg0King: en.KingSkin = this.king;
-        var dir: Int = (-this.king.dir >= 0 ? 1 : -1);
-        if (arg0King.onDirChange != null && arg0King.dir != dir) {
-            arg0King.onDirChange(dir);
-        }
-        @:bypassAccessor arg0King.dir = dir;
+        arg0King.dir = -this.king.dir;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.king.spr.get_anim().play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true);
@@ -379,10 +351,7 @@ class DoubleHero extends GameCinematic {
         (this).walkUntil((this).hero, (arg0Hero2.cx + arg0Hero2.xr) * 24.0 - 144.0, null, 0.1, true, function() {
         (this).hero.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
         var arg0Hero: en.Hero = (this).hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
-        }
-        @:bypassAccessor arg0Hero.dir = 1;
+        arg0Hero.dir = 1;
     });
         }, 300, null);
     }, 0, null);
@@ -392,10 +361,7 @@ class DoubleHero extends GameCinematic {
         (this).walkUntil((this).king, (arg0King2.cx + arg0King2.xr) * 24.0 + 144.0, null, 0.1, true, function() {
         (this).king.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
         var arg0King: en.KingSkin = (this).king;
-        if (arg0King.onDirChange != null && arg0King.dir != -1) {
-            arg0King.onDirChange(-1);
-        }
-        @:bypassAccessor arg0King.dir = -1;
+        arg0King.dir = -1;
     });
         }, 300, null);
     }, 0, null);
@@ -418,9 +384,7 @@ class DoubleHero extends GameCinematic {
         previousVY = pr.Game.ME.curLevel.viewport.y;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(2.0);
-        curLevelViewport.updateSizes();
+        pr.Game.ME.curLevel.viewport.setZoom(2.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.king, true);
@@ -433,9 +397,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(1.0);
-        curLevelViewport.updateSizes();
+        pr.Game.ME.curLevel.viewport.setZoom(1.0);
         }, 0, null);
         this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

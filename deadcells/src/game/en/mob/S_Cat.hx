@@ -93,34 +93,18 @@ class S_Cat extends en.pet.PetMob {
                 var arg0Parent: Entity = this.parent;
                 var flag: Bool;
                 if (arg0Parent._level != null) {
-                    if (arg0Parent._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = arg0Parent._level.map;
-                    }
+                    levelMap = arg0Parent.getLevelMap();
                     if (levelMap != null) {
-                        if (arg0Parent._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = arg0Parent._level.map;
-                        }
+                        levelMap2 = arg0Parent.getLevelMap();
                         if (levelMap2.hasColl(arg0Parent.cx, arg0Parent.cy + 1)) {
                             yr2 = arg0Parent.yr;
-                            if (arg0Parent._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = arg0Parent._level.map;
-                            }
+                            levelMap3 = arg0Parent.getLevelMap();
                             groundYr = levelMap3.getGroundYr(arg0Parent.cx, arg0Parent.cy, arg0Parent.xr, arg0Parent.yr);
                             if (yr2 >= groundYr && arg0Parent.dy == 0.0) {
                                 flag = true;
                             } else {
                                 if (!arg0Parent.ignoreSlopes && Math.abs(arg0Parent.dy) < 0.1) {
-                                    if (arg0Parent._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = arg0Parent._level.map;
-                                    }
+                                    levelMap4 = arg0Parent.getLevelMap();
                                     flag = arg0Parent.cx >= 0 && arg0Parent.cx < levelMap4.wid && arg0Parent.cy >= 0 && arg0Parent.cy < levelMap4.hei && levelMap4.collisions[arg0Parent.cx + arg0Parent.cy * levelMap4.wid] & 512 != 0;
                                 } else {
                                     flag = false;
@@ -128,11 +112,7 @@ class S_Cat extends en.pet.PetMob {
                             }
                         } else {
                             if (!arg0Parent.ignoreSlopes && Math.abs(arg0Parent.dy) < 0.1) {
-                                if (arg0Parent._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = arg0Parent._level.map;
-                                }
+                                levelMap4 = arg0Parent.getLevelMap();
                                 flag = arg0Parent.cx >= 0 && arg0Parent.cx < levelMap4.wid && arg0Parent.cy >= 0 && arg0Parent.cy < levelMap4.hei && levelMap4.collisions[arg0Parent.cx + arg0Parent.cy * levelMap4.wid] & 512 != 0;
                             } else {
                                 flag = false;
@@ -400,10 +380,7 @@ class S_Cat extends en.pet.PetMob {
     public override function initSkills(): Void {
         super.initSkills();
         this.teleJump.chargeAnimSequence = function() {
-        var play: AnimManager = this.spr.get_anim().play(this.teleJumpInf.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(this.teleJumpInf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(this.teleJumpInf.chargeAnim, null, null).setSpeed(cast(this.teleJumpInf.chargeAnimSpd, Float));
     };
         this.teleJump.onJumpEndCallback = function() {
         var arg0Spr: HSprite = this.spr;
@@ -423,19 +400,13 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkillAreaDetect = new tool.Area(randomClawSkillInf.radius * this.statusMultiplier * 0.6 * 24.0, null);
         this.randomClawSkillAreaDetect.setRelativePos(this, cast(randomClawSkillInf.props.x, Float) * 24.0, cast(randomClawSkillInf.props.y, Float) * 24.0);
         this.randomClawSkill.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(randomClawSkillInf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(randomClawSkillInf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(randomClawSkillInf.chargeAnim, null, null).loop(null).setSpeed(cast(randomClawSkillInf.chargeAnimSpd, Float));
         this.randomClawSkill.playChargeSfx(null, null);
         this.lockAiS(randomClawSkillInf.charge);
         return;
     };
         this.randomClawSkill.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(randomClawSkillInf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(randomClawSkillInf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(randomClawSkillInf.execAnim, null, null).setSpeed(cast(randomClawSkillInf.execAnimSpd, Float));
         this._level.fx.playWeaponFx(this, randomClawSkillInf.fxId, 1.0, null, null, null);
         this.randomClawSkill.playReleaseSfx(null, null);
         return;
@@ -582,10 +553,7 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkillBArea = new tool.Area(randomClawSkillBInf.radius * this.statusMultiplier * 24.0, null);
         this.randomClawSkillBArea.setRelativePos(this, cast(randomClawSkillBInf.props.x, Float) * 24.0, cast(randomClawSkillBInf.props.y, Float) * 24.0);
         this.randomClawSkillB.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(randomClawSkillBInf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(randomClawSkillBInf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(randomClawSkillBInf.execAnim, null, null).setSpeed(cast(randomClawSkillBInf.execAnimSpd, Float));
         this.randomClawSkillB.playChargeSfx(null, null);
         this.lockAiS(randomClawSkillBInf.charge);
         return;
@@ -689,20 +657,14 @@ class S_Cat extends en.pet.PetMob {
         var parent2: Entity = this.parent;
         catTargetPosY[0] = (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5;
         (cast this.parent : en.Hero).onInvisibilityBreakingAction();
-        var playCustomSequence: AnimManager = (cast this.parent : en.Hero).spr.get_anim().playCustomSequence("AtkBatVolley", 4, 20, null);
-        if (!playCustomSequence.destroyed && playCustomSequence.stack.length > 0) {
-            playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = cast(this.furySkillInf.props.speed, Float);
-        }
+        (cast this.parent : en.Hero).spr.get_anim().playCustomSequence("AtkBatVolley", 4, 20, null).setSpeed(cast(this.furySkillInf.props.speed, Float));
         return;
     };
         this.furySkill.dynOnCharging = function(value: Float): Void {
             this.setPosPixel((catInitPosX[0] + (catTargetPosX[0] - catInitPosX[0]) * value : Float), (catInitPosY[0] + (catTargetPosY[0] - catInitPosY[0]) * value - furyChargeParabola(value) * 24.0 : Float));
         };
         this.furySkill.dynOnAttackAnim = function() {
-        var play: AnimManager = this.spr.get_anim().play(this.furySkillInf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(this.furySkillInf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(this.furySkillInf.execAnim, null, null).setSpeed(cast(this.furySkillInf.execAnimSpd, Float));
         this._level.fx.catSpecialFury(this.parent, this.furySkillInf.fxId);
         this.furySkill.playReleaseSfx(null, null);
     };
@@ -757,11 +719,7 @@ class S_Cat extends en.pet.PetMob {
     public function trackParent(): Void {
         this.dx = this.dy = 0.0;
         super.setPosPixel(this.parent.get_headX() - this.dir * 24 * 0.3, this.parent.get_headY() + 9.600000000000001);
-        var dir: Int = (this.parent.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.parent.dir;
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -1710,18 +1668,14 @@ class S_Cat extends en.pet.PetMob {
         var parent3: Entity = this.parent;
         var dx: Float = parent3.cx + parent3.xr - (this.cx + this.xr);
         if (this.maxDistFromParent < (dx < 0.0 ? -dx : dx) && this.dir != dirToParent) {
-            var dir: Int = (dirToParent >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = dirToParent;
         }
         var parent4: Entity = this.parent;
         var flag: Bool;
         if (parent4._level != null) {
-            var levelMap: LevelMap = (parent4._level == null ? null : parent4._level.map);
+            var levelMap: LevelMap = parent4.getLevelMap();
             if (levelMap != null && !parent4.ignoreSlopes) {
-                var levelMap2: LevelMap = (parent4._level == null ? null : parent4._level.map);
+                var levelMap2: LevelMap = parent4.getLevelMap();
                 var cx2: Int = parent4.cx;
                 var cy2: Int = parent4.cy;
                 flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
@@ -1735,7 +1689,7 @@ class S_Cat extends en.pet.PetMob {
         if (flag) {
             var flag3: Bool;
             if (parent4.yr == 1.0) {
-                var levelMap3: LevelMap = (parent4._level == null ? null : parent4._level.map);
+                var levelMap3: LevelMap = parent4.getLevelMap();
                 var cx: Int;
                 cx = parent4.cx + parent4.dir;
                 var cy3: Int = parent4.cy;
@@ -1750,7 +1704,7 @@ class S_Cat extends en.pet.PetMob {
             }
             var flag5: Bool;
             if (!flag3) {
-                var levelMap4: LevelMap = (parent4._level == null ? null : parent4._level.map);
+                var levelMap4: LevelMap = parent4.getLevelMap();
                 var n2: Int = parent4.cx + parent4.dir;
                 var cy4: Int = parent4.cy;
                 flag5 = n2 >= 0 && n2 < levelMap4.wid && cy4 >= 0 && cy4 < levelMap4.hei && levelMap4.collisions[n2 + cy4 * levelMap4.wid] & 32 != 0;
@@ -1758,7 +1712,7 @@ class S_Cat extends en.pet.PetMob {
                 flag5 = true;
             }
             if (!flag5) {
-                var levelMap5: LevelMap = (parent4._level == null ? null : parent4._level.map);
+                var levelMap5: LevelMap = parent4.getLevelMap();
                 flag2 = levelMap5.collisions[parent4.cx + (parent4.cy + 1) * levelMap5.wid] & 128 != 0;
             } else {
                 flag2 = true;
@@ -1784,11 +1738,7 @@ class S_Cat extends en.pet.PetMob {
                 var left: Int;
                 left = super.get_pf().left;
                 if (left + this.pfEndMinDist >= cx3 || super.isNearSpikes()) {
-                    var dir2: Int = (-this.dir >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir2) {
-                        this.onDirChange(dir2);
-                    }
-                    @:bypassAccessor this.dir = dir2;
+                    this.dir = -this.dir;
                 }
             }
             var flag7: Bool;
@@ -1800,11 +1750,7 @@ class S_Cat extends en.pet.PetMob {
                 flag7 = false;
             }
             if (flag7) {
-                var dir3: Int = (-this.dir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir3) {
-                    this.onDirChange(dir3);
-                }
-                @:bypassAccessor this.dir = dir3;
+                this.dir = -this.dir;
             }
         }
         var move: tool.AutoMove = this.move;
@@ -2037,18 +1983,7 @@ class S_Cat extends en.pet.PetMob {
 
     public override function noPetReaction(): Void {
         var parent: en.Hero = (cast this.parent : en.Hero);
-        var text: String = Lang.t._("DLCP_CAT_NOPET");
-        if (parent.life > 0 && !parent.destroyed) {
-            parent.say(text, null, null, null);
-            if (parent.lastSay != null) {
-                var cd2: tool.Cooldown = parent.cd;
-                var cd3: tool.Cooldown = parent.cd;
-                var frames: Float = parent.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
-                parent.lastSay.hideBg();
-                parent.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        parent.sayAside(Lang.t._("DLCP_CAT_NOPET"));
     }
 
     public override function petReaction(): Void {

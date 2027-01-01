@@ -218,7 +218,7 @@ class BoilerRoom extends en.Mob {
     }
 
     public override function canCrawlThrought(x: Int, y: Int): Bool {
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var collision: Int;
         if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei) {
             collision = levelMap.collisions[x + y * levelMap.wid];
@@ -340,10 +340,7 @@ class BoilerRoom extends en.Mob {
         atk.useSoundsFromMob(inf);
         atk.dynOnChargeStart = function(): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-                if (!loop.destroyed && loop.stack.length > 0) {
-                    loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             }
             atk.playChargeSfx(null, null);
             announced= false;
@@ -574,7 +571,7 @@ class BoilerRoom extends en.Mob {
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
             if (propsStayDuration < r && !this.hasCCTarget) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null);
                 var extraY = (ceilY+1)*24; var targetSprPosY: Float = this.get_targetSprPosY();
                 var this2: en.mob.BoilerRoom = this;
@@ -603,10 +600,7 @@ class BoilerRoom extends en.Mob {
         };
         atk.dynOnExecute = function(this_: Float): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             }
             this.lockAiS(inf.lockAiAfter);
             var o: tool.Team.TeamIterator;
@@ -858,10 +852,7 @@ class BoilerRoom extends en.Mob {
         atk2.useSoundsFromMob(inf);
         atk2.dynOnChargeStart = function(): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-                if (!loop.destroyed && loop.stack.length > 0) {
-                    loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             }
             atk2.playChargeSfx(null, null);
             announced4= false;
@@ -1092,7 +1083,7 @@ class BoilerRoom extends en.Mob {
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
             if (propsStayDuration < r && !this.hasCCTarget) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
                 var targetSprPosY: Float = this.get_targetSprPosY();
                 var this3: en.mob.BoilerRoom = this;
@@ -1122,10 +1113,7 @@ class BoilerRoom extends en.Mob {
         };
         atk2.dynOnExecute = function(r: Float): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             }
             this.lockAiS(inf.lockAiAfter);
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
@@ -1161,10 +1149,7 @@ class BoilerRoom extends en.Mob {
         };
         atk3.dynOnChargeStart = function(): Void {
             if (inf2.chargeAnim != null && inf2.chargeAnimSpd != null) {
-                var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-                if (!loop.destroyed && loop.stack.length > 0) {
-                    loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
             }
             atk3.playChargeSfx(null, null);
             announced2= false;
@@ -1218,10 +1203,7 @@ class BoilerRoom extends en.Mob {
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.animPositionX, this.animPositionY, this.bodyHitPositionX, this.bodyHitPositionY, 9109564);
                 if (inf2.chargeAnim != null && inf2.chargeAnimSpd != null) {
-                    var loop: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null).loop(null);
-                    if (!loop.destroyed && loop.stack.length > 0) {
-                        loop.stack[loop.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-                    }
+                    this.spr.get_anim().play(inf2.execAnim, null, null).loop(null).setSpeed(cast(inf2.execAnimSpd, Float));
                 }
             }
         };
@@ -1310,7 +1292,7 @@ class BoilerRoom extends en.Mob {
     }
 
     public function isCrawling(): Bool {
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var collision: Int;
@@ -1329,7 +1311,7 @@ class BoilerRoom extends en.Mob {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt != null) {
@@ -1337,7 +1319,7 @@ class BoilerRoom extends en.Mob {
                 if (e._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap2: LevelMap = e.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
                 }
                 if (roomAt2 != null) {
@@ -1345,7 +1327,7 @@ class BoilerRoom extends en.Mob {
                     if (this._level == null) {
                         cellToRoom2 = -1;
                     } else {
-                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = this.getLevelMap();
                         var cx2: Int = this.cx;
                         var cy2: Int = this.cy;
                         var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
@@ -1355,13 +1337,13 @@ class BoilerRoom extends en.Mob {
                     if (e._level == null) {
                         cellToRoom = -1;
                     } else {
-                        var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
+                        var levelMap4: LevelMap = e.getLevelMap();
                         var eCx: Int = e.cx;
                         var eCy: Int = e.cy;
                         var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
                         cellToRoom = cellToRoom2;
                     }
-                    flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                    flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());
                 } else {
                     flag = false;
                 }
@@ -1446,14 +1428,14 @@ class BoilerRoom extends en.Mob {
                     if (this._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     var roomAt2: Room;
                     if (o2._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap2: LevelMap = (o2._level == null ? null : o2._level.map);
+                        var levelMap2: LevelMap = o2.getLevelMap();
                         roomAt2 = levelMap2.getRoomAt(o2.cx, o2.cy);
                     }
                     if (roomAt != roomAt2) {
@@ -1921,11 +1903,7 @@ class BoilerRoom extends en.Mob {
                         var tr0_rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            levelMap = this.getLevelMap();
                             var tr0_eCx: Int = o2.cx;
                             var tr0_eCy: Int = o2.cy;
                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -1945,19 +1923,11 @@ class BoilerRoom extends en.Mob {
                                 var tr0_var29: Int = centerCy;
                                 var tr0_var30: Int = oCx;
                                 var tr0_var31: Int = oCenterCy;
-                                if ((this : Entity)._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = (this : Entity)._level.map;
-                                }
+                                levelMap2 = (this : Entity).getLevelMap();
                                 var tr0_var37: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = (this : Entity)._level.map;
-                                        }
+                                        levelMap3 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -1980,11 +1950,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = (this : Entity)._level.map;
-                                    }
+                                    levelMap4 = (this : Entity).getLevelMap();
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -1999,19 +1965,11 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = (this : Entity)._level.map;
-                                    }
+                                    levelMap5 = (this : Entity).getLevelMap();
                                     var tr0_var44: Bool;
                                     if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = (this : Entity)._level.map;
-                                            }
+                                            levelMap6 = (this : Entity).getLevelMap();
                                             if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
@@ -2034,11 +1992,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap7 = null;
-                                        } else {
-                                            levelMap7 = (this : Entity)._level.map;
-                                        }
+                                        levelMap7 = (this : Entity).getLevelMap();
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -2087,19 +2041,11 @@ class BoilerRoom extends en.Mob {
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr0_rtOwner0.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -2122,11 +2068,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -2152,19 +2094,11 @@ class BoilerRoom extends en.Mob {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr0_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -2187,11 +2121,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -2316,11 +2246,7 @@ class BoilerRoom extends en.Mob {
                         var tr1_rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            levelMap = this.getLevelMap();
                             var tr1_eCx: Int = o2.cx;
                             var tr1_eCy: Int = o2.cy;
                             hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -2339,19 +2265,11 @@ class BoilerRoom extends en.Mob {
                                 var tr1_var29: Int = centerCy;
                                 var tr1_var30: Int = oCx;
                                 var tr1_var31: Int = oCenterCy;
-                                if ((this : Entity)._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = (this : Entity)._level.map;
-                                }
+                                levelMap2 = (this : Entity).getLevelMap();
                                 var tr1_var37: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (true) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = (this : Entity)._level.map;
-                                        }
+                                        levelMap3 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -2374,11 +2292,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr1_var40: Bool;
                                 if (!tr1_var37) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = (this : Entity)._level.map;
-                                    }
+                                    levelMap4 = (this : Entity).getLevelMap();
                                     var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -2393,19 +2307,11 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr1_var341: Bool;
                                 if (tr1_var40) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = (this : Entity)._level.map;
-                                    }
+                                    levelMap5 = (this : Entity).getLevelMap();
                                     var tr1_var44: Bool;
                                     if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (true) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = (this : Entity)._level.map;
-                                            }
+                                            levelMap6 = (this : Entity).getLevelMap();
                                             if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
@@ -2428,11 +2334,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var tr1_var45: Bool;
                                     if (!tr1_var44) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap7 = null;
-                                        } else {
-                                            levelMap7 = (this : Entity)._level.map;
-                                        }
+                                        levelMap7 = (this : Entity).getLevelMap();
                                         var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -2481,19 +2383,11 @@ class BoilerRoom extends en.Mob {
                                     var tr1_var361: Bool = true;
                                     if (tr1_var350) {
                                         for (i in tr1_var127...(tr1_var30 + 1)) {
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr1_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr1_rtOwner0.getLevelMap();
                                             var tr1_var58: Bool;
                                             if (!(tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (true) {
-                                                    if (tr1_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr1_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr1_rtOwner0.getLevelMap();
                                                     if (tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr1_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr1_var49, i + 1)) {
@@ -2516,11 +2410,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr1_var60: Bool;
                                             if (!tr1_var58) {
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr1_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr1_rtOwner0.getLevelMap();
                                                 var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                                 var cellIdx: Int = tr1_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -2546,19 +2436,11 @@ class BoilerRoom extends en.Mob {
                                         }
                                     } else {
                                         for (i in tr1_var127...(tr1_var30 + 1)) {
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr1_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr1_rtOwner0.getLevelMap();
                                             var tr1_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei ? levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (true) {
-                                                    if (tr1_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr1_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr1_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr1_var49 >= 0 && tr1_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr1_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr1_var49 + 1)) {
@@ -2581,11 +2463,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr1_var581: Bool;
                                             if (!tr1_var571) {
-                                                if (tr1_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr1_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr1_rtOwner0.getLevelMap();
                                                 var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr1_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -3145,11 +3023,7 @@ class BoilerRoom extends en.Mob {
                         var tr2_rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            levelMap = this.getLevelMap();
                             var tr2_eCx: Int = o2.cx;
                             var tr2_eCy: Int = o2.cy;
                             hasColl = levelMap.hasColl(tr2_eCx, tr2_eCy);
@@ -3169,19 +3043,11 @@ class BoilerRoom extends en.Mob {
                                 var tr2_var29: Int = centerCy;
                                 var tr2_var30: Int = oCx;
                                 var tr2_var31: Int = oCenterCy;
-                                if ((this : Entity)._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = (this : Entity)._level.map;
-                                }
+                                levelMap2 = (this : Entity).getLevelMap();
                                 var tr2_var37: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr2_rtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = (this : Entity)._level.map;
-                                        }
+                                        levelMap3 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -3204,11 +3070,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr2_var40: Bool;
                                 if (!tr2_var37) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = (this : Entity)._level.map;
-                                    }
+                                    levelMap4 = (this : Entity).getLevelMap();
                                     var tr2_var217: Int = cast(tr2_rtLimit0, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -3223,19 +3085,11 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr2_var341: Bool;
                                 if (tr2_var40) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = (this : Entity)._level.map;
-                                    }
+                                    levelMap5 = (this : Entity).getLevelMap();
                                     var tr2_var44: Bool;
                                     if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr2_rtFlag0) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = (this : Entity)._level.map;
-                                            }
+                                            levelMap6 = (this : Entity).getLevelMap();
                                             if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
@@ -3258,11 +3112,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var tr2_var45: Bool;
                                     if (!tr2_var44) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap7 = null;
-                                        } else {
-                                            levelMap7 = (this : Entity)._level.map;
-                                        }
+                                        levelMap7 = (this : Entity).getLevelMap();
                                         var tr2_var324: Int = cast(tr2_rtLimit0, Int);
                                         var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -3311,19 +3161,11 @@ class BoilerRoom extends en.Mob {
                                     var tr2_var361: Bool = true;
                                     if (tr2_var350) {
                                         for (i in tr2_var127...(tr2_var30 + 1)) {
-                                            if (tr2_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr2_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr2_rtOwner0.getLevelMap();
                                             var tr2_var58: Bool;
                                             if (!(tr2_var49 >= 0 && tr2_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr2_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr2_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr2_rtFlag0) {
-                                                    if (tr2_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr2_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr2_rtOwner0.getLevelMap();
                                                     if (tr2_var49 >= 0 && tr2_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr2_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr2_var49, i + 1)) {
@@ -3346,11 +3188,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr2_var60: Bool;
                                             if (!tr2_var58) {
-                                                if (tr2_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr2_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr2_rtOwner0.getLevelMap();
                                                 var tr2_var453: Int = cast(tr2_rtLimit0, Int);
                                                 var cellIdx: Int = tr2_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -3376,19 +3214,11 @@ class BoilerRoom extends en.Mob {
                                         }
                                     } else {
                                         for (i in tr2_var127...(tr2_var30 + 1)) {
-                                            if (tr2_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr2_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr2_rtOwner0.getLevelMap();
                                             var tr2_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr2_var49 >= 0 && tr2_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr2_var49 >= 0 && tr2_var49 < levelMap11.hei ? levelMap11.collisions[i + tr2_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr2_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr2_rtFlag0) {
-                                                    if (tr2_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr2_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr2_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr2_var49 >= 0 && tr2_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr2_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr2_var49 + 1)) {
@@ -3411,11 +3241,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr2_var581: Bool;
                                             if (!tr2_var571) {
-                                                if (tr2_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr2_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr2_rtOwner0.getLevelMap();
                                                 var tr2_var575: Int = cast(tr2_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr2_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -3540,11 +3366,7 @@ class BoilerRoom extends en.Mob {
                         var tr3_rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            levelMap = this.getLevelMap();
                             var tr3_eCx: Int = o2.cx;
                             var tr3_eCy: Int = o2.cy;
                             hasColl = levelMap.hasColl(tr3_eCx, tr3_eCy);
@@ -3564,19 +3386,11 @@ class BoilerRoom extends en.Mob {
                                 var tr3_var29: Int = centerCy;
                                 var tr3_var30: Int = oCx;
                                 var tr3_var31: Int = oCenterCy;
-                                if ((this : Entity)._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = (this : Entity)._level.map;
-                                }
+                                levelMap2 = (this : Entity).getLevelMap();
                                 var tr3_var37: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (true) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = (this : Entity)._level.map;
-                                        }
+                                        levelMap3 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -3599,11 +3413,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr3_var40: Bool;
                                 if (!tr3_var37) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = (this : Entity)._level.map;
-                                    }
+                                    levelMap4 = (this : Entity).getLevelMap();
                                     var tr3_var217: Int = cast(tr3_rtLimit0, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -3618,19 +3428,11 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var tr3_var341: Bool;
                                 if (tr3_var40) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = (this : Entity)._level.map;
-                                    }
+                                    levelMap5 = (this : Entity).getLevelMap();
                                     var tr3_var44: Bool;
                                     if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (true) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = (this : Entity)._level.map;
-                                            }
+                                            levelMap6 = (this : Entity).getLevelMap();
                                             if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
@@ -3653,11 +3455,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var tr3_var45: Bool;
                                     if (!tr3_var44) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap7 = null;
-                                        } else {
-                                            levelMap7 = (this : Entity)._level.map;
-                                        }
+                                        levelMap7 = (this : Entity).getLevelMap();
                                         var tr3_var324: Int = cast(tr3_rtLimit0, Int);
                                         var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -3706,19 +3504,11 @@ class BoilerRoom extends en.Mob {
                                     var tr3_var361: Bool = true;
                                     if (tr3_var350) {
                                         for (i in tr3_var127...(tr3_var30 + 1)) {
-                                            if (tr3_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr3_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr3_rtOwner0.getLevelMap();
                                             var tr3_var58: Bool;
                                             if (!(tr3_var49 >= 0 && tr3_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr3_var49 >= 0 && tr3_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr3_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr3_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (true) {
-                                                    if (tr3_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr3_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr3_rtOwner0.getLevelMap();
                                                     if (tr3_var49 >= 0 && tr3_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr3_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr3_var49, i + 1)) {
@@ -3741,11 +3531,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr3_var60: Bool;
                                             if (!tr3_var58) {
-                                                if (tr3_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr3_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr3_rtOwner0.getLevelMap();
                                                 var tr3_var453: Int = cast(tr3_rtLimit0, Int);
                                                 var cellIdx: Int = tr3_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -3771,19 +3557,11 @@ class BoilerRoom extends en.Mob {
                                         }
                                     } else {
                                         for (i in tr3_var127...(tr3_var30 + 1)) {
-                                            if (tr3_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr3_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr3_rtOwner0.getLevelMap();
                                             var tr3_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr3_var49 >= 0 && tr3_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr3_var49 >= 0 && tr3_var49 < levelMap11.hei ? levelMap11.collisions[i + tr3_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr3_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (true) {
-                                                    if (tr3_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr3_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr3_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr3_var49 >= 0 && tr3_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr3_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr3_var49 + 1)) {
@@ -3806,11 +3584,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var tr3_var581: Bool;
                                             if (!tr3_var571) {
-                                                if (tr3_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr3_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr3_rtOwner0.getLevelMap();
                                                 var tr3_var575: Int = cast(tr3_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr3_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -3977,7 +3751,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         if (roomAt == null) {
@@ -3987,7 +3761,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
         var x2: Int = roomAt2.x;
@@ -3995,7 +3769,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             roomAt3 = null;
         } else {
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
         }
         var cx: Int = x2 + 1 + Std.random(roomAt3.wid - 1 - 1 + 1);
@@ -4003,7 +3777,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             roomAt4 = null;
         } else {
-            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap4: LevelMap = this.getLevelMap();
             roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
         }
         var y2: Int = roomAt4.y;
@@ -4011,7 +3785,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             roomAt5 = null;
         } else {
-            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap5: LevelMap = this.getLevelMap();
             roomAt5 = levelMap5.getRoomAt(this.cx, this.cy);
         }
         var cy: Int = y2 + 1 + Std.random(roomAt5.hei - 1 - 1 + 1);
@@ -4026,7 +3800,7 @@ class BoilerRoom extends en.Mob {
         for (cx in x - 1...n) {
             var n2: Int = y + 2;
             for (cy in y - 1...n2) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap.hasColl(cx, cy)) {
                     return true;
                 }
@@ -4229,12 +4003,12 @@ class BoilerRoom extends en.Mob {
         var n: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
         var tx2: Int = tx;
         var ty2: Int = ty;
-        var levelMap: LevelMap = (self._level == null ? null : self._level.map);
+        var levelMap: LevelMap = self.getLevelMap();
         var levelMap2: LevelMap;
         var flag: Bool;
         if (!(cx >= 0 && cx < levelMap.wid && n >= 0 && n < levelMap.hei) || levelMap.hasColl(cx, n) && levelMap.collisions[cx + n * levelMap.wid] & 4 == 0) {
             if (ignoreOneWay) {
-                levelMap2 = (self._level == null ? null : self._level.map);
+                levelMap2 = self.getLevelMap();
                 flag = cx >= 0 && cx < levelMap2.wid && n >= 0 && n < levelMap2.hei && (levelMap2.collisions[cx + n * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx, n + 1)) || ({ var probeY: Int = n - 1; cx >= 0 && cx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx + probeY * levelMap2.wid] & 512 != 0; })));
             } else {
                 flag = false;
@@ -4245,7 +4019,7 @@ class BoilerRoom extends en.Mob {
         var hasIgnoreSpotType: Bool;
         if (!flag) {
             if (ignoreSpotType != null) {
-                var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap3: LevelMap = self.getLevelMap();
                 var ignoreSpotType2: Int = cast(ignoreSpotType, Int);
                 var cellIdx: Int = cx + n * levelMap3.wid;
                 if (cellIdx >= levelMap3.fastSpots.length) {
@@ -4263,14 +4037,14 @@ class BoilerRoom extends en.Mob {
         }
         var noIgnoreSpotType: Bool;
         if (hasIgnoreSpotType) {
-            var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+            var levelMap4: LevelMap = self.getLevelMap();
             var levelMap5: LevelMap;
             var flag4: Bool;
             if ((tx >= 0 && tx < levelMap4.wid && ty >= 0 && ty < levelMap4.hei) && (!(levelMap4.hasColl(tx, ty) && levelMap4.collisions[tx + ty * levelMap4.wid] & 4 == 0))) {
                 flag4 = true;
             } else {
                 if (ignoreOneWay) {
-                    levelMap5 = (self._level == null ? null : self._level.map);
+                    levelMap5 = self.getLevelMap();
                     flag4 = tx >= 0 && tx < levelMap5.wid && ty >= 0 && ty < levelMap5.hei && (levelMap5.collisions[tx + ty * levelMap5.wid] & 8 != 0 && (!(levelMap5.hasColl(tx, ty + 1)) || ({ var probeY: Int = ty - 1; tx >= 0 && tx < levelMap5.wid && probeY >= 0 && probeY < levelMap5.hei && levelMap5.collisions[tx + probeY * levelMap5.wid] & 512 != 0; })));
                 } else {
                     flag4 = false;
@@ -4279,7 +4053,7 @@ class BoilerRoom extends en.Mob {
             var hasIgnoreSpotType: Bool;
             if (!flag4) {
                 if (ignoreSpotType != null) {
-                    var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
+                    var levelMap6: LevelMap = self.getLevelMap();
                     var ignoreSpotType3: Int = cast(ignoreSpotType, Int);
                     var cellIdx: Int = tx + ty * levelMap6.wid;
                     if (cellIdx >= levelMap6.fastSpots.length) {
@@ -4331,14 +4105,14 @@ class BoilerRoom extends en.Mob {
         var result: Bool = true;
         if (flag6) {
             for (i in cx...tx2 + 1) {
-                var levelMap7: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap7: LevelMap = self.getLevelMap();
                 var levelMap8: LevelMap;
                 var flag7: Bool;
                 if ((n13 >= 0 && n13 < levelMap7.wid && i >= 0 && i < levelMap7.hei) && (!(levelMap7.hasColl(n13, i) && levelMap7.collisions[n13 + i * levelMap7.wid] & 4 == 0))) {
                     flag7 = true;
                 } else {
                     if (ignoreOneWay) {
-                        levelMap8 = (self._level == null ? null : self._level.map);
+                        levelMap8 = self.getLevelMap();
                         flag7 = n13 >= 0 && n13 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (levelMap8.collisions[n13 + i * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(n13, i + 1)) || ({ var probeY: Int = i - 1; n13 >= 0 && n13 < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[n13 + probeY * levelMap8.wid] & 512 != 0; })));
                     } else {
                         flag7 = false;
@@ -4347,7 +4121,7 @@ class BoilerRoom extends en.Mob {
                 var hasIgnoreSpotType: Bool;
                 if (!flag7) {
                     if (ignoreSpotType != null) {
-                        var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
+                        var levelMap9: LevelMap = self.getLevelMap();
                         var ignoreSpotType4: Int = cast(ignoreSpotType, Int);
                         var cellIdx: Int = n13 + i * levelMap9.wid;
                         if (cellIdx >= levelMap9.fastSpots.length) {
@@ -4376,14 +4150,14 @@ class BoilerRoom extends en.Mob {
             }
         } else {
             for (i2 in cx...tx2 + 1) {
-                var levelMap10: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap10: LevelMap = self.getLevelMap();
                 var levelMap11: LevelMap;
                 var flag9: Bool;
                 if ((i2 >= 0 && i2 < levelMap10.wid && n13 >= 0 && n13 < levelMap10.hei) && (!(levelMap10.hasColl(i2, n13) && levelMap10.collisions[i2 + n13 * levelMap10.wid] & 4 == 0))) {
                     flag9 = true;
                 } else {
                     if (ignoreOneWay) {
-                        levelMap11 = (self._level == null ? null : self._level.map);
+                        levelMap11 = self.getLevelMap();
                         flag9 = i2 >= 0 && i2 < levelMap11.wid && n13 >= 0 && n13 < levelMap11.hei && (levelMap11.collisions[i2 + n13 * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(i2, n13 + 1)) || ({ var probeY: Int = n13 - 1; i2 >= 0 && i2 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[i2 + probeY * levelMap11.wid] & 512 != 0; })));
                     } else {
                         flag9 = false;
@@ -4392,7 +4166,7 @@ class BoilerRoom extends en.Mob {
                 var hasIgnoreSpotType: Bool;
                 if (!flag9) {
                     if (ignoreSpotType != null) {
-                        var levelMap12: LevelMap = (self._level == null ? null : self._level.map);
+                        var levelMap12: LevelMap = self.getLevelMap();
                         var ignoreSpotType5: Int = cast(ignoreSpotType, Int);
                         var cellIdx: Int = i2 + n13 * levelMap12.wid;
                         if (cellIdx >= levelMap12.fastSpots.length) {
@@ -4458,27 +4232,15 @@ class BoilerRoom extends en.Mob {
     };
         var foundSpot: Bool = false;
         for (point in potentialPoints) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             pointX2 = point.x;
             pointY2 = point.y;
             if (levelMap.hasColl(pointX2, pointY2)) {
                 continue;
             }
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             groundY = levelMap2.getGroundY(point.x, point.y);
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            levelMap3 = this.getLevelMap();
             cellIdx = point.x + groundY * levelMap3.wid;
             var flag: Bool;
             if (cellIdx >= levelMap3.fastSpots.length) {
@@ -4491,11 +4253,7 @@ class BoilerRoom extends en.Mob {
             if (flag) {
                 continue;
             }
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4.hasMarker("SecretBlackWall", point.x, point.y)) {
                 continue;
             }

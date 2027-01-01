@@ -190,11 +190,7 @@ class QuickFists extends tool.Weapon {
         var rtOwner:Entity = owner3;
         var hasColl: Bool;
         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-            if (owner3._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = owner3._level.map;
-            }
+            levelMap = owner3.getLevelMap();
             var this_Cx: Int = e.cx;
             var this_Cy: Int = e.cy;
             hasColl = levelMap.hasColl(this_Cx, this_Cy);
@@ -214,18 +210,10 @@ class QuickFists extends tool.Weapon {
                 var n13: Int = ownerCenterCy;
                 var n2: Int = eCx;
                 var n4: Int = eCenterCy;
-                if (owner3._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = owner3._level.map;
-                }
+                levelMap2 = owner3.getLevelMap();
                 var flag: Bool;
                 if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
-                    if (owner3._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = owner3._level.map;
-                    }
+                    levelMap3 = owner3.getLevelMap();
                     if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                         if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -245,11 +233,7 @@ class QuickFists extends tool.Weapon {
                 }
                 var typeof: Bool;
                 if (!flag) {
-                    if (owner3._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = owner3._level.map;
-                    }
+                    levelMap4 = owner3.getLevelMap();
                     var rtLimit2: Int = cast(rtLimit, Int);
                     var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -263,18 +247,10 @@ class QuickFists extends tool.Weapon {
                 }
                 var flag4: Bool;
                 if (typeof) {
-                    if (owner3._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = owner3._level.map;
-                    }
+                    levelMap5 = owner3.getLevelMap();
                     var flag2: Bool;
                     if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
-                        if (owner3._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = owner3._level.map;
-                        }
+                        levelMap6 = owner3.getLevelMap();
                         if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                             if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -294,11 +270,7 @@ class QuickFists extends tool.Weapon {
                     }
                     var flag3: Bool;
                     if (!flag2) {
-                        if (owner3._level == null) {
-                            levelMap7 = null;
-                        } else {
-                            levelMap7 = owner3._level.map;
-                        }
+                        levelMap7 = owner3.getLevelMap();
                         var rtLimit3: Int = cast(rtLimit, Int);
                         var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -346,18 +318,10 @@ class QuickFists extends tool.Weapon {
                     var sightCheck2: Bool = true;
                     if (flag11) {
                         for (i in n12...n2 + 1) {
-                            if (rtOwner._level == null) {
-                                levelMap8 = null;
-                            } else {
-                                levelMap8 = rtOwner._level.map;
-                            }
+                            levelMap8 = rtOwner.getLevelMap();
                             var flag6: Bool;
                             if (!(n6 >= 0 && n6 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n6 >= 0 && n6 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n6 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n6 + i * levelMap8.wid] & 4 == 0) {
-                                if (rtOwner._level == null) {
-                                    levelMap9 = null;
-                                } else {
-                                    levelMap9 = rtOwner._level.map;
-                                }
+                                levelMap9 = rtOwner.getLevelMap();
                                 if (n6 >= 0 && n6 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                     if (levelMap9.collisions[n6 + i * levelMap9.wid] & 8 != 0) {
                                         if (levelMap9.hasColl(n6, i + 1)) {
@@ -377,11 +341,7 @@ class QuickFists extends tool.Weapon {
                             }
                             var flag7: Bool;
                             if (!flag6) {
-                                if (rtOwner._level == null) {
-                                    levelMap10 = null;
-                                } else {
-                                    levelMap10 = rtOwner._level.map;
-                                }
+                                levelMap10 = rtOwner.getLevelMap();
                                 var rtLimit4: Int = cast(rtLimit, Int);
                                 var wid4: Int = levelMap10.wid;
                                 var cellIdx: Int = n6 + i * levelMap10.wid;
@@ -408,18 +368,10 @@ class QuickFists extends tool.Weapon {
                         }
                     } else {
                         for (i2 in n12...n2 + 1) {
-                            if (rtOwner._level == null) {
-                                levelMap11 = null;
-                            } else {
-                                levelMap11 = rtOwner._level.map;
-                            }
+                            levelMap11 = rtOwner.getLevelMap();
                             var flag9: Bool;
                             if (!(i2 >= 0 && i2 < levelMap11.wid && n6 >= 0 && n6 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n6 >= 0 && n6 < levelMap11.hei ? levelMap11.collisions[i2 + n6 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n6 * levelMap11.wid] & 4 == 0) {
-                                if (rtOwner._level == null) {
-                                    levelMap12 = null;
-                                } else {
-                                    levelMap12 = rtOwner._level.map;
-                                }
+                                levelMap12 = rtOwner.getLevelMap();
                                 if (i2 >= 0 && i2 < levelMap12.wid && n6 >= 0 && n6 < levelMap12.hei) {
                                     if (levelMap12.collisions[i2 + n6 * levelMap12.wid] & 8 != 0) {
                                         if (levelMap12.hasColl(i2, n6 + 1)) {
@@ -439,11 +391,7 @@ class QuickFists extends tool.Weapon {
                             }
                             var flag10: Bool;
                             if (!flag9) {
-                                if (rtOwner._level == null) {
-                                    levelMap13 = null;
-                                } else {
-                                    levelMap13 = rtOwner._level.map;
-                                }
+                                levelMap13 = rtOwner.getLevelMap();
                                 var rtLimit5: Int = cast(rtLimit, Int);
                                 var wid7: Int = levelMap13.wid;
                                 var cellIdx: Int = i2 + n6 * levelMap13.wid;

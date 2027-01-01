@@ -68,11 +68,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.cd.unset("tpAway");
         servante.cd.unset("tpAwayFromHero");
         servante.didIntroduce = true;
-        var dir: Int = (servante.dirTo(hero) >= 0 ? 1 : -1);
-        if (servante.onDirChange != null && servante.dir != dir) {
-            servante.onDirChange(dir);
-        }
-        @:bypassAccessor servante.dir = dir;
+        servante.dir = servante.dirTo(hero);
         this.manager.inFightAmazon = 0;
         servante.spr.get_anim().play("idle", null, null).loop(null);
         servante.spr.get_anim().stopWithStateAnims();
@@ -168,8 +164,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function() {
-        var viewport: Viewport = hero._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        hero._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -313,8 +308,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         this.manager.resetBossFightData();
     }, 0, null);
         this.cm.__add(function() {
-        var viewport: Viewport = hero._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        hero._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;

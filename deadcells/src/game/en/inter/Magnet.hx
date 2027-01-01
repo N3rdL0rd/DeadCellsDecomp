@@ -51,13 +51,13 @@ class Magnet extends en.Interactive {
             this._level.fx.electricBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.8, 5429502, 5329407);
             var flag2: Bool;
             if (this._level != null) {
-                if ((this._level == null ? null : this._level.map) != null) {
-                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap() != null) {
+                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             flag2 = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var lmap2: LevelMap = (this._level == null ? null : this._level.map);
+                                var lmap2: LevelMap = this.getLevelMap();
                                 var cx2: Int = this.cx;
                                 var cy2: Int = this.cy;
                                 flag2 = cx2 >= 0 && cx2 < lmap2.wid && cy2 >= 0 && cy2 < lmap2.hei && lmap2.collisions[cx2 + cy2 * lmap2.wid] & 512 != 0;
@@ -67,7 +67,7 @@ class Magnet extends en.Interactive {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var lmap3: LevelMap = (this._level == null ? null : this._level.map);
+                            var lmap3: LevelMap = this.getLevelMap();
                             var cx3: Int = this.cx;
                             var cy3: Int = this.cy;
                             flag2 = cx3 >= 0 && cx3 < lmap3.wid && cy3 >= 0 && cy3 < lmap3.hei && lmap3.collisions[cx3 + cy3 * lmap3.wid] & 512 != 0;
@@ -115,8 +115,8 @@ class Magnet extends en.Interactive {
                 var p: Float = pow * (0.7 / e.frict);
                 var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
                 var is2: Bool = e._level != null
-                    && (e._level == null ? null : e._level.map) != null
-                    && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    && e.getLevelMap() != null
+                    && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (is2) {
                     var dx: Float = Math.cos(a) * p;
                     e.bump(dx, 0.0, null);

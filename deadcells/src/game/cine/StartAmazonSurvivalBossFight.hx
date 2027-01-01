@@ -38,11 +38,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (flag) {
             return;
         }
-        var spot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossSpot");
-        var tpSpot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossTPSpot");
+        var spot: Marker = hero.getRoom().getMarker("CustomSpot", "bossSpot");
+        var tpSpot: Marker = hero.getRoom().getMarker("CustomSpot", "bossTPSpot");
         this.servante.cd.setF("deactivated", 99999.0 * this.servante.cd.baseFps, false);
         this.servante.interruptSkills();
-        this.servante.setPosCase(((hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).x + spot.cx), (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).y + spot.cy, null, null);
+        this.servante.setPosCase((hero.getRoom().x + spot.cx), hero.getRoom().y + spot.cy, null, null);
         var servante9: en.mob.AmazonSurvival = this.servante;
         var servante4: en.mob.AmazonSurvival = this.servante;
         pr.Game.ME.curLevel.fx.smokeBomb((servante9.cx + servante9.xr) * 24.0, (servante4.cy + servante4.yr) * 24.0 - servante4.hei * 0.5, 72.0, 16777215, null, null);
@@ -52,11 +52,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.didIntroduce = true;
         var servante10: en.mob.AmazonSurvival = this.servante;
         var servante5: en.mob.AmazonSurvival = this.servante;
-        var dir: Int = ((servante5.dirTo(hero)) >= 0 ? 1 : -1);
-        if (servante10.onDirChange != null && servante10.dir != dir) {
-            servante10.onDirChange(dir);
-        }
-        @:bypassAccessor servante10.dir = dir;
+        servante10.dir = servante5.dirTo(hero);
         this.servante.cleanDOT();
         this.servante.setAffectS(27, 99999.0);
         this.servante.setAffectS(25, 99999.0);
@@ -99,8 +95,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 600, null);
         this.cm.__add(function() {
-        var viewport: Viewport = this.servante._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
+        this.servante._level.viewport.tweenZoom(1.3, 300.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
@@ -114,9 +109,9 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }
         if (servanteAlive) {
             for (e in bossDoors) {
-                var roomAt: Room = (e._level == null ? null : ((e._level == null ? null : e._level.map)).getRoomAt(e.cx, e.cy));
+                var roomAt: Room = e.getRoom();
                 var servante14: en.mob.AmazonSurvival = this.servante;
-                if (roomAt == (servante14._level == null ? null : ((servante14._level == null ? null : servante14._level.map)).getRoomAt(servante14.cx, servante14.cy))) {
+                if (roomAt == servante14.getRoom()) {
                     this.cm.__add(function(): Void {
         e.closeAndLock(function() {
         if (e.isMain) {
@@ -167,8 +162,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function() {
-        var viewport: Viewport = hero._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        hero._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -264,8 +258,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.cd.unset("deactivated");
     }, 0, null);
         this.cm.__add(function() {
-        var viewport: Viewport = hero._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        hero._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.manager.resetBossFightData();

@@ -181,18 +181,10 @@ class SideBomb extends en.gr.GrenadeSkill {
             }
         }
         var cy2: Int = this.cy;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        levelMap = this.getLevelMap();
         var n: Int = levelMap.getGroundY(this.cx, cy2) - cy2;
         if (n <= 2) {
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             y = levelMap2.getGroundY(this.cx, this.cy);
         } else {
             y = this.cy;

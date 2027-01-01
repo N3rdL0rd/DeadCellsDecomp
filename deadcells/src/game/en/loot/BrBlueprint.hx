@@ -24,7 +24,7 @@ class BrBlueprint extends en.loot.Blueprint {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var bossRushData: tool.bossRush.BossRushData = user.userStats.bossRushData;
         var itemId: String = this.itemId;
         switch (itemId) {

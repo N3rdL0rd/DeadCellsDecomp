@@ -24,11 +24,7 @@ class QueenDefeated extends GameCinematic {
         var belowQueenCy: Int = queen.cy + 1;
         var validPos: Bool = curLevelMap.hasColl(cx, belowQueenCy);
         if (!validPos) {
-            var dir: Int = (-queen.dir >= 0 ? 1 : -1);
-            if (queen.onDirChange != null && queen.dir != dir) {
-                queen.onDirChange(dir);
-            }
-            @:bypassAccessor queen.dir = dir;
+            queen.dir = -queen.dir;
         }
         this.cm.create({
             queen.spr.get_anim().play("idleDeathLoop", null, null).onEnd(() -> this.cm.signal("anim")).play("deathLoop", 99999, true);

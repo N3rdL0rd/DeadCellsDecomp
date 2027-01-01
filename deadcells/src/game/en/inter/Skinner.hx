@@ -31,8 +31,7 @@ class Skinner extends en.Interactive {
     }
 
     public function onCloseUI(): Void {
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
         this._level.viewport.closeFocus();
         this._level.viewport.track(this._level.game.hero, null);
         var gc: GameCinematic = new GameCinematic();
@@ -50,8 +49,7 @@ class Skinner extends en.Interactive {
         super.onActivate(by, lp);
         HUD.ME.hide(null);
         by.lockControlsS(1.0);
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.25, 200.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.25, 200.0);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0);
         var viewport2: Viewport = this._level.viewport;
         var xPx: Float = (this.cx + this.xr) * 24.0;

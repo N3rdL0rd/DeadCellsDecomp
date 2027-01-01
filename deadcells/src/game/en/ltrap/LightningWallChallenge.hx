@@ -36,22 +36,14 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         if (this._level == null) {
             roomAt = null;
         } else {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         if (roomAt != null) {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt2.flags.toInt() & 4 != 0) {
@@ -185,7 +177,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     public override function updateLightning(): Void {
         if (this.cd.has("active") && !this.cd.hasSetF("wallFx", 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
             this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, super.getEndX(), super.getEndY(), 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, true);
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap.hasColl(Std.int(super.getEndX() / 24.0), Std.int(super.getEndY() / 24.0))) {
                 this._level.fx.lightningWallEnd(super.getEndX(), super.getEndY(), super.getWallAng(), 7169732);
             }
@@ -250,7 +242,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var x: Int = this.cx;
         var y: Int = this.cy;
         while (true) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap.hasColl(x, y)) {
                 break;
             }

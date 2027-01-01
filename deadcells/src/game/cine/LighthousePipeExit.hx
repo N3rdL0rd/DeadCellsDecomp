@@ -60,17 +60,10 @@ class LighthousePipeExit extends GameCinematic {
             this.moveViewport(0.0, 100.0);
             1000;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, insideVol, null, null);
-        });
-        this.cm.__add(function(): Void {
-            var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.unset("slow");
-        }, 0, null);
-        this.cm.__add(function(): Void {
+            pr.Game.ME.curLevel.viewport.cancelSlowDown();
             this.moveViewport(0.0, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
+            400;
+        });
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;
@@ -96,9 +89,7 @@ class LighthousePipeExit extends GameCinematic {
             this.moveViewport(0.0, 130.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-            var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.unset("slow");
+            pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 400, null);

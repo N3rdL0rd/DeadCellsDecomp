@@ -23,33 +23,19 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
             var hero2: en.Hero = this.hero;
             var flag: Bool;
             if (hero2._level != null) {
-                var levelMap: LevelMap;
-                if (hero2._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = hero2._level.map;
-                }
+                var levelMap: LevelMap = hero2.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (hero2._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = hero2._level.map;
-                    }
+                    var levelMap2: LevelMap = hero2.getLevelMap();
                     var cx2: Int = hero2.cx;
                     var belowHeroCy: Int = hero2.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = hero2._level.map;
-                            }
+                            levelMap3 = hero2.getLevelMap();
                             cx = hero2.cx;
                             cy = hero2.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -75,19 +61,9 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                 var hero4: en.Hero = this.hero;
                 var flag4: Bool;
                 if (hero4._level != null) {
-                    var levelMap4: LevelMap;
-                    if (hero4._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = hero4._level.map;
-                    }
+                    var levelMap4: LevelMap = hero4.getLevelMap();
                     if (levelMap4 != null && !hero4.ignoreSlopes) {
-                        var levelMap5: LevelMap;
-                        if (hero4._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = hero4._level.map;
-                        }
+                        var levelMap5: LevelMap = hero4.getLevelMap();
                         var cx3: Int = hero4.cx;
                         var cy2: Int = hero4.cy;
                         flag4 = cx3 >= 0 && cx3 < levelMap5.wid && cy2 >= 0 && cy2 < levelMap5.hei && levelMap5.collisions[cx3 + cy2 * levelMap5.wid] & 512 != 0;
@@ -100,12 +76,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                 if (flag4) {
                     var flag5: Bool;
                     if (hero4.yr == 1.0) {
-                        var levelMap6: LevelMap;
-                        if (hero4._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = hero4._level.map;
-                        }
+                        var levelMap6: LevelMap = hero4.getLevelMap();
                         var cx: Int;
                         cx = hero4.cx + hero4.dir;
                         var cy3: Int = hero4.cy;
@@ -120,12 +91,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     }
                     var flag7: Bool;
                     if (!flag5) {
-                        var levelMap7: LevelMap;
-                        if (hero4._level == null) {
-                            levelMap7 = null;
-                        } else {
-                            levelMap7 = hero4._level.map;
-                        }
+                        var levelMap7: LevelMap = hero4.getLevelMap();
                         var n3: Int = hero4.cx + hero4.dir;
                         var cy4: Int = hero4.cy;
                         flag7 = n3 >= 0 && n3 < levelMap7.wid && cy4 >= 0 && cy4 < levelMap7.hei && levelMap7.collisions[n3 + cy4 * levelMap7.wid] & 32 != 0;
@@ -133,12 +99,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                         flag7 = true;
                     }
                     if (!flag7) {
-                        var levelMap8: LevelMap;
-                        if (hero4._level == null) {
-                            levelMap8 = null;
-                        } else {
-                            levelMap8 = hero4._level.map;
-                        }
+                        var levelMap8: LevelMap = hero4.getLevelMap();
                         flag3 = levelMap8.collisions[hero4.cx + (hero4.cy + 1) * levelMap8.wid] & 128 != 0;
                     } else {
                         flag3 = true;
@@ -235,23 +196,19 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
             var hero: en.Hero = this.hero;
             var flag: Bool;
             if (hero._level != null) {
-                var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap: LevelMap = hero.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                    var levelMap2: LevelMap = hero.getLevelMap();
                     var cx2: Int = hero.cx;
                     var belowHeroCy: Int = hero.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                            if (hero._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = hero._level.map;
-                            }
+                            levelMap3 = hero.getLevelMap();
                             cx = hero.cx;
                             cy = hero.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;

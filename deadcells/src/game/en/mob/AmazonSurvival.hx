@@ -225,15 +225,15 @@ class AmazonSurvival extends en.mob.AmazonBase {
             case "pullbackEnd":
                 var flag: Bool;
                 if (this._level != null) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     if (levelMap != null) {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var cx2: Int = this.cx;
                         var cy1: Int = this.cy + 1;
-                        if (levelMap.hasColl(cx2, cy1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        if (levelMap.hasColl(cx2, cy1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             flag = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap = this._level == null ? null : this._level.map;
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx3: Int = this.cx;
                             var cy3: Int = this.cy;
                             flag = cx3 >= 0 && cx3 < levelMap.wid && cy3 >= 0 && cy3 < levelMap.hei && levelMap.collisions[cx3 + cy3 * levelMap.wid] & 512 != 0;
@@ -395,11 +395,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var cellX: Float = this.cx + this.xr;
             dir2 = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
         }
-        var dir3: Int = (dir2 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir3) {
-            this.onDirChange(dir3);
-        }
-        @:bypassAccessor this.dir = dir3;
+        this.dir = dir2;
         if (this.cd.has("behindDoor")) {
             this.spr.get_anim().play("weak", null, null).loop(null);
         } else {
@@ -449,20 +445,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
             } else {
                 dir = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
-            var dir4: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir4) {
-                this.onDirChange(dir4);
-            }
-            @:bypassAccessor this.dir = dir4;
+            this.dir = dir;
         }
     };
         var f3: ((Data.Mob_skill, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
         var ccChargeMultiplier: Float;
         this.spr.get_anim().play(inf.chargeAnim, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         if (this.bossRushModifiers.modifiersEnabled) {
             ccChargeMultiplier = this.survivalBossRushModifiers.ccChargeMultiplier;
@@ -596,10 +585,10 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var delay: Float;
             for (d in 2...(frontDist + 1)) {
                 cx = this.cx + d * shockDir;
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var hasColl:Bool;
                 hasColl = !levelMap.hasColl(cx, this.cy + 1)
-                    || (this._level == null ? null : this._level.map).hasColl(cx, this.cy);
+                    || this.getLevelMap().hasColl(cx, this.cy);
                 if (hasColl) {
                     break;
                 }
@@ -617,9 +606,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
             for (d in 2...(backDist + 1)) {
                 cx = this.cx - d * shockDir;
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var hasColl2: Bool = !levelMap2.hasColl(cx, this.cy + 1)
-                    || (this._level == null ? null : this._level.map).hasColl(cx, this.cy);
+                    || this.getLevelMap().hasColl(cx, this.cy);
                 if (hasColl2) {
                     break;
                 }
@@ -685,11 +674,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var xPx: Float = (this.cx + this.xr) * 24.0;
             enumIndex2 = ((aTarget.cx + aTarget.xr) * 24.0 < xPx ? -1 : 1);
         }
-        var dir5: Int = (enumIndex2 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir5) {
-            this.onDirChange(dir5);
-        }
-        @:bypassAccessor this.dir = dir5;
+        this.dir = enumIndex2;
         a.playChargeSfx(null, null);
         this.atkType = en.mob.BallAtkType.Front;
         var gameHero: en.Hero = this._level.game.hero;
@@ -788,13 +773,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var flag: Bool;
             if (!dh.all[i].out) {
                 var item2: h2d.col.IPoint = untyped dh.all[i].item;
-                var levelMap: LevelMap = (me._level == null ? null : me._level.map);
+                var levelMap: LevelMap = me.getLevelMap();
                 var x2: Int = item2.x;
                 var aboveItemY: Int = item2.y - 1;
                 var noColl: Bool = !(levelMap.hasColl(x2, aboveItemY))
-                    && !((me._level == null ? null : me._level.map).hasColl(item2.x, item2.y));
+                    && !(me.getLevelMap().hasColl(item2.x, item2.y));
                 var hasColl: Bool;
-                hasColl = noColl && (me._level == null ? null : me._level.map).hasColl((item2.x), (item2.y + 1));
+                hasColl = noColl && me.getLevelMap().hasColl((item2.x), (item2.y + 1));
                 flag = !hasColl;
             } else {
                 flag = false;
@@ -817,12 +802,12 @@ class AmazonSurvival extends en.mob.AmazonBase {
         for (i3 in 0...(dh.elementsCount)) {
             if (!dh.all[i3].out) {
                 var item4: h2d.col.IPoint = untyped dh.all[i3].item;
-                var levelMap4: LevelMap = (me._level == null ? null : me._level.map);
+                var levelMap4: LevelMap = me.getLevelMap();
                 var leftItemX: Int = item4.x - 1;
                 var belowItemY: Int = item4.y + 1;
                 var noColl: Bool;
                 if (levelMap4.hasColl(leftItemX, belowItemY)) {
-                    var levelMap5: LevelMap = (me._level == null ? null : me._level.map);
+                    var levelMap5: LevelMap = me.getLevelMap();
                     var rightItemX: Int = item4.x + 1;
                     var belowItemY: Int = item4.y + 1;
                     noColl = !(levelMap5.hasColl(rightItemX, belowItemY));
@@ -847,7 +832,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         for (i5 in 0...(dh.elementsCount)) {
             if (!dh.all[i5].out) {
                 var item6: h2d.col.IPoint = untyped dh.all[i5].item;
-                var levelMap6: LevelMap = (me._level == null ? null : me._level.map);
+                var levelMap6: LevelMap = me.getLevelMap();
                 var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
                 all2.score += (levelMap6.platformGrid[item6.x + (item6.y + 1) * levelMap6.wid] != me.get_pf() ? 3.0 : 0.0);
             }
@@ -855,7 +840,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         for (i6 in 0...(dh.elementsCount)) {
             if (!dh.all[i6].out) {
                 var item7: h2d.col.IPoint = untyped dh.all[i6].item;
-                var levelMap7: LevelMap = (me._level == null ? null : me._level.map);
+                var levelMap7: LevelMap = me.getLevelMap();
                 var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i6];
                 all3.score += (levelMap7.platformGrid[item7.x + (item7.y + 1) * levelMap7.wid] == me.aTarget.get_pf() ? 15.0 : 0.0);
             }
@@ -865,11 +850,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i7];
                 var score: Float = all4.score;
                 var item8: h2d.col.IPoint = untyped dh.all[i7].item;
-                var levelMap8: LevelMap = (me._level == null ? null : me._level.map);
+                var levelMap8: LevelMap = me.getLevelMap();
                 var flag4: Bool;
                 if (levelMap8.platformGrid[item8.x + (item8.y + 1) * levelMap8.wid] == me.aTarget.get_pf()) {
                     var spotK: Int = 23;
-                    var levelMap9: LevelMap = (me._level == null ? null : me._level.map);
+                    var levelMap9: LevelMap = me.getLevelMap();
                     var cellIdx: Int = item8.x + (item8.y + 1) * levelMap9.wid;
                     if (cellIdx >= levelMap9.fastSpots.length) {
                         flag4 = false;
@@ -907,20 +892,16 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var flag: Bool;
         if (this.affects[15].length > 0 || this.affects[23].length > 0) {
             if (this._level != null) {
-                if ((this._level == null ? null : this._level.map) != null) {
-                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap() != null) {
+                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                                 var levelMap: LevelMap;
                                 var cx: Int;
                                 var cy: Int;
-                                if (this._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = this._level.map;
-                                }
+                                levelMap = this.getLevelMap();
                                 cx = this.cx;
                                 cy = this.cy;
                                 flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -933,11 +914,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                             var levelMap: LevelMap;
                             var cx: Int;
                             var cy: Int;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            levelMap = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -1062,7 +1039,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var flag: Bool;
         if (Math.abs(this.dx) >= 0.01) {
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag = false;
         }
@@ -1148,7 +1125,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var dx: Float = aTarget5.cx + aTarget5.xr - (this.cx + this.xr);
             if ((dx < 0.0 ? -dx : dx) > 0.5 && !super.hasSkillCharging()) {
                 this.walking = true;
-                this.move.goto(this.aTarget.cx, (this._level == null ? null : this._level.map).getGroundY(this.aTarget.cx, this.aTarget.cy));
+                this.move.goto(this.aTarget.cx, this.getLevelMap().getGroundY(this.aTarget.cx, this.aTarget.cy));
             } else {
                 if (!super.hasSkillCharging()) {
                     this.walking = false;
@@ -1170,7 +1147,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if (gameHero._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+            var levelMap: LevelMap = gameHero.getLevelMap();
             roomAt = levelMap.getRoomAt(gameHero.cx, gameHero.cy);
         }
         var flag3: Bool;
@@ -1270,14 +1247,14 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var flag7: Bool;
         if (!this.tpAwayFromHeroBool) {
-            flag7 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag7 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag7 = false;
         }
         var flag8: Bool;
         if (flag7 && this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget11: Entity = this.aTarget;
-            flag8 = aTarget11._level != null && (aTarget11._level == null ? null : aTarget11._level.map) != null && ((aTarget11._level == null ? null : aTarget11._level.map).hasColl(aTarget11.cx, aTarget11.cy + 1) && aTarget11.yr >= (aTarget11._level == null ? null : aTarget11._level.map).getGroundYr(aTarget11.cx, aTarget11.cy, aTarget11.xr, aTarget11.yr) && aTarget11.dy == 0.0 || !aTarget11.ignoreSlopes && Math.abs(aTarget11.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget11._level == null ? null : aTarget11._level.map); var slopeX: Int = aTarget11.cx; var slopeY: Int = aTarget11.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag8 = aTarget11._level != null && aTarget11.getLevelMap() != null && (aTarget11.getLevelMap().hasColl(aTarget11.cx, aTarget11.cy + 1) && aTarget11.yr >= aTarget11.getLevelMap().getGroundYr(aTarget11.cx, aTarget11.cy, aTarget11.xr, aTarget11.yr) && aTarget11.dy == 0.0 || !aTarget11.ignoreSlopes && Math.abs(aTarget11.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget11.getLevelMap(); var slopeX: Int = aTarget11.cx; var slopeY: Int = aTarget11.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag8 = false;
         }
@@ -1359,11 +1336,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         }
                         if (!avoidedByBump) {
                             this.bdx *= 0.2;
-                            var dir: Int = (targetDir >= 0 ? 1 : -1);
-                            if (this.onDirChange != null && this.dir != dir) {
-                                this.onDirChange(dir);
-                            }
-                            @:bypassAccessor this.dir = dir;
+                            this.dir = targetDir;
                             var cd5: tool.Cooldown = this.cd;
                             var rpCD = this.cd;
                             cd5.setF("wait", cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * rpCD.baseFps, false);
@@ -1459,19 +1432,15 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
                 var levelMap2: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     cx = this.cx;
                     cy = this.cy;
                     flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
@@ -1532,7 +1501,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     }
                 }
                 if (this.dy >= 0.0
-                    && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) || (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 2) || (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 3))) {
+                    && (this.getLevelMap().hasColl(this.cx, this.cy + 1) || this.getLevelMap().hasColl(this.cx, this.cy + 2) || this.getLevelMap().hasColl(this.cx, this.cy + 3))) {
                     var anim4: AnimManager = this.spr.get_anim();
                     var group4: String;
                     if (!anim4.destroyed && anim4.stack.length > 0) {
@@ -1638,7 +1607,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (gameHero._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                var levelMap: LevelMap = gameHero.getLevelMap();
                 roomAt = levelMap.getRoomAt(gameHero.cx, gameHero.cy);
             }
             var flag: Bool;
@@ -1660,7 +1629,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (gameHero2._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
+                    var levelMap2: LevelMap = gameHero2.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(gameHero2.cx, gameHero2.cy);
                 }
                 var markerBehindDoor: Marker = roomAt2.getMarker("CustomSpot", "behindDoor");
@@ -1672,7 +1641,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (this._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cx = markerBehindDoorCx + roomAt3.x;
@@ -1681,7 +1650,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (this._level == null) {
                     roomAt4 = null;
                 } else {
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cy = markerBehindDoorCy + roomAt4.y;
@@ -1712,8 +1681,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
         }
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null); }, 0, null);
+        gc.cm.create({
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null);
+        });
         if (this.inFirstBossFight || this.inSecondBossFight) {
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
@@ -1799,8 +1769,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
             gc.cm.__add(function() {
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
             gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
             gc.cm.__add(function(): Void { this.unlockAi(); }, 0, null);

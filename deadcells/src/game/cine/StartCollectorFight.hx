@@ -77,22 +77,14 @@ class StartCollectorFight extends GameCinematic {
         if (arg0Boss._level == null) {
             roomAt3 = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = arg0Boss._level.map;
-            }
+            levelMap3 = arg0Boss.getLevelMap();
             roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
         if (arg0Boss._level == null) {
             roomAt = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = arg0Boss._level.map;
-            }
+            levelMap = arg0Boss.getLevelMap();
             roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
@@ -104,11 +96,7 @@ class StartCollectorFight extends GameCinematic {
         if (arg0Boss._level == null) {
             roomAt2 = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = arg0Boss._level.map;
-            }
+            levelMap2 = arg0Boss.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
@@ -178,8 +166,7 @@ class StartCollectorFight extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -217,22 +204,14 @@ class StartCollectorFight extends GameCinematic {
         if (arg0Boss._level == null) {
             roomAt3 = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = arg0Boss._level.map;
-            }
+            levelMap3 = arg0Boss.getLevelMap();
             roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
         if (arg0Boss._level == null) {
             roomAt = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = arg0Boss._level.map;
-            }
+            levelMap = arg0Boss.getLevelMap();
             roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
@@ -244,11 +223,7 @@ class StartCollectorFight extends GameCinematic {
         if (arg0Boss._level == null) {
             roomAt2 = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = arg0Boss._level.map;
-            }
+            levelMap2 = arg0Boss.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
@@ -310,8 +285,7 @@ class StartCollectorFight extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);

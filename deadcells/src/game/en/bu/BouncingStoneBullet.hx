@@ -50,11 +50,7 @@ class BouncingStoneBullet extends en.Bullet {
         this.radius = 24.0;
         this.frict = 1.0;
         this.baseInventItem = baseInventItem;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.collisionMode = CollisionMode.All;
         super.initOrigin(from.get_shootX(), from.get_shootY());

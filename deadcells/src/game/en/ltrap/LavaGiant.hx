@@ -43,16 +43,16 @@ class LavaGiant extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "lavaBg", cast 0, cast 0, Const.DP_FOREGROUND, null, null, null);
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var lavaBg: Null<Int>;
         if (levelMap != null) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             if (levelMap2.biome != null) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 if (levelMap3.biome.lavaBg == null) {
                     lavaBg = 9115141;
                 } else {
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     lavaBg = levelMap4.biome.lavaBg;
                 }
             } else {
@@ -65,16 +65,16 @@ class LavaGiant extends en.LevelTrap {
         var hSprite: HSprite = Assets.gameElements.h_get("lavaSurface");
         this.surface = hSprite;
         this._level.scroller.addChildAt(this.surface, Const.DP_FOREGROUND);
-        var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap5: LevelMap = this.getLevelMap();
         var lavaSurface: Null<Int>;
         if (levelMap5 != null) {
-            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap6: LevelMap = this.getLevelMap();
             if (levelMap6.biome != null) {
-                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap7: LevelMap = this.getLevelMap();
                 if (levelMap7.biome.lavaBg == null) {
                     lavaSurface = 16567075;
                 } else {
-                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap8: LevelMap = this.getLevelMap();
                     lavaSurface = levelMap8.biome.lavaSurface;
                 }
             } else {

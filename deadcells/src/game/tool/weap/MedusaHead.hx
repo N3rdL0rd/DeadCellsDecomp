@@ -24,7 +24,7 @@ class MedusaHead extends tool.Weapon {
         var owner2: en.Hero = this.owner;
         var curX: Float = (owner2.cx + owner2.xr) * 24.0 + cast(this.itemInf.props.offsetX, Float) * this.owner.dir;
         var owner4: en.Hero = this.owner;
-        var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+        var levelMap: LevelMap = owner4.getLevelMap();
         var cx: Int = Std.int(curX * 0.041666666666666664);
         var cy: Int = Std.int(this.get_shootY() * 0.041666666666666664);
         if (levelMap.hasColl(cx, cy)) {

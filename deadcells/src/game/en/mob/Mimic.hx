@@ -40,15 +40,15 @@ class Mimic extends en.Mob {
             }
             var dir: Int = (this.cx - barrel.cx > 0 ? 1 : -1);
             var newX: Int = barrel.cx + dir * 2;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var belowCy: Int = this.cy + 1;
-            if (levelMap.hasColl(newX, belowCy) && !((this._level == null ? null : this._level.map).hasColl(newX, this.cy))) {
+            if (levelMap.hasColl(newX, belowCy) && !(this.getLevelMap().hasColl(newX, this.cy))) {
                 super.setPosCase(newX, this.cy, null, null);
             } else {
                 newX = barrel.cx - dir * 2;
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var belowCy: Int = this.cy + 1;
-                if (levelMap3.hasColl(newX, belowCy) && !((this._level == null ? null : this._level.map).hasColl(newX, this.cy))) {
+                if (levelMap3.hasColl(newX, belowCy) && !(this.getLevelMap().hasColl(newX, this.cy))) {
                     super.setPosCase(newX, this.cy, null, null);
                 }
             }
@@ -86,34 +86,18 @@ class Mimic extends en.Mob {
             var levelMap3: LevelMap;
             var flag: Bool;
             if (this._level != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 if (levelMap4 != null) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     if (levelMap.hasColl(this.cx, this.cy + 1)) {
                         arg0Yr = this.yr;
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
+                        levelMap2 = this.getLevelMap();
                         groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (arg0Yr >= groundYr && this.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = this._level.map;
-                                }
+                                levelMap3 = this.getLevelMap();
                                 flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
@@ -121,11 +105,7 @@ class Mimic extends en.Mob {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -155,34 +135,18 @@ class Mimic extends en.Mob {
             var levelMap3: LevelMap;
             var flag: Bool;
             if (this._level != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 if (levelMap4 != null) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     if (levelMap.hasColl(this.cx, this.cy + 1)) {
                         arg0Yr = this.yr;
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
+                        levelMap2 = this.getLevelMap();
                         groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (arg0Yr >= groundYr && this.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = this._level.map;
-                                }
+                                levelMap3 = this.getLevelMap();
                                 flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
@@ -190,11 +154,7 @@ class Mimic extends en.Mob {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -263,9 +223,7 @@ class Mimic extends en.Mob {
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
         var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        play.setSpeed(cast(inf.chargeAnimSpd, Float));
         return play;
     };
         atk.dynOnCharging = function(t: Float) {
@@ -315,7 +273,7 @@ class Mimic extends en.Mob {
                     var pickFlag: Bool = false;
                     var pickLimit: Null<Int> = null;
                     var this2: Entity = this;
-                    if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(e.cx, e.cy)) {
+                    if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) && (this.getLevelMap()).hasColl(e.cx, e.cy)) {
                         sightCheckCase = (!(this.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>))) ? this.sightCheckCase((e.cx + 1), e.cy, (null : Null<Int>)) : true);
                     } else {
                         var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -327,11 +285,11 @@ class Mimic extends en.Mob {
                             var n6: Int = centerCy;
                             var n7: Int = eCx;
                             var n8: Int = eCenterCy;
-                            var levelMap: LevelMap = (this2._level == null ? null : this2._level.map);
-                            var flag2: Bool = cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei && (!(levelMap.hasColl(cx, centerCy)) || levelMap.collisions[cx + centerCy * levelMap.wid] & 4 != 0) || pickFlag && ({ var levelMap2: LevelMap = (this2._level == null ? null : this2._level.map); cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei && (levelMap2.collisions[cx + centerCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx + probeY * levelMap2.wid] & 512 != 0; }))); });
+                            var levelMap: LevelMap = this2.getLevelMap();
+                            var flag2: Bool = cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei && (!(levelMap.hasColl(cx, centerCy)) || levelMap.collisions[cx + centerCy * levelMap.wid] & 4 != 0) || pickFlag && ({ var levelMap2: LevelMap = this2.getLevelMap(); cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei && (levelMap2.collisions[cx + centerCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx + probeY * levelMap2.wid] & 512 != 0; }))); });
                             var flag3: Bool;
                             if (!flag2) {
-                                var levelMap3: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var levelMap3: LevelMap = this2.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid6: Int;
                                 var cellIdx: Int = cx + centerCy * levelMap3.wid;
@@ -348,11 +306,11 @@ class Mimic extends en.Mob {
                             }
                             var flag4: Bool;
                             if (flag3) {
-                                var levelMap4: LevelMap = (this2._level == null ? null : this2._level.map);
-                                var flag5: Bool = eCx >= 0 && eCx < levelMap4.wid && eCenterCy >= 0 && eCenterCy < levelMap4.hei && (!(levelMap4.hasColl(eCx, eCenterCy)) || levelMap4.collisions[eCx + eCenterCy * levelMap4.wid] & 4 != 0) || pickFlag && ({ var levelMap5: LevelMap = (this2._level == null ? null : this2._level.map); eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei && (levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 8 != 0 && (!(levelMap5.hasColl(eCx, eCenterCy + 1)) || ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap5.wid && probeY >= 0 && probeY < levelMap5.hei && levelMap5.collisions[eCx + probeY * levelMap5.wid] & 512 != 0; }))); });
+                                var levelMap4: LevelMap = this2.getLevelMap();
+                                var flag5: Bool = eCx >= 0 && eCx < levelMap4.wid && eCenterCy >= 0 && eCenterCy < levelMap4.hei && (!(levelMap4.hasColl(eCx, eCenterCy)) || levelMap4.collisions[eCx + eCenterCy * levelMap4.wid] & 4 != 0) || pickFlag && ({ var levelMap5: LevelMap = this2.getLevelMap(); eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei && (levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 8 != 0 && (!(levelMap5.hasColl(eCx, eCenterCy + 1)) || ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap5.wid && probeY >= 0 && probeY < levelMap5.hei && levelMap5.collisions[eCx + probeY * levelMap5.wid] & 512 != 0; }))); });
                                 var flag6: Bool;
                                 if (!flag5) {
-                                    var levelMap6: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap6: LevelMap = this2.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid9: Int;
                                     var cellIdx: Int = eCx + eCenterCy * levelMap6.wid;
@@ -402,11 +360,11 @@ class Mimic extends en.Mob {
                                 var sightCheckCase2: Bool = true;
                                 if (flag7) {
                                     for (i in n5...(n7 + 1)) {
-                                        var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
-                                        var flag9: Bool = n19 >= 0 && n19 < levelMap7.wid && i >= 0 && i < levelMap7.hei && (!(levelMap7.hasColl(n19, i)) || levelMap7.collisions[n19 + i * levelMap7.wid] & 4 != 0) || pickFlag && ({ var levelMap8: LevelMap = (this2._level == null ? null : this2._level.map); n19 >= 0 && n19 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (levelMap8.collisions[n19 + i * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(n19, i + 1)) || ({ var probeY: Int = i - 1; n19 >= 0 && n19 < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[n19 + probeY * levelMap8.wid] & 512 != 0; }))); });
+                                        var levelMap7: LevelMap = this2.getLevelMap();
+                                        var flag9: Bool = n19 >= 0 && n19 < levelMap7.wid && i >= 0 && i < levelMap7.hei && (!(levelMap7.hasColl(n19, i)) || levelMap7.collisions[n19 + i * levelMap7.wid] & 4 != 0) || pickFlag && ({ var levelMap8: LevelMap = this2.getLevelMap(); n19 >= 0 && n19 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (levelMap8.collisions[n19 + i * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(n19, i + 1)) || ({ var probeY: Int = i - 1; n19 >= 0 && n19 < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[n19 + probeY * levelMap8.wid] & 512 != 0; }))); });
                                         var flag10: Bool;
                                         if (!flag9) {
-                                            var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
+                                            var levelMap9: LevelMap = this2.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid11: Int;
                                             var cellIdx: Int = n19 + i * levelMap9.wid;
@@ -434,11 +392,11 @@ class Mimic extends en.Mob {
                                     }
                                 } else {
                                     for (i2 in n5...(n7 + 1)) {
-                                        var levelMap10: LevelMap = (this2._level == null ? null : this2._level.map);
-                                        var flag11: Bool = i2 >= 0 && i2 < levelMap10.wid && n19 >= 0 && n19 < levelMap10.hei && (!(levelMap10.hasColl(i2, n19)) || levelMap10.collisions[i2 + n19 * levelMap10.wid] & 4 != 0) || pickFlag && ({ var levelMap11: LevelMap = (this2._level == null ? null : this2._level.map); i2 >= 0 && i2 < levelMap11.wid && n19 >= 0 && n19 < levelMap11.hei && (levelMap11.collisions[i2 + n19 * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(i2, n19 + 1)) || ({ var probeY: Int = n19 - 1; i2 >= 0 && i2 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[i2 + probeY * levelMap11.wid] & 512 != 0; }))); });
+                                        var levelMap10: LevelMap = this2.getLevelMap();
+                                        var flag11: Bool = i2 >= 0 && i2 < levelMap10.wid && n19 >= 0 && n19 < levelMap10.hei && (!(levelMap10.hasColl(i2, n19)) || levelMap10.collisions[i2 + n19 * levelMap10.wid] & 4 != 0) || pickFlag && ({ var levelMap11: LevelMap = this2.getLevelMap(); i2 >= 0 && i2 < levelMap11.wid && n19 >= 0 && n19 < levelMap11.hei && (levelMap11.collisions[i2 + n19 * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(i2, n19 + 1)) || ({ var probeY: Int = n19 - 1; i2 >= 0 && i2 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[i2 + probeY * levelMap11.wid] & 512 != 0; }))); });
                                         var flag12: Bool;
                                         if (!flag11) {
-                                            var levelMap12: LevelMap = (this2._level == null ? null : this2._level.map);
+                                            var levelMap12: LevelMap = this2.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid14: Int;
                                             var cellIdx: Int = i2 + n19 * levelMap12.wid;
@@ -569,17 +527,13 @@ class Mimic extends en.Mob {
         var dynOnChargeStart: (Void -> AnimManager) = () -> {
         atk2.playChargeSfx(null, null);
         var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        loop.setSpeed(cast(inf2.chargeAnimSpd, Float));
         return loop;
     };
         atk2.dynOnChargeStart = dynOnChargeStart;
         var dynOnAttackAnim: (Void -> AnimManager) = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        play.setSpeed(cast(inf2.execAnimSpd, Float));
         return play;
     };
         atk2.dynOnAttackAnim = dynOnAttackAnim;
@@ -607,11 +561,7 @@ class Mimic extends en.Mob {
         if (this.revealer != null) {
             var revealer: Entity = this.revealer;
             var dir: Int = (revealer == null ? this.dir : ((revealer.cx + revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
             super.addThreat(this.revealer, 100.0);
         }
         this.visible = true;
@@ -789,13 +739,13 @@ class Mimic extends en.Mob {
         }
         var flag: Bool;
         if (!this.shouldExplode) {
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                if (!(levelMap.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(levelMap.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap2: LevelMap = this.getLevelMap();
                         var cx: Int = this.cx;
                         var cy: Int = this.cy;
                         flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
@@ -814,13 +764,13 @@ class Mimic extends en.Mob {
         var flag2: Bool;
         if (flag && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget: Entity = this.aTarget;
-            if (aTarget._level != null && (aTarget._level == null ? null : aTarget._level.map) != null) {
-                var levelMap3: LevelMap = (aTarget._level == null ? null : aTarget._level.map);
+            if (aTarget._level != null && aTarget.getLevelMap() != null) {
+                var levelMap3: LevelMap = aTarget.getLevelMap();
                 var cx3: Int = aTarget.cx;
                 var belowATargetCy: Int = aTarget.cy + 1;
-                if (!(levelMap3.hasColl(cx3, belowATargetCy) && aTarget.yr >= (aTarget._level == null ? null : aTarget._level.map).getGroundYr(aTarget.cx, aTarget.cy, aTarget.xr, aTarget.yr) && aTarget.dy == 0.0)) {
+                if (!(levelMap3.hasColl(cx3, belowATargetCy) && aTarget.yr >= aTarget.getLevelMap().getGroundYr(aTarget.cx, aTarget.cy, aTarget.xr, aTarget.yr) && aTarget.dy == 0.0)) {
                     if (!aTarget.ignoreSlopes && Math.abs(aTarget.dy) < 0.1) {
-                        var levelMap4: LevelMap = (aTarget._level == null ? null : aTarget._level.map);
+                        var levelMap4: LevelMap = aTarget.getLevelMap();
                         var cx4: Int = aTarget.cx;
                         var cy2: Int = aTarget.cy;
                         flag2 = cx4 >= 0 && cx4 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei && levelMap4.collisions[cx4 + cy2 * levelMap4.wid] & 512 != 0;

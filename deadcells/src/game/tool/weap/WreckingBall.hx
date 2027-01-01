@@ -146,11 +146,7 @@ class WreckingBall extends tool.Weapon {
                         var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
                         dir2 = ((bullet[0].cx + bullet[0].xr) * 24.0 < ownerX ? -1 : 1);
                     }
-                    var dir4: Int = (dir2 >= 0 ? 1 : -1);
-                    if (owner2.onDirChange != null && owner2.dir != dir4) {
-                        owner2.onDirChange(dir4);
-                    }
-                    @:bypassAccessor owner2.dir = dir4;
+                    owner2.dir = dir2;
                     var y: Float = (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5;
                     lastCoords[0].x = (bullet[0].cx + bullet[0].xr) * 24.0;
                     lastCoords[0].y = y;
@@ -393,22 +389,18 @@ class WreckingBall extends tool.Weapon {
         var owner3: en.Hero = this.owner;
         var flag: Bool;
         if (owner3._level != null) {
-            var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+            var levelMap: LevelMap = owner3.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap2: LevelMap = owner3.getLevelMap();
                 var cx2: Int = owner3.cx;
                 var belowOwnerCy: Int = owner3.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if (levelMap2.hasColl(cx2, belowOwnerCy) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                if (levelMap2.hasColl(cx2, belowOwnerCy) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
                     flag = true;
                 } else if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                    if (owner3._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = owner3._level.map;
-                    }
+                    levelMap3 = owner3.getLevelMap();
                     cx = owner3.cx;
                     cy = owner3.cy;
                     flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;

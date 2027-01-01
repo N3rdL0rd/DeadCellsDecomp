@@ -54,28 +54,16 @@ class Mage360 extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            levelMap3 = this.getLevelMap();
             if (levelMap3 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0;
@@ -110,28 +98,16 @@ class Mage360 extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            levelMap3 = this.getLevelMap();
             if (levelMap3 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0;
@@ -164,28 +140,16 @@ class Mage360 extends en.Mob {
         var flag2: Float;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap3.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap3.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            leftHandOrb2 = null;
-                        } else {
-                            leftHandOrb2 = this._level.map;
-                        }
+                        leftHandOrb2 = this.getLevelMap();
                         cx2 = this.cx;
                         cx = this.cy;
                         flag = cx2 >= 0 && cx2 < leftHandOrb2.wid && cx >= 0 && cx < leftHandOrb2.hei && leftHandOrb2.collisions[cx2 + cx * leftHandOrb2.wid] & 512 != 0;
@@ -459,7 +423,7 @@ class Mage360 extends en.Mob {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var flag: Bool;
@@ -468,7 +432,7 @@ class Mage360 extends en.Mob {
             if (e._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = e.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
             if (roomAt2 != null) {
@@ -476,7 +440,7 @@ class Mage360 extends en.Mob {
                 if (this._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
@@ -486,13 +450,13 @@ class Mage360 extends en.Mob {
                 if (e._level == null) {
                     cellToRoom = -1;
                 } else {
-                    var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap4: LevelMap = e.getLevelMap();
                     var eCx: Int = e.cx;
                     var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
-                flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());
             } else {
                 flag = false;
             }
@@ -558,13 +522,13 @@ class Mage360 extends en.Mob {
 
     public override function behaviourAi(): Void {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

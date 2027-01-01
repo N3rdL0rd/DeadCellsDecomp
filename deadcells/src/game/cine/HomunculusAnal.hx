@@ -410,11 +410,7 @@ class HomunculusAnal extends GameCinematic {
         heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function() {
-        var play: AnimManager = this.hero.spr.get_anim().play("rebirth", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.25;
-        }
-        play.onEnd(this.cm.signal.bind("anim"));
+        this.hero.spr.get_anim().play("rebirth", null, null).setSpeed(1.25).onEnd(this.cm.signal.bind("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_alive, 1.0, 1.0, null); }, 400, null);
@@ -434,11 +430,7 @@ class HomunculusAnal extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 200, null);
         this.cm.__add(() -> {
-        var play: AnimManager = this.hero.spr.get_anim().play("headPopStart", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = animSpd;
-        }
-        play.play("headPopLoop", 99999, true);
+        this.hero.spr.get_anim().play("headPopStart", null, null).setSpeed(animSpd).play("headPopLoop", 99999, true);
         return;
     }, 0, null);
         this.cm.__add(() -> {
@@ -532,11 +524,7 @@ class HomunculusAnal extends GameCinematic {
         }, 50, null);
             this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
-        var startDurationF2: Int = (arg0Hero.dir * -1 >= 0 ? 1 : -1);
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != startDurationF2) {
-            arg0Hero.onDirChange(startDurationF2);
-        }
-        @:bypassAccessor arg0Hero.dir = startDurationF2;
+        arg0Hero.dir = arg0Hero.dir * -1;
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 200, null);

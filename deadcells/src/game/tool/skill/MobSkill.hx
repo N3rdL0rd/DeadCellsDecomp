@@ -105,7 +105,7 @@ class MobSkill extends tool.skill.Skill {
             var rtOwner:Entity = owner4;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                var levelMap: LevelMap = owner4.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -125,11 +125,11 @@ class MobSkill extends tool.skill.Skill {
                     var n6: Int = ownerCenterCy;
                     var n7: Int = eCx;
                     var n8: Int = eCenterCy;
-                    var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                    var levelMap2: LevelMap = owner4.getLevelMap();
                     var flag4: Bool;
                     if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap3: LevelMap = owner4.getLevelMap();
                             if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                                 if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -152,7 +152,7 @@ class MobSkill extends tool.skill.Skill {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap4: LevelMap = owner4.getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -166,11 +166,11 @@ class MobSkill extends tool.skill.Skill {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap5: LevelMap = owner4.getLevelMap();
                         var flag7: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap6: LevelMap = owner4.getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -193,7 +193,7 @@ class MobSkill extends tool.skill.Skill {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap7: LevelMap = owner4.getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -242,11 +242,11 @@ class MobSkill extends tool.skill.Skill {
                         var flag10: Bool = true;
                         if (flag9) {
                             for (i in n5...(n7 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap8: LevelMap = rtOwner.getLevelMap();
                                 var flag11: Bool;
                                 if (!(n20 >= 0 && n20 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n20 >= 0 && n20 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n20 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n20 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        var levelMap9: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap9: LevelMap = rtOwner.getLevelMap();
                                         if (n20 >= 0 && n20 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n20 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n20, i + 1)) {
@@ -269,7 +269,7 @@ class MobSkill extends tool.skill.Skill {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap10: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n20 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -294,11 +294,11 @@ class MobSkill extends tool.skill.Skill {
                             }
                         } else {
                             for (i2 in n5...(n7 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap11: LevelMap = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n20 >= 0 && n20 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n20 >= 0 && n20 < levelMap11.hei ? levelMap11.collisions[i2 + n20 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n20 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        var levelMap12: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap12: LevelMap = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n20 >= 0 && n20 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n20 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n20 + 1)) {
@@ -321,7 +321,7 @@ class MobSkill extends tool.skill.Skill {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap13: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n20 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -679,7 +679,7 @@ class MobSkill extends tool.skill.Skill {
             if (owner._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (owner._level == null ? null : owner._level.map);
+                var levelMap: LevelMap = owner.getLevelMap();
                 roomAt = levelMap.getRoomAt(owner.cx, owner.cy);
             }
         } else {
@@ -689,7 +689,7 @@ class MobSkill extends tool.skill.Skill {
         if (e._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+            var levelMap2: LevelMap = e.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
         }
         return roomAt != roomAt2;

@@ -78,11 +78,7 @@ class StaphyRoomCine extends GameCinematic {
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0Hero: en.Hero = this.hero;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        var dir: Int = ((arg0Hero.dirTo(arg0LilStaphy2)) >= 0 ? 1 : -1);
-        if (arg0LilStaphy.onDirChange != null && arg0LilStaphy.dir != dir) {
-            arg0LilStaphy.onDirChange(dir);
-        }
-        @:bypassAccessor arg0LilStaphy.dir = dir;
+        arg0LilStaphy.dir = arg0Hero.dirTo(arg0LilStaphy2);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);

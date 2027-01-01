@@ -47,19 +47,19 @@ class LightningWall extends en.LevelTrap {
         }
         if (this.rot < 0) {
             this.rot = 0;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var leftCx: Int = this.cx - 1;
             var cy2: Int = this.cy;
             if (levelMap.hasColl(leftCx, cy2)) {
                 this.rot = 1;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var aboveCy: Int = this.cy - 1;
                 if (levelMap2.hasColl(cx2, aboveCy)) {
                     this.rot = 2;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var rightCx: Int = this.cx + 1;
                     var cy3: Int = this.cy;
                     if (levelMap3.hasColl(rightCx, cy3)) {
@@ -96,7 +96,7 @@ class LightningWall extends en.LevelTrap {
         var x: Int = this.cx;
         var y: Int = this.cy;
         while (true) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap.hasColl(x, y)) {
                 break;
             }
@@ -121,14 +121,14 @@ class LightningWall extends en.LevelTrap {
 
     public function setSpot(x: Int, y: Int, active: Bool): Void {
         if (active) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             levelMap.addSpot(28, x, y);
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             levelMap2.addSpot(23, x, y);
         } else {
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             levelMap3.removeSpot(28, x, y);
-            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap4: LevelMap = this.getLevelMap();
             levelMap4.removeSpot(23, x, y);
         }
     }
@@ -257,11 +257,11 @@ class LightningWall extends en.LevelTrap {
     public function hitHero(e: en.Hero, from: tool.FPoint): Void {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var flag: Bool = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1))
-                && !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
+            var flag: Bool = (this.getLevelMap()).hasColl(element1.x, (element1.y + 1))
+                && !((this.getLevelMap()).hasColl(element1.x, element1.y));
             var result: Bool;
             if (flag) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cellIdx: Int = element1.x + element1.y * levelMap.wid;
                 var notResult: Bool;
                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -342,7 +342,7 @@ class LightningWall extends en.LevelTrap {
         if (this.cd.has("active") && !this.cd.hasSetS("wallFx", 0.03, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
             fx2.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.endBallX, this.endBallY, 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, null);
-            var levelMap: LevelMap = this._level == null ? null : this._level.map;
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap.hasColl(Std.int(this.endBallX / 24.0), Std.int(this.endBallY / 24.0))) {
                 this._level.fx.lightningWallEnd(this.endBallX, this.endBallY, this.getWallAng(), 7169732);
             }

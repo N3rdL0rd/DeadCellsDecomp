@@ -127,10 +127,10 @@ class KingsHandBomb extends en.Interactive {
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
         var flag: Bool;
-        if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
-            if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && (this.yr >= (((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr)) && this.dy == 0.0))) {
+        if ((this._level != null) && ((this.getLevelMap()) != null)) {
+            if (!(this.getLevelMap().hasColl(this.cx, this.cy + 1) && (this.yr >= ((this.getLevelMap()).getGroundYr(this.cx, this.cy, this.xr, this.yr)) && this.dy == 0.0))) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -150,7 +150,7 @@ class KingsHandBomb extends en.Interactive {
         }
         if (this.cd.has("announce") && !this.cd.hasSetS("waitFx", 0.03, false)) {
             var cy2: Int = this.cy;
-            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd.getRatio("wait"));
+            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), ((this.getLevelMap()).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd.getRatio("wait"));
         }
         if ((this.cd.getF("alive")) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;

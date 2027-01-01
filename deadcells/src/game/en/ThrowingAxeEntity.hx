@@ -36,11 +36,7 @@ class ThrowingAxeEntity extends Entity {
         this.lastCx = this.originCx = this.cx;
         this.lastCy = this.originCy = this.cy;
         this.updateStatus();
-        var dir: Int = (from.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = from.dir;
         this.set_canTouch(true);
         var speed: Null<Float> = this.infos.props.speed;
         this.dx = Math.cos(angle) * 0.9 * cast(speed, Float) * this.dir;
@@ -72,7 +68,7 @@ class ThrowingAxeEntity extends Entity {
     public function updateStatus(): Void {
         this.lastCx = this.cx;
         this.lastCy = this.cy;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var hardColl: Bool;
@@ -100,18 +96,18 @@ class ThrowingAxeEntity extends Entity {
                 cx = this.cx;
                 var cy: Int;
                 cy = this.cy;
-                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap2: LevelMap = self.getLevelMap();
                 var flag2: Bool;
                 if (levelMap2 == null) {
                     flag2 = true;
                 } else {
-                    var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                    var levelMap3: LevelMap = self.getLevelMap();
                     var levelMap4: LevelMap;
                     var flag3: Bool = (originCx >= 0 && originCx < levelMap3.wid && originCy >= 0 && originCy < levelMap3.hei) && (!(levelMap3.hasColl(originCx, originCy) && levelMap3.collisions[originCx + originCy * levelMap3.wid] & 4 == 0))
-                        || ({ levelMap4 = (self._level == null ? null : self._level.map); originCx >= 0 && originCx < levelMap4.wid && originCy >= 0 && originCy < levelMap4.hei && (levelMap4.collisions[originCx + originCy * levelMap4.wid] & 8 != 0 && (!(levelMap4.hasColl(originCx, originCy + 1)) || ({ var probeY: Int = originCy - 1; originCx >= 0 && originCx < levelMap4.wid && probeY >= 0 && probeY < levelMap4.hei && levelMap4.collisions[originCx + probeY * levelMap4.wid] & 512 != 0; }))); });
+                        || ({ levelMap4 = self.getLevelMap(); originCx >= 0 && originCx < levelMap4.wid && originCy >= 0 && originCy < levelMap4.hei && (levelMap4.collisions[originCx + originCy * levelMap4.wid] & 8 != 0 && (!(levelMap4.hasColl(originCx, originCy + 1)) || ({ var probeY: Int = originCy - 1; originCx >= 0 && originCx < levelMap4.wid && probeY >= 0 && probeY < levelMap4.hei && levelMap4.collisions[originCx + probeY * levelMap4.wid] & 512 != 0; }))); });
                     if (!flag3) {
                         if (omitted != null) {
-                            var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
+                            var levelMap5: LevelMap = self.getLevelMap();
                             var n: Int = cast(null, Int);
                             var cellIdx: Int = originCx + originCy * levelMap5.wid;
                             if (cellIdx >= levelMap5.fastSpots.length) {
@@ -129,18 +125,18 @@ class ThrowingAxeEntity extends Entity {
                 }
                 var flag5: Bool;
                 if (flag2) {
-                    var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
+                    var levelMap6: LevelMap = self.getLevelMap();
                     var flag6: Bool;
                     if (levelMap6 == null) {
                         flag6 = true;
                     } else {
-                        var levelMap7: LevelMap = (self._level == null ? null : self._level.map);
+                        var levelMap7: LevelMap = self.getLevelMap();
                         var levelMap8: LevelMap;
                         var flag7: Bool = (cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei) && (!(levelMap7.hasColl(cx, cy) && levelMap7.collisions[cx + cy * levelMap7.wid] & 4 == 0))
-                            || ({ levelMap8 = (self._level == null ? null : self._level.map); cx >= 0 && cx < levelMap8.wid && cy >= 0 && cy < levelMap8.hei && (levelMap8.collisions[cx + cy * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[cx + probeY * levelMap8.wid] & 512 != 0; }))); });
+                            || ({ levelMap8 = self.getLevelMap(); cx >= 0 && cx < levelMap8.wid && cy >= 0 && cy < levelMap8.hei && (levelMap8.collisions[cx + cy * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[cx + probeY * levelMap8.wid] & 512 != 0; }))); });
                         if (!flag7) {
                             if (omitted != null) {
-                                var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
+                                var levelMap9: LevelMap = self.getLevelMap();
                                 var n4: Int = cast(null, Int);
                                 var cellIdx: Int = cx + cy * levelMap9.wid;
                                 if (cellIdx >= levelMap9.fastSpots.length) {
@@ -196,18 +192,18 @@ class ThrowingAxeEntity extends Entity {
                     var flag12: Bool = true;
                     if (flag10) {
                         for (i in originCx...cx + 1) {
-                            var levelMap10: LevelMap = (self._level == null ? null : self._level.map);
+                            var levelMap10: LevelMap = self.getLevelMap();
                             var flag11: Bool;
                             if (levelMap10 == null) {
                                 flag11 = true;
                             } else {
-                                var levelMap11: LevelMap = (self._level == null ? null : self._level.map);
+                                var levelMap11: LevelMap = self.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag13: Bool = (originCy2 >= 0 && originCy2 < levelMap11.wid && i >= 0 && i < levelMap11.hei) && (!(levelMap11.hasColl(originCy2, i) && levelMap11.collisions[originCy2 + i * levelMap11.wid] & 4 == 0))
-                                    || ({ levelMap12 = (self._level == null ? null : self._level.map); originCy2 >= 0 && originCy2 < levelMap12.wid && i >= 0 && i < levelMap12.hei && (levelMap12.collisions[originCy2 + i * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(originCy2, i + 1)) || ({ var probeY: Int = i - 1; originCy2 >= 0 && originCy2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[originCy2 + probeY * levelMap12.wid] & 512 != 0; }))); });
+                                    || ({ levelMap12 = self.getLevelMap(); originCy2 >= 0 && originCy2 < levelMap12.wid && i >= 0 && i < levelMap12.hei && (levelMap12.collisions[originCy2 + i * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(originCy2, i + 1)) || ({ var probeY: Int = i - 1; originCy2 >= 0 && originCy2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[originCy2 + probeY * levelMap12.wid] & 512 != 0; }))); });
                                 if (!flag13) {
                                     if (omitted != null) {
-                                        var levelMap13: LevelMap = (self._level == null ? null : self._level.map);
+                                        var levelMap13: LevelMap = self.getLevelMap();
                                         var n15: Int = cast(null, Int);
                                         var cellIdx: Int = originCy2 + i * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -237,18 +233,18 @@ class ThrowingAxeEntity extends Entity {
                         }
                     } else {
                         for (i2 in originCx...cx + 1) {
-                            var levelMap14: LevelMap = (self._level == null ? null : self._level.map);
+                            var levelMap14: LevelMap = self.getLevelMap();
                             var flag15: Bool;
                             if (levelMap14 == null) {
                                 flag15 = true;
                             } else {
-                                var levelMap15: LevelMap = (self._level == null ? null : self._level.map);
+                                var levelMap15: LevelMap = self.getLevelMap();
                                 var levelMap16: LevelMap;
                                 var flag16: Bool = (i2 >= 0 && i2 < levelMap15.wid && originCy2 >= 0 && originCy2 < levelMap15.hei) && (!(levelMap15.hasColl(i2, originCy2) && levelMap15.collisions[i2 + originCy2 * levelMap15.wid] & 4 == 0))
-                                    || ({ levelMap16 = (self._level == null ? null : self._level.map); i2 >= 0 && i2 < levelMap16.wid && originCy2 >= 0 && originCy2 < levelMap16.hei && (levelMap16.collisions[i2 + originCy2 * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(i2, originCy2 + 1)) || ({ var probeY: Int = originCy2 - 1; i2 >= 0 && i2 < levelMap16.wid && probeY >= 0 && probeY < levelMap16.hei && levelMap16.collisions[i2 + probeY * levelMap16.wid] & 512 != 0; }))); });
+                                    || ({ levelMap16 = self.getLevelMap(); i2 >= 0 && i2 < levelMap16.wid && originCy2 >= 0 && originCy2 < levelMap16.hei && (levelMap16.collisions[i2 + originCy2 * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(i2, originCy2 + 1)) || ({ var probeY: Int = originCy2 - 1; i2 >= 0 && i2 < levelMap16.wid && probeY >= 0 && probeY < levelMap16.hei && levelMap16.collisions[i2 + probeY * levelMap16.wid] & 512 != 0; }))); });
                                 if (!flag16) {
                                     if (omitted != null) {
-                                        var levelMap17: LevelMap = (self._level == null ? null : self._level.map);
+                                        var levelMap17: LevelMap = self.getLevelMap();
                                         var n18: Int = cast(null, Int);
                                         var cellIdx: Int = i2 + originCy2 * levelMap17.wid;
                                         if (cellIdx >= levelMap17.fastSpots.length) {
@@ -358,11 +354,7 @@ class ThrowingAxeEntity extends Entity {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -381,19 +373,11 @@ class ThrowingAxeEntity extends Entity {
                     var n17: Int = centerCy;
                     var n18: Int = eCx;
                     var n19: Int = eCenterCy;
-                    if ((this : Entity)._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = (this : Entity)._level.map;
-                    }
+                    levelMap2 = (this : Entity).getLevelMap();
                     var flag6: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -416,11 +400,7 @@ class ThrowingAxeEntity extends Entity {
                     }
                     var flag7: Bool;
                     if (!flag6) {
-                        if ((this : Entity)._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = (this : Entity)._level.map;
-                        }
+                        levelMap4 = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -434,19 +414,11 @@ class ThrowingAxeEntity extends Entity {
                     }
                     var flag8: Bool;
                     if (flag7) {
-                        if ((this : Entity)._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = (this : Entity)._level.map;
-                        }
+                        levelMap5 = (this : Entity).getLevelMap();
                         var flag9: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -469,11 +441,7 @@ class ThrowingAxeEntity extends Entity {
                         }
                         var flag3: Bool;
                         if (!flag9) {
-                            if ((this : Entity)._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = (this : Entity)._level.map;
-                            }
+                            levelMap7 = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -522,19 +490,11 @@ class ThrowingAxeEntity extends Entity {
                         var flag11: Bool = true;
                         if (flag10) {
                             for (i in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag5: Bool;
                                 if (!(n32 >= 0 && n32 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n32 >= 0 && n32 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n32 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n32 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n32 >= 0 && n32 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n32 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n32, i + 1)) {
@@ -557,11 +517,7 @@ class ThrowingAxeEntity extends Entity {
                                 }
                                 var flag12: Bool;
                                 if (!flag5) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n32 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -587,19 +543,11 @@ class ThrowingAxeEntity extends Entity {
                             }
                         } else {
                             for (i2 in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n32 >= 0 && n32 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n32 >= 0 && n32 < levelMap11.hei ? levelMap11.collisions[i2 + n32 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n32 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n32 >= 0 && n32 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n32 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n32 + 1)) {
@@ -622,11 +570,7 @@ class ThrowingAxeEntity extends Entity {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n32 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {

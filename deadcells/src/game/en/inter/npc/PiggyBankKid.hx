@@ -16,10 +16,7 @@ class PiggyBankKid extends en.inter.Npc {
         super.autoPlace(r, "PiggyBankKid", 1);
         this.radius = 24.0;
         this.hei = 60.0;
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
     }
 
     public override function initSpeechDeck(): Void {
@@ -39,11 +36,7 @@ class PiggyBankKid extends en.inter.Npc {
         this.piggy = this._level.getEntities(en.inter.PiggyBank)[0];
         var piggy: en.inter.PiggyBank = this.piggy;
         var dir: Int = (piggy == null ? this.dir : ((piggy.cx + piggy.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainKidIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("GuillainKidCrying", 2, 0.2, () -> this.crying);
@@ -78,11 +71,7 @@ class PiggyBankKid extends en.inter.Npc {
         if (Math.sqrt((cx2 - heroCx) * (cx2 - heroCx) + (cy2 - heroCy) * (cy2 - heroCy)) > 9.0) {
             var piggy: en.inter.PiggyBank = this.piggy;
             var dir: Int = (piggy == null ? this.dir : ((piggy.cx + piggy.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
             this.headFlip = false;
             return;
         }

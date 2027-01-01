@@ -38,18 +38,18 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap4 = this._level == null ? null : this._level.map;
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                levelMap = this._level == null ? null : this._level.map;
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    levelMap2 = this._level == null ? null : this._level.map;
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this._level == null ? null : this._level.map;
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -57,7 +57,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this._level == null ? null : this._level.map;
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -84,18 +84,18 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap4 = this._level == null ? null : this._level.map;
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                levelMap = this._level == null ? null : this._level.map;
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    levelMap2 = this._level == null ? null : this._level.map;
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this._level == null ? null : this._level.map;
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -103,7 +103,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this._level == null ? null : this._level.map;
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -135,19 +135,12 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         atk.fxStartFrame = Std.int(cast(inf.props.delay, Float));
         atk.addFrontRect(inf.radius, 2.0, null, null, false);
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -168,11 +161,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         this.repelArea.setRelativePos(this, 1.0, -1.0);
         this.repelSkill.fxStartFrame = Std.int(cast(this.repelSkillInf.props.delay, Float));
         this.repelSkill.dynOnAttackAnim = function() {
-        var play: AnimManager = this.spr.get_anim().play(this.repelSkillInf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(this.repelSkillInf.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(this.repelSkillInf.execAnim, null, null).setSpeed(cast(this.repelSkillInf.execAnimSpd, Float)).stopOnLastFrame();
         this.repelSkill.playReleaseSfx(null, null);
     };
         var repelSkill: OldSkill = this.repelSkill;

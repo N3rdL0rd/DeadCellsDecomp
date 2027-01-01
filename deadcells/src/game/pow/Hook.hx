@@ -264,11 +264,7 @@ class HookSource extends Entity {
 
     public function new(source: Entity) {
         super(source._level, source.cx, source.cy);
-        var dir: Int = (source.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = source.dir;
         this.hei = source.hei;
         this.radius = source.radius;
         super.set_targetable(false);

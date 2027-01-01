@@ -250,7 +250,7 @@ class Starfury extends tool.Weapon {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
-                    var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                    var levelMap: LevelMap = owner3.getLevelMap();
                     var eCx3: Int = e.cx;
                     var eCy3: Int = e.cy;
                     flag3 = !(eCx3 >= 0 && eCx3 < levelMap.wid && eCy3 >= 0 && eCy3 < levelMap.hei)
@@ -276,15 +276,11 @@ class Starfury extends tool.Weapon {
                         var n7: Int = n3;
                         var n8: Int = cx2;
                         var n9: Int = n5;
-                        var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                        var levelMap2: LevelMap = owner3.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag5: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei ? levelMap2.collisions[cx + n3 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0) {
-                            if (owner3._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = owner3._level.map;
-                            }
+                            levelMap3 = owner3.getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, n3 + 1)) {
@@ -304,7 +300,7 @@ class Starfury extends tool.Weapon {
                         }
                         var flag6: Bool;
                         if (!flag5) {
-                            var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                            var levelMap4: LevelMap = owner3.getLevelMap();
                             var n10: Int = cast(null, Int);
                             var cellIdx: Int = cx + n3 * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -318,15 +314,11 @@ class Starfury extends tool.Weapon {
                         }
                         var flag7: Bool;
                         if (flag6) {
-                            var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                            var levelMap5: LevelMap = owner3.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag8: Bool;
                             if (!(cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei ? levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 4 == 0) {
-                                if (owner3._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = owner3._level.map;
-                                }
+                                levelMap6 = owner3.getLevelMap();
                                 if (cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
                                     if (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(cx2, n5 + 1)) {
@@ -346,7 +338,7 @@ class Starfury extends tool.Weapon {
                             }
                             var flag9: Bool;
                             if (!flag8) {
-                                var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                var levelMap7: LevelMap = owner3.getLevelMap();
                                 var n12: Int = cast(null, Int);
                                 var cellIdx: Int = cx2 + n5 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -394,15 +386,11 @@ class Starfury extends tool.Weapon {
                             var flag11: Bool = true;
                             if (flag10) {
                                 for (i2 in n6...n8 + 1) {
-                                    var levelMap8: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                    var levelMap8: LevelMap = owner3.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag12: Bool;
                                     if (!(n25 >= 0 && n25 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei ? levelMap8.collisions[n25 + i2 * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i2 * levelMap8.wid] & 4 == 0) {
-                                        if (owner3._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = owner3._level.map;
-                                        }
+                                        levelMap9 = owner3.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap9.wid && i2 >= 0 && i2 < levelMap9.hei) {
                                             if (levelMap9.collisions[n25 + i2 * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n25, i2 + 1)) {
@@ -422,7 +410,7 @@ class Starfury extends tool.Weapon {
                                     }
                                     var flag13: Bool;
                                     if (!flag12) {
-                                        var levelMap10: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                        var levelMap10: LevelMap = owner3.getLevelMap();
                                         var n27: Int = cast(null, Int);
                                         var cellIdx: Int = n25 + i2 * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -448,15 +436,11 @@ class Starfury extends tool.Weapon {
                                 }
                             } else {
                                 for (i3 in n6...n8 + 1) {
-                                    var levelMap11: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                    var levelMap11: LevelMap = owner3.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag14: Bool;
                                     if (!(i3 >= 0 && i3 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i3 >= 0 && i3 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i3 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i3 + n25 * levelMap11.wid] & 4 == 0) {
-                                        if (owner3._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = owner3._level.map;
-                                        }
+                                        levelMap12 = owner3.getLevelMap();
                                         if (i3 >= 0 && i3 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                             if (levelMap12.collisions[i3 + n25 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i3, n25 + 1)) {
@@ -476,7 +460,7 @@ class Starfury extends tool.Weapon {
                                     }
                                     var flag15: Bool;
                                     if (!flag14) {
-                                        var levelMap13: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                        var levelMap13: LevelMap = owner3.getLevelMap();
                                         var n30: Int = cast(null, Int);
                                         var cellIdx: Int = i3 + n25 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {

@@ -28,7 +28,7 @@ class TumulusTimedShooter extends en.LevelTrap {
         this.end = new tool.CPoint(this.cx, this.cy);
         var limit: Int = 10;
         while (true) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var endCx: Int = this.end.cx;
             var endCy: Int = this.end.cy;
             if (levelMap.hasColl(endCx, endCy)) {

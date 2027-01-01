@@ -106,10 +106,10 @@ class CarmillaMask extends en.Interactive {
             h.spr.get_anim().play("lookAtHimself", null, null).onEnd(() -> gc.cm.signal("anim1"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "anim1");
-        if (!(((this._level == null ? null : this._level.game.user)).itemMeta.hasRevealedItem("Simon"))) {
-            if (!((this._level == null ? null : this._level.game.user)).itemMeta.hasUnlockedItem("Simon")) {
+        if (!((this.getUser()).itemMeta.hasRevealedItem("Simon"))) {
+            if (!(this.getUser()).itemMeta.hasUnlockedItem("Simon")) {
                 gc.cm.__add(function() {
-        ((this._level == null ? null : this._level.game.user)).itemMeta.revealItem("Simon", true);
+        (this.getUser()).itemMeta.revealItem("Simon", true);
     }, 0, null);
                 gc.cm.__add(() -> this._level.game.log.blueprint("Simon", "Always", true, false), 0, null);
             }

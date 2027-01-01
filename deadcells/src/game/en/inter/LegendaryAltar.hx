@@ -239,23 +239,19 @@ class LegendaryAltar extends en.Interactive {
         var flag: Bool;
         if (super.canBeActivated(by) && this.item != null) {
             if (by._level != null) {
-                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap: LevelMap = by.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
+                    var levelMap2: LevelMap = by.getLevelMap();
                     var byCx: Int = by.cx;
                     var belowByCy: Int = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            if (by._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = by._level.map;
-                            }
+                            levelMap3 = by.getLevelMap();
                             cx = by.cx;
                             cy = by.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -278,7 +274,7 @@ class LegendaryAltar extends en.Interactive {
             var by2: Entity = by;
             var hasColl: Bool;
             hasColl = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
-                && (by._level == null ? null : by._level.map).hasColl(this.cx, this.cy);
+                && by.getLevelMap().hasColl(this.cx, this.cy);
         var flag3: Bool;
         if (hasColl) {
             flag3 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
@@ -292,16 +288,12 @@ class LegendaryAltar extends en.Interactive {
                 var n8: Int = byCenterCy;
                 var n9: Int = cx;
                 var n10: Int = centerCy;
-                var levelMap5: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap5: LevelMap = by.getLevelMap();
                 var levelMap6: LevelMap;
                 var flag4: Bool;
                 if (!(byCx >= 0 && byCx < levelMap5.wid && byCenterCy >= 0 && byCenterCy < levelMap5.hei) || levelMap5.hasColl(byCx, byCenterCy) && levelMap5.collisions[byCx + byCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag2) {
-                        if (by._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = by._level.map;
-                        }
+                        levelMap6 = by.getLevelMap();
                         if (byCx >= 0 && byCx < levelMap6.wid && byCenterCy >= 0 && byCenterCy < levelMap6.hei) {
                             if (levelMap6.collisions[byCx + byCenterCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(byCx, byCenterCy + 1)) {
@@ -324,7 +316,7 @@ class LegendaryAltar extends en.Interactive {
                 }
                 var flag5: Bool;
                 if (!flag4) {
-                    var levelMap8: LevelMap = (by._level == null ? null : by._level.map);
+                    var levelMap8: LevelMap = by.getLevelMap();
                     var n11: Int = cast(n2, Int);
                     var cellIdx: Int = byCx + byCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
@@ -338,16 +330,12 @@ class LegendaryAltar extends en.Interactive {
                 }
                 var flag6: Bool;
                 if (flag5) {
-                    var levelMap9: LevelMap = (by._level == null ? null : by._level.map);
+                    var levelMap9: LevelMap = by.getLevelMap();
                     var levelMap7: LevelMap;
                     var flag7: Bool;
                     if (!(cx >= 0 && cx < levelMap9.wid && centerCy >= 0 && centerCy < levelMap9.hei) || levelMap9.hasColl(cx, centerCy) && levelMap9.collisions[cx + centerCy * levelMap9.wid] & 4 == 0) {
                         if (flag2) {
-                            if (by._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = by._level.map;
-                            }
+                            levelMap7 = by.getLevelMap();
                             if (cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei) {
                                 if (levelMap7.collisions[cx + centerCy * levelMap7.wid] & 8 != 0) {
                                     if (levelMap7.hasColl(cx, centerCy + 1)) {
@@ -370,7 +358,7 @@ class LegendaryAltar extends en.Interactive {
                     }
                     var flag8: Bool;
                     if (!flag7) {
-                        var levelMap10: LevelMap = (by._level == null ? null : by._level.map);
+                        var levelMap10: LevelMap = by.getLevelMap();
                         var n13: Int = cast(n2, Int);
                         var cellIdx: Int = cx + centerCy * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -420,16 +408,12 @@ class LegendaryAltar extends en.Interactive {
                     if (flag9) {
                         var n28: Int;
                         for (i in n7...(n9 + 1)) {
-                            var levelMap11: LevelMap = (by2._level == null ? null : by2._level.map);
+                            var levelMap11: LevelMap = by2.getLevelMap();
                             var levelMap12: LevelMap;
                             var flag11: Bool;
                             if (!(n26 >= 0 && n26 < levelMap11.wid && i >= 0 && i < levelMap11.hei) || (n26 >= 0 && n26 < levelMap11.wid && i >= 0 && i < levelMap11.hei ? levelMap11.collisions[n26 + i * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[n26 + i * levelMap11.wid] & 4 == 0) {
                                 if (flag2) {
-                                    if (by2._level == null) {
-                                        levelMap12 = null;
-                                    } else {
-                                        levelMap12 = by2._level.map;
-                                    }
+                                    levelMap12 = by2.getLevelMap();
                                     if (n26 >= 0 && n26 < levelMap12.wid && i >= 0 && i < levelMap12.hei) {
                                         if (levelMap12.collisions[n26 + i * levelMap12.wid] & 8 != 0) {
                                             if (levelMap12.hasColl(n26, i + 1)) {
@@ -452,7 +436,7 @@ class LegendaryAltar extends en.Interactive {
                             }
                             var flag12: Bool;
                             if (!flag11) {
-                                var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
+                                var levelMap13: LevelMap = by2.getLevelMap();
                                 var n29: Int = cast(n2, Int);
                                 var wid4: Int;
                                 var cellIdx: Int = n26 + i * levelMap13.wid;
@@ -479,16 +463,12 @@ class LegendaryAltar extends en.Interactive {
                     } else {
                         var n32: Int;
                         for (i2 in n7...(n9 + 1)) {
-                            var levelMap14: LevelMap = (by2._level == null ? null : by2._level.map);
+                            var levelMap14: LevelMap = by2.getLevelMap();
                             var levelMap15: LevelMap;
                             var flag13: Bool;
                             if (!(i2 >= 0 && i2 < levelMap14.wid && n26 >= 0 && n26 < levelMap14.hei) || (i2 >= 0 && i2 < levelMap14.wid && n26 >= 0 && n26 < levelMap14.hei ? levelMap14.collisions[i2 + n26 * levelMap14.wid] & 1 != 0 : true) && levelMap14.collisions[i2 + n26 * levelMap14.wid] & 4 == 0) {
                                 if (flag2) {
-                                    if (by2._level == null) {
-                                        levelMap15 = null;
-                                    } else {
-                                        levelMap15 = by2._level.map;
-                                    }
+                                    levelMap15 = by2.getLevelMap();
                                     if (i2 >= 0 && i2 < levelMap15.wid && n26 >= 0 && n26 < levelMap15.hei) {
                                         if (levelMap15.collisions[i2 + n26 * levelMap15.wid] & 8 != 0) {
                                             if (levelMap15.hasColl(i2, n26 + 1)) {
@@ -511,7 +491,7 @@ class LegendaryAltar extends en.Interactive {
                             }
                             var flag14: Bool;
                             if (!flag13) {
-                                var levelMap16: LevelMap = (by2._level == null ? null : by2._level.map);
+                                var levelMap16: LevelMap = by2.getLevelMap();
                                 var n33: Int = cast(n2, Int);
                                 var wid7: Int;
                                 var cellIdx: Int = i2 + n26 * levelMap16.wid;
@@ -610,11 +590,7 @@ class LegendaryAltar extends en.Interactive {
         }
         var levelMap17: LevelMap;
         if (!flag3) {
-            if (this._level == null) {
-                levelMap17 = null;
-            } else {
-                levelMap17 = this._level.map;
-            }
+            levelMap17 = this.getLevelMap();
         } else {
             return true;
         }
@@ -694,7 +670,7 @@ class LegendaryAltar extends en.Interactive {
             if (this._level == null) {
                 cellToRoom2 = -1;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
@@ -704,7 +680,7 @@ class LegendaryAltar extends en.Interactive {
             if (is._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap2: LevelMap = (is._level == null ? null : is._level.map);
+                var levelMap2: LevelMap = is.getLevelMap();
                 var isCx: Int = is.cx;
                 var isCy: Int = is.cy;
                 var cellToRoom2: Int = (isCx >= 0 && isCx < levelMap2.wid && isCy >= 0 && isCy < levelMap2.hei ? levelMap2.cellToRoom[isCx + isCy * levelMap2.wid] : -1);
@@ -757,7 +733,7 @@ class LegendaryAltar extends en.Interactive {
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0) {
             canRecycle = this._level.game.data.cgData.numRecycling > 0;
         } else {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             canRecycle = user.itemMeta.canRecycle();
         }
         this.needsLongPress = canRecycle;

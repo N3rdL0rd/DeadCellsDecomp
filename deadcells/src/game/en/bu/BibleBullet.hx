@@ -44,11 +44,7 @@ class BibleBullet extends en.Bullet {
         baseAtk.sourceWeapon = atk.sourceWeapon;
         this.baseAtk = baseAtk;
         this.radius = 28.799999999999997;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.switchToMagicOnPierce = false;
         this.hitCount = 0;
         this.destroyOnCinematic = false;
@@ -211,7 +207,7 @@ class BibleBullet extends en.Bullet {
         parent = parent3;
         var hasColl: Bool;
         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-            var levelMap: LevelMap = (parent3._level == null ? null : parent3._level.map);
+            var levelMap: LevelMap = parent3.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
             hasColl = levelMap.hasColl(eCx, eCy);
@@ -233,12 +229,12 @@ class BibleBullet extends en.Bullet {
             var n7: Int = parentCenterCy;
             var n8: Int = eCx;
             var n9: Int = eCenterCy;
-            var levelMap2: LevelMap = (parent3._level == null ? null : parent3._level.map);
+            var levelMap2: LevelMap = parent3.getLevelMap();
             var levelMap3: LevelMap;
             var flag3: Bool;
             if (!(parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei) || levelMap2.hasColl(parentCx, parentCenterCy) && levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 4 == 0) {
                 if (flag2) {
-                    levelMap3 = (parent3._level == null ? null : parent3._level.map);
+                    levelMap3 = parent3.getLevelMap();
                     flag3 = parentCx >= 0 && parentCx < levelMap3.wid && parentCenterCy >= 0 && parentCenterCy < levelMap3.hei && (levelMap3.collisions[parentCx + parentCenterCy * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(parentCx, parentCenterCy + 1)) || ({ var rtIndex = parentCenterCy - 1; parentCx >= 0 && parentCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[parentCx + (rtIndex) * levelMap3.wid] & 512 != 0; })));
                 } else {
                     flag3 = false;
@@ -248,7 +244,7 @@ class BibleBullet extends en.Bullet {
             }
             var flag4: Bool;
             if (!flag3) {
-                var levelMap4: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                var levelMap4: LevelMap = parent3.getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = parentCx + parentCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -262,12 +258,12 @@ class BibleBullet extends en.Bullet {
             }
             var flag5: Bool;
             if (flag4) {
-                var levelMap5: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                var levelMap5: LevelMap = parent3.getLevelMap();
                 var levelMap6: LevelMap;
                 var flag6: Bool;
                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag2) {
-                        levelMap6 = (parent3._level == null ? null : parent3._level.map);
+                        levelMap6 = parent3.getLevelMap();
                         flag6 = eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei && (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(eCx, eCenterCy + 1)) || ({ var rtIndex = eCenterCy - 1; eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0; })));
                     } else {
                         flag6 = false;
@@ -277,7 +273,7 @@ class BibleBullet extends en.Bullet {
                 }
                 var flag7: Bool;
                 if (!flag6) {
-                    var levelMap7: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                    var levelMap7: LevelMap = parent3.getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -324,12 +320,12 @@ class BibleBullet extends en.Bullet {
             var result: Bool = true;
             if (flag8) {
                 for (i in n6...n8 + 1) {
-                    var levelMap8: LevelMap = (parent._level == null ? null : parent._level.map);
+                    var levelMap8: LevelMap = parent.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag9: Bool;
                     if (!(n24 >= 0 && n24 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n24 >= 0 && n24 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n24 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n24 + i * levelMap8.wid] & 4 == 0) {
                         if (flag2) {
-                            levelMap9 = (parent._level == null ? null : parent._level.map);
+                            levelMap9 = parent.getLevelMap();
                             flag9 = n24 >= 0 && n24 < levelMap9.wid && i >= 0 && i < levelMap9.hei && (levelMap9.collisions[n24 + i * levelMap9.wid] & 8 != 0 && (!(levelMap9.hasColl(n24, i + 1)) || ({ var rtIndex = i - 1; n24 >= 0 && n24 < levelMap9.wid && rtIndex >= 0 && rtIndex < levelMap9.hei && levelMap9.collisions[n24 + (rtIndex) * levelMap9.wid] & 512 != 0; })));
                         } else {
                             flag9 = false;
@@ -339,7 +335,7 @@ class BibleBullet extends en.Bullet {
                     }
                     var flag10: Bool;
                     if (!flag9) {
-                        var levelMap10: LevelMap = (parent._level == null ? null : parent._level.map);
+                        var levelMap10: LevelMap = parent.getLevelMap();
                         var n26: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n24 + i * levelMap10.wid;
@@ -365,12 +361,12 @@ class BibleBullet extends en.Bullet {
                 }
             } else {
                 for (i2 in n6...n8 + 1) {
-                    var levelMap11: LevelMap = (parent._level == null ? null : parent._level.map);
+                    var levelMap11: LevelMap = parent.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag11: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n24 >= 0 && n24 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n24 >= 0 && n24 < levelMap11.hei ? levelMap11.collisions[i2 + n24 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n24 * levelMap11.wid] & 4 == 0) {
                         if (flag2) {
-                            levelMap12 = (parent._level == null ? null : parent._level.map);
+                            levelMap12 = parent.getLevelMap();
                             flag11 = i2 >= 0 && i2 < levelMap12.wid && n24 >= 0 && n24 < levelMap12.hei && (levelMap12.collisions[i2 + n24 * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(i2, n24 + 1)) || ({ var rtIndex = n24 - 1; i2 >= 0 && i2 < levelMap12.wid && rtIndex >= 0 && rtIndex < levelMap12.hei && levelMap12.collisions[i2 + (rtIndex) * levelMap12.wid] & 512 != 0; })));
                         } else {
                             flag11 = false;
@@ -380,7 +376,7 @@ class BibleBullet extends en.Bullet {
                     }
                     var flag12: Bool;
                     if (!flag11) {
-                        var levelMap13: LevelMap = (parent._level == null ? null : parent._level.map);
+                        var levelMap13: LevelMap = parent.getLevelMap();
                         var n29: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n24 * levelMap13.wid;

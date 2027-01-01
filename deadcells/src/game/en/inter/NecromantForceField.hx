@@ -63,7 +63,7 @@ class NecromantForceField extends en.Interactive {
         this.radius = 12.0;
         this.cHei = 1;
         while (true) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var diff: Int = this.cy - this.cHei;
             if (levelMap.hasColl(cx2, diff)) {
@@ -226,13 +226,13 @@ class NecromantForceField extends en.Interactive {
     public function applyCollisions(): Void {
         var cHei: Int = this.cHei;
         for (d in 0...cHei) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var c: Int = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
             c = c | 32;
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c;
         }
     }

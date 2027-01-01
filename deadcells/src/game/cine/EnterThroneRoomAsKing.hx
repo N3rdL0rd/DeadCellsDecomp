@@ -161,11 +161,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         arg0Cd.setF("heroRolling", 0.4 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
-        var reverse: AnimManager = this.hero.spr.get_anim().play("rolling", null, null).reverse();
-        if (!reverse.destroyed && reverse.stack.length > 0) {
-            reverse.stack[reverse.stack.length - 1].speed = 2.0;
-        }
-        reverse.loop(null);
+        this.hero.spr.get_anim().play("rolling", null, null).reverse().setSpeed(2.0).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);

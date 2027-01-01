@@ -60,7 +60,7 @@ class Knight extends en.inter.Npc {
         if (this.gotKilled()) {
             var e: LightTip = super.createLightTip(null);
             e.addActivate(Lang.t._("Examiner"), null, null);
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (!user.itemMeta.hasPermanentItem("TrainingUnlock") && this.progress >= 4 && !this.hasDroppedKey) {
                 var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TrainingUnlock", null), true, false);
                 e.init();
@@ -79,17 +79,7 @@ class Knight extends en.inter.Npc {
         if (this.cd.has("chatted")) {
             if (this.gotKilled()) {
                 h2 = this.h;
-                var text: String = Lang.t._("Elle est morte.");
-                if (h2.life > 0 && !h2.destroyed) {
-                    h2.say(text, null, null, null);
-                    if (h2.lastSay != null) {
-                        var cd2: tool.Cooldown = h2.cd;
-                        var cd3: tool.Cooldown = h2.cd;
-                        cd2.setF("keepSaying", h2.cd.getF("keepSaying") / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        h2.lastSay.hideBg();
-                        h2.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                h2.sayAside(Lang.t._("Elle est morte."));
             } else {
                 var text: String = Lang.t._("Vous avez mieux à faire...");
                 if (this.life > 0 && !this.destroyed) {
@@ -107,7 +97,7 @@ class Knight extends en.inter.Npc {
         }
         var onComplete: (Void -> Void) = function() {
             this.h.spr.get_anim().stopWithStateAnims();
-            (this._level == null ? null : this._level.game.user).story.incNpcProgress(this.npcId);
+            this.getUser().story.incNpcProgress(this.npcId);
             this.closeAllSays();
             this.stopTalking();
             this._level.viewport.track(this.h, null);
@@ -192,27 +182,16 @@ class Knight extends en.inter.Npc {
             });
             gc1.cm.__add(function() {
                 var arg0H: Entity = this.h;
-                var dir: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-                if (arg0H.onDirChange != null && arg0H.dir != dir) {
-                    arg0H.onDirChange(dir);
-                }
-                @:bypassAccessor arg0H.dir = dir;
+                arg0H.dir = arg0H.dir * -1;
             }, 0, null);
             gc1.cm.__add(function() {}, 700, null);
             gc1.cm.__add(function() {
                 var arg0H: Entity = this.h;
-                var dir: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-                if (arg0H.onDirChange != null && arg0H.dir != dir) {
-                    arg0H.onDirChange(dir);
-                }
-                @:bypassAccessor arg0H.dir = dir;
+                arg0H.dir = arg0H.dir * -1;
             }, 0, null);
             gc1.cm.__add(function() {}, 500, null);
             gc1.cm.__add(function() {
-                var play: AnimManager = this.h.spr.get_anim().play("what", null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = 1.5;
-                }
+                this.h.spr.get_anim().play("what", null, null).setSpeed(1.5);
             }, 0, null);
             gc1.cm.__add(function() {}, 600, null);
             gc1.cm.__add(() -> this.say(Lang.t._("On croirait presque que cette île est vivante."), 12589080, null, null), 0, null);
@@ -280,38 +259,20 @@ class Knight extends en.inter.Npc {
             });
             gc3.cm.__add(function() {
                 var arg0H: Entity = this.h;
-                var dir: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-                if (arg0H.onDirChange != null && arg0H.dir != dir) {
-                    arg0H.onDirChange(dir);
-                }
-                @:bypassAccessor arg0H.dir = dir;
+                arg0H.dir = arg0H.dir * -1;
             }, 0, null);
             gc3.cm.__add(function() {}, 500, null);
             gc3.cm.__add(function() {
                 var value: Float;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = Lang.t._("Et c'est récent...");
-                if (arg0H.life > 0 && !arg0H.destroyed) {
-                    arg0H.say(text, null, null, null);
-                    if (arg0H.lastSay != null) {
-                        var cd2: tool.Cooldown = arg0H.cd;
-                        var cd3: tool.Cooldown = arg0H.cd;
-                        cd2.setF("keepSaying", arg0H.cd.getF("keepSaying") / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        arg0H.lastSay.hideBg();
-                        arg0H.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                arg0H.sayAside(Lang.t._("Et c'est récent..."));
             }, 0, null);
             gc3.cm.__add(function() {}, 0, "");
             gc3.cm.__add(() -> this.closeAllSays(), 0, null);
             gc3.cm.__add(function() {
                 var arg0H: Entity = this.h;
-                var dir: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-                if (arg0H.onDirChange != null && arg0H.dir != dir) {
-                    arg0H.onDirChange(dir);
-                }
-                @:bypassAccessor arg0H.dir = dir;
+                arg0H.dir = arg0H.dir * -1;
             }, 0, null);
             gc3.cm.__add(function() {}, 700, null);
             gc3.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
@@ -342,17 +303,7 @@ class Knight extends en.inter.Npc {
                 var value: Float;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = Lang.t._("Oh... Intéressant !");
-                if (arg0H.life > 0 && !arg0H.destroyed) {
-                    arg0H.say(text, null, null, null);
-                    if (arg0H.lastSay != null) {
-                        var cd2: tool.Cooldown = arg0H.cd;
-                        var cd3: tool.Cooldown = arg0H.cd;
-                        cd2.setF("keepSaying", arg0H.cd.getF("keepSaying") / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        arg0H.lastSay.hideBg();
-                        arg0H.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                arg0H.sayAside(Lang.t._("Oh... Intéressant !"));
             }, 0, null);
             gc3.cm.__add(function() {}, 0, "");
             gc3.cm.__add(() -> this.closeAllSays(), 0, null);
@@ -376,7 +327,7 @@ class Knight extends en.inter.Npc {
                 this.h.sayAside(Lang.t._("Morte depuis un moment."));
                 end;
                 this.closeAllSays();
-                if (!(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("BroadSword")) {
+                if (!this.getUser().itemMeta.hasRevealedItem("BroadSword")) {
                     (new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword")).init();
                 }
                 this.h.removeAllAffects(0);
@@ -392,7 +343,7 @@ class Knight extends en.inter.Npc {
         if (this.cd.hasSetS("dropLoot", 99999.0, false)) {
             return;
         }
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (!user.itemMeta.hasRevealedItem("BroadSword")) {
             var e: en.loot.Blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword");
             e.init();
@@ -466,7 +417,7 @@ class Knight extends en.inter.Npc {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
-                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap7: LevelMap = this.getLevelMap();
                 var hCx: Int = h.cx;
                 var hCy: Int = h.cy;
                 hasColl = levelMap7.hasColl(hCx, hCy);
@@ -485,19 +436,11 @@ class Knight extends en.inter.Npc {
                     var n9: Int = centerCy;
                     var n: Int = hCx;
                     var n10: Int = hCenterCy;
-                    if ((this : Entity)._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = (this : Entity)._level.map;
-                    }
+                    levelMap = (this : Entity).getLevelMap();
                     var flag5: Bool;
                     if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if ((this : Entity)._level == null) {
-                                levelMap2 = null;
-                            } else {
-                                levelMap2 = (this : Entity)._level.map;
-                            }
+                            levelMap2 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) {
                                 if (levelMap2.collisions[cx + centerCy * levelMap2.wid] & 8 != 0) {
                                     if (levelMap2.hasColl(cx, centerCy + 1)) {
@@ -520,11 +463,7 @@ class Knight extends en.inter.Npc {
                     }
                     var flag6: Bool;
                     if (!flag5) {
-                        if ((this : Entity)._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = (this : Entity)._level.map;
-                        }
+                        levelMap3 = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap3.wid;
                         if (cellIdx >= levelMap3.fastSpots.length) {
@@ -538,19 +477,11 @@ class Knight extends en.inter.Npc {
                     }
                     var flag7: Bool;
                     if (flag6) {
-                        if ((this : Entity)._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = (this : Entity)._level.map;
-                        }
+                        levelMap4 = (this : Entity).getLevelMap();
                         var flag8: Bool;
                         if (!(hCx >= 0 && hCx < levelMap4.wid && hCenterCy >= 0 && hCenterCy < levelMap4.hei) || levelMap4.hasColl(hCx, hCenterCy) && levelMap4.collisions[hCx + hCenterCy * levelMap4.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = (this : Entity)._level.map;
-                                }
+                                levelMap5 = (this : Entity).getLevelMap();
                                 if (hCx >= 0 && hCx < levelMap5.wid && hCenterCy >= 0 && hCenterCy < levelMap5.hei) {
                                     if (levelMap5.collisions[hCx + hCenterCy * levelMap5.wid] & 8 != 0) {
                                         if (levelMap5.hasColl(hCx, hCenterCy + 1)) {
@@ -573,11 +504,7 @@ class Knight extends en.inter.Npc {
                         }
                         var flag9: Bool;
                         if (!flag8) {
-                            if ((this : Entity)._level == null) {
-                                levelMap6 = null;
-                            } else {
-                                levelMap6 = (this : Entity)._level.map;
-                            }
+                            levelMap6 = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = hCx + hCenterCy * levelMap6.wid;
                             if (cellIdx >= levelMap6.fastSpots.length) {
@@ -626,11 +553,11 @@ class Knight extends en.inter.Npc {
                         var flag11: Bool = true;
                         if (flag10) {
                             for (i in n8...(n + 1)) {
-                                var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap8: LevelMap = rtOwner.getLevelMap();
                                 var flag12: Bool;
                                 if (!(n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n23 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n23 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        var levelMap9: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap9: LevelMap = rtOwner.getLevelMap();
                                         if (n23 >= 0 && n23 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n23 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n23, i + 1)) {
@@ -653,7 +580,7 @@ class Knight extends en.inter.Npc {
                                 }
                                 var flag3: Bool;
                                 if (!flag12) {
-                                    var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap10: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n23 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -678,11 +605,11 @@ class Knight extends en.inter.Npc {
                             }
                         } else {
                             for (i2 in n8...(n + 1)) {
-                                var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap11: LevelMap = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei ? levelMap11.collisions[i2 + n23 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n23 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        var levelMap12: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap12: LevelMap = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n23 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n23 + 1)) {
@@ -705,7 +632,7 @@ class Knight extends en.inter.Npc {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap13: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n23 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -801,13 +728,13 @@ class Knight extends en.inter.Npc {
         }
         var flag4: Bool;
         if (flag2) {
-            if (h._level != null && (h._level == null ? null : h._level.map) != null) {
-                var groundMap: LevelMap = (h._level == null ? null : h._level.map);
+            if (h._level != null && h.getLevelMap() != null) {
+                var groundMap: LevelMap = h.getLevelMap();
                 var groundX: Int = h.cx;
                 var groundY: Int = h.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && h.yr >= h.getLevelMap().getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0)) {
                     if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                        var slopeMap: LevelMap = (h._level == null ? null : h._level.map);
+                        var slopeMap: LevelMap = h.getLevelMap();
                         var slopeX: Int = h.cx;
                         var slopeY: Int = h.cy;
                         flag4 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

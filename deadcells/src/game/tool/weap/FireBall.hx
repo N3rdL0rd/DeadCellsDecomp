@@ -123,16 +123,16 @@ class FireBall extends tool.Weapon {
                 var cy2: Int = cy;
                 var n2: Int = x;
                 var lam: Int = y;
-        var sightAMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightAMap: LevelMap = sightSrc.getLevelMap();
         var sightA: Bool;
         if (sightAMap == null) {
             sightA = true;
         } else {
-            var sightAM: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+            var sightAM: LevelMap = sightSrc.getLevelMap();
             var sightAOpen: Bool;
             if (!(cx2 >= 0 && cx2 < sightAM.wid && cy2 >= 0 && cy2 < sightAM.hei) || sightAM.hasColl(cx2, cy2) && sightAM.collisions[cx2 + cy2 * sightAM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightAW: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightAW: LevelMap = sightSrc.getLevelMap();
                     sightAOpen = cx2 >= 0 && cx2 < sightAW.wid && cy2 >= 0 && cy2 < sightAW.hei && (sightAW.collisions[cx2 + cy2 * sightAW.wid] & 8 != 0 && (!(sightAW.hasColl(cx2, cy2 + 1)) || ({ var rtIndex = cy2 - 1; cx2 >= 0 && cx2 < sightAW.wid && rtIndex >= 0 && rtIndex < sightAW.hei && sightAW.collisions[cx2 + (rtIndex) * sightAW.wid] & 512 != 0; })));
                 } else {
                     sightAOpen = false;
@@ -142,7 +142,7 @@ class FireBall extends tool.Weapon {
             }
             if (!sightAOpen) {
                 if (sightSpot != null) {
-                    var sightAS: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightAS: LevelMap = sightSrc.getLevelMap();
                     var sightABit: Int = cast(sightSpot, Int);
                     var sightAI: Int = cx2 + cy2 * sightAS.wid;
                     if (sightAI >= sightAS.fastSpots.length) {
@@ -160,16 +160,16 @@ class FireBall extends tool.Weapon {
         }
         var sightBad: Bool;
         if (sightA) {
-        var sightBMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightBMap: LevelMap = sightSrc.getLevelMap();
         var sightB: Bool;
         if (sightBMap == null) {
             sightB = true;
         } else {
-            var sightBM: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+            var sightBM: LevelMap = sightSrc.getLevelMap();
             var sightBOpen: Bool;
             if (!(n2 >= 0 && n2 < sightBM.wid && lam >= 0 && lam < sightBM.hei) || sightBM.hasColl(n2, lam) && sightBM.collisions[n2 + lam * sightBM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightBW: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightBW: LevelMap = sightSrc.getLevelMap();
                     sightBOpen = n2 >= 0 && n2 < sightBW.wid && lam >= 0 && lam < sightBW.hei && (sightBW.collisions[n2 + lam * sightBW.wid] & 8 != 0 && (!(sightBW.hasColl(n2, lam + 1)) || ({ var rtIndex = lam - 1; n2 >= 0 && n2 < sightBW.wid && rtIndex >= 0 && rtIndex < sightBW.hei && sightBW.collisions[n2 + (rtIndex) * sightBW.wid] & 512 != 0; })));
                 } else {
                     sightBOpen = false;
@@ -179,7 +179,7 @@ class FireBall extends tool.Weapon {
             }
             if (!sightBOpen) {
                 if (sightSpot != null) {
-                    var sightBS: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightBS: LevelMap = sightSrc.getLevelMap();
                     var sightBBit: Int = cast(sightSpot, Int);
                     var sightBI: Int = n2 + lam * sightBS.wid;
                     if (sightBI >= sightBS.fastSpots.length) {
@@ -233,16 +233,16 @@ class FireBall extends tool.Weapon {
             var clear: Bool = true;
             if (steep) {
                 for (i in cx2...n2 + 1) {
-        var sightPMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightPMap: LevelMap = sightSrc.getLevelMap();
         var sightP: Bool;
         if (sightPMap == null) {
             sightP = true;
         } else {
-            var sightPM: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+            var sightPM: LevelMap = sightSrc.getLevelMap();
             var sightPOpen: Bool;
             if (!(walk >= 0 && walk < sightPM.wid && i >= 0 && i < sightPM.hei) || sightPM.hasColl(walk, i) && sightPM.collisions[walk + i * sightPM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightPW: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightPW: LevelMap = sightSrc.getLevelMap();
                     sightPOpen = walk >= 0 && walk < sightPW.wid && i >= 0 && i < sightPW.hei && (sightPW.collisions[walk + i * sightPW.wid] & 8 != 0 && (!(sightPW.hasColl(walk, i + 1)) || ({ var rtIndex = i - 1; walk >= 0 && walk < sightPW.wid && rtIndex >= 0 && rtIndex < sightPW.hei && sightPW.collisions[walk + (rtIndex) * sightPW.wid] & 512 != 0; })));
                 } else {
                     sightPOpen = false;
@@ -252,7 +252,7 @@ class FireBall extends tool.Weapon {
             }
             if (!sightPOpen) {
                 if (sightSpot != null) {
-                    var sightPS: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightPS: LevelMap = sightSrc.getLevelMap();
                     var sightPBit: Int = cast(sightSpot, Int);
                     var sightPI: Int = walk + i * sightPS.wid;
                     if (sightPI >= sightPS.fastSpots.length) {
@@ -280,16 +280,16 @@ class FireBall extends tool.Weapon {
                 }
             } else {
                 for (i in cx2...n2 + 1) {
-        var sightQMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightQMap: LevelMap = sightSrc.getLevelMap();
         var sightQ: Bool;
         if (sightQMap == null) {
             sightQ = true;
         } else {
-            var sightQM: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+            var sightQM: LevelMap = sightSrc.getLevelMap();
             var sightQOpen: Bool;
             if (!(i >= 0 && i < sightQM.wid && walk >= 0 && walk < sightQM.hei) || sightQM.hasColl(i, walk) && sightQM.collisions[i + walk * sightQM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightQW: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightQW: LevelMap = sightSrc.getLevelMap();
                     sightQOpen = i >= 0 && i < sightQW.wid && walk >= 0 && walk < sightQW.hei && (sightQW.collisions[i + walk * sightQW.wid] & 8 != 0 && (!(sightQW.hasColl(i, walk + 1)) || ({ var rtIndex = walk - 1; i >= 0 && i < sightQW.wid && rtIndex >= 0 && rtIndex < sightQW.hei && sightQW.collisions[i + (rtIndex) * sightQW.wid] & 512 != 0; })));
                 } else {
                     sightQOpen = false;
@@ -299,7 +299,7 @@ class FireBall extends tool.Weapon {
             }
             if (!sightQOpen) {
                 if (sightSpot != null) {
-                    var sightQS: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+                    var sightQS: LevelMap = sightSrc.getLevelMap();
                     var sightQBit: Int = cast(sightSpot, Int);
                     var sightQI: Int = i + walk * sightQS.wid;
                     if (sightQI >= sightQS.fastSpots.length) {

@@ -113,7 +113,7 @@ class TrainingDoor extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.addActivate(Lang.t._("Ouvrir"), null, null);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user.itemMeta.hasPermanentItem("TrainingUnlock") && !this.isOpen) {
             this.open();
         }

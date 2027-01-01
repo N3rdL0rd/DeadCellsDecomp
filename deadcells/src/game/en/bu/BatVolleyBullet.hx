@@ -27,11 +27,7 @@ class BatVolleyBullet extends en.Bullet {
         this.itemInf = Data.item.byId.get("BatVolley");
         this.radius = 24.0;
         this.frict = 1.0;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         super.initOrigin(from.get_shootX(), from.get_shootY());
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("kill", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
@@ -95,17 +91,13 @@ class BatVolleyBullet extends en.Bullet {
 
     public override function onStep(): Void {
         var self = this;
-        var levelMap: LevelMap = this._level == null ? null : this._level.map;
+        var levelMap: LevelMap = this.getLevelMap();
         var x: Float = this.spr == null ? (this.cx + this.xr) * 24.0 : this.spr.x;
         var nextX: Int = Std.int((x + this.dir * 15) / 24.0);
         var hasCollOnNextSpot: Bool = levelMap.hasColl(nextX, this.cy);
         if (hasCollOnNextSpot && !this.destroyed) {
             if (this.bigBrains) {
-                var newDir: Int = self.dir * -1 >= 0 ? 1 : -1;
-                if (self.onDirChange != null && self.dir != newDir) {
-                    self.onDirChange(newDir);
-                }
-                @:bypassAccessor self.dir = newDir;
+                self.dir = self.dir * -1;
                 self.dx *= -1.0;
                 self.hitWallCount++;
             } else {

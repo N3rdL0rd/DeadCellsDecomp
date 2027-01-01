@@ -583,11 +583,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var nemesisTarget2: Entity = this.nemesisTarget;
             var dir = nemesisTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 ? -1 : 1);
-            var newCx2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != newCx2) {
-                this.onDirChange(newCx2);
-            }
-            @:bypassAccessor this.dir = newCx2;
+            this.dir = dir;
             var targetDx: Float = this.nemesisTarget.dx;
             var nemesisTargetCx: Float = this.nemesisTarget.cx;
             var nemesisTargetDx = this.nemesisTarget.dx;
@@ -657,11 +653,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.dashTo((newCx + 0.5) * 24.0);
                 var nemesisTarget4: Entity = this.nemesisTarget;
                 var dir5 = nemesisTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (nemesisTarget4.cx + nemesisTarget4.xr) * 24.0 ? -1 : 1);
-                var dir6: Int = (-dir5 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir6) {
-                    this.onDirChange(dir6);
-                }
-                @:bypassAccessor this.dir = dir6;
+                this.dir = -dir5;
                 this.get_mvWalk().onEndJump = function() {
                     if (this.nemesisTarget != null) {
                         this.bump((-this.dir * 0.3 + this.nemesisTarget.dx) * cast(inf.props.bump, Float), 0.0, true);
@@ -794,11 +786,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     this.firewaveAtk.playChargeSfx(null, null);
                 }
-                var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
-                play.stopOnLastFrame();
+                this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
                 if (inf.fxId != null) {
                     var fxId: String = inf.fxId;
                     var speed: Float = cast(inf.chargeAnimSpd, Float) * this.firewaveAtk.getCastSpeed();
@@ -808,10 +796,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.firewaveAtk.dynOnCharging = function(r): Void { this.fxChargeHand(r, inf.charge); };
             this.firewaveAtk.dynOnAttackAnim = () -> {
-                var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
                 return;
             };
             var shockDir:Int = 0;
@@ -882,22 +867,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
                 for (d in 0...Std.int(cast(dist, Float) + minDist)) {
                     cx = this.cx + d * shockDir;
-                    if (this._level == null) {
-                        playDuration = null;
-                    } else {
-                        playDuration = this._level.map;
-                    }
+                    playDuration = this.getLevelMap();
                     var this5: en.mob.boss.Queen = this;
                     var cy2: Int = this5.cy;
                     var belowCy: Int = cy2 + 1;
                     var hasColl2: Bool;
                     if (playDuration.hasColl(cx, belowCy)) {
-                        var levelMap2: LevelMap;
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
+                        var levelMap2: LevelMap = this.getLevelMap();
                         var cy3: Int = this.cy;
                         hasColl2 = levelMap2.hasColl(cx, cy3);
                     } else {
@@ -922,22 +898,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 for (d in 0...Std.int(cast(dist, Float) + minDist)) {
                     cx = this.cx + -d * shockDir;
-                    if (this._level == null) {
-                        grabAttack2 = null;
-                    } else {
-                        grabAttack2 = this._level.map;
-                    }
+                    grabAttack2 = this.getLevelMap();
                     grabAttack3 = this;
                     var cy5: Int = grabAttack3.cy;
                     var belowCy: Int = cy5 + 1;
                     var hasColl: Bool;
                     if (grabAttack2.hasColl(cx, belowCy)) {
-                        var levelMap3: LevelMap;
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        var levelMap3: LevelMap = this.getLevelMap();
                         var cy6: Int = this.cy;
                         hasColl = levelMap3.hasColl(cx, cy6);
                     } else {
@@ -982,17 +949,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         cellX = this.cx + this.xr;
                         dir11 = ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                     }
-                    var hasColl2: Int = (dir11 >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != hasColl2) {
-                        this.onDirChange(hasColl2);
-                    }
-                    @:bypassAccessor this.dir = hasColl2;
+                    this.dir = dir11;
                 }
                 if (inf.chargeAnim != null) {
-                    var stopOnLastFrame: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).stopOnLastFrame();
-                    if (!stopOnLastFrame.destroyed && stopOnLastFrame.stack.length > 0) {
-                        stopOnLastFrame.stack[stopOnLastFrame.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                    }
+                    this.spr.get_anim().play(inf.chargeAnim, null, null).stopOnLastFrame().setSpeed(cast(inf.chargeAnimSpd, Float));
                 }
                 this.overshieldAttack.playChargeSfx(null, null);
                 this.disableRepellingForS(inf.charge, null);
@@ -1004,10 +964,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var left: Int;
                 var n2: Float;
                 if (inf.execAnim != null) {
-                    var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                    }
+                    this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
                 }
                 var bump: Float = this.dir * cast(inf.props.bump, Float);
                 var life: Int = this.life;
@@ -1057,12 +1014,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var tr0_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(r, en.inter.Door) || Std.is(r, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: level.LevelMap = this.getLevelMap();
                     var tr0_eCx: Int = r.cx;
                     var tr0_eCy: Int = r.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -1082,21 +1034,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var tr0_var29: Int = centerCy;
                         var tr0_var30: Int = rCx;
                         var tr0_var31: Int = rCenterCy;
-                        var levelMap: level.LevelMap;
-                        if ((this : Entity)._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = (this : Entity)._level.map;
-                        }
+                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                         var tr0_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -1119,12 +1061,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -1139,21 +1076,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr0_var44: Bool;
                             if (!(rCx >= 0 && rCx < levelMap.wid && rCenterCy >= 0 && rCenterCy < levelMap.hei) || levelMap.hasColl(rCx, rCenterCy) && levelMap.collisions[rCx + rCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (rCx >= 0 && rCx < levelMap.wid && rCenterCy >= 0 && rCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[rCx + rCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(rCx, rCenterCy + 1)) {
@@ -1176,12 +1103,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = rCx + rCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -1231,21 +1153,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -1268,12 +1180,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -1299,21 +1206,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -1336,12 +1233,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -1483,9 +1375,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.grabAttack.dynOnChargeStart = () -> {
                 announced = false;
                 var play: AnimManager = this.spr.get_anim().play(this.idleToAnim(inf.chargeAnim), null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.chargeAnimSpd, Float));
                 play.play(inf.chargeAnim, 1, true);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -1506,11 +1396,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var cellX: Float = this.cx + this.xr;
                         dir7 = ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                     }
-                    var dir8: Int = (dir7 >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir8) {
-                        this.onDirChange(dir8);
-                    }
-                    @:bypassAccessor this.dir = dir8;
+                    this.dir = dir7;
                     this.fxChargeHand(r * 1.5, inf.charge);
                 }
                 return;
@@ -1521,9 +1407,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.grabAttack.dynOnAttackAnim = () -> {
                 var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.execAnimSpd, Float));
                 return play;
             };
             this.grabAttack.dynOnExecute = (r) -> {
@@ -1533,7 +1417,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.grabAttack.playReleaseSfx(null, null);
                 if(this.nemesisTarget==null || !Std.is(this.nemesisTarget,en.Hero)) return;
                 if(this.grabAttack.getTouchingAreaFor(this.nemesisTarget)==null || this.nemesisTarget.affects[3].length>0){
-                    var play: AnimManager = this.spr.get_anim().play("grabMiss", null, null);         if (!play.destroyed && play.stack.length > 0) {             play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);         }         return;     }
+                    this.spr.get_anim().play("grabMiss", null, null).setSpeed(cast(inf.execAnimSpd, Float));         return;     }
                 this.grabAttack.playHitSfx(null, null);
                 var hero: en.Hero = (cast this.nemesisTarget : en.Hero);
                 this.grabbedHero = hero;
@@ -1545,11 +1429,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     grabbedHeroX = (grabbedHero3.cx + grabbedHero3.xr)*24.0;
                     dir3 = ((this.cx + this.xr) * 24.0 < grabbedHeroX ? -1 : 1);
                 }
-                var dir9: Int = (dir3 >= 0 ? 1 : -1);
-                if (grabbedHero2.onDirChange != null && grabbedHero2.dir != dir9) {
-                    grabbedHero2.onDirChange(dir9);
-                }
-                @:bypassAccessor grabbedHero2.dir = dir9;
+                grabbedHero2.dir = dir3;
                 this.grabbedHero.spr.get_anim().play("Choke", null, null).loop(null);
                 this.grabbedHero.setDepth(Const.DP_ROOM_MAIN);
                 this.setDepth(Const.DP_ROOM_MAIN);
@@ -1571,11 +1451,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.throwHeroSkill.dynOnChargeStart = () -> {
             ticksDone = 0;
             if (!this.cd.has("noThrowDmgOnce")) {
-                var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-                }
-                play.stopOnLastFrame();
+                this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).stopOnLastFrame();
             }
             return;
         };
@@ -1676,9 +1552,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         this.throwHeroSkill.dynOnAttackAnim = () -> {
             var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-            }
+            play.setSpeed(cast(inf2.execAnimSpd, Float));
             return play;
         };
         this.throwHeroSkill.dynOnChargeComplete = () -> {
@@ -1721,10 +1595,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.shockWaveAtk.dynNeedFacing = () -> false;
             this.shockWaveAtk.dynOnChargeStart = function(): Void {
                 if (inf.chargeAnim != null) {
-                    var stopOnLastFrame: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).stopOnLastFrame();
-                    if (!stopOnLastFrame.destroyed && stopOnLastFrame.stack.length > 0) {
-                        stopOnLastFrame.stack[stopOnLastFrame.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                    }
+                    this.spr.get_anim().play(inf.chargeAnim, null, null).stopOnLastFrame().setSpeed(cast(inf.chargeAnimSpd, Float));
                 }
                 var chargeAnimSpd: Float;
                 if (inf.fxId != null) {
@@ -1763,10 +1634,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.shockWaveAtk.dynOnAttackAnim = () -> {
                 if (inf.execAnim != null) {
-                    var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                    }
+                    this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
                 }
                 return;
             };
@@ -1944,12 +1812,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var tr1_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(r, en.inter.Door) || Std.is(r, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: level.LevelMap = this.getLevelMap();
                     var tr1_eCx: Int = r.cx;
                     var tr1_eCy: Int = r.cy;
                     hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -1969,21 +1832,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var tr1_var29: Int = centerCy;
                         var tr1_var30: Int = rCx;
                         var tr1_var31: Int = rCenterCy;
-                        var levelMap: level.LevelMap;
-                        if ((this : Entity)._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = (this : Entity)._level.map;
-                        }
+                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                         var tr1_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -2006,12 +1859,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var tr1_var40: Bool;
                         if (!tr1_var37) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -2026,21 +1874,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var tr1_var341: Bool;
                         if (tr1_var40) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr1_var44: Bool;
                             if (!(rCx >= 0 && rCx < levelMap.wid && rCenterCy >= 0 && rCenterCy < levelMap.hei) || levelMap.hasColl(rCx, rCenterCy) && levelMap.collisions[rCx + rCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (rCx >= 0 && rCx < levelMap.wid && rCenterCy >= 0 && rCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[rCx + rCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(rCx, rCenterCy + 1)) {
@@ -2063,12 +1901,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             var tr1_var45: Bool;
                             if (!tr1_var44) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = rCx + rCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -2118,21 +1951,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var58: Bool;
                                     if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -2155,12 +1978,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -2186,21 +2004,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                             } else {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -2223,12 +2031,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -2384,10 +2187,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.tauntAtk.dynOnChargeStart = () -> {
             var taunt: String;
             var n8: Int;
-            var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float));
             if (this.nemesisTarget!=null && (cast this.nemesisTarget : en.Hero).hasSkin("king", null)) {
                 var random: Int = Std.random(taunts.length - 1 + 1);
                 taunt = taunts[random];
@@ -2399,11 +2199,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         this.tauntAtk.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-            }
-            play.play("idleIdleDefense", 1, true);
+            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).play("idleIdleDefense", 1, true);
             return;
         };
         this.tauntAtk.dynOnChargeComplete = () -> {};
@@ -2507,11 +2303,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.dashTo(newFootX);
             var nemesisTarget7: Entity = this.nemesisTarget;
-            var dir5: Int = (-(newFootX < (nemesisTarget7.cx + nemesisTarget7.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir5) {
-                this.onDirChange(dir5);
-            }
-            @:bypassAccessor this.dir = dir5;
+            this.dir = -(newFootX < (nemesisTarget7.cx + nemesisTarget7.xr) * 24.0 ? -1 : 1);
             this.spr.get_anim().stopWithStateAnims();
             this.backDashSkill.playReleaseSfx(null, null);
             if (!this.get_isInCutScreenPhase()) {
@@ -2538,10 +2330,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var dist: Float;
                 var framesToSec: Float;
                 if (inf.chargeAnim != null) {
-                    var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                    }
+                    this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float));
                 }
                 this.parrySkill.playChargeSfx(null, null);
                 this.attackReceivedMemory.melee = 0;
@@ -2593,11 +2382,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     dir8=((this.cx+this.xr)*24.0>(nemesisTarget5.cx+nemesisTarget5.xr)*24.0?-1:1);
                 }
-                var dir9: Int = (dir8 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir9) {
-                    this.onDirChange(dir9);
-                }
-                @:bypassAccessor this.dir = dir9;
+                this.dir = dir8;
                 var parrySkill: OldSkill = this.parrySkill;
                 if (parrySkill.chargeF > 0.0) {
                     framesToSec = parrySkill.framesToSec(parrySkill.chargeF);
@@ -2662,11 +2447,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cellX: Float = this.cx + this.xr;
                     dir10 = ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                 }
-                var dir11: Int = (dir10 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir11) {
-                    this.onDirChange(dir11);
-                }
-                @:bypassAccessor this.dir = dir11;
+                this.dir = dir10;
                 nbBullet = 0;
                 announced = false;
                 this.startHandSmokeS(inf.charge + inf.lockAiAfter * 0.5);
@@ -2738,11 +2519,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         framesToSec=((this.cx+this.xr)*24.0>(nemesisTarget3.cx+nemesisTarget3.xr)*24.0?-1:1);
                     }
-                    var dir15: Int = (framesToSec >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir15) {
-                        this.onDirChange(dir15);
-                    }
-                    @:bypassAccessor this.dir = dir15;
+                    this.dir = framesToSec;
                     var n5: Int = 0;
                     while(n5 < capturedBullets.length){
                         bullet = capturedBullets[n5];
@@ -2937,9 +2714,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.repelBulletSkill.dynOnAttackAnim = function(): AnimManager {
                 var play: AnimManager = this.spr.get_anim().play("loadThrowBullets", null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.execAnimSpd, Float));
                 play.play(inf.execAnim, 1, true);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
@@ -3027,16 +2802,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cellX: Float = this.cx + this.xr;
                     dir4 = ((focusedGrenade3.cx + focusedGrenade3.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                 }
-                var dir17: Int = (dir4 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir17) {
-                    this.onDirChange(dir17);
-                }
-                @:bypassAccessor this.dir = dir17;
+                this.dir = dir4;
                 this.disableGrenadeSkill.playChargeSfx(null, null);
                 var play: AnimManager = this.spr.get_anim().play(this.idleToAnim(inf.chargeAnim), null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.chargeAnimSpd, Float));
                 play.play(inf.chargeAnim, 99999, true);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -3072,11 +2841,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var cellX: Float = this.cx + this.xr;
                             dir12 = ((focusedGrenade3.cx + focusedGrenade3.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                         }
-                        var dir18: Int = (dir12 >= 0 ? 1 : -1);
-                        if (this.onDirChange != null && this.dir != dir18) {
-                            this.onDirChange(dir18);
-                        }
-                        @:bypassAccessor this.dir = dir18;
+                        this.dir = dir12;
                         var disableGrenadeSkill: tool.skill.OldMobSkill = this.disableGrenadeSkill;
                         var dir: Float = disableGrenadeSkill.chargeMaxF - disableGrenadeSkill.chargeF;
                         var chargeMaxF2: Float = disableGrenadeSkill.chargeMaxF;
@@ -3245,11 +3010,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.removeRootAtk.fxStartFrame = -Std.int(13.0 / cast(inf.chargeAnimSpd, Float));
             this.removeRootAtk.dynOnChargeStart = () -> {
                 this.startDelayedBreach();
-                var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
-                play.stopOnLastFrame();
+                this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
                 this.removeRootAtk.playChargeSfx(null, null);
                 this.startHandSmokeS(inf.charge);
                 return;
@@ -3285,15 +3046,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cellX: Float = this.cx + this.xr;
                     dir2 = ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                 }
-                var dir19: Int = (dir2 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir19) {
-                    this.onDirChange(dir19);
-                }
-                @:bypassAccessor this.dir = dir19;
-                var stopOnLastFrame: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).stopOnLastFrame();
-                if (!stopOnLastFrame.destroyed && stopOnLastFrame.stack.length > 0) {
-                    stopOnLastFrame.stack[stopOnLastFrame.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                this.dir = dir2;
+                this.spr.get_anim().play(inf.chargeAnim, null, null).stopOnLastFrame().setSpeed(cast(inf.chargeAnimSpd, Float));
                 var fxId: String = inf.fxId;
                 var dir10: Float = cast(inf.chargeAnimSpd, Float) * this.groundStompAnswerAtk.getCastSpeed();
                 this.playFx(fxId, dir10, this.groundStompAnswerAtk);
@@ -3303,9 +3057,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.groundStompAnswerAtk.dynOnAttackAnim = function(): AnimManager {
                 var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.execAnimSpd, Float));
                 return play;
             };
             this.groundStompAnswerAtk.dynOnChargeComplete = function(): Void { this.groundStompAnswerAtk.playReleaseSfx(null, null); };
@@ -3398,12 +3150,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var tr0_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(r, en.inter.Door) || Std.is(r, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: level.LevelMap = this.getLevelMap();
                     var tr0_eCx: Int = r.cx;
                     var tr0_eCy: Int = r.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -3423,21 +3170,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var tr0_var29: Int = centerCy;
                         var tr0_var30: Int = rCx;
                         var tr0_var31: Int = rCenterCy;
-                        var levelMap: level.LevelMap;
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = tr0_rtOwner0._level.map;
-                        }
+                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                         var tr0_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -3460,12 +3197,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            var levelMap: level.LevelMap;
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tr0_rtOwner0._level.map;
-                            }
+                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -3480,21 +3212,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            var levelMap: level.LevelMap;
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tr0_rtOwner0._level.map;
-                            }
+                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                             var tr0_var44: Bool;
                             if (!(rCx >= 0 && rCx < levelMap.wid && rCenterCy >= 0 && rCenterCy < levelMap.hei) || levelMap.hasColl(rCx, rCenterCy) && levelMap.collisions[rCx + rCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     if (rCx >= 0 && rCx < levelMap.wid && rCenterCy >= 0 && rCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[rCx + rCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(rCx, rCenterCy + 1)) {
@@ -3517,12 +3239,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = rCx + rCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -3572,21 +3289,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -3609,12 +3316,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -3640,21 +3342,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -3677,12 +3369,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -3814,7 +3501,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tpPoint: tool.CPoint = this.lastStablePt;
             var hasColl: Bool;
             if (this.nemesisTarget != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var nemesisTargetCx: Int = this.nemesisTarget.cx;
                 var dir11: Int = this.middlePoint.cy + 1;
                 hasColl = levelMap2.hasColl(nemesisTargetCx, dir11);
@@ -3826,7 +3513,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 tpPoint.cx = this.nemesisTarget.cx + tpDist * tpDir;
                 tpPoint.cy = middlePointCy;
             } else {
-                var levelMap12: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap12: LevelMap = this.getLevelMap();
                 var tpPointCx: Int = tpPoint.cx;
                 var tpPointCy: Int = tpPoint.cy;
                 if (levelMap12.hasColl(tpPointCx, tpPointCy)) {
@@ -3882,19 +3569,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     dir13 = ((focusedActive.cx + focusedActive.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                 }
                 var dir20: Bool;
-                var dir20: Int = (dir13 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir20) {
-                    this.onDirChange(dir20);
-                }
-                @:bypassAccessor this.dir = dir20;
+                this.dir = dir13;
                 this.destroyTurretAttack.playChargeSfx(null, null);
                 var fxId: String = inf.fxId;
                 var speed: Float = cast(inf.chargeAnimSpd, Float) * this.destroyTurretAttack.getCastSpeed();
                 this.playFx(fxId, speed, this.destroyTurretAttack);
                 var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.chargeAnimSpd, Float));
                 return play.stopOnLastFrame();
             };
             this.destroyTurretAttack.dynOnCharging = (r) -> {
@@ -3925,9 +3606,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.destroyTurretAttack.dynOnAttackAnim = function(): AnimManager {
                 var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.execAnimSpd, Float));
                 return play;
             };
             this.destroyTurretAttack.dynOnInterrupt = function(_arg: Float): en.Active {
@@ -3989,11 +3668,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     chargeMaxF2_2=((this.cx+this.xr)*24.0>(focusedPet3.cx+focusedPet3.xr)*24.0?-1:1);
                 }
                 var dir21: Int;
-                var dir21: Int = (chargeMaxF2_2 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir21) {
-                    this.onDirChange(dir21);
-                }
-                @:bypassAccessor this.dir = dir21;
+                this.dir = chargeMaxF2_2;
                 if (Std.is(this.focusedPet, en.Pet)) {
                     (cast this.focusedPet : en.Pet).lockAiS(99999.0);
                     (cast this.focusedPet : en.Pet).interruptSkills();
@@ -4048,11 +3723,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cellX: Float = this.cx + this.xr;
                     dir22 = ((focusedPet4.cx + focusedPet4.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
                 }
-                var dir23: Int = (dir22 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir23) {
-                    this.onDirChange(dir23);
-                }
-                @:bypassAccessor this.dir = dir23;
+                this.dir = dir22;
                 var focusedPetCd: tool.Cooldown = this.focusedPet.cd;
                 var propsTick: Float = cast(inf.props.tick, Float);
                 var frames: Float = (propsTick + (0.1 - propsTick) * r) * this.focusedPet.cd.baseFps;
@@ -4200,9 +3871,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.killPetSkill.dynOnAttackAnim = function(): AnimManager {
                 var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                play.setSpeed(cast(inf.execAnimSpd, Float));
                 return play;
             };
             this.killPetSkill.dynOnExecute = (r) -> {
@@ -4318,16 +3987,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     dir2=(this.cx+this.xr)*24.0>(nemesisTarget2.cx+nemesisTarget2.xr)*24.0?-1:1;
                 }
-                var dir24: Int = (dir2 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir24) {
-                    this.onDirChange(dir24);
-                }
-                @:bypassAccessor this.dir = dir24;
-                var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
-                play.stopOnLastFrame();
+                this.dir = dir2;
+                this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
                 if (this._infos == null) {
                     var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
@@ -4630,11 +4291,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellX = this.cx + this.xr;
                 dir3 = ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
             }
-            var dir4: Int = (dir3 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir4) {
-                this.onDirChange(dir4);
-            }
-            @:bypassAccessor this.dir = dir4;
+            this.dir = dir3;
         }
         if (inf.chargeAnim != null) {
             if (comboEnder) {
@@ -4645,9 +4302,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 play2.stopOnLastFrame();
             } else {
                 var play3: AnimManager = this.spr.get_anim().play(this.idleToAnim(inf.chargeAnim), null, null);
-                if (!play3.destroyed && play3.stack.length > 0) {
-                    play3.stack[play3.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-                }
+                play3.setSpeed(cast(inf.chargeAnimSpd, Float));
                 play3.play(inf.chargeAnim, 1, true);
                 if (!play3.destroyed && play3.stack.length > 0) {
                     play3.stack[play3.stack.length - 1].speed = 0.75;
@@ -4674,10 +4329,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atk.dynOnAttackAnim = () -> {
         if (inf.execAnim != null) {
-            var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             var toIdleAnim: String = this.animToIdle(inf.execAnim);
             var sprLib: SpriteLib = this.spr.lib;
             var currentGroup: LibGroup;
@@ -4778,11 +4430,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tr0_rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(r, en.inter.Door) || Std.is(r, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var tr0_eCx: Int = r.cx;
                 var tr0_eCy: Int = r.cy;
                 hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -4802,19 +4450,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var tr0_var29: Int = centerCy;
                     var tr0_var30: Int = rCx;
                     var tr0_var31: Int = rCenterCy;
-                    if (tr0_rtOwner0._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = tr0_rtOwner0._level.map;
-                    }
+                    levelMap2 = tr0_rtOwner0.getLevelMap();
                     var tr0_var37: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap3 = tr0_rtOwner0.getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -4837,11 +4477,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap4 = tr0_rtOwner0.getLevelMap();
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -4856,19 +4492,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var tr0_var341: Bool;
                     if (tr0_var40) {
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap5 = tr0_rtOwner0.getLevelMap();
                         var tr0_var44: Bool;
                         if (!(rCx >= 0 && rCx < levelMap5.wid && rCenterCy >= 0 && rCenterCy < levelMap5.hei) || levelMap5.hasColl(rCx, rCenterCy) && levelMap5.collisions[rCx + rCenterCy * levelMap5.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap6 = tr0_rtOwner0.getLevelMap();
                                 if (rCx >= 0 && rCx < levelMap6.wid && rCenterCy >= 0 && rCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[rCx + rCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(rCx, rCenterCy + 1)) {
@@ -4891,11 +4519,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap7 = tr0_rtOwner0.getLevelMap();
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = rCx + rCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -4944,19 +4568,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap8 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var58: Bool;
                                 if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap9 = tr0_rtOwner0.getLevelMap();
                                         if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -4979,11 +4595,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap10 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -5009,19 +4621,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                         } else {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap11 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var571: Bool;
                                 if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap12 = tr0_rtOwner0.getLevelMap();
                                         if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                             if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -5044,11 +4648,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap13 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -6352,11 +5952,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     if (flag4) {
                         var dir4: Int = (turret == null ? this.dir : ((turret.cx + turret.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                        var dir5: Int = (dir4 >= 0 ? 1 : -1);
-                        if (this.onDirChange != null && this.dir != dir5) {
-                            this.onDirChange(dir5);
-                        }
-                        @:bypassAccessor this.dir = dir5;
+                        this.dir = dir4;
                         this.dashTo((turret.cx + turret.xr) * 24.0 - this.dir * (cast(inf.props.range, Int) : Int) * 24);
                     }
                     return this.destroyTurretAttack;
@@ -6715,7 +6311,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.cd.has("fatalFallDeath")) {
             return;
         }
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var lastStablePtCx: Int = this.lastStablePt.cx;
         var lastStablePtCy: Int = this.lastStablePt.cy;
         if (levelMap.hasColl(lastStablePtCx, lastStablePtCy)) {
@@ -6853,7 +6449,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         return !flag && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.dy > 0.2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
@@ -8529,7 +8125,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             notIsInCutScreenPhase = false;
         }
         if (notIsInCutScreenPhase) {
-            this._level.fx.khRaiseStones(this, (this.cx + this.xr) * 24.0, ((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24, 100.0, 10197186);
+            this._level.fx.khRaiseStones(this, (this.cx + this.xr) * 24.0, (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, 100.0, 10197186);
         }
         var notIsInCutScreenPhase2: Bool;
         if (super.get_mvWalk().curJump != null || this.cd.has("jumpOnionSkin")) {
@@ -8561,11 +8157,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var offsetX: Float = cast(inf.props.x, Float) * 24.0;
             var offsetY: Float = cast(inf.props.y, Float) * 24.0;
             var grabbedHero: en.Hero = this.grabbedHero;
-            var dir: Int = (-(this.get_handX() < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-            if (grabbedHero.onDirChange != null && grabbedHero.dir != dir) {
-                grabbedHero.onDirChange(dir);
-            }
-            @:bypassAccessor grabbedHero.dir = dir;
+            grabbedHero.dir = -(this.get_handX() < (this.cx + this.xr) * 24.0 ? -1 : 1);
             var newPosX: Float = this.get_handX() + this.grabbedHero.dir * offsetX;
             var newPosY: Float = this.get_handY() + offsetY;
             var newCx: Int = Std.int(newPosX / 24.0);
@@ -8928,11 +8520,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var onJumpEnd: (Void -> Void) = function() {
         var gameHero: en.Hero = this._level.game.hero;
         var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         if (this.parryCounterAtk != null) {
             this.queueAttack(this.parryCounterAtk, false, null);
         }

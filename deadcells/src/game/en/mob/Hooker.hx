@@ -30,13 +30,13 @@ class Hooker extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var levelMap: LevelMap = this.getLevelMap();
             var arg0Cx: Int = this.cx;
             var belowCy: Int = this.cy + 1;
-            if (!(levelMap.hasColl(arg0Cx, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(levelMap.hasColl(arg0Cx, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
@@ -56,13 +56,13 @@ class Hooker extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var levelMap: LevelMap = this.getLevelMap();
             var arg0Cx: Int = this.cx;
             var belowCy: Int = this.cy + 1;
-            if (!(levelMap.hasColl(arg0Cx, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(levelMap.hasColl(arg0Cx, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
                     flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
@@ -240,10 +240,7 @@ class Hooker extends en.Mob {
         this.chain.onRetractStart = function() {
         this.unlockAi();
         this.lockAiS(0.5);
-        var play: AnimManager = this.spr.get_anim().play("hookBack", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.5;
-        }
+        this.spr.get_anim().play("hookBack", null, null).setSpeed(1.5);
     };
         this.chain.onRetractComplete = function(hooked: Bool) {
         this.unlockAi();

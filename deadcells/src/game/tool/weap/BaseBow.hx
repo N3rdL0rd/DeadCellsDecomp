@@ -33,11 +33,7 @@ class BaseBow extends tool.Weapon {
         this.bowChargeF = 0.0;
         this.fullChargeAnnounce = 0;
         if (this.item.hasTag("IsCrossbow")) {
-            var play2: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = 0.0;
-            }
-            play2.setPlayRatio(0.0);
+            this.owner.spr.get_anim().play(this.getAnimId(), null, null).setSpeed(0.0).setPlayRatio(0.0);
         } else {
             var play3: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
             var animSpeed: Float = cast(this.getAnimSpeed(), Float);
@@ -54,11 +50,7 @@ class BaseBow extends tool.Weapon {
         this.onBowCharging(this2);
         if (this.item.hasTag("IsCrossbow")) {
             if (this.owner.spr.groupName != this.getAnimId()) {
-                var play2: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
-                if (!play2.destroyed && play2.stack.length > 0) {
-                    play2.stack[play2.stack.length - 1].speed = 0.0;
-                }
-                play2.setPlayRatio(0.0);
+                this.owner.spr.get_anim().play(this.getAnimId(), null, null).setSpeed(0.0).setPlayRatio(0.0);
             }
         } else {
             var ar: Float = this.owner.spr.get_anim().getPlayRatio();

@@ -24,7 +24,7 @@ class Stalactite extends en.Bullet {
         this.ignoreWalls = true;
         super.set_easeSpritePos(true);
         this.isAlwaysUpdated = true;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         this.groundY = (levelMap.getGroundY(this.cx, this.cy) + 1) * 24;
     }
 
@@ -66,7 +66,7 @@ class Stalactite extends en.Bullet {
         }
         var q: Float = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.oy) * 2.0 / (this.groundY - this.oy);
         if (q < 1.0) {
-            this._level.fx.warnGiantStalactite(q, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.oy, ((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24, 15229200);
+            this._level.fx.warnGiantStalactite(q, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.oy, (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, 15229200);
         }
     }
 

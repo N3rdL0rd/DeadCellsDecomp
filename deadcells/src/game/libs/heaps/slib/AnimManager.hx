@@ -406,7 +406,7 @@ class AnimManager {
 
 	public inline function setSpeed(s:Float) {
 		if( hasAnim() )
-			getLastAnim().speed = s;
+			stack[stack.length-1].speed = s;
 		return this;
 	}
 

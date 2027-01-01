@@ -282,7 +282,7 @@ class Katana extends tool.Weapon {
                 if (!Std.is(e2, en.inter.Door) && !Std.is(e2, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
-                    var levelMap: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                    var levelMap: LevelMap = owner7.getLevelMap();
                     var e1Cx3: Int = e2.cx;
                     var e1Cy: Int = e2.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
@@ -311,16 +311,12 @@ class Katana extends tool.Weapon {
                         var n7: Int = n3;
                         var n8: Int = cx2;
                         var n9: Int = n5;
-                        var levelMap2: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                        var levelMap2: LevelMap = owner7.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag4: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei ? levelMap2.collisions[cx + n3 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
-                                if (owner7._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = owner7._level.map;
-                                }
+                                levelMap3 = owner7.getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, n3 + 1)) {
@@ -343,7 +339,7 @@ class Katana extends tool.Weapon {
                         }
                         var flag5: Bool;
                         if (!flag4) {
-                            var levelMap4: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                            var levelMap4: LevelMap = owner7.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int;
                             var cellIdx: Int = cx + n3 * levelMap4.wid;
@@ -360,16 +356,12 @@ class Katana extends tool.Weapon {
                         }
                         var flag6: Bool;
                         if (flag5) {
-                            var levelMap5: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                            var levelMap5: LevelMap = owner7.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag7: Bool;
                             if (!(cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei ? levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
-                                    if (owner7._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = owner7._level.map;
-                                    }
+                                    levelMap6 = owner7.getLevelMap();
                                     if (cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
                                         if (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(cx2, n5 + 1)) {
@@ -392,7 +384,7 @@ class Katana extends tool.Weapon {
                             }
                             var flag8: Bool;
                             if (!flag7) {
-                                var levelMap7: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                var levelMap7: LevelMap = owner7.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int;
                                 var cellIdx: Int = cx2 + n5 * levelMap7.wid;
@@ -444,16 +436,12 @@ class Katana extends tool.Weapon {
                             var flag10: Bool = true;
                             if (flag9) {
                                 for (i2 in n6...n8 + 1) {
-                                    var levelMap8: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                    var levelMap8: LevelMap = owner7.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag11: Bool;
                                     if (!(n23 >= 0 && n23 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei) || (n23 >= 0 && n23 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei ? levelMap8.collisions[n23 + i2 * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n23 + i2 * levelMap8.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner7._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = owner7._level.map;
-                                            }
+                                            levelMap9 = owner7.getLevelMap();
                                             if (n23 >= 0 && n23 < levelMap9.wid && i2 >= 0 && i2 < levelMap9.hei) {
                                                 if (levelMap9.collisions[n23 + i2 * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n23, i2 + 1)) {
@@ -476,7 +464,7 @@ class Katana extends tool.Weapon {
                                     }
                                     var flag12: Bool;
                                     if (!flag11) {
-                                        var levelMap10: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                        var levelMap10: LevelMap = owner7.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int;
                                         var cellIdx: Int = n23 + i2 * levelMap10.wid;
@@ -504,16 +492,12 @@ class Katana extends tool.Weapon {
                                 }
                             } else {
                                 for (i3 in n6...n8 + 1) {
-                                    var levelMap11: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                    var levelMap11: LevelMap = owner7.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag13: Bool;
                                     if (!(i3 >= 0 && i3 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) || (i3 >= 0 && i3 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei ? levelMap11.collisions[i3 + n23 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i3 + n23 * levelMap11.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner7._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = owner7._level.map;
-                                            }
+                                            levelMap12 = owner7.getLevelMap();
                                             if (i3 >= 0 && i3 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i3 + n23 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i3, n23 + 1)) {
@@ -536,7 +520,7 @@ class Katana extends tool.Weapon {
                                     }
                                     var flag14: Bool;
                                     if (!flag13) {
-                                        var levelMap13: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                                        var levelMap13: LevelMap = owner7.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int;
                                         var cellIdx: Int = i3 + n23 * levelMap13.wid;

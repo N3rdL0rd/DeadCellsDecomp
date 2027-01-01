@@ -20,11 +20,7 @@ class BarrelSpawner extends Entity {
         super.disableAllPhysics();
         this.cooldown = cooldown;
         this.lifeSpan = lifeSpan;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.launchDir = dir;
         this.elapsedTime += cooldown - delay;
         this.isOutOfGame = true;
@@ -50,11 +46,7 @@ class BarrelSpawner extends Entity {
             var lifeSpan: Float = (this.lifeSpan >= 0.0 ? this.lifeSpan : 99999.0);
             barrel.duration = lifeSpan;
             barrel.durationOverriden = true;
-            var dir: Int = (this.launchDir >= 0 ? 1 : -1);
-            if (barrel.onDirChange != null && barrel.dir != dir) {
-                barrel.onDirChange(dir);
-            }
-            @:bypassAccessor barrel.dir = dir;
+            barrel.dir = this.launchDir;
             barrel.activate();
             barrel.bounce(true);
             barrel.bdy = 0.0;
@@ -95,7 +87,7 @@ class BarrelSpawner extends Entity {
                         var rtOwner:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(hero, en.inter.Door) || Std.is(hero, en.active.EtheralDoorSocle)) {
-                            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx2: Int = hero.cx;
                             var cy2: Int = hero.cy;
                             hasColl = levelMap.hasColl(cx2, cy2);
@@ -115,16 +107,12 @@ class BarrelSpawner extends Entity {
                                 var n6: Int = centerCy;
                                 var n7: Int = heroCx;
                                 var n8: Int = heroCenterCy;
-                                var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap2: LevelMap = (this : Entity).getLevelMap();
                                 var levelMap3: LevelMap;
                                 var flag3: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = (this : Entity)._level.map;
-                                        }
+                                        levelMap3 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -147,7 +135,7 @@ class BarrelSpawner extends Entity {
                                 }
                                 var flag4: Bool;
                                 if (!flag3) {
-                                    var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap4: LevelMap = (this : Entity).getLevelMap();
                                     var rtLimit2: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -162,16 +150,12 @@ class BarrelSpawner extends Entity {
                                 }
                                 var flag5: Bool;
                                 if (flag4) {
-                                    var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap5: LevelMap = (this : Entity).getLevelMap();
                                     var levelMap6: LevelMap;
                                     var flag6: Bool;
                                     if (!(heroCx >= 0 && heroCx < levelMap5.wid && heroCenterCy >= 0 && heroCenterCy < levelMap5.hei) || levelMap5.hasColl(heroCx, heroCenterCy) && levelMap5.collisions[heroCx + heroCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = (this : Entity)._level.map;
-                                            }
+                                            levelMap6 = (this : Entity).getLevelMap();
                                             if (heroCx >= 0 && heroCx < levelMap6.wid && heroCenterCy >= 0 && heroCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[heroCx + heroCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(heroCx, heroCenterCy + 1)) {
@@ -194,7 +178,7 @@ class BarrelSpawner extends Entity {
                                     }
                                     var flag7: Bool;
                                     if (!flag6) {
-                                        var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                        var levelMap7: LevelMap = (this : Entity).getLevelMap();
                                         var rtLimit3: Int = cast(rtLimit, Int);
                                         var cellIdx: Int = heroCx + heroCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -245,16 +229,12 @@ class BarrelSpawner extends Entity {
                                     if (flag8) {
                                         var n24: Int;
                                         for (i in n5...(n7 + 1)) {
-                                            var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            var levelMap8: LevelMap = rtOwner.getLevelMap();
                                             var levelMap9: LevelMap;
                                             var flag10: Bool;
                                             if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                                 if (rtFlag) {
-                                                    if (rtOwner._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = rtOwner._level.map;
-                                                    }
+                                                    levelMap9 = rtOwner.getLevelMap();
                                                     if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[n22 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(n22, i + 1)) {
@@ -277,7 +257,7 @@ class BarrelSpawner extends Entity {
                                             }
                                             var flag11: Bool;
                                             if (!flag10) {
-                                                var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                                var levelMap10: LevelMap = rtOwner.getLevelMap();
                                                 var rtLimit4: Int = cast(rtLimit, Int);
                                                 var wid4: Int;
                                                 var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -305,16 +285,12 @@ class BarrelSpawner extends Entity {
                                     } else {
                                         var n27: Int;
                                         for (i2 in n5...(n7 + 1)) {
-                                            var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            var levelMap11: LevelMap = rtOwner.getLevelMap();
                                             var levelMap12: LevelMap;
                                             var flag12: Bool;
                                             if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                                 if (rtFlag) {
-                                                    if (rtOwner._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = rtOwner._level.map;
-                                                    }
+                                                    levelMap12 = rtOwner.getLevelMap();
                                                     if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i2 + n22 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i2, n22 + 1)) {
@@ -337,7 +313,7 @@ class BarrelSpawner extends Entity {
                                             }
                                             var flag13: Bool;
                                             if (!flag12) {
-                                                var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                                var levelMap13: LevelMap = rtOwner.getLevelMap();
                                                 var rtLimit5: Int = cast(rtLimit, Int);
                                                 var wid7: Int;
                                                 var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -453,10 +429,10 @@ class BarrelSpawner extends Entity {
             return true;
         }
         var hero: en.Hero = pr.Game.ME.hero;
-        var room: Room = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy));
-        if ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)) != room && (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)) != null && ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).parent == null || (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).parent != (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)))) {
-            if ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).children != null) {
-                return (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).children.indexOf((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)), null) == -1;
+        var room: Room = this.getRoom();
+        if (hero.getRoom() != room && hero.getRoom() != null && (hero.getRoom().parent == null || hero.getRoom().parent != this.getRoom())) {
+            if (hero.getRoom().children != null) {
+                return hero.getRoom().children.indexOf(this.getRoom(), null) == -1;
             }
             return true;
         }

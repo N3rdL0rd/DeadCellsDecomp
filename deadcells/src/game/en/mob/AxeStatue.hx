@@ -47,14 +47,14 @@ class AxeStatue extends en.Mob {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             var roomAt2: Room;
             if (zDoor._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (zDoor._level == null ? null : zDoor._level.map);
+                var levelMap2: LevelMap = zDoor.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(zDoor.cx, zDoor.cy);
             }
             if (roomAt == roomAt2) {
@@ -98,7 +98,7 @@ class AxeStatue extends en.Mob {
         var cy: Int;
         var flag2: Bool;
         if (this.isAwake) {
-            var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+            var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
             flag2 = !flag;
         } else {
             flag2 = false;
@@ -124,7 +124,7 @@ class AxeStatue extends en.Mob {
         var cx: Int;
         var flag: Bool;
         if (this.isAwake) {
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value2 = (this._level == null ? null : this._level.map); var cx2 = this.cx; var cx = this.cy; cx2 >= 0 && cx2 < value2.wid && cx >= 0 && cx < value2.hei && value2.collisions[cx2 + cx * value2.wid] & 512 != 0; });
+            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value2 = this.getLevelMap(); var cx2 = this.cx; var cx = this.cy; cx2 >= 0 && cx2 < value2.wid && cx >= 0 && cx < value2.hei && value2.collisions[cx2 + cx * value2.wid] & 512 != 0; });
         } else {
             flag = false;
         }
@@ -146,7 +146,7 @@ class AxeStatue extends en.Mob {
         var cx: Int;
         var flag: Bool;
         if (this.isAwake) {
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value2 = (this._level == null ? null : this._level.map); var cx2 = this.cx; var cx = this.cy; cx2 >= 0 && cx2 < value2.wid && cx >= 0 && cx < value2.hei && value2.collisions[cx2 + cx * value2.wid] & 512 != 0; });
+            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value2 = this.getLevelMap(); var cx2 = this.cx; var cx = this.cy; cx2 >= 0 && cx2 < value2.wid && cx >= 0 && cx < value2.hei && value2.collisions[cx2 + cx * value2.wid] & 512 != 0; });
         } else {
             flag = false;
         }
@@ -227,19 +227,13 @@ class AxeStatue extends en.Mob {
         var stomp: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         stomp.addFrontRect(inf.radius, cast(inf.props.height, Float), stompOffset, inf.props.distance, false);
         stomp.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
-        play.play("loadAtkA", 99999, true);
+        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).play("loadAtkA", 99999, true);
         stomp.playChargeSfx(null, null);
         return;
     };
         stomp.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        play.setSpeed(cast(inf.execAnimSpd, Float));
         play.play("atkALoadIdle", 1, true);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float) * 2.0;
@@ -281,20 +275,14 @@ class AxeStatue extends en.Mob {
         var slash: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         slash.addFrontRect(inf2.radius, cast(inf2.props.height, Float), (slashOffset : Float), inf2.props.distance, false);
         slash.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
-        play.play("loadAtkB", 99999, true);
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).play("loadAtkB", 99999, true);
         slash.playChargeSfx(null, null);
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 2.8, (this.cy + this.yr) * 24.0 - 72.0, inf2.charge, 10862801);
         return;
     };
         slash.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        play.setSpeed(cast(inf2.execAnimSpd, Float));
         play.playCustomSequence("atkBLoadIdle", 0, 31, true);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float) * 2.0;
@@ -334,11 +322,7 @@ class AxeStatue extends en.Mob {
         var this2: Entity = this;
         var hasColl: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
             hasColl = levelMap.hasColl(infCx, infCy);
@@ -358,19 +342,11 @@ class AxeStatue extends en.Mob {
                 var n12: Int = centerCy;
                 var n13: Int = infCx;
                 var n14: Int = infCenterCy;
-                if (this2._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this2._level.map;
-                }
+                levelMap2 = this2.getLevelMap();
                 var tileTest: Bool = cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei && (!levelMap2.hasColl(cx, centerCy) || levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 != 0);
                 var flag2: Bool;
                 if (!tileTest) {
-                    if (this2._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this2._level.map;
-                    }
+                    levelMap4 = this2.getLevelMap();
                     var n15: Int = cast(null, Int);
                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -384,19 +360,11 @@ class AxeStatue extends en.Mob {
                 }
                 var flag4: Bool;
                 if (flag2) {
-                    if (this2._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = this2._level.map;
-                    }
+                    levelMap5 = this2.getLevelMap();
                     var tileTest: Bool = infCx >= 0 && infCx < levelMap5.wid && infCenterCy >= 0 && infCenterCy < levelMap5.hei && (!levelMap5.hasColl(infCx, infCenterCy) || levelMap5.collisions[infCx + infCenterCy * levelMap5.wid] & 4 != 0);
                     var flag3: Bool;
                     if (!tileTest) {
-                        if (this2._level == null) {
-                            levelMap7 = null;
-                        } else {
-                            levelMap7 = this2._level.map;
-                        }
+                        levelMap7 = this2.getLevelMap();
                         var n17: Int = cast(null, Int);
                         var cellIdx: Int = infCx + infCenterCy * levelMap7.wid;
                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -444,19 +412,11 @@ class AxeStatue extends en.Mob {
                     var flag13: Bool = true;
                     if (flag12) {
                         for (i in n11...n13 + 1) {
-                            if (this2._level == null) {
-                                levelMap8 = null;
-                            } else {
-                                levelMap8 = this2._level.map;
-                            }
+                            levelMap8 = this2.getLevelMap();
                             var tileTest: Bool = n30 >= 0 && n30 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (!levelMap8.hasColl(n30, i) || levelMap8.collisions[n30 + i * levelMap8.wid] & 4 != 0);
                             var flag7: Bool;
                             if (!tileTest) {
-                                if (this2._level == null) {
-                                    levelMap10 = null;
-                                } else {
-                                    levelMap10 = this2._level.map;
-                                }
+                                levelMap10 = this2.getLevelMap();
                                 var n32: Int = cast(null, Int);
                                 var cellIdx: Int = n30 + i * levelMap10.wid;
                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -481,19 +441,11 @@ class AxeStatue extends en.Mob {
                         }
                     } else {
                         for (i2 in n11...n13 + 1) {
-                            if (this2._level == null) {
-                                levelMap11 = null;
-                            } else {
-                                levelMap11 = this2._level.map;
-                            }
+                            levelMap11 = this2.getLevelMap();
                             var tileTest: Bool = i2 >= 0 && i2 < levelMap11.wid && n30 >= 0 && n30 < levelMap11.hei && (!levelMap11.hasColl(i2, n30) || levelMap11.collisions[i2 + n30 * levelMap11.wid] & 4 != 0);
                             var flag10: Bool;
                             if (!tileTest) {
-                                if (this2._level == null) {
-                                    levelMap13 = null;
-                                } else {
-                                    levelMap13 = this2._level.map;
-                                }
+                                levelMap13 = this2.getLevelMap();
                                 var n35: Int = cast(null, Int);
                                 var cellIdx: Int = i2 + n30 * levelMap13.wid;
                                 if (cellIdx >= levelMap13.fastSpots.length) {

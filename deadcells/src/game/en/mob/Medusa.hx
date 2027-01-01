@@ -151,18 +151,18 @@ class Medusa extends en.mob.Boss {
         }
         var flag: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
                         flag = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     flag = this.cx >= 0 && this.cx < levelMap2.wid && this.cy >= 0 && this.cy < levelMap2.hei && levelMap2.collisions[this.cx + this.cy * levelMap2.wid] & 512 != 0;
                 } else {
                     flag = false;
@@ -216,28 +216,16 @@ class Medusa extends en.mob.Boss {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    pivot = null;
-                } else {
-                    pivot = this._level.map;
-                }
+                pivot = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((pivot.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((pivot.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -273,28 +261,16 @@ class Medusa extends en.mob.Boss {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    pivot = null;
-                } else {
-                    pivot = this._level.map;
-                }
+                pivot = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((pivot.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((pivot.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -378,9 +354,7 @@ class Medusa extends en.mob.Boss {
         atk.dynOnAttackAnim = function(): Void {
                 atk.playReleaseSfx(null, null);
                 var execAnim: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!execAnim.destroyed && execAnim.stack.length > 0) {
-                    execAnim.stack[execAnim.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                execAnim.setSpeed(cast(inf.execAnimSpd, Float));
                 execAnim.onEnd(function() {
                 if (this.cd.has("medusaLook")) {
                     this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationLoop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, 90, 1.0, 1.0);
@@ -448,11 +422,7 @@ class Medusa extends en.mob.Boss {
     };
         atk4.dynOnAttackAnim = () -> {
         atk4.playReleaseSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).stopOnLastFrame();
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf4.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk4.getCastSpeed());
         return;
     };
@@ -537,11 +507,7 @@ class Medusa extends en.mob.Boss {
     };
         atk2.dynOnAttackAnim = () -> {
         atk2.playReleaseSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim + this.frenzyFollowUpCurSuffix, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf2.execAnim + this.frenzyFollowUpCurSuffix, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf2.fxId + this.frenzyFollowUpCurSuffix, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk2.getCastSpeed());
         return;
     };
@@ -614,10 +580,7 @@ class Medusa extends en.mob.Boss {
     };
         atk3.dynOnAttackAnim = () -> {
         atk3.playReleaseSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf3.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk3.getCastSpeed());
         return;
     };
@@ -953,7 +916,7 @@ class Medusa extends en.mob.Boss {
     }, 1.0);
         if (!this._level.game.isTraining()) {
             for (e in this._level.getEntities(en.inter.door.BossDoor)) {
-                if ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))) {
+                if (e.getRoom() == this.getRoom()) {
                     e.openAndUnlock(-(e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)));
                 }
             }

@@ -81,17 +81,12 @@ class CaptainChicken extends en.TwitchPet {
         this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
             var grounded: Bool;
             if (this._level != null) {
-                if ((this._level == null ? null : this._level.map) != null) {
-                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap() != null) {
+                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -100,12 +95,7 @@ class CaptainChicken extends en.TwitchPet {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -124,17 +114,12 @@ class CaptainChicken extends en.TwitchPet {
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
             var grounded: Bool;
             if (this._level != null) {
-                if ((this._level == null ? null : this._level.map) != null) {
-                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap() != null) {
+                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -143,12 +128,7 @@ class CaptainChicken extends en.TwitchPet {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -167,17 +147,12 @@ class CaptainChicken extends en.TwitchPet {
         this.spr.get_anim().registerStateAnim("chickenPick", 2, null, function(): Bool {
             var grounded: Bool;
             if (this._level != null) {
-                if ((this._level == null ? null : this._level.map) != null) {
-                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (this.getLevelMap() != null) {
+                    if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -186,12 +161,7 @@ class CaptainChicken extends en.TwitchPet {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap: LevelMap;
-                            if (this._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = this._level.map;
-                            }
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx: Int = this.cx;
                             var cy: Int = this.cy;
                             grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -257,7 +227,7 @@ class CaptainChicken extends en.TwitchPet {
         }
     }
 
-    public function getBeneathPf(): Platform { var flag: Bool; var levelMap: LevelMap; var cx3: Int; var levelMap2: LevelMap; var groundY: Int; var pf: Platform; if (this._level != null) { if ((this._level == null ? null : this._level.map) != null) { if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) { if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { flag = true; } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this._level == null ? null : this._level.map; var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this._level == null ? null : this._level.map; var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { flag = false; } } else { flag = false; } if (flag) { return super.get_pf(); } if (super.distToGroundCase() <= 3.0) { if (this._level == null) { levelMap = null; } else { levelMap = this._level.map; } } else { return null; } cx3 = this.cx; if (this._level == null) { levelMap2 = null; } else { levelMap2 = this._level.map; } groundY = levelMap2.getGroundY(this.cx, this.cy); pf = levelMap.platformGrid[cx3 + groundY * levelMap.wid]; return cast(pf, Platform); }
+    public function getBeneathPf(): Platform { var flag: Bool; var levelMap: LevelMap; var cx3: Int; var levelMap2: LevelMap; var groundY: Int; var pf: Platform; if (this._level != null) { if (this.getLevelMap() != null) { if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) { if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { flag = true; } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this.getLevelMap(); var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this.getLevelMap(); var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { flag = false; } } else { flag = false; } if (flag) { return super.get_pf(); } if (super.distToGroundCase() <= 3.0) { levelMap = this.getLevelMap(); } else { return null; } cx3 = this.cx; levelMap2 = this.getLevelMap(); groundY = levelMap2.getGroundY(this.cx, this.cy); pf = levelMap.platformGrid[cx3 + groundY * levelMap.wid]; return cast(pf, Platform); }
 
     public function delayedDir(d: Int): Void {
         if (this.dir == d || d == this.delayedDirVal || d == 0) {
@@ -271,11 +241,7 @@ class CaptainChicken extends en.TwitchPet {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "delayedDir") {
-            var dir: Int = (this.delayedDirVal >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = this.delayedDirVal;
             this.delayedDirVal = 0;
         }
     }
@@ -308,13 +274,13 @@ class CaptainChicken extends en.TwitchPet {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.permanentLT != null && this._level.game != null) {
-            var room: Room = this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy);
+            var room: Room = this.getRoom();
             if (room != null) {
-                if (this.permanentLT.visible && (this._level.game.hasCinematic() || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Shop" || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "ShopMimic")) {
+                if (this.permanentLT.visible && (this._level.game.hasCinematic() || this.getRoom().rType == "Shop" || this.getRoom().rType == "ShopMimic")) {
                     this.permanentLT.hide();
                 } else if (!this.permanentLT.visible && !this._level.game.hasCinematic()) {
-                    if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Shop") {
-                        if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "ShopMimic") {
+                    if (this.getRoom().rType == "Shop") {
+                        if (this.getRoom().rType == "ShopMimic") {
                             this.permanentLT.show();
                         }
                     } else {
@@ -330,7 +296,7 @@ class CaptainChicken extends en.TwitchPet {
         super.fixedUpdate();
         var flag: Bool;
         if (!this.cd.has("flying")) {
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag = false;
         }
@@ -361,7 +327,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 var noColl: Bool;
                 if (value <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx3: Int = this.cx;
                     var cy2: Int = this.cy;
                     noColl = !(levelMap.hasColl(cx3, cy2));
@@ -406,7 +372,7 @@ class CaptainChicken extends en.TwitchPet {
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
-                var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag3) {
                     var value7: Float = this.tx - (this.cx + this.xr) * 24.0;
                     if ((value7 < 0.0 ? -value7 : value7) > 66.0) {
@@ -482,12 +448,7 @@ class CaptainChicken extends en.TwitchPet {
                         var tr0_rtOwner0:Entity = gameHero;
                         var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                            var levelMap: level.LevelMap;
-                            if (gameHero._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = gameHero._level.map;
-                            }
+                            var levelMap: level.LevelMap = gameHero.getLevelMap();
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -506,21 +467,11 @@ class CaptainChicken extends en.TwitchPet {
                                 var tr0_var29: Int = gameHeroCenterCy;
                                 var tr0_var30: Int = eCx;
                                 var tr0_var31: Int = eCenterCy;
-                                var levelMap: level.LevelMap;
-                                if (gameHero._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = gameHero._level.map;
-                                }
+                                var levelMap: level.LevelMap = gameHero.getLevelMap();
                                 var tr0_var37: Bool;
                                 if (!(gameHeroCx >= 0 && gameHeroCx < levelMap.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap.hei) || levelMap.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap.collisions[gameHeroCx + gameHeroCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if (gameHero._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = gameHero._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = gameHero.getLevelMap();
                                         if (gameHeroCx >= 0 && gameHeroCx < levelMap.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap.hei) {
                                             if (levelMap.collisions[gameHeroCx + gameHeroCenterCy * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -543,12 +494,7 @@ class CaptainChicken extends en.TwitchPet {
                                 }
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
-                                    var levelMap: level.LevelMap;
-                                    if (gameHero._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = gameHero._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = gameHero.getLevelMap();
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -563,21 +509,11 @@ class CaptainChicken extends en.TwitchPet {
                                 }
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
-                                    var levelMap: level.LevelMap;
-                                    if (gameHero._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = gameHero._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = gameHero.getLevelMap();
                                     var tr0_var44: Bool;
                                     if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (gameHero._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = gameHero._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = gameHero.getLevelMap();
                                             if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                                 if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -600,12 +536,7 @@ class CaptainChicken extends en.TwitchPet {
                                     }
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
-                                        var levelMap: level.LevelMap;
-                                        if (gameHero._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = gameHero._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = gameHero.getLevelMap();
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -655,21 +586,11 @@ class CaptainChicken extends en.TwitchPet {
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    var levelMap: level.LevelMap;
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = tr0_rtOwner0._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                         if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                             if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -692,12 +613,7 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -723,21 +639,11 @@ class CaptainChicken extends en.TwitchPet {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    var levelMap: level.LevelMap;
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = tr0_rtOwner0._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                         if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                             if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -760,12 +666,7 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                                 if (cellIdx >= levelMap.fastSpots.length) {

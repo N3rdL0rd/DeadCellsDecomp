@@ -58,7 +58,7 @@ class FireWall extends Entity {
         super.fixedUpdate();
         var hasColl: Bool;
         if (this.speed != 0.0) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx: Int = this.cx + this.dir;
             var cy2: Int = this.cy;
             hasColl = levelMap.hasColl(cx, cy2);

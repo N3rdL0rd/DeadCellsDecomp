@@ -1272,7 +1272,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             if (item._level == null) {
                 cellToRoom2 = -1;
             } else {
-                var levelMap: LevelMap = (item._level == null ? null : item._level.map);
+                var levelMap: LevelMap = item.getLevelMap();
                 var cx2: Int = item.cx;
                 var cy2: Int = item.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
@@ -1282,7 +1282,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             if (self._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap2: LevelMap = self.getLevelMap();
                 var cx3: Int = self.cx;
                 var cy3: Int = self.cy;
                 var cellToRoom2: Int = (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei ? levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid] : -1);

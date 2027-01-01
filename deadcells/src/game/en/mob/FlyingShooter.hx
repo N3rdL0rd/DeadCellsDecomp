@@ -76,7 +76,7 @@ class FlyingShooter extends en.Mob {
             var value5: Float = (null : Null<Float>);
             dist = Math.sqrt((x3 - value4) * (x3 - value4) + (y3 - value5) * (y3 - value5));
         }
-        return dist / 24.0 <= 4.0 && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+        return dist / 24.0 <= 4.0 && !(this.getLevelMap().hasColl(this.cx, this.cy));
     };
         atk.dynNeedFacing = () -> false;
         atk.dynOnChargeStart = function() {
@@ -226,11 +226,11 @@ class FlyingShooter extends en.Mob {
             var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.aTarget.cx, this.aTarget.cy, 12);
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast pts : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var x3: Int = element1.x;
                 var belowElementY: Int = element1.y + 1;
                 var flag3: Bool = levelMap.hasColl(x3, belowElementY)
-                    && !((this._level == null ? null : this._level.map).hasColl(element1.x, element1.y));
+                    && !(this.getLevelMap().hasColl(element1.x, element1.y));
                 var tooFar: Bool;
                 if (flag3) {
                     var aTarget4: Entity = this.aTarget;
@@ -287,7 +287,7 @@ class FlyingShooter extends en.Mob {
                 targetPt4.x = (pt.x + 0.5) * 24.0;
                 targetPt4.y = (pt.y + 0.5) * 24.0;
                 var cellY: Int = Std.int(this.targetPt.y / 24.0);
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var h: Int = cellY - levelMap3.getCeilY(Std.int(this.targetPt.x / 24.0), Std.int(this.targetPt.y / 24.0), null, null) + 1;
                 var hm: Int = h - 1;
                 var value32: Float = ((hm > 4 ? 4 : hm) : Int);

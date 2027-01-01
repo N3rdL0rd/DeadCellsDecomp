@@ -42,13 +42,13 @@ class BroadSword extends tool.Weapon {
         if (super.get_cycle() == 1) {
             var owner3: en.Hero = this.owner;
             var flag: Bool;
-            if (owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null) {
-                var groundMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
+            if (owner3._level != null && owner3.getLevelMap() != null) {
+                var groundMap2: LevelMap = owner3.getLevelMap();
                 var groundX: Int = owner3.cx;
                 var groundY: Int = owner3.cy + 1;
-                if (!(groundMap2.hasColl(groundX, groundY) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0)) {
+                if (!(groundMap2.hasColl(groundX, groundY) && owner3.yr >= owner3.getLevelMap().getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0)) {
                     if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                        var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                        var slopeMap: LevelMap = owner3.getLevelMap();
                         var slopeX: Int = owner3.cx;
                         var slopeY: Int = owner3.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -70,13 +70,13 @@ class BroadSword extends tool.Weapon {
         if (super.get_cycle() == 2) {
             var owner6: en.Hero = this.owner;
             var flag2: Bool;
-            if (owner6._level != null && (owner6._level == null ? null : owner6._level.map) != null) {
-                var groundMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
+            if (owner6._level != null && owner6.getLevelMap() != null) {
+                var groundMap: LevelMap = owner6.getLevelMap();
                 var groundX: Int = owner6.cx;
                 var groundY: Int = owner6.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && owner6.yr >= (owner6._level == null ? null : owner6._level.map).getGroundYr(owner6.cx, owner6.cy, owner6.xr, owner6.yr) && owner6.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && owner6.yr >= owner6.getLevelMap().getGroundYr(owner6.cx, owner6.cy, owner6.xr, owner6.yr) && owner6.dy == 0.0)) {
                     if (!owner6.ignoreSlopes && Math.abs(owner6.dy) < 0.1) {
-                        var slopeMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                        var slopeMap: LevelMap = owner6.getLevelMap();
                         var slopeX: Int = owner6.cx;
                         var slopeY: Int = owner6.cy;
                         flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

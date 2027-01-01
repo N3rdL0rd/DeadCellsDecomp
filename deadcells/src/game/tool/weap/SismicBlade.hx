@@ -86,29 +86,14 @@ class SismicBlade extends tool.Weapon {
         var flag: Bool;
         if (atk.isSuccess()) {
             if (e._level != null) {
-                var levelMap: LevelMap;
-                if (e._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = e._level.map;
-                }
+                var levelMap: LevelMap = e.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (e._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = e._level.map;
-                    }
-                    if (levelMap2.hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                    var levelMap2: LevelMap = e.getLevelMap();
+                    if (levelMap2.hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            var levelMap3: LevelMap;
-                            if (e._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = e._level.map;
-                            }
+                            var levelMap3: LevelMap = e.getLevelMap();
                             flag = e.cx >= 0 && e.cx < levelMap3.wid && e.cy >= 0 && e.cy < levelMap3.hei && levelMap3.collisions[e.cx + e.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -141,12 +126,12 @@ class SismicBlade extends tool.Weapon {
                 var cx2: Int = pt2.cx;
                 pt2.cx += this.dir;
                 var owner6: en.Hero = this.owner;
-                var levelMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                var levelMap: LevelMap = owner6.getLevelMap();
                 var ptCx: Int = this.pt.cx;
                 var ptCy: Int = this.pt.cy;
                 if (levelMap.hasColl(ptCx, ptCy)) {
                     var owner3: en.Hero = this.owner;
-                    var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                    var levelMap2: LevelMap = owner3.getLevelMap();
                     var ptCx2: Int = this.pt.cx;
                     var abovePtCy: Int = this.pt.cy - 1;
                     if (!(levelMap2.hasColl(ptCx2, abovePtCy))) {
@@ -154,7 +139,7 @@ class SismicBlade extends tool.Weapon {
                         pt3.cy -= 1;
                     } else {
                         var owner4: en.Hero = this.owner;
-                        var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap3: LevelMap = owner4.getLevelMap();
                         var ptCx3: Int = this.pt.cx;
                         var cy: Int;
                         cy = this.pt.cy - 2;
@@ -168,12 +153,12 @@ class SismicBlade extends tool.Weapon {
                     }
                 }
                 var owner7: en.Hero = this.owner;
-                var levelMap4: LevelMap = (owner7._level == null ? null : owner7._level.map);
+                var levelMap4: LevelMap = owner7.getLevelMap();
                 var ptCx4: Int = this.pt.cx;
                 var belowPtCy: Int = this.pt.cy + 1;
                 if (!(levelMap4.hasColl(ptCx4, belowPtCy))) {
                     var owner8: en.Hero = this.owner;
-                    var levelMap5: LevelMap = (owner8._level == null ? null : owner8._level.map);
+                    var levelMap5: LevelMap = owner8.getLevelMap();
                     var ptCx5: Int = this.pt.cx;
                     var cy: Int;
                     cy = this.pt.cy + 2;
@@ -182,7 +167,7 @@ class SismicBlade extends tool.Weapon {
                         pt5.cy += 1;
                     } else {
                         var owner5: en.Hero = this.owner;
-                        var levelMap6: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                        var levelMap6: LevelMap = owner5.getLevelMap();
                         var ptCx6: Int = this.pt.cx;
                         var cy: Int;
                         cy = this.pt.cy + 3;

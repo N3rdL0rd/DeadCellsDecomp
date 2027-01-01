@@ -89,11 +89,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
                 super.popError(Lang.t._("Cette créature ne peut être transformée !"), null);
                 this.dropItem(this.item);
             } else {
-                if (this._level == null) {
-                    user = null;
-                } else {
-                    user = this._level.game.user;
-                }
+                user = this.getUser();
                 if (t._infos == null) {
                     t._infos = Data.mob.byId.get(t.type);
                 }

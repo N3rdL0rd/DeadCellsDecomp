@@ -47,23 +47,19 @@ class Imp extends en.Mob {
     public function isFalling(): Bool {
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -121,14 +117,14 @@ class Imp extends en.Mob {
             var flag: Bool;
             if (!dh.all[i].out) {
                 var item2: h2d.col.IPoint = untyped dh.all[i].item;
-                var levelMap: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap: LevelMap = self.getLevelMap();
                 var x2: Int = item2.x;
                 var aboveItemY: Int = item2.y - 1;
                 var noColl: Bool = !(levelMap.hasColl(x2, aboveItemY))
-                    && !((self._level == null ? null : self._level.map).hasColl(item2.x, item2.y));
+                    && !(self.getLevelMap().hasColl(item2.x, item2.y));
                 var hasColl: Bool;
                 if (noColl) {
-                    var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                    var levelMap3: LevelMap = self.getLevelMap();
                     var x4: Int = item2.x;
                     var belowItemY: Int = item2.y + 1;
                     hasColl = levelMap3.hasColl(x4, belowItemY);
@@ -159,7 +155,7 @@ class Imp extends en.Mob {
         for (i3 in 0...(dh.elementsCount)) {
             if (!dh.all[i3].out) {
                 var item4: h2d.col.IPoint = untyped dh.all[i3].item;
-                var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap4: LevelMap = self.getLevelMap();
                 var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
                 all2.score += (levelMap4.platformGrid[item4.x + (item4.y + 1) * levelMap4.wid] != super.get_pf() ? 35.0 : 0.0);
             }
@@ -181,33 +177,19 @@ class Imp extends en.Mob {
         }
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;

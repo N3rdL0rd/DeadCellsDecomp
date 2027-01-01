@@ -126,11 +126,7 @@ class TPSword extends tool.Weapon {
         super.dynOnInterrupt(s, r);
         if (this.owner.shouldTurn()) {
             var owner: en.Hero = this.owner;
-            var dir: Int = (owner.dir * -1 >= 0 ? 1 : -1);
-            if (owner.onDirChange != null && owner.dir != dir) {
-                owner.onDirChange(dir);
-            }
-            @:bypassAccessor owner.dir = dir;
+            owner.dir = owner.dir * -1;
         }
     }
 
@@ -1045,11 +1041,7 @@ class TPSword extends tool.Weapon {
         var previousEyeY: Float = this.owner.get_headY();
         this.owner.safeTpTo(tcx, tcy, txr, tyr, true);
         var owner3: en.Hero = this.owner;
-        var dir2: Int = (dirToE >= 0 ? 1 : -1);
-        if (owner3.onDirChange != null && owner3.dir != dir2) {
-            owner3.onDirChange(dir2);
-        }
-        @:bypassAccessor owner3.dir = dir2;
+        owner3.dir = dirToE;
         if (tcx == e.cx) {
             this.owner.disableRepellingForS(0.1, true);
             e.bump(dirToE * cast(this.itemInf.props.bump, Float), 0.0, null);

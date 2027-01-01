@@ -9,7 +9,7 @@ import ui.Tooltip;
 
 class UsableBody extends en.Interactive {
     public static function createFromExistingHero(h: en.Hero): en.UsableBody {
-        var e: en.UsableBody = new en.UsableBody(h._level, h.cx, h.cy, h.dir, ((h._level == null ? null : h._level.game.user) : User).heroSkin);
+        var e: en.UsableBody = new en.UsableBody(h._level, h.cx, h.cy, h.dir, (h.getUser() : User).heroSkin);
         e.init();
         e.xr = h.xr;
         e.yr = h.yr;
@@ -25,11 +25,7 @@ class UsableBody extends en.Interactive {
         super(lvl, x, y);
         this.skinId = sk;
         this.skin = cast Cdb.getSkinInfo(this.skinId);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.xr = 0.5;
         super.set_targetable(true);
         super.set_team(this._level.teamHero);

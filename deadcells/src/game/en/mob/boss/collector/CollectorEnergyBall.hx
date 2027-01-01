@@ -22,7 +22,7 @@ class CollectorEnergyBall extends Entity {
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         this.inWall = levelMap.hasColl(cx, cy);
     }
 
@@ -88,7 +88,7 @@ class CollectorEnergyBall extends Entity {
     public override function fixedUpdate(): Void {
         var flag: Bool;
         if (this.inWall) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             flag = !(levelMap.hasColl(cx2, cy2));

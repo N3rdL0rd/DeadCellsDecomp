@@ -52,7 +52,7 @@ class FireBomb extends en.gr.GrenadeSkill {
         var cy2: Int = this.cy;
         var item3: tool.InventItem = this.item;
         Bresenham.iterateDisc(cx2, cy2, Std.int(cast(item3.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float)), function(x: Int, y: Int) {
-        if (((this._level == null ? null : this._level.map).hasColl(x, y + 1) ? !((this._level == null ? null : this._level.map).hasColl(x, y)) : false) && this.sightCheckCase(x, y, (null : Null<Int>))) {
+        if ((this.getLevelMap().hasColl(x, y + 1) ? !(this.getLevelMap().hasColl(x, y)) : false) && this.sightCheckCase(x, y, (null : Null<Int>))) {
             var level2: pr.Level = this._level;
             var rand: Float = 0.8 + Math.random() * 0.3999999999999999;
             var arg0Item: tool.InventItem = this.item;

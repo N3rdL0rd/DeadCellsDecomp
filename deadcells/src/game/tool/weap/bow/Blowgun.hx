@@ -129,10 +129,7 @@ class Blowgun extends tool.Weapon {
         super.playReleaseSfx(null, null, (null : Null<Bool>), null, null);
         if (!this.cd.has("executeFromBackpack")) {
             var ratio: Float = this.getAnimRatioFromAng(ang);
-            var setPlayRatio: AnimManager = this.owner.spr.get_anim().play("blowgunAtkShoot", null, null).setPlayRatio(ratio);
-            if (!setPlayRatio.destroyed && setPlayRatio.stack.length > 0) {
-                setPlayRatio.stack[setPlayRatio.stack.length - 1].speed = 0.0;
-            }
+            this.owner.spr.get_anim().play("blowgunAtkShoot", null, null).setPlayRatio(ratio).setSpeed(0.0);
         }
         return false;
     }

@@ -115,28 +115,13 @@ class Elevator extends en.Interactive {
     }
 
     public function initChains(): Void {
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         var ceilY: Int = levelMap.getCeilY(this.xLeft, this.yTop, null, null);
         for (xs in this.xLeft...this.xRight + 1) {
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             var ceilY2: Int = levelMap2.getCeilY(xs, this.yTop, null, null);
             if (ceilY2 < ceilY) {
-                var levelMap3: LevelMap;
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                var levelMap3: LevelMap = this.getLevelMap();
                 ceilY = levelMap3.getCeilY(xs, this.yTop, null, null);
             }
         }
@@ -146,28 +131,13 @@ class Elevator extends en.Interactive {
         cbmpFront.x = this.xLeft * 24;
         cbmpFront.y = ceilY * 24;
         this._level.scroller.addChildAt(this.cbmpFront, this.middleChainLayer);
-        var levelMap4: LevelMap;
-        if (this._level == null) {
-            levelMap4 = null;
-        } else {
-            levelMap4 = this._level.map;
-        }
+        var levelMap4: LevelMap = this.getLevelMap();
         var ceilMid: Int = levelMap4.getCeilY(this.xLeft + (this.cWid >> 1), this.yTop, null, null);
         if ((this.cWid : Int) % 2 == 0) {
-            var levelMap5: LevelMap;
-            if (this._level == null) {
-                levelMap5 = null;
-            } else {
-                levelMap5 = this._level.map;
-            }
+            var levelMap5: LevelMap = this.getLevelMap();
             var ceilY3: Int = levelMap5.getCeilY(this.xLeft + (this.cWid >> 1) - 1, this.yTop, null, null);
             if (ceilY3 < ceilMid) {
-                var levelMap6: LevelMap;
-                if (this._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = this._level.map;
-                }
+                var levelMap6: LevelMap = this.getLevelMap();
                 ceilMid = levelMap6.getCeilY(this.xLeft + (this.cWid >> 1) - 1, this.yTop, null, null);
             }
         }
@@ -230,12 +200,7 @@ class Elevator extends en.Interactive {
         this.mainChainsLeft.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.mainChainsLeft, "MainProps");
         var yBottom2: Int = this.yBottom;
-        var levelMap7: LevelMap;
-        if (this._level == null) {
-            levelMap7 = null;
-        } else {
-            levelMap7 = this._level.map;
-        }
+        var levelMap7: LevelMap = this.getLevelMap();
         var n3: Int = yBottom2 - levelMap7.getCeilY(this.xLeft, this.yTop, null, null);
         var hChainLeft: Int = n3 + 2;
         for (y in 0...hChainLeft) {
@@ -267,12 +232,7 @@ class Elevator extends en.Interactive {
         this.mainChainsRight.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.mainChainsRight, "MainProps");
         var yBottom3: Int = this.yBottom;
-        var levelMap8: LevelMap;
-        if (this._level == null) {
-            levelMap8 = null;
-        } else {
-            levelMap8 = this._level.map;
-        }
+        var levelMap8: LevelMap = this.getLevelMap();
         var n5: Int = yBottom3 - levelMap8.getCeilY(this.xRight, this.yTop, null, null);
         var hChainRight: Int = n5 + 2;
         for (y in 0...hChainRight) {
@@ -440,11 +400,11 @@ class Elevator extends en.Interactive {
                 var a: tool.atk.AttackData;
                 if (Std.is(e, en.Hero)) {
                     var baseDmg: Dynamic = 25;
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     a = tool.atk.AttackUtils.createFromMob(this, baseDmg, levelMap.mobDmgTier);
                 } else {
                     var baseDmg: Dynamic = 500;
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     a = tool.atk.AttackUtils.createFromHero(this, baseDmg, levelMap2.mobDmgTier);
                 }
                 a.addTag(7);
@@ -633,7 +593,7 @@ class Elevator extends en.Interactive {
         if (this.lastCy != this.cy) {
             for (d in 0...this.cWid) {
                 cx = this.cx - Std.int(this.cWid * 0.5) + d;
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 c = levelMap.collisions[cx + (this.lastCy + 1) * levelMap.wid];
                 if (c & 32 != 0 && c & 1 != 0 && c & 256 != 0) {
                     c2 = c & -9;
@@ -649,9 +609,9 @@ class Elevator extends en.Interactive {
                         c = c2;
                     }
                 }
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 levelMap2.collisions[cx + (this.lastCy + 1) * levelMap2.wid] = c;
-                (((this._level == null ? null : this._level.map)).groundYr)[(cx + this.lastCy * ((this._level == null ? null : this._level.map)).wid)] = 1.0;
+                ((this.getLevelMap()).groundYr)[(cx + this.lastCy * (this.getLevelMap()).wid)] = 1.0;
             }
             this.lastCy = this.cy;
             for (e in this._level.getEntities(en.Hero)) {
@@ -678,7 +638,7 @@ class Elevator extends en.Interactive {
         }
         for (d in 0...this.cWid) {
             cx = this.cx - Std.int(this.cWid * 0.5) + d;
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             c = levelMap3.collisions[cx + (this.cy + 1) * levelMap3.wid];
             if (c & 1 == 0 || c & 8 != 0) {
                 c2 = c | 2;
@@ -693,9 +653,9 @@ class Elevator extends en.Interactive {
                     c = c2;
                 }
             }
-            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap4: LevelMap = this.getLevelMap();
             levelMap4.collisions[cx + (this.cy + 1) * levelMap4.wid] = c;
-            (((this._level == null ? null : this._level.map)).groundYr)[(cx + this.cy * ((this._level == null ? null : this._level.map)).wid)] = this.yr;
+            ((this.getLevelMap()).groundYr)[(cx + this.cy * (this.getLevelMap()).wid)] = this.yr;
         }
         for (e in this.snappeds) {
             if (e == null) {

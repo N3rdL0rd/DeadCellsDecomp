@@ -33,7 +33,7 @@ class GodRay extends en.Deco {
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         this.godRays.x = (this.cx + this.xr) * 24.0;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var value: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = value * 24.0;
     }

@@ -20,7 +20,7 @@ class BloodFountain extends en.Interactive {
         super(_level, _cx, _cy);
         this.isAlwaysUpdated = true;
         this.radius = 96.0;
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story: tool.StoryManager = user.story;
         var counter: Null<Int> = (story.counters.exists("activatedBloodFountain") ? story.counters.get("activatedBloodFountain") : 0);
         this.bloodFlowActive = counter == 1;
@@ -64,7 +64,7 @@ class BloodFountain extends en.Interactive {
     }
 
     public function triggerFountainCine(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.counters.set("activatedBloodFountain", 1);
         new BloodFountainTrigger(this);
     }

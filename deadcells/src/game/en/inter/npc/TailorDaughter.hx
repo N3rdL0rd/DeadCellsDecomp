@@ -26,11 +26,7 @@ class TailorDaughter extends en.inter.Npc {
         this.hei = 48.0;
         super.autoPlace(r, "tailordaughter" + this.progress, null);
         {
-            var dir: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = Std.random(2) * 2 - 1;
         }
         if (this.progress == 0) {
             var dir2: Int = -1;
@@ -47,20 +43,11 @@ class TailorDaughter extends en.inter.Npc {
         var animIndex: Int = (this.progress == 0 ? 0 : Std.random(3));
         switch (animIndex) {
             case 0:
-                var loop3: AnimManager = this.spr.get_anim().play("barber_standing", null, null).loop(null);
-                if (!loop3.destroyed && loop3.stack.length > 0) {
-                    loop3.stack[loop3.stack.length - 1].speed = 0.4;
-                }
+                this.spr.get_anim().play("barber_standing", null, null).loop(null).setSpeed(0.4);
             case 1:
-                var loop4: AnimManager = this.spr.get_anim().play("TailorDaughter_Headphones", null, null).loop(null);
-                if (!loop4.destroyed && loop4.stack.length > 0) {
-                    loop4.stack[loop4.stack.length - 1].speed = 0.4;
-                }
+                this.spr.get_anim().play("TailorDaughter_Headphones", null, null).loop(null).setSpeed(0.4);
             default:
-                var loop2: AnimManager = this.spr.get_anim().play("TailorDaughter_Sitting", null, null).loop(null);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = 0.4;
-                }
+                this.spr.get_anim().play("TailorDaughter_Sitting", null, null).loop(null).setSpeed(0.4);
         }
     }
 
@@ -129,23 +116,23 @@ class TailorDaughter extends en.inter.Npc {
             if (fe._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (fe._level == null ? null : fe._level.map);
+                var levelMap: LevelMap = fe.getLevelMap();
                 roomAt = levelMap.getRoomAt(fe.cx, fe.cy);
             }
             var roomAt2: Room;
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt == roomAt2) {
                 fe.isActive = true;
             }
         }
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.incNpcProgress(this.npcId);
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         this.progress = cast(user2.story.getNpcProgress(this.npcId), Int);
     }
 
@@ -198,8 +185,7 @@ class TailorDaughter extends en.inter.Npc {
 
     public function openHeadSelectUI(): Void {
         if (!this.cd.hasSetS("lockUI", 1.5, false)) {
-            var viewport2: Viewport = this._level.viewport;
-            viewport2.tw.createMs(viewport2.zoom, 1.25, 250.0).update(viewport2.updateSizes);
+            this._level.viewport.tweenZoom(1.25, 250.0);
             this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
             var viewport3: Viewport = this._level.viewport;
             var xPx: Float = (this.cx + this.xr) * 24.0;
@@ -215,9 +201,9 @@ class TailorDaughter extends en.inter.Npc {
 
     public function checkHeads(): Bool {
         var newHeads: Array<String> = ([] : Array<String>);
-        if ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("BobbyFlame")) {
-            if ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("Bobby")) {
-                (this._level == null ? null : this._level.game.user).itemMeta.unlockItem("BobbyFlame");
+        if (this.getUser().itemMeta.hasUnlockedItem("BobbyFlame")) {
+            if (this.getUser().itemMeta.hasUnlockedItem("Bobby")) {
+                this.getUser().itemMeta.unlockItem("BobbyFlame");
             }
         }
         tool.HeadCheckHelper.checkItemsUnlockedHeads(newHeads);
@@ -231,15 +217,15 @@ class TailorDaughter extends en.inter.Npc {
         tool.HeadCheckHelper.checkGlitch(newHeads);
         var unlockedHeadCount: Int = 0;
         for (head in Data.item.all.filter(item -> item.group == Data.Item_group.Head)) {
-            if ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem(head.id.toString())) {
+            if (this.getUser().itemMeta.hasUnlockedItem(head.id.toString())) {
                 unlockedHeadCount++;
             }
         }
         var headsArray: Array<String> = ["BlackHoleRed", "VortexFoundry", "GlitchyHeadDeepSpace", "Pecheur"];
         for (headKind in headsArray) {
-            if ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem(headKind)) continue;
+            if (this.getUser().itemMeta.hasUnlockedItem(headKind)) continue;
             if (unlockedHeadCount >= cast(Data.item.byId.get(headKind).props.count, Int)) {
-                (this._level == null ? null : this._level.game.user).itemMeta.unlockItem(headKind);
+                this.getUser().itemMeta.unlockItem(headKind);
                 newHeads.push(headKind);
             }
         }

@@ -57,28 +57,16 @@ class DeathMage extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -113,28 +101,16 @@ class DeathMage extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -167,28 +143,16 @@ class DeathMage extends en.Mob {
         var flag2: Float;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap4.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap4.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = this._level.map;
-                        }
+                        levelMap5 = this.getLevelMap();
                         cx2 = this.cx;
                         cx = this.cy;
                         flag = cx2 >= 0 && cx2 < levelMap5.wid && cx >= 0 && cx < levelMap5.hei && levelMap5.collisions[cx2 + cx * levelMap5.wid] & 512 != 0;
@@ -270,10 +234,7 @@ class DeathMage extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.lookAt(this.aTarget);
         atk.playChargeSfx(null, null);
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         this.cd.setF("bookShaking", inf.charge * this.cd.baseFps, false);
         return;
     };
@@ -292,10 +253,7 @@ class DeathMage extends en.Mob {
         }
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         return;
     };
         atk.dynOnExecute = (e) -> {
@@ -326,10 +284,7 @@ class DeathMage extends en.Mob {
         var left3: Int;
         var pf3: Platform;
         var propsDistance2: Float;
-        var loop: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
             dir2 = this.dir;
@@ -404,10 +359,7 @@ class DeathMage extends en.Mob {
         return;
     };
         s.dynOnAttackAnim = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf3.execAnim, null, null).loop(null).setSpeed(cast(inf3.execAnimSpd, Float));
         s.playReleaseSfx(null, null);
         return;
     };
@@ -428,18 +380,12 @@ class DeathMage extends en.Mob {
         s2.setTimers(inf2.charge, inf2.coolDown, inf2.lockAiAfter);
         s2.useSoundsFromMob(inf2);
         s2.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         s2.playChargeSfx(null, null);
         return;
     };
         s2.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         s2.playReleaseSfx(null, null);
         return;
     };
@@ -456,11 +402,7 @@ class DeathMage extends en.Mob {
             var rtCenter = (this.cx + this.xr) * 24.0;
             dir = ((aTarget2.cx + aTarget2.xr) * 24.0 < rtCenter ? -1 : 1);
         }
-        var dir4: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir4) {
-            this.onDirChange(dir4);
-        }
-        @:bypassAccessor this.dir = dir4;
+        this.dir = dir;
         {
             var aTarget3: Entity = this.aTarget;
             var dx = cast(inf2.props.bump, Float) * -(aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
@@ -507,11 +449,7 @@ class DeathMage extends en.Mob {
         e.init();
         e.setNemesisTarget(this.aTarget);
         e.moveDir = sdir;
-        var dir: Int = (sdir >= 0 ? 1 : -1);
-        if (e.onDirChange != null && e.dir != dir) {
-            e.onDirChange(dir);
-        }
-        @:bypassAccessor e.dir = dir;
+        e.dir = sdir;
         e.setPosPixel(this.book.x, this.book.y - 24.0);
         e.bump(sdir * 0.1, -(0.3 + Math.random() * 0.10000000000000003), null);
         e.floatLineY = (this.cy + this.yr) * 24.0 - 24.0 * (1.1 + Math.random() * 0.19999999999999996);
@@ -590,7 +528,7 @@ class DeathMage extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag) {
             return;
         }
@@ -606,12 +544,7 @@ class DeathMage extends en.Mob {
                 var tr0_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: level.LevelMap = this.getLevelMap();
                     var tr0_eCx: Int = aTarget2.cx;
                     var tr0_eCy: Int = aTarget2.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -630,21 +563,11 @@ class DeathMage extends en.Mob {
                         var tr0_var29: Int = centerCy;
                         var tr0_var30: Int = aTargetCx;
                         var tr0_var31: Int = aTargetCenterCy;
-                        var levelMap: level.LevelMap;
-                        if ((this : Entity)._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = (this : Entity)._level.map;
-                        }
+                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                         var tr0_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -667,12 +590,7 @@ class DeathMage extends en.Mob {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -687,21 +605,11 @@ class DeathMage extends en.Mob {
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            var levelMap: level.LevelMap;
-                            if ((this : Entity)._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = (this : Entity)._level.map;
-                            }
+                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                             var tr0_var44: Bool;
                             if (!(aTargetCx >= 0 && aTargetCx < levelMap.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap.hei) || levelMap.hasColl(aTargetCx, aTargetCenterCy) && levelMap.collisions[aTargetCx + aTargetCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if ((this : Entity)._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = (this : Entity)._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                     if (aTargetCx >= 0 && aTargetCx < levelMap.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[aTargetCx + aTargetCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -724,12 +632,7 @@ class DeathMage extends en.Mob {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                var levelMap: level.LevelMap;
-                                if ((this : Entity)._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = (this : Entity)._level.map;
-                                }
+                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -779,21 +682,11 @@ class DeathMage extends en.Mob {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -816,12 +709,7 @@ class DeathMage extends en.Mob {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -847,21 +735,11 @@ class DeathMage extends en.Mob {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -884,12 +762,7 @@ class DeathMage extends en.Mob {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {

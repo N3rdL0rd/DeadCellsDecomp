@@ -70,7 +70,7 @@ class Crusher extends en.Active {
             var c2: en.Active.DeltaCell = c.next();
             var hasColl: Bool;
             if (c2.dy == 0 && super.sightCheckCase(c2.dx + c2.e.cx, c2.dy + c2.e.cy, false, null)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx: Int = c2.dx + c2.e.cx;
                 var cy: Int = c2.dy + c2.e.cy + 1;
                 hasColl = levelMap.hasColl(cx, cy);
@@ -143,7 +143,7 @@ class Crusher extends en.Active {
     public function canAttack(e: Entity): Bool {
         var hasColl: Bool;
         if (Std.is(e, en.Mob) && e._team == this._level.teamMob && e.canBeHitBy(this) && this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy))) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var belowCy: Int = this.cy + 1;
             hasColl = levelMap.hasColl(eCx, belowCy);
@@ -156,7 +156,7 @@ class Crusher extends en.Active {
             var entity: Entity = this;
             var hasColl2: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var eCx2: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl2 = levelMap2.hasColl(eCx2, eCy);
@@ -178,12 +178,12 @@ class Crusher extends en.Active {
             var n8: Int = centerCy;
             var n9: Int = eCx;
             var n10: Int = eCenterCy;
-            var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+            var levelMap4: LevelMap = (this : Entity).getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(cx >= 0 && cx < levelMap4.wid && centerCy >= 0 && centerCy < levelMap4.hei) || levelMap4.hasColl(cx, centerCy) && levelMap4.collisions[cx + centerCy * levelMap4.wid] & 4 == 0) {
                 if (flag) {
-                    levelMap3 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    levelMap3 = (this : Entity).getLevelMap();
                     var rtIndex = centerCy - 1;
                     flag2 = cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei && (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(cx, centerCy + 1)) || cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0));
                 } else {
@@ -194,7 +194,7 @@ class Crusher extends en.Active {
             }
             var flag3: Bool;
             if (!flag2) {
-                var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap5: LevelMap = (this : Entity).getLevelMap();
                 var n11: Int = cast(n2, Int);
                 var cellIdx: Int = cx + centerCy * levelMap5.wid;
                 if (cellIdx >= levelMap5.fastSpots.length) {
@@ -208,12 +208,12 @@ class Crusher extends en.Active {
             }
             var flag4: Bool;
             if (flag3) {
-                var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap6: LevelMap = (this : Entity).getLevelMap();
                 var levelMap7: LevelMap;
                 var flag5: Bool;
                 if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                     if (flag) {
-                        levelMap7 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        levelMap7 = (this : Entity).getLevelMap();
                         var rtIndex = eCenterCy - 1;
                         flag5 = eCx >= 0 && eCx < levelMap7.wid && eCenterCy >= 0 && eCenterCy < levelMap7.hei && (levelMap7.collisions[eCx + eCenterCy * levelMap7.wid] & 8 != 0 && (!(levelMap7.hasColl(eCx, eCenterCy + 1)) || eCx >= 0 && eCx < levelMap7.wid && rtIndex >= 0 && rtIndex < levelMap7.hei && levelMap7.collisions[eCx + (rtIndex) * levelMap7.wid] & 512 != 0));
                     } else {
@@ -224,7 +224,7 @@ class Crusher extends en.Active {
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap8: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap8: LevelMap = (this : Entity).getLevelMap();
                     var n13: Int = cast(n2, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
@@ -272,12 +272,12 @@ class Crusher extends en.Active {
             var result: Bool = true;
             if (flag7) {
                 for (i in n7...n9 + 1) {
-                    var levelMap9: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap9: LevelMap = entity.getLevelMap();
                     var levelMap10: LevelMap;
                     var flag8: Bool;
                     if (!(n26 >= 0 && n26 < levelMap9.wid && i >= 0 && i < levelMap9.hei) || (n26 >= 0 && n26 < levelMap9.wid && i >= 0 && i < levelMap9.hei ? levelMap9.collisions[n26 + i * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[n26 + i * levelMap9.wid] & 4 == 0) {
                         if (flag) {
-                            levelMap10 = (entity._level == null ? null : entity._level.map);
+                            levelMap10 = entity.getLevelMap();
                             var rtIndex = i - 1;
                             flag8 = n26 >= 0 && n26 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (levelMap10.collisions[n26 + i * levelMap10.wid] & 8 != 0 && (!(levelMap10.hasColl(n26, i + 1)) || n26 >= 0 && n26 < levelMap10.wid && rtIndex >= 0 && rtIndex < levelMap10.hei && levelMap10.collisions[n26 + (rtIndex) * levelMap10.wid] & 512 != 0));
                         } else {
@@ -288,7 +288,7 @@ class Crusher extends en.Active {
                     }
                     var flag9: Bool;
                     if (!flag8) {
-                        var levelMap11: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap11: LevelMap = entity.getLevelMap();
                         var n28: Int = cast(n2, Int);
                         var wid4: Int;
                         var cellIdx: Int = n26 + i * levelMap11.wid;
@@ -314,12 +314,12 @@ class Crusher extends en.Active {
                 }
             } else {
                 for (i2 in n7...n9 + 1) {
-                    var levelMap12: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap12: LevelMap = entity.getLevelMap();
                     var levelMap13: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap12.wid && n26 >= 0 && n26 < levelMap12.hei) || (i2 >= 0 && i2 < levelMap12.wid && n26 >= 0 && n26 < levelMap12.hei ? levelMap12.collisions[i2 + n26 * levelMap12.wid] & 1 != 0 : true) && levelMap12.collisions[i2 + n26 * levelMap12.wid] & 4 == 0) {
                         if (flag) {
-                            levelMap13 = (entity._level == null ? null : entity._level.map);
+                            levelMap13 = entity.getLevelMap();
                             var rtIndex = n26 - 1;
                             flag10 = i2 >= 0 && i2 < levelMap13.wid && n26 >= 0 && n26 < levelMap13.hei && (levelMap13.collisions[i2 + n26 * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(i2, n26 + 1)) || i2 >= 0 && i2 < levelMap13.wid && rtIndex >= 0 && rtIndex < levelMap13.hei && levelMap13.collisions[i2 + (rtIndex) * levelMap13.wid] & 512 != 0));
                         } else {
@@ -330,7 +330,7 @@ class Crusher extends en.Active {
                     }
                     var flag11: Bool;
                     if (!flag10) {
-                        var levelMap14: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap14: LevelMap = entity.getLevelMap();
                         var n31: Int = cast(n2, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n26 * levelMap14.wid;
@@ -529,11 +529,7 @@ class Crusher extends en.Active {
                     var c: en.Active.DeltaCell = c.next();
                     var hasColl: Bool;
                     if (c.dy == 0 && super.sightCheckCase(c.dx + c.e.cx, c.dy + c.e.cy, (null : Null<Int>))) {
-                        if (this._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = this._level.map;
-                        }
+                        levelMap = this.getLevelMap();
                         var cx: Int = c.dx + c.e.cx;
                         var cy: Int = c.dy + c.e.cy + 1;
                         hasColl = levelMap.hasColl(cx, cy);

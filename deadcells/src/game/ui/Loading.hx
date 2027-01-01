@@ -39,10 +39,7 @@ class Loading extends h2d.Layers {
         var hSprite: HSprite = Assets.loading.h_get("loading", this.loadingFlow);
         hSprite.get_anim().play("loading", 99999, null);
         this.spr = hSprite;
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = 0.33;
-        }
+        this.spr.get_anim().setSpeed(0.33);
         this.setColor(null);
     }
 

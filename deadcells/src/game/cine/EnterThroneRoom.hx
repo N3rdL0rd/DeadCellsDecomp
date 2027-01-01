@@ -168,18 +168,13 @@ class EnterThroneRoom extends GameCinematic {
         this.boss.lookAt(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((this.boss.playZone.left + this.boss.playZone.wid * 0.5) * 24.0, this.boss.playZone.walkY * 24 - 30, null);
     }, 0, null);
         this.cm.__add(function() {
-        var play: AnimManager = this.boss.spr.get_anim().play("stomp", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 2.1;
-        }
-        play.stopOnLastFrame();
+        this.boss.spr.get_anim().play("stomp", null, null).setSpeed(2.1).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_jump, null, null, null);
@@ -205,8 +200,7 @@ class EnterThroneRoom extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 620, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.2, 100.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.2, 100.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
@@ -264,11 +258,7 @@ class EnterThroneRoom extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function() {
-        var play: AnimManager = this.boss.spr.get_anim().play("stompIdle", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.66;
-        }
-        play.onEnd(() -> this.cm.signal("anim"));
+        this.boss.spr.get_anim().play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -327,8 +317,7 @@ class EnterThroneRoom extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
         this.cm.__add(function() {
-        var viewport: Viewport = this.boss._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this.boss._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.setReady();

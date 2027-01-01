@@ -36,7 +36,7 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
             if (parentHero._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
+                var levelMap: LevelMap = parentHero.getLevelMap();
                 roomAt = levelMap.getRoomAt(parentHero.cx, parentHero.cy);
             }
             flag = roomAt != null;
@@ -49,7 +49,7 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
             if (parentHero2._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (parentHero2._level == null ? null : parentHero2._level.map);
+                var levelMap2: LevelMap = parentHero2.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(parentHero2.cx, parentHero2.cy);
             }
         } else {

@@ -51,18 +51,18 @@ class Bomber extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var onSlope: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         onSlope = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = (this._level == null ? null : this._level.map);
+                        var m1: LevelMap = this.getLevelMap();
                         onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
                     } else {
                         onSlope = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = (this._level == null ? null : this._level.map);
+                    var m2: LevelMap = this.getLevelMap();
                     onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
                 } else {
                     onSlope = false;
@@ -82,18 +82,18 @@ class Bomber extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var onSlope: Bool;
         if (this._level != null) {
-            if ((this._level == null ? null : this._level.map) != null) {
-                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
-                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+            if (this.getLevelMap() != null) {
+                if (this.getLevelMap().hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         onSlope = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var m1: LevelMap = (this._level == null ? null : this._level.map);
+                        var m1: LevelMap = this.getLevelMap();
                         onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
                     } else {
                         onSlope = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var m2: LevelMap = (this._level == null ? null : this._level.map);
+                    var m2: LevelMap = this.getLevelMap();
                     onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
                 } else {
                     onSlope = false;
@@ -202,11 +202,7 @@ class Bomber extends en.Mob {
                 var tr0_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(arg0ATarget, en.inter.Door) || Std.is(arg0ATarget, en.active.EtheralDoorSocle)) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     var tr0_eCx: Int = arg0ATarget.cx;
                     var tr0_eCy: Int = arg0ATarget.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -225,19 +221,11 @@ class Bomber extends en.Mob {
                         var tr0_var29: Int = centerCy;
                         var tr0_var30: Int = arg0ATargetCx;
                         var tr0_var31: Int = arg0ATargetCenterCy;
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap2 = tr0_rtOwner0.getLevelMap();
                         var tr0_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap3 = tr0_rtOwner0.getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -260,11 +248,7 @@ class Bomber extends en.Mob {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap4 = tr0_rtOwner0.getLevelMap();
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -279,19 +263,11 @@ class Bomber extends en.Mob {
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap5 = tr0_rtOwner0.getLevelMap();
                             var tr0_var44: Bool;
                             if (!(arg0ATargetCx >= 0 && arg0ATargetCx < levelMap5.wid && arg0ATargetCenterCy >= 0 && arg0ATargetCenterCy < levelMap5.hei) || levelMap5.hasColl(arg0ATargetCx, arg0ATargetCenterCy) && levelMap5.collisions[arg0ATargetCx + arg0ATargetCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap6 = tr0_rtOwner0.getLevelMap();
                                     if (arg0ATargetCx >= 0 && arg0ATargetCx < levelMap6.wid && arg0ATargetCenterCy >= 0 && arg0ATargetCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[arg0ATargetCx + arg0ATargetCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(arg0ATargetCx, arg0ATargetCenterCy + 1)) {
@@ -314,11 +290,7 @@ class Bomber extends en.Mob {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap7 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = arg0ATargetCx + arg0ATargetCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -367,19 +339,11 @@ class Bomber extends en.Mob {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap8 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap9 = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -402,11 +366,7 @@ class Bomber extends en.Mob {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap10 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -432,19 +392,11 @@ class Bomber extends en.Mob {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap11 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap12 = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -467,11 +419,7 @@ class Bomber extends en.Mob {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap13 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -570,11 +518,7 @@ class Bomber extends en.Mob {
             }
             var levelMap: LevelMap;
             if (tr0_var361_2) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var aTargetCx: Int = this.aTarget.cx;
                 var aTargetCy: Int = this.aTarget.cy;
                 return !(levelMap.hasColl(aTargetCx, aTargetCy));}
@@ -582,18 +526,12 @@ class Bomber extends en.Mob {
         };
         atk.addFrontRect(inf.radius, 1.5, 0.75, null, null);
         atk.dynOnChargeStart = () -> {
-            var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             return;
         };
         atk.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             atk.playReleaseSfx(null, null);
             return;
         };
@@ -611,16 +549,10 @@ class Bomber extends en.Mob {
         var id = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         pt_cx[0] = 0;
         pt_cy[0] = 0;
-        atk3.dynOnChargeStart=function():Void {    var loop: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-            }
+        atk3.dynOnChargeStart=function():Void {    this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
             atk3.playChargeSfx(null, null);var y=this.aTarget.cy; pt_cx[0]=this.aTarget.cx;pt_cy[0]=y;};
         atk3.dynOnAttackAnim = function(): Void {
-            var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
             atk3.playReleaseSfx(null, null);
         };
         atk3.dynOnExecute = function(inf: Float): Void {
@@ -840,11 +772,7 @@ class Bomber extends en.Mob {
                 var tr1_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     var tr1_eCx: Int = inf.cx;
                     var tr1_eCy: Int = inf.cy;
                     hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -863,19 +791,11 @@ class Bomber extends en.Mob {
                         var tr1_var29: Int = centerCy;
                         var tr1_var30: Int = infCx;
                         var tr1_var31: Int = infCenterCy;
-                        if (tr1_rtOwner0._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = tr1_rtOwner0._level.map;
-                        }
+                        levelMap2 = tr1_rtOwner0.getLevelMap();
                         var tr1_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = tr1_rtOwner0._level.map;
-                                }
+                                levelMap3 = tr1_rtOwner0.getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -898,11 +818,7 @@ class Bomber extends en.Mob {
                         }
                         var tr1_var40: Bool;
                         if (!tr1_var37) {
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = tr1_rtOwner0._level.map;
-                            }
+                            levelMap4 = tr1_rtOwner0.getLevelMap();
                             var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -917,19 +833,11 @@ class Bomber extends en.Mob {
                         }
                         var tr1_var341: Bool;
                         if (tr1_var40) {
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = tr1_rtOwner0._level.map;
-                            }
+                            levelMap5 = tr1_rtOwner0.getLevelMap();
                             var tr1_var44: Bool;
                             if (!(infCx >= 0 && infCx < levelMap5.wid && infCenterCy >= 0 && infCenterCy < levelMap5.hei) || levelMap5.hasColl(infCx, infCenterCy) && levelMap5.collisions[infCx + infCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = tr1_rtOwner0._level.map;
-                                    }
+                                    levelMap6 = tr1_rtOwner0.getLevelMap();
                                     if (infCx >= 0 && infCx < levelMap6.wid && infCenterCy >= 0 && infCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[infCx + infCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(infCx, infCenterCy + 1)) {
@@ -952,11 +860,7 @@ class Bomber extends en.Mob {
                             }
                             var tr1_var45: Bool;
                             if (!tr1_var44) {
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = tr1_rtOwner0._level.map;
-                                }
+                                levelMap7 = tr1_rtOwner0.getLevelMap();
                                 var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = infCx + infCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -1005,19 +909,11 @@ class Bomber extends en.Mob {
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = tr1_rtOwner0._level.map;
-                                    }
+                                    levelMap8 = tr1_rtOwner0.getLevelMap();
                                     var tr1_var58: Bool;
                                     if (!(tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = tr1_rtOwner0._level.map;
-                                            }
+                                            levelMap9 = tr1_rtOwner0.getLevelMap();
                                             if (tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[tr1_var49 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(tr1_var49, i + 1)) {
@@ -1040,11 +936,7 @@ class Bomber extends en.Mob {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = tr1_rtOwner0._level.map;
-                                        }
+                                        levelMap10 = tr1_rtOwner0.getLevelMap();
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = tr1_var49 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -1070,19 +962,11 @@ class Bomber extends en.Mob {
                                 }
                             } else {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = tr1_rtOwner0._level.map;
-                                    }
+                                    levelMap11 = tr1_rtOwner0.getLevelMap();
                                     var tr1_var571: Bool;
                                     if (!(i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei ? levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = tr1_rtOwner0._level.map;
-                                            }
+                                            levelMap12 = tr1_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap12.wid && tr1_var49 >= 0 && tr1_var49 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i + tr1_var49 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i, tr1_var49 + 1)) {
@@ -1105,11 +989,7 @@ class Bomber extends en.Mob {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = tr1_rtOwner0._level.map;
-                                        }
+                                        levelMap13 = tr1_rtOwner0.getLevelMap();
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = i + tr1_var49 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1223,10 +1103,7 @@ class Bomber extends en.Mob {
         this.diveSkillArea.setRelativePos(this, 0.0, 0.0);
         atk2.dynOnChargeStart = () -> {
             var level: pr.Level;
-            var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
             var this2: en.mob.Bomber = this;
             this2.bdx *= 0.2;
             var this6: en.mob.Bomber = this;
@@ -1235,12 +1112,7 @@ class Bomber extends en.Mob {
             this7.dx *= 0.05;
             var this5: en.mob.Bomber = this;
             this5.dy *= 0.05;
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap2.getGroundY(this.cx, this.cy);
             for (i in 1...Std.int(inf2.radius)) {
                 var this3: en.mob.Bomber = this;
@@ -1254,11 +1126,7 @@ class Bomber extends en.Mob {
         };
         atk2.dynOnAttackAnim = () -> {
             atk2.playChargeSfx(null, null);
-            var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-            }
-            play.stopOnLastFrame();
+            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
             return;
         };
         atk2.dynOnExecute = (inf) -> {
@@ -1340,7 +1208,7 @@ class Bomber extends en.Mob {
         super.onDamage(a);
         var flag: Bool;
         if (this.isFlying) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             flag = !(levelMap.hasColl(cx2, cy2));
@@ -1441,7 +1309,7 @@ class Bomber extends en.Mob {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
         } else {
@@ -1451,7 +1319,7 @@ class Bomber extends en.Mob {
         if (e._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+            var levelMap2: LevelMap = e.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
         }
         var dist: Float;
@@ -1499,23 +1367,13 @@ class Bomber extends en.Mob {
             cd3.setF("landSquash", 0.22 * this.cd.baseFps, false);
             var nextRange: Int = cast(inf.props.range, Int) + 1;
             for (ox in -cast(inf.props.range, Int)...nextRange) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx: Int;
                 cx = this.cx + ox;
                 var cy2: Int = this.cy;
                 var hasColl: Bool;
                 if (!(levelMap.hasColl(cx, cy2))) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx: Int;
                     cx = this.cx + ox;
                     var belowCy: Int = this.cy + 1;
@@ -1542,7 +1400,7 @@ class Bomber extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && this.aTarget.cy - (this._level == null ? null : this._level.map).getCeilY(this.aTarget.cx, this.aTarget.cy, null, null) < this.diveHei) {
+        if (flag && this.aTarget.cy - this.getLevelMap().getCeilY(this.aTarget.cx, this.aTarget.cy, null, null) < this.diveHei) {
             this.cd.setF("maintainUndercover", 0.3 * this.cd.baseFps, false);
             this.targetUndercoverS += 0.03333333333333333;
         } else {
@@ -1574,11 +1432,11 @@ class Bomber extends en.Mob {
                         var flag4: Bool;
                         if (!dh.all[i].out) {
                             var item2: h2d.col.IPoint = dh.all[i].item;
-                            var levelMap: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var levelMap: LevelMap = owner.getLevelMap();
                             var x2: Int = item2.x;
                             var y2: Int = item2.y;
                             if (!(levelMap.hasColl(x2, y2))) {
-                                var levelMap2: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var levelMap2: LevelMap = owner.getLevelMap();
                                 var x3: Int = item2.x;
                                 var belowItemY: Int = item2.y + 1;
                                 flag4 = !(levelMap2.hasColl(x3, belowItemY));
@@ -1618,14 +1476,14 @@ class Bomber extends en.Mob {
                     }
                 }
                 var noColl: Bool = super.distToGroundCase() <= 2.0
-                    && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+                    && !(this.getLevelMap().hasColl(this.cx, this.cy));
                 if (noColl) {
                     this.stopFlight(true);
                 }
             } else {
                 if (!this.cd.hasSetF("targetTracking", cast(this.flyInfos.props.tick, Float) * this.cd.baseFps, false)) {
                     var tcy: Int = Std.int(this.aTarget.cy - this.diveHei);
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap4: LevelMap = this.getLevelMap();
                     var ceilY: Int = levelMap4.getCeilY(this.aTarget.cx, this.aTarget.cy, null, null);
                     tcy = (ceilY < tcy ? tcy : ceilY);
                     var flyTo3: tool.CPoint = this.flyTo;
@@ -1635,13 +1493,13 @@ class Bomber extends en.Mob {
                 }
                 var noColl: Bool = (targetIsUndercover || !this.diveSkill.isReady())
                     && super.distToGroundCase() <= 3.0
-                    && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+                    && !(this.getLevelMap().hasColl(this.cx, this.cy));
                 var flag7: Bool;
                 if (noColl) {
                     var pf: Platform = this.aTarget.get_pf();
-                    var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap6: LevelMap = this.getLevelMap();
                     var cx4: Int = this.cx;
-                    var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap7: LevelMap = this.getLevelMap();
                     var groundY: Int = levelMap7.getGroundY(this.cx, this.cy);
                     flag7 = pf == levelMap6.platformGrid[cx4 + groundY * levelMap6.wid];
                 } else {
@@ -1655,7 +1513,7 @@ class Bomber extends en.Mob {
             super.behaviourAi();
             if (this.flySkill.isReady() && !this.cd.has("alliesFlightLock") && !this.cd.has("flightLock")) {
                 if (this.affects[15].length <= 0) {
-                    var flag8: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var flag8: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     if (!flag8 && super.distToGroundCase() >= 4.0) {
                         this.dy *= 0.7;
                         this.flySkill.prepare(0);
@@ -1678,11 +1536,11 @@ class Bomber extends en.Mob {
                     }
                     var value4 = cast(this.flyInfos.props.max, Int);
                     if (value4 >= dist && this.aTarget.canBeDetected()) {
-                        var flag9: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        var flag9: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         var flag10: Bool;
                         if (flag9 && this.aTarget != null) {
                             var aTarget7: Entity = this.aTarget;
-                            var flag11: Bool = aTarget7._level != null && (aTarget7._level == null ? null : aTarget7._level.map) != null && ((aTarget7._level == null ? null : aTarget7._level.map).hasColl(aTarget7.cx, aTarget7.cy + 1) && aTarget7.yr >= (aTarget7._level == null ? null : aTarget7._level.map).getGroundYr(aTarget7.cx, aTarget7.cy, aTarget7.xr, aTarget7.yr) && aTarget7.dy == 0.0 || !aTarget7.ignoreSlopes && Math.abs(aTarget7.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget7._level == null ? null : aTarget7._level.map); var slopeX: Int = aTarget7.cx; var slopeY: Int = aTarget7.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                            var flag11: Bool = aTarget7._level != null && aTarget7.getLevelMap() != null && (aTarget7.getLevelMap().hasColl(aTarget7.cx, aTarget7.cy + 1) && aTarget7.yr >= aTarget7.getLevelMap().getGroundYr(aTarget7.cx, aTarget7.cy, aTarget7.xr, aTarget7.yr) && aTarget7.dy == 0.0 || !aTarget7.ignoreSlopes && Math.abs(aTarget7.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget7.getLevelMap(); var slopeX: Int = aTarget7.cx; var slopeY: Int = aTarget7.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                             if (!flag11) {
                                 var aTarget2: Entity = this.aTarget;
                                 flag10 = aTarget2.collisionMode == CollisionMode.Ladder || aTarget2.collisionMode == CollisionMode.WallGrab;

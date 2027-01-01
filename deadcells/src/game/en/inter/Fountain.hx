@@ -35,7 +35,7 @@ class Fountain extends en.Interactive {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         if (roomAt.genData != null) {
@@ -43,7 +43,7 @@ class Fountain extends en.Interactive {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (cast(roomAt2.genData.flaskRefill, Bool)) {
@@ -304,18 +304,7 @@ class Fountain extends en.Interactive {
             flag = true;
         }
         if (!flag && !(0.0 < this._level.game.hero._level.game.data.heroInfection)) {
-            var text: String = Lang.t._("Je n'en ai pas besoin.");
-            if (by.life > 0 && !by.destroyed) {
-                by.say(text, null, null, null);
-                if (by.lastSay != null) {
-                    var byCd: tool.Cooldown = by.cd;
-                    var byCd2: tool.Cooldown = by.cd;
-                    var frames: Float = by.cd.getF("keepSaying");
-                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                    by.lastSay.hideBg();
-                    by.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            by.sayAside(Lang.t._("Je n'en ai pas besoin."));
             return;
         }
         if (!this.used) {

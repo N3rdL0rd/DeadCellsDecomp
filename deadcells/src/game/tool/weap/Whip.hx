@@ -530,7 +530,7 @@ class Whip extends tool.Weapon {
             owner = owner3;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap: LevelMap = owner3.getLevelMap();
                 var eCx2: Int = e.cx;
                 var eCy2: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx2, eCy2);
@@ -552,12 +552,12 @@ class Whip extends tool.Weapon {
             var n8: Int = ownerCenterCy;
             var n9: Int = eCx;
             var n10: Int = eCenterCy;
-            var levelMap3: LevelMap = (owner3._level == null ? null : owner3._level.map);
+            var levelMap3: LevelMap = owner3.getLevelMap();
             var levelMap2: LevelMap;
             var flag7: Bool;
             if (!(ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) || levelMap3.hasColl(ownerCx, ownerCenterCy) && levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 4 == 0) {
                 if (flag10) {
-                    levelMap2 = (owner3._level == null ? null : owner3._level.map);
+                    levelMap2 = owner3.getLevelMap();
                     var rtIndex = ownerCenterCy - 1;
                     flag7 = ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei && (levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(ownerCx, ownerCenterCy + 1)) || ownerCx >= 0 && ownerCx < levelMap2.wid && rtIndex >= 0 && rtIndex < levelMap2.hei && levelMap2.collisions[ownerCx + (rtIndex) * levelMap2.wid] & 512 != 0));
                 } else {
@@ -568,7 +568,7 @@ class Whip extends tool.Weapon {
             }
             var flag11: Bool;
             if (!flag7) {
-                var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap4: LevelMap = owner3.getLevelMap();
                 var n11: Int = cast(n2, Int);
                 var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -582,12 +582,12 @@ class Whip extends tool.Weapon {
             }
             var flag12: Bool;
             if (flag11) {
-                var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap5: LevelMap = owner3.getLevelMap();
                 var levelMap6: LevelMap;
                 var flag13: Bool;
                 if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag10) {
-                        levelMap6 = (owner3._level == null ? null : owner3._level.map);
+                        levelMap6 = owner3.getLevelMap();
                         var rtIndex = eCenterCy - 1;
                         flag13 = eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei && (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(eCx, eCenterCy + 1)) || eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0));
                     } else {
@@ -598,7 +598,7 @@ class Whip extends tool.Weapon {
                 }
                 var flag14: Bool;
                 if (!flag13) {
-                    var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                    var levelMap7: LevelMap = owner3.getLevelMap();
                     var n13: Int = cast(n2, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -646,12 +646,12 @@ class Whip extends tool.Weapon {
             var result: Bool = true;
             if (flag15) {
                 for (i in n7...n9 + 1) {
-                    var levelMap8: LevelMap = (owner._level == null ? null : owner._level.map);
+                    var levelMap8: LevelMap = owner.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag16: Bool;
                     if (!(n >= 0 && n < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n >= 0 && n < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n + i * levelMap8.wid] & 4 == 0) {
                         if (flag10) {
-                            levelMap9 = (owner._level == null ? null : owner._level.map);
+                            levelMap9 = owner.getLevelMap();
                             var rtIndex = i - 1;
                             flag16 = n >= 0 && n < levelMap9.wid && i >= 0 && i < levelMap9.hei && (levelMap9.collisions[n + i * levelMap9.wid] & 8 != 0 && (!(levelMap9.hasColl(n, i + 1)) || n >= 0 && n < levelMap9.wid && rtIndex >= 0 && rtIndex < levelMap9.hei && levelMap9.collisions[n + (rtIndex) * levelMap9.wid] & 512 != 0));
                         } else {
@@ -662,7 +662,7 @@ class Whip extends tool.Weapon {
                     }
                     var flag17: Bool;
                     if (!flag16) {
-                        var levelMap10: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var levelMap10: LevelMap = owner.getLevelMap();
                         var n27: Int = cast(n2, Int);
                         var wid4: Int;
                         var cellIdx: Int = n + i * levelMap10.wid;
@@ -689,12 +689,12 @@ class Whip extends tool.Weapon {
                 }
             } else {
                 for (i2 in n7...n9 + 1) {
-                    var levelMap11: LevelMap = (owner._level == null ? null : owner._level.map);
+                    var levelMap11: LevelMap = owner.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag18: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n >= 0 && n < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n >= 0 && n < levelMap11.hei ? levelMap11.collisions[i2 + n * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n * levelMap11.wid] & 4 == 0) {
                         if (flag10) {
-                            levelMap12 = (owner._level == null ? null : owner._level.map);
+                            levelMap12 = owner.getLevelMap();
                             var rtIndex = n - 1;
                             flag18 = i2 >= 0 && i2 < levelMap12.wid && n >= 0 && n < levelMap12.hei && (levelMap12.collisions[i2 + n * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(i2, n + 1)) || i2 >= 0 && i2 < levelMap12.wid && rtIndex >= 0 && rtIndex < levelMap12.hei && levelMap12.collisions[i2 + (rtIndex) * levelMap12.wid] & 512 != 0));
                         } else {
@@ -705,7 +705,7 @@ class Whip extends tool.Weapon {
                     }
                     var flag19: Bool;
                     if (!flag18) {
-                        var levelMap13: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var levelMap13: LevelMap = owner.getLevelMap();
                         var n30: Int = cast(n2, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n * levelMap13.wid;

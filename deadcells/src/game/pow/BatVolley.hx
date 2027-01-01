@@ -13,11 +13,7 @@ class BatVolley extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var spd: Float = 1.1;
-        var play: AnimManager = this.owner.spr.get_anim().play("AtkBatVolley", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = spd;
-        }
-        play.stopOnLastFrame();
+        this.owner.spr.get_anim().play("AtkBatVolley", null, null).setSpeed(spd).stopOnLastFrame();
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd / 2.0 - 0.05;
         var itemData: Data.Item;
         if (this.item == null) {

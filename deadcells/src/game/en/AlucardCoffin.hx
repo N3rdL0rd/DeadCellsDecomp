@@ -23,10 +23,7 @@ class AlucardCoffin extends Entity {
         super.setAffectS(18, 99999.0);
         super.disableAllPhysics();
         this.radius = 24.0;
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
     }
 
     public override function initGfx(): Void {
@@ -36,10 +33,7 @@ class AlucardCoffin extends Entity {
 
     public function startDisappearing(): Void {
         {
-        var reverse: AnimManager = this.spr.get_anim().play("ukood_coffin", null, null).reverse();
-        if (!reverse.destroyed && reverse.stack.length > 0) {
-            reverse.stack[reverse.stack.length - 1].speed = 0.5;
-        }
+        this.spr.get_anim().play("ukood_coffin", null, null).reverse().setSpeed(0.5);
         }
         this.spr.get_anim().stopOnLastFrame();
         var atlas: SpriteLib = this._level.lDisp.level.slib;

@@ -13,10 +13,10 @@ class Gardener extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story: tool.StoryManager = user.story;
         var counter: Null<Int> = (story.counters.exists("greenhouseReached") ? story.counters.get("greenhouseReached") : 0);
-        this.isGone = counter == 1 && (this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("RoyalGardener");
+        this.isGone = counter == 1 && this.getUser().itemMeta.hasRevealedItem("RoyalGardener");
     }
 
     public override function initGfx(): Void {
@@ -47,35 +47,19 @@ class Gardener extends en.Interactive {
         HUD.ME.minimap.stopTracking(this);
         var itemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
         var hasBP: Bool = itemMeta.hasUnlockedItem("RoyalGardener") || itemMeta.hasRevealedItem("RoyalGardener");
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story: tool.StoryManager = user.story;
         var counter: Null<Int> = (story.counters.exists("greenhouseReached") ? story.counters.get("greenhouseReached") : 0);
         var reachedGH: Bool = counter == 1;
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+        gc.cm.create({
+            this._level.viewport.track(this, null);
+        });
         if (!reachedGH) {
             gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).stopOnLastFrame(); }, 0, null);
             gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("Tiens, un nouveau venu.");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("Tiens, un nouveau venu."));
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
@@ -83,46 +67,12 @@ class Gardener extends en.Interactive {
             gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("Les rats n'y ont pas encore touché...");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("Les rats n'y ont pas encore touché..."));
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("...Peut-être reste-t-il quelque chose à récupérer!");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("...Peut-être reste-t-il quelque chose à récupérer!"));
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
@@ -130,48 +80,14 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() { by.spr.get_anim().play("crouchInteract", null, null).loop(null); }, 0, null);
             gc.cm.__add(function() {}, 400, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("Juste une vieille clef...");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("Juste une vieille clef..."));
     }, 0, null);
             gc.cm.__add(() -> this.dropKey(), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("...et une lettre déchirée.");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("...et une lettre déchirée."));
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
@@ -262,24 +178,7 @@ class Gardener extends en.Interactive {
         gc.cm.__add(function() { by.spr.get_anim().play("idle", null, null).stopOnLastFrame(); }, 0, null);
         gc.cm.__add(function() {}, 200, null);
         gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("Non rien, définitivement rien d'intéressant...");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("Non rien, définitivement rien d'intéressant..."));
     }, 0, null);
         gc.cm.__add(function() {}, 0, "");
         if (!hasBP) {
@@ -288,24 +187,7 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() { by.spr.get_anim().play("idle", null, null).stopOnLastFrame(); }, 0, null);
             gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("A part le manteau.");
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        by.sayAside(Lang.t._("A part le manteau."));
     }, 0, null);
             gc.cm.__add(() -> this.dropSkin(), 0, null);
             gc.cm.__add(function() {}, 0, "");

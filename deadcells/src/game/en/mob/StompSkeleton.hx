@@ -69,7 +69,7 @@ class StompSkeleton extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -86,7 +86,7 @@ class StompSkeleton extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -118,11 +118,7 @@ class StompSkeleton extends en.Mob {
         this.stopMove();
         this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
         this.cd.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
-        var play: AnimManager = this.spr.get_anim().play("atkLoad", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
-        play.play("atk", 1, true);
+        this.spr.get_anim().play("atkLoad", null, null).setSpeed(0.5).play("atk", 1, true);
         this.lockAiS(99999.0);
         this.hasGravity = false;
         this.setDepth(Const.DP_FOREGROUND);
@@ -169,10 +165,10 @@ class StompSkeleton extends en.Mob {
                         var cxL: Int = this.cx + d * -1;
                         var cxR: Int = this.cx + d;
                         var hitL: Bool = keepLeft
-                            && (this._level == null ? null : this._level.map).hasColl(cxL, this.stompGroundY + 1);
+                            && this.getLevelMap().hasColl(cxL, this.stompGroundY + 1);
                         var edgeL: Bool;
                         if (hitL) {
-                            edgeL = !(this._level == null ? null : this._level.map).hasColl(cxL, this.stompGroundY);
+                            edgeL = !this.getLevelMap().hasColl(cxL, this.stompGroundY);
                             keepLeft = edgeL;
                         } else {
                             edgeL = false;
@@ -187,10 +183,10 @@ class StompSkeleton extends en.Mob {
                             this.delayer.addS(null, waveL, d * 0.05);
                         }
                         var hitR: Bool = keepRight
-                            && (this._level == null ? null : this._level.map).hasColl(cxR, this.stompGroundY + 1);
+                            && this.getLevelMap().hasColl(cxR, this.stompGroundY + 1);
                         var edgeR: Bool;
                         if (hitR) {
-                            edgeR = !(this._level == null ? null : this._level.map).hasColl(cxR, this.stompGroundY);
+                            edgeR = !this.getLevelMap().hasColl(cxR, this.stompGroundY);
                             keepRight = edgeR;
                         } else {
                             edgeR = false;
@@ -211,10 +207,7 @@ class StompSkeleton extends en.Mob {
                     this.cd.unset("stomping");
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
-                    var play: AnimManager = this.spr.get_anim().play("atkLand", null, null);
-                    if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = this.consecutiveStompCount == 0 ? 1.0 : 3.0;
-                    }
+                    this.spr.get_anim().play("atkLand", null, null).setSpeed(this.consecutiveStompCount == 0 ? 1.0 : 3.0);
                     if (this.consecutiveStompCount > 0) {
                         var anim: AnimManager = this.spr.get_anim();
                         anim.play("atkLoad", 1, true);

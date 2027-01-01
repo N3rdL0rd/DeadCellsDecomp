@@ -79,7 +79,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     public override function onStart(): Void {
         super.onStart();
         var hero2: en.Hero = this.hero;
-        var user: User = (hero2._level == null ? null : hero2._level.game.user);
+        var user: User = hero2.getUser();
         if (user.tutorial.complete("RichterUppercut") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
@@ -90,10 +90,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         var axisValue: Float = heroController.axisValue(11, 13, movementSticks, leftDeadZone2, scale);
         if (axisValue < 0.0) {
             var hero4: en.Hero = this.hero;
-            if (hero4.onDirChange != null && hero4.dir != -1) {
-                hero4.onDirChange(-1);
-            }
-            @:bypassAccessor hero4.dir = -1;
+            hero4.dir = -1;
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -102,10 +99,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             var axisValue2: Float = heroController2.axisValue(11, 13, movementSticks2, leftDeadZone3, scale);
             if (axisValue2 > 0.0) {
                 var hero5: en.Hero = this.hero;
-                if (hero5.onDirChange != null && hero5.dir != 1) {
-                    hero5.onDirChange(1);
-                }
-                @:bypassAccessor hero5.dir = 1;
+                hero5.dir = 1;
             }
         }
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
@@ -120,7 +114,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         this.hero.spr.get_anim().play("richterMode_upercut_start", null, null).play("richterMode_upercut_loop", 99999, true);
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero6: en.Hero = this.hero;
-        var user2: User = (hero6._level == null ? null : hero6._level.game.user);
+        var user2: User = hero6.getUser();
         if (user2.tutorial.complete("doubleJump") && hero6.tutoTip != null) {
             hero6.tutoTip.hide();
         }

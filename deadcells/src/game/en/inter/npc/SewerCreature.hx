@@ -30,7 +30,7 @@ class SewerCreature extends en.inter.Npc {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var x2: Int = roomAt.x;
@@ -38,7 +38,7 @@ class SewerCreature extends en.inter.Npc {
         if (this._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
         var n: Int = x2 + roomAt2.getEnter().cx;
@@ -109,17 +109,11 @@ class SewerCreature extends en.inter.Npc {
 
     public function leave(): Void {
         this.isPresent = false;
-        var play: AnimManager = this.spr.get_anim().play("gollumLeft", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.25;
-        }
+        this.spr.get_anim().play("gollumLeft", null, null).setSpeed(0.25);
     }
 
     public function show(instant: Bool = false): Void {
-        var play: AnimManager = this.spr.get_anim().play("gollumSpawn", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
+        this.spr.get_anim().play("gollumSpawn", null, null).setSpeed(0.5);
         if (!instant) {
             this.delayer.addS(null, () -> this._level.viewport.shakeS(0.0, 2.0, 0.5), 0.2);
         }
@@ -127,7 +121,7 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function doQuickSay(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.progress = cast(user.story.getNpcProgress(this.npcId), Int);
         if (this.isPresent) {
             if (this.progress == 1) {
@@ -177,18 +171,7 @@ class SewerCreature extends en.inter.Npc {
             }
         } else {
             var h2: en.Hero = this.h;
-            var text: String = (this.talkDone ? Lang.t._("Il n'y a plus personne...") : Lang.t._("Il n'y a personne..."));
-            if (h2.life > 0 && !h2.destroyed) {
-                h2.say(text, null, null, null);
-                if (h2.lastSay != null) {
-                    var cd6: tool.Cooldown = h2.cd;
-                    var cd7: tool.Cooldown = h2.cd;
-                    var frames3: Float = h2.cd.getF("keepSaying");
-                    cd6.setF("keepSaying", frames3 / h2.cd.baseFps * 0.7 * cd7.baseFps, false);
-                    h2.lastSay.hideBg();
-                    h2.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            h2.sayAside((this.talkDone ? Lang.t._("Il n'y a plus personne...") : Lang.t._("Il n'y a personne...")));
         }
     }
 
@@ -235,18 +218,7 @@ class SewerCreature extends en.inter.Npc {
     };
             } else {
                 var h2: en.Hero = this.h;
-                var text: String = (this.willShow ? Lang.t._("Il n'y a plus personne...") : Lang.t._("Il n'y a personne..."));
-                if (h2.life > 0 && !h2.destroyed) {
-                    h2.say(text, null, null, null);
-                    if (h2.lastSay != null) {
-                        var cd4: tool.Cooldown = h2.cd;
-                        var cd5: tool.Cooldown = h2.cd;
-                        var frames2: Float = h2.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames2 / h2.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        h2.lastSay.hideBg();
-                        h2.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                h2.sayAside((this.willShow ? Lang.t._("Il n'y a plus personne...") : Lang.t._("Il n'y a personne...")));
             }
         } else {
             this.doQuickSay();
@@ -257,23 +229,19 @@ class SewerCreature extends en.inter.Npc {
         var flag: Bool;
         if (h.collisionMode != CollisionMode.Ladder && h.collisionMode != CollisionMode.WallGrab) {
             if (h._level != null) {
-                var levelMap: LevelMap = (h._level == null ? null : h._level.map);
+                var levelMap: LevelMap = h.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (h._level == null ? null : h._level.map);
+                    var levelMap2: LevelMap = h.getLevelMap();
                     var hCx: Int = h.cx;
                     var belowHCy: Int = h.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((hCx >= 0 && hCx < levelMap2.wid && belowHCy >= 0 && belowHCy < levelMap2.hei ? levelMap2.collisions[hCx + belowHCy * levelMap2.wid] & 1 != 0 : true) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                    if ((hCx >= 0 && hCx < levelMap2.wid && belowHCy >= 0 && belowHCy < levelMap2.hei ? levelMap2.collisions[hCx + belowHCy * levelMap2.wid] & 1 != 0 : true) && h.yr >= h.getLevelMap().getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                            if (h._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = h._level.map;
-                            }
+                            levelMap3 = h.getLevelMap();
                             cx = h.cx;
                             cy = h.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -300,12 +268,7 @@ class SewerCreature extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var user: User;
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        var user: User = this.getUser();
         this.progress = cast(user.story.getNpcProgress(this.npcId), Int);
         if (!this.talkDone) {
             if(this.progress==0 && !(this._level==null?null:this._level.game.user).itemMeta.hasPermanentItem("TeleportKey")){
@@ -442,7 +405,7 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function angryRandomPhrase(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story: tool.StoryManager = user.story;
         var counter: Null<Int> = (story.counters.exists("hasTeleportKeyBeforeNPC") ? story.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (counter == 1) {
@@ -467,7 +430,7 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function angryRandomEndPhrase(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story: tool.StoryManager = user.story;
         var counter: Null<Int> = (story.counters.exists("hasTeleportKeyBeforeNPC") ? story.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (counter == 1) {
@@ -490,7 +453,7 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function onEndCinematic(gc: GameCinematic): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.incNpcProgress(this.npcId);
         this.h.spr.get_anim().stopWithStateAnims();
         super.closeAllSays();
@@ -505,19 +468,19 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function updateProgress(): Void {
-        this.progress = cast((this._level == null ? null : this._level.game.user).story.getNpcProgress(this.npcId), Int);
-        if (this.progress >= 2 && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).parent.rType == "Entrance" && this.talkDone) {
+        this.progress = cast(this.getUser().story.getNpcProgress(this.npcId), Int);
+        if (this.progress >= 2 && this.getRoom().parent.rType == "Entrance" && this.talkDone) {
             this.leave();
         } else {
-            if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "MetaTeleportKey") {
+            if (this.getRoom().rType == "MetaTeleportKey") {
                 this.show(true);
                 if (this.progress >= 2) {
                     this.talkDone = true;
                 }
-                if ((this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem("TeleportKey")) {
+                if (this.getUser().itemMeta.hasPermanentItem("TeleportKey")) {
                     this.leave();
                 }
-            } else if (this.progress == 2 && (this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem("TeleportKey")) {
+            } else if (this.progress == 2 && this.getUser().itemMeta.hasPermanentItem("TeleportKey")) {
                 this.show(true);
             }
         }
@@ -593,10 +556,7 @@ class SewerCreature extends en.inter.Npc {
         }
         var owner = this.cd;
         if (flag2 && !owner.hasSetS("idleAnim", (10.0 + Math.random() * 10.0), false)) {
-            var loop: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = 0.5;
-            }
+            this.spr.get_anim().play("gollumGrab", null, null).loop(null).setSpeed(0.5);
             var cd4: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
             cd4.setF("idleAnimOn", (1.0 + Math.random()) * checkedCooldown.baseFps, false);

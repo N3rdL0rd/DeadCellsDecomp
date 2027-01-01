@@ -43,11 +43,7 @@ class ATStatue extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var dir: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = Std.random(2) * 2 - 1;
         this.spr = Assets.getSprMob(this.lMob.kind, false);
         if (this.spr == null) {
             throw this.lMob.kind + " is not handled for ATStatue";
@@ -280,11 +276,11 @@ class ATStatue extends Entity {
         this.isReleased = true;
         this._level.cm.create({
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_enmpop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
-            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             100;
-            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             100;
-            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, this.getLevelMap().getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             100;
             200;
             this._level.viewport.shakeS(0.0, 0.5, 0.3);
@@ -297,11 +293,7 @@ class ATStatue extends Entity {
         arg0Cd.setF("destroy", 0.2 * this.cd.baseFps, false);
         var attachMob: en.Mob = this._level.attachMob(this.lMob);
         attachMob.setPosCase(this.cx, this.cy, null, null);
-        var dir: Int = (this.dir >= 0 ? 1 : -1);
-        if (attachMob.onDirChange != null && attachMob.dir != dir) {
-            attachMob.onDirChange(dir);
-        }
-        @:bypassAccessor attachMob.dir = dir;
+        attachMob.dir = this.dir;
         attachMob.hidden = false;
         attachMob.enableRepelling();
         attachMob.visible = true;

@@ -108,11 +108,7 @@ class GlitchedKnight extends en.inter.Npc {
         var user: User;
         this.h.spr.get_anim().stopWithStateAnims();
         if (this.progress < 1) {
-            if (this._level == null) {
-                user = null;
-            } else {
-                user = this._level.game.user;
-            }
+            user = this.getUser();
             user.story.incNpcProgress(this.npcId);
         }
         this.closeAllSays();
@@ -212,7 +208,7 @@ class GlitchedKnight extends en.inter.Npc {
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
             if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var hCx: Int = h.cx;
                 var hCy: Int = h.cy;
                 hasColl = levelMap.hasColl(hCx, hCy);
@@ -231,16 +227,12 @@ class GlitchedKnight extends en.inter.Npc {
                     var n7: Int = centerCy;
                     var n8: Int = hCx;
                     var n9: Int = hCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag4: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -263,7 +255,7 @@ class GlitchedKnight extends en.inter.Npc {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -277,16 +269,12 @@ class GlitchedKnight extends en.inter.Npc {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag7: Bool;
                         if (!(hCx >= 0 && hCx < levelMap5.wid && hCenterCy >= 0 && hCenterCy < levelMap5.hei) || levelMap5.hasColl(hCx, hCenterCy) && levelMap5.collisions[hCx + hCenterCy * levelMap5.wid] & 4 == 0) {
                             if (flag3) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (hCx >= 0 && hCx < levelMap6.wid && hCenterCy >= 0 && hCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[hCx + hCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(hCx, hCenterCy + 1)) {
@@ -309,7 +297,7 @@ class GlitchedKnight extends en.inter.Npc {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = hCx + hCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -357,11 +345,11 @@ class GlitchedKnight extends en.inter.Npc {
                         var flag10: Bool = true;
                         if (flag9) {
                             for (i in n6...(n8 + 1)) {
-                                var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap8: LevelMap = roundtripReceiver.getLevelMap();
                                 var flag11: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                     if (flag3) {
-                                        var levelMap9: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                        var levelMap9: LevelMap = roundtripReceiver.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n25, i + 1)) {
@@ -384,7 +372,7 @@ class GlitchedKnight extends en.inter.Npc {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap10: LevelMap = roundtripReceiver.getLevelMap();
                                     var n27: Int = cast(n, Int);
                                     var cellIdx: Int = n25 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -408,11 +396,11 @@ class GlitchedKnight extends en.inter.Npc {
                             }
                         } else {
                             for (i2 in n6...(n8 + 1)) {
-                                var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap11: LevelMap = roundtripReceiver.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                     if (flag3) {
-                                        var levelMap12: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                        var levelMap12: LevelMap = roundtripReceiver.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -435,7 +423,7 @@ class GlitchedKnight extends en.inter.Npc {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap13: LevelMap = roundtripReceiver.getLevelMap();
                                     var n29: Int = cast(n, Int);
                                     var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -530,13 +518,13 @@ class GlitchedKnight extends en.inter.Npc {
         }
         var flag17: Bool;
         if (flag2) {
-            if (h._level != null && (h._level == null ? null : h._level.map) != null) {
-                var groundMap: LevelMap = (h._level == null ? null : h._level.map);
+            if (h._level != null && h.getLevelMap() != null) {
+                var groundMap: LevelMap = h.getLevelMap();
                 var groundX: Int = h.cx;
                 var groundY: Int = h.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && h.yr >= h.getLevelMap().getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0)) {
                     if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                        var slopeMap: LevelMap = (h._level == null ? null : h._level.map);
+                        var slopeMap: LevelMap = h.getLevelMap();
                         var slopeX: Int = h.cx;
                         var slopeY: Int = h.cy;
                         flag17 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

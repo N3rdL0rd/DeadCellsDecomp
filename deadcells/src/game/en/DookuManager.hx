@@ -40,13 +40,13 @@ class DookuManager extends Entity {
         super.init();
         for (r in this._level.map.rooms) {
             if (this.middleM == null) {
-                this.middleM = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "middle", false);
+                this.middleM = this.getRoom().getMarker("CustomSpot", "middle", false);
             } else {
                 break;
             }
         }
         if (this.middleM != null) {
-            this.roomMiddle = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.middleM.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + this.middleM.cy);
+            this.roomMiddle = new tool.CPoint(this.getRoom().x + this.middleM.cx, this.getRoom().y + this.middleM.cy);
         }
         var dookuMainTex: h3d.mat.Texture = hxd.Res.anims.dookuBeast.dookuBeast_png.toTile().innerTex;
         hxd.Res.anims.dookuBeast.dookuBeast_satlas;

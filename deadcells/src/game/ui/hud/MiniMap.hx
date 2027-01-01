@@ -408,22 +408,17 @@ class MiniMap extends Process {
 
     public function setSize(w: Int, h: Int, s: Float): Void {
         inline function setPos(o: HSprite, x: Float, y: Float): Void {
-            o.posChanged = true;
-            @:bypassAccessor o.x = x;
-            o.posChanged = true;
-            @:bypassAccessor o.y = y;
+            o.x = x;
+            o.y = y;
         }
         inline function setY(o: h2d.Layers, v: Float): Void {
-            o.posChanged = true;
-            @:bypassAccessor o.y = v;
+            o.y = v;
         }
         inline function setScaleX(o: HSprite, v: Float): Void {
-            o.posChanged = true;
-            @:bypassAccessor o.scaleX = v;
+            o.scaleX = v;
         }
         inline function setScaleY(o: HSprite, v: Float): Void {
-            o.posChanged = true;
-            @:bypassAccessor o.scaleY = v;
+            o.scaleY = v;
         }
         if (this.root == null) {
             return;
@@ -473,12 +468,10 @@ class MiniMap extends Process {
         }
         line3.rawTile.dx = iPoint.x;
         line3.rawTile.dy = iPoint.y;
-        line2.posChanged = true;
-        @:bypassAccessor line2.scaleX = lineWid / line3.rawTile.width;
+        line2.scaleX = lineWid / line3.rawTile.width;
         var line4: HSprite = this.line;
         var pixelScale: Float = this.get_pixelScale();
-        line4.posChanged = true;
-        @:bypassAccessor line4.scaleY = pixelScale;
+        line4.scaleY = pixelScale;
         }
         if (this.isFullscreen) {
             this.fTitle.reflow();
@@ -500,13 +493,11 @@ class MiniMap extends Process {
             this.prevWorldMapVpX = this.worldMapVpX;
             this.prevWorldMapVpY = this.worldMapVpY;
             var worldMap3: h2d.Layers = this.worldMap;
-            worldMap3.posChanged = true;
-            @:bypassAccessor worldMap3.x = -this.worldMapVpX;
+            worldMap3.x = -this.worldMapVpX;
         } else {
             this.mask.height = this.innerHei;
             var mask4: MapMask = this.mask;
-            mask4.posChanged = true;
-            @:bypassAccessor mask4.y = 0.0;
+            mask4.y = 0.0;
         }
         this.container.set_width(this.mask.width);
         this.container.set_height(this.mask.height);
@@ -544,10 +535,8 @@ class MiniMap extends Process {
             var blackBG5: HSprite = this.blackBG;
             var x2: Float = this.bgBorders.x + Std.int(this.get_pixelScale() * 2.0);
             var y3: Float = this.bgBorders.y + Std.int(this.get_pixelScale() * 2.0);
-            blackBG5.posChanged = true;
-            @:bypassAccessor blackBG5.x = x2;
-            blackBG5.posChanged = true;
-            @:bypassAccessor blackBG5.y = y3;
+            blackBG5.x = x2;
+            blackBG5.y = y3;
             this.blackBG.alpha = this.level.map.biome.uiProps.alphaBlack;
             this.root.addChildAt(this.blackBG, 0);
         } else {
@@ -1000,11 +989,7 @@ class MiniMap extends Process {
         if (followEntity._level == null) {
             roomAt = null;
         } else {
-            if (followEntity._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = followEntity._level.map;
-            }
+            levelMap = followEntity.getLevelMap();
             roomAt = levelMap.getRoomAt(followEntity.cx, followEntity.cy);
         }
         this.revealRoom(roomAt);
@@ -1600,16 +1585,13 @@ class MiniMap extends Process {
 
     public override function postUpdate(): Void {
         inline function setY(o: h2d.Object, v: Float): Void {
-            o.posChanged = true;
-            @:bypassAccessor o.y = v;
+            o.y = v;
         }
         inline function setScaleX(o: HSprite, v: Float): Void {
-            o.posChanged = true;
-            @:bypassAccessor o.scaleX = v;
+            o.scaleX = v;
         }
         inline function setScaleY(o: HSprite, v: Float): Void {
-            o.posChanged = true;
-            @:bypassAccessor o.scaleY = v;
+            o.scaleY = v;
         }
         super.postUpdate();
         this.hasAlreadyRevealedTP = false;
@@ -1682,10 +1664,8 @@ class MiniMap extends Process {
                 if (e.textWrapper != null && this.fgContainer.visible) {
                     s = 1.0 / (this.baseScale * this.get_pixelScale());
                     var eTextWrapper: h2d.Object = e.textWrapper;
-                    eTextWrapper.posChanged = true;
-                    @:bypassAccessor eTextWrapper.scaleX = s;
-                    eTextWrapper.posChanged = true;
-                    @:bypassAccessor eTextWrapper.scaleY = s;
+                    eTextWrapper.scaleX = s;
+                    eTextWrapper.scaleY = s;
                     var w: Int = Std.int(this.get_pixelScale() * 60.0);
                     var eText: Pkg_ui_hud_map_Text = e.text;
                     eText.maxWidthWanted = w;
@@ -1694,8 +1674,7 @@ class MiniMap extends Process {
                     var value3: Float = -Std.int(this.get_pixelScale() * 2.0);
                     eText3.set_lineSpacing(Std.int(value3 / e.text.scaleY));
                     var eTextWrapper2: h2d.Object = e.textWrapper;
-                    eTextWrapper2.posChanged = true;
-                    @:bypassAccessor eTextWrapper2.x = ecx - e.text.maxWidthWanted * 0.5 * s;
+                    eTextWrapper2.x = ecx - e.text.maxWidthWanted * 0.5 * s;
                     setY(e.textWrapper, ecy - 5 - e.text.get_textHeight() * e.text.scaleY * s);
                     var shaderUv__: h3d.Vector = e.text.shader.uv;
                     shaderUv__.set(ecx / this.level.map.wid, ecy / this.level.map.hei);
@@ -1710,31 +1689,23 @@ class MiniMap extends Process {
                     setScaleY(this.heroSonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("heroSonar")));
                     this.heroSonar.alpha = this.cd._getRatio(libs.Cooldown.getKey("heroSonar"));
                     var heroGlow2: HSprite = this.heroGlow;
-                    heroGlow2.posChanged = true;
-                    @:bypassAccessor heroGlow2.scaleX = 0.25;
-                    heroGlow2.posChanged = true;
-                    @:bypassAccessor heroGlow2.scaleY = 0.25;
+                    heroGlow2.scaleX = 0.25;
+                    heroGlow2.scaleY = 0.25;
                     this.heroGlow.set_visible(this.isFullscreen);
                     var heroGlow3: HSprite = this.heroGlow;
-                    heroGlow3.posChanged = true;
-                    @:bypassAccessor heroGlow3.x = ecx;
+                    heroGlow3.x = ecx;
                     var heroGlow4: HSprite = this.heroGlow;
-                    heroGlow4.posChanged = true;
-                    @:bypassAccessor heroGlow4.y = ecy - 1;
+                    heroGlow4.y = ecy - 1;
                     this.heroSonar.set_visible(this.isFullscreen);
                     var heroSonar5: HSprite = this.heroSonar;
-                    heroSonar5.posChanged = true;
-                    @:bypassAccessor heroSonar5.x = ecx;
+                    heroSonar5.x = ecx;
                     var heroSonar6: HSprite = this.heroSonar;
-                    heroSonar6.posChanged = true;
-                    @:bypassAccessor heroSonar6.y = ecy - 1;
+                    heroSonar6.y = ecy - 1;
                     this.fow.circle.set_visible(true);
                     var fowCircle: h2d.Graphics = this.fow.circle;
-                    fowCircle.posChanged = true;
-                    @:bypassAccessor fowCircle.x = ecx;
+                    fowCircle.x = ecx;
                     var fowCircle2: h2d.Graphics = this.fow.circle;
-                    fowCircle2.posChanged = true;
-                    @:bypassAccessor fowCircle2.y = ecy;
+                    fowCircle2.y = ecy;
                 }
                 if (Std.is(e.e, en.inter.Teleport)) {
                     var tp: en.inter.Teleport = (cast e.e : en.inter.Teleport);
@@ -1743,11 +1714,9 @@ class MiniMap extends Process {
                         tp.revealed = true;
                         this.fow.circle.set_visible(true);
                         var fowCircle3: h2d.Graphics = this.fow.circle;
-                        fowCircle3.posChanged = true;
-                        @:bypassAccessor fowCircle3.x = ecx;
+                        fowCircle3.x = ecx;
                         var fowCircle4: h2d.Graphics = this.fow.circle;
-                        fowCircle4.posChanged = true;
-                        @:bypassAccessor fowCircle4.y = ecy;
+                        fowCircle4.y = ecy;
                     }
                 }
                 if (Std.is(e.e, en.inter.BreakableGroundConditional)) {
@@ -1756,11 +1725,9 @@ class MiniMap extends Process {
                         bkg.minimapRevealed = true;
                         this.fow.circle.set_visible(true);
                         var fowCircle5: h2d.Graphics = this.fow.circle;
-                        fowCircle5.posChanged = true;
-                        @:bypassAccessor fowCircle5.x = ecx;
+                        fowCircle5.x = ecx;
                         var fowCircle6: h2d.Graphics = this.fow.circle;
-                        fowCircle6.posChanged = true;
-                        @:bypassAccessor fowCircle6.y = ecy;
+                        fowCircle6.y = ecy;
                     }
                 }
             }
@@ -1791,17 +1758,13 @@ class MiniMap extends Process {
                 var value6: Float = 0.2 * Math.cos(value5 * cast(v02, Float));
                 this.target.highlight.alpha = 0.8 + value6;
                 var targetHighlight: h2d.ScaleGrid = this.target.highlight;
-                targetHighlight.posChanged = true;
-                @:bypassAccessor targetHighlight.x = this.target.current.cx - this.target.highlight.width * this.target.highlight.scaleX * 0.5;
+                targetHighlight.x = this.target.current.cx - this.target.highlight.width * this.target.highlight.scaleX * 0.5;
                 var targetHighlight2: h2d.ScaleGrid = this.target.highlight;
-                targetHighlight2.posChanged = true;
-                @:bypassAccessor targetHighlight2.y = this.target.current.cy - 1 - this.target.highlight.width * this.target.highlight.scaleX * 0.5;
+                targetHighlight2.y = this.target.current.cy - 1 - this.target.highlight.width * this.target.highlight.scaleX * 0.5;
                 var targetLine: h2d.ScaleGrid = this.target.line;
-                targetLine.posChanged = true;
-                @:bypassAccessor targetLine.x = this.target.origin.cx;
+                targetLine.x = this.target.origin.cx;
                 var targetLine2: h2d.ScaleGrid = this.target.line;
-                targetLine2.posChanged = true;
-                @:bypassAccessor targetLine2.y = this.target.origin.cy;
+                targetLine2.y = this.target.origin.cy;
                 var targetLine3: h2d.ScaleGrid = this.target.line;
                 var currentCx: Float = this.target.current.cx;
                 var currentCy: Float = this.target.current.cy;
@@ -1811,8 +1774,7 @@ class MiniMap extends Process {
                 this.target.line.set_height(2);
                 var targetLine4: h2d.ScaleGrid = this.target.line;
                 var rotation: Float = Math.atan2(this.target.current.cy - this.target.origin.cy, this.target.current.cx - this.target.origin.cx);
-                targetLine4.posChanged = true;
-                @:bypassAccessor targetLine4.rotation = rotation;
+                targetLine4.rotation = rotation;
             }
             var cd7: Cooldown = this.cd;
             var cdBaseFps2: Float = this.cd.baseFps;
@@ -1825,10 +1787,8 @@ class MiniMap extends Process {
                 var tpSonarSonar: HSprite = tpSonar.sonar;
                 tpSonarSonar.alpha = this.cd._getRatio(libs.Cooldown.getKey("tpSonar"));
                 var tpSonarGlow: HSprite = tpSonar.glow;
-                tpSonarGlow.posChanged = true;
-                @:bypassAccessor tpSonarGlow.scaleX = 0.25;
-                tpSonarGlow.posChanged = true;
-                @:bypassAccessor tpSonarGlow.scaleY = 0.25;
+                tpSonarGlow.scaleX = 0.25;
+                tpSonarGlow.scaleY = 0.25;
             }
         }
         if (this.followEntity != null) {
@@ -1874,24 +1834,20 @@ class MiniMap extends Process {
         this.vpY = value13;
         var layers: h2d.Layers = this.map;
         var x: Int = Std.int(-this.vpX * (this.baseScale * this.get_pixelScale()) + this.innerWid * 0.5);
-        layers.posChanged = true;
-        @:bypassAccessor layers.x = x;
+        layers.x = x;
         var layers2: h2d.Layers = this.map;
         var y: Int = Std.int(-this.vpY * (this.baseScale * this.get_pixelScale()) + this.mask.height * 0.5);
-        layers2.posChanged = true;
-        @:bypassAccessor layers2.y = y;
+        layers2.y = y;
         if (this.worldMapVpX != this.prevWorldMapVpX) {
             var worldMap2: h2d.Layers = this.worldMap;
             var x2: Int = Std.int(-this.worldMapVpX);
-            worldMap2.posChanged = true;
-            @:bypassAccessor worldMap2.x = x2;
+            worldMap2.x = x2;
             this.prevWorldMapVpX = this.worldMapVpX;
         }
         if (this.worldMapVpY != this.prevWorldMapVpY) {
             var worldMap3: h2d.Layers = this.worldMap;
             var y2: Float = Std.int(this.worldMapMask.height * 0.5) - this.worldMapVpY;
-            worldMap3.posChanged = true;
-            @:bypassAccessor worldMap3.y = y2;
+            worldMap3.y = y2;
             this.prevWorldMapVpY = this.worldMapVpY;
         }
         var selFrame: HSprite = (cast this.worldMap.getObjectByName("SelectionFrame") : HSprite);
@@ -1911,52 +1867,40 @@ class MiniMap extends Process {
         var bgContainer2: h2d.Object = this.bgContainer;
         var fgContainer2: h2d.Object = this.fgContainer;
         fgContainer2.posChanged = true;
-        bgContainer2.posChanged = true;
-        @:bypassAccessor bgContainer2.x = @:bypassAccessor fgContainer2.x = this.map.x;
+        bgContainer2.x = @:bypassAccessor fgContainer2.x = this.map.x;
         var bgContainer3: h2d.Object = this.bgContainer;
         var fgContainer3: h2d.Object = this.fgContainer;
         fgContainer3.posChanged = true;
-        bgContainer3.posChanged = true;
-        @:bypassAccessor bgContainer3.y = @:bypassAccessor fgContainer3.y = this.map.y;
+        bgContainer3.y = @:bypassAccessor fgContainer3.y = this.map.y;
         var shaderUvDelta__: h3d.Vector = this.container.shader.uvDelta;
         var x3: Float = -this.map.x / (this.baseScale * this.get_pixelScale()) / this.level.map.wid;
         var y3: Float = -this.map.y / (this.baseScale * this.get_pixelScale()) / this.level.map.hei;
         shaderUvDelta__.set(x3, y3);
         var layers3: h2d.Layers = this.map;
         var scaleX: Float = this.baseScale * this.get_pixelScale();
-        layers3.posChanged = true;
-        @:bypassAccessor layers3.scaleX = scaleX;
-        layers3.posChanged = true;
-        @:bypassAccessor layers3.scaleY = scaleX;
+        layers3.scaleX = scaleX;
+        layers3.scaleY = scaleX;
         var fgContainer4: h2d.Object = this.fgContainer;
         var scaleX2: Float = this.baseScale * this.get_pixelScale();
-        fgContainer4.posChanged = true;
-        @:bypassAccessor fgContainer4.scaleX = scaleX2;
-        fgContainer4.posChanged = true;
-        @:bypassAccessor fgContainer4.scaleY = scaleX2;
+        fgContainer4.scaleX = scaleX2;
+        fgContainer4.scaleY = scaleX2;
         var bgContainer4: h2d.Object = this.bgContainer;
         var scaleX3: Float = this.baseScale * this.get_pixelScale();
-        bgContainer4.posChanged = true;
-        @:bypassAccessor bgContainer4.scaleX = scaleX3;
-        bgContainer4.posChanged = true;
-        @:bypassAccessor bgContainer4.scaleY = scaleX3;
+        bgContainer4.scaleX = scaleX3;
+        bgContainer4.scaleY = scaleX3;
         var shaderUvScale__: h3d.Vector = this.container.shader.uvScale;
         var x4: Float = this.innerWid / (this.level.map.wid * (this.baseScale * this.get_pixelScale()));
         var y4: Float = this.mask.height / (this.level.map.hei * (this.baseScale * this.get_pixelScale()));
         shaderUvScale__.set(x4, y4);
         if (this.isFullscreen) {
             var bgSb2: HSpriteBatch = this.bgSb;
-            bgSb2.posChanged = true;
-            @:bypassAccessor bgSb2.x = this.map.x;
+            bgSb2.x = this.map.x;
             var bgSb3: HSpriteBatch = this.bgSb;
-            bgSb3.posChanged = true;
-            @:bypassAccessor bgSb3.y = this.map.y;
+            bgSb3.y = this.map.y;
             var bgSb4: HSpriteBatch = this.bgSb;
             var scaleX4: Float = this.baseScale * this.get_pixelScale();
-            bgSb4.posChanged = true;
-            @:bypassAccessor bgSb4.scaleX = scaleX4;
-            bgSb4.posChanged = true;
-            @:bypassAccessor bgSb4.scaleY = scaleX4;
+            bgSb4.scaleX = scaleX4;
+            bgSb4.scaleY = scaleX4;
             var flag2: Bool;
             if (!ui.Console.ME.flags.exists("nofx")) {
                 var cd11: Cooldown = this.cd;

@@ -44,34 +44,18 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -79,11 +63,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -113,34 +93,18 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    levelMap2 = this.getLevelMap();
                     groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -148,11 +112,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -189,10 +149,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         this.throwHead.dynOnAttackAnim = function() {
         this.lookAt(this.aTarget);
         this.throwHead.playChargeSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(this.throwHeadInf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(this.throwHeadInf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(this.throwHeadInf.execAnim, null, null).setSpeed(cast(this.throwHeadInf.execAnimSpd, Float));
     };
         this.throwHead.dynOnExecute = function(_arg: Float) {
         this.throwHead.playReleaseSfx(null, null);
@@ -208,10 +165,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         this.recallHead.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounce(this.homunculus); };
         this.recallHead.dynOnAttackAnim = function() {
         this.recallHead.playChargeSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(this.recallHeadInf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(this.recallHeadInf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(this.recallHeadInf.execAnim, null, null).setSpeed(cast(this.recallHeadInf.execAnimSpd, Float));
     };
         this.recallHead.dynOnExecute = function(_arg: Float) {
         var onReattach: (Void -> Void);
@@ -246,11 +200,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
             this.homunculus.setPosPixel(super.get_headX(), super.get_headY());
             this.homunculus.bodyScale = 0.5;
             var homunculus: en.mob.WeakHomunculusHead = this.homunculus;
-            var dir: Int = (this.dir >= 0 ? 1 : -1);
-            if (homunculus.onDirChange != null && homunculus.dir != dir) {
-                homunculus.onDirChange(dir);
-            }
-            @:bypassAccessor homunculus.dir = dir;
+            homunculus.dir = this.dir;
             this.homunculus.rotation = Math.cos(pr.Game.ME.ftime * 0.09);
         }
     }

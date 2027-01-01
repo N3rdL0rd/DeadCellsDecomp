@@ -28,10 +28,10 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.endMask.alpha = 0.0;
         pr.Game.ME.root.addChildAt(this.endMask, 999);
         var hero3: en.Hero = this.hero;
-        var roomAt: Room = (hero3._level == null ? null : ((hero3._level == null ? null : hero3._level.map)).getRoomAt(hero3.cx, hero3.cy));
+        var roomAt: Room = hero3.getRoom();
         var roomAtX: Int = roomAt.x;
         var hero2: en.Hero = this.hero;
-        var roomAt2: Room = (hero2._level == null ? null : ((hero2._level == null ? null : hero2._level.map)).getRoomAt(hero2.cx, hero2.cy));
+        var roomAt2: Room = hero2.getRoom();
         this.roomCenterX = (roomAtX + (roomAt2.x + roomAt2.wid)) * 0.5 * 24.0;
         var hero4: en.Hero = this.hero;
         this.exitDir = ((hero4.cx + hero4.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
@@ -104,9 +104,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         pr.Game.ME.user.itemMeta.unlockItem("KingDefault");
         pr.Game.ME.user.story.counters.set("kickedBackByBerserk", 0);
         Main.ME.writeSave();
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         cine.LevelTransition.gotoNoLoading("Throne").onLoad = function() {
         var arg0EndMask: h2d.Graphics = this.endMask;
         if (arg0EndMask != null && arg0EndMask.parent != null) {

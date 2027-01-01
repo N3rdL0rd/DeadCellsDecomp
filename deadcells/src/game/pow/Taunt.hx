@@ -341,7 +341,7 @@ class Taunt extends Power {
                 if (!Std.is(m, en.inter.Door) && !Std.is(m, en.active.EtheralDoorSocle)) {
                     flag5 = false;
                 } else {
-                    var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                    var levelMap: LevelMap = owner5.getLevelMap();
                     var mCx7: Int = m.cx;
                     var mCy5: Int = m.cy;
                     if (mCx7 >= 0 && mCx7 < levelMap.wid && mCy5 >= 0 && mCy5 < levelMap.hei) {
@@ -382,7 +382,7 @@ class Taunt extends Power {
                         var n7: Int = n3;
                         var n8: Int = cx2;
                         var n9: Int = n5;
-                        var levelMap2: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                        var levelMap2: LevelMap = owner5.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag6: Bool;
                         if (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
@@ -397,11 +397,7 @@ class Taunt extends Power {
                                 var wid6: Int = levelMap2.wid;
                                 if (levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
-                                        if (owner5._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = owner5._level.map;
-                                        }
+                                        levelMap3 = owner5.getLevelMap();
                                         if ((cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0)) {
                                             if (levelMap3.hasColl(cx, n3 + 1)) {
                                                 flag6 = ({ var probeY: Int = n3 - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; });
@@ -422,11 +418,7 @@ class Taunt extends Power {
                             }
                         } else {
                             if (pickFlag) {
-                                if (owner5._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = owner5._level.map;
-                                }
+                                levelMap3 = owner5.getLevelMap();
                                 if ((cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0)) {
                                     if (levelMap3.hasColl(cx, n3 + 1)) {
                                         flag6 = ({ var probeY: Int = n3 - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; });
@@ -442,7 +434,7 @@ class Taunt extends Power {
                         }
                         var flag8: Bool;
                         if (!flag6) {
-                            var levelMap4: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                            var levelMap4: LevelMap = owner5.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var wid7: Int = levelMap4.wid;
                             var cellIdx: Int = cx + n3 * levelMap4.wid;
@@ -459,7 +451,7 @@ class Taunt extends Power {
                         }
                         var flag9: Bool;
                         if (flag8) {
-                            var levelMap5: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                            var levelMap5: LevelMap = owner5.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag10: Bool;
                             if (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
@@ -474,11 +466,7 @@ class Taunt extends Power {
                                     var wid9: Int = levelMap5.wid;
                                     if (levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner5._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = owner5._level.map;
-                                            }
+                                            levelMap6 = owner5.getLevelMap();
                                             if ((cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0)) {
                                                 if (levelMap6.hasColl(cx2, n5 + 1)) {
                                                     flag10 = ({ var probeY: Int = n5 - 1; cx2 >= 0 && cx2 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx2 + probeY * levelMap6.wid] & 512 != 0; });
@@ -499,11 +487,7 @@ class Taunt extends Power {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner5._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = owner5._level.map;
-                                    }
+                                    levelMap6 = owner5.getLevelMap();
                                     if ((cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0)) {
                                         if (levelMap6.hasColl(cx2, n5 + 1)) {
                                             flag10 = ({ var probeY: Int = n5 - 1; cx2 >= 0 && cx2 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx2 + probeY * levelMap6.wid] & 512 != 0; });
@@ -519,7 +503,7 @@ class Taunt extends Power {
                             }
                             var flag12: Bool;
                             if (!flag10) {
-                                var levelMap7: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                var levelMap7: LevelMap = owner5.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid10: Int = levelMap7.wid;
                                 var cellIdx: Int = cx2 + n5 * levelMap7.wid;
@@ -572,7 +556,7 @@ class Taunt extends Power {
                             if (flag13) {
                                 var n25: Int = n8 + 1;
                                 for (i in n6...n25) {
-                                    var levelMap8: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                    var levelMap8: LevelMap = owner5.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag15: Bool;
                                     if (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
@@ -587,11 +571,7 @@ class Taunt extends Power {
                                             var wid11: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n23 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (owner5._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = owner5._level.map;
-                                                    }
+                                                    levelMap9 = owner5.getLevelMap();
                                                     if ((n23 >= 0 && n23 < levelMap9.wid && i >= 0 && i < levelMap9.hei) && (levelMap9.collisions[n23 + i * levelMap9.wid] & 8 != 0)) {
                                                         if (levelMap9.hasColl(n23, i + 1)) {
                                                             flag15 = ({ var probeY: Int = i - 1; n23 >= 0 && n23 < levelMap9.wid && probeY >= 0 && probeY < levelMap9.hei && levelMap9.collisions[n23 + probeY * levelMap9.wid] & 512 != 0; });
@@ -612,11 +592,7 @@ class Taunt extends Power {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (owner5._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = owner5._level.map;
-                                            }
+                                            levelMap9 = owner5.getLevelMap();
                                             if ((n23 >= 0 && n23 < levelMap9.wid && i >= 0 && i < levelMap9.hei) && (levelMap9.collisions[n23 + i * levelMap9.wid] & 8 != 0)) {
                                                 if (levelMap9.hasColl(n23, i + 1)) {
                                                     flag15 = ({ var probeY: Int = i - 1; n23 >= 0 && n23 < levelMap9.wid && probeY >= 0 && probeY < levelMap9.hei && levelMap9.collisions[n23 + probeY * levelMap9.wid] & 512 != 0; });
@@ -632,7 +608,7 @@ class Taunt extends Power {
                                     }
                                     var flag17: Bool;
                                     if (!flag15) {
-                                        var levelMap10: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                        var levelMap10: LevelMap = owner5.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid12: Int = levelMap10.wid;
                                         var cellIdx: Int = n23 + i * levelMap10.wid;
@@ -661,7 +637,7 @@ class Taunt extends Power {
                             } else {
                                 var n28: Int = n8 + 1;
                                 for (i2 in n6...n28) {
-                                    var levelMap11: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                    var levelMap11: LevelMap = owner5.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag18: Bool;
                                     if (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) {
@@ -676,11 +652,7 @@ class Taunt extends Power {
                                             var wid14: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n23 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (owner5._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = owner5._level.map;
-                                                    }
+                                                    levelMap12 = owner5.getLevelMap();
                                                     if ((i2 >= 0 && i2 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) && (levelMap12.collisions[i2 + n23 * levelMap12.wid] & 8 != 0)) {
                                                         if (levelMap12.hasColl(i2, n23 + 1)) {
                                                             flag18 = ({ var probeY: Int = n23 - 1; i2 >= 0 && i2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[i2 + probeY * levelMap12.wid] & 512 != 0; });
@@ -701,11 +673,7 @@ class Taunt extends Power {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (owner5._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = owner5._level.map;
-                                            }
+                                            levelMap12 = owner5.getLevelMap();
                                             if ((i2 >= 0 && i2 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) && (levelMap12.collisions[i2 + n23 * levelMap12.wid] & 8 != 0)) {
                                                 if (levelMap12.hasColl(i2, n23 + 1)) {
                                                     flag18 = ({ var probeY: Int = n23 - 1; i2 >= 0 && i2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[i2 + probeY * levelMap12.wid] & 512 != 0; });
@@ -721,7 +689,7 @@ class Taunt extends Power {
                                     }
                                     var flag20: Bool;
                                     if (!flag18) {
-                                        var levelMap13: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                                        var levelMap13: LevelMap = owner5.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid15: Int = levelMap13.wid;
                                         var cellIdx: Int = i2 + n23 * levelMap13.wid;

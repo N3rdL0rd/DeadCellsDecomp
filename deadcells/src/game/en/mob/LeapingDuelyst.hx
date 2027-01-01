@@ -51,7 +51,7 @@ class LeapingDuelyst extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -68,7 +68,7 @@ class LeapingDuelyst extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -362,11 +362,7 @@ class LeapingDuelyst extends en.Mob {
         this.dodge.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.ToolCdInst;
         if (!this.moveBlocked()) {
-            var dir: Int = (-cast(this.dodge.data, Int) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = -cast(this.dodge.data, Int);
         }
         this.disableRepellingForS(1.0, true);
         this.shortCautiousJump(cast(this.dodge.data, Int), this.dodgeDist, null);
@@ -443,7 +439,7 @@ class LeapingDuelyst extends en.Mob {
         var lib2: Entity = g;
         var doorBlocked: Bool;
         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-            var doorMap: LevelMap = (g._level == null ? null : g._level.map);
+            var doorMap: LevelMap = g.getLevelMap();
             var doorCx: Int = e.cx;
             var doorCy: Int = e.cy;
             doorBlocked = doorMap.hasColl(doorCx, doorCy);
@@ -462,12 +458,12 @@ class LeapingDuelyst extends en.Mob {
             var n11: Int = gCenterCy;
             var n2: Int = eCx;
             var n12: Int = eCenterCy;
-            var levelMap12: LevelMap = (lib2._level == null ? null : lib2._level.map);
+            var levelMap12: LevelMap = lib2.getLevelMap();
             var levelMap13: LevelMap;
             var flag7: Bool;
             if (!(gCx >= 0 && gCx < levelMap12.wid && gCenterCy >= 0 && gCenterCy < levelMap12.hei) || levelMap12.hasColl(gCx, gCenterCy) && levelMap12.collisions[gCx + gCenterCy * levelMap12.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    levelMap13 = (lib2._level == null ? null : lib2._level.map);
+                    levelMap13 = lib2.getLevelMap();
                     flag7 = gCx >= 0 && gCx < levelMap13.wid && gCenterCy >= 0 && gCenterCy < levelMap13.hei && (levelMap13.collisions[gCx + gCenterCy * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(gCx, gCenterCy + 1)) || ({ var rtIndex = gCenterCy - 1; gCx >= 0 && gCx < levelMap13.wid && rtIndex >= 0 && rtIndex < levelMap13.hei && levelMap13.collisions[gCx + (rtIndex) * levelMap13.wid] & 512 != 0; })));
                 } else {
                     flag7 = false;
@@ -477,7 +473,7 @@ class LeapingDuelyst extends en.Mob {
             }
             var flag15: Bool;
             if (!flag7) {
-                var levelMap14: LevelMap = (lib2._level == null ? null : lib2._level.map);
+                var levelMap14: LevelMap = lib2.getLevelMap();
                 var sightSpot2: Int = cast(sightSpot, Int);
                 var cellIdx: Int = gCx + gCenterCy * levelMap14.wid;
                 if (cellIdx >= levelMap14.fastSpots.length) {
@@ -491,12 +487,12 @@ class LeapingDuelyst extends en.Mob {
             }
             var flag16: Bool;
             if (flag15) {
-                var levelMap15: LevelMap = (lib2._level == null ? null : lib2._level.map);
+                var levelMap15: LevelMap = lib2.getLevelMap();
                 var levelMap16: LevelMap;
                 var flag11: Bool;
                 if (!(eCx >= 0 && eCx < levelMap15.wid && eCenterCy >= 0 && eCenterCy < levelMap15.hei) || levelMap15.hasColl(eCx, eCenterCy) && levelMap15.collisions[eCx + eCenterCy * levelMap15.wid] & 4 == 0) {
                     if (sightOneWay) {
-                        levelMap16 = (lib2._level == null ? null : lib2._level.map);
+                        levelMap16 = lib2.getLevelMap();
                         flag11 = eCx >= 0 && eCx < levelMap16.wid && eCenterCy >= 0 && eCenterCy < levelMap16.hei && (levelMap16.collisions[eCx + eCenterCy * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(eCx, eCenterCy + 1)) || ({ var rtIndex = eCenterCy - 1; eCx >= 0 && eCx < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[eCx + (rtIndex) * levelMap16.wid] & 512 != 0; })));
                     } else {
                         flag11 = false;
@@ -506,7 +502,7 @@ class LeapingDuelyst extends en.Mob {
                 }
                 var flag17: Bool;
                 if (!flag11) {
-                    var levelMap17: LevelMap = (lib2._level == null ? null : lib2._level.map);
+                    var levelMap17: LevelMap = lib2.getLevelMap();
                     var sightSpot3: Int = cast(sightSpot, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap17.wid;
                     if (cellIdx >= levelMap17.fastSpots.length) {
@@ -553,12 +549,12 @@ class LeapingDuelyst extends en.Mob {
             var flag19: Bool = true;
             if (flag18) {
                 for (i in n10...n2 + 1) {
-                    var levelMap18: LevelMap = (lib2._level == null ? null : lib2._level.map);
+                    var levelMap18: LevelMap = lib2.getLevelMap();
                     var levelMap19: LevelMap;
                     var flag20: Bool;
                     if (!(n25 >= 0 && n25 < levelMap18.wid && i >= 0 && i < levelMap18.hei) || (n25 >= 0 && n25 < levelMap18.wid && i >= 0 && i < levelMap18.hei ? levelMap18.collisions[n25 + i * levelMap18.wid] & 1 != 0 : true) && levelMap18.collisions[n25 + i * levelMap18.wid] & 4 == 0) {
                         if (sightOneWay) {
-                            levelMap19 = (lib2._level == null ? null : lib2._level.map);
+                            levelMap19 = lib2.getLevelMap();
                             flag20 = n25 >= 0 && n25 < levelMap19.wid && i >= 0 && i < levelMap19.hei && (levelMap19.collisions[n25 + i * levelMap19.wid] & 8 != 0 && (!(levelMap19.hasColl(n25, i + 1)) || ({ var rtIndex = i - 1; n25 >= 0 && n25 < levelMap19.wid && rtIndex >= 0 && rtIndex < levelMap19.hei && levelMap19.collisions[n25 + (rtIndex) * levelMap19.wid] & 512 != 0; })));
                         } else {
                             flag20 = false;
@@ -568,7 +564,7 @@ class LeapingDuelyst extends en.Mob {
                     }
                     var flag21: Bool;
                     if (!flag20) {
-                        var levelMap20: LevelMap = (lib2._level == null ? null : lib2._level.map);
+                        var levelMap20: LevelMap = lib2.getLevelMap();
                         var sightSpot4: Int = cast(sightSpot, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap20.wid;
@@ -595,12 +591,12 @@ class LeapingDuelyst extends en.Mob {
                 }
             } else {
                 for (i2 in n10...n2 + 1) {
-                    var levelMap21: LevelMap = (lib2._level == null ? null : lib2._level.map);
+                    var levelMap21: LevelMap = lib2.getLevelMap();
                     var levelMap22: LevelMap;
                     var flag22: Bool;
                     if (!(i2 >= 0 && i2 < levelMap21.wid && n25 >= 0 && n25 < levelMap21.hei) || (i2 >= 0 && i2 < levelMap21.wid && n25 >= 0 && n25 < levelMap21.hei ? levelMap21.collisions[i2 + n25 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[i2 + n25 * levelMap21.wid] & 4 == 0) {
                         if (sightOneWay) {
-                            levelMap22 = (lib2._level == null ? null : lib2._level.map);
+                            levelMap22 = lib2.getLevelMap();
                             flag22 = i2 >= 0 && i2 < levelMap22.wid && n25 >= 0 && n25 < levelMap22.hei && (levelMap22.collisions[i2 + n25 * levelMap22.wid] & 8 != 0 && (!(levelMap22.hasColl(i2, n25 + 1)) || ({ var rtIndex = n25 - 1; i2 >= 0 && i2 < levelMap22.wid && rtIndex >= 0 && rtIndex < levelMap22.hei && levelMap22.collisions[i2 + (rtIndex) * levelMap22.wid] & 512 != 0; })));
                         } else {
                             flag22 = false;
@@ -610,7 +606,7 @@ class LeapingDuelyst extends en.Mob {
                     }
                     var flag23: Bool;
                     if (!flag22) {
-                        var levelMap23: LevelMap = (lib2._level == null ? null : lib2._level.map);
+                        var levelMap23: LevelMap = lib2.getLevelMap();
                         var sightSpot5: Int = cast(sightSpot, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap23.wid;
@@ -1023,7 +1019,7 @@ class LeapingDuelyst extends en.Mob {
             cd2.setF("queueOnLand", 0.15 * this.cd.baseFps, false);
             var lastStablePt: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
             lastStablePt.cx = cx2;
             lastStablePt.cy = groundY;

@@ -23,7 +23,7 @@ class TickPriest extends en.inter.Npc {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var marker: Marker = roomAt.getMarker("Examinable", "altar");
@@ -32,7 +32,7 @@ class TickPriest extends en.inter.Npc {
         if (this._level == null) {
             roomAt2 = null;
         } else {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
         var value: Float = cx2 - (roomAt2.x + marker.cx);

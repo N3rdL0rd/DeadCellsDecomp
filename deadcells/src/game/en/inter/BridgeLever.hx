@@ -49,12 +49,7 @@ class BridgeLever extends en.Interactive {
             if (item._level == null) {
                 cellToRoom2 = -1;
             } else {
-                var levelMap: LevelMap;
-                if (item._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = item._level.map;
-                }
+                var levelMap: LevelMap = item.getLevelMap();
                 var cx2: Int = item.cx;
                 var cy2: Int = item.cy;
                 var cellToRoom: Int;
@@ -69,12 +64,7 @@ class BridgeLever extends en.Interactive {
             if ((this : BridgeLever)._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap2: LevelMap;
-                if ((this : BridgeLever)._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = (this : BridgeLever)._level.map;
-                }
+                var levelMap2: LevelMap = (this : BridgeLever).getLevelMap();
                 var cx3: Int = (this : BridgeLever).cx;
                 var cy3: Int = (this : BridgeLever).cy;
                 var cellToRoom2: Int;
@@ -97,24 +87,14 @@ class BridgeLever extends en.Interactive {
                 if (entitiesByCla._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap3: LevelMap;
-                    if (entitiesByCla._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = entitiesByCla._level.map;
-                    }
+                    var levelMap3: LevelMap = entitiesByCla.getLevelMap();
                     roomAt = levelMap3.getRoomAt(entitiesByCla.cx, entitiesByCla.cy);
                 }
                 var roomAt2: Room;
                 if (this._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap4: LevelMap;
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    var levelMap4: LevelMap = this.getLevelMap();
                     roomAt2 = levelMap4.getRoomAt(this.cx, this.cy);
                 }
                 if (roomAt == roomAt2) {
@@ -149,7 +129,7 @@ class BridgeLever extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var gc: GameCinematic = new GameCinematic();
-        (this._level == null ? null : this._level.game.user).story.counters.set("activatedGardenBridge", 1);
+        this.getUser().story.counters.set("activatedGardenBridge", 1);
         gc.cm.create({
             gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 30.0, this.dir, (null : (Void -> Void)));
             end;
@@ -170,8 +150,7 @@ class BridgeLever extends en.Interactive {
         this._level.viewport.goTo((arg0Bridge.cx + arg0Bridge.xr) * 24.0 + this.bridge.dir * 6 * 24, (arg0Bridge2.cy + arg0Bridge2.yr) * 24.0 - arg0Bridge2.hei * 0.5 - 48.0, null);
     }, 0, null);
         gc.cm.__add(function() {
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 0.7, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(0.7, 500.0);
     }, 0, null);
         gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
@@ -205,21 +184,13 @@ class BridgeLever extends en.Interactive {
             if (this3._level == null) {
                 roomAt = null;
             } else {
-                if (this3._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this3._level.map;
-                }
+                levelMap = this3.getLevelMap();
                 roomAt = levelMap.getRoomAt(this3.cx, this3.cy);
             }
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt == roomAt2) {
@@ -229,8 +200,7 @@ class BridgeLever extends en.Interactive {
     }, 0, null);
         gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
         gc.cm.__add(function() {
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }

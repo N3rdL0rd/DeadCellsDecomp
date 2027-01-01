@@ -10490,14 +10490,11 @@ class Fx extends Process {
         var e: h2d.Bitmap = new h2d.Bitmap(this.getTile("teleportLightBeam").tile.center(), null);
         e.blendMode = h2d.BlendMode.Add;
         this.level.scroller.addChildAt(e, Const.DP_FOREGROUND);
-        e.posChanged = true;
-        @:bypassAccessor e.x = px;
-        e.posChanged = true;
-        @:bypassAccessor e.y = 0.0;
+        e.x = px;
+        e.y = 0.0;
         e.scaleY = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * e.tile.height / this.level.scroller.scaleX;
         var scaleX: Float = wid / e.tile.width;
-        e.posChanged = true;
-        @:bypassAccessor e.scaleX = scaleX;
+        e.scaleX = scaleX;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var e2: h2d.Bitmap = new h2d.Bitmap(assetsFxTile._fxSquareWhite[Std.random(assetsFxTile._fxSquareWhite.length)].tile, null);
         e2.blendMode = h2d.BlendMode.Add;
@@ -10530,11 +10527,9 @@ class Fx extends Process {
                 }
             }
             if (t < mid) {
-                e.posChanged = true;
-                @:bypassAccessor e.scaleX = scaleX * (1 - (t - s) / (mid - s));
+                e.scaleX = scaleX * (1 - (t - s) / (mid - s));
             } else {
-                e.posChanged = true;
-                @:bypassAccessor e.scaleX = 2 * scaleX * (t - mid) / (end - mid);
+                e.scaleX = 2 * scaleX * (t - mid) / (end - mid);
             }
             return;
         }, (p: Process) -> {
@@ -23701,17 +23696,13 @@ class Fx extends Process {
         p.onUpdate = this._trackEntityHead;
         var flag: Bool;
         if (e._level != null) {
-            if (((e._level == null ? null : e._level.map)) != null) {
+            if ((e.getLevelMap()) != null) {
                 var levelMap: LevelMap;
-                if (((e._level == null ? null : e._level.map)).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                if ((e.getLevelMap()).hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                        if (e._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = e._level.map;
-                        }
+                        levelMap = e.getLevelMap();
                         var cx: Int = e.cx;
                         var cy: Int = e.cy;
                         flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
@@ -28776,12 +28767,12 @@ class Fx extends Process {
     public function flaskHeal(e: en.Hero, c: Int): Void {
         var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
         for (item in Bresenham.getDisc(e.cx, e.cy, 5)) {
-            var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+            var levelMap: LevelMap = e.getLevelMap();
             var x2: Int = item.x;
             var y2: Int = item.y;
             var flag: Bool;
             if (levelMap.hasColl(x2, y2)) {
-                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = e.getLevelMap();
                 var x3: Int = item.x;
                 var aboveItemY: Int = item.y - 1;
                 flag = !(levelMap2.hasColl(x3, aboveItemY));
@@ -29236,8 +29227,8 @@ class Fx extends Process {
             p.set_lifeS(0.85 + Math.random() * 0.15000000000000002);
         }
         var flag2: Bool = e._level != null
-            && (e._level == null ? null : e._level.map) != null
-            && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && e.getLevelMap() != null
+            && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         var flag3: Bool;
         if (flag2) {
             var cd3: Cooldown = this.cd;
@@ -29275,8 +29266,8 @@ class Fx extends Process {
             p.onUpdate = this._trackEntity;
         }
         var flag5: Bool = e._level != null
-            && (e._level == null ? null : e._level.map) != null
-            && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && e.getLevelMap() != null
+            && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         var flag6: Bool;
         if (flag5) {
             var cd4: Cooldown = this.cd;
@@ -29629,8 +29620,8 @@ class Fx extends Process {
                 false;
             }
         }
-        var flag: Bool = (e._level != null) && (((e._level == null ? null : e._level.map)) != null) && (((e._level == null ? null : e._level.map)).hasColl(e.cx, (e.cy + 1)) && e.yr >= ((e._level == null ? null : e._level.map)).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({
-            var slopeMap: LevelMap = (e._level == null ? null : e._level.map);
+        var flag: Bool = (e._level != null) && ((e.getLevelMap()) != null) && ((e.getLevelMap()).hasColl(e.cx, (e.cy + 1)) && e.yr >= (e.getLevelMap()).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({
+            var slopeMap: LevelMap = e.getLevelMap();
             var sx: Int = e.cx;
             var sy: Int = e.cy;
             sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0;
@@ -29663,8 +29654,8 @@ class Fx extends Process {
                 p.onUpdate = this._trackEntity;
             }
         }
-        var flag3: Bool = (e._level != null) && (((e._level == null ? null : e._level.map)) != null) && (((e._level == null ? null : e._level.map)).hasColl(e.cx, (e.cy + 1)) && e.yr >= ((e._level == null ? null : e._level.map)).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({
-            var slopeMap: LevelMap = (e._level == null ? null : e._level.map);
+        var flag3: Bool = (e._level != null) && ((e.getLevelMap()) != null) && ((e.getLevelMap()).hasColl(e.cx, (e.cy + 1)) && e.yr >= (e.getLevelMap()).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({
+            var slopeMap: LevelMap = e.getLevelMap();
             var sx: Int = e.cx;
             var sy: Int = e.cy;
             sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0;
@@ -29727,8 +29718,8 @@ class Fx extends Process {
                 p.onUpdate = this._trackEntity;
             }
         }
-        var flag: Bool = (e._level != null) && (((e._level == null ? null : e._level.map)) != null) && (((e._level == null ? null : e._level.map)).hasColl(e.cx, (e.cy + 1)) && e.yr >= ((e._level == null ? null : e._level.map)).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({
-            var slopeMap: LevelMap = (e._level == null ? null : e._level.map);
+        var flag: Bool = (e._level != null) && ((e.getLevelMap()) != null) && ((e.getLevelMap()).hasColl(e.cx, (e.cy + 1)) && e.yr >= (e.getLevelMap()).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({
+            var slopeMap: LevelMap = e.getLevelMap();
             var sx: Int = e.cx;
             var sy: Int = e.cy;
             sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0;
@@ -32259,8 +32250,8 @@ class Fx extends Process {
         p.userData = bmp;
         var t: Float = 0.0;
         p.onUpdate = function(bp: HParticle): Void {
-            var flag: Bool = !(bomber.life > 0 && !bomber.destroyed && !bomber.isUnconscious()) || (bomber._level != null) && (((bomber._level == null ? null : bomber._level.map)) != null) && (((bomber._level == null ? null : bomber._level.map)).hasColl(bomber.cx, (bomber.cy + 1)) && bomber.yr >= ((bomber._level == null ? null : bomber._level.map)).getGroundYr(bomber.cx, bomber.cy, bomber.xr, bomber.yr) && (bomber.dy : Float) == 0.0 || !bomber.ignoreSlopes && Math.abs(bomber.dy) < 0.1 && ({
-                var slopeMap: LevelMap = (bomber._level == null ? null : bomber._level.map);
+            var flag: Bool = !(bomber.life > 0 && !bomber.destroyed && !bomber.isUnconscious()) || (bomber._level != null) && ((bomber.getLevelMap()) != null) && ((bomber.getLevelMap()).hasColl(bomber.cx, (bomber.cy + 1)) && bomber.yr >= (bomber.getLevelMap()).getGroundYr(bomber.cx, bomber.cy, bomber.xr, bomber.yr) && (bomber.dy : Float) == 0.0 || !bomber.ignoreSlopes && Math.abs(bomber.dy) < 0.1 && ({
+                var slopeMap: LevelMap = bomber.getLevelMap();
                 var sx: Int = bomber.cx;
                 var sy: Int = bomber.cy;
                 sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0;

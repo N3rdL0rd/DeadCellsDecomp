@@ -104,7 +104,7 @@ class FrostBow extends tool.weap.BaseBow {
                             if (!Std.is(ee2, en.inter.Door) && !Std.is(ee2, en.active.EtheralDoorSocle)) {
                                 flag2 = false;
                             } else {
-                                var levelMap: LevelMap = (b._level == null ? null : b._level.map);
+                                var levelMap: LevelMap = b.getLevelMap();
                                 var ee1Cx3: Int = ee2.cx;
                                 var ee1Cy3: Int = ee2.cy;
                                 if (ee1Cx3 >= 0 && ee1Cx3 < levelMap.wid && ee1Cy3 >= 0 && ee1Cy3 < levelMap.hei) {
@@ -137,16 +137,12 @@ class FrostBow extends tool.weap.BaseBow {
                                     var n7: Int = n3;
                                     var n8: Int = cx2;
                                     var n9: Int = n5;
-                                    var levelMap2: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                    var levelMap2: LevelMap = entity2.getLevelMap();
                                     var levelMap3: LevelMap;
                                     var flag3: Bool;
                                     if (!(cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei ? levelMap2.collisions[cx + n3 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (entity2._level == null) {
-                                                levelMap3 = null;
-                                            } else {
-                                                levelMap3 = entity2._level.map;
-                                            }
+                                            levelMap3 = entity2.getLevelMap();
                                             if (cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
                                                 if (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0) {
                                                     if (levelMap3.hasColl(cx, n3 + 1)) {
@@ -169,7 +165,7 @@ class FrostBow extends tool.weap.BaseBow {
                                     }
                                     var flag4: Bool;
                                     if (!flag3) {
-                                        var levelMap4: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                        var levelMap4: LevelMap = entity2.getLevelMap();
                                         var pickLimit2: Int = cast(pickLimit, Int);
                                         var wid6: Int;
                                         var cellIdx: Int = cx + n3 * levelMap4.wid;
@@ -185,16 +181,12 @@ class FrostBow extends tool.weap.BaseBow {
                                     }
                                     var flag5: Bool;
                                     if (flag4) {
-                                        var levelMap5: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                        var levelMap5: LevelMap = entity2.getLevelMap();
                                         var levelMap6: LevelMap;
                                         var flag6: Bool;
                                         if (!(cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei ? levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (entity2._level == null) {
-                                                    levelMap6 = null;
-                                                } else {
-                                                    levelMap6 = entity2._level.map;
-                                                }
+                                                levelMap6 = entity2.getLevelMap();
                                                 if (cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
                                                     if (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0) {
                                                         if (levelMap6.hasColl(cx2, n5 + 1)) {
@@ -217,7 +209,7 @@ class FrostBow extends tool.weap.BaseBow {
                                         }
                                         var flag7: Bool;
                                         if (!flag6) {
-                                            var levelMap7: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                            var levelMap7: LevelMap = entity2.getLevelMap();
                                             var pickLimit3: Int = cast(pickLimit, Int);
                                             var wid9: Int;
                                             var cellIdx: Int = cx2 + n5 * levelMap7.wid;
@@ -268,16 +260,12 @@ class FrostBow extends tool.weap.BaseBow {
                                         var sightCheckCase2: Bool = true;
                                         if (flag8) {
                                             for (i in n6...n8 + 1) {
-                                                var levelMap8: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                                var levelMap8: LevelMap = entity2.getLevelMap();
                                                 var levelMap9: LevelMap;
                                                 var flag10: Bool;
                                                 if (!(n21 >= 0 && n21 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n21 >= 0 && n21 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n21 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n21 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (entity2._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = entity2._level.map;
-                                                        }
+                                                        levelMap9 = entity2.getLevelMap();
                                                         if (n21 >= 0 && n21 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                             if (levelMap9.collisions[n21 + i * levelMap9.wid] & 8 != 0) {
                                                                 if (levelMap9.hasColl(n21, i + 1)) {
@@ -300,7 +288,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                 }
                                                 var flag11: Bool;
                                                 if (!flag10) {
-                                                    var levelMap10: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                                    var levelMap10: LevelMap = entity2.getLevelMap();
                                                     var pickLimit4: Int = cast(pickLimit, Int);
                                                     var wid11: Int;
                                                     var cellIdx: Int = n21 + i * levelMap10.wid;
@@ -327,16 +315,12 @@ class FrostBow extends tool.weap.BaseBow {
                                             }
                                         } else {
                                             for (i2 in n6...n8 + 1) {
-                                                var levelMap11: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                                var levelMap11: LevelMap = entity2.getLevelMap();
                                                 var levelMap12: LevelMap;
                                                 var flag12: Bool;
                                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n21 >= 0 && n21 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n21 >= 0 && n21 < levelMap11.hei ? levelMap11.collisions[i2 + n21 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n21 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (entity2._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = entity2._level.map;
-                                                        }
+                                                        levelMap12 = entity2.getLevelMap();
                                                         if (i2 >= 0 && i2 < levelMap12.wid && n21 >= 0 && n21 < levelMap12.hei) {
                                                             if (levelMap12.collisions[i2 + n21 * levelMap12.wid] & 8 != 0) {
                                                                 if (levelMap12.hasColl(i2, n21 + 1)) {
@@ -359,7 +343,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                 }
                                                 var flag13: Bool;
                                                 if (!flag12) {
-                                                    var levelMap13: LevelMap = (entity2._level == null ? null : entity2._level.map);
+                                                    var levelMap13: LevelMap = entity2.getLevelMap();
                                                     var pickLimit5: Int = cast(pickLimit, Int);
                                                     var wid14: Int;
                                                     var cellIdx: Int = i2 + n21 * levelMap13.wid;

@@ -168,33 +168,19 @@ class TierItemFound extends GameCinematic {
     }, 0, null);
                 var flag: Bool;
                 if (hero._level != null) {
-                    var levelMap: LevelMap;
-                    if (hero._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = hero._level.map;
-                    }
+                    var levelMap: LevelMap = hero.getLevelMap();
                     if (levelMap != null) {
-                        var levelMap2: LevelMap;
-                        if (hero._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = hero._level.map;
-                        }
+                        var levelMap2: LevelMap = hero.getLevelMap();
                         var heroCx: Int = hero.cx;
                         var belowHeroCy: Int = hero.cy + 1;
                         var levelMap3: LevelMap;
                         var cx: Int;
                         var cy: Int;
-                        if (levelMap2.hasColl(heroCx, belowHeroCy) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                        if (levelMap2.hasColl(heroCx, belowHeroCy) && hero.yr >= hero.getLevelMap().getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                                if (hero._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = hero._level.map;
-                                }
+                                levelMap3 = hero.getLevelMap();
                                 cx = hero.cx;
                                 cy = hero.cy;
                                 flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -219,10 +205,7 @@ class TierItemFound extends GameCinematic {
         hero.hasGravity = false;
     }, 0, null);
                 this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("rise", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.5;
-        }
+        hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
     }, 0, null);
                 this.cm.__add(function(): Void {
         var fn2: ((Float) -> Void);
@@ -319,11 +302,7 @@ class TierItemFound extends GameCinematic {
         this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 250.0);
     }, 0, null);
             this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 2.0;
-        }
-        play.stopOnLastFrame();
+        hero.spr.get_anim().play("carryItem", null, null).setSpeed(2.0).stopOnLastFrame();
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 350, null);

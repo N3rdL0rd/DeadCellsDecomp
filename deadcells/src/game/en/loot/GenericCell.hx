@@ -52,7 +52,7 @@ class GenericCell extends en.Loot {
         super.lockFor(0.7);
         this.disableStats = false;
         this.value = 1;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx2, cy2)) {

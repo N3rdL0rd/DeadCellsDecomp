@@ -48,34 +48,18 @@ class BackShield extends en.Mob {
             var levelMap3: LevelMap;
             var flag: Bool;
             if (this._level != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 if (levelMap4 != null) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     if (levelMap.hasColl(this.cx, this.cy + 1)) {
                         arg0Yr = this.yr;
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
+                        levelMap2 = this.getLevelMap();
                         groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (arg0Yr >= groundYr && this.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = this._level.map;
-                                }
+                                levelMap3 = this.getLevelMap();
                                 flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
@@ -83,11 +67,7 @@ class BackShield extends en.Mob {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -116,34 +96,18 @@ class BackShield extends en.Mob {
             var levelMap3: LevelMap;
             var flag: Bool;
             if (this._level != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 if (levelMap4 != null) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     if (levelMap.hasColl(this.cx, this.cy + 1)) {
                         arg0Yr = this.yr;
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
+                        levelMap2 = this.getLevelMap();
                         groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (arg0Yr >= groundYr && this.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = this._level.map;
-                                }
+                                levelMap3 = this.getLevelMap();
                                 flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
@@ -151,11 +115,7 @@ class BackShield extends en.Mob {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -181,34 +141,18 @@ class BackShield extends en.Mob {
             var levelMap3: LevelMap;
             var flag: Bool;
             if (this._level != null) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 if (levelMap4 != null) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     if (levelMap.hasColl(this.cx, this.cy + 1)) {
                         arg0Yr = this.yr;
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
+                        levelMap2 = this.getLevelMap();
                         groundYr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (arg0Yr >= groundYr && this.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = this._level.map;
-                                }
+                                levelMap3 = this.getLevelMap();
                                 flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
@@ -216,11 +160,7 @@ class BackShield extends en.Mob {
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -358,13 +298,13 @@ class BackShield extends en.Mob {
 
     public override function behaviourAi(): Void {
         var flag: Bool;
-        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (this._level != null && this.getLevelMap() != null) {
+            var groundMap: LevelMap = this.getLevelMap();
             var groundX: Int = this.cx;
             var groundY: Int = this.cy + 1;
-            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

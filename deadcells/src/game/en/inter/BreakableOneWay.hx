@@ -177,13 +177,13 @@ class BreakableOneWay extends en.Interactive {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         HUD.ME.minimap.stopTracking(this);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
             var roomAt: Room;
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt != null) {
@@ -191,7 +191,7 @@ class BreakableOneWay extends en.Interactive {
                 if (this._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
                 if (roomAt2.rType == "BreakableGroundGate") {

@@ -23,7 +23,7 @@ class Npc extends en.Interactive {
         super(lvl, 0, 0);
         this.requireNoMobAround = true;
         this.npcId = id;
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.progress = cast(user.story.getNpcProgress(this.npcId), Int);
         this.radius = 26.400000000000002;
         this.hei = this.radius * 2.0;
@@ -47,11 +47,7 @@ class Npc extends en.Interactive {
 
     public function autoPlace(r: Room, npcMarkerId: String, dir: Null<Int>): Void {
         if (dir != null) {
-            var dir2: Int = (cast(dir, Int) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = cast(dir, Int);
         }
         var rawMarkers = r.getMarkersOfType("Npc");
         var markers: Array<Marker> = (rawMarkers : Array<Marker>);
@@ -175,7 +171,7 @@ class Npc extends en.Interactive {
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = gameHero2.cx;
                 var cy2: Int = gameHero2.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -195,16 +191,12 @@ class Npc extends en.Interactive {
                     var n7: Int = centerCy;
                     var n8: Int = gameHeroCx;
                     var n9: Int = gameHeroCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag4: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -227,7 +219,7 @@ class Npc extends en.Interactive {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -241,16 +233,12 @@ class Npc extends en.Interactive {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag7: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (flag3) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -273,7 +261,7 @@ class Npc extends en.Interactive {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -322,16 +310,12 @@ class Npc extends en.Interactive {
                         var flag10: Bool = true;
                         if (flag9) {
                             for (i in n6...(n8 + 1)) {
-                                var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap8: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag11: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap9 = roundtripReceiver.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n25, i + 1)) {
@@ -354,7 +338,7 @@ class Npc extends en.Interactive {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap10: LevelMap = roundtripReceiver.getLevelMap();
                                     var n27: Int = cast(n, Int);
                                     var cellIdx: Int = n25 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -379,16 +363,12 @@ class Npc extends en.Interactive {
                             }
                         } else {
                             for (i2 in n6...(n8 + 1)) {
-                                var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap11: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap12 = roundtripReceiver.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -411,7 +391,7 @@ class Npc extends en.Interactive {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap13: LevelMap = roundtripReceiver.getLevelMap();
                                     var n30: Int = cast(n, Int);
                                     var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -553,7 +533,7 @@ class Npc extends en.Interactive {
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = gameHero2.cx;
                 var cy2: Int = gameHero2.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -573,16 +553,12 @@ class Npc extends en.Interactive {
                     var n7: Int = centerCy;
                     var n8: Int = gameHeroCx;
                     var n9: Int = gameHeroCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag4: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -605,7 +581,7 @@ class Npc extends en.Interactive {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -619,16 +595,12 @@ class Npc extends en.Interactive {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag7: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (flag3) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -651,7 +623,7 @@ class Npc extends en.Interactive {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -700,16 +672,12 @@ class Npc extends en.Interactive {
                         var flag10: Bool = true;
                         if (flag9) {
                             for (i in n6...(n8 + 1)) {
-                                var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap8: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag11: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap9 = roundtripReceiver.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n25, i + 1)) {
@@ -732,7 +700,7 @@ class Npc extends en.Interactive {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap10: LevelMap = roundtripReceiver.getLevelMap();
                                     var n27: Int = cast(n, Int);
                                     var cellIdx: Int = n25 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -757,16 +725,12 @@ class Npc extends en.Interactive {
                             }
                         } else {
                             for (i2 in n6...(n8 + 1)) {
-                                var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap11: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                     if (flag3) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap12 = roundtripReceiver.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -789,7 +753,7 @@ class Npc extends en.Interactive {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap13: LevelMap = roundtripReceiver.getLevelMap();
                                     var n30: Int = cast(n, Int);
                                     var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {

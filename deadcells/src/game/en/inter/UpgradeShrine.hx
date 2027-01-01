@@ -635,15 +635,15 @@ class UpgradeShrine extends en.Interactive {
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
         var levelMap22: LevelMap;
         var collision: Int;
-        var flag: Bool = super.canBeActivated(by) && this.item != null && this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var levelMap4: LevelMap = (this._level == null ? null : this._level.map); var cx: Int = this.cx; var cy: Int = this.cy; cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0; }));
-        var flag2: Bool = flag && by._level != null && (by._level == null ? null : by._level.map) != null && ((by._level == null ? null : by._level.map).hasColl(by.cx, (by.cy + 1)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0 || !by.ignoreSlopes && Math.abs(by.dy) < 0.1 && ({ var levelMap8: LevelMap = (by._level == null ? null : by._level.map); var cx2: Int = by.cx; var cy2: Int = by.cy; cx2 >= 0 && cx2 < levelMap8.wid && cy2 >= 0 && cy2 < levelMap8.hei && levelMap8.collisions[cx2 + cy2 * levelMap8.wid] & 512 != 0; }));
+        var flag: Bool = super.canBeActivated(by) && this.item != null && this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, (this.cy + 1)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var levelMap4: LevelMap = this.getLevelMap(); var cx: Int = this.cx; var cy: Int = this.cy; cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0; }));
+        var flag2: Bool = flag && by._level != null && by.getLevelMap() != null && (by.getLevelMap().hasColl(by.cx, (by.cy + 1)) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0 || !by.ignoreSlopes && Math.abs(by.dy) < 0.1 && ({ var levelMap8: LevelMap = by.getLevelMap(); var cx2: Int = by.cx; var cy2: Int = by.cy; cx2 >= 0 && cx2 < levelMap8.wid && cy2 >= 0 && cy2 < levelMap8.hei && levelMap8.collisions[cx2 + cy2 * levelMap8.wid] & 512 != 0; }));
         if (flag2) {
             var flag15: Bool = false;
             var n6: Null<Int> = null;
             var by2: Entity = by;
             var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                levelMap9 = (by._level == null ? null : by._level.map);
+                levelMap9 = by.getLevelMap();
                 hasColl = levelMap9.hasColl(this.cx, this.cy);
             } else {
                 hasColl = false;
@@ -661,11 +661,11 @@ class UpgradeShrine extends en.Interactive {
                 var n12: Int = byCenterCy;
                 var n13: Int = cx;
                 var n14: Int = centerCy;
-                levelMap10 = (by._level == null ? null : by._level.map);
+                levelMap10 = by.getLevelMap();
                 var flag4: Bool;
                 if (!(byCx >= 0 && byCx < levelMap10.wid && byCenterCy >= 0 && byCenterCy < levelMap10.hei) || levelMap10.hasColl(byCx, byCenterCy) && levelMap10.collisions[byCx + byCenterCy * levelMap10.wid] & 4 == 0) {
                     if (flag15) {
-                        levelMap11 = (by._level == null ? null : by._level.map);
+                        levelMap11 = by.getLevelMap();
                         if (byCx >= 0 && byCx < levelMap11.wid && byCenterCy >= 0 && byCenterCy < levelMap11.hei) {
                             if (levelMap11.collisions[byCx + byCenterCy * levelMap11.wid] & 8 != 0) {
                                 if (levelMap11.hasColl(byCx, byCenterCy + 1)) {
@@ -688,7 +688,7 @@ class UpgradeShrine extends en.Interactive {
                 }
                 var flag5: Bool;
                 if (!flag4) {
-                    levelMap12 = (by._level == null ? null : by._level.map);
+                    levelMap12 = by.getLevelMap();
                     var n15: Int = cast(n6, Int);
                     var cellIdx: Int = byCx + byCenterCy * levelMap12.wid;
                     if (cellIdx >= levelMap12.fastSpots.length) {
@@ -702,11 +702,11 @@ class UpgradeShrine extends en.Interactive {
                 }
                 var flag8: Bool;
                 if (flag5) {
-                    levelMap13 = (by._level == null ? null : by._level.map);
+                    levelMap13 = by.getLevelMap();
                     var flag6: Bool;
                     if (!(cx >= 0 && cx < levelMap13.wid && centerCy >= 0 && centerCy < levelMap13.hei) || levelMap13.hasColl(cx, centerCy) && levelMap13.collisions[cx + centerCy * levelMap13.wid] & 4 == 0) {
                         if (flag15) {
-                            levelMap14 = (by._level == null ? null : by._level.map);
+                            levelMap14 = by.getLevelMap();
                             if (cx >= 0 && cx < levelMap14.wid && centerCy >= 0 && centerCy < levelMap14.hei) {
                                 if (levelMap14.collisions[cx + centerCy * levelMap14.wid] & 8 != 0) {
                                     if (levelMap14.hasColl(cx, centerCy + 1)) {
@@ -729,7 +729,7 @@ class UpgradeShrine extends en.Interactive {
                     }
                     var flag7: Bool;
                     if (!flag6) {
-                        levelMap15 = (by._level == null ? null : by._level.map);
+                        levelMap15 = by.getLevelMap();
                         var n17: Int = cast(n6, Int);
                         var cellIdx: Int = cx + centerCy * levelMap15.wid;
                         if (cellIdx >= levelMap15.fastSpots.length) {
@@ -776,11 +776,11 @@ class UpgradeShrine extends en.Interactive {
                     var flag17: Bool = true;
                     if (flag16) {
                         for (i in n11...(n13 + 1)) {
-                            levelMap16 = (by2._level == null ? null : by2._level.map);
+                            levelMap16 = by2.getLevelMap();
                             var flag10: Bool;
                             if (!(n27 >= 0 && n27 < levelMap16.wid && i >= 0 && i < levelMap16.hei) || (n27 >= 0 && n27 < levelMap16.wid && i >= 0 && i < levelMap16.hei ? levelMap16.collisions[n27 + i * levelMap16.wid] & 1 != 0 : true) && levelMap16.collisions[n27 + i * levelMap16.wid] & 4 == 0) {
                                 if (flag15) {
-                                    levelMap17 = (by2._level == null ? null : by2._level.map);
+                                    levelMap17 = by2.getLevelMap();
                                     if (n27 >= 0 && n27 < levelMap17.wid && i >= 0 && i < levelMap17.hei) {
                                         if (levelMap17.collisions[n27 + i * levelMap17.wid] & 8 != 0) {
                                             if (levelMap17.hasColl(n27, i + 1)) {
@@ -803,7 +803,7 @@ class UpgradeShrine extends en.Interactive {
                             }
                             var flag11: Bool;
                             if (!flag10) {
-                                levelMap18 = (by2._level == null ? null : by2._level.map);
+                                levelMap18 = by2.getLevelMap();
                                 var n28: Int = cast(n6, Int);
                                 var cellIdx: Int = n27 + i * levelMap18.wid;
                                 if (cellIdx >= levelMap18.fastSpots.length) {
@@ -828,11 +828,11 @@ class UpgradeShrine extends en.Interactive {
                         }
                     } else {
                         for (i2 in n11...(n13 + 1)) {
-                            levelMap19 = (by2._level == null ? null : by2._level.map);
+                            levelMap19 = by2.getLevelMap();
                             var flag13: Bool;
                             if (!(i2 >= 0 && i2 < levelMap19.wid && n27 >= 0 && n27 < levelMap19.hei) || (i2 >= 0 && i2 < levelMap19.wid && n27 >= 0 && n27 < levelMap19.hei ? levelMap19.collisions[i2 + n27 * levelMap19.wid] & 1 != 0 : true) && levelMap19.collisions[i2 + n27 * levelMap19.wid] & 4 == 0) {
                                 if (flag15) {
-                                    levelMap20 = (by2._level == null ? null : by2._level.map);
+                                    levelMap20 = by2.getLevelMap();
                                     if (i2 >= 0 && i2 < levelMap20.wid && n27 >= 0 && n27 < levelMap20.hei) {
                                         if (levelMap20.collisions[i2 + n27 * levelMap20.wid] & 8 != 0) {
                                             if (levelMap20.hasColl(i2, n27 + 1)) {
@@ -855,7 +855,7 @@ class UpgradeShrine extends en.Interactive {
                             }
                             var flag14: Bool;
                             if (!flag13) {
-                                levelMap21 = (by2._level == null ? null : by2._level.map);
+                                levelMap21 = by2.getLevelMap();
                                 var n31: Int = cast(n6, Int);
                                 var cellIdx: Int = i2 + n27 * levelMap21.wid;
                                 if (cellIdx >= levelMap21.fastSpots.length) {
@@ -948,7 +948,7 @@ class UpgradeShrine extends en.Interactive {
             }
         }
         if (!flag3) {
-            levelMap22 = (this._level == null ? null : this._level.map);
+            levelMap22 = this.getLevelMap();
         } else {
             return true;
         }

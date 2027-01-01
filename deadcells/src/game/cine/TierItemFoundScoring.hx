@@ -89,10 +89,7 @@ class TierItemFoundScoring extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 0, "walk");
             this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("throw", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 2.0;
-        }
+        hero.spr.get_anim().play("throw", null, null).setSpeed(2.0);
     }, 0, null);
             this.cm.__add(function() {
         var absDiff: Float;
@@ -160,10 +157,7 @@ class TierItemFoundScoring extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 0, "walk");
             this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("rise", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.5;
-        }
+        hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -257,11 +251,7 @@ class TierItemFoundScoring extends GameCinematic {
         this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 100.0);
     }, 0, null);
         this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 4.0;
-        }
-        play.stopOnLastFrame();
+        hero.spr.get_anim().play("carryItem", null, null).setSpeed(4.0).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 150, null);
@@ -301,9 +291,7 @@ class TierItemFoundScoring extends GameCinematic {
         }, 25, null);
         this.cm.__add(() -> {
         var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 2.0;
-        }
+        play.setSpeed(2.0);
         var bind: (Void -> Void) = this.cm.signal.bind("anim");
         play.reverse().onEnd(bind);
         return;

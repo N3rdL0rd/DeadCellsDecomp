@@ -33,7 +33,7 @@ class TimedDoor extends en.inter.Door {
         super.set_breakable(false);
         this.autoClose = false;
         super.set_closed(true);
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
@@ -95,18 +95,7 @@ class TimedDoor extends en.inter.Door {
         super.onActivate(by, lp);
         var diff: Float = this.limitS - this._level.game.data.gameTimeS;
         if ((diff < 0.0 ? 0.0 : diff) <= 0.0 && !this.cd.hasSetS("talk", 0.4, false) && !this.cd.has("done")) {
-            var text: String = Lang.t._("Cette porte a été condamnée il y a ::time::. Dommage...",{ time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
-            if (by.life > 0 && !by.destroyed) {
-                by.say(text, null, null, null);
-                if (by.lastSay != null) {
-                    var byCd: tool.Cooldown = by.cd;
-                    var byCd2: tool.Cooldown = by.cd;
-                    var frames: Float = by.cd.getF("keepSaying");
-                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                    by.lastSay.hideBg();
-                    by.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            by.sayAside(Lang.t._("Cette porte a été condamnée il y a ::time::. Dommage...",{ time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) }));
         }
     }
 
@@ -135,23 +124,17 @@ class TimedDoor extends en.inter.Door {
     public override function postUpdate(): Void {
         super.postUpdate();
         var dLight2: HSprite = this.dLight;
-        dLight2.posChanged = true;
-        @:bypassAccessor dLight2.x = this.side.x;
-        dLight2.posChanged = true;
-        @:bypassAccessor dLight2.y = this.side.y;
+        dLight2.x = this.side.x;
+        dLight2.y = this.side.y;
         var diff: Float = this.limitS - this._level.game.data.gameTimeS;
         if ((diff < 0.0 ? 0.0 : diff) > 0.0) {
             var dGlow2: HSprite = this.dGlow;
-            dGlow2.posChanged = true;
-            @:bypassAccessor dGlow2.x = this.side.x;
-            dGlow2.posChanged = true;
-            @:bypassAccessor dGlow2.y = this.side.y - 67.19999999999999;
+            dGlow2.x = this.side.x;
+            dGlow2.y = this.side.y - 67.19999999999999;
         } else {
             var dGlow3: HSprite = this.dGlow;
-            dGlow3.posChanged = true;
-            @:bypassAccessor dGlow3.x = this.side.x;
-            dGlow3.posChanged = true;
-            @:bypassAccessor dGlow3.y = this.side.y - 24.0;
+            dGlow3.x = this.side.x;
+            dGlow3.y = this.side.y - 24.0;
         }
         var value2: Float = 0.03 * Math.cos(pr.Game.ME.ftime * 0.15);
         this.dGlow.alpha = 0.09 + value2;
@@ -163,8 +146,7 @@ class TimedDoor extends en.inter.Door {
         var dGlow5: HSprite = this.dGlow;
         var dLight3: HSprite = this.dLight;
         dLight3.posChanged = true;
-        dGlow5.posChanged = true;
-        @:bypassAccessor dGlow5.scaleX = @:bypassAccessor dLight3.scaleX = this.side.scaleX;
+        dGlow5.scaleX = @:bypassAccessor dLight3.scaleX = this.side.scaleX;
     }
 
     public function updateDoorLights(): Void { var diff: Float = this.limitS - this._level.game.data.gameTimeS; if ((diff < 0.0 ? 0.0 : diff) > 0.0) { this.dLight.set(null, "timeDoorLightOn"); this.dGlow.set(null, "timeDoorLightOnGlow"); } else { this.dLight.set(null, "timeDoorLightOff"); this.dGlow.set(null, "timeDoorLightOffGlow"); } }

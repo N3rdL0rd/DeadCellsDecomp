@@ -126,12 +126,7 @@ class CemeteryGraveCave extends en.Interactive {
             if (item._level == null) {
                 cellToRoom2 = -1;
             } else {
-                var levelMap: LevelMap;
-                if (item._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = item._level.map;
-                }
+                var levelMap: LevelMap = item.getLevelMap();
                 var cx2: Int = item.cx;
                 var cy2: Int = item.cy;
                 var cellToRoom: Int;
@@ -146,12 +141,7 @@ class CemeteryGraveCave extends en.Interactive {
             if (checkedSelf._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap2: LevelMap;
-                if (checkedSelf._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = checkedSelf._level.map;
-                }
+                var levelMap2: LevelMap = checkedSelf.getLevelMap();
                 var cx3: Int = checkedSelf.cx;
                 var cy3: Int = checkedSelf.cy;
                 var cellToRoom2: Int;

@@ -33,7 +33,7 @@ class BeholderSpike extends en.Bullet {
 
     public override function onStep(): Void {
         super.onStep();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (levelMap.hasCollEq(cx2, cy2, 225, 1)) {

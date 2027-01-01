@@ -136,33 +136,19 @@ class DiveAttack extends tool.HeroMainSkill {
                 var hero2: en.Hero = this.hero;
                 var flag2: Bool;
                 if (hero2._level != null) {
-                    var levelMap: LevelMap;
-                    if (hero2._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = hero2._level.map;
-                    }
+                    var levelMap: LevelMap = hero2.getLevelMap();
                     if (levelMap != null) {
-                        var levelMap2: LevelMap;
-                        if (hero2._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = hero2._level.map;
-                        }
+                        var levelMap2: LevelMap = hero2.getLevelMap();
                         var cx2: Int = hero2.cx;
                         var belowHeroCy: Int = hero2.cy + 1;
                         var levelMap3: LevelMap;
                         var cx: Int;
                         var cy: Int;
-                        if ((cx2 >= 0 && cx2 < levelMap2.wid && belowHeroCy >= 0 && belowHeroCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowHeroCy * levelMap2.wid] & 1 != 0 : true) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        if ((cx2 >= 0 && cx2 < levelMap2.wid && belowHeroCy >= 0 && belowHeroCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowHeroCy * levelMap2.wid] & 1 != 0 : true) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                             flag2 = true;
                         } else {
                             if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = hero2._level.map;
-                                }
+                                levelMap3 = hero2.getLevelMap();
                                 cx = hero2.cx;
                                 cy = hero2.cy;
                                 flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -413,12 +399,7 @@ class DiveAttack extends tool.HeroMainSkill {
                     var tr0_rtOwner0:Entity = hero21;
                     var hasColl: Bool;
                     if (Std.is(element, en.inter.Door) || Std.is(element, en.active.EtheralDoorSocle)) {
-                        var levelMap: level.LevelMap;
-                        if (hero21._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = hero21._level.map;
-                        }
+                        var levelMap: level.LevelMap = hero21.getLevelMap();
                         var tr0_eCx: Int = element.cx;
                         var tr0_eCy: Int = element.cy;
                         hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -586,21 +567,11 @@ class DiveAttack extends tool.HeroMainSkill {
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var58: Bool;
                                         if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                     if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -623,12 +594,7 @@ class DiveAttack extends tool.HeroMainSkill {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -654,21 +620,11 @@ class DiveAttack extends tool.HeroMainSkill {
                                     }
                                 } else {
                                     for (i in tr0_var127...(tr0_var30 + 1)) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         var tr0_var571: Bool;
                                         if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = tr0_rtOwner0._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                 if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                     if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -691,12 +647,7 @@ class DiveAttack extends tool.HeroMainSkill {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr0_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -860,12 +811,7 @@ class DiveAttack extends tool.HeroMainSkill {
                 var tr1_rtOwner0:Entity = hero27;
                 var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (hero27._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = hero27._level.map;
-                    }
+                    var levelMap: level.LevelMap = hero27.getLevelMap();
                     var tr1_eCx: Int = e.cx;
                     var tr1_eCy: Int = e.cy;
                     hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -1033,21 +979,11 @@ class DiveAttack extends tool.HeroMainSkill {
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var58: Bool;
                                     if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -1070,12 +1006,7 @@ class DiveAttack extends tool.HeroMainSkill {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -1101,21 +1032,11 @@ class DiveAttack extends tool.HeroMainSkill {
                                 }
                             } else {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -1138,12 +1059,7 @@ class DiveAttack extends tool.HeroMainSkill {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -1387,15 +1303,15 @@ class DiveAttack extends tool.HeroMainSkill {
 	if (Std.is(e, en.Mob) && this.hero.isOpponent(e) && e._targetable) {
 		var flag2: Bool;
 		if (e._level != null) {
-			var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+			var levelMap: LevelMap = e.getLevelMap();
 			if (levelMap != null) {
-				var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+				var levelMap2: LevelMap = e.getLevelMap();
 				if (levelMap2.hasColl(e.cx, e.cy + 1)) {
-					if (e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+					if (e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
 						flag2 = true;
 					} else {
 						if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-							var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+							var levelMap3: LevelMap = e.getLevelMap();
 							var cx: Int = e.cx;
 							var cy: Int = e.cy;
 							flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -1405,7 +1321,7 @@ class DiveAttack extends tool.HeroMainSkill {
 					}
 				} else {
 					if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-						var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+						var levelMap3: LevelMap = e.getLevelMap();
 						var cx: Int = e.cx;
 						var cy: Int = e.cy;
 						flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;

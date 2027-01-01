@@ -179,15 +179,15 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initSquares(): Void {
-        var room: Room = this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy);
+        var room: Room = this.getRoom();
         for (m in room.getMarkersOfType("CustomSpot")) {
             if (m.customId != "bossZone") {
                 continue;
             }
             for (x in 0...m.width) {
                 for (y in 0...m.height) {
-                    var x: Int = m.cx + x + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x;
-                    var y2: Int = m.cy + y + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y;
+                    var x: Int = m.cx + x + this.getRoom().x;
+                    var y2: Int = m.cy + y + this.getRoom().y;
                     this.availableSquares.push(new tool.CPoint(x, y2));
                 }
             }
@@ -648,7 +648,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }
 
-    public function onStun(): Void { this.eye.set(null, null, 0); if (this.dashAtk != null) { this.dashAtk.interrupt(); } if (this.speedDash != null) { this.endDash(true); } if (this.shootSpikesAtk != null) { this.shootSpikesAtk.interrupt(); } if (this.cd.has("spikesShoot")) { this.cd.unset("spikesShoot"); this.isAttacking = false; this.eye.set(null, null, 0); this.shootSpikesAtk.startCooldown(null); this.setGlobalCD(); } if (this.megaShootSpikesAtk != null) { this.megaShootSpikesAtk.interrupt(); } if (this.cd.has("megaSpikesShoot")) { this.cd.unset("megaSpikesShoot"); this.megaShootSpikesAtk.startCooldown(null); this.isAttacking = false; this.eye.set(null, null, 0); this.setGlobalCD(); this.setPlatformsState(false); this._level.viewport.track(this._level.game.hero, null); var viewport: Viewport = this._level.viewport; viewport.tw.createMs(viewport.zoom, this.defaultZoom, 500.0).update(viewport.updateSizes); } if (this.shockAtk != null) { this.shockAtk.interrupt(); } this.cd.unset("shock"); for (s in this.oldSkills) { if (s.isReady()) { s.startCooldown(null); } } this.setGlobalCD(); }
+    public function onStun(): Void { this.eye.set(null, null, 0); if (this.dashAtk != null) { this.dashAtk.interrupt(); } if (this.speedDash != null) { this.endDash(true); } if (this.shootSpikesAtk != null) { this.shootSpikesAtk.interrupt(); } if (this.cd.has("spikesShoot")) { this.cd.unset("spikesShoot"); this.isAttacking = false; this.eye.set(null, null, 0); this.shootSpikesAtk.startCooldown(null); this.setGlobalCD(); } if (this.megaShootSpikesAtk != null) { this.megaShootSpikesAtk.interrupt(); } if (this.cd.has("megaSpikesShoot")) { this.cd.unset("megaSpikesShoot"); this.megaShootSpikesAtk.startCooldown(null); this.isAttacking = false; this.eye.set(null, null, 0); this.setGlobalCD(); this.setPlatformsState(false); this._level.viewport.track(this._level.game.hero, null); this._level.viewport.tweenZoom(this.defaultZoom, 500.0); } if (this.shockAtk != null) { this.shockAtk.interrupt(); } this.cd.unset("shock"); for (s in this.oldSkills) { if (s.isReady()) { s.startCooldown(null); } } this.setGlobalCD(); }
 
     public override function set_sprAlpha(v: Float): Float {
         if (this.cont != null) {
@@ -792,8 +792,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             eye2.x = 0.0;
             eye2.y = 0.0;
             this._level.viewport.goTo(this.initialX, this.initialY, null);
-            var viewport: Viewport = this._level.viewport;
-            viewport.tw.createMs(viewport.zoom, 0.5, 500.0).update(viewport.updateSizes);
+            this._level.viewport.tweenZoom(0.5, 500.0);
             this.isAttacking = true;
             var eye3: HSprite = this.eye;
                     eye3.set(null, null, 2);
@@ -1341,8 +1340,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bHidden) {
             en.loot.Ammo.dropFromEntity(this, null, null);
             this.setAffectS(5, 99999.0);
-            var viewport2: Viewport = this._level.viewport;
-            viewport2.tw.createMs(viewport2.zoom, 1.0, 500.0).update(viewport2.updateSizes);
+            this._level.viewport.tweenZoom(1.0, 500.0);
         } else {
             if (this.bossLevel != 1) {
                 super.lockAiS(2.0);
@@ -2137,8 +2135,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 if (dist > 20.0 && cast(this.isZoomed, Bool)) {
                     this.isZoomed = false;
-                    var viewport3: Viewport = this._level.viewport;
-                    viewport3.tw.createMs(viewport3.zoom, 0.5, 2000).update(viewport3.updateSizes);
+                    this._level.viewport.tweenZoom(0.5, 2000);
                 }
             }
         }

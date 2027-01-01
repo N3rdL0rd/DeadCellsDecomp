@@ -49,7 +49,7 @@ class AggressiveZombie extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -67,7 +67,7 @@ class AggressiveZombie extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -97,18 +97,12 @@ class AggressiveZombie extends en.Mob {
         atk.canUse = () -> !(this.cd.has("jumping") || this.cd.has("swapping"));
         atk.addFrontRect(inf.radius, 2.0, inf.props.x, null, null);
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -265,11 +259,7 @@ class AggressiveZombie extends en.Mob {
         var tr0_rtOwner0:Entity = this;
         var hasColl: Bool;
         if (Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle)) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
             var tr0_eCx: Int = this_.cx;
             var tr0_eCy: Int = this_.cy;
             hasColl = levelMap14.hasColl(tr0_eCx, tr0_eCy);
@@ -289,19 +279,11 @@ class AggressiveZombie extends en.Mob {
                 var tr0_var29: Int = centerCy;
                 var tr0_var30: Int = this_Cx;
                 var tr0_var31: Int = this_CenterCy;
-                if ((this : Entity)._level == null) {
-                    levelMap15 = null;
-                } else {
-                    levelMap15 = (this : Entity)._level.map;
-                }
+                levelMap15 = (this : Entity).getLevelMap();
                 var tr0_var37: Bool;
                 if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr0_rtFlag0) {
-                        if ((this : Entity)._level == null) {
-                            levelMap16 = null;
-                        } else {
-                            levelMap16 = (this : Entity)._level.map;
-                        }
+                        levelMap16 = (this : Entity).getLevelMap();
                         if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                             if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                 if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -324,11 +306,7 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr0_var40: Bool;
                 if (!tr0_var37) {
-                    if ((this : Entity)._level == null) {
-                        levelMap17 = null;
-                    } else {
-                        levelMap17 = (this : Entity)._level.map;
-                    }
+                    levelMap17 = (this : Entity).getLevelMap();
                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                     var cellIdx: Int = cx + centerCy * levelMap17.wid;
                     if (cellIdx >= levelMap17.fastSpots.length) {
@@ -342,19 +320,11 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr0_var341: Bool;
                 if (tr0_var40) {
-                    if ((this : Entity)._level == null) {
-                        levelMap18 = null;
-                    } else {
-                        levelMap18 = (this : Entity)._level.map;
-                    }
+                    levelMap18 = (this : Entity).getLevelMap();
                     var tr0_var44: Bool;
                     if (!(this_Cx >= 0 && this_Cx < levelMap18.wid && this_CenterCy >= 0 && this_CenterCy < levelMap18.hei) || levelMap18.hasColl(this_Cx, this_CenterCy) && levelMap18.collisions[this_Cx + this_CenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap19 = null;
-                            } else {
-                                levelMap19 = (this : Entity)._level.map;
-                            }
+                            levelMap19 = (this : Entity).getLevelMap();
                             if (this_Cx >= 0 && this_Cx < levelMap19.wid && this_CenterCy >= 0 && this_CenterCy < levelMap19.hei) {
                                 if (levelMap19.collisions[this_Cx + this_CenterCy * levelMap19.wid] & 8 != 0) {
                                     if (levelMap19.hasColl(this_Cx, this_CenterCy + 1)) {
@@ -377,11 +347,7 @@ class AggressiveZombie extends en.Mob {
                     }
                     var tr0_var45: Bool;
                     if (!tr0_var44) {
-                        if ((this : Entity)._level == null) {
-                            levelMap20 = null;
-                        } else {
-                            levelMap20 = (this : Entity)._level.map;
-                        }
+                        levelMap20 = (this : Entity).getLevelMap();
                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                         var cellIdx: Int = this_Cx + this_CenterCy * levelMap20.wid;
                         if (cellIdx >= levelMap20.fastSpots.length) {
@@ -430,19 +396,11 @@ class AggressiveZombie extends en.Mob {
                     var tr0_var361: Bool = true;
                     if (tr0_var350) {
                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap21 = null;
-                            } else {
-                                levelMap21 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap21 = tr0_rtOwner0.getLevelMap();
                             var tr0_var58: Bool;
                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr0_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr0_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap22 = null;
-                                    } else {
-                                        levelMap22 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap22 = tr0_rtOwner0.getLevelMap();
                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
                                         if (levelMap22.collisions[tr0_var49 + i * levelMap22.wid] & 8 != 0) {
                                             if (levelMap22.hasColl(tr0_var49, i + 1)) {
@@ -465,11 +423,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr0_var60: Bool;
                             if (!tr0_var58) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap23 = null;
-                                } else {
-                                    levelMap23 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap23 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = tr0_var49 + i * levelMap23.wid;
                                 if (cellIdx >= levelMap23.fastSpots.length) {
@@ -495,19 +449,11 @@ class AggressiveZombie extends en.Mob {
                         }
                     } else {
                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap24 = null;
-                            } else {
-                                levelMap24 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap24 = tr0_rtOwner0.getLevelMap();
                             var tr0_var571: Bool;
                             if (!(i >= 0 && i < levelMap24.wid && tr0_var49 >= 0 && tr0_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr0_var49 >= 0 && tr0_var49 < levelMap24.hei ? levelMap24.collisions[i + tr0_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr0_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap25 = null;
-                                    } else {
-                                        levelMap25 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap25 = tr0_rtOwner0.getLevelMap();
                                     if (i >= 0 && i < levelMap25.wid && tr0_var49 >= 0 && tr0_var49 < levelMap25.hei) {
                                         if (levelMap25.collisions[i + tr0_var49 * levelMap25.wid] & 8 != 0) {
                                             if (levelMap25.hasColl(i, tr0_var49 + 1)) {
@@ -530,11 +476,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr0_var581: Bool;
                             if (!tr0_var571) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap26 = null;
-                                } else {
-                                    levelMap26 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap26 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = i + tr0_var49 * levelMap26.wid;
                                 if (cellIdx >= levelMap26.fastSpots.length) {
@@ -637,18 +579,12 @@ class AggressiveZombie extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, 2.0, inf1.props.x, null, null);
         atk1.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
         atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
         atk1.playReleaseSfx(null, null);
         return;
     };
@@ -805,11 +741,7 @@ class AggressiveZombie extends en.Mob {
         var tr1_rtOwner0:Entity = this;
         var hasColl: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
             var tr1_eCx: Int = inf.cx;
             var tr1_eCy: Int = inf.cy;
             hasColl = levelMap14.hasColl(tr1_eCx, tr1_eCy);
@@ -829,19 +761,11 @@ class AggressiveZombie extends en.Mob {
                 var tr1_var29: Int = centerCy;
                 var tr1_var30: Int = infCx;
                 var tr1_var31: Int = infCenterCy;
-                if ((this : Entity)._level == null) {
-                    levelMap15 = null;
-                } else {
-                    levelMap15 = (this : Entity)._level.map;
-                }
+                levelMap15 = (this : Entity).getLevelMap();
                 var tr1_var37: Bool;
                 if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr1_rtFlag0) {
-                        if ((this : Entity)._level == null) {
-                            levelMap16 = null;
-                        } else {
-                            levelMap16 = (this : Entity)._level.map;
-                        }
+                        levelMap16 = (this : Entity).getLevelMap();
                         if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                             if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                 if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -864,11 +788,7 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr1_var40: Bool;
                 if (!tr1_var37) {
-                    if ((this : Entity)._level == null) {
-                        levelMap17 = null;
-                    } else {
-                        levelMap17 = (this : Entity)._level.map;
-                    }
+                    levelMap17 = (this : Entity).getLevelMap();
                     var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                     var cellIdx: Int = cx + centerCy * levelMap17.wid;
                     if (cellIdx >= levelMap17.fastSpots.length) {
@@ -882,19 +802,11 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr1_var341: Bool;
                 if (tr1_var40) {
-                    if ((this : Entity)._level == null) {
-                        levelMap18 = null;
-                    } else {
-                        levelMap18 = (this : Entity)._level.map;
-                    }
+                    levelMap18 = (this : Entity).getLevelMap();
                     var tr1_var44: Bool;
                     if (!(infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) || levelMap18.hasColl(infCx, infCenterCy) && levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr1_rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap19 = null;
-                            } else {
-                                levelMap19 = (this : Entity)._level.map;
-                            }
+                            levelMap19 = (this : Entity).getLevelMap();
                             if (infCx >= 0 && infCx < levelMap19.wid && infCenterCy >= 0 && infCenterCy < levelMap19.hei) {
                                 if (levelMap19.collisions[infCx + infCenterCy * levelMap19.wid] & 8 != 0) {
                                     if (levelMap19.hasColl(infCx, infCenterCy + 1)) {
@@ -917,11 +829,7 @@ class AggressiveZombie extends en.Mob {
                     }
                     var tr1_var45: Bool;
                     if (!tr1_var44) {
-                        if ((this : Entity)._level == null) {
-                            levelMap20 = null;
-                        } else {
-                            levelMap20 = (this : Entity)._level.map;
-                        }
+                        levelMap20 = (this : Entity).getLevelMap();
                         var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                         var cellIdx: Int = infCx + infCenterCy * levelMap20.wid;
                         if (cellIdx >= levelMap20.fastSpots.length) {
@@ -970,19 +878,11 @@ class AggressiveZombie extends en.Mob {
                     var tr1_var361: Bool = true;
                     if (tr1_var350) {
                         for (i in tr1_var127...(tr1_var30 + 1)) {
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap21 = null;
-                            } else {
-                                levelMap21 = tr1_rtOwner0._level.map;
-                            }
+                            levelMap21 = tr1_rtOwner0.getLevelMap();
                             var tr1_var58: Bool;
                             if (!(tr1_var49 >= 0 && tr1_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr1_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr1_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap22 = null;
-                                    } else {
-                                        levelMap22 = tr1_rtOwner0._level.map;
-                                    }
+                                    levelMap22 = tr1_rtOwner0.getLevelMap();
                                     if (tr1_var49 >= 0 && tr1_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
                                         if (levelMap22.collisions[tr1_var49 + i * levelMap22.wid] & 8 != 0) {
                                             if (levelMap22.hasColl(tr1_var49, i + 1)) {
@@ -1005,11 +905,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr1_var60: Bool;
                             if (!tr1_var58) {
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap23 = null;
-                                } else {
-                                    levelMap23 = tr1_rtOwner0._level.map;
-                                }
+                                levelMap23 = tr1_rtOwner0.getLevelMap();
                                 var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = tr1_var49 + i * levelMap23.wid;
                                 if (cellIdx >= levelMap23.fastSpots.length) {
@@ -1035,19 +931,11 @@ class AggressiveZombie extends en.Mob {
                         }
                     } else {
                         for (i in tr1_var127...(tr1_var30 + 1)) {
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap24 = null;
-                            } else {
-                                levelMap24 = tr1_rtOwner0._level.map;
-                            }
+                            levelMap24 = tr1_rtOwner0.getLevelMap();
                             var tr1_var571: Bool;
                             if (!(i >= 0 && i < levelMap24.wid && tr1_var49 >= 0 && tr1_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr1_var49 >= 0 && tr1_var49 < levelMap24.hei ? levelMap24.collisions[i + tr1_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr1_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap25 = null;
-                                    } else {
-                                        levelMap25 = tr1_rtOwner0._level.map;
-                                    }
+                                    levelMap25 = tr1_rtOwner0.getLevelMap();
                                     if (i >= 0 && i < levelMap25.wid && tr1_var49 >= 0 && tr1_var49 < levelMap25.hei) {
                                         if (levelMap25.collisions[i + tr1_var49 * levelMap25.wid] & 8 != 0) {
                                             if (levelMap25.hasColl(i, tr1_var49 + 1)) {
@@ -1070,11 +958,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr1_var581: Bool;
                             if (!tr1_var571) {
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap26 = null;
-                                } else {
-                                    levelMap26 = tr1_rtOwner0._level.map;
-                                }
+                                levelMap26 = tr1_rtOwner0.getLevelMap();
                                 var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = i + tr1_var49 * levelMap26.wid;
                                 if (cellIdx >= levelMap26.fastSpots.length) {
@@ -1177,18 +1061,12 @@ class AggressiveZombie extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 2.0, inf2.props.x, null, null);
         atk2.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -1345,11 +1223,7 @@ class AggressiveZombie extends en.Mob {
         var tr2_rtOwner0:Entity = this;
         var hasColl: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
             var tr2_eCx: Int = inf.cx;
             var tr2_eCy: Int = inf.cy;
             hasColl = levelMap14.hasColl(tr2_eCx, tr2_eCy);
@@ -1369,19 +1243,11 @@ class AggressiveZombie extends en.Mob {
                 var tr2_var29: Int = centerCy;
                 var tr2_var30: Int = infCx;
                 var tr2_var31: Int = infCenterCy;
-                if ((this : Entity)._level == null) {
-                    levelMap15 = null;
-                } else {
-                    levelMap15 = (this : Entity)._level.map;
-                }
+                levelMap15 = (this : Entity).getLevelMap();
                 var tr2_var37: Bool;
                 if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr2_rtFlag0) {
-                        if ((this : Entity)._level == null) {
-                            levelMap16 = null;
-                        } else {
-                            levelMap16 = (this : Entity)._level.map;
-                        }
+                        levelMap16 = (this : Entity).getLevelMap();
                         if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                             if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                 if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -1404,11 +1270,7 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr2_var40: Bool;
                 if (!tr2_var37) {
-                    if ((this : Entity)._level == null) {
-                        levelMap17 = null;
-                    } else {
-                        levelMap17 = (this : Entity)._level.map;
-                    }
+                    levelMap17 = (this : Entity).getLevelMap();
                     var tr2_var217: Int = cast(tr2_rtLimit0, Int);
                     var cellIdx: Int = cx + centerCy * levelMap17.wid;
                     if (cellIdx >= levelMap17.fastSpots.length) {
@@ -1422,19 +1284,11 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr2_var341: Bool;
                 if (tr2_var40) {
-                    if ((this : Entity)._level == null) {
-                        levelMap18 = null;
-                    } else {
-                        levelMap18 = (this : Entity)._level.map;
-                    }
+                    levelMap18 = (this : Entity).getLevelMap();
                     var tr2_var44: Bool;
                     if (!(infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) || levelMap18.hasColl(infCx, infCenterCy) && levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr2_rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap19 = null;
-                            } else {
-                                levelMap19 = (this : Entity)._level.map;
-                            }
+                            levelMap19 = (this : Entity).getLevelMap();
                             if (infCx >= 0 && infCx < levelMap19.wid && infCenterCy >= 0 && infCenterCy < levelMap19.hei) {
                                 if (levelMap19.collisions[infCx + infCenterCy * levelMap19.wid] & 8 != 0) {
                                     if (levelMap19.hasColl(infCx, infCenterCy + 1)) {
@@ -1457,11 +1311,7 @@ class AggressiveZombie extends en.Mob {
                     }
                     var tr2_var45: Bool;
                     if (!tr2_var44) {
-                        if ((this : Entity)._level == null) {
-                            levelMap20 = null;
-                        } else {
-                            levelMap20 = (this : Entity)._level.map;
-                        }
+                        levelMap20 = (this : Entity).getLevelMap();
                         var tr2_var324: Int = cast(tr2_rtLimit0, Int);
                         var cellIdx: Int = infCx + infCenterCy * levelMap20.wid;
                         if (cellIdx >= levelMap20.fastSpots.length) {
@@ -1510,19 +1360,11 @@ class AggressiveZombie extends en.Mob {
                     var tr2_var361: Bool = true;
                     if (tr2_var350) {
                         for (i in tr2_var127...(tr2_var30 + 1)) {
-                            if (tr2_rtOwner0._level == null) {
-                                levelMap21 = null;
-                            } else {
-                                levelMap21 = tr2_rtOwner0._level.map;
-                            }
+                            levelMap21 = tr2_rtOwner0.getLevelMap();
                             var tr2_var58: Bool;
                             if (!(tr2_var49 >= 0 && tr2_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr2_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr2_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr2_rtFlag0) {
-                                    if (tr2_rtOwner0._level == null) {
-                                        levelMap22 = null;
-                                    } else {
-                                        levelMap22 = tr2_rtOwner0._level.map;
-                                    }
+                                    levelMap22 = tr2_rtOwner0.getLevelMap();
                                     if (tr2_var49 >= 0 && tr2_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
                                         if (levelMap22.collisions[tr2_var49 + i * levelMap22.wid] & 8 != 0) {
                                             if (levelMap22.hasColl(tr2_var49, i + 1)) {
@@ -1545,11 +1387,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr2_var60: Bool;
                             if (!tr2_var58) {
-                                if (tr2_rtOwner0._level == null) {
-                                    levelMap23 = null;
-                                } else {
-                                    levelMap23 = tr2_rtOwner0._level.map;
-                                }
+                                levelMap23 = tr2_rtOwner0.getLevelMap();
                                 var tr2_var453: Int = cast(tr2_rtLimit0, Int);
                                 var cellIdx: Int = tr2_var49 + i * levelMap23.wid;
                                 if (cellIdx >= levelMap23.fastSpots.length) {
@@ -1575,19 +1413,11 @@ class AggressiveZombie extends en.Mob {
                         }
                     } else {
                         for (i in tr2_var127...(tr2_var30 + 1)) {
-                            if (tr2_rtOwner0._level == null) {
-                                levelMap24 = null;
-                            } else {
-                                levelMap24 = tr2_rtOwner0._level.map;
-                            }
+                            levelMap24 = tr2_rtOwner0.getLevelMap();
                             var tr2_var571: Bool;
                             if (!(i >= 0 && i < levelMap24.wid && tr2_var49 >= 0 && tr2_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr2_var49 >= 0 && tr2_var49 < levelMap24.hei ? levelMap24.collisions[i + tr2_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr2_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr2_rtFlag0) {
-                                    if (tr2_rtOwner0._level == null) {
-                                        levelMap25 = null;
-                                    } else {
-                                        levelMap25 = tr2_rtOwner0._level.map;
-                                    }
+                                    levelMap25 = tr2_rtOwner0.getLevelMap();
                                     if (i >= 0 && i < levelMap25.wid && tr2_var49 >= 0 && tr2_var49 < levelMap25.hei) {
                                         if (levelMap25.collisions[i + tr2_var49 * levelMap25.wid] & 8 != 0) {
                                             if (levelMap25.hasColl(i, tr2_var49 + 1)) {
@@ -1610,11 +1440,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr2_var581: Bool;
                             if (!tr2_var571) {
-                                if (tr2_rtOwner0._level == null) {
-                                    levelMap26 = null;
-                                } else {
-                                    levelMap26 = tr2_rtOwner0._level.map;
-                                }
+                                levelMap26 = tr2_rtOwner0.getLevelMap();
                                 var tr2_var575: Int = cast(tr2_rtLimit0, Int);
                                 var cellIdx: Int = i + tr2_var49 * levelMap26.wid;
                                 if (cellIdx >= levelMap26.fastSpots.length) {
@@ -1720,19 +1546,12 @@ class AggressiveZombie extends en.Mob {
         if (!this.moveBlocked()) {
             this.lookAt(this.aTarget);
         }
-        var loop: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
         atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).stopOnLastFrame();
         atk3.playReleaseSfx(null, null);
         return;
     };
@@ -1887,11 +1706,7 @@ class AggressiveZombie extends en.Mob {
         var tr3_rtOwner0:Entity = this;
         var hasColl: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
             var tr3_eCx: Int = inf.cx;
             var tr3_eCy: Int = inf.cy;
             hasColl = levelMap14.hasColl(tr3_eCx, tr3_eCy);
@@ -1911,19 +1726,11 @@ class AggressiveZombie extends en.Mob {
                 var tr3_var29: Int = centerCy;
                 var tr3_var30: Int = infCx;
                 var tr3_var31: Int = infCenterCy;
-                if ((this : Entity)._level == null) {
-                    levelMap15 = null;
-                } else {
-                    levelMap15 = (this : Entity)._level.map;
-                }
+                levelMap15 = (this : Entity).getLevelMap();
                 var tr3_var37: Bool;
                 if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr3_rtFlag0) {
-                        if ((this : Entity)._level == null) {
-                            levelMap16 = null;
-                        } else {
-                            levelMap16 = (this : Entity)._level.map;
-                        }
+                        levelMap16 = (this : Entity).getLevelMap();
                         if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                             if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                 if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -1946,11 +1753,7 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr3_var40: Bool;
                 if (!tr3_var37) {
-                    if ((this : Entity)._level == null) {
-                        levelMap17 = null;
-                    } else {
-                        levelMap17 = (this : Entity)._level.map;
-                    }
+                    levelMap17 = (this : Entity).getLevelMap();
                     var tr3_var217: Int = cast(tr3_rtLimit0, Int);
                     var cellIdx: Int = cx + centerCy * levelMap17.wid;
                     if (cellIdx >= levelMap17.fastSpots.length) {
@@ -1964,19 +1767,11 @@ class AggressiveZombie extends en.Mob {
                 }
                 var tr3_var341: Bool;
                 if (tr3_var40) {
-                    if ((this : Entity)._level == null) {
-                        levelMap18 = null;
-                    } else {
-                        levelMap18 = (this : Entity)._level.map;
-                    }
+                    levelMap18 = (this : Entity).getLevelMap();
                     var tr3_var44: Bool;
                     if (!(infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) || levelMap18.hasColl(infCx, infCenterCy) && levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr3_rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap19 = null;
-                            } else {
-                                levelMap19 = (this : Entity)._level.map;
-                            }
+                            levelMap19 = (this : Entity).getLevelMap();
                             if (infCx >= 0 && infCx < levelMap19.wid && infCenterCy >= 0 && infCenterCy < levelMap19.hei) {
                                 if (levelMap19.collisions[infCx + infCenterCy * levelMap19.wid] & 8 != 0) {
                                     if (levelMap19.hasColl(infCx, infCenterCy + 1)) {
@@ -1999,11 +1794,7 @@ class AggressiveZombie extends en.Mob {
                     }
                     var tr3_var45: Bool;
                     if (!tr3_var44) {
-                        if ((this : Entity)._level == null) {
-                            levelMap20 = null;
-                        } else {
-                            levelMap20 = (this : Entity)._level.map;
-                        }
+                        levelMap20 = (this : Entity).getLevelMap();
                         var tr3_var324: Int = cast(tr3_rtLimit0, Int);
                         var cellIdx: Int = infCx + infCenterCy * levelMap20.wid;
                         if (cellIdx >= levelMap20.fastSpots.length) {
@@ -2052,19 +1843,11 @@ class AggressiveZombie extends en.Mob {
                     var tr3_var361: Bool = true;
                     if (tr3_var350) {
                         for (i in tr3_var127...(tr3_var30 + 1)) {
-                            if (tr3_rtOwner0._level == null) {
-                                levelMap21 = null;
-                            } else {
-                                levelMap21 = tr3_rtOwner0._level.map;
-                            }
+                            levelMap21 = tr3_rtOwner0.getLevelMap();
                             var tr3_var58: Bool;
                             if (!(tr3_var49 >= 0 && tr3_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr3_var49 >= 0 && tr3_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr3_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr3_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr3_rtFlag0) {
-                                    if (tr3_rtOwner0._level == null) {
-                                        levelMap22 = null;
-                                    } else {
-                                        levelMap22 = tr3_rtOwner0._level.map;
-                                    }
+                                    levelMap22 = tr3_rtOwner0.getLevelMap();
                                     if (tr3_var49 >= 0 && tr3_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
                                         if (levelMap22.collisions[tr3_var49 + i * levelMap22.wid] & 8 != 0) {
                                             if (levelMap22.hasColl(tr3_var49, i + 1)) {
@@ -2087,11 +1870,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr3_var60: Bool;
                             if (!tr3_var58) {
-                                if (tr3_rtOwner0._level == null) {
-                                    levelMap23 = null;
-                                } else {
-                                    levelMap23 = tr3_rtOwner0._level.map;
-                                }
+                                levelMap23 = tr3_rtOwner0.getLevelMap();
                                 var tr3_var453: Int = cast(tr3_rtLimit0, Int);
                                 var cellIdx: Int = tr3_var49 + i * levelMap23.wid;
                                 if (cellIdx >= levelMap23.fastSpots.length) {
@@ -2117,19 +1896,11 @@ class AggressiveZombie extends en.Mob {
                         }
                     } else {
                         for (i in tr3_var127...(tr3_var30 + 1)) {
-                            if (tr3_rtOwner0._level == null) {
-                                levelMap24 = null;
-                            } else {
-                                levelMap24 = tr3_rtOwner0._level.map;
-                            }
+                            levelMap24 = tr3_rtOwner0.getLevelMap();
                             var tr3_var571: Bool;
                             if (!(i >= 0 && i < levelMap24.wid && tr3_var49 >= 0 && tr3_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr3_var49 >= 0 && tr3_var49 < levelMap24.hei ? levelMap24.collisions[i + tr3_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr3_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr3_rtFlag0) {
-                                    if (tr3_rtOwner0._level == null) {
-                                        levelMap25 = null;
-                                    } else {
-                                        levelMap25 = tr3_rtOwner0._level.map;
-                                    }
+                                    levelMap25 = tr3_rtOwner0.getLevelMap();
                                     if (i >= 0 && i < levelMap25.wid && tr3_var49 >= 0 && tr3_var49 < levelMap25.hei) {
                                         if (levelMap25.collisions[i + tr3_var49 * levelMap25.wid] & 8 != 0) {
                                             if (levelMap25.hasColl(i, tr3_var49 + 1)) {
@@ -2152,11 +1923,7 @@ class AggressiveZombie extends en.Mob {
                             }
                             var tr3_var581: Bool;
                             if (!tr3_var571) {
-                                if (tr3_rtOwner0._level == null) {
-                                    levelMap26 = null;
-                                } else {
-                                    levelMap26 = tr3_rtOwner0._level.map;
-                                }
+                                levelMap26 = tr3_rtOwner0.getLevelMap();
                                 var tr3_var575: Int = cast(tr3_rtLimit0, Int);
                                 var cellIdx: Int = i + tr3_var49 * levelMap26.wid;
                                 if (cellIdx >= levelMap26.fastSpots.length) {
@@ -2261,10 +2028,7 @@ class AggressiveZombie extends en.Mob {
         atk4.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
         atk4.dynOnExecute = (inf) -> {
         this.resetQueuedOldSkill();
-        var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
         this._level.fx.jumpFrom((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 16711680);
         var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 0.5, cast 1, false);
         fx.a = 0.4;
@@ -2282,10 +2046,7 @@ class AggressiveZombie extends en.Mob {
     };
         atk4.dynOnChargeStart = () -> {
         atk4.playChargeSfx(null, null);
-        var loop: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null).setSpeed(cast(inf4.chargeAnimSpd, Float));
         return;
     };
         this.jumpHit = new tool.Area(38.400000000000006, cast 72);
@@ -2304,11 +2065,7 @@ class AggressiveZombie extends en.Mob {
             this.disableRepellingForS(cast(inf5.props.duration, Float), true);
             this.setAffectS(5, cast(inf5.props.duration, Float));
             var aTarget: Entity = this.aTarget;
-            var dir: Int = (-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = -(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
             this.cd.setF("swapping", cast(inf5.props.duration, Float) * this.cd.baseFps, false);
             this.aTarget.cd.setF("suspendAutoAim", 1.5 * this.aTarget.cd.baseFps, false);
             atk5.playReleaseSfx(null, null);
@@ -2379,19 +2136,14 @@ class AggressiveZombie extends en.Mob {
             var hero2: en.Hero = pr.Game.ME.hero;
             var flag3: Bool;
             if (hero2._level != null) {
-                var levelMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                var levelMap: LevelMap = hero2.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                    var levelMap2: LevelMap = hero2.getLevelMap();
                     var belowHeroCy: Int = hero2.cy + 1;
-                    if (levelMap2.hasColl(hero2.cx, belowHeroCy) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                    if (levelMap2.hasColl(hero2.cx, belowHeroCy) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                         flag3 = true;
                     } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        var levelMap3: LevelMap;
-                        if (hero2._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = hero2._level.map;
-                        }
+                        var levelMap3: LevelMap = hero2.getLevelMap();
                         flag3 = hero2.cx >= 0 && hero2.cx < levelMap3.wid && hero2.cy >= 0 && hero2.cy < levelMap3.hei && levelMap3.collisions[hero2.cx + hero2.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag3 = false;
@@ -2496,7 +2248,7 @@ class AggressiveZombie extends en.Mob {
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         if (super.distToGroundCase() <= 1.5) {
             super.getOldSkill("jump").playHitSfx(null, null);
-            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, ((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24, null, null);
+            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.getLevelMap().getGroundY(this.cx, this.cy) + 1) * 24, null, null);
         }
     }
 
@@ -2510,7 +2262,7 @@ class AggressiveZombie extends en.Mob {
         if (this.cd.has("jumping")) {
             var lastStablePt: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
             lastStablePt.cx = cx2;
             lastStablePt.cy = groundY;
@@ -2757,7 +2509,7 @@ class AggressiveZombie extends en.Mob {
                 }
             }
         }
-        var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag3: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         var aTargetAlive: Bool;
         if (flag3 && !super.isUnconscious() && this.affects[23].length <= 0 && this.aTarget != null) {
                 var aTarget2: Entity = this.aTarget;

@@ -95,11 +95,7 @@ class ShopReroll extends en.Interactive {
             var rtOwner:Entity = by;
             var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                if (by._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = by._level.map;
-                }
+                levelMap = by.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -118,19 +114,11 @@ class ShopReroll extends en.Interactive {
                     var n17: Int = byCenterCy;
                     var n18: Int = cx;
                     var n19: Int = centerCy;
-                    if (by._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = by._level.map;
-                    }
+                    levelMap2 = by.getLevelMap();
                     var flag2: Bool;
                     if (!(byCx >= 0 && byCx < levelMap2.wid && byCenterCy >= 0 && byCenterCy < levelMap2.hei) || levelMap2.hasColl(byCx, byCenterCy) && levelMap2.collisions[byCx + byCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if (by._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = by._level.map;
-                            }
+                            levelMap3 = by.getLevelMap();
                             if (byCx >= 0 && byCx < levelMap3.wid && byCenterCy >= 0 && byCenterCy < levelMap3.hei) {
                                 if (levelMap3.collisions[byCx + byCenterCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(byCx, byCenterCy + 1)) {
@@ -153,11 +141,7 @@ class ShopReroll extends en.Interactive {
                     }
                     var flag4: Bool;
                     if (!flag2) {
-                        if (by._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = by._level.map;
-                        }
+                        levelMap4 = by.getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -171,19 +155,11 @@ class ShopReroll extends en.Interactive {
                     }
                     var flag8: Bool;
                     if (flag4) {
-                        if (by._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = by._level.map;
-                        }
+                        levelMap5 = by.getLevelMap();
                         var flag9: Bool;
                         if (!(cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei) || levelMap5.hasColl(cx, centerCy) && levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if (by._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = by._level.map;
-                                }
+                                levelMap6 = by.getLevelMap();
                                 if (cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) {
                                     if (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(cx, centerCy + 1)) {
@@ -206,11 +182,7 @@ class ShopReroll extends en.Interactive {
                         }
                         var flag10: Bool;
                         if (!flag9) {
-                            if (by._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = by._level.map;
-                            }
+                            levelMap7 = by.getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = cx + centerCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -259,19 +231,11 @@ class ShopReroll extends en.Interactive {
                         var flag12: Bool = true;
                         if (flag11) {
                             for (i in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag6: Bool;
                                 if (!(n7 >= 0 && n7 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n7 >= 0 && n7 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n7 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n7 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n7 >= 0 && n7 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n7 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n7, i + 1)) {
@@ -294,11 +258,7 @@ class ShopReroll extends en.Interactive {
                                 }
                                 var flag7: Bool;
                                 if (!flag6) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n7 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -324,19 +284,11 @@ class ShopReroll extends en.Interactive {
                             }
                         } else {
                             for (i2 in n16...(n18 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n7 >= 0 && n7 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n7 >= 0 && n7 < levelMap11.hei ? levelMap11.collisions[i2 + n7 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n7 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n7 >= 0 && n7 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n7 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n7 + 1)) {
@@ -359,11 +311,7 @@ class ShopReroll extends en.Interactive {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n7 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -533,7 +481,7 @@ class ShopReroll extends en.Interactive {
             if (e._level == null) {
                 n3 = -1;
             } else {
-                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap: LevelMap = e.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
@@ -543,7 +491,7 @@ class ShopReroll extends en.Interactive {
             if (this._level == null) {
                 n4 = -1;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
@@ -563,7 +511,7 @@ class ShopReroll extends en.Interactive {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 roomAt = levelMap3.getRoomAt(this.cx, this.cy);
             }
             if (i >= roomAt.merchant.items.length) {
@@ -573,7 +521,7 @@ class ShopReroll extends en.Interactive {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap4.getRoomAt(this.cx, this.cy);
             }
             mi = roomAt2.merchant.items[i];
@@ -607,7 +555,7 @@ class ShopReroll extends en.Interactive {
                 if (this._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap5: LevelMap = this.getLevelMap();
                     roomAt3 = levelMap5.getRoomAt(this.cx, this.cy);
                 }
                 roomAt3.merchant.items.splice(i, 1);
@@ -621,7 +569,7 @@ class ShopReroll extends en.Interactive {
         if (this._level == null) {
             roomAt4 = null;
         } else {
-            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap6: LevelMap = this.getLevelMap();
             roomAt4 = levelMap6.getRoomAt(this.cx, this.cy);
         }
         for (mi in roomAt4.merchant.items) {

@@ -58,17 +58,10 @@ class Mushroom extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         cd3.setF("noCollide", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
         this.spr.get_anim().play("appear", null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = this.coll.currentSpeed;
-        }
+        this.spr.get_anim().setSpeed(this.coll.currentSpeed);
         this.updateColorTeam();
         if (this.sideOfTheRoom != 0) {
-            var dir: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = this.sideOfTheRoom;
             var spr: HSprite = this.spr;
             spr.scaleX = this.sideOfTheRoom;
         }
@@ -221,7 +214,7 @@ class Mushroom extends en.Interactive {
         } else {
             this.killCounter = 99999;
             this.unKillable = true;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             this.cy = levelMap.getGroundY(this.cx, this.cy);
         }
         this._teamMush = "mob";
@@ -230,7 +223,7 @@ class Mushroom extends en.Interactive {
         super.set_targetable(true);
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
-        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap2: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         this.inWall = levelMap2.hasColl(cx2, cy2);
@@ -262,7 +255,7 @@ class Mushroom extends en.Interactive {
         super.setGlowColor(6692408, 6692408, null, null);
         super.set_easeSpritePos(true);
         if (this.coll == null) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             this.cy = levelMap.getGroundY(this.cx, this.cy);
             this.yr = 0.5;
         }
@@ -276,11 +269,7 @@ class Mushroom extends en.Interactive {
                     this.xr = 0.25;
                 }
             }
-            var dir: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = this.sideOfTheRoom;
             var spr: HSprite = this.spr;
             spr.scaleX = this.sideOfTheRoom;
             this.sprScaleX = this.sideOfTheRoom;
@@ -585,14 +574,10 @@ class Mushroom extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var dir: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.sideOfTheRoom;
         var flag: Bool;
         if (this.inWall) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             flag = !(levelMap.hasColl(cx2, cy2));
@@ -607,23 +592,19 @@ class Mushroom extends en.Interactive {
             var gameHero: en.Hero = this._level.game.hero;
             var flag2: Bool;
             if (gameHero._level != null) {
-                var levelMap2: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                var levelMap2: LevelMap = gameHero.getLevelMap();
                 if (levelMap2 != null) {
-                    var levelMap3: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                    var levelMap3: LevelMap = gameHero.getLevelMap();
                     var cx3: Int = gameHero.cx;
                     var belowGameHeroCy: Int = gameHero.cy + 1;
                     var levelMap4: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap3.hasColl(cx3, belowGameHeroCy)) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
+                    if ((levelMap3.hasColl(cx3, belowGameHeroCy)) && gameHero.yr >= gameHero.getLevelMap().getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
-                            if (gameHero._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = gameHero._level.map;
-                            }
+                            levelMap4 = gameHero.getLevelMap();
                             cx = gameHero.cx;
                             cy = gameHero.cy;
                             flag2 = cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0;
@@ -770,30 +751,15 @@ class Mushroom extends en.Interactive {
         @:bypassAccessor spr4.scaleY = this.sprScaleY;
         var flag: Bool;
         if (this._level != null) {
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             if (levelMap != null) {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var levelMap3: LevelMap;
-                    if (this._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = this._level.map;
-                    }
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx: Int;
                     cx = this.cx;
                     var cy: Int;

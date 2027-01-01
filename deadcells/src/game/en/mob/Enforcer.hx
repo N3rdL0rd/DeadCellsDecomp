@@ -55,7 +55,7 @@ class Enforcer extends en.Mob {
         var levelMap3: LevelMap;
         var n: Int;
         var n2: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             return this.shielded;
         }
@@ -72,7 +72,7 @@ class Enforcer extends en.Mob {
         var levelMap3: LevelMap;
         var n: Int;
         var n2: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag && this.cd.has("land")) {
             return this.shielded;
         }
@@ -97,7 +97,7 @@ class Enforcer extends en.Mob {
         var levelMap3: LevelMap;
         var n: Int;
         var n2: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
@@ -114,7 +114,7 @@ class Enforcer extends en.Mob {
         var levelMap3: LevelMap;
         var n: Int;
         var n2: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
             return this.cd.has("land");
         }
@@ -165,24 +165,14 @@ class Enforcer extends en.Mob {
                 var rpPosX = (this.cx + this.xr) * 24.0;
                 group = ((aTarget.cx + aTarget.xr) * 24.0 < rpPosX ? -1 : 1);
             }
-            var dir: Int = (group >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = group;
         }
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
         };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         this._level.fx.landDirt((this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0, (this.cy + this.yr) * 24.0);
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
@@ -210,12 +200,7 @@ class Enforcer extends en.Mob {
             var tr0_rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(skillName, en.inter.Door) || Std.is(skillName, en.active.EtheralDoorSocle)) {
-                var levelMap: level.LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: level.LevelMap = this.getLevelMap();
                 var tr0_eCx: Int = skillName.cx;
                 var tr0_eCy: Int = skillName.cy;
                 hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -235,21 +220,11 @@ class Enforcer extends en.Mob {
                     var tr0_var29: Int = centerCy;
                     var tr0_var30: Int = skillNameCx;
                     var tr0_var31: Int = skillNameCenterCy;
-                    var levelMap: level.LevelMap;
-                    if (tr0_rtOwner0._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = tr0_rtOwner0._level.map;
-                    }
+                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                     var tr0_var37: Bool;
                     if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
-                            var levelMap: level.LevelMap;
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tr0_rtOwner0._level.map;
-                            }
+                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                             if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                 if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                     if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -272,12 +247,7 @@ class Enforcer extends en.Mob {
                     }
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
-                        var levelMap: level.LevelMap;
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = tr0_rtOwner0._level.map;
-                        }
+                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap.wid;
                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -292,21 +262,11 @@ class Enforcer extends en.Mob {
                     }
                     var tr0_var341: Bool;
                     if (tr0_var40) {
-                        var levelMap: level.LevelMap;
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = tr0_rtOwner0._level.map;
-                        }
+                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                         var tr0_var44: Bool;
                         if (!(skillNameCx >= 0 && skillNameCx < levelMap.wid && skillNameCenterCy >= 0 && skillNameCenterCy < levelMap.hei) || levelMap.hasColl(skillNameCx, skillNameCenterCy) && levelMap.collisions[skillNameCx + skillNameCenterCy * levelMap.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 if (skillNameCx >= 0 && skillNameCx < levelMap.wid && skillNameCenterCy >= 0 && skillNameCenterCy < levelMap.hei) {
                                     if (levelMap.collisions[skillNameCx + skillNameCenterCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(skillNameCx, skillNameCenterCy + 1)) {
@@ -329,12 +289,7 @@ class Enforcer extends en.Mob {
                         }
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
-                            var levelMap: level.LevelMap;
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tr0_rtOwner0._level.map;
-                            }
+                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = skillNameCx + skillNameCenterCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -384,21 +339,11 @@ class Enforcer extends en.Mob {
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 var tr0_var58: Bool;
                                 if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                             if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -421,12 +366,7 @@ class Enforcer extends en.Mob {
                                 }
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -452,21 +392,11 @@ class Enforcer extends en.Mob {
                             }
                         } else {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                var levelMap: level.LevelMap;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr0_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                 var tr0_var571: Bool;
                                 if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr0_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                         if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                             if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                 if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -489,12 +419,7 @@ class Enforcer extends en.Mob {
                                 }
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr0_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -605,18 +530,12 @@ class Enforcer extends en.Mob {
         atk.addFrontRect(inf.radius, this.hei / 24.0 * 1.5, null, null, null);
         atk.canUse = () -> this.shielded;
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-                var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-                }
+                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
                 atk.playReleaseSfx(null, null);
                 this.delayer.addS(null, function() {
                 var anim: AnimManager = this.spr.get_anim();
@@ -787,12 +706,7 @@ class Enforcer extends en.Mob {
                 var tr1_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: level.LevelMap;
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    var levelMap: level.LevelMap = this.getLevelMap();
                     var tr1_eCx: Int = e.cx;
                     var tr1_eCy: Int = e.cy;
                     hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -811,21 +725,11 @@ class Enforcer extends en.Mob {
                         var tr1_var29: Int = centerCy;
                         var tr1_var30: Int = eCx;
                         var tr1_var31: Int = eCenterCy;
-                        var levelMap: level.LevelMap;
-                        if (tr1_rtOwner0._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = tr1_rtOwner0._level.map;
-                        }
+                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                         var tr1_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                var levelMap: level.LevelMap;
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr1_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -848,12 +752,7 @@ class Enforcer extends en.Mob {
                         }
                         var tr1_var40: Bool;
                         if (!tr1_var37) {
-                            var levelMap: level.LevelMap;
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tr1_rtOwner0._level.map;
-                            }
+                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                             var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -868,21 +767,11 @@ class Enforcer extends en.Mob {
                         }
                         var tr1_var341: Bool;
                         if (tr1_var40) {
-                            var levelMap: level.LevelMap;
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = tr1_rtOwner0._level.map;
-                            }
+                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                             var tr1_var44: Bool;
                             if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
                                         if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
                                             if (levelMap.hasColl(eCx, eCenterCy + 1)) {
@@ -905,12 +794,7 @@ class Enforcer extends en.Mob {
                             }
                             var tr1_var45: Bool;
                             if (!tr1_var44) {
-                                var levelMap: level.LevelMap;
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap = null;
-                                } else {
-                                    levelMap = tr1_rtOwner0._level.map;
-                                }
+                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                 var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                 var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -960,21 +844,11 @@ class Enforcer extends en.Mob {
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var58: Bool;
                                     if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                 if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -997,12 +871,7 @@ class Enforcer extends en.Mob {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -1028,21 +897,11 @@ class Enforcer extends en.Mob {
                                 }
                             } else {
                                 for (i in tr1_var127...(tr1_var30 + 1)) {
-                                    var levelMap: level.LevelMap;
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = tr1_rtOwner0._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                     var tr1_var571: Bool;
                                     if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var levelMap: level.LevelMap;
-                                            if (tr1_rtOwner0._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = tr1_rtOwner0._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                 if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                     if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -1065,12 +924,7 @@ class Enforcer extends en.Mob {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        var levelMap: level.LevelMap;
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = tr1_rtOwner0._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                         var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -1322,33 +1176,19 @@ class Enforcer extends en.Mob {
         var flag: Bool;
         if (this.shielded) {
             if (this._level != null) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -1383,10 +1223,7 @@ class Enforcer extends en.Mob {
         if (flag2) {
             this.stopEverything();
             super.lockAiS(1.0);
-            var play: AnimManager = this.spr.get_anim().play("hitSHIELD", null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = 0.0;
-            }
+            this.spr.get_anim().play("hitSHIELD", null, null).setSpeed(0.0);
             this.spr.setFrame(3);
         }
     }

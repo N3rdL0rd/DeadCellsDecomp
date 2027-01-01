@@ -93,7 +93,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         this.battleZone = roomAt.getMarker("CustomSpot", "battleZone1");
@@ -131,11 +131,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             roomAt = null;
         } else {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         this.battleZone = roomAt.getMarker("CustomSpot", "battleZone" + this.phase);
@@ -217,28 +213,16 @@ class Collector extends en.mob.Boss {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            cx = null;
-                        } else {
-                            cx = this._level.map;
-                        }
+                        cx = this.getLevelMap();
                         cx2 = this.cx;
                         cy = this.cy;
                         flag = cx2 >= 0 && cx2 < cx.wid && cy >= 0 && cy < cx.hei && cx.collisions[cx2 + cy * cx.wid] & 512 != 0;
@@ -274,28 +258,16 @@ class Collector extends en.mob.Boss {
         var cy2: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 arg0Cx = this.cx;
                 levelMap2 = this.cy + 1;
-                if ((levelMap3.hasColl(arg0Cx, levelMap2)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap3.hasColl(arg0Cx, levelMap2)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         cx = this.cx;
                         cy2 = this.cy;
                         flag = cx >= 0 && cx < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei && levelMap4.collisions[cx + cy2 * levelMap4.wid] & 512 != 0;
@@ -327,28 +299,16 @@ class Collector extends en.mob.Boss {
         var cy2: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 arg0Cx = this.cx;
                 levelMap2 = this.cy + 1;
-                if ((levelMap3.hasColl(arg0Cx, levelMap2)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap3.hasColl(arg0Cx, levelMap2)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         cx = this.cx;
                         cy2 = this.cy;
                         flag = cx >= 0 && cx < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei && levelMap4.collisions[cx + cy2 * levelMap4.wid] & 512 != 0;
@@ -380,28 +340,16 @@ class Collector extends en.mob.Boss {
         var cx: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = this._level.map;
-                }
+                levelMap5 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap5.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap5.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = this._level.map;
-                        }
+                        levelMap6 = this.getLevelMap();
                         cx3 = this.cx;
                         cx = this.cy;
                         flag = cx3 >= 0 && cx3 < levelMap6.wid && cx >= 0 && cx < levelMap6.hei && levelMap6.collisions[cx3 + cx * levelMap6.wid] & 512 != 0;
@@ -466,21 +414,21 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             roomAt = null;
         } else {
-            roomAt = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
+            roomAt = (this.getLevelMap()).getRoomAt(this.cx, this.cy);
         }
         var zone1: Marker = roomAt.getMarker("CustomSpot", "fioleBombSpawn1");
         var roomAt2: Room;
         if (this._level == null) {
             roomAt2 = null;
         } else {
-            roomAt2 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
+            roomAt2 = (this.getLevelMap()).getRoomAt(this.cx, this.cy);
         }
         var zone2: Marker = roomAt2.getMarker("CustomSpot", "fioleBombSpawn2");
         var roomAt3: Room;
         if (this._level == null) {
             roomAt3 = null;
         } else {
-            roomAt3 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
+            roomAt3 = (this.getLevelMap()).getRoomAt(this.cx, this.cy);
         }
         this.cyBomb = roomAt3.y + zone1.cy;
         this.cxsBomb = [];
@@ -535,7 +483,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             roomAt4 = null;
         } else {
-            roomAt4 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
+            roomAt4 = (this.getLevelMap()).getRoomAt(this.cx, this.cy);
         }
         this.battleZone = roomAt4.getMarker("CustomSpot", "battleZone" + this.phase);
         this._level.getEntities(en.FocusEntity)[0].isActive = false;
@@ -563,28 +511,28 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         roomAt5 = null;
                     } else {
-                        roomAt5 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
+                        roomAt5 = (this.getLevelMap()).getRoomAt(this.cx, this.cy);
                     }
                     var cy: Int;
                     cy = roomAt5.y + this.battleZone.cy + this.battleZone.height - 1;
                     super.getOldSkillInfos("fireWalls");
                     if (this.stepPhase3 == 2) {
-                        var fireWall: en.FireWall = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx, cy, this.battleZone.height, 0.5, cast 0);
+                        var fireWall: en.FireWall = new en.FireWall(this, "fireWalls", this.getRoom().x + this.battleZone.cx, cy, this.battleZone.height, 0.5, cast 0);
                         fireWall.init();
                         fireWall.xr = 0.5;
-                        var fireWall2: en.FireWall = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 0.5, cast 0);
+                        var fireWall2: en.FireWall = new en.FireWall(this, "fireWalls", this.getRoom().x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 0.5, cast 0);
                         fireWall2.init();
                         fireWall2.xr = 0.5;
                     } else {
                         if (this.stepPhase3 == 3) {
-                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.0, cast 0)).init();
-                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", this.getRoom().x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", this.getRoom().x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 1.0, cast 0)).init();
                         } else {
                             if (this.stepPhase3 >= 4) {
-                                var fireWall3: en.FireWall = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.5, cast 0);
+                                var fireWall3: en.FireWall = new en.FireWall(this, "fireWalls", this.getRoom().x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.5, cast 0);
                                 fireWall3.init();
                                 fireWall3.xr = 0.5;
-                                var fireWall4: en.FireWall = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 2, cy, this.battleZone.height, 1.5, cast 0);
+                                var fireWall4: en.FireWall = new en.FireWall(this, "fireWalls", this.getRoom().x + this.battleZone.cx + this.battleZone.width - 2, cy, this.battleZone.height, 1.5, cast 0);
                                 fireWall4.init();
                                 fireWall4.xr = 0.5;
                             }
@@ -704,11 +652,7 @@ class Collector extends en.mob.Boss {
             var pf: Platform = this.get_pf();
             var n: Int = pf.left + pf.wid - 1 + 1;
             for (tcx in rtLeft...n) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 collY2 = this.get_pf().collY;
                 if (levelMap.hasColl(tcx, collY2)) {
                     this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, this.get_pf().collY * 24, r * 1.5);
@@ -753,22 +697,14 @@ class Collector extends en.mob.Boss {
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_stomp_release, null, null, null);
         this._level.viewport.shakeS(0.0, 1.0, 1.0);
         for (i in 1...999) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             this2 = this;
             var cx: Int = this2.cx + i;
             this3 = this;
             var belowOtherCy: Int = this3.cy + 1;
             var flag2: Bool;
             if (levelMap.hasColl(cx, belowOtherCy)) {
-                if (this._level == null) {
-                    levelMap8 = null;
-                } else {
-                    levelMap8 = this._level.map;
-                }
+                levelMap8 = this.getLevelMap();
                 var cx: Int = this.cx + i;
                 var cy3: Int = this.cy;
                 flag2 = !(levelMap8.hasColl(cx, cy3));
@@ -782,22 +718,14 @@ class Collector extends en.mob.Boss {
             }
         }
         for (i in 0...999) {
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             this4 = this;
             var diff: Int = this4.cx - i;
             this5 = this;
             var belowOtherCy: Int = this5.cy + 1;
             var flag3: Bool;
             if (levelMap2.hasColl(diff, belowOtherCy)) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 var diff: Int = this.cx - i;
                 var cy5: Int = this.cy;
                 flag3 = !(levelMap3.hasColl(diff, cy5));
@@ -820,21 +748,13 @@ class Collector extends en.mob.Boss {
             o2 = o.next();
             var flag4: Bool;
             if (o2.get_pf() == this.get_pf()) {
-                if (o2._level != null && (o2._level == null ? null : o2._level.map) != null) {
-                        if (o2._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = o2._level.map;
-                        }
+                if (o2._level != null && o2.getLevelMap() != null) {
+                        levelMap5 = o2.getLevelMap();
                         var o1Cx: Int = o2.cx;
                         var belowOCy: Int = o2.cy + 1;
-                        if (!((levelMap5.hasColl(o1Cx, belowOCy)) && o2.yr >= (o2._level == null ? null : o2._level.map).getGroundYr(o2.cx, o2.cy, o2.xr, o2.yr) && o2.dy == 0.0)) {
+                        if (!((levelMap5.hasColl(o1Cx, belowOCy)) && o2.yr >= o2.getLevelMap().getGroundYr(o2.cx, o2.cy, o2.xr, o2.yr) && o2.dy == 0.0)) {
                             if (!o2.ignoreSlopes && Math.abs(o2.dy) < 0.1) {
-                                if (o2._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = o2._level.map;
-                                }
+                                levelMap7 = o2.getLevelMap();
                                 var cx: Int = o2.cx;
                                 var cy: Int = o2.cy;
                                 flag4 = cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei && levelMap7.collisions[cx + cy * levelMap7.wid] & 512 != 0;
@@ -872,20 +792,12 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             roomAt = null;
         } else {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var dir3: Float = this.battleZone.width / (cast(inf.props.count, Int) + 1);
         var x: Int = roomAt.x + this.battleZone.cx + Std.int(dir3) * i + Std.random(3) * (Std.random(2) * 2 - 1);
-        if (this._level == null) {
-            levelMap2 = null;
-        } else {
-            levelMap2 = this._level.map;
-        }
+        levelMap2 = this.getLevelMap();
         var ceilY: Int = levelMap2.getCeilY(this.cx, this.cy, null, null);
         var collectorBomb: en.mob.boss.collector.CollectorBomb = new en.mob.boss.collector.CollectorBomb(this, x, ceilY);
         collectorBomb.init();
@@ -1026,11 +938,7 @@ class Collector extends en.mob.Boss {
             framesToSec = (diff < 0.0 ? -diff : diff);
         }
         if (cast(inf1.props.distance, Float) * 0.5 >= framesToSec) {
-            var dir4: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir4) {
-                this.onDirChange(dir4);
-            }
-            @:bypassAccessor this.dir = dir4;
+            this.dir = -this.dir;
         }
         this.get_mvWalk().cancelJump();
         this.cancelVelocities();
@@ -1231,11 +1139,7 @@ class Collector extends en.mob.Boss {
             }
             var fy: Float = value13 - laserBeamArea3.heiPx * 0.5;
             var cellX: Float = this.cx + this.xr;
-            if (this._level == null) {
-                dir3 = null;
-            } else {
-                dir3 = this._level.map;
-            }
+            dir3 = this.getLevelMap();
             var groundY: Int = dir3.getGroundY(this.cx, this.cy);
             fx2.collectorChargeLaserBeam(this, n3, fy, cellX * 24.0, (groundY + 1) * 24, 14477078, 16733440);
         }
@@ -1574,7 +1478,7 @@ class Collector extends en.mob.Boss {
         var tPoint_cy = tPoint_cy2;
         this.throwBombSkill.dynOnChargeStart = () -> {
         var aTargetCx: Int = this.aTarget.cx;
-        var announced7: LevelMap = (this._level == null ? null : this._level.map);
+        var announced7: LevelMap = this.getLevelMap();
         var groundY: Int = announced7.getGroundY(this.aTarget.cx, this.aTarget.cy);
         var rtCellX2: Array<Int> = tPoint_cx2;
         rtCellX2[0] = aTargetCx;
@@ -1607,11 +1511,7 @@ class Collector extends en.mob.Boss {
         var announced6: Bool = announced4;
         if (!announced6) {
             var aTargetCx: Int = this.aTarget.cx;
-            if (this._level == null) {
-                framesToSec2 = null;
-            } else {
-                framesToSec2 = this._level.map;
-            }
+            framesToSec2 = this.getLevelMap();
             var groundY: Int = framesToSec2.getGroundY(this.aTarget.cx, this.aTarget.cy);
             var speed: Array<Int> = tPoint_cx2;
             speed[0] = aTargetCx;
@@ -1747,11 +1647,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             speed = null;
         } else {
-            if (this._level == null) {
-                levelMap8 = null;
-            } else {
-                levelMap8 = this._level.map;
-            }
+            levelMap8 = this.getLevelMap();
             speed = levelMap8.getRoomAt(this.cx, this.cy);
         }
         this.battleZone = speed.getMarker("CustomSpot", "battleZone" + this.phase);
@@ -1761,53 +1657,37 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 this10 = null;
             } else {
-                if (this._level == null) {
-                    levelMap9 = null;
-                } else {
-                    levelMap9 = this._level.map;
-                }
+                levelMap9 = this.getLevelMap();
                 this10 = levelMap9.getRoomAt(this.cx, this.cy);
             }
             var marker2: Marker = this10.getMarker("CustomSpot", "spawnBoss" + this.phase);
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                if (this._level == null) {
-                    levelMap10 = null;
-                } else {
-                    levelMap10 = this._level.map;
-                }
+                levelMap10 = this.getLevelMap();
                 roomAt2 = levelMap10.getRoomAt(this.cx, this.cy);
             }
             var marker: Marker = roomAt2.getMarker("CustomSpot", "spawnHero" + this.phase);
             this._level.viewport.stopTracking();
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
             var gameHero: en.Hero = this._level.game.hero;
-            gameHero.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + marker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + marker.cy, null, null);
+            gameHero.setPosCase(this.getRoom().x + marker.cx, this.getRoom().y + marker.cy, null, null);
             if (this._level == null) {
                 roomAt3 = null;
             } else {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 roomAt3 = levelMap.getRoomAt(this.cx, this.cy);
             }
             var x: Int = roomAt3.x + marker2.cx;
             if (this._level == null) {
                 roomAt4 = null;
             } else {
-                if (this._level == null) {
-                    levelMap13 = null;
-                } else {
-                    levelMap13 = this._level.map;
-                }
+                levelMap13 = this.getLevelMap();
                 roomAt4 = levelMap13.getRoomAt(this.cx, this.cy);
             }
             this.setPosCase(x, roomAt4.y + marker2.cy, null, null);
             for (flag7 in this._level.getEntities(en.inter.ItemDrop)) {
-                flag7.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + marker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + marker.cy, null, null);
+                flag7.setPosCase(this.getRoom().x + marker.cx, this.getRoom().y + marker.cy, null, null);
             }
             this._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
             this._level.delayer.addS(null, function() {
@@ -1859,11 +1739,7 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         roomAt5 = null;
                     } else {
-                        if (this._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = this._level.map;
-                        }
+                        levelMap2 = this.getLevelMap();
                         roomAt5 = levelMap2.getRoomAt(this.cx, this.cy);
                     }
                     var cy: Int = roomAt5.y + this.battleZone.cy + this.battleZone.height - 1;
@@ -1872,11 +1748,7 @@ class Collector extends en.mob.Boss {
                         if (this._level == null) {
                             roomAt6 = null;
                         } else {
-                            if (this._level == null) {
-                                levelMap16 = null;
-                            } else {
-                                levelMap16 = this._level.map;
-                            }
+                            levelMap16 = this.getLevelMap();
                             roomAt6 = levelMap16.getRoomAt(this.cx, this.cy);
                         }
                         fireWall2 = new en.FireWall(this, "fireWalls", roomAt6.x + this.battleZone.cx, cy, this.battleZone.height, 0.5, cast 0);
@@ -1885,11 +1757,7 @@ class Collector extends en.mob.Boss {
                         if (this._level == null) {
                             roomAt7 = null;
                         } else {
-                            if (this._level == null) {
-                                levelMap17 = null;
-                            } else {
-                                levelMap17 = this._level.map;
-                            }
+                            levelMap17 = this.getLevelMap();
                             roomAt7 = levelMap17.getRoomAt(this.cx, this.cy);
                         }
                         fireWall = new en.FireWall(this, "fireWalls", roomAt7.x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 0.5, cast 0);
@@ -1900,22 +1768,14 @@ class Collector extends en.mob.Boss {
                             if (this._level == null) {
                                 roomAt8 = null;
                             } else {
-                                if (this._level == null) {
-                                    levelMap18 = null;
-                                } else {
-                                    levelMap18 = this._level.map;
-                                }
+                                levelMap18 = this.getLevelMap();
                                 roomAt8 = levelMap18.getRoomAt(this.cx, this.cy);
                             }
                             (new en.FireWall(this, "fireWalls", roomAt8.x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.0, cast 0)).init();
                             if (this._level == null) {
                                 roomAt9 = null;
                             } else {
-                                if (this._level == null) {
-                                    levelMap19 = null;
-                                } else {
-                                    levelMap19 = this._level.map;
-                                }
+                                levelMap19 = this.getLevelMap();
                                 roomAt9 = levelMap19.getRoomAt(this.cx, this.cy);
                             }
                             (new en.FireWall(this, "fireWalls", roomAt9.x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 1.0, cast 0)).init();
@@ -1924,11 +1784,7 @@ class Collector extends en.mob.Boss {
                                 if (this._level == null) {
                                     roomAt10 = null;
                                 } else {
-                                    if (this._level == null) {
-                                        levelMap20 = null;
-                                    } else {
-                                        levelMap20 = this._level.map;
-                                    }
+                                    levelMap20 = this.getLevelMap();
                                     roomAt10 = levelMap20.getRoomAt(this.cx, this.cy);
                                 }
                                 fireWall3 = new en.FireWall(this, "fireWalls", roomAt10.x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.5, cast 0);
@@ -1937,11 +1793,7 @@ class Collector extends en.mob.Boss {
                                 if (this._level == null) {
                                     roomAt11 = null;
                                 } else {
-                                    if (this._level == null) {
-                                        levelMap21 = null;
-                                    } else {
-                                        levelMap21 = this._level.map;
-                                    }
+                                    levelMap21 = this.getLevelMap();
                                     roomAt11 = levelMap21.getRoomAt(this.cx, this.cy);
                                 }
                                 fireWall4 = new en.FireWall(this, "fireWalls", roomAt11.x + this.battleZone.cx + this.battleZone.width - 2, cy, this.battleZone.height, 1.5, cast 0);
@@ -2257,7 +2109,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             flag8 = value19 < (battleZoneCx + roomAt.x) * 24;
@@ -2280,7 +2132,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
                 flag9 = value21 > (roomAt2.x + this.battleZone.cx + this.battleZone.width) * 24;
@@ -2533,8 +2385,7 @@ class Collector extends en.mob.Boss {
         super.removeAllAffects(5);
         super.setAffectS(63, 3.0);
         this.spr.get_anim().stopWithStateAnims();
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 1000).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 1000);
         if (interrupt) {
             var value: Null<Float> = cast 1;
             if (value == null) {
@@ -2888,13 +2739,13 @@ class Collector extends en.mob.Boss {
         if (!this.cd.has("laserBeam") && !this.cd.has("smallDash") && !this.cd.has("spinning")) {
             var flag: Bool;
             if (this.mode == en.mob.boss.BCMode.Idle) {
-                if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                    var groundMap2: LevelMap = (this._level == null ? null : this._level.map);
+                if (this._level != null && this.getLevelMap() != null) {
+                    var groundMap2: LevelMap = this.getLevelMap();
                     var groundX: Int = this.cx;
                     var groundY: Int = this.cy + 1;
-                    if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                            var slopeMap: LevelMap = this.getLevelMap();
                             var slopeX: Int = this.cx;
                             var slopeY: Int = this.cy;
                             flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -2956,13 +2807,13 @@ class Collector extends en.mob.Boss {
                                 } else {
                                     var flag2: Bool;
                                     if (this.mode == en.mob.boss.BCMode.Idle) {
-                                        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                                            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+                                        if (this._level != null && this.getLevelMap() != null) {
+                                            var groundMap: LevelMap = this.getLevelMap();
                                             var groundX: Int = this.cx;
                                             var groundY: Int = this.cy + 1;
-                                            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                                            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                                                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                                                    var slopeMap: LevelMap = this.getLevelMap();
                                                     var slopeX: Int = this.cx;
                                                     var slopeY: Int = this.cy;
                                                     flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -3092,7 +2943,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 user = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 user = levelMap.getRoomAt(this.cx, this.cy);
             }
             var lSpot = user.getMarker("CustomSpot", "spawnMobLeft");
@@ -3102,7 +2953,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     roomAt = null;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     roomAt = levelMap2.getRoomAt(this.cx, this.cy);
                 }
                 if (cadCx == roomAt.x + lSpot.cx) {
@@ -3111,7 +2962,7 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = this.getLevelMap();
                         roomAt2 = levelMap3.getRoomAt(this.cx, this.cy);
                     }
                     if (cadCy == roomAt2.y + lSpot.cy) {
@@ -3120,9 +2971,9 @@ class Collector extends en.mob.Boss {
                             var level2: pr.Level = this._level;
                             var cx2: Int = cad.cx;
                             var cy2: Int = cad.cy;
-                            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap4: LevelMap = this.getLevelMap();
                             var id2: String = levelMap4.id;
-                            var user: User = (this._level == null ? null : this._level.game.user);
+                            var user: User = this.getUser();
                             var m: en.Mob = en.Mob.create(mob, level2, cx2, cy2, Cdb.getMobTier(id2, user.br_numActivated()));
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
@@ -3139,7 +2990,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 roomAt3 = null;
             } else {
-                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap5: LevelMap = this.getLevelMap();
                 roomAt3 = levelMap5.getRoomAt(this.cx, this.cy);
             }
             var lSpot = roomAt3.getMarker("CustomSpot", "spawnMobMiddle");
@@ -3149,7 +3000,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     roomAt4 = null;
                 } else {
-                    var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap6: LevelMap = this.getLevelMap();
                     roomAt4 = levelMap6.getRoomAt(this.cx, this.cy);
                 }
                 if (cx3 == roomAt4.x + lSpot.cx) {
@@ -3158,7 +3009,7 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         roomAt5 = null;
                     } else {
-                        var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap7: LevelMap = this.getLevelMap();
                         roomAt5 = levelMap7.getRoomAt(this.cx, this.cy);
                     }
                     if (cy3 == roomAt5.y + lSpot.cy) {
@@ -3167,9 +3018,9 @@ class Collector extends en.mob.Boss {
                             var level2: pr.Level = this._level;
                             var cx2: Int = cad.cx;
                             var cy2: Int = cad.cy;
-                            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap4: LevelMap = this.getLevelMap();
                             var id2: String = levelMap4.id;
-                            var user: User = (this._level == null ? null : this._level.game.user);
+                            var user: User = this.getUser();
                             var m: en.Mob = en.Mob.create(mob, level2, cx2, cy2, Cdb.getMobTier(id2, user.br_numActivated()));
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
@@ -3186,7 +3037,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 roomAt6 = null;
             } else {
-                var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap8: LevelMap = this.getLevelMap();
                 roomAt6 = levelMap8.getRoomAt(this.cx, this.cy);
             }
             var lSpot = roomAt6.getMarker("CustomSpot", "spawnMobRight");
@@ -3196,7 +3047,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     roomAt7 = null;
                 } else {
-                    var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap9: LevelMap = this.getLevelMap();
                     roomAt7 = levelMap9.getRoomAt(this.cx, this.cy);
                 }
                 if (cx4 == roomAt7.x + lSpot.cx) {
@@ -3205,7 +3056,7 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         roomAt8 = null;
                     } else {
-                        var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap10: LevelMap = this.getLevelMap();
                         roomAt8 = levelMap10.getRoomAt(this.cx, this.cy);
                     }
                     if (cy4 == roomAt8.y + lSpot.cy) {
@@ -3214,9 +3065,9 @@ class Collector extends en.mob.Boss {
                             var level2: pr.Level = this._level;
                             var cx2: Int = cad.cx;
                             var cy2: Int = cad.cy;
-                            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap4: LevelMap = this.getLevelMap();
                             var id2: String = levelMap4.id;
-                            var user: User = (this._level == null ? null : this._level.game.user);
+                            var user: User = this.getUser();
                             var m: en.Mob = en.Mob.create(mob, level2, cx2, cy2, Cdb.getMobTier(id2, user.br_numActivated()));
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
@@ -3232,7 +3083,7 @@ class Collector extends en.mob.Boss {
 
     public function spawnBomb(): Void {
         var x: Null<Int> = this.rseed.arrayPick(cast this.cxsBomb);
-        new en.mob.boss.collector.CollectorBomb(this, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + cast(x, Int), (this._level == null ? null : this._level.map).getCeilY(cast(x, Int), this.cyBomb)).init();
+        new en.mob.boss.collector.CollectorBomb(this, this.getRoom().x + cast(x, Int), this.getLevelMap().getCeilY(cast(x, Int), this.cyBomb)).init();
     }
 
     public function mobsAreDead(): Bool {
@@ -3245,14 +3096,13 @@ class Collector extends en.mob.Boss {
     }
 
     public function backToFight(): Void {
-        var ss: Marker = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "spawnMobMiddle");
+        var ss: Marker = this.getRoom().getMarker("CustomSpot", "spawnMobMiddle");
         var fx2: Fx = this._level.fx;
-        fx2.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + ss.cx + 0.5) * 24.0, ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + ss.cy + 0.5) * 24.0, 16737792);
-        super.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + ss.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + ss.cy, null, null);
+        fx2.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.getRoom().x + ss.cx + 0.5) * 24.0, (this.getRoom().y + ss.cy + 0.5) * 24.0, 16737792);
+        super.setPosCase(this.getRoom().x + ss.cx, this.getRoom().y + ss.cy, null, null);
         super.lockAiS(1.0);
         this.isSafe = false;
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 500.0);
         this.cameraTrackingDisabled = false;
         this.numAtkBeforePause = 0;
         if (this.phase == 4) {
@@ -3438,20 +3288,20 @@ class Collector extends en.mob.Boss {
         var flag5: Bool;
         if (cast(noHit, Bool)) {
             var gameHero3: en.Hero = this._level.game.hero;
-            flag5 = (gameHero3._level == null ? null : gameHero3._level.game.user).itemMeta.hasUnlockedItem("KingDefault") || this._level.game.hero.hasSkin("king", null);
+            flag5 = gameHero3.getUser().itemMeta.hasUnlockedItem("KingDefault") || this._level.game.hero.hasSkin("king", null);
         } else {
             flag5 = false;
         }
         var noUnlockedItem: Bool;
         if (flag5) {
             var gameHero4: en.Hero = this._level.game.hero;
-            noUnlockedItem = !(gameHero4._level == null ? null : gameHero4._level.game.user).itemMeta.hasUnlockedItem("KingWhite");
+            noUnlockedItem = !gameHero4.getUser().itemMeta.hasUnlockedItem("KingWhite");
         } else {
             noUnlockedItem = false;
         }
         if (noUnlockedItem) {
             var gameHero5: en.Hero = this._level.game.hero;
-            (gameHero5._level == null ? null : gameHero5._level.game.user).itemMeta.unlockItem("KingWhite");
+            gameHero5.getUser().itemMeta.unlockItem("KingWhite");
             var itemData = Data.item.byId.get("KingWhite");
             var onValidate: (Void -> GameCinematic) = function(): GameCinematic {
         if (this._level.game.hero.hasSkin("king", null)) {
@@ -3480,7 +3330,7 @@ class Collector extends en.mob.Boss {
             en.BodyPart.fromEntity(this, [6843289], 2.0, null, null, null, null, null, null);
             en.BodyPart.fromEntity(this, [6843289], 2.0, null, null, null, null, null, null);
             super.giveAchievements();
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             user.story.counters.set("collectorKilled", 1);
             this._level.game.hero.noDamageDuringBossBattle = null;
             (new en.CollectorCorpse(this._level, this.cx, this.cy, this.dir)).init();
@@ -3521,7 +3371,7 @@ class Collector extends en.mob.Boss {
             this.phaseTimer = 0.0;
         }
         if ((0.0 < this.switchRoomSkill.chargeF || this.cd.has("flyTeleport")) && !this.cd.has("waitBeforeGoUp")) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             this.dy = ((levelMap.getGroundY(this.cx, this.cy) + 1 - 5) * 24 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 50.0;
         }
         if (!super.isReady()) {
@@ -3539,7 +3389,7 @@ class Collector extends en.mob.Boss {
                 this.dx = value3 + nemesisTargetDx;
                 var hasColl: Bool;
                 if (this.dx > 0.0) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var rightCx: Int = this.cx + 1;
                     var cy2: Int = this.cy;
                     hasColl = levelMap2.hasColl(rightCx, cy2);
@@ -3549,7 +3399,7 @@ class Collector extends en.mob.Boss {
                 var hasColl2: Bool;
                 if (!hasColl) {
                     if (this.dx < 0.0) {
-                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = this.getLevelMap();
                         var leftCx: Int = this.cx - 1;
                         var cy3: Int = this.cy;
                         hasColl2 = levelMap3.hasColl(leftCx, cy3);
@@ -3562,7 +3412,7 @@ class Collector extends en.mob.Boss {
                 if (hasColl2) {
                     this.dx = 0.0;
                 }
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 var belowGroundY: Int = levelMap4.getGroundY(this.cx, this.cy) + 1;
                 var nextHeight: Float = cast(super.getOldSkillInfos("laserBeam").props.height, Float) + 1.0;
                 this.dy = ((belowGroundY - nextHeight) * 24.0 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 50.0;
@@ -4184,7 +4034,7 @@ class Collector extends en.mob.Boss {
                         value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea5.y;
                     }
                 }
-                this._level.fx.collectorLaserBeam(this, value3, (value4 - laserBeamArea5.heiPx * 0.5), (this.cx + this.xr) * 24.0, (((this._level == null ? null : this._level.map)).getGroundY(this.cx, this.cy) + 1) * 24, 14477078, 16733440);
+                this._level.fx.collectorLaserBeam(this, value3, (value4 - laserBeamArea5.heiPx * 0.5), (this.cx + this.xr) * 24.0, ((this.getLevelMap()).getGroundY(this.cx, this.cy) + 1) * 24, 14477078, 16733440);
             }
         } else {
             var fxLaserBeam4: HSprite = this.fxLaserBeam;
@@ -4216,7 +4066,7 @@ class Collector extends en.mob.Boss {
         super.giveHeads();
         var trueEndingHeadItem: String = "GlitchyHead";
         if (this._level.game.hero.hasSkin("king", null)) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (!user.itemMeta.hasUnlockedItem(trueEndingHeadItem)) {
                 this.giveHeadFeedback(trueEndingHeadItem);
             }

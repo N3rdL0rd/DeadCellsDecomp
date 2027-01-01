@@ -61,12 +61,12 @@ class MoreMobs extends pr.InfectionRule {
     }
 
     public function findMobSpawningSpot(hero: en.Hero): tool.CPoint {
-        var lMap: LevelMap = (hero._level == null ? null : hero._level.map);
+        var lMap: LevelMap = hero.getLevelMap();
         var heroRoom: Room;
         if (hero._level == null) {
             heroRoom = null;
         } else {
-            heroRoom = ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy);
+            heroRoom = (hero.getLevelMap()).getRoomAt(hero.cx, hero.cy);
         }
         var flag: Bool;
         if (lMap != null && heroRoom != null) {
@@ -93,7 +93,7 @@ class MoreMobs extends pr.InfectionRule {
             }
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(hero.cx, hero.cy, 20) : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
-                var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap: LevelMap = hero.getLevelMap();
                 var cellIdx: Int = element1.x + element1.y * levelMap.wid;
                 var result: Bool;
                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -106,7 +106,7 @@ class MoreMobs extends pr.InfectionRule {
                 return result;
             });
             dh.keepOnly(function(element2) {
-                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap2: LevelMap = hero.getLevelMap();
                 var cellIdx: Int = element2.x + element2.y * levelMap2.wid;
                 var flag2: Bool;
                 if (cellIdx >= levelMap2.fastSpots.length) {
@@ -119,7 +119,7 @@ class MoreMobs extends pr.InfectionRule {
                 return (!flag2);
             });
             dh.keepOnly(function(element3) {
-                var levelMap3: LevelMap = (hero._level == null ? null : hero._level.map);
+                var levelMap3: LevelMap = hero.getLevelMap();
                 var cellIdx: Int = element3.x + element3.y * levelMap3.wid;
                 var flag3: Bool;
                 if (cellIdx >= levelMap3.fastSpots.length) {
@@ -144,7 +144,7 @@ class MoreMobs extends pr.InfectionRule {
                 return result2;
             });
             dh.keepOnly(function(element5) {
-                var roomAt: Room = ((hero._level == null ? null : hero._level.map)).getRoomAt(element5.x, element5.y);
+                var roomAt: Room = (hero.getLevelMap()).getRoomAt(element5.x, element5.y);
                 return roomAt != null && (roomAt.rType == "Combat" || roomAt.rType == "Corridor");
             });
             dh.score(function(element6) {
@@ -228,19 +228,7 @@ class MoreMobs extends pr.InfectionRule {
             mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {
-                var text: String = Lang.t._("Coucou toi!");
-                if (mob.life > 0 && !mob.destroyed) {
-                    mob.say(text, null, null, null);
-                    if (mob.lastSay != null) {
-                        var mobCd4: tool.Cooldown = mob.cd;
-                        var mobCd5: tool.Cooldown = mob.cd;
-                        var frames: Float = mob.cd.getF("keepSaying");
-                        var value: Float;
-                        mobCd4.setF("keepSaying", frames / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);
-                        mob.lastSay.hideBg();
-                        mob.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                mob.sayAside(Lang.t._("Coucou toi!"));
             }
             return;
         }

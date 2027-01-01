@@ -121,7 +121,7 @@ class Ammo extends en.Loot {
             tries--;
             var hasColl: Bool;
             if (tries2 > 0) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);

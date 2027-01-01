@@ -24,7 +24,7 @@ class Shooter extends en.LevelTrap {
         var sx: Float = this.cx;
         var sy: Float = this.cy;
         while (true) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx: Int = Std.int(sx + Math.cos(shootAng));
             var cy: Int = Std.int(sy + Math.sin(shootAng));
             var hasColl: Bool = levelMap.hasColl(cx, cy);

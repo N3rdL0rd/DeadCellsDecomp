@@ -446,18 +446,18 @@ class Librarian extends en.Mob {
     public function getGround(): Int {
         var cy: Int = this.cy;
         while (true) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             if (!(levelMap.hasColl(cx2, cy))) {
                 break;
             }
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             if (cy >= levelMap2.hei) {
                 break;
             }
             cy++;
         }
-        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap3: LevelMap = this.getLevelMap();
         return levelMap3.getGroundY(this.cx, cy) + 1;
     }
 
@@ -606,11 +606,7 @@ class Librarian extends en.Mob {
             var tr0_rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var tr0_eCx: Int = e.cx;
                 var tr0_eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -629,19 +625,11 @@ class Librarian extends en.Mob {
                     var tr0_var29: Int = centerCy;
                     var tr0_var30: Int = eCx;
                     var tr0_var31: Int = eCenterCy;
-                    if ((this : Entity)._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = (this : Entity)._level.map;
-                    }
+                    levelMap2 = (this : Entity).getLevelMap();
                     var tr0_var37: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (true) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -664,11 +652,7 @@ class Librarian extends en.Mob {
                     }
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
-                        if ((this : Entity)._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = (this : Entity)._level.map;
-                        }
+                        levelMap4 = (this : Entity).getLevelMap();
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -683,19 +667,11 @@ class Librarian extends en.Mob {
                     }
                     var tr0_var341: Bool;
                     if (tr0_var40) {
-                        if ((this : Entity)._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = (this : Entity)._level.map;
-                        }
+                        levelMap5 = (this : Entity).getLevelMap();
                         var tr0_var44: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (true) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -718,11 +694,7 @@ class Librarian extends en.Mob {
                         }
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
-                            if ((this : Entity)._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = (this : Entity)._level.map;
-                            }
+                            levelMap7 = (this : Entity).getLevelMap();
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -771,19 +743,11 @@ class Librarian extends en.Mob {
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap8 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var58: Bool;
                                 if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                     if (true) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap9 = tr0_rtOwner0.getLevelMap();
                                         if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -806,11 +770,7 @@ class Librarian extends en.Mob {
                                 }
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap10 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -836,19 +796,11 @@ class Librarian extends en.Mob {
                             }
                         } else {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap11 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var571: Bool;
                                 if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                     if (true) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap12 = tr0_rtOwner0.getLevelMap();
                                         if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                             if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -871,11 +823,7 @@ class Librarian extends en.Mob {
                                 }
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap13 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -974,11 +922,7 @@ class Librarian extends en.Mob {
         }
         var noColl: Bool;
         if (tr0_var361_2) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
             var eCx2: Int = e.cx;
             var eCy2: Int = e.cy;
             noColl = !(levelMap14.hasColl(eCx2, eCy2));
@@ -1035,7 +979,7 @@ class Librarian extends en.Mob {
                     if (this._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     var aTarget3: Entity = this.aTarget;
@@ -1043,7 +987,7 @@ class Librarian extends en.Mob {
                     if (aTarget3._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap2: LevelMap = (aTarget3._level == null ? null : aTarget3._level.map);
+                        var levelMap2: LevelMap = aTarget3.getLevelMap();
                         roomAt2 = levelMap2.getRoomAt(aTarget3.cx, aTarget3.cy);
                     }
                     flag = roomAt2 == roomAt;
@@ -1065,7 +1009,7 @@ class Librarian extends en.Mob {
                     if (this._level == null) {
                         cellToRoom2 = -1;
                     } else {
-                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = this.getLevelMap();
                         var cx2: Int = this.cx;
                         var cy2: Int = this.cy;
                         var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);

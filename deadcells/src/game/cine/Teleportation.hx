@@ -40,8 +40,7 @@ class Teleportation extends GameCinematic {
         var cd3: Cooldown = this.cd;
         cd3.setF("preMove", df, true, () -> {
             hero.visible = false;
-            var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.7, 400.0).update(curLevelViewport.updateSizes);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.7, 400.0);
             pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
             pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
             this.cd.setS("move", 0.2, true, this.move);

@@ -278,10 +278,7 @@ class Worm extends en.Mob {
 
     public override function onHorizontalStep(): Void {
         super.onHorizontalStep();
-        var play: AnimManager = this.spr.get_anim().play("walk", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 2.0;
-        }
+        this.spr.get_anim().play("walk", null, null).setSpeed(2.0);
     }
 
     public override function postUpdate(): Void {
@@ -352,13 +349,13 @@ class Worm extends en.Mob {
                     var flag: Bool;
                     if (this.aTarget.cy >= this.cy) {
                         var aTarget2: Entity = this.aTarget;
-                        if (aTarget2._level != null && (aTarget2._level == null ? null : aTarget2._level.map) != null) {
-                            var groundMap2: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
+                        if (aTarget2._level != null && aTarget2.getLevelMap() != null) {
+                            var groundMap2: LevelMap = aTarget2.getLevelMap();
                             var groundX: Int = aTarget2.cx;
                             var groundY: Int = aTarget2.cy + 1;
-                            if (!(groundMap2.hasColl(groundX, groundY) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0)) {
+                            if (!(groundMap2.hasColl(groundX, groundY) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0)) {
                                 if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                                    var slopeMap: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
+                                    var slopeMap: LevelMap = aTarget2.getLevelMap();
                                     var slopeX: Int = aTarget2.cx;
                                     var slopeY: Int = aTarget2.cy;
                                     flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -404,7 +401,7 @@ class Worm extends en.Mob {
                         var rtOwner0:Entity = this;
                         var hasColl: Bool;
                         if (Std.is(aTarget4, en.inter.Door) || Std.is(aTarget4, en.active.EtheralDoorSocle)) {
-                            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap: LevelMap = this.getLevelMap();
                             var cx4: Int = aTarget4.cx;
                             var cy2: Int = aTarget4.cy;
                             hasColl = levelMap.hasColl(cx4, cy2);
@@ -423,16 +420,12 @@ class Worm extends en.Mob {
                                 var n7: Int = centerCy;
                                 var n8: Int = aTargetCx;
                                 var n9: Int = aTargetCenterCy;
-                                var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap2: LevelMap = (this : Entity).getLevelMap();
                                 var levelMap3: LevelMap;
                                 var flag4: Bool;
                                 if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = (this : Entity)._level.map;
-                                        }
+                                        levelMap3 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -455,7 +448,7 @@ class Worm extends en.Mob {
                                 }
                                 var flag5: Bool;
                                 if (!flag4) {
-                                    var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap4: LevelMap = (this : Entity).getLevelMap();
                                     var rtLimit: Int = cast(rtLimit0, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -470,16 +463,12 @@ class Worm extends en.Mob {
                                 }
                                 var flag6: Bool;
                                 if (flag5) {
-                                    var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap5: LevelMap = (this : Entity).getLevelMap();
                                     var levelMap6: LevelMap;
                                     var flag7: Bool;
                                     if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (rtFlag0) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = (this : Entity)._level.map;
-                                            }
+                                            levelMap6 = (this : Entity).getLevelMap();
                                             if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -502,7 +491,7 @@ class Worm extends en.Mob {
                                     }
                                     var flag8: Bool;
                                     if (!flag7) {
-                                        var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                        var levelMap7: LevelMap = (this : Entity).getLevelMap();
                                         var rtLimit2: Int = cast(rtLimit0, Int);
                                         var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -551,12 +540,12 @@ class Worm extends en.Mob {
                                     var flag10: Bool = true;
                                     if (flag9) {
                                         for (i in n6...(n8 + 1)) {
-                                            var levelMap8: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                            var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                             var list: Array<Int>;
                                             var flag11: Bool;
                                             if (!(n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n23 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n23 + i * levelMap8.wid] & 4 == 0) {
                                                 if (rtFlag0) {
-                                                    var levelMap9: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                                    var levelMap9: LevelMap = rtOwner0.getLevelMap();
                                                     if (n23 >= 0 && n23 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         var collision: Int = levelMap9.collisions[n23 + i * levelMap9.wid];
                                                         if (collision & 8 != 0) {
@@ -580,7 +569,7 @@ class Worm extends en.Mob {
                                             }
                                             var flag12: Bool;
                                             if (!flag11) {
-                                                var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                                var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                                 var rtLimit3: Int = cast(rtLimit0, Int);
                                                 var cellIdx: Int = n23 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -606,12 +595,12 @@ class Worm extends en.Mob {
                                         }
                                     } else {
                                         for (i2 in n6...(n8 + 1)) {
-                                            var levelMap11: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                            var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                             var list2: Array<Int>;
                                             var flag13: Bool;
                                             if (!(i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei ? levelMap11.collisions[i2 + n23 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n23 * levelMap11.wid] & 4 == 0) {
                                                 if (rtFlag0) {
-                                                    var levelMap12: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                                    var levelMap12: LevelMap = rtOwner0.getLevelMap();
                                                     if (i2 >= 0 && i2 < levelMap12.wid && n23 >= 0 && n23 < levelMap12.hei) {
                                                         var collision2: Int = levelMap12.collisions[i2 + n23 * levelMap12.wid];
                                                         if (collision2 & 8 != 0) {
@@ -635,7 +624,7 @@ class Worm extends en.Mob {
                                             }
                                             var flag14: Bool;
                                             if (!flag13) {
-                                                var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                                var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                                 var rtLimit4: Int = cast(rtLimit0, Int);
                                                 var cellIdx: Int = i2 + n23 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -746,13 +735,13 @@ class Worm extends en.Mob {
                     var flag19: Bool;
                     if (this.aTarget.cy >= this.cy) {
                         var aTarget5: Entity = this.aTarget;
-                        if (aTarget5._level != null && (aTarget5._level == null ? null : aTarget5._level.map) != null) {
-                            var groundMap: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
+                        if (aTarget5._level != null && aTarget5.getLevelMap() != null) {
+                            var groundMap: LevelMap = aTarget5.getLevelMap();
                             var groundX: Int = aTarget5.cx;
                             var groundY: Int = aTarget5.cy + 1;
-                            if (!(groundMap.hasColl(groundX, groundY) && aTarget5.yr >= (aTarget5._level == null ? null : aTarget5._level.map).getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0)) {
+                            if (!(groundMap.hasColl(groundX, groundY) && aTarget5.yr >= aTarget5.getLevelMap().getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0)) {
                                 if (!aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1) {
-                                    var slopeMap: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
+                                    var slopeMap: LevelMap = aTarget5.getLevelMap();
                                     var slopeX: Int = aTarget5.cx;
                                     var slopeY: Int = aTarget5.cy;
                                     flag19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -797,7 +786,7 @@ class Worm extends en.Mob {
                         var rtLimit1:Null<Int> = null;
                         var rtOwner1:Entity = this;
                         var hasColl2: Bool = (Std.is(aTarget7, en.inter.Door) || Std.is(aTarget7, en.active.EtheralDoorSocle))
-                            && (this._level == null ? null : this._level.map).hasColl(aTarget7.cx, aTarget7.cy);
+                            && this.getLevelMap().hasColl(aTarget7.cx, aTarget7.cy);
                         if (hasColl2) {
                             flag21 = super.sightCheckCase(aTarget7.cx - 1, aTarget7.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget7.cx + 1, aTarget7.cy, (null : Null<Int>));
                         } else {
@@ -810,16 +799,12 @@ class Worm extends en.Mob {
                                 var n49: Int = centerCy;
                                 var n50: Int = aTargetCx;
                                 var n51: Int = aTargetCenterCy;
-                                var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap15: LevelMap = (this : Entity).getLevelMap();
                                 var levelMap16: LevelMap;
                                 var flag22: Bool;
                                 if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        if ((this : Entity)._level == null) {
-                                            levelMap16 = null;
-                                        } else {
-                                            levelMap16 = (this : Entity)._level.map;
-                                        }
+                                        levelMap16 = (this : Entity).getLevelMap();
                                         if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                                             if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                                 if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -842,7 +827,7 @@ class Worm extends en.Mob {
                                 }
                                 var flag23: Bool;
                                 if (!flag22) {
-                                    var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap17: LevelMap = (this : Entity).getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit1, Int);
                                     var cellIdx: Int = cx + centerCy * levelMap17.wid;
                                     if (cellIdx >= levelMap17.fastSpots.length) {
@@ -857,16 +842,12 @@ class Worm extends en.Mob {
                                 }
                                 var flag24: Bool;
                                 if (flag23) {
-                                    var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    var levelMap18: LevelMap = (this : Entity).getLevelMap();
                                     var levelMap19: LevelMap;
                                     var flag25: Bool;
                                     if (!(aTargetCx >= 0 && aTargetCx < levelMap18.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap18.hei) || levelMap18.hasColl(aTargetCx, aTargetCenterCy) && levelMap18.collisions[aTargetCx + aTargetCenterCy * levelMap18.wid] & 4 == 0) {
                                         if (rtFlag1) {
-                                            if ((this : Entity)._level == null) {
-                                                levelMap19 = null;
-                                            } else {
-                                                levelMap19 = (this : Entity)._level.map;
-                                            }
+                                            levelMap19 = (this : Entity).getLevelMap();
                                             if (aTargetCx >= 0 && aTargetCx < levelMap19.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap19.hei) {
                                                 if (levelMap19.collisions[aTargetCx + aTargetCenterCy * levelMap19.wid] & 8 != 0) {
                                                     if (levelMap19.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -889,7 +870,7 @@ class Worm extends en.Mob {
                                     }
                                     var flag26: Bool;
                                     if (!flag25) {
-                                        var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                        var levelMap20: LevelMap = (this : Entity).getLevelMap();
                                         var rtLimit6: Int = cast(rtLimit1, Int);
                                         var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap20.wid;
                                         if (cellIdx >= levelMap20.fastSpots.length) {
@@ -938,12 +919,12 @@ class Worm extends en.Mob {
                                     var flag28: Bool = true;
                                     if (flag27) {
                                         for (i5 in n48...(n50 + 1)) {
-                                            var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                            var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                             var list3: Array<Int>;
                                             var flag29: Bool;
                                             if (!(n65 >= 0 && n65 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n65 >= 0 && n65 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n65 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n65 + i5 * levelMap21.wid] & 4 == 0) {
                                                 if (rtFlag1) {
-                                                    var levelMap22: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                                    var levelMap22: LevelMap = rtOwner1.getLevelMap();
                                                     if (n65 >= 0 && n65 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                                         var collision3: Int = levelMap22.collisions[n65 + i5 * levelMap22.wid];
                                                         if (collision3 & 8 != 0) {
@@ -967,7 +948,7 @@ class Worm extends en.Mob {
                                             }
                                             var flag30: Bool;
                                             if (!flag29) {
-                                                var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                                var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                                 var rtLimit7: Int = cast(rtLimit1, Int);
                                                 var cellIdx: Int = n65 + i5 * levelMap23.wid;
                                                 if (cellIdx >= levelMap23.fastSpots.length) {
@@ -993,12 +974,12 @@ class Worm extends en.Mob {
                                         }
                                     } else {
                                         for (i6 in n48...(n50 + 1)) {
-                                            var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                            var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                             var list4: Array<Int>;
                                             var flag31: Bool;
                                             if (!(i6 >= 0 && i6 < levelMap24.wid && n65 >= 0 && n65 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n65 >= 0 && n65 < levelMap24.hei ? levelMap24.collisions[i6 + n65 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n65 * levelMap24.wid] & 4 == 0) {
                                                 if (rtFlag1) {
-                                                    var levelMap25: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                                    var levelMap25: LevelMap = rtOwner1.getLevelMap();
                                                     if (i6 >= 0 && i6 < levelMap25.wid && n65 >= 0 && n65 < levelMap25.hei) {
                                                         var collision4: Int = levelMap25.collisions[i6 + n65 * levelMap25.wid];
                                                         if (collision4 & 8 != 0) {
@@ -1022,7 +1003,7 @@ class Worm extends en.Mob {
                                             }
                                             var flag32: Bool;
                                             if (!flag31) {
-                                                var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                                var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                                 var rtLimit8: Int = cast(rtLimit1, Int);
                                                 var cellIdx: Int = i6 + n65 * levelMap26.wid;
                                                 if (cellIdx >= levelMap26.fastSpots.length) {

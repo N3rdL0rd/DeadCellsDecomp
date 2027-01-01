@@ -54,11 +54,7 @@ class GardenerSickleBullet extends en.Bullet {
         this.deathCountAchievementUnlock = cast(this.itemInf.commonProps.reqUnlocks, Int);
         this.radius = 28.799999999999997;
         this.frict = cast(this.itemInf.props.frict, Float);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.hitCount = 0;
         this.deathCount = 0;

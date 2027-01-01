@@ -20,11 +20,7 @@ class LockedDoor extends en.inter.Door {
         super(lvl, cx, cy);
         this.hei = 96.0;
         this.radius = 24.0;
-        var dir: Int = (this.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.dir;
         this.keyKind = "GenericKey";
         this.autoClose = false;
         (new en.inter.door.LockedDoor.LockedDoorButton(this._level, cx - 1, cy - 1, this)).init();
@@ -66,7 +62,7 @@ class LockedDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this.locked) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 16711680, "minimapLockDoor", null, null, null, null, null);
             }
@@ -313,18 +309,7 @@ class LockedDoorButton extends en.Interactive {
                     }
                     rtResult917 = (rtName : LocaleString).add(rtSuffix);
             }
-            var text: String = langT._("Clé requise : ::name::",{ name: rtResult917 });
-            if (by.life > 0 && !by.destroyed) {
-                by.say(text, null, null, null);
-                if (by.lastSay != null) {
-                    byCd = by.cd;
-                    byCd2 = by.cd;
-                    frames = by.cd.getF("keepSaying");
-                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                    by.lastSay.hideBg();
-                    by.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            by.sayAside(langT._("Clé requise : ::name::",{ name: rtResult917 }));
             return;
         }
         if (this.door._closed && this.hasKey()) {

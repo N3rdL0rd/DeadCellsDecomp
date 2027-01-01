@@ -348,11 +348,7 @@ class GameCinematic extends Process {
             } else {
                 this.delayer.addMs(null, function(): Void {
                     var ent: Entity = e;
-                    var dir2: Int = (ent.dir * -1 >= 0 ? 1 : -1);
-                    if (ent.onDirChange != null && ent.dir != dir2) {
-                        ent.onDirChange(dir2);
-                    }
-                    @:bypassAccessor ent.dir = dir2;
+                    ent.dir = ent.dir * -1;
                     if (onEnd != null) {
                         onEnd();
                     } else {

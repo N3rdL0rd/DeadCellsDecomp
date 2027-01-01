@@ -68,13 +68,13 @@ class Tombstone extends tool.Weapon {
             this.owner.breakBreakableGround(targetCX, this.owner.cy);
             var owner4: en.Hero = this.owner;
             var flag: Bool;
-            if (owner4._level != null && (owner4._level == null ? null : owner4._level.map) != null) {
-                var groundMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+            if (owner4._level != null && owner4.getLevelMap() != null) {
+                var groundMap: LevelMap = owner4.getLevelMap();
                 var groundX: Int = owner4.cx;
                 var groundY: Int = owner4.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && owner4.yr >= owner4.getLevelMap().getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0)) {
                     if (!owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1) {
-                        var slopeMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var slopeMap: LevelMap = owner4.getLevelMap();
                         var slopeX: Int = owner4.cx;
                         var slopeY: Int = owner4.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

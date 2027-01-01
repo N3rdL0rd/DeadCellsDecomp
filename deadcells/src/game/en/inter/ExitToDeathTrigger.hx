@@ -15,11 +15,7 @@ class ExitToDeathTrigger extends en.Interactive {
 
     public function new(lvl: pr.Level, ox: Float, oy: Int, w: Int, h: Int, dir: Int) {
         super(lvl, 0, 0);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         super.setPosPixel((ox + w * 0.5) * 24.0, (oy + h) * 24 - 1);
         this.r = { x: ox * 24.0, y: oy * 24, w: w * 24, h: h * 24 };
         this.hei = h * 24;

@@ -91,25 +91,21 @@ class ExitToRichterCastle extends en.Interactive {
         var isActive: Bool = this.get_active();
         if (super.canBeActivated(by) && this.get_active()) {
             if (by._level != null) {
-                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap: LevelMap = by.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
+                    var levelMap2: LevelMap = by.getLevelMap();
                     var byCx: Int = by.cx;
                     var belowByCy: Int = by.cy + 1;
                     if (levelMap2.hasColl(byCx, belowByCy)) {
                         var byYr: Float = by.yr;
-                        var levelMap3: LevelMap = (by._level == null ? null : by._level.map);
+                        var levelMap3: LevelMap = by.getLevelMap();
                         if (byYr >= levelMap3.getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                             return true;
                         }
                     }
                     var levelMap4: LevelMap;
                     if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                        if (by._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = by._level.map;
-                        }
+                        levelMap4 = by.getLevelMap();
                     } else {
                         return false;
                     }

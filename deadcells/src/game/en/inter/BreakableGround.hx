@@ -168,13 +168,13 @@ class BreakableGround extends en.Interactive {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         HUD.ME.minimap.stopTracking(this);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
             var roomAt: Room;
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt != null) {
@@ -182,7 +182,7 @@ class BreakableGround extends en.Interactive {
                 if (this._level == null) {
                     roomAt2 = null;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
                 if (roomAt2.rType == "BreakableGroundGate") {
@@ -271,45 +271,26 @@ class BreakableGround extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var user: User;
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        var user: User = this.getUser();
         var hasRune: Bool = user.itemMeta.hasPermanentItem("BreakableGroundKey");
         var e: en.Hero;
         for (e2 in this._level.getEntities(en.Hero)) {
             e = e2;
             var flag: Bool;
             if (e._level != null) {
-                var levelMap: LevelMap;
-                if (e._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = e._level.map;
-                }
+                var levelMap: LevelMap = e.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (e._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = e._level.map;
-                    }
+                    var levelMap2: LevelMap = e.getLevelMap();
                     var eCx: Int = e.cx;
                     var belowECy: Int = e.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((eCx >= 0 && eCx < levelMap2.wid && belowECy >= 0 && belowECy < levelMap2.hei ? levelMap2.collisions[eCx + belowECy * levelMap2.wid] & 1 != 0 : true) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                    if ((eCx >= 0 && eCx < levelMap2.wid && belowECy >= 0 && belowECy < levelMap2.hei ? levelMap2.collisions[eCx + belowECy * levelMap2.wid] & 1 != 0 : true) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = e._level.map;
-                            }
+                            levelMap3 = e.getLevelMap();
                             cx = e.cx;
                             cy = e.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;

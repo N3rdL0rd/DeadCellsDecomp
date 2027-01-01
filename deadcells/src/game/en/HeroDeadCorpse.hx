@@ -25,11 +25,7 @@ class HeroDeadCorpse extends Entity {
         this.from = from;
         this.xr = from.xr;
         this.yr = from.yr;
-        var dir: Int = (from.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = from.dir;
         this.baseWeight = 0.0;
         this.hasGravity = false;
         this.speed = 1.0;
@@ -156,11 +152,11 @@ class HeroDeadCorpse extends Entity {
         }
         if (this.spr.groupName == "lethalFall") {
             var flag3: Bool;
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var n3: Int = this.cy + 1;
-                flag3 = levelMap.hasColl(cx2, n3) && this.yr >= ((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
+                flag3 = levelMap.hasColl(cx2, n3) && this.yr >= (this.getLevelMap()).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag3 = false;
             }
@@ -178,16 +174,13 @@ class HeroDeadCorpse extends Entity {
                     }
                     if (this.speed > 0.25) {
                         this.speed -= 0.02;
-                        var anim: AnimManager = this.spr.get_anim();
-                        if (!anim.destroyed && anim.stack.length > 0) {
-                            anim.stack[anim.stack.length - 1].speed = this.speed;
-                        }
+                        this.spr.get_anim().setSpeed(this.speed);
                     }
                 }
             }
             this._level.fx.tailLine(this, 12976128, 1.0, 1.0, null);
         }
-        var flag4: Bool = !this.cd.has("fatalFalling") && (this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }))));
+        var flag4: Bool = !this.cd.has("fatalFalling") && (this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }))));
         var flag5: Bool;
         if (flag4) {
             var value: Float = this.dx + this.bdx;

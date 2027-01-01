@@ -614,7 +614,7 @@ class SmokeBomb extends Power {
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag6 = false;
                     } else {
-                        var levelMap3: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                        var levelMap3: LevelMap = owner12.getLevelMap();
                         var e1Cx16: Int = e2.cx;
                         var e1Cy16: Int = e2.cy;
                         if (e1Cx16 >= 0 && e1Cx16 < levelMap3.wid && e1Cy16 >= 0 && e1Cy16 < levelMap3.hei) {
@@ -655,7 +655,7 @@ class SmokeBomb extends Power {
                             var n: Int = n6;
                             var n2: Int = cx2;
                             var n12: Int = n10;
-                            var levelMap4: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                            var levelMap4: LevelMap = owner12.getLevelMap();
                             var levelMap: LevelMap;
                             var collisions: Array<Int>;
                             var wid: Int;
@@ -674,11 +674,7 @@ class SmokeBomb extends Power {
                                     var wid6: Int = levelMap4.wid;
                                     if (levelMap4.collisions[cx + n6 * levelMap4.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner12._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = owner12._level.map;
-                                            }
+                                            levelMap = owner12.getLevelMap();
                                             if (cx >= 0 && cx < levelMap.wid && n6 >= 0 && n6 < levelMap.hei) {
                                                 collisions = cast levelMap.collisions;
                                                 wid = levelMap.wid;
@@ -707,11 +703,7 @@ class SmokeBomb extends Power {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner12._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = owner12._level.map;
-                                    }
+                                    levelMap = owner12.getLevelMap();
                                     if (cx >= 0 && cx < levelMap.wid && n6 >= 0 && n6 < levelMap.hei) {
                                         collisions = cast levelMap.collisions;
                                         wid = levelMap.wid;
@@ -735,7 +727,7 @@ class SmokeBomb extends Power {
                             }
                             var flag15: Bool;
                             if (!flag9) {
-                                var levelMap5: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                                var levelMap5: LevelMap = owner12.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid7: Int = levelMap5.wid;
                                 var cellIdx: Int = cx + n6 * levelMap5.wid;
@@ -752,7 +744,7 @@ class SmokeBomb extends Power {
                             }
                             var flag16: Bool;
                             if (flag15) {
-                                var levelMap6: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                                var levelMap6: LevelMap = owner12.getLevelMap();
                                 var levelMap2: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid16: Int;
@@ -771,11 +763,7 @@ class SmokeBomb extends Power {
                                         var wid9: Int = levelMap6.wid;
                                         if (levelMap6.collisions[cx2 + n10 * levelMap6.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (owner12._level == null) {
-                                                    levelMap2 = null;
-                                                } else {
-                                                    levelMap2 = owner12._level.map;
-                                                }
+                                                levelMap2 = owner12.getLevelMap();
                                                 if (cx2 >= 0 && cx2 < levelMap2.wid && n10 >= 0 && n10 < levelMap2.hei) {
                                                     collisions2 = cast levelMap2.collisions;
                                                     wid16 = levelMap2.wid;
@@ -804,11 +792,7 @@ class SmokeBomb extends Power {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (owner12._level == null) {
-                                            levelMap2 = null;
-                                        } else {
-                                            levelMap2 = owner12._level.map;
-                                        }
+                                        levelMap2 = owner12.getLevelMap();
                                         if (cx2 >= 0 && cx2 < levelMap2.wid && n10 >= 0 && n10 < levelMap2.hei) {
                                             collisions2 = cast levelMap2.collisions;
                                             wid16 = levelMap2.wid;
@@ -832,7 +816,7 @@ class SmokeBomb extends Power {
                                 }
                                 var flag18: Bool;
                                 if (!flag13) {
-                                    var levelMap7: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                                    var levelMap7: LevelMap = owner12.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid10: Int = levelMap7.wid;
                                     var cellIdx: Int = cx2 + n10 * levelMap7.wid;
@@ -885,7 +869,7 @@ class SmokeBomb extends Power {
                                 if (flag19) {
                                     var n9: Int = n2 + 1;
                                     for (i in n11...n9) {
-                                        var levelMap8: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                                        var levelMap8: LevelMap = owner12.getLevelMap();
                                         var levelMap9: LevelMap;
                                         var collisions3: Array<Int>;
                                         var wid17: Int;
@@ -904,11 +888,7 @@ class SmokeBomb extends Power {
                                                 var wid11: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n5 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner12._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = owner12._level.map;
-                                                        }
+                                                        levelMap9 = owner12.getLevelMap();
                                                         if (n5 >= 0 && n5 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                             collisions3 = cast levelMap9.collisions;
                                                             wid17 = levelMap9.wid;
@@ -937,11 +917,7 @@ class SmokeBomb extends Power {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner12._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = owner12._level.map;
-                                                }
+                                                levelMap9 = owner12.getLevelMap();
                                                 if (n5 >= 0 && n5 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     collisions3 = cast levelMap9.collisions;
                                                     wid17 = levelMap9.wid;
@@ -965,7 +941,7 @@ class SmokeBomb extends Power {
                                         }
                                         var flag23: Bool;
                                         if (!flag21) {
-                                            var levelMap10: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                                            var levelMap10: LevelMap = owner12.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid12: Int = levelMap10.wid;
                                             var cellIdx: Int = n5 + i * levelMap10.wid;
@@ -994,7 +970,7 @@ class SmokeBomb extends Power {
                                 } else {
                                     var n31: Int = n2 + 1;
                                     for (i2 in n11...n31) {
-                                        var levelMap11: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                                        var levelMap11: LevelMap = owner12.getLevelMap();
                                         var levelMap12: LevelMap;
                                         var collisions4: Array<Int>;
                                         var wid18: Int;
@@ -1013,11 +989,7 @@ class SmokeBomb extends Power {
                                                 var wid14: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i2 + n5 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner12._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = owner12._level.map;
-                                                        }
+                                                        levelMap12 = owner12.getLevelMap();
                                                         if (i2 >= 0 && i2 < levelMap12.wid && n5 >= 0 && n5 < levelMap12.hei) {
                                                             collisions4 = cast levelMap12.collisions;
                                                             wid18 = levelMap12.wid;
@@ -1046,11 +1018,7 @@ class SmokeBomb extends Power {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner12._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = owner12._level.map;
-                                                }
+                                                levelMap12 = owner12.getLevelMap();
                                                 if (i2 >= 0 && i2 < levelMap12.wid && n5 >= 0 && n5 < levelMap12.hei) {
                                                     collisions4 = cast levelMap12.collisions;
                                                     wid18 = levelMap12.wid;
@@ -1074,7 +1042,7 @@ class SmokeBomb extends Power {
                                         }
                                         var flag26: Bool;
                                         if (!flag24) {
-                                            var levelMap13: LevelMap = (owner12._level == null ? null : owner12._level.map);
+                                            var levelMap13: LevelMap = owner12.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid15: Int = levelMap13.wid;
                                             var cellIdx: Int = i2 + n5 * levelMap13.wid;

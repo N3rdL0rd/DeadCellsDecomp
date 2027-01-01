@@ -183,11 +183,7 @@ class StandardTurret extends en.active.Turret {
         var frames: Float;
         super.shoot(e);
         var sdir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (sdir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = sdir;
         var bow2: HSprite = this.bow;
         bow2.scaleX = 0.5 * -this.dir;
         var bow3: HSprite = this.bow;

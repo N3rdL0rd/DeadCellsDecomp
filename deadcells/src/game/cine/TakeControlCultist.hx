@@ -64,11 +64,7 @@ class TakeControlCultist extends GameCinematic {
             }
         }
         hero.setPosCase(p.cx, p.cy, null, null);
-        var dir: Int = (deadCultist.dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir) {
-            hero.onDirChange(dir);
-        }
-        @:bypassAccessor hero.dir = dir;
+        hero.dir = deadCultist.dir;
         hero.applySkin("Cultist");
         hom.destroy();
         hero.visible = true;

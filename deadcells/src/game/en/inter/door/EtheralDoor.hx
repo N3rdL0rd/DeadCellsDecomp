@@ -157,12 +157,7 @@ class EtheralDoor extends en.inter.Door {
                 this.onDie();
                 return;
             }
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             var cx: Int;
             cx = e.cx + e.dir;
             var eCy: Int = e.cy;
@@ -170,12 +165,7 @@ class EtheralDoor extends en.inter.Door {
                 e.cx += e.dir;
                 e.xr = (e.dir == 1 ? 0.1 : 0.9);
             } else {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 var diff: Int = (e.cx : Int) - (e.dir : Int);
                 var eCy2: Int = e.cy;
                 if (!(levelMap2.hasColl(diff, eCy2))) {
@@ -383,11 +373,7 @@ class EtheralDoor extends en.inter.Door {
         super.applyPermanentlyOpen();
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_etheral_door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.updateDoorSkin();
-        var dir2: Int = (this.lastHitDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = this.lastHitDir;
 
         this.tw.createMs(this.opacity, 0.0, TType.TEase, 250.0);
         this.delayer.addS(null, this.destroy, 0.3);
@@ -428,22 +414,14 @@ class EtheralDoor extends en.inter.Door {
         var n12: Int;
         var n13: Int = Std.int(this.hei / 24.0);
         for (d in 0...n13) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c2 = c & -3;
             c2 = (this._closed ? c2 | 1 : c2 & -2);
             c2 = c2 & -5;
             c2 = c2 | 32;
             c = c2;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c2;
         }
         var levelMap9: LevelMap = this._level.map;
@@ -590,7 +568,7 @@ class EtheralDoor extends en.inter.Door {
                     return;
                 }
                 var tDir: Int = (e.dx == 0.0 ? (e.xr >= 0.5 ? 1 : -1) : (e.dx > 0.0 ? 1 : -1));
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx: Int;
                 cx = e.cx + tDir;
                 var eCy: Int = e.cy;
@@ -598,7 +576,7 @@ class EtheralDoor extends en.inter.Door {
                     e.cx += tDir;
                     e.xr = (tDir == 1 ? 0.1 : 0.9);
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var diff: Int = e.cx - tDir;
                     var eCy2: Int = e.cy;
                     if (!(levelMap2.hasColl(diff, eCy2))) {
@@ -624,8 +602,7 @@ class EtheralDoor extends en.inter.Door {
         var gradient: HSprite = this.gradient;
         gradient.posChanged = true;
         side.posChanged = true;
-        face.posChanged = true;
-        @:bypassAccessor face.y = @:bypassAccessor side.y = @:bypassAccessor gradient.y = this.spr.y - 5.0;
+        face.y = @:bypassAccessor side.y = @:bypassAccessor gradient.y = this.spr.y - 5.0;
         var ratioAlpha: Float = Math.sin(itime2 * Math.PI * 0.8);
         var otherAlpha: Float = 0.8 + 0.19999999999999996 * ratioAlpha;
         var finalAlpha: Float = Math.min(this.opacity, otherAlpha);

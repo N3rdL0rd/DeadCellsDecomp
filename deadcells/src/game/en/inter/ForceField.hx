@@ -18,7 +18,7 @@ class ForceField extends en.Interactive {
         this.radius = 12.0;
         this.cHei = 1;
         while (true) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var diff: Int = this.cy - this.cHei;
             if (levelMap.hasCollEq(cx2, diff, 225, 1) || this.cy - this.cHei <= 0) {
@@ -43,7 +43,7 @@ class ForceField extends en.Interactive {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.rType == "ScoreDoor" && this.closed) {
@@ -64,13 +64,13 @@ class ForceField extends en.Interactive {
     public function applyCollisions(): Void {
         var cHei: Int = this.cHei;
         for (d in 0...cHei) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var c: Int = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
             c = c | 32;
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c;
         }
     }
@@ -91,7 +91,7 @@ class ForceField extends en.Interactive {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.rType == "ScoreDoor") {
@@ -142,18 +142,7 @@ class ForceField extends en.Interactive {
         }
         if (inRange && !this.cd.hasSetS("greet", 99999.0, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var text: String = Lang.t._("Il y a sûrement quelque part un moyen d'ouvrir cette barrière...");
-            if (gameHero2.life > 0 && !gameHero2.destroyed) {
-                gameHero2.say(text, null, null, null);
-                if (gameHero2.lastSay != null) {
-                    var cd4: tool.Cooldown = gameHero2.cd;
-                    var cd5: tool.Cooldown = gameHero2.cd;
-                    var frames: Float = gameHero2.cd.getF("keepSaying");
-                    cd4.setF("keepSaying", frames / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
-                    gameHero2.lastSay.hideBg();
-                    gameHero2.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            gameHero2.sayAside(Lang.t._("Il y a sûrement quelque part un moyen d'ouvrir cette barrière..."));
         } else {
             var gameHero3: en.Hero = this._level.game.hero;
             var dist: Float;

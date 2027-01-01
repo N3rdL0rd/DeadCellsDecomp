@@ -14,8 +14,8 @@ class RandomShieldSpawner extends en.inter.RandomWeaponSpawner {
         var filteredWeapons: Array<Data.Item> = ([] : Array<Data.Item>);
         for (allWeapon in allWeapons) {
             if (allWeapon.droppable && allWeapon.group == Data.Item_group.Shield && (allWeapon.tier1 == super.getTargetTier(self.tier) || allWeapon.tier2 == super.getTargetTier(self.tier))) {
-                if ((self._level == null ? null : self._level.game.user) != null) {
-                    if (!((self._level == null ? null : self._level.game.user).itemMeta.hasUnlockedItem(allWeapon.id.toString())) && !self._level.game.isScoring()) {
+                if (self.getUser() != null) {
+                    if (!(self.getUser().itemMeta.hasUnlockedItem(allWeapon.id.toString())) && !self._level.game.isScoring()) {
                         continue;
                     }
                 }

@@ -37,16 +37,16 @@ class Minimoth extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap4 = this._level == null ? null : this._level.map;
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                levelMap = this._level == null ? null : this._level.map;
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this._level == null ? null : this._level.map;
+                    levelMap2 = this.getLevelMap();
                     if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this._level == null ? null : this._level.map;
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -54,7 +54,7 @@ class Minimoth extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this._level == null ? null : this._level.map;
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -79,16 +79,16 @@ class Minimoth extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap4 = this._level == null ? null : this._level.map;
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                levelMap = this._level == null ? null : this._level.map;
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this._level == null ? null : this._level.map;
+                    levelMap2 = this.getLevelMap();
                     if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this._level == null ? null : this._level.map;
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -96,7 +96,7 @@ class Minimoth extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this._level == null ? null : this._level.map;
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -209,20 +209,12 @@ class Minimoth extends en.Mob {
         this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
         for (d in 1...Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float))) {
             cx = this.cx + d * shockDir;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             this2 = this;
             belowOtherCy = this2.cy + 1;
             var hasColl: Bool;
             if (levelMap.hasColl(cx, belowOtherCy)) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 cy3 = this.cy;
                 hasColl = levelMap2.hasColl(cx, cy3);
             } else {
@@ -242,20 +234,12 @@ class Minimoth extends en.Mob {
         }
         for (d in 1...Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float))) {
             cx = this.cx - d * shockDir;
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            levelMap3 = this.getLevelMap();
             this4 = this;
             belowOtherCy2 = this4.cy + 1;
             var hasColl2: Bool;
             if (levelMap3.hasColl(cx, belowOtherCy2)) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 cy6 = this.cy;
                 hasColl2 = levelMap4.hasColl(cx, cy6);
             } else {
@@ -281,11 +265,7 @@ class Minimoth extends en.Mob {
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0ATarget: Entity = this.aTarget;
         var dir: Int = (arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (-dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = -dir;
         this._level.fx.dash(this, this.dir, 7628951);
         this.roll.playReleaseSfx(null, null);
         this.bump(this.dir * 0.2, -0.1, null);
@@ -306,9 +286,9 @@ class Minimoth extends en.Mob {
     public override function behaviourAi(): Void {
         if (this.cd.has("rolling")) {
             var flag: Bool;
-            if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
-                flag = ((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+            if ((this._level != null) && ((this.getLevelMap()) != null)) {
+                flag = (this.getLevelMap()).hasColl(this.cx, (this.cy + 1)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -356,12 +336,12 @@ class Minimoth extends en.Mob {
             return;
         }
         var flag4: Bool;
-        if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
+        if ((this._level != null) && ((this.getLevelMap()) != null)) {
             var levelMap: LevelMap;
             var n: Int;
             var n2: Int;
-            flag4 = ((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+            flag4 = (this.getLevelMap()).hasColl(this.cx, (this.cy + 1)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                var slopeMap: LevelMap = this.getLevelMap();
                 var slopeX: Int = this.cx;
                 var slopeY: Int = this.cy;
                 slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;

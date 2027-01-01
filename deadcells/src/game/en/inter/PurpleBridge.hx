@@ -30,7 +30,7 @@ class PurpleBridge extends en.Interactive {
         this.hasGravity = false;
         this.onScreenPadding = 480;
         this.triggerability = Triggerability.Always;
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story: tool.StoryManager = user.story;
         var counter: Null<Int> = (story.counters.exists("activatedGardenBridge") ? story.counters.get("activatedGardenBridge") : 0);
         this.isBridgeUp = counter != 1;
@@ -40,17 +40,17 @@ class PurpleBridge extends en.Interactive {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var leverMarker: Marker = roomAt.getMarker("CustomSpot", "bridgeLever", false);
-        (new BridgeLever(this._level, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + leverMarker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + leverMarker.cy)).init();
+        (new BridgeLever(this._level, this.getRoom().x + leverMarker.cx, this.getRoom().y + leverMarker.cy)).init();
     }
 
     public override function init(): Void {
         super.init();
-        var chainEndPointMarker: Marker = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "chainEndPoint", false);
-        this.chainEndPoint = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + chainEndPointMarker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + chainEndPointMarker.cy);
+        var chainEndPointMarker: Marker = this.getRoom().getMarker("CustomSpot", "chainEndPoint", false);
+        this.chainEndPoint = new tool.CPoint(this.getRoom().x + chainEndPointMarker.cx, this.getRoom().y + chainEndPointMarker.cy);
         this.chain = new tool.Chain(null, "chainSegment", (null : Null<h3d.mat.Texture>));
         this.chain.canCollide = false;
         this.chain.gravity = Const.value0("Gravity") * 0.4;
@@ -310,16 +310,10 @@ class PurpleBridge extends en.Interactive {
         var leftLength: Int = this.getGapLength(-1);
         var rightLength: Int = this.getGapLength(1);
         if (rightLength < leftLength) {
-            if (this.onDirChange != null && this.dir != -1) {
-                this.onDirChange(-1);
-            }
-            @:bypassAccessor this.dir = -1;
+            this.dir = -1;
             this.gapLength = leftLength;
         } else {
-            if (this.onDirChange != null && this.dir != 1) {
-                this.onDirChange(1);
-            }
-            @:bypassAccessor this.dir = 1;
+            this.dir = 1;
             this.gapLength = rightLength;
         }
     }
@@ -328,12 +322,12 @@ class PurpleBridge extends en.Interactive {
         var curCx: Int = this.cx;
         var gapCy: Int = this.cy + 1;
         while (true) {
-            if ((this._level == null ? null : this._level.map).hasColl(curCx + gapDir, gapCy) || curCx * gapDir >= (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x * gapDir) {
+            if (this.getLevelMap().hasColl(curCx + gapDir, gapCy) || curCx * gapDir >= this.getRoom().x * gapDir) {
                 break;
             }
             curCx += gapDir;
         }
-        if (curCx * gapDir >= (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x * gapDir) {
+        if (curCx * gapDir >= this.getRoom().x * gapDir) {
             return 0;
         }
         return (curCx - this.cx) * gapDir;
@@ -341,19 +335,9 @@ class PurpleBridge extends en.Interactive {
 
     public function setBridgeCollisions(): Void {
         for (i in 0...this.gapLength) {
-            var levelMap: LevelMap;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            var levelMap: LevelMap = this.getLevelMap();
             levelMap.setCell(this.cx, this.cy - i, this.isBridgeUp ? ColType.Invisible : ColType.Empty);
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             levelMap2.setCell(this.cx + (i + 1) * this.dir, this.cy + 1, this.isBridgeUp ? ColType.Empty : ColType.Invisible);
         }
         this._level.needReparsePlatforms(new tool.CPoint(this.cx + this.gapLength * this.dir, this.cy));

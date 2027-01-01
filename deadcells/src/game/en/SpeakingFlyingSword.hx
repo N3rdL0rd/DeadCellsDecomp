@@ -26,11 +26,7 @@ class SpeakingFlyingSword extends Entity {
         super.setAffectS(21, 99999.0);
         super.setAffectS(18, 99999.0);
         super.setAffectS(73, 99999.0);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.anchorPositionX = 0.0;
     }
 
@@ -72,9 +68,7 @@ class SpeakingFlyingSword extends Entity {
         this.tw.createMs(this.cachedPositionY, targetY, TType.TLinear, 500.0);
         _tween.onEnd = function(): Void { this.moveState = false; };
         var play: AnimManager = this.spr.get_anim().play("atkC", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.8;
-        }
+        play.setSpeed(0.8);
         play.play("idle", 1, true);
         play.loop(null);
         this._level.lAudio.playEvent(hxd.Res.sfx.active.active_sword_pop, cast 1, null, null);
@@ -104,7 +98,7 @@ class SpeakingFlyingSword extends Entity {
         var colorless: Bool = true;
         var ig: ItemGen = new ItemGen(Std.random(999999), false);
         var swordItem: tool.InventItem = tool.InventItem.fromItem("FlyingSword", this._level.map.lootLevel);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var forceAdvanced: Null<Bool> = null;
         var retry: Null<Int> = null;
         ig.generateStats(swordItem, user, up, legendary, colorless, forceAdvanced, retry, null);

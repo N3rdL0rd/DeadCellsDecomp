@@ -30,12 +30,12 @@ class MonsterDoor extends en.inter.ZDoor {
         super.set_targetable(false);
         this.visited = true;
         this.isExit = isExit;
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story2: tool.StoryManager = user.story;
         var counter: Null<Int> = (story2.counters.exists("kingKilled") ? story2.counters.get("kingKilled") : 0);
         var isBroken: Bool;
         if (counter != 1) {
-            var user2: User = (this._level == null ? null : this._level.game.user);
+            var user2: User = this.getUser();
             var story3: tool.StoryManager = user2.story;
             var counter2: Null<Int> = (story3.counters.exists("kickedBackByBerserk") ? story3.counters.get("kickedBackByBerserk") : 0);
             isBroken = counter2 == 1;
@@ -87,7 +87,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             var x: Float = (roomAt.x + 13) * 24;
@@ -95,7 +95,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             w1.x = x;
@@ -104,7 +104,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (this._level == null) {
                 roomAt3 = null;
             } else {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
             }
             var x3: Float = (roomAt3.x + 1) * 24;
@@ -112,7 +112,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (this._level == null) {
                 roomAt4 = null;
             } else {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
             }
             w2.x = x3;
@@ -121,7 +121,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (this._level == null) {
                 roomAt5 = null;
             } else {
-                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap5: LevelMap = this.getLevelMap();
                 roomAt5 = levelMap5.getRoomAt(this.cx, this.cy);
             }
             var x4: Float = (roomAt5.x + 5) * 24;
@@ -129,7 +129,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (this._level == null) {
                 roomAt6 = null;
             } else {
-                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap6: LevelMap = this.getLevelMap();
                 roomAt6 = levelMap6.getRoomAt(this.cx, this.cy);
             }
             w3.x = x4;

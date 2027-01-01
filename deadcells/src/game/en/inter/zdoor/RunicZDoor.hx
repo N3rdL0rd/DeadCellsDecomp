@@ -33,7 +33,7 @@ class RunicZDoor extends en.inter.ZDoor {
         this.isArrival = isArrival;
         this.isOpen = isArrival;
         this.neededRunes = neededRunes;
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.isSealed = user.br_numActivated() < neededRunes;
         this.xr = 0.5;
         this.hei = 72.0;
@@ -173,7 +173,7 @@ class RunicZDoor extends en.inter.ZDoor {
     public override function enter(h: en.Hero): Void {
         if (this.isSealed) {
             new ClassicDiscreetDoor(h, this, function() {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user.br_hasAny()) {
             if (this.neededRunes > 1) {
                 this.popError(Lang.t._("::n:: cellules de boss requises",{ n: this.neededRunes }), null);
@@ -203,7 +203,7 @@ class RunicZDoor extends en.inter.ZDoor {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.isSealed) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             if (!user.br_hasAny()) {
                 e.setDelayS(0.5);
             }

@@ -79,20 +79,12 @@ class ThrowingSpearBullet extends en.Bullet {
         var fastSpot3: SpotFlags;
         var flag4: Bool;
         if (!a.magneting) {
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             var cx2: Int = a.cx;
             var cy2: Int = a.cy;
             var hasColl: Bool;
             if (levelMap2.hasColl(cx2, cy2)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var idx: Int = a.cx - a.dir + a.cy * levelMap.wid;
                 if (idx >= levelMap.fastSpots.length) {
                     hasColl = false;
@@ -106,11 +98,7 @@ class ThrowingSpearBullet extends en.Bullet {
             }
             var hasColl2: Bool;
             if (!hasColl) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var cellIdx: Int = a.cx + a.cy * levelMap.wid;
                 if (cellIdx >= levelMap.fastSpots.length) {
                     hasColl2 = false;
@@ -123,11 +111,7 @@ class ThrowingSpearBullet extends en.Bullet {
                 hasColl2 = true;
             }
             if (!hasColl2) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var cellIdx: Int = a.cx + a.cy * levelMap.wid;
                 if (cellIdx >= levelMap.fastSpots.length) {
                     flag4 = false;

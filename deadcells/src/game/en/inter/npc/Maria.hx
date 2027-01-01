@@ -17,10 +17,7 @@ class Maria extends en.inter.Npc {
         super.autoPlace(r, "maria", 1);
         this.radius = 24.0;
         this.hei = 60.0;
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
     }
 
     public override function initSpeechDeck(): Void {
@@ -37,7 +34,7 @@ class Maria extends en.inter.Npc {
     }
 
     public override function init(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.progress = cast(user.story.getNpcProgress(NpcId.Maria), Int);
         super.init();
         this.rseed = new Rand(this._level.game.data.gameSeed);
@@ -150,17 +147,17 @@ class Maria extends en.inter.Npc {
     }
 
     public function onEndCine(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.incNpcProgress(NpcId.Maria);
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         this.progress = cast(user2.story.getNpcProgress(NpcId.Maria), Int);
-        var user3: User = (this._level == null ? null : this._level.game.user);
+        var user3: User = this.getUser();
         var hasRevealedItem: Bool = user3.itemMeta.hasRevealedItem("Maria");
         if (!hasRevealedItem) {
-            var user4: User = (this._level == null ? null : this._level.game.user);
+            var user4: User = this.getUser();
             var hasUnlockedItem: Bool = user4.itemMeta.hasUnlockedItem("Maria");
             if (!hasUnlockedItem) {
-                var user5: User = (this._level == null ? null : this._level.game.user);
+                var user5: User = this.getUser();
                 user5.itemMeta.revealItem("Maria", true);
                 this._level.game.log.blueprint("Maria", "Always", true, false);
             }

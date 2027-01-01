@@ -73,7 +73,7 @@ class DookuInteraction {
             if (gameHero._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                var levelMap: LevelMap = gameHero.getLevelMap();
                 roomAt = levelMap.getRoomAt(gameHero.cx, gameHero.cy);
             }
             flag = roomAt != null;
@@ -87,7 +87,7 @@ class DookuInteraction {
             if (gameHero2._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
+                var levelMap2: LevelMap = gameHero2.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(gameHero2.cx, gameHero2.cy);
             }
             isInSpecialRoom = roomAt2.rType == "Special";
@@ -222,14 +222,14 @@ class DookuInteraction {
     public function getPlatformPointNextToTarget(target: Entity): h2d.col.IPoint {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(target.cx, target.cy, Std.int(Data.dookuInteraction.byId.get(this.parent.type).maxDist)) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var noColl: Bool = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y - 1)))
-                && !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
+            var noColl: Bool = !((target.getLevelMap()).hasColl(element1.x, (element1.y - 1)))
+                && !((target.getLevelMap()).hasColl(element1.x, element1.y));
             var hasColl: Bool;
-            hasColl = noColl && ((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y + 1));
+            hasColl = noColl && (target.getLevelMap()).hasColl(element1.x, (element1.y + 1));
             return hasColl;
         });
         dh.score(function(element2) {
-            var levelMap: LevelMap = (target._level == null ? null : target._level.map);
+            var levelMap: LevelMap = target.getLevelMap();
             return levelMap.platformGrid[element2.x + element2.y * levelMap.wid] == target.get_pf() ? 10.0 : 0.0;
         });
         dh.score(function(element3) {

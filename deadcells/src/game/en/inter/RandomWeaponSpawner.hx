@@ -177,7 +177,7 @@ class RandomWeaponSpawner extends Entity {
                 tw.onUpdate = function(): Void {
                     spawnedItem.setPosPixel((spawnedItem.cx + spawnedItem.xr) * 24.0, (from : Float) + ((to : Float) - (from : Float)) * t);
                 };
-            }, 0.1 * (spawnedItem.cy - (19 + (spawnedItem._level == null ? null : (spawnedItem._level == null ? null : spawnedItem._level.map).getRoomAt(spawnedItem.cx, spawnedItem.cy)).y)));
+            }, 0.1 * (spawnedItem.cy - (19 + spawnedItem.getRoom().y)));
         }
     }
 

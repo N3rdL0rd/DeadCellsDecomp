@@ -93,28 +93,16 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -149,36 +137,20 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var collision: Int;
         if (this.cd.has("land")) {
             if (this._level != null) {
-                if (this._level == null) {
-                    loader = null;
-                } else {
-                    loader = this._level.map;
-                }
+                loader = this.getLevelMap();
                 if (loader != null) {
-                    if (this._level == null) {
-                        levelMap4 = null;
-                    } else {
-                        levelMap4 = this._level.map;
-                    }
+                    levelMap4 = this.getLevelMap();
                     arg0Cx = this.cx;
                     belowCy = this.cy + 1;
                     if (levelMap4.hasColl(arg0Cx, belowCy)) {
                         arg0Yr = this.yr;
-                        if (this._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = this._level.map;
-                        }
+                        levelMap5 = this.getLevelMap();
                         if (arg0Yr >= levelMap5.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             return true;
                         }
                     }
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = this._level.map;
-                        }
+                        levelMap6 = this.getLevelMap();
                     } else {
                         return false;
                     }
@@ -523,20 +495,12 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
         for (d in 0...Std.int(cast(dist, Float) + minDist)) {
             cx = this.cx + d * shockDir;
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             this2 = this;
             belowOtherCy = this2.cy + 1;
             var hasColl: Bool;
             if (levelMap.hasColl(cx, belowOtherCy)) {
-                if (this._level == null) {
-                    team = null;
-                } else {
-                    team = this._level.map;
-                }
+                team = this.getLevelMap();
                 cy3 = this.cy;
                 hasColl = team.hasColl(cx, cy3);
             } else {
@@ -555,20 +519,12 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         for (d in 0...Std.int(cast(dist, Float) + minDist)) {
             cx = this.cx + -d * shockDir;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             this3 = this;
             belowOtherCy2 = this3.cy + 1;
             var hasColl2: Bool;
             if (levelMap2.hasColl(cx, belowOtherCy2)) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 cy6 = this.cy;
                 hasColl2 = levelMap3.hasColl(cx, cy6);
             } else {
@@ -611,10 +567,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk3.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         atk3.playReleaseSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play("behemothFall", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
+        this.spr.get_anim().play("behemothFall", null, null).setSpeed(0.5);
         var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 0.5, cast 1, false);
         fx.a = 0.4;
         var fxT: h2d.Tile = fx.t;
@@ -857,20 +810,20 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var flag: Bool;
             if (!this.cd.has("jumping") && this.isJumping) {
                 if (this._level != null) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     if (levelMap != null) {
-                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap2: LevelMap = this.getLevelMap();
                         if (levelMap2.hasColl(this.cx, this.cy + 1)) {
-                            if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                            if (this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                                 flag = true;
                             } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap3: LevelMap = this.getLevelMap();
                                 flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
                             }
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap3: LevelMap = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;

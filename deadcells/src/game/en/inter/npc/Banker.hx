@@ -41,10 +41,7 @@ class Banker extends en.inter.Npc {
         super.autoPlace(r, "banker", 1);
         this.radius = 24.0;
         this.hei = 60.0;
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
         super.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 3.0);
     }
 
@@ -73,7 +70,7 @@ class Banker extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 4, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");

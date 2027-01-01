@@ -39,7 +39,7 @@ class PurpleElevatorButton extends en.Interactive {
             if (elevator._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (elevator._level == null ? null : elevator._level.map);
+                var levelMap: LevelMap = elevator.getLevelMap();
                 roomAt = levelMap.getRoomAt(elevator.cx, elevator.cy);
             }
             if (roomAt.rGroup == 116) {
@@ -80,7 +80,7 @@ class PurpleElevatorButton extends en.Interactive {
             if (this._level == null) {
                 roomAt = null;
             } else {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             var m: Marker = roomAt.getMarker("SpecialEquipment", null);
@@ -88,7 +88,7 @@ class PurpleElevatorButton extends en.Interactive {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             var nextCy: Int = roomAt2.y + m.cy;

@@ -73,17 +73,13 @@ class EnterThroneBossRush extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
             pr.Game.ME.curLevel.fx.flashMask(5561314, 0.28, 1);
             pr.Game.ME.curLevel.fx.khStompCore(this.boss.getFootX() + this.boss.dir * 15, this.boss.getFootY(), 11446152, 3670010);
+            this.cm.__addParallel(function(): Void {
+            var arg0Boss: en.mob.boss.KingsHand = (this).boss;
+            var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
+            pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + (this).boss.dir * 50, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
+            }, 200, null);
+            this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null); }, 200, null);
         });
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var arg0Boss: en.mob.boss.KingsHand = (this).boss;
-        var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
-        pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + (this).boss.dir * 50, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
-        }, 200, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null); }, 200, null);
-    }, 0, null);
         this.cm.__add(function() {
         var arg0Boss: en.mob.boss.KingsHand = this.boss;
         var arg0Boss2: en.mob.boss.KingsHand = this.boss;
@@ -108,11 +104,7 @@ class EnterThroneBossRush extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function() {
-        var play: AnimManager = this.boss.spr.get_anim().play("stompIdle", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.66;
-        }
-        play.onEnd(() -> this.cm.signal("anim"));
+        this.boss.spr.get_anim().play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -171,8 +163,7 @@ class EnterThroneBossRush extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
         this.cm.__add(function() {
-        var viewport: Viewport = this.boss._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
+        this.boss._level.viewport.tweenZoom(1.0, 500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.setReady();

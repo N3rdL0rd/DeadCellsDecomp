@@ -9,11 +9,7 @@ class CollectorCorpse extends Entity {
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, dir: Int) {
         super(lvl, cx, cy);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
     }
 
     public override function initGfx(): Void {

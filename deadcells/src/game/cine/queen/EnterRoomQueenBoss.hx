@@ -67,7 +67,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (queen4._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (queen4._level == null ? null : queen4._level.map);
+            var levelMap: LevelMap = queen4.getLevelMap();
             roomAt = levelMap.getRoomAt(queen4.cx, queen4.cy);
         }
         var queenCineMarker: tool.CRect = roomAt.getMarkerRect("CustomEntity", "queenCine");
@@ -110,10 +110,7 @@ class EnterRoomQueenBoss extends GameCinematic {
             if (!skipCine) {
                 this.cm.__add(function() {
         var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen.onDirChange != null && arg0Queen.dir != -1) {
-            arg0Queen.onDirChange(-1);
-        }
-        @:bypassAccessor arg0Queen.dir = -1;
+        arg0Queen.dir = -1;
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpRight, 0.0);

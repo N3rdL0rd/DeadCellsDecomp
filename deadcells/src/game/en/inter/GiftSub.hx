@@ -47,7 +47,7 @@ class GiftSub extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.cd.has("alive")) {
-            var e: en.mob.Zombie = new en.mob.Zombie(this._level, this.cx, this.cy, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
+            var e: en.mob.Zombie = new en.mob.Zombie(this._level, this.cx, this.cy, this.getLevelMap().mobDmgTier, this.getLevelMap().mobLifeTier);
             e.init();
             e.setElite(false);
             e.eliteAnger();
@@ -58,7 +58,7 @@ class GiftSub extends en.Interactive {
             e.setAffectS(66, 99999.0);
             e.addToLoot(LootType.InvItem(tool.InventItem.fromItem("HugeGem", null)));
             e.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
-            var e2: en.mob.Mage360 = new en.mob.Mage360(this._level, this.cx, this.cy, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
+            var e2: en.mob.Mage360 = new en.mob.Mage360(this._level, this.cx, this.cy, this.getLevelMap().mobDmgTier, this.getLevelMap().mobLifeTier);
             e2.init();
             e2.setElite(true);
             e2.eliteAnger();

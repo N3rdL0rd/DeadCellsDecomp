@@ -24,15 +24,11 @@ class Merchant extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int, d: Int, type: MerchantType) {
         super(lvl, x, y);
         this.type = type;
-        var dir: Int = (d >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = d;
         this.baseWeight = 0.0;
         this.radius = 24.0;
         this.hei = 96.0;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
@@ -73,11 +69,7 @@ class Merchant extends en.Interactive {
         if (this._level.map.infos.dlcId == Data.DlcKind.Purple) {
             {
             var rtMotionSelf = this;
-            var dir: Int = (rtMotionSelf.dir * -1 >= 0 ? 1 : -1);
-            if (rtMotionSelf.onDirChange != null && rtMotionSelf.dir != dir) {
-                rtMotionSelf.onDirChange(dir);
-            }
-            @:bypassAccessor rtMotionSelf.dir = dir;
+            rtMotionSelf.dir = rtMotionSelf.dir * -1;
             }
             switch (Type.enumIndex(this.type)) {
                 case 2:
@@ -264,7 +256,7 @@ class Merchant extends en.Interactive {
             var rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = gameHero2.cx;
                 var cy2: Int = gameHero2.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -284,16 +276,12 @@ class Merchant extends en.Interactive {
                     var n6: Int = centerCy;
                     var n7: Int = gameHeroCx;
                     var n8: Int = gameHeroCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag2: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -316,7 +304,7 @@ class Merchant extends en.Interactive {
                     }
                     var flag3: Bool;
                     if (!flag2) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit: Int = cast(rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -330,16 +318,12 @@ class Merchant extends en.Interactive {
                     }
                     var flag4: Bool;
                     if (flag3) {
-                        var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap6: LevelMap = (this : Entity).getLevelMap();
                         var levelMap5: LevelMap;
                         var flag5: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) || levelMap6.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 4 == 0) {
                             if (rtFlag0) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = (this : Entity)._level.map;
-                                }
+                                levelMap5 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) {
                                     if (levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 8 != 0) {
                                         if (levelMap5.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -362,7 +346,7 @@ class Merchant extends en.Interactive {
                         }
                         var flag6: Bool;
                         if (!flag5) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit2: Int = cast(rtLimit0, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -413,7 +397,7 @@ class Merchant extends en.Interactive {
                         if (flag7) {
                             var n24: Int;
                             for (i in n5...(n7 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var list: Array<Int>;
                                 var n25: Int;
@@ -422,11 +406,7 @@ class Merchant extends en.Interactive {
                                 var flag9: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        if (rtOwner0._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner0._level.map;
-                                        }
+                                        levelMap9 = rtOwner0.getLevelMap();
                                         if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             collision = levelMap9.collisions[n22 + i * levelMap9.wid];
                                             if (collision & 8 != 0) {
@@ -450,7 +430,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var flag10: Bool;
                                 if (!flag9) {
-                                    var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit3: Int = cast(rtLimit0, Int);
                                     var wid4: Int;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -479,7 +459,7 @@ class Merchant extends en.Interactive {
                         } else {
                             var n29: Int;
                             for (i2 in n5...(n7 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var list2: Array<Int>;
                                 var n30: Int;
@@ -488,11 +468,7 @@ class Merchant extends en.Interactive {
                                 var flag11: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag0) {
-                                        if (rtOwner0._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner0._level.map;
-                                        }
+                                        levelMap12 = rtOwner0.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                             collision2 = levelMap12.collisions[i2 + n22 * levelMap12.wid];
                                             if (collision2 & 8 != 0) {
@@ -516,7 +492,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
                                     var wid7: Int;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -648,7 +624,7 @@ class Merchant extends en.Interactive {
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
             var hasColl2: Bool = (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle))
-                && (this._level == null ? null : this._level.map).hasColl(gameHero6.cx, gameHero6.cy);
+                && this.getLevelMap().hasColl(gameHero6.cx, gameHero6.cy);
             if (hasColl2) {
                 flag18 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
             } else {
@@ -662,16 +638,12 @@ class Merchant extends en.Interactive {
                     var n60: Int = centerCy;
                     var n61: Int = gameHeroCx;
                     var n62: Int = gameHeroCenterCy;
-                    var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap15: LevelMap = (this : Entity).getLevelMap();
                     var levelMap16: LevelMap;
                     var flag19: Bool;
                     if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                         if (rtFlag1) {
-                            if ((this : Entity)._level == null) {
-                                levelMap16 = null;
-                            } else {
-                                levelMap16 = (this : Entity)._level.map;
-                            }
+                            levelMap16 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
                                 if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
                                     if (levelMap16.hasColl(cx, centerCy + 1)) {
@@ -694,7 +666,7 @@ class Merchant extends en.Interactive {
                     }
                     var flag20: Bool;
                     if (!flag19) {
-                        var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap17: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit5: Int = cast(rtLimit1, Int);
                         var cellIdx: Int = cx + centerCy * levelMap17.wid;
                         if (cellIdx >= levelMap17.fastSpots.length) {
@@ -708,16 +680,12 @@ class Merchant extends en.Interactive {
                     }
                     var flag21: Bool;
                     if (flag20) {
-                        var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap18: LevelMap = (this : Entity).getLevelMap();
                         var levelMap19: LevelMap;
                         var flag22: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap18.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap18.hei) || levelMap18.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap18.collisions[gameHeroCx + gameHeroCenterCy * levelMap18.wid] & 4 == 0) {
                             if (rtFlag1) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap19 = null;
-                                } else {
-                                    levelMap19 = (this : Entity)._level.map;
-                                }
+                                levelMap19 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap19.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap19.hei) {
                                     if (levelMap19.collisions[gameHeroCx + gameHeroCenterCy * levelMap19.wid] & 8 != 0) {
                                         if (levelMap19.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -740,7 +708,7 @@ class Merchant extends en.Interactive {
                         }
                         var flag23: Bool;
                         if (!flag22) {
-                            var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap20: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit6: Int = cast(rtLimit1, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap20.wid;
                             if (cellIdx >= levelMap20.fastSpots.length) {
@@ -791,7 +759,7 @@ class Merchant extends en.Interactive {
                         if (flag24) {
                             var n78: Int;
                             for (i5 in n59...(n61 + 1)) {
-                                var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap22: LevelMap;
                                 var list3: Array<Int>;
                                 var n79: Int;
@@ -800,11 +768,7 @@ class Merchant extends en.Interactive {
                                 var flag26: Bool;
                                 if (!(n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n76 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n76 + i5 * levelMap21.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        if (rtOwner1._level == null) {
-                                            levelMap22 = null;
-                                        } else {
-                                            levelMap22 = rtOwner1._level.map;
-                                        }
+                                        levelMap22 = rtOwner1.getLevelMap();
                                         if (n76 >= 0 && n76 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
                                             collision3 = levelMap22.collisions[n76 + i5 * levelMap22.wid];
                                             if (collision3 & 8 != 0) {
@@ -828,7 +792,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var flag14: Bool;
                                 if (!flag26) {
-                                    var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit7: Int = cast(rtLimit1, Int);
                                     var wid10: Int;
                                     var cellIdx: Int = n76 + i5 * levelMap23.wid;
@@ -857,7 +821,7 @@ class Merchant extends en.Interactive {
                         } else {
                             var n83: Int;
                             for (i6 in n59...(n61 + 1)) {
-                                var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap25: LevelMap;
                                 var list4: Array<Int>;
                                 var n84: Int;
@@ -866,11 +830,7 @@ class Merchant extends en.Interactive {
                                 var flag27: Bool;
                                 if (!(i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei ? levelMap24.collisions[i6 + n76 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n76 * levelMap24.wid] & 4 == 0) {
                                     if (rtFlag1) {
-                                        if (rtOwner1._level == null) {
-                                            levelMap25 = null;
-                                        } else {
-                                            levelMap25 = rtOwner1._level.map;
-                                        }
+                                        levelMap25 = rtOwner1.getLevelMap();
                                         if (i6 >= 0 && i6 < levelMap25.wid && n76 >= 0 && n76 < levelMap25.hei) {
                                             collision4 = levelMap25.collisions[i6 + n76 * levelMap25.wid];
                                             if (collision4 & 8 != 0) {
@@ -894,7 +854,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var flag28: Bool;
                                 if (!flag27) {
-                                    var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit8: Int = cast(rtLimit1, Int);
                                     var wid13: Int;
                                     var cellIdx: Int = i6 + n76 * levelMap26.wid;

@@ -21,7 +21,7 @@ class Bat extends en.Mob {
         super.disableAllPhysics(true);
         this.frict = 0.92;
         this.attach = new tool.CPoint(this.cx, this.cy);
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var attachCx: Int = this.attach.cx;
         var aboveAttachCy: Int = this.attach.cy - 1;
         var flag: Bool = attachCx >= 0
@@ -73,7 +73,7 @@ class Bat extends en.Mob {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var eCx: Int = e.cx;
                     var eCy: Int = e.cy;
                     flag2 = eCx < 0 || eCx >= levelMap.wid || eCy < 0 || eCy >= levelMap.hei || levelMap.collisions[eCx + eCy * levelMap.wid] & 1 != 0;
@@ -95,14 +95,14 @@ class Bat extends en.Mob {
                     var n7: Int = centerCy;
                     var n8: Int = eCx;
                     var n9: Int = eCenterCy;
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var levelMap3: LevelMap;
                     var tileTest: Bool;
                     if ((cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) && (!(cx < 0 || cx >= levelMap2.wid || centerCy < 0 || centerCy >= levelMap2.hei || levelMap2.collisions[cx + centerCy * levelMap2.wid] & 1 != 0 && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0))) {
                         tileTest = true;
                     } else {
                         if (flag) {
-                            levelMap3 = (this._level == null ? null : this._level.map);
+                            levelMap3 = this.getLevelMap();
                             tileTest = cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei && (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; })));
                         } else {
                             tileTest = false;
@@ -110,7 +110,7 @@ class Bat extends en.Mob {
                     }
                     var flag5: Bool;
                     if (!tileTest) {
-                        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap4: LevelMap = this.getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -124,14 +124,14 @@ class Bat extends en.Mob {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap5: LevelMap = this.getLevelMap();
                         var levelMap6: LevelMap;
                         var tileTest: Bool;
                         if ((eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) && (!(eCx < 0 || eCx >= levelMap5.wid || eCenterCy < 0 || eCenterCy >= levelMap5.hei || levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0))) {
                             tileTest = true;
                         } else {
                             if (flag) {
-                                levelMap6 = (this._level == null ? null : this._level.map);
+                                levelMap6 = this.getLevelMap();
                                 tileTest = eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei && (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(eCx, eCenterCy + 1)) || ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[eCx + probeY * levelMap6.wid] & 512 != 0; })));
                             } else {
                                 tileTest = false;
@@ -139,7 +139,7 @@ class Bat extends en.Mob {
                         }
                         var flag8: Bool;
                         if (!tileTest) {
-                            var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap7: LevelMap = this.getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -189,7 +189,7 @@ class Bat extends en.Mob {
                         if (flag9) {
                             var n27: Int = n8 + 1;
                             for (i in n6...n27) {
-                                var levelMap8: LevelMap = (entity._level == null ? null : entity._level.map);
+                                var levelMap8: LevelMap = entity.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag11: Bool;
                                 if (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
@@ -204,7 +204,7 @@ class Bat extends en.Mob {
                                         var wid3: Int = levelMap8.wid;
                                         if (levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                             if (flag) {
-                                                levelMap9 = (entity._level == null ? null : entity._level.map);
+                                                levelMap9 = entity.getLevelMap();
                                                 flag11 = n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei && (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0 && (!(levelMap9.hasColl(n25, i + 1)) || ({ var probeY: Int = i - 1; n25 >= 0 && n25 < levelMap9.wid && probeY >= 0 && probeY < levelMap9.hei && levelMap9.collisions[n25 + probeY * levelMap9.wid] & 512 != 0; })));
                                             } else {
                                                 flag11 = false;
@@ -217,7 +217,7 @@ class Bat extends en.Mob {
                                     }
                                 } else {
                                     if (flag) {
-                                        levelMap9 = (entity._level == null ? null : entity._level.map);
+                                        levelMap9 = entity.getLevelMap();
                                         flag11 = n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei && (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0 && (!(levelMap9.hasColl(n25, i + 1)) || ({ var probeY: Int = i - 1; n25 >= 0 && n25 < levelMap9.wid && probeY >= 0 && probeY < levelMap9.hei && levelMap9.collisions[n25 + probeY * levelMap9.wid] & 512 != 0; })));
                                     } else {
                                         flag11 = false;
@@ -225,7 +225,7 @@ class Bat extends en.Mob {
                                 }
                                 var flag13: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (entity._level == null ? null : entity._level.map);
+                                    var levelMap10: LevelMap = entity.getLevelMap();
                                     var n28: Int = cast(n, Int);
                                     var wid4: Int = levelMap10.wid;
                                     var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -252,7 +252,7 @@ class Bat extends en.Mob {
                         } else {
                             var n31: Int = n8 + 1;
                             for (i2 in n6...n31) {
-                                var levelMap11: LevelMap = (entity._level == null ? null : entity._level.map);
+                                var levelMap11: LevelMap = entity.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag14: Bool;
                                 if (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) {
@@ -267,7 +267,7 @@ class Bat extends en.Mob {
                                         var wid6: Int = levelMap11.wid;
                                         if (levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                             if (flag) {
-                                                levelMap12 = (entity._level == null ? null : entity._level.map);
+                                                levelMap12 = entity.getLevelMap();
                                                 flag14 = i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei && (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(i2, n25 + 1)) || ({ var probeY: Int = n25 - 1; i2 >= 0 && i2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[i2 + probeY * levelMap12.wid] & 512 != 0; })));
                                             } else {
                                                 flag14 = false;
@@ -280,7 +280,7 @@ class Bat extends en.Mob {
                                     }
                                 } else {
                                     if (flag) {
-                                        levelMap12 = (entity._level == null ? null : entity._level.map);
+                                        levelMap12 = entity.getLevelMap();
                                         flag14 = i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei && (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(i2, n25 + 1)) || ({ var probeY: Int = n25 - 1; i2 >= 0 && i2 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[i2 + probeY * levelMap12.wid] & 512 != 0; })));
                                     } else {
                                         flag14 = false;
@@ -288,7 +288,7 @@ class Bat extends en.Mob {
                                 }
                                 var flag16: Bool;
                                 if (!flag14) {
-                                    var levelMap13: LevelMap = (entity._level == null ? null : entity._level.map);
+                                    var levelMap13: LevelMap = entity.getLevelMap();
                                     var n32: Int = cast(n, Int);
                                     var wid7: Int = levelMap13.wid;
                                     var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -388,7 +388,7 @@ class Bat extends en.Mob {
             }
             var levelMap14: LevelMap;
             if (flag3) {
-                levelMap14 = (this._level == null ? null : this._level.map);
+                levelMap14 = this.getLevelMap();
             } else {
                 return false;
             }
@@ -495,7 +495,7 @@ class Bat extends en.Mob {
     }
 
     public function commonBatAi(): Void {
-        var attachHasColl: Bool = ((this._level == null ? null : this._level.map)).hasColl(this.attach.cx, (this.attach.cy - 1));
+        var attachHasColl: Bool = (this.getLevelMap()).hasColl(this.attach.cx, (this.attach.cy - 1));
         if (!this.awake && this.canWakeUp() && (this.aTarget != null || !attachHasColl)) {
             this.wakeUp();
         }
@@ -508,11 +508,11 @@ class Bat extends en.Mob {
             if (Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) >= max || !attachHasColl) {
                 var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, max) : Array<h2d.col.IPoint>));
                 dh.keepOnly(function(element1) {
-                    var flag: Bool = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1))
-                        && !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
+                    var flag: Bool = (this.getLevelMap()).hasColl(element1.x, (element1.y - 1))
+                        && !((this.getLevelMap()).hasColl(element1.x, element1.y));
                     var result: Bool;
                     if (flag) {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         var cellIdx: Int = element1.x + element1.y * levelMap.wid;
                         var notResult: Bool;
                         if (cellIdx >= levelMap.fastSpots.length) {

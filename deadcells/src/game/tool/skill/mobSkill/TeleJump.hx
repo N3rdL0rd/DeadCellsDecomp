@@ -149,10 +149,7 @@ class TeleJump extends tool.skill.OldMobSkill {
 
     public dynamic function chargeAnimSequence(): Void {
         if (this.infos.chargeAnim != null) {
-            var loop: AnimManager = this.owner.spr.get_anim().play(this.infos.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(this.infos.chargeAnimSpd, Float);
-            }
+            this.owner.spr.get_anim().play(this.infos.chargeAnim, null, null).loop(null).setSpeed(cast(this.infos.chargeAnimSpd, Float));
         }
     }
 
@@ -169,11 +166,11 @@ class TeleJump extends tool.skill.OldMobSkill {
             if (!dh.all[i].out) {
                 var item2: h2d.col.IPoint = untyped dh.all[i].item;
                 var owner3: Entity = me.owner;
-                var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap: LevelMap = owner3.getLevelMap();
                 var noColl: Bool;
                 if (!(levelMap.hasColl(item2.x, item2.y - 1))) {
                     var owner2: Entity = me.owner;
-                    var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                    var levelMap2: LevelMap = owner2.getLevelMap();
                     noColl = !(levelMap2.hasColl(item2.x, item2.y));
                 } else {
                     noColl = false;
@@ -181,7 +178,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 var hasColl: Bool;
                 if (noColl) {
                     var owner4: Entity = me.owner;
-                    var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                    var levelMap3: LevelMap = owner4.getLevelMap();
                     hasColl = levelMap3.hasColl(item2.x, item2.y + 1);
                 } else {
                     hasColl = false;
@@ -222,7 +219,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             if (!dh.all[i4].out) {
                 var item5: h2d.col.IPoint = untyped dh.all[i4].item;
                 var owner5: Entity = me.owner;
-                var levelMap4: LevelMap = (owner5._level == null ? null : owner5._level.map);
+                var levelMap4: LevelMap = owner5.getLevelMap();
                 var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
                 all3.score += (levelMap4.platformGrid[item5.x + (item5.y + 1) * levelMap4.wid] != me.owner.get_pf() ? 3.0 : 0.0);
             }
@@ -231,7 +228,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             if (!dh.all[i5].out) {
                 var item6: h2d.col.IPoint = untyped dh.all[i5].item;
                 var owner6: Entity = me.owner;
-                var levelMap5: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                var levelMap5: LevelMap = owner6.getLevelMap();
                 var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
                 all4.score += (levelMap5.platformGrid[item6.x + (item6.y + 1) * levelMap5.wid] == (cast me.owner : en.Mob).aTarget.get_pf() ? 10.0 : 0.0);
             }
@@ -351,7 +348,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
-                    var levelMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                    var levelMap: LevelMap = owner6.getLevelMap();
                     var e1Cx3: Int = e.cx;
                     var e1Cy3: Int = e.cy;
                     flag3 = !(e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei)
@@ -376,7 +373,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                         var n8: Int = n4;
                         var n9: Int = cx2;
                         var n10: Int = n6;
-                        var levelMap2: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                        var levelMap2: LevelMap = owner6.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag4: Bool;
                         if (cx >= 0 && cx < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) {
@@ -384,11 +381,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 || levelMap2.collisions[cx + n4 * levelMap2.wid] & 1 != 0) {
                                 if (levelMap2.collisions[cx + n4 * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
-                                        if (owner6._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = owner6._level.map;
-                                        }
+                                        levelMap3 = owner6.getLevelMap();
                                         flag4 = cx >= 0
                                             && cx < levelMap3.wid
                                             && n4 >= 0
@@ -406,11 +399,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                             }
                         } else {
                             if (pickFlag) {
-                                if (owner6._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = owner6._level.map;
-                                }
+                                levelMap3 = owner6.getLevelMap();
                                 flag4 = cx >= 0
                                     && cx < levelMap3.wid
                                     && n4 >= 0
@@ -423,7 +412,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                         }
                         var flag6: Bool;
                         if (!flag4) {
-                            var levelMap4: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                            var levelMap4: LevelMap = owner6.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var cellIdx: Int = cx + n4 * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -439,7 +428,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                         }
                         var flag7: Bool;
                         if (flag6) {
-                            var levelMap5: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                            var levelMap5: LevelMap = owner6.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag8: Bool;
                             if (cx2 >= 0 && cx2 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei) {
@@ -447,11 +436,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     || levelMap5.collisions[cx2 + n6 * levelMap5.wid] & 1 != 0) {
                                     if (levelMap5.collisions[cx2 + n6 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner6._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = owner6._level.map;
-                                            }
+                                            levelMap6 = owner6.getLevelMap();
                                             flag8 = cx2 >= 0
                                                 && cx2 < levelMap6.wid
                                                 && n6 >= 0
@@ -469,11 +454,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner6._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = owner6._level.map;
-                                    }
+                                    levelMap6 = owner6.getLevelMap();
                                     flag8 = cx2 >= 0
                                         && cx2 < levelMap6.wid
                                         && n6 >= 0
@@ -486,7 +467,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                             }
                             var flag10: Bool;
                             if (!flag8) {
-                                var levelMap7: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                                var levelMap7: LevelMap = owner6.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var cellIdx: Int = cx2 + n6 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -537,7 +518,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                             var flag12: Bool = true;
                             if (flag11) {
                                 for (i in n7...n9 + 1) {
-                                    var levelMap8: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                                    var levelMap8: LevelMap = owner6.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag13: Bool;
                                     if (n24 >= 0 && n24 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
@@ -545,11 +526,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             || levelMap8.collisions[n24 + i * levelMap8.wid] & 1 != 0) {
                                             if (levelMap8.collisions[n24 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (owner6._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = owner6._level.map;
-                                                    }
+                                                    levelMap9 = owner6.getLevelMap();
                                                     flag13 = n24 >= 0
                                                         && n24 < levelMap9.wid
                                                         && i >= 0
@@ -567,11 +544,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (owner6._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = owner6._level.map;
-                                            }
+                                            levelMap9 = owner6.getLevelMap();
                                             flag13 = n24 >= 0
                                                 && n24 < levelMap9.wid
                                                 && i >= 0
@@ -584,7 +557,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     }
                                     var flag15: Bool;
                                     if (!flag13) {
-                                        var levelMap10: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                                        var levelMap10: LevelMap = owner6.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = n24 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -611,7 +584,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 }
                             } else {
                                 for (i2 in n7...n9 + 1) {
-                                    var levelMap11: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                                    var levelMap11: LevelMap = owner6.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag16: Bool;
                                     if (i2 >= 0 && i2 < levelMap11.wid && n24 >= 0 && n24 < levelMap11.hei) {
@@ -619,11 +592,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             || levelMap11.collisions[i2 + n24 * levelMap11.wid] & 1 != 0) {
                                             if (levelMap11.collisions[i2 + n24 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (owner6._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = owner6._level.map;
-                                                    }
+                                                    levelMap12 = owner6.getLevelMap();
                                                     flag16 = i2 >= 0
                                                         && i2 < levelMap12.wid
                                                         && n24 >= 0
@@ -641,11 +610,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (owner6._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = owner6._level.map;
-                                            }
+                                            levelMap12 = owner6.getLevelMap();
                                             flag16 = i2 >= 0
                                                 && i2 < levelMap12.wid
                                                 && n24 >= 0
@@ -658,7 +623,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     }
                                     var flag18: Bool;
                                     if (!flag16) {
-                                        var levelMap13: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                                        var levelMap13: LevelMap = owner6.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = i2 + n24 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {

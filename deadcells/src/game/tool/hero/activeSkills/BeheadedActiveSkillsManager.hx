@@ -325,7 +325,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             g.explodeSound = hxd.Res.sfx.active.active_etheral_door_deploy;
             var dx: Float = this.hero.dx + this.hero.dir * 0.3;
             var hero3: en.Hero = this.hero;
-            var flag: Bool = hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null && ((hero3._level == null ? null : hero3._level.map).hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero3._level == null ? null : hero3._level.map); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag: Bool = hero3._level != null && hero3.getLevelMap() != null && (hero3.getLevelMap().hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= hero3.getLevelMap().getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = hero3.getLevelMap(); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             g.throwFree(dx, (flag ? -0.2 : -0.4));
         } else {
             g.throwClassic(false);
@@ -470,7 +470,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             if ((gDx < 0.0 ? -gDx : gDx) < 0.2) {
                 g.dx = g.dir * 0.2;
             }
-            var flag2: Bool = g._level != null && (g._level == null ? null : g._level.map) != null && ((g._level == null ? null : g._level.map).hasColl(g.cx, g.cy + 1) && g.yr >= (g._level == null ? null : g._level.map).getGroundYr(g.cx, g.cy, g.xr, g.yr) && g.dy == 0.0 || !g.ignoreSlopes && Math.abs(g.dy) < 0.1 && ({ var slopeMap: LevelMap = (g._level == null ? null : g._level.map); var slopeX: Int = g.cx; var slopeY: Int = g.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool = g._level != null && g.getLevelMap() != null && (g.getLevelMap().hasColl(g.cx, g.cy + 1) && g.yr >= g.getLevelMap().getGroundYr(g.cx, g.cy, g.xr, g.yr) && g.dy == 0.0 || !g.ignoreSlopes && Math.abs(g.dy) < 0.1 && ({ var slopeMap: LevelMap = g.getLevelMap(); var slopeX: Int = g.cx; var slopeY: Int = g.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag2 && g.dy == 0.0) {
                 g.dy = -0.1;
             }

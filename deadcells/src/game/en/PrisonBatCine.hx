@@ -16,11 +16,7 @@ class PrisonBatCine extends Entity {
         this.baseWeight = 0.0;
         super.disableAllPhysics(true);
         this.radius = 24.0;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.big = big;
         var speed: Float = (big ? 9.0 : 0.7 + Math.random() * 0.7);
         this.speed = speed;

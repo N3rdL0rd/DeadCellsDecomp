@@ -334,7 +334,7 @@ class BaseballBat extends tool.Weapon {
                 if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag14 = false;
                 } else {
-                    var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                    var levelMap: LevelMap = owner4.getLevelMap();
                     var e1Cx15: Int = e.cx;
                     var e1Cy15: Int = e.cy;
                     flag14 = !(e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei)
@@ -359,7 +359,7 @@ class BaseballBat extends tool.Weapon {
                         var n10: Int = n6;
                         var n: Int = cx2;
                         var n2: Int = n8;
-                        var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap4: LevelMap = owner4.getLevelMap();
                         var levelMap2: LevelMap;
                         var collisions: Array<Int>;
                         var wid: Int;
@@ -371,11 +371,7 @@ class BaseballBat extends tool.Weapon {
                                 || levelMap4.collisions[cx + n6 * levelMap4.wid] & 1 != 0) {
                                 if (levelMap4.collisions[cx + n6 * levelMap4.wid] & 4 == 0) {
                                     if (pickFlag) {
-                                        if (owner4._level == null) {
-                                            levelMap2 = null;
-                                        } else {
-                                            levelMap2 = owner4._level.map;
-                                        }
+                                        levelMap2 = owner4.getLevelMap();
                                         if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                             collisions = cast levelMap2.collisions;
                                             wid = levelMap2.wid;
@@ -397,11 +393,7 @@ class BaseballBat extends tool.Weapon {
                             }
                         } else {
                             if (pickFlag) {
-                                if (owner4._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = owner4._level.map;
-                                }
+                                levelMap2 = owner4.getLevelMap();
                                 if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                     collisions = cast levelMap2.collisions;
                                     wid = levelMap2.wid;
@@ -418,7 +410,7 @@ class BaseballBat extends tool.Weapon {
                         }
                         var flag7: Bool;
                         if (!flag6) {
-                            var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap5: LevelMap = owner4.getLevelMap();
                             var pickLimit2: Int = cast(pickLimit, Int);
                             var cellIdx: Int = cx + n6 * levelMap5.wid;
                             if (cellIdx >= levelMap5.fastSpots.length) {
@@ -434,7 +426,7 @@ class BaseballBat extends tool.Weapon {
                         }
                         var flag16: Bool;
                         if (flag7) {
-                            var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap6: LevelMap = owner4.getLevelMap();
                             var levelMap3: LevelMap;
                             var collisions2: Array<Int>;
                             var wid2: Int;
@@ -446,11 +438,7 @@ class BaseballBat extends tool.Weapon {
                                     || levelMap6.collisions[cx2 + n8 * levelMap6.wid] & 1 != 0) {
                                     if (levelMap6.collisions[cx2 + n8 * levelMap6.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner4._level == null) {
-                                                levelMap3 = null;
-                                            } else {
-                                                levelMap3 = owner4._level.map;
-                                            }
+                                            levelMap3 = owner4.getLevelMap();
                                             if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                                 collisions2 = cast levelMap3.collisions;
                                                 wid2 = levelMap3.wid;
@@ -472,11 +460,7 @@ class BaseballBat extends tool.Weapon {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner4._level == null) {
-                                        levelMap3 = null;
-                                    } else {
-                                        levelMap3 = owner4._level.map;
-                                    }
+                                    levelMap3 = owner4.getLevelMap();
                                     if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                         collisions2 = cast levelMap3.collisions;
                                         wid2 = levelMap3.wid;
@@ -493,7 +477,7 @@ class BaseballBat extends tool.Weapon {
                             }
                             var flag10: Bool;
                             if (!flag8) {
-                                var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap7: LevelMap = owner4.getLevelMap();
                                 var pickLimit3: Int = cast(pickLimit, Int);
                                 var cellIdx: Int = cx2 + n8 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -544,7 +528,7 @@ class BaseballBat extends tool.Weapon {
                             var flag19: Bool = true;
                             if (flag18) {
                                 for (i in n9...n + 1) {
-                                    var levelMap8: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var levelMap8: LevelMap = owner4.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var collisions3: Array<Int>;
                                     var wid3: Int;
@@ -556,11 +540,7 @@ class BaseballBat extends tool.Weapon {
                                             || levelMap8.collisions[n3 + i * levelMap8.wid] & 1 != 0) {
                                             if (levelMap8.collisions[n3 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (owner4._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = owner4._level.map;
-                                                    }
+                                                    levelMap9 = owner4.getLevelMap();
                                                     if (n3 >= 0 && n3 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         collisions3 = cast levelMap9.collisions;
                                                         wid3 = levelMap9.wid;
@@ -582,11 +562,7 @@ class BaseballBat extends tool.Weapon {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (owner4._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = owner4._level.map;
-                                            }
+                                            levelMap9 = owner4.getLevelMap();
                                             if (n3 >= 0 && n3 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 collisions3 = cast levelMap9.collisions;
                                                 wid3 = levelMap9.wid;
@@ -603,7 +579,7 @@ class BaseballBat extends tool.Weapon {
                                     }
                                     var flag21: Bool;
                                     if (!flag12) {
-                                        var levelMap10: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap10: LevelMap = owner4.getLevelMap();
                                         var pickLimit4: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = n3 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -630,7 +606,7 @@ class BaseballBat extends tool.Weapon {
                                 }
                             } else {
                                 for (i2 in n9...n + 1) {
-                                    var levelMap11: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var levelMap11: LevelMap = owner4.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var collisions4: Array<Int>;
                                     var wid4: Int;
@@ -642,11 +618,7 @@ class BaseballBat extends tool.Weapon {
                                             || levelMap11.collisions[i2 + n3 * levelMap11.wid] & 1 != 0) {
                                             if (levelMap11.collisions[i2 + n3 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
-                                                    if (owner4._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = owner4._level.map;
-                                                    }
+                                                    levelMap12 = owner4.getLevelMap();
                                                     if (i2 >= 0 && i2 < levelMap12.wid && n3 >= 0 && n3 < levelMap12.hei) {
                                                         collisions4 = cast levelMap12.collisions;
                                                         wid4 = levelMap12.wid;
@@ -668,11 +640,7 @@ class BaseballBat extends tool.Weapon {
                                         }
                                     } else {
                                         if (pickFlag) {
-                                            if (owner4._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = owner4._level.map;
-                                            }
+                                            levelMap12 = owner4.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n3 >= 0 && n3 < levelMap12.hei) {
                                                 collisions4 = cast levelMap12.collisions;
                                                 wid4 = levelMap12.wid;
@@ -689,7 +657,7 @@ class BaseballBat extends tool.Weapon {
                                     }
                                     var flag24: Bool;
                                     if (!flag22) {
-                                        var levelMap13: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap13: LevelMap = owner4.getLevelMap();
                                         var pickLimit5: Int = cast(pickLimit, Int);
                                         var cellIdx: Int = i2 + n3 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {

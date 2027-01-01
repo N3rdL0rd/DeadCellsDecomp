@@ -153,11 +153,7 @@ class Spiker extends en.Mob {
                 var tr0_rtOwner0:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     var tr0_eCx: Int = e.cx;
                     var tr0_eCy: Int = e.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -177,19 +173,11 @@ class Spiker extends en.Mob {
                         var tr0_var29: Int = centerCy;
                         var tr0_var30: Int = eCx;
                         var tr0_var31: Int = eCenterCy;
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap2 = tr0_rtOwner0.getLevelMap();
                         var tr0_var37: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap3 = tr0_rtOwner0.getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -212,11 +200,7 @@ class Spiker extends en.Mob {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap4 = null;
-                            } else {
-                                levelMap4 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap4 = tr0_rtOwner0.getLevelMap();
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -231,19 +215,11 @@ class Spiker extends en.Mob {
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap5 = null;
-                            } else {
-                                levelMap5 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap5 = tr0_rtOwner0.getLevelMap();
                             var tr0_var44: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap6 = tr0_rtOwner0.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -266,11 +242,7 @@ class Spiker extends en.Mob {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap7 = null;
-                                } else {
-                                    levelMap7 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap7 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                 var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -319,19 +291,11 @@ class Spiker extends en.Mob {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap8 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap9 = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -354,11 +318,7 @@ class Spiker extends en.Mob {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap10 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -384,19 +344,11 @@ class Spiker extends en.Mob {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap11 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap12 = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -419,11 +371,7 @@ class Spiker extends en.Mob {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap13 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -530,19 +478,9 @@ class Spiker extends en.Mob {
         if (e.distToGroundCase() > 3.0) {
             return false;
         }
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         var this_Cx: Int = e.cx;
-        var levelMap2: LevelMap;
-        if (this._level == null) {
-            levelMap2 = null;
-        } else {
-            levelMap2 = this._level.map;
-        }
+        var levelMap2: LevelMap = this.getLevelMap();
         var groundY: Int = levelMap2.getGroundY(e.cx, e.cy);
         var pf: Platform = levelMap.platformGrid[this_Cx + groundY * levelMap.wid];
         if (pf == null) {
@@ -558,7 +496,7 @@ class Spiker extends en.Mob {
         this.skewTimer = 0.0;
         var baseX = this.diffLayer == 0 ? this.aTarget.cx : this.cx;
             var baseY = this.diffLayer == 0 ? this.aTarget.cy : this.cy;
-            this.tcy = (this._level == null ? null : this._level.map).getGroundY(baseX, baseY);
+            this.tcy = this.getLevelMap().getGroundY(baseX, baseY);
         this.left = baseX;
         while (true) {
             var diff: Float = this.left - baseX;
@@ -566,11 +504,7 @@ class Spiker extends en.Mob {
             var propsDistance: Float = cast(inf.props.distance, Float);
             var hasColl: Bool;
             if (propsDistance >= absDiff) {
-                if (this._level == null) {
-                    n5 = null;
-                } else {
-                    n5 = this._level.map;
-                }
+                n5 = this.getLevelMap();
                 var n11: Int = this.left - 1;
                 var n6: Int = this.tcy + 1;
                 hasColl = n5.hasColl(n11, n6);
@@ -579,11 +513,7 @@ class Spiker extends en.Mob {
             }
             var flag3: Bool;
             if (hasColl) {
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 var n12: Int = this.left - 1;
                 var tcy2: Int = this.tcy;
                 flag3 = !(levelMap4.hasColl(n12, tcy2));
@@ -603,12 +533,7 @@ class Spiker extends en.Mob {
             var propsDistance2: Float = cast(inf.props.distance, Float);
             var hasColl2: Bool;
             if (propsDistance2 >= absDiff) {
-                var levelMap5: LevelMap;
-                if (this._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = this._level.map;
-                }
+                var levelMap5: LevelMap = this.getLevelMap();
                 var n9: Int = this.right + 1;
                 var n13: Int = this.tcy + 1;
                 hasColl2 = levelMap5.hasColl(n9, n13);
@@ -617,12 +542,7 @@ class Spiker extends en.Mob {
             }
             var flag4: Bool;
             if (hasColl2) {
-                var levelMap6: LevelMap;
-                if (this._level == null) {
-                    levelMap6 = null;
-                } else {
-                    levelMap6 = this._level.map;
-                }
+                var levelMap6: LevelMap = this.getLevelMap();
                 var n14: Int = this.right + 1;
                 var tcy3: Int = this.tcy;
                 flag4 = !(levelMap6.hasColl(n14, tcy3));
@@ -653,12 +573,7 @@ class Spiker extends en.Mob {
         if (!value) {
             var n3: Int = this.right + 1;
             for (tcx in this.left...n3) {
-                var levelMap7: LevelMap;
-                if (this._level == null) {
-                    levelMap7 = null;
-                } else {
-                    levelMap7 = this._level.map;
-                }
+                var levelMap7: LevelMap = this.getLevelMap();
                 var n10: Int = this.tcy + 1;
                 if (levelMap7.hasColl(tcx, n10)) {
                     this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, (this.tcy + 1) * 24, r);
@@ -678,11 +593,7 @@ class Spiker extends en.Mob {
         this.squash = 1.0;
 
         for (tcx in this.left...this.right + 1) {
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            levelMap3 = this.getLevelMap();
             this2 = this;
             tcy2 = this2.tcy;
 
@@ -768,10 +679,7 @@ class Spiker extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
         for (e in this.spikes) {
             e.e.set_visible(e.t >= 0.0);
             e.t += 0.01 * super.get_tmod();

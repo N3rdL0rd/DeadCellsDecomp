@@ -9,11 +9,7 @@ class HotkBossCellNote extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int) {
         super(lvl, x, y);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
     }
 
     public override function init(): Void {

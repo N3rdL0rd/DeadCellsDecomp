@@ -242,15 +242,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.1;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        pr.Game.ME.curLevel.viewport.slowDown(99999.0, 0.1);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null);
@@ -261,9 +253,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
         this.onDisposeCb = function() {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         var arg0EndMask: h2d.Graphics = this.endMask;
         if (arg0EndMask != null && arg0EndMask.parent != null) {
             arg0EndMask.parent.removeChild(arg0EndMask);

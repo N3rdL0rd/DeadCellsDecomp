@@ -276,7 +276,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     hasDlc = true;
                 }
-                if (hasDlc && !(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem(blueprint.itemId.toString()) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= blueprint.minDifficulty) {
+                if (hasDlc && !this.getUser().itemMeta.hasRevealedItem(blueprint.itemId.toString()) && this.getUser().br_getDifficulty() >= blueprint.minDifficulty) {
                     if (blueprint.rarity.id == Data.BlueprintDropKind.OverrideLimit) {
                         this.pushBlueprintInList(blueprint.itemId.toString());
                     } else if (blueprintAddedCount == 0) {
@@ -289,7 +289,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._infos = Data.mob.byId.get(this.type);
             }
             for (metaItem in this._infos.metaItems.castArray()) {
-                if (!this._level.game.hero.inventory.hasAspect() && !(this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem(metaItem.itemId.toString()) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= metaItem.minDifficulty) {
+                if (!this._level.game.hero.inventory.hasAspect() && !this.getUser().itemMeta.hasPermanentItem(metaItem.itemId.toString()) && this.getUser().br_getDifficulty() >= metaItem.minDifficulty) {
                     var item: tool.InventItem = tool.InventItem.fromItem(metaItem.itemId.toString(), null);
                     this.loots.push(LootType.InvItem(item));
                 }
@@ -577,7 +577,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd10: tool.Cooldown = this.cd;
         cd10.setF("waitTime", 99999.0 * this.cd.baseFps, false);
         var gc: GameCinematic = new GameCinematic();
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.counters.set("killedDookuBeast", 1);
         if (a != null && a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.VampireKiller)) {
             this._level.game.endGameAchievements.push(EAchievement.FEAT_VKILLER_KILL_DOOKU);
@@ -3741,7 +3741,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function createAlly(posX: Int, posY: Int, k: String, elite: Null<Bool> = false): en.Mob {
         var level2: pr.Level = this._level;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var e: en.Mob = en.Mob.create(k, level2, posX, posY, levelMap.mobDmgTier);
         e.setAffectS(35, 99999.0);
         e.setAffectS(63, 3.0);

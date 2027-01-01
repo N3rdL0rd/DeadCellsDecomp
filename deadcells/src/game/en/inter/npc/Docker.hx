@@ -9,10 +9,7 @@ class Docker extends en.inter.Npc {
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.Docker);
         super.autoPlace(r, "docker", null);
-        if (this.onDirChange != null && this.dir != -1) {
-            this.onDirChange(-1);
-        }
-        @:bypassAccessor this.dir = -1;
+        this.dir = -1;
         this.greetDistance = 10;
     }
 

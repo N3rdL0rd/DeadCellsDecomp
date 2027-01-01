@@ -16,18 +16,10 @@ class ShopStall extends en.Deco {
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, type: MerchantType) {
         super(lvl, x, y);
         this.type = type;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         if (type == MerchantType.Heals) {
             var e: Entity = this;
-            var dir3: Int = (e.dir * -1 >= 0 ? 1 : -1);
-            if (e.onDirChange != null && e.dir != dir3) {
-                e.onDirChange(dir3);
-            }
-            @:bypassAccessor e.dir = dir3;
+            e.dir = e.dir * -1;
         }
         this.onScreenPadding = 300;
     }

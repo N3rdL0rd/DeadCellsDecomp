@@ -83,7 +83,7 @@ class VineLadder extends en.Interactive {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         HUD.ME.minimap.stopTracking(this);
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         if (user.itemMeta.hasPermanentItem("LadderKey")) {
             HUD.ME.minimap.track(this, 61719, "minimapVine", null, null, null, null, null);
         }
@@ -116,7 +116,7 @@ class VineLadder extends en.Interactive {
             var entity: Entity = this;
             var hasColl: Bool;
             if (Std.is(by, en.inter.Door) || Std.is(by, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var byCx: Int = by.cx;
                 var byCy: Int = by.cy;
                 hasColl = levelMap.hasColl(byCx, byCy);
@@ -138,16 +138,12 @@ class VineLadder extends en.Interactive {
             var n7: Int = centerCy;
             var n8: Int = byCx;
             var n9: Int = byCenterCy;
-            var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+            var levelMap2: LevelMap = (this : Entity).getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                 if (flag) {
-                    if ((this : Entity)._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = (this : Entity)._level.map;
-                    }
+                    levelMap3 = (this : Entity).getLevelMap();
                     if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                         if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -170,7 +166,7 @@ class VineLadder extends en.Interactive {
             }
             var flag3: Bool;
             if (!flag2) {
-                var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap4: LevelMap = (this : Entity).getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = cx + centerCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -184,16 +180,12 @@ class VineLadder extends en.Interactive {
             }
             var flag4: Bool;
             if (flag3) {
-                var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap6: LevelMap = (this : Entity).getLevelMap();
                 var levelMap5: LevelMap;
                 var flag5: Bool;
                 if (!(byCx >= 0 && byCx < levelMap6.wid && byCenterCy >= 0 && byCenterCy < levelMap6.hei) || levelMap6.hasColl(byCx, byCenterCy) && levelMap6.collisions[byCx + byCenterCy * levelMap6.wid] & 4 == 0) {
                     if (flag) {
-                        if ((this : Entity)._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = (this : Entity)._level.map;
-                        }
+                        levelMap5 = (this : Entity).getLevelMap();
                         if (byCx >= 0 && byCx < levelMap5.wid && byCenterCy >= 0 && byCenterCy < levelMap5.hei) {
                             if (levelMap5.collisions[byCx + byCenterCy * levelMap5.wid] & 8 != 0) {
                                 if (levelMap5.hasColl(byCx, byCenterCy + 1)) {
@@ -216,7 +208,7 @@ class VineLadder extends en.Interactive {
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap7: LevelMap = (this : Entity).getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = byCx + byCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -265,16 +257,12 @@ class VineLadder extends en.Interactive {
             if (flag7) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap8: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap8: LevelMap = entity.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = entity._level.map;
-                            }
+                            levelMap9 = entity.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                     if (levelMap9.hasColl(n25, i + 1)) {
@@ -297,7 +285,7 @@ class VineLadder extends en.Interactive {
                     }
                     var flag9: Bool;
                     if (!flag8) {
-                        var levelMap10: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap10: LevelMap = entity.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -324,16 +312,12 @@ class VineLadder extends en.Interactive {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap11: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap11: LevelMap = entity.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag) {
-                            if (entity._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = entity._level.map;
-                            }
+                            levelMap12 = entity.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                     if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -356,7 +340,7 @@ class VineLadder extends en.Interactive {
                     }
                     var flag11: Bool;
                     if (!flag10) {
-                        var levelMap13: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap13: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -488,58 +472,58 @@ class VineLadder extends en.Interactive {
         if (this.goingUp) {
             y = this.cy;
             while (true) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 if (levelMap.hasColl(cx2, y)) {
                     break;
                 }
                 if (y == this.cy) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     levelMap2.addSpot(2, this.cx, y);
                 }
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var cx3: Float = this.cx;
                 var cy: Float = y;
                 levelMap3.addSpot(0, cx3, cy);
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 var cx4: Float = this.cx;
                 var cy2: Float = y;
                 levelMap4.addSpot(18, cx4, cy2);
                 y--;
                 this.ladderHei++;
             }
-            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap5: LevelMap = this.getLevelMap();
             levelMap5.addSpot(1, this.cx, y - 1);
-            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap6: LevelMap = this.getLevelMap();
             levelMap6.addSpot(18, this.cx, y - 1);
         } else {
             var foundHole: Bool = false;
-            var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap7: LevelMap = this.getLevelMap();
             levelMap7.addSpot(1, this.cx, this.cy);
             y = this.cy + 1;
             while (true) {
-                if (!(!foundHole || !((this._level == null ? null : this._level.map).hasColl(this.cx, y)))) {
+                if (!(!foundHole || !(this.getLevelMap().hasColl(this.cx, y)))) {
                     break;
                 }
-                var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap9: LevelMap = this.getLevelMap();
                 var cx6: Int = this.cx;
                 if (levelMap9.hasColl(cx6, y)) {
                     foundHole = true;
                 }
-                var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap10: LevelMap = this.getLevelMap();
                 var cx7: Float = this.cx;
                 var cy: Float = y;
                 levelMap10.addSpot(0, cx7, cy);
-                var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap11: LevelMap = this.getLevelMap();
                 var cx8: Float = this.cx;
                 var cy2: Float = y;
                 levelMap11.addSpot(18, cx8, cy2);
                 y++;
                 this.ladderHei++;
             }
-            var levelMap12: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap12: LevelMap = this.getLevelMap();
             levelMap12.addSpot(2, this.cx, y);
-            var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap13: LevelMap = this.getLevelMap();
             levelMap13.addSpot(18, this.cx, y);
         }
         var onScreenPadding: Int = this.onScreenPadding;
@@ -559,7 +543,7 @@ class VineLadder extends en.Interactive {
         if (this.goingUp) {
             var y = this.cy;
             while (true) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var spotK = 1;
                 var rpvar70 = this.cx + Std.int(y) * levelMap.wid;
                 var flag: Bool;
@@ -572,7 +556,7 @@ class VineLadder extends en.Interactive {
                 if (flag) {
                     break;
                 }
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var spotK2 = 1;
                 var rpvar26 = this.cx + (y - 1) * levelMap2.wid;
                 var isLast: Bool;
@@ -614,7 +598,7 @@ class VineLadder extends en.Interactive {
             var y = this.cy;
             var first: Bool = true;
             while (true) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap3: LevelMap = this.getLevelMap();
                 var spotK3 = 2;
                 var rpvar132 = this.cx + Std.int(y) * levelMap3.wid;
                 var flag2: Bool;

@@ -894,7 +894,7 @@ class CollectorSpin extends Power {
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag6 = false;
                     } else {
-                        var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap: LevelMap = owner4.getLevelMap();
                         var e1Cx15: Int = e2.cx;
                         var e1Cy15: Int = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
@@ -933,7 +933,7 @@ class CollectorSpin extends Power {
                             var n2: Int = n6;
                             var n: Int = cx2;
                             var n3: Int = n8;
-                            var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap4: LevelMap = owner4.getLevelMap();
                             var levelMap2: LevelMap;
                             var collisions: Array<Int>;
                             var wid: Int;
@@ -952,11 +952,7 @@ class CollectorSpin extends Power {
                                     var wid5: Int = levelMap4.wid;
                                     if (levelMap4.collisions[cx + n6 * levelMap4.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner4._level == null) {
-                                                levelMap2 = null;
-                                            } else {
-                                                levelMap2 = owner4._level.map;
-                                            }
+                                            levelMap2 = owner4.getLevelMap();
                                             if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                                 collisions = cast levelMap2.collisions;
                                                 wid = levelMap2.wid;
@@ -978,11 +974,7 @@ class CollectorSpin extends Power {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner4._level == null) {
-                                        levelMap2 = null;
-                                    } else {
-                                        levelMap2 = owner4._level.map;
-                                    }
+                                    levelMap2 = owner4.getLevelMap();
                                     if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                         collisions = cast levelMap2.collisions;
                                         wid = levelMap2.wid;
@@ -999,7 +991,7 @@ class CollectorSpin extends Power {
                             }
                             var flag9: Bool;
                             if (!flag14) {
-                                var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap5: LevelMap = owner4.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid6: Int = levelMap5.wid;
                                 var cellIdx: Int = cx + n6 * levelMap5.wid;
@@ -1016,7 +1008,7 @@ class CollectorSpin extends Power {
                             }
                             var flag17: Bool;
                             if (flag9) {
-                                var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap6: LevelMap = owner4.getLevelMap();
                                 var levelMap3: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid15: Int;
@@ -1035,11 +1027,7 @@ class CollectorSpin extends Power {
                                         var wid8: Int = levelMap6.wid;
                                         if (levelMap6.collisions[cx2 + n8 * levelMap6.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (owner4._level == null) {
-                                                    levelMap3 = null;
-                                                } else {
-                                                    levelMap3 = owner4._level.map;
-                                                }
+                                                levelMap3 = owner4.getLevelMap();
                                                 if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                                     collisions2 = cast levelMap3.collisions;
                                                     wid15 = levelMap3.wid;
@@ -1061,11 +1049,7 @@ class CollectorSpin extends Power {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (owner4._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = owner4._level.map;
-                                        }
+                                        levelMap3 = owner4.getLevelMap();
                                         if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                             collisions2 = cast levelMap3.collisions;
                                             wid15 = levelMap3.wid;
@@ -1082,7 +1066,7 @@ class CollectorSpin extends Power {
                                 }
                                 var flag19: Bool;
                                 if (!flag10) {
-                                    var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var levelMap7: LevelMap = owner4.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid9: Int = levelMap7.wid;
                                     var cellIdx: Int = cx2 + n8 * levelMap7.wid;
@@ -1135,7 +1119,7 @@ class CollectorSpin extends Power {
                                 if (flag20) {
                                     var n26: Int = n + 1;
                                     for (i in n9...n26) {
-                                        var levelMap8: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap8: LevelMap = owner4.getLevelMap();
                                         var levelMap9: LevelMap;
                                         var collisions3: Array<Int>;
                                         var wid16: Int;
@@ -1154,11 +1138,7 @@ class CollectorSpin extends Power {
                                                 var wid10: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n4 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner4._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = owner4._level.map;
-                                                        }
+                                                        levelMap9 = owner4.getLevelMap();
                                                         if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                             collisions3 = cast levelMap9.collisions;
                                                             wid16 = levelMap9.wid;
@@ -1180,11 +1160,7 @@ class CollectorSpin extends Power {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner4._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = owner4._level.map;
-                                                }
+                                                levelMap9 = owner4.getLevelMap();
                                                 if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     collisions3 = cast levelMap9.collisions;
                                                     wid16 = levelMap9.wid;
@@ -1201,7 +1177,7 @@ class CollectorSpin extends Power {
                                         }
                                         var flag16: Bool;
                                         if (!flag13) {
-                                            var levelMap10: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                            var levelMap10: LevelMap = owner4.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid11: Int = levelMap10.wid;
                                             var cellIdx: Int = n4 + i * levelMap10.wid;
@@ -1230,7 +1206,7 @@ class CollectorSpin extends Power {
                                 } else {
                                     var n30: Int = n + 1;
                                     for (i2 in n9...n30) {
-                                        var levelMap11: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap11: LevelMap = owner4.getLevelMap();
                                         var levelMap12: LevelMap;
                                         var collisions4: Array<Int>;
                                         var wid17: Int;
@@ -1249,11 +1225,7 @@ class CollectorSpin extends Power {
                                                 var wid13: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i2 + n4 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner4._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = owner4._level.map;
-                                                        }
+                                                        levelMap12 = owner4.getLevelMap();
                                                         if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
                                                             collisions4 = cast levelMap12.collisions;
                                                             wid17 = levelMap12.wid;
@@ -1275,11 +1247,7 @@ class CollectorSpin extends Power {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner4._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = owner4._level.map;
-                                                }
+                                                levelMap12 = owner4.getLevelMap();
                                                 if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
                                                     collisions4 = cast levelMap12.collisions;
                                                     wid17 = levelMap12.wid;
@@ -1296,7 +1264,7 @@ class CollectorSpin extends Power {
                                         }
                                         var flag25: Bool;
                                         if (!flag23) {
-                                            var levelMap13: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                            var levelMap13: LevelMap = owner4.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid14: Int = levelMap13.wid;
                                             var cellIdx: Int = i2 + n4 * levelMap13.wid;

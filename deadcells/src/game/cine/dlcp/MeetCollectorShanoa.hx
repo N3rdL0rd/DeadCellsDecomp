@@ -36,8 +36,7 @@ class MeetCollectorShanoa extends GameCinematic {
         this.bars = 0.0;
         super.closeAllSays();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         pr.Game.ME.user.story.incNpcProgress(NpcId.CollectorShanoa);
         new CollectorPanel(this.shanoa);
     }

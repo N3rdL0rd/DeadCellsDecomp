@@ -48,16 +48,16 @@ class SoreLooser extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap4 = this._level == null ? null : this._level.map;
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                levelMap = this._level == null ? null : this._level.map;
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this._level == null ? null : this._level.map;
+                    levelMap2 = this.getLevelMap();
                     if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this._level == null ? null : this._level.map;
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -65,7 +65,7 @@ class SoreLooser extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this._level == null ? null : this._level.map;
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -93,16 +93,16 @@ class SoreLooser extends en.Mob {
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap4 = this._level == null ? null : this._level.map;
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                levelMap = this._level == null ? null : this._level.map;
+                levelMap = this.getLevelMap();
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
-                    levelMap2 = this._level == null ? null : this._level.map;
+                    levelMap2 = this.getLevelMap();
                     if (this.yr >= levelMap2.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap3 = this._level == null ? null : this._level.map;
+                            levelMap3 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -110,7 +110,7 @@ class SoreLooser extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap3 = this._level == null ? null : this._level.map;
+                        levelMap3 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -278,23 +278,19 @@ class SoreLooser extends en.Mob {
             var distCx: Float = (dx < 0.0 ? -dx : dx);
             var flag: Bool;
             if (this._level != null) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -312,23 +308,19 @@ class SoreLooser extends en.Mob {
             if (flag) {
                 var aTarget2: Entity = this.aTarget;
                 if (aTarget2._level != null) {
-                    var levelMap4: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
+                    var levelMap4: LevelMap = aTarget2.getLevelMap();
                     if (levelMap4 != null) {
-                        var levelMap5: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
+                        var levelMap5: LevelMap = aTarget2.getLevelMap();
                         var cx3: Int = aTarget2.cx;
                         var belowATargetCy: Int = aTarget2.cy + 1;
                         var levelMap6: LevelMap;
                         var cx6: Int;
                         var cy2: Int;
-                        if ((levelMap5.hasColl(cx3, belowATargetCy)) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
+                        if ((levelMap5.hasColl(cx3, belowATargetCy)) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
                             flag2 = true;
                         } else {
                             if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                                if (aTarget2._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = aTarget2._level.map;
-                                }
+                                levelMap6 = aTarget2.getLevelMap();
                                 cx6 = aTarget2.cx;
                                 cy2 = aTarget2.cy;
                                 flag2 = cx6 >= 0 && cx6 < levelMap6.wid && cy2 >= 0 && cy2 < levelMap6.hei && levelMap6.collisions[cx6 + cy2 * levelMap6.wid] & 512 != 0;
@@ -351,34 +343,26 @@ class SoreLooser extends en.Mob {
             if (this.dx == 0.0 && !this.move.hasTarget()) {
                 var aTarget4: Entity = this.aTarget;
                 var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                var dir2: Int = (dir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir2) {
-                    this.onDirChange(dir2);
-                }
-                @:bypassAccessor this.dir = dir2;
+                this.dir = dir;
             }
         } else {
             super.behaviour_platformPatrol();
         }
         var flag3: Bool;
         if (this._level != null) {
-            var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap7: LevelMap = this.getLevelMap();
             if (levelMap7 != null) {
-                var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap8: LevelMap = this.getLevelMap();
                 var cx4: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
                 var levelMap9: LevelMap;
                 var cx7: Int;
                 var cy3: Int;
-                if ((levelMap8.hasColl(cx4, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap8.hasColl(cx4, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag3 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap9 = null;
-                        } else {
-                            levelMap9 = this._level.map;
-                        }
+                        levelMap9 = this.getLevelMap();
                         cx7 = this.cx;
                         cy3 = this.cy;
                         flag3 = cx7 >= 0 && cx7 < levelMap9.wid && cy3 >= 0 && cy3 < levelMap9.hei && levelMap9.collisions[cx7 + cy3 * levelMap9.wid] & 512 != 0;
@@ -396,23 +380,19 @@ class SoreLooser extends en.Mob {
         if (flag3 && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget5: Entity = this.aTarget;
             if (aTarget5._level != null) {
-                var levelMap10: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
+                var levelMap10: LevelMap = aTarget5.getLevelMap();
                 if (levelMap10 != null) {
-                    var levelMap11: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
+                    var levelMap11: LevelMap = aTarget5.getLevelMap();
                     var cx5: Int = aTarget5.cx;
                     var belowATargetCy: Int = aTarget5.cy + 1;
                     var levelMap12: LevelMap;
                     var cx8: Int;
                     var cy4: Int;
-                    if ((levelMap11.hasColl(cx5, belowATargetCy)) && aTarget5.yr >= (aTarget5._level == null ? null : aTarget5._level.map).getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0) {
+                    if ((levelMap11.hasColl(cx5, belowATargetCy)) && aTarget5.yr >= aTarget5.getLevelMap().getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0) {
                         flag4 = true;
                     } else {
                         if (!aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1) {
-                            if (aTarget5._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = aTarget5._level.map;
-                            }
+                            levelMap12 = aTarget5.getLevelMap();
                             cx8 = aTarget5.cx;
                             cy4 = aTarget5.cy;
                             flag4 = cx8 >= 0 && cx8 < levelMap12.wid && cy4 >= 0 && cy4 < levelMap12.hei && levelMap12.collisions[cx8 + cy4 * levelMap12.wid] & 512 != 0;

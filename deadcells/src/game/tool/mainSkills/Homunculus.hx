@@ -67,10 +67,7 @@ class Homunculus extends tool.HeroMainSkill {
 
     public override function onStart(): Void {
         super.onStart();
-        var play: AnimManager = this.hero.spr.get_anim().play("headPopStart", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 3.0;
-        }
+        this.hero.spr.get_anim().play("headPopStart", null, null).setSpeed(3.0);
     }
 
     public override function onEnd(): Void {
@@ -85,12 +82,7 @@ class Homunculus extends tool.HeroMainSkill {
         this.hero.clearFocus();
         this.hero.onInvisibilityBreakingAction();
         var hero: en.Hero = this.hero;
-        var user: User;
-        if (hero._level == null) {
-            user = null;
-        } else {
-            user = hero._level.game.user;
-        }
+        var user: User = hero.getUser();
         if (user.tutorial.complete("homunculus") && hero.tutoTip != null) {
             hero.tutoTip.hide();
         }

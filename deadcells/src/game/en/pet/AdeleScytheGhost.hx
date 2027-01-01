@@ -386,11 +386,7 @@ class AdeleScytheGhost extends en.Mob {
         } else {
             dir = ((arg0ChargeTarget.cx + arg0ChargeTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         if (!this.hasChargedOnce) {
             this.dx = -this.dir * cast(this.chargeInf.props.bump, Float);
             this.dy = (-1.0 + Math.random() * 2.0) * cast(this.chargeInf.props.bump, Float);
@@ -400,11 +396,7 @@ class AdeleScytheGhost extends en.Mob {
         this.charge.dynOnCharging = function(r: Float) {
         var angToTarget: Float;
         var arg0ChargeTarget: en.Mob = this.chargeTarget;
-        var dir3: Int = (((arg0ChargeTarget == null ? this.dir : ((arg0ChargeTarget.cx + arg0ChargeTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir3) {
-            this.onDirChange(dir3);
-        }
-        @:bypassAccessor this.dir = dir3;
+        this.dir = (arg0ChargeTarget == null ? this.dir : ((arg0ChargeTarget.cx + arg0ChargeTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var arg0ChargeTarget2: en.Mob = this.chargeTarget;
         if (arg0ChargeTarget2 == null) {
             angToTarget = 0.0;
@@ -597,7 +589,7 @@ class AdeleScytheGhost extends en.Mob {
             var rtLimit0:Null<Int> = null;
             var this2: Entity = this;
             var rtOwner0:Entity = this;
-            if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle) ? (this._level == null ? null : this._level.map).hasColl(e.cx, e.cy) : false)) {
+            if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle) ? this.getLevelMap().hasColl(e.cx, e.cy) : false)) {
                 flag2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -609,10 +601,10 @@ class AdeleScytheGhost extends en.Mob {
                     var n25: Int = centerCy;
                     var infosFlagsProps: Int = eCx;
                     var n26: Int = eCenterCy;
-                    var levelMap2: LevelMap = (this2._level == null ? null : this2._level.map);
+                    var levelMap2: LevelMap = this2.getLevelMap();
                     var flag3: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
-                        var levelMap: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var levelMap: LevelMap = this2.getLevelMap();
                         if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                             if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                 if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -632,7 +624,7 @@ class AdeleScytheGhost extends en.Mob {
                     }
                     var flag4: Bool;
                     if (!flag3) {
-                        var levelMap3: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var levelMap3: LevelMap = this2.getLevelMap();
                         var rtLimit: Int = cast(rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap3.wid;
                         if (cellIdx >= levelMap3.fastSpots.length) {
@@ -646,10 +638,10 @@ class AdeleScytheGhost extends en.Mob {
                     }
                     var flag7: Bool;
                     if (flag4) {
-                        var levelMap4: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var levelMap4: LevelMap = this2.getLevelMap();
                         var flag5: Bool;
                         if (!(eCx >= 0 && eCx < levelMap4.wid && eCenterCy >= 0 && eCenterCy < levelMap4.hei) || levelMap4.hasColl(eCx, eCenterCy) && levelMap4.collisions[eCx + eCenterCy * levelMap4.wid] & 4 == 0) {
-                            var levelMap5: LevelMap = (this2._level == null ? null : this2._level.map);
+                            var levelMap5: LevelMap = this2.getLevelMap();
                             if (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) {
                                 if (levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 8 != 0) {
                                     if (levelMap5.hasColl(eCx, eCenterCy + 1)) {
@@ -669,7 +661,7 @@ class AdeleScytheGhost extends en.Mob {
                         }
                         var flag6: Bool;
                         if (!flag5) {
-                            var levelMap6: LevelMap = (this2._level == null ? null : this2._level.map);
+                            var levelMap6: LevelMap = this2.getLevelMap();
                             var rtLimit2: Int = cast(rtLimit0, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap6.wid;
                             if (cellIdx >= levelMap6.fastSpots.length) {
@@ -715,10 +707,10 @@ class AdeleScytheGhost extends en.Mob {
                         var flag25: Bool = true;
                         if (flag24) {
                             for (i in infosFlagsProps3...(infosFlagsProps + 1)) {
-                                var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var levelMap7: LevelMap = this2.getLevelMap();
                                 var str: Bool;
                                 if (!(n37 >= 0 && n37 < levelMap7.wid && i >= 0 && i < levelMap7.hei) || (n37 >= 0 && n37 < levelMap7.wid && i >= 0 && i < levelMap7.hei ? levelMap7.collisions[n37 + i * levelMap7.wid] & 1 != 0 : true) && levelMap7.collisions[n37 + i * levelMap7.wid] & 4 == 0) {
-                                    var levelMap8: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap8: LevelMap = this2.getLevelMap();
                                     if (n37 >= 0 && n37 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                         if (levelMap8.collisions[n37 + i * levelMap8.wid] & 8 != 0) {
                                             if (levelMap8.hasColl(n37, i + 1)) {
@@ -738,7 +730,7 @@ class AdeleScytheGhost extends en.Mob {
                                 }
                                 var flag9: Bool;
                                 if (!str) {
-                                    var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap9: LevelMap = this2.getLevelMap();
                                     var rtLimit3: Int = cast(rtLimit0, Int);
                                     var cellIdx: Int = n37 + i * levelMap9.wid;
                                     if (cellIdx >= levelMap9.fastSpots.length) {
@@ -764,10 +756,10 @@ class AdeleScytheGhost extends en.Mob {
                             }
                         } else {
                             for (i2 in infosFlagsProps3...(infosFlagsProps + 1)) {
-                                var levelMap10: LevelMap = (this2._level == null ? null : this2._level.map);
+                                var levelMap10: LevelMap = this2.getLevelMap();
                                 var flag11: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap10.wid && n37 >= 0 && n37 < levelMap10.hei) || (i2 >= 0 && i2 < levelMap10.wid && n37 >= 0 && n37 < levelMap10.hei ? levelMap10.collisions[i2 + n37 * levelMap10.wid] & 1 != 0 : true) && levelMap10.collisions[i2 + n37 * levelMap10.wid] & 4 == 0) {
-                                    var levelMap11: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap11: LevelMap = this2.getLevelMap();
                                     if (i2 >= 0 && i2 < levelMap11.wid && n37 >= 0 && n37 < levelMap11.hei) {
                                         if (levelMap11.collisions[i2 + n37 * levelMap11.wid] & 8 != 0) {
                                             if (levelMap11.hasColl(i2, n37 + 1)) {
@@ -787,7 +779,7 @@ class AdeleScytheGhost extends en.Mob {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap12: LevelMap = (this2._level == null ? null : this2._level.map);
+                                    var levelMap12: LevelMap = this2.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
                                     var cellIdx: Int = i2 + n37 * levelMap12.wid;
                                     if (cellIdx >= levelMap12.fastSpots.length) {
@@ -887,7 +879,7 @@ class AdeleScytheGhost extends en.Mob {
                 var chargeTarget: en.Mob = this.chargeTarget;
                 var rtLimit1:Null<Int> = null;
                 var rtOwner1:Entity = chargeTarget;
-                if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle) ? (chargeTarget._level == null ? null : chargeTarget._level.map).hasColl(e.cx, e.cy) : false)) {
+                if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle) ? chargeTarget.getLevelMap().hasColl(e.cx, e.cy) : false)) {
                     sightCheck = chargeTarget.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || chargeTarget.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var chargeTargetCx: Int = Std.int((chargeTarget.cx + chargeTarget.xr) * 24.0 / 24.0);
@@ -899,10 +891,10 @@ class AdeleScytheGhost extends en.Mob {
                         var n63: Int = chargeTargetCenterCy;
                         var n64: Int = eCx;
                         var n65: Int = eCenterCy;
-                        var levelMap13: LevelMap = (chargeTarget._level == null ? null : chargeTarget._level.map);
+                        var levelMap13: LevelMap = chargeTarget.getLevelMap();
                         var flag13: Bool;
                         if (!(chargeTargetCx >= 0 && chargeTargetCx < levelMap13.wid && chargeTargetCenterCy >= 0 && chargeTargetCenterCy < levelMap13.hei) || levelMap13.hasColl(chargeTargetCx, chargeTargetCenterCy) && levelMap13.collisions[chargeTargetCx + chargeTargetCenterCy * levelMap13.wid] & 4 == 0) {
-                            var levelMap14: LevelMap = (chargeTarget._level == null ? null : chargeTarget._level.map);
+                            var levelMap14: LevelMap = chargeTarget.getLevelMap();
                             if (chargeTargetCx >= 0 && chargeTargetCx < levelMap14.wid && chargeTargetCenterCy >= 0 && chargeTargetCenterCy < levelMap14.hei) {
                                 if (levelMap14.collisions[chargeTargetCx + chargeTargetCenterCy * levelMap14.wid] & 8 != 0) {
                                     if (levelMap14.hasColl(chargeTargetCx, chargeTargetCenterCy + 1)) {
@@ -922,7 +914,7 @@ class AdeleScytheGhost extends en.Mob {
                         }
                         var flag14: Bool;
                         if (!flag13) {
-                            var levelMap15: LevelMap = (chargeTarget._level == null ? null : chargeTarget._level.map);
+                            var levelMap15: LevelMap = chargeTarget.getLevelMap();
                             var rtLimit5: Int = cast(rtLimit1, Int);
                             var cellIdx: Int = chargeTargetCx + chargeTargetCenterCy * levelMap15.wid;
                             if (cellIdx >= levelMap15.fastSpots.length) {
@@ -937,10 +929,10 @@ class AdeleScytheGhost extends en.Mob {
                         }
                         var flag17: Bool;
                         if (flag14) {
-                            var levelMap16: LevelMap = (chargeTarget._level == null ? null : chargeTarget._level.map);
+                            var levelMap16: LevelMap = chargeTarget.getLevelMap();
                             var flag15: Bool;
                             if (!(eCx >= 0 && eCx < levelMap16.wid && eCenterCy >= 0 && eCenterCy < levelMap16.hei) || levelMap16.hasColl(eCx, eCenterCy) && levelMap16.collisions[eCx + eCenterCy * levelMap16.wid] & 4 == 0) {
-                                var levelMap17: LevelMap = (chargeTarget._level == null ? null : chargeTarget._level.map);
+                                var levelMap17: LevelMap = chargeTarget.getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap17.wid && eCenterCy >= 0 && eCenterCy < levelMap17.hei) {
                                     if (levelMap17.collisions[eCx + eCenterCy * levelMap17.wid] & 8 != 0) {
                                         if (levelMap17.hasColl(eCx, eCenterCy + 1)) {
@@ -960,7 +952,7 @@ class AdeleScytheGhost extends en.Mob {
                             }
                             var flag16: Bool;
                             if (!flag15) {
-                                var levelMap18: LevelMap = (chargeTarget._level == null ? null : chargeTarget._level.map);
+                                var levelMap18: LevelMap = chargeTarget.getLevelMap();
                                 var rtLimit6: Int = cast(rtLimit1, Int);
                                 var cellIdx: Int = eCx + eCenterCy * levelMap18.wid;
                                 if (cellIdx >= levelMap18.fastSpots.length) {
@@ -1006,10 +998,10 @@ class AdeleScytheGhost extends en.Mob {
                             var sightCheck2: Bool = true;
                             if (flag28) {
                                 for (i5 in n62...(n64 + 1)) {
-                                    var levelMap19: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap19: LevelMap = rtOwner1.getLevelMap();
                                     var flag19: Bool;
                                     if (!(n76 >= 0 && n76 < levelMap19.wid && i5 >= 0 && i5 < levelMap19.hei) || (n76 >= 0 && n76 < levelMap19.wid && i5 >= 0 && i5 < levelMap19.hei ? levelMap19.collisions[n76 + i5 * levelMap19.wid] & 1 != 0 : true) && levelMap19.collisions[n76 + i5 * levelMap19.wid] & 4 == 0) {
-                                        var levelMap20: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap20: LevelMap = rtOwner1.getLevelMap();
                                         if (n76 >= 0 && n76 < levelMap20.wid && i5 >= 0 && i5 < levelMap20.hei) {
                                             if (levelMap20.collisions[n76 + i5 * levelMap20.wid] & 8 != 0) {
                                                 if (levelMap20.hasColl(n76, i5 + 1)) {
@@ -1029,7 +1021,7 @@ class AdeleScytheGhost extends en.Mob {
                                     }
                                     var flag20: Bool;
                                     if (!flag19) {
-                                        var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                         var rtLimit7: Int = cast(rtLimit1, Int);
                                         var cellIdx: Int = n76 + i5 * levelMap21.wid;
                                         if (cellIdx >= levelMap21.fastSpots.length) {
@@ -1055,10 +1047,10 @@ class AdeleScytheGhost extends en.Mob {
                                 }
                             } else {
                                 for (i6 in n62...(n64 + 1)) {
-                                    var levelMap22: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var levelMap22: LevelMap = rtOwner1.getLevelMap();
                                     var flag22: Bool;
                                     if (!(i6 >= 0 && i6 < levelMap22.wid && n76 >= 0 && n76 < levelMap22.hei) || (i6 >= 0 && i6 < levelMap22.wid && n76 >= 0 && n76 < levelMap22.hei ? levelMap22.collisions[i6 + n76 * levelMap22.wid] & 1 != 0 : true) && levelMap22.collisions[i6 + n76 * levelMap22.wid] & 4 == 0) {
-                                        var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                         if (i6 >= 0 && i6 < levelMap23.wid && n76 >= 0 && n76 < levelMap23.hei) {
                                             if (levelMap23.collisions[i6 + n76 * levelMap23.wid] & 8 != 0) {
                                                 if (levelMap23.hasColl(i6, n76 + 1)) {
@@ -1078,7 +1070,7 @@ class AdeleScytheGhost extends en.Mob {
                                     }
                                     var flag23: Bool;
                                     if (!flag22) {
-                                        var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                        var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                         var rtLimit8: Int = cast(rtLimit1, Int);
                                         var cellIdx: Int = i6 + n76 * levelMap24.wid;
                                         if (cellIdx >= levelMap24.fastSpots.length) {
@@ -1347,7 +1339,7 @@ class AdeleScytheGhost extends en.Mob {
                     if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         flag3 = false;
                     } else {
-                        var levelMap: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                        var levelMap: LevelMap = parent3.getLevelMap();
                         var eCx3: Int = e.cx;
                         var eCy3: Int = e.cy;
                         if (eCx3 >= 0 && eCx3 < levelMap.wid && eCy3 >= 0 && eCy3 < levelMap.hei) {
@@ -1388,7 +1380,7 @@ class AdeleScytheGhost extends en.Mob {
                             var n7: Int = y;
                             var n8: Int = x2;
                             var n9: Int = y2;
-                            var levelMap2: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                            var levelMap2: LevelMap = parent3.getLevelMap();
                             var levelMap3: LevelMap;
                             var n10: Int;
                             var wid: Int;
@@ -1408,11 +1400,7 @@ class AdeleScytheGhost extends en.Mob {
                                 if (flag5) {
                                     var wid6: Int = levelMap2.wid;
                                     if (levelMap2.collisions[x + y * levelMap2.wid] & 4 == 0) {
-                                        if (parent3._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = parent3._level.map;
-                                        }
+                                        levelMap3 = parent3.getLevelMap();
                                         n10 = cast(null, Int);
                                         wid = levelMap3.wid;
                                         n11 = x + y * wid;
@@ -1430,11 +1418,7 @@ class AdeleScytheGhost extends en.Mob {
                                     flag4 = true;
                                 }
                             } else {
-                                if (parent3._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = parent3._level.map;
-                                }
+                                levelMap3 = parent3.getLevelMap();
                                 n10 = cast(null, Int);
                                 wid = levelMap3.wid;
                                 n11 = x + y * wid;
@@ -1448,7 +1432,7 @@ class AdeleScytheGhost extends en.Mob {
                             }
                             var flag6: Bool;
                             if (flag4) {
-                                var levelMap4: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                                var levelMap4: LevelMap = parent3.getLevelMap();
                                 var levelMap5: LevelMap;
                                 var n13: Int;
                                 var wid25: Int;
@@ -1468,11 +1452,7 @@ class AdeleScytheGhost extends en.Mob {
                                     if (flag8) {
                                         var wid8: Int = levelMap4.wid;
                                         if (levelMap4.collisions[x2 + y2 * levelMap4.wid] & 4 == 0) {
-                                            if (parent3._level == null) {
-                                                levelMap5 = null;
-                                            } else {
-                                                levelMap5 = parent3._level.map;
-                                            }
+                                            levelMap5 = parent3.getLevelMap();
                                             n13 = cast(null, Int);
                                             wid25 = levelMap5.wid;
                                             n14 = x2 + y2 * wid25;
@@ -1491,11 +1471,7 @@ class AdeleScytheGhost extends en.Mob {
                                         flag7 = true;
                                     }
                                 } else {
-                                    if (parent3._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = parent3._level.map;
-                                    }
+                                    levelMap5 = parent3.getLevelMap();
                                     n13 = cast(null, Int);
                                     wid25 = levelMap5.wid;
                                     n14 = x2 + y2 * wid25;
@@ -1544,7 +1520,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var flag10: Bool = true;
                                 if (steep) {
                                     for (i in n6...n8 + 1) {
-                                        var levelMap6: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                                        var levelMap6: LevelMap = parent3.getLevelMap();
                                         var levelMap7: LevelMap;
                                         var n29: Int;
                                         var wid26: Int;
@@ -1564,11 +1540,7 @@ class AdeleScytheGhost extends en.Mob {
                                             if (flag12) {
                                                 var wid9: Int = levelMap6.wid;
                                                 if (levelMap6.collisions[n27 + i * levelMap6.wid] & 4 == 0) {
-                                                    if (parent3._level == null) {
-                                                        levelMap7 = null;
-                                                    } else {
-                                                        levelMap7 = parent3._level.map;
-                                                    }
+                                                    levelMap7 = parent3.getLevelMap();
                                                     n29 = cast(null, Int);
                                                     wid26 = levelMap7.wid;
                                                     n30 = n27 + i * wid26;
@@ -1587,11 +1559,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 flag11 = true;
                                             }
                                         } else {
-                                            if (parent3._level == null) {
-                                                levelMap7 = null;
-                                            } else {
-                                                levelMap7 = parent3._level.map;
-                                            }
+                                            levelMap7 = parent3.getLevelMap();
                                             n29 = cast(null, Int);
                                             wid26 = levelMap7.wid;
                                             n30 = n27 + i * wid26;
@@ -1617,7 +1585,7 @@ class AdeleScytheGhost extends en.Mob {
                                     }
                                 } else {
                                     for (i2 in n6...n8 + 1) {
-                                        var levelMap8: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                                        var levelMap8: LevelMap = parent3.getLevelMap();
                                         var levelMap9: LevelMap;
                                         var n33: Int;
                                         var wid27: Int;
@@ -1637,11 +1605,7 @@ class AdeleScytheGhost extends en.Mob {
                                             if (flag14) {
                                                 var wid11: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[i2 + n27 * levelMap8.wid] & 4 == 0) {
-                                                    if (parent3._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = parent3._level.map;
-                                                    }
+                                                    levelMap9 = parent3.getLevelMap();
                                                     n33 = cast(null, Int);
                                                     wid27 = levelMap9.wid;
                                                     n34 = i2 + n27 * wid27;
@@ -1660,11 +1624,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 flag13 = true;
                                             }
                                         } else {
-                                            if (parent3._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = parent3._level.map;
-                                            }
+                                            levelMap9 = parent3.getLevelMap();
                                             n33 = cast(null, Int);
                                             wid27 = levelMap9.wid;
                                             n34 = i2 + n27 * wid27;
@@ -1772,7 +1732,7 @@ class AdeleScytheGhost extends en.Mob {
                     if (!is3 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         flag18 = false;
                     } else {
-                        var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap10: LevelMap = this.getLevelMap();
                         var eCx7: Int = e.cx;
                         var eCy7: Int = e.cy;
                         if (eCx7 >= 0 && eCx7 < levelMap10.wid && eCy7 >= 0 && eCy7 < levelMap10.hei) {
@@ -1813,7 +1773,7 @@ class AdeleScytheGhost extends en.Mob {
                             var n62: Int = y;
                             var n63: Int = n59;
                             var n64: Int = y2;
-                            var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap11: LevelMap = this.getLevelMap();
                             var levelMap12: LevelMap;
                             var collisions: Array<Int>;
                             var wid28: Int;
@@ -1831,11 +1791,7 @@ class AdeleScytheGhost extends en.Mob {
                                 if (flag21) {
                                     var wid14: Int = levelMap11.wid;
                                     if (levelMap11.collisions[n57 + y * levelMap11.wid] & 4 == 0) {
-                                        if (this._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = this._level.map;
-                                        }
+                                        levelMap12 = this.getLevelMap();
                                         if (n57 >= 0 && n57 < levelMap12.wid && y >= 0 && y < levelMap12.hei) {
                                             collisions = cast levelMap12.collisions;
                                             wid28 = levelMap12.wid;
@@ -1853,11 +1809,7 @@ class AdeleScytheGhost extends en.Mob {
                                     flag19 = true;
                                 }
                             } else {
-                                if (this._level == null) {
-                                    levelMap12 = null;
-                                } else {
-                                    levelMap12 = this._level.map;
-                                }
+                                levelMap12 = this.getLevelMap();
                                 if (n57 >= 0 && n57 < levelMap12.wid && y >= 0 && y < levelMap12.hei) {
                                     collisions = cast levelMap12.collisions;
                                     wid28 = levelMap12.wid;
@@ -1871,7 +1823,7 @@ class AdeleScytheGhost extends en.Mob {
                             }
                             var flag22: Bool;
                             if (!flag19) {
-                                var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap13: LevelMap = this.getLevelMap();
                                 var n66: Int = cast(null, Int);
                                 var wid15: Int = levelMap13.wid;
                                 var cellIdx: Int = n57 + y * levelMap13.wid;
@@ -1887,7 +1839,7 @@ class AdeleScytheGhost extends en.Mob {
                             }
                             var flag24: Bool;
                             if (flag22) {
-                                var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap14: LevelMap = this.getLevelMap();
                                 var levelMap15: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid29: Int;
@@ -1905,11 +1857,7 @@ class AdeleScytheGhost extends en.Mob {
                                     if (flag26) {
                                         var wid17: Int = levelMap14.wid;
                                         if (levelMap14.collisions[n59 + y2 * levelMap14.wid] & 4 == 0) {
-                                            if (this._level == null) {
-                                                levelMap15 = null;
-                                            } else {
-                                                levelMap15 = this._level.map;
-                                            }
+                                            levelMap15 = this.getLevelMap();
                                             if (n59 >= 0 && n59 < levelMap15.wid && y2 >= 0 && y2 < levelMap15.hei) {
                                                 collisions2 = cast levelMap15.collisions;
                                                 wid29 = levelMap15.wid;
@@ -1927,11 +1875,7 @@ class AdeleScytheGhost extends en.Mob {
                                         flag25 = true;
                                     }
                                 } else {
-                                    if (this._level == null) {
-                                        levelMap15 = null;
-                                    } else {
-                                        levelMap15 = this._level.map;
-                                    }
+                                    levelMap15 = this.getLevelMap();
                                     if (n59 >= 0 && n59 < levelMap15.wid && y2 >= 0 && y2 < levelMap15.hei) {
                                         collisions2 = cast levelMap15.collisions;
                                         wid29 = levelMap15.wid;
@@ -1945,7 +1889,7 @@ class AdeleScytheGhost extends en.Mob {
                                 }
                                 var flag27: Bool;
                                 if (!flag25) {
-                                    var levelMap16: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap16: LevelMap = this.getLevelMap();
                                     var n69: Int = cast(null, Int);
                                     var wid18: Int = levelMap16.wid;
                                     var cellIdx: Int = n59 + y2 * levelMap16.wid;
@@ -1996,7 +1940,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var flag29: Bool = true;
                                 if (flag28) {
                                     for (i5 in n61...n63 + 1) {
-                                        var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap17: LevelMap = this.getLevelMap();
                                         var levelMap18: LevelMap;
                                         var collisions3: Array<Int>;
                                         var wid30: Int;
@@ -2014,11 +1958,7 @@ class AdeleScytheGhost extends en.Mob {
                                             if (flag30) {
                                                 var wid20: Int = levelMap17.wid;
                                                 if (levelMap17.collisions[n82 + i5 * levelMap17.wid] & 4 == 0) {
-                                                    if (this._level == null) {
-                                                        levelMap18 = null;
-                                                    } else {
-                                                        levelMap18 = this._level.map;
-                                                    }
+                                                    levelMap18 = this.getLevelMap();
                                                     if (n82 >= 0 && n82 < levelMap18.wid && i5 >= 0 && i5 < levelMap18.hei) {
                                                         collisions3 = cast levelMap18.collisions;
                                                         wid30 = levelMap18.wid;
@@ -2036,11 +1976,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 flag20 = true;
                                             }
                                         } else {
-                                            if (this._level == null) {
-                                                levelMap18 = null;
-                                            } else {
-                                                levelMap18 = this._level.map;
-                                            }
+                                            levelMap18 = this.getLevelMap();
                                             if (n82 >= 0 && n82 < levelMap18.wid && i5 >= 0 && i5 < levelMap18.hei) {
                                                 collisions3 = cast levelMap18.collisions;
                                                 wid30 = levelMap18.wid;
@@ -2054,7 +1990,7 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                         var flag23: Bool;
                                         if (!flag20) {
-                                            var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap19: LevelMap = this.getLevelMap();
                                             var n85: Int = cast(null, Int);
                                             var wid21: Int = levelMap19.wid;
                                             var cellIdx: Int = n82 + i5 * levelMap19.wid;
@@ -2082,7 +2018,7 @@ class AdeleScytheGhost extends en.Mob {
                                     }
                                 } else {
                                     for (i6 in n61...n63 + 1) {
-                                        var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
+                                        var levelMap20: LevelMap = this.getLevelMap();
                                         var levelMap21: LevelMap;
                                         var collisions4: Array<Int>;
                                         var wid31: Int;
@@ -2100,11 +2036,7 @@ class AdeleScytheGhost extends en.Mob {
                                             if (flag32) {
                                                 var wid23: Int = levelMap20.wid;
                                                 if (levelMap20.collisions[i6 + n82 * levelMap20.wid] & 4 == 0) {
-                                                    if (this._level == null) {
-                                                        levelMap21 = null;
-                                                    } else {
-                                                        levelMap21 = this._level.map;
-                                                    }
+                                                    levelMap21 = this.getLevelMap();
                                                     if (i6 >= 0 && i6 < levelMap21.wid && n82 >= 0 && n82 < levelMap21.hei) {
                                                         collisions4 = cast levelMap21.collisions;
                                                         wid31 = levelMap21.wid;
@@ -2122,11 +2054,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 flag31 = true;
                                             }
                                         } else {
-                                            if (this._level == null) {
-                                                levelMap21 = null;
-                                            } else {
-                                                levelMap21 = this._level.map;
-                                            }
+                                            levelMap21 = this.getLevelMap();
                                             if (i6 >= 0 && i6 < levelMap21.wid && n82 >= 0 && n82 < levelMap21.hei) {
                                                 collisions4 = cast levelMap21.collisions;
                                                 wid31 = levelMap21.wid;
@@ -2140,7 +2068,7 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                         var flag33: Bool;
                                         if (!flag31) {
-                                            var levelMap22: LevelMap = (this._level == null ? null : this._level.map);
+                                            var levelMap22: LevelMap = this.getLevelMap();
                                             var n89: Int = cast(null, Int);
                                             var wid24: Int = levelMap22.wid;
                                             var cellIdx: Int = i6 + n82 * levelMap22.wid;

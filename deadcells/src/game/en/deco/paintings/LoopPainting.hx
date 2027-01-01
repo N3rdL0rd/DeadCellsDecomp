@@ -13,10 +13,7 @@ class LoopPainting extends en.deco.paintings.AnimatedPaintingBase {
     public override function initGfx(): Void {
         super.initGfx();
         this.spr.get_anim().play(this.group, null, null).loop(null);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = this.speed;
-        }
+        this.spr.get_anim().setSpeed(this.speed);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

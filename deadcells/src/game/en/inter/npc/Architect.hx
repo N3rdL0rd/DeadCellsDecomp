@@ -98,7 +98,7 @@ class Architect extends en.inter.Npc {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(gameHero3, en.inter.Door) || Std.is(gameHero3, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = gameHero3.cx;
                 var cy2: Int = gameHero3.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -118,12 +118,12 @@ class Architect extends en.inter.Npc {
                     var n6: Int = centerCy;
                     var n7: Int = gameHeroCx;
                     var n8: Int = gameHeroCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag4: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            levelMap3 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -146,7 +146,7 @@ class Architect extends en.inter.Npc {
                     }
                     var flag5: Bool;
                     if (!flag4) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -160,12 +160,12 @@ class Architect extends en.inter.Npc {
                     }
                     var flag6: Bool;
                     if (flag5) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag7: Bool;
                         if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                levelMap6 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
@@ -188,7 +188,7 @@ class Architect extends en.inter.Npc {
                         }
                         var flag8: Bool;
                         if (!flag7) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -238,12 +238,12 @@ class Architect extends en.inter.Npc {
                         var flag10: Bool = true;
                         if (flag9) {
                             for (i in n5...n7 + 1) {
-                                var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap8: LevelMap = rtOwner.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag11: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        levelMap9 = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n22 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n22, i + 1)) {
@@ -266,7 +266,7 @@ class Architect extends en.inter.Npc {
                                 }
                                 var flag12: Bool;
                                 if (!flag11) {
-                                    var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap10: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var wid4: Int;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -292,12 +292,12 @@ class Architect extends en.inter.Npc {
                             }
                         } else {
                             for (i2 in n5...n7 + 1) {
-                                var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap11: LevelMap = rtOwner.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        levelMap12 = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n22 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n22 + 1)) {
@@ -320,7 +320,7 @@ class Architect extends en.inter.Npc {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap13: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var wid7: Int;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -420,7 +420,7 @@ class Architect extends en.inter.Npc {
         var flag17: Bool;
         if (flag3) {
             var gameHero4: en.Hero = this._level.game.hero;
-            flag17 = gameHero4._level != null && (gameHero4._level == null ? null : gameHero4._level.map) != null && ((gameHero4._level == null ? null : gameHero4._level.map).hasColl(gameHero4.cx, gameHero4.cy + 1) && gameHero4.yr >= (gameHero4._level == null ? null : gameHero4._level.map).getGroundYr(gameHero4.cx, gameHero4.cy, gameHero4.xr, gameHero4.yr) && gameHero4.dy == 0.0 || !gameHero4.ignoreSlopes && Math.abs(gameHero4.dy) < 0.1 && ({ var slopeMap: LevelMap = (gameHero4._level == null ? null : gameHero4._level.map); var slopeX: Int = gameHero4.cx; var slopeY: Int = gameHero4.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag17 = gameHero4._level != null && gameHero4.getLevelMap() != null && (gameHero4.getLevelMap().hasColl(gameHero4.cx, gameHero4.cy + 1) && gameHero4.yr >= gameHero4.getLevelMap().getGroundYr(gameHero4.cx, gameHero4.cy, gameHero4.xr, gameHero4.yr) && gameHero4.dy == 0.0 || !gameHero4.ignoreSlopes && Math.abs(gameHero4.dy) < 0.1 && ({ var slopeMap: LevelMap = gameHero4.getLevelMap(); var slopeX: Int = gameHero4.cx; var slopeY: Int = gameHero4.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag17 = false;
         }
@@ -430,7 +430,7 @@ class Architect extends en.inter.Npc {
     }
 
     public function checkForCine(hero: en.Hero): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         this.progress = cast(user.story.getNpcProgress(NpcId.Architect), Int);
         if (this.progress == 0 && !pr.Game.ME.isBossRush()) {
             new BrArchitectFirstMet(this, hero);
@@ -438,14 +438,14 @@ class Architect extends en.inter.Npc {
     }
 
     public function onEndCine(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.incNpcProgress(NpcId.Architect);
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         this.progress = cast(user2.story.getNpcProgress(NpcId.Architect), Int);
     }
 
     public function onSelectorClose(): Void {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 1, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");

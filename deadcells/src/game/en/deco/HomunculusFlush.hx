@@ -160,7 +160,7 @@ class HomunculusFlush extends en.Deco {
                 if (e._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap: LevelMap = e.getLevelMap();
                     var eCx: Int = e.cx;
                     var eCy: Int = e.cy;
                     var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
@@ -170,7 +170,7 @@ class HomunculusFlush extends en.Deco {
                 if (this._level == null) {
                     cellToRoom = -1;
                 } else {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
                     var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
@@ -191,7 +191,7 @@ class HomunculusFlush extends en.Deco {
             if (e._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap3: LevelMap = e.getLevelMap();
                 var e1Cx: Int = e.cx;
                 var e1Cy: Int = e.cy;
                 var cellToRoom3: Int = (e1Cx >= 0 && e1Cx < levelMap3.wid && e1Cy >= 0 && e1Cy < levelMap3.hei ? levelMap3.cellToRoom[e1Cx + e1Cy * levelMap3.wid] : -1);
@@ -201,7 +201,7 @@ class HomunculusFlush extends en.Deco {
             if (this._level == null) {
                 cellToRoom2 = -1;
             } else {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = this.getLevelMap();
                 var cx3: Int = this.cx;
                 var cy3: Int = this.cy;
                 var cellToRoom4: Int = (cx3 >= 0 && cx3 < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei ? levelMap4.cellToRoom[cx3 + cy3 * levelMap4.wid] : -1);

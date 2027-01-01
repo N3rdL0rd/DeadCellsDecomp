@@ -34,7 +34,7 @@ class Throne extends en.Interactive {
     }
 
     public function kingIsDead(): Bool {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         var story: tool.StoryManager = user.story;
         var counter: Null<Int> = (story.counters.exists("kingKilled") ? story.counters.get("kingKilled") : 0);
         return counter == 1;
@@ -58,7 +58,7 @@ class Throne extends en.Interactive {
         super.initSprite(this._level.slib, (this.kingIsDead() ? "trhoneBroken" : "throne"), 0.42, 1.0, Const.DP_ROOM_BACK, null, null, null);
         var flag: Bool;
         if (!this.kingIsDead()) {
-            var user: User = (this._level == null ? null : this._level.game.user);
+            var user: User = this.getUser();
             var story: tool.StoryManager = user.story;
             var counter: Null<Int> = (story.counters.exists("kickedBackByBerserk") ? story.counters.get("kickedBackByBerserk") : 0);
             flag = counter == 1;
@@ -75,7 +75,7 @@ class Throne extends en.Interactive {
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.under(this.glow);
         this._level.scroller.under(this.spr);
-        var user2: User = (this._level == null ? null : this._level.game.user);
+        var user2: User = this.getUser();
         if (user2.itemMeta.hasUnlockedItem("KingDefault") || this._level.game.isBossRush()) {
             this.isEndingState = true;
             var spr: HSprite = this.spr;
@@ -208,30 +208,15 @@ class Throne extends en.Interactive {
     }
 
     public function nextScene(by: en.Hero): Void {
-        var user: User;
-        if (this._level == null) {
-            user = null;
-        } else {
-            user = this._level.game.user;
-        }
+        var user: User = this.getUser();
         user.story.counters.set("kingKilled", 1);
         var spr: HSprite = this.spr;
         var slib: SpriteLib = this._level.slib;
                 spr.set(slib, "trhoneBroken");
-        var user2: User;
-        if (this._level == null) {
-            user2 = null;
-        } else {
-            user2 = this._level.game.user;
-        }
+        var user2: User = this.getUser();
         var hasPermanentItem: Bool = user2.itemMeta.hasPermanentItem("HomKey");
         if (!hasPermanentItem) {
-            var user3: User;
-            if (this._level == null) {
-                user3 = null;
-            } else {
-                user3 = this._level.game.user;
-            }
+            var user3: User = this.getUser();
             user3.itemMeta.addPermanentItem("HomKey");
         }
         by.visible = false;
@@ -280,7 +265,7 @@ class Throne extends en.Interactive {
             }
             @:bypassAccessor glow.y = y;
             if (this.kingIsDead() && !this.cd.hasSetF("smoke", ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 1.0 : 0.1) * rate.baseFps; }), false)) {
-                                this._level.fx.throneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast((this._level == null ? null : this._level.map).infos.props.wind, Float), 790036);
+                                this._level.fx.throneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.getLevelMap().infos.props.wind, Float), 790036);
             }
             if (this.affects[28].length > 0 && !this.cd.hasSetS("shieldFx", 0.03, false)) {
                 this._level.fx.throneShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 15.0, 50.0, 70.0, 9263335);
@@ -322,7 +307,7 @@ class Throne extends en.Interactive {
             }
             if (this.fireSpots != null && !this.cd.hasSetF("fire", ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 0.5 : 0.1) * rate.baseFps; }), false)) {
                 for (pt in this.fireSpots) {
-                    this._level.fx.throneMinorSmoke((pt.cx + 0.5) * 24.0, (pt.cy + 0.5) * 24.0, cast((this._level == null ? null : this._level.map).infos.props.wind, Float), 790036);
+                    this._level.fx.throneMinorSmoke((pt.cx + 0.5) * 24.0, (pt.cy + 0.5) * 24.0, cast(this.getLevelMap().infos.props.wind, Float), 790036);
                     this._level.fx.aoeFire((pt.cx + 0.5) * 24.0, (pt.cy + 1) * 24, false);
                 }
             }

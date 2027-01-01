@@ -75,7 +75,7 @@ class FireTurret extends en.active.Turret {
                 var roundtripReceiver:Entity = this;
                 var flag3: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var eCx: Int = e.cx;
                     var eCy: Int = e.cy;
                     flag3 = !(eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei)
@@ -102,16 +102,12 @@ class FireTurret extends en.active.Turret {
                         var n8: Int = y;
                         var n9: Int = n5;
                         var n10: Int = y2;
-                        var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap2: LevelMap = (this : Entity).getLevelMap();
                         var levelMap3: LevelMap;
                         var flag4: Bool;
                         if (!(n3 >= 0 && n3 < levelMap2.wid && y >= 0 && y < levelMap2.hei) || (n3 >= 0 && n3 < levelMap2.wid && y >= 0 && y < levelMap2.hei ? levelMap2.collisions[n3 + y * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n3 + y * levelMap2.wid] & 4 == 0) {
                             if (flag2) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = (this : Entity)._level.map;
-                                }
+                                levelMap3 = (this : Entity).getLevelMap();
                                 if (n3 >= 0 && n3 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                     if (levelMap3.collisions[n3 + y * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(n3, y + 1)) {
@@ -134,7 +130,7 @@ class FireTurret extends en.active.Turret {
                         }
                         var flag5: Bool;
                         if (!flag4) {
-                            var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap4: LevelMap = (this : Entity).getLevelMap();
                             var n11: Int = cast(n, Int);
                             var cellIdx: Int = n3 + y * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -148,16 +144,12 @@ class FireTurret extends en.active.Turret {
                         }
                         var flag6: Bool;
                         if (flag5) {
-                            var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap5: LevelMap = (this : Entity).getLevelMap();
                             var levelMap6: LevelMap;
                             var flag7: Bool;
                             if (!(n5 >= 0 && n5 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) || (n5 >= 0 && n5 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei ? levelMap5.collisions[n5 + y2 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n5 + y2 * levelMap5.wid] & 4 == 0) {
                                 if (flag2) {
-                                    if ((this : Entity)._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = (this : Entity)._level.map;
-                                    }
+                                    levelMap6 = (this : Entity).getLevelMap();
                                     if (n5 >= 0 && n5 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                         if (levelMap6.collisions[n5 + y2 * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(n5, y2 + 1)) {
@@ -180,7 +172,7 @@ class FireTurret extends en.active.Turret {
                             }
                             var flag8: Bool;
                             if (!flag7) {
-                                var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap7: LevelMap = (this : Entity).getLevelMap();
                                 var n13: Int = cast(n, Int);
                                 var cellIdx: Int = n5 + y2 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -229,16 +221,12 @@ class FireTurret extends en.active.Turret {
                             var flag10: Bool = true;
                             if (flag9) {
                                 for (i in n7...(n9 + 1)) {
-                                    var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap8: LevelMap = roundtripReceiver.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag11: Bool;
                                     if (!(n26 >= 0 && n26 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n26 >= 0 && n26 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n26 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n26 + i * levelMap8.wid] & 4 == 0) {
                                         if (flag2) {
-                                            if (roundtripReceiver._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = roundtripReceiver._level.map;
-                                            }
+                                            levelMap9 = roundtripReceiver.getLevelMap();
                                             if (n26 >= 0 && n26 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[n26 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n26, i + 1)) {
@@ -261,7 +249,7 @@ class FireTurret extends en.active.Turret {
                                     }
                                     var flag12: Bool;
                                     if (!flag11) {
-                                        var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                        var levelMap10: LevelMap = roundtripReceiver.getLevelMap();
                                         var n28: Int = cast(n, Int);
                                         var cellIdx: Int = n26 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -287,16 +275,12 @@ class FireTurret extends en.active.Turret {
                                 }
                             } else {
                                 for (i2 in n7...(n9 + 1)) {
-                                    var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap11: LevelMap = roundtripReceiver.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag13: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n26 >= 0 && n26 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n26 >= 0 && n26 < levelMap11.hei ? levelMap11.collisions[i2 + n26 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n26 * levelMap11.wid] & 4 == 0) {
                                         if (flag2) {
-                                            if (roundtripReceiver._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = roundtripReceiver._level.map;
-                                            }
+                                            levelMap12 = roundtripReceiver.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n26 >= 0 && n26 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i2 + n26 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i2, n26 + 1)) {
@@ -319,7 +303,7 @@ class FireTurret extends en.active.Turret {
                                     }
                                     var flag14: Bool;
                                     if (!flag13) {
-                                        var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                        var levelMap13: LevelMap = roundtripReceiver.getLevelMap();
                                         var n31: Int = cast(n, Int);
                                         var cellIdx: Int = i2 + n26 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
@@ -493,12 +477,7 @@ class FireTurret extends en.active.Turret {
             var diff: Float = this.cx - this.rightMax;
             var flag: Bool;
             if ((diff < 0.0 ? -diff : diff) <= (this.rangeCase : Float)) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 var nextRightMax: Int = this.rightMax + 1;
                 var cy2: Int = this.cy;
                 flag = !levelMap.hasColl(nextRightMax, cy2);
@@ -515,12 +494,7 @@ class FireTurret extends en.active.Turret {
             var diff: Float = this.cx - this.leftMax;
             var flag2: Bool;
             if ((diff < 0.0 ? -diff : diff) <= (this.rangeCase : Float)) {
-                var levelMap2: LevelMap;
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                var levelMap2: LevelMap = this.getLevelMap();
                 var prevLeftMax: Int = this.leftMax - 1;
                 var cy3: Int = this.cy;
                 flag2 = !levelMap2.hasColl(prevLeftMax, cy3);

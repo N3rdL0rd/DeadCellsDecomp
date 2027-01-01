@@ -74,7 +74,7 @@ class Shocker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = function(e: Entity): Bool {
-        if ((this._level == null ? null : this._level.map).hasColl(e.cx, e.cy) && !this.sightCheckCase(e.cx, e.cy - 1, (null : Null<Int>))) {
+        if (this.getLevelMap().hasColl(e.cx, e.cy) && !this.sightCheckCase(e.cx, e.cy - 1, (null : Null<Int>))) {
             return this.sightCheckCase(e.cx, e.cy + 1, (null : Null<Int>));
         }
         return true;
@@ -426,12 +426,7 @@ class Shocker extends en.Mob {
                     var propsDistance: Float = cast(inf.props.distance, Float);
                     var iPoints: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
                     for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance))) {
-                        var levelMap: LevelMap;
-                        if (rpOwner._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = rpOwner._level.map;
-                        }
+                        var levelMap: LevelMap = rpOwner.getLevelMap();
                         var x2: Int = item.x;
                         var y2: Int = item.y;
                         var flag3: Bool;
@@ -445,12 +440,7 @@ class Shocker extends en.Mob {
                         if (!flag3) {
                             flag4 = false;
                         } else {
-                            var levelMap2: LevelMap;
-                            if (rpOwner._level == null) {
-                                levelMap2 = null;
-                            } else {
-                                levelMap2 = rpOwner._level.map;
-                            }
+                            var levelMap2: LevelMap = rpOwner.getLevelMap();
                             var x3: Int = item.x;
                             var leftItemX: Int = item.x - 1;
                             var y3: Int = item.y;
@@ -463,12 +453,7 @@ class Shocker extends en.Mob {
                             }
                             var flag6: Bool;
                             if (flag5) {
-                                var levelMap3: LevelMap;
-                                if (rpOwner._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = rpOwner._level.map;
-                                }
+                                var levelMap3: LevelMap = rpOwner.getLevelMap();
                                 var x4: Int = item.x;
                                 var rightItemX: Int = item.x + 1;
                                 var y4: Int = item.y;
@@ -485,12 +470,7 @@ class Shocker extends en.Mob {
                             }
                             var flag8: Bool;
                             if (!flag6) {
-                                var levelMap4: LevelMap;
-                                if (rpOwner._level == null) {
-                                    levelMap4 = null;
-                                } else {
-                                    levelMap4 = rpOwner._level.map;
-                                }
+                                var levelMap4: LevelMap = rpOwner.getLevelMap();
                                 var x5: Int = item.x;
                                 var y5: Int = item.y;
                                 var aboveItemY: Int = item.y - 1;
@@ -506,12 +486,7 @@ class Shocker extends en.Mob {
                                 flag8 = true;
                             }
                             if (!flag8) {
-                                var levelMap5: LevelMap;
-                                if (rpOwner._level == null) {
-                                    levelMap5 = null;
-                                } else {
-                                    levelMap5 = rpOwner._level.map;
-                                }
+                                var levelMap5: LevelMap = rpOwner.getLevelMap();
                                 var x6: Int = item.x;
                                 var y6: Int = item.y;
                                 var belowItemY: Int = item.y + 1;

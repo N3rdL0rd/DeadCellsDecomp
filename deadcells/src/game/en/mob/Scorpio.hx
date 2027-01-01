@@ -44,20 +44,20 @@ class Scorpio extends en.Mob {
         var n3: Int;
         var flag: Bool;
         if (this._level != null) {
-            levelMap = (this._level == null ? null : this._level.map);
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                levelMap2 = (this._level == null ? null : this._level.map);
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    levelMap3 = (this._level == null ? null : this._level.map);
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap4 = (this._level == null ? null : this._level.map);
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -65,7 +65,7 @@ class Scorpio extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap4 = (this._level == null ? null : this._level.map);
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -96,20 +96,20 @@ class Scorpio extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap = (this._level == null ? null : this._level.map);
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                levelMap2 = (this._level == null ? null : this._level.map);
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    levelMap3 = (this._level == null ? null : this._level.map);
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap4 = (this._level == null ? null : this._level.map);
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -117,7 +117,7 @@ class Scorpio extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap4 = (this._level == null ? null : this._level.map);
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -145,20 +145,20 @@ class Scorpio extends en.Mob {
         var levelMap4: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            levelMap = (this._level == null ? null : this._level.map);
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                levelMap2 = (this._level == null ? null : this._level.map);
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
                 if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
-                    levelMap3 = (this._level == null ? null : this._level.map);
+                    levelMap3 = this.getLevelMap();
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            levelMap4 = (this._level == null ? null : this._level.map);
+                            levelMap4 = this.getLevelMap();
                             flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
                             flag = false;
@@ -166,7 +166,7 @@ class Scorpio extends en.Mob {
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        levelMap4 = (this._level == null ? null : this._level.map);
+                        levelMap4 = this.getLevelMap();
                         flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
                         flag = false;

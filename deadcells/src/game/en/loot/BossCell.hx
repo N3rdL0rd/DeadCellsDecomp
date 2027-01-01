@@ -71,7 +71,7 @@ class BossCell extends en.Loot {
             var by2: Entity = by;
             var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap: LevelMap = by.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
@@ -93,16 +93,12 @@ class BossCell extends en.Loot {
             var n7: Int = byCenterCy;
             var n8: Int = cx;
             var n9: Int = centerCy;
-            var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
+            var levelMap2: LevelMap = by.getLevelMap();
             var levelMap3: LevelMap;
             var flag2: Bool;
             if (!(byCx >= 0 && byCx < levelMap2.wid && byCenterCy >= 0 && byCenterCy < levelMap2.hei) || levelMap2.hasColl(byCx, byCenterCy) && levelMap2.collisions[byCx + byCenterCy * levelMap2.wid] & 4 == 0) {
                 if (flag) {
-                    if (by._level == null) {
-                        levelMap3 = null;
-                    } else {
-                        levelMap3 = by._level.map;
-                    }
+                    levelMap3 = by.getLevelMap();
                     if (byCx >= 0 && byCx < levelMap3.wid && byCenterCy >= 0 && byCenterCy < levelMap3.hei) {
                         if (levelMap3.collisions[byCx + byCenterCy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(byCx, byCenterCy + 1)) {
@@ -125,7 +121,7 @@ class BossCell extends en.Loot {
             }
             var flag3: Bool;
             if (!flag2) {
-                var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap4: LevelMap = by.getLevelMap();
                 var n10: Int = cast(n, Int);
                 var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
@@ -139,16 +135,12 @@ class BossCell extends en.Loot {
             }
             var flag4: Bool;
             if (flag3) {
-                var levelMap5: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap5: LevelMap = by.getLevelMap();
                 var levelMap6: LevelMap;
                 var flag5: Bool;
                 if (!(cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei) || levelMap5.hasColl(cx, centerCy) && levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 == 0) {
                     if (flag) {
-                        if (by._level == null) {
-                            levelMap6 = null;
-                        } else {
-                            levelMap6 = by._level.map;
-                        }
+                        levelMap6 = by.getLevelMap();
                         if (cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) {
                             if (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0) {
                                 if (levelMap6.hasColl(cx, centerCy + 1)) {
@@ -171,7 +163,7 @@ class BossCell extends en.Loot {
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap7: LevelMap = (by._level == null ? null : by._level.map);
+                    var levelMap7: LevelMap = by.getLevelMap();
                     var n12: Int = cast(n, Int);
                     var cellIdx: Int = cx + centerCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
@@ -220,16 +212,12 @@ class BossCell extends en.Loot {
             if (flag7) {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
-                    var levelMap8: LevelMap = (by2._level == null ? null : by2._level.map);
+                    var levelMap8: LevelMap = by2.getLevelMap();
                     var levelMap9: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag) {
-                            if (by2._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = by2._level.map;
-                            }
+                            levelMap9 = by2.getLevelMap();
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                     if (levelMap9.hasColl(n25, i + 1)) {
@@ -252,7 +240,7 @@ class BossCell extends en.Loot {
                     }
                     var flag9: Bool;
                     if (!flag8) {
-                        var levelMap10: LevelMap = (by2._level == null ? null : by2._level.map);
+                        var levelMap10: LevelMap = by2.getLevelMap();
                         var n28: Int = cast(n, Int);
                         var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
@@ -279,16 +267,12 @@ class BossCell extends en.Loot {
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
-                    var levelMap11: LevelMap = (by2._level == null ? null : by2._level.map);
+                    var levelMap11: LevelMap = by2.getLevelMap();
                     var levelMap12: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag) {
-                            if (by2._level == null) {
-                                levelMap12 = null;
-                            } else {
-                                levelMap12 = by2._level.map;
-                            }
+                            levelMap12 = by2.getLevelMap();
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                     if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -311,7 +295,7 @@ class BossCell extends en.Loot {
                     }
                     var flag11: Bool;
                     if (!flag10) {
-                        var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
+                        var levelMap13: LevelMap = by2.getLevelMap();
                         var n32: Int = cast(n, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
@@ -467,15 +451,15 @@ class BossCell extends en.Loot {
         }
         var flag: Bool;
         if (this.dx + this.bdx == 0.0 && this.dy + this.bdy == 0.0 && !this.cd.has("unstuck")) {
-            if (!(((this._level == null ? null : this._level.map)).hasColl(this.cx, this.cy))) {
+            if (!((this.getLevelMap()).hasColl(this.cx, this.cy))) {
                 var flag2: Bool;
-                if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                    flag2 = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
+                if (this._level != null && this.getLevelMap() != null) {
+                    flag2 = this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cellIdx: Int = this.cx + this.cy * levelMap.wid;
                     if (cellIdx >= levelMap.fastSpots.length) {
                         flag = false;
@@ -498,11 +482,11 @@ class BossCell extends en.Loot {
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
                 var hasColl: Bool;
-                hasColl = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y))
-                    && ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
+                hasColl = !((this.getLevelMap()).hasColl(element1.x, element1.y))
+                    && (this.getLevelMap()).hasColl(element1.x, (element1.y + 1));
                 var result: Bool;
                 if (hasColl) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cellIdx: Int = element1.x + element1.y * levelMap2.wid;
                     var notResult: Bool;
                     if (cellIdx >= levelMap2.fastSpots.length) {

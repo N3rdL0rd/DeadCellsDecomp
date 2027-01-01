@@ -11,10 +11,7 @@ class ScoringGuy extends en.inter.Npc {
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.ScoringGuy);
         super.autoPlace(r, "scoringGuy", null);
-        if (this.onDirChange != null && this.dir != -1) {
-            this.onDirChange(-1);
-        }
-        @:bypassAccessor this.dir = -1;
+        this.dir = -1;
         this.greetDistance = 10;
         this.hei = 72.0;
     }
@@ -64,7 +61,7 @@ class ScoringGuy extends en.inter.Npc {
         if (this.progress == 0) {
             var gc: GameCinematic = new GameCinematic();
             var onComplete: (Void -> Void) = function() {
-        var user: User = (this._level == null ? null : this._level.game.user);
+        var user: User = this.getUser();
         user.global_incNpcProgress(this.npcId);
         this.h.spr.get_anim().stopWithStateAnims();
         this.closeAllSays();

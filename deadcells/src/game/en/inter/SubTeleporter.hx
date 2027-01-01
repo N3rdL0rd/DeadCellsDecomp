@@ -74,25 +74,21 @@ class SubTeleporter extends en.Interactive {
                 }
             }
         }
-        for (m in (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).markers) {
+        for (m in this.getRoom().markers) {
             if (m.kind == "SubTeleportTarget" && m.customId == this.tpId) {
-                return { pt: new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy), isTeleporter: false };
+                return { pt: new tool.CPoint(this.getRoom().x + m.cx, this.getRoom().y + m.cy), isTeleporter: false };
             }
         }
-        for (m in (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).markers) {
+        for (m in this.getRoom().markers) {
             if (m.kind == "SubTeleportTarget") {
-                return { pt: new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy), isTeleporter: false };
+                return { pt: new tool.CPoint(this.getRoom().x + m.cx, this.getRoom().y + m.cy), isTeleporter: false };
             }
         }
         for (e in this._level.getEntities(en.inter.SubTeleporter)) {
             if (e._level == null) {
                 cellToRoom4 = -1;
             } else {
-                if (e._level == null) {
-                    levelMap7 = null;
-                } else {
-                    levelMap7 = e._level.map;
-                }
+                levelMap7 = e.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 if (eCx >= 0 && eCx < levelMap7.wid && eCy >= 0 && eCy < levelMap7.hei) {
@@ -169,11 +165,7 @@ class SubTeleporter extends en.Interactive {
             if (e._level == null) {
                 cellToRoom5 = -1;
             } else {
-                if (e._level == null) {
-                    levelMap8 = null;
-                } else {
-                    levelMap8 = e._level.map;
-                }
+                levelMap8 = e.getLevelMap();
                 var e1Cx: Int = e.cx;
                 var e1Cy: Int = e.cy;
                 if (e1Cx >= 0 && e1Cx < levelMap8.wid && e1Cy >= 0 && e1Cy < levelMap8.hei) {
@@ -206,11 +198,7 @@ class SubTeleporter extends en.Interactive {
             if (e._level == null) {
                 cellToRoom6 = -1;
             } else {
-                if (e._level == null) {
-                    levelMap9 = null;
-                } else {
-                    levelMap9 = e._level.map;
-                }
+                levelMap9 = e.getLevelMap();
                 var e2Cx: Int = e.cx;
                 var e2Cy: Int = e.cy;
                 if (e2Cx >= 0 && e2Cx < levelMap9.wid && e2Cy >= 0 && e2Cy < levelMap9.hei) {
@@ -284,18 +272,7 @@ class SubTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var text: String = Lang.t._("Ça ne semble pas fonctionner.");
-        if (h.life > 0 && !h.destroyed) {
-            h.say(text, null, null, null);
-            if (h.lastSay != null) {
-                var hCd: tool.Cooldown = h.cd;
-                var hCd2: tool.Cooldown = h.cd;
-                var frames: Float = h.cd.getF("keepSaying");
-                hCd.setF("keepSaying", frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
-                h.lastSay.hideBg();
-                h.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        h.sayAside(Lang.t._("Ça ne semble pas fonctionner."));
     }
 
     public override function getEntityCLIDS(): Array<Int> {

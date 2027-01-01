@@ -30,11 +30,7 @@ class Orb extends en.Bullet {
             this.tickrate *= 0.5;
         }
         super(from, tool.atk.AttackUtils.createFromHero(null, 0, null), (from.dir == 1 ? 0.0 : 3.14), this.speed, null);
-        var dir: Int = (this.parent.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.parent.dir;
         this.maxDist = 2399976.0;
         this.pierceCount += 99999;
         this.switchToMagicOnPierce = false;
@@ -407,19 +403,11 @@ class Orb extends en.Bullet {
         }
         var hasColl: Bool;
         if (!this.ignoreWalls) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             var cx: Int = this.cx + this.dir;
             var cy2: Int = this.cy;
             if (!(levelMap.hasColl(cx, cy2))) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 cx2 = this.cx;
                 cy3 = this.cy;
                 hasColl = levelMap2.hasColl(cx2, cy3);

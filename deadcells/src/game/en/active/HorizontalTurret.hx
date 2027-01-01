@@ -41,8 +41,7 @@ class HorizontalTurret extends en.active.Turret {
         var bow02: HSprite = this.bow0;
         var bow12: HSprite = this.bow1;
         bow12.posChanged = true;
-        bow02.posChanged = true;
-        @:bypassAccessor bow02.scaleY = @:bypassAccessor bow12.scaleY = 0.0;
+        bow02.scaleY = @:bypassAccessor bow12.scaleY = 0.0;
     }
 
     public override function onOutOfGameChange(): Void {

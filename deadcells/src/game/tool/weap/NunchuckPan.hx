@@ -388,7 +388,7 @@ class NunchuckPan extends tool.Weapon {
                 var rtOwner:Entity = owner3;
                 var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                    var levelMap: LevelMap = owner3.getLevelMap();
                     var eCx2: Int = e.cx;
                     var eCy2: Int = e.cy;
                     hasColl = levelMap.hasColl(eCx2, eCy2);
@@ -407,16 +407,12 @@ class NunchuckPan extends tool.Weapon {
                         var n: Int = ownerCenterCy;
                         var n7: Int = eCx;
                         var n8: Int = eCenterCy;
-                        var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                        var levelMap2: LevelMap = owner3.getLevelMap();
                         var levelMap3: LevelMap;
                         var flag10: Bool;
                         if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if (owner3._level == null) {
-                                    levelMap3 = null;
-                                } else {
-                                    levelMap3 = owner3._level.map;
-                                }
+                                levelMap3 = owner3.getLevelMap();
                                 if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                                     if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -439,7 +435,7 @@ class NunchuckPan extends tool.Weapon {
                         }
                         var flag11: Bool;
                         if (!flag10) {
-                            var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                            var levelMap4: LevelMap = owner3.getLevelMap();
                             var rtLimit2: Int = cast(rtLimit, Int);
                             var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -453,16 +449,12 @@ class NunchuckPan extends tool.Weapon {
                         }
                         var flag12: Bool;
                         if (flag11) {
-                            var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                            var levelMap5: LevelMap = owner3.getLevelMap();
                             var levelMap6: LevelMap;
                             var flag13: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (rtFlag) {
-                                    if (owner3._level == null) {
-                                        levelMap6 = null;
-                                    } else {
-                                        levelMap6 = owner3._level.map;
-                                    }
+                                    levelMap6 = owner3.getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -485,7 +477,7 @@ class NunchuckPan extends tool.Weapon {
                             }
                             var flag14: Bool;
                             if (!flag13) {
-                                var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                var levelMap7: LevelMap = owner3.getLevelMap();
                                 var rtLimit3: Int = cast(rtLimit, Int);
                                 var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -536,7 +528,7 @@ class NunchuckPan extends tool.Weapon {
                             if (flag15) {
                                 var n24: Int;
                                 for (i in n6...(n7 + 1)) {
-                                    var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap8: LevelMap = rtOwner.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var list: Array<Int>;
                                     var n25: Int;
@@ -545,11 +537,7 @@ class NunchuckPan extends tool.Weapon {
                                     var flag9: Bool;
                                     if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = rtOwner._level.map;
-                                            }
+                                            levelMap9 = rtOwner.getLevelMap();
                                             if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 collision = levelMap9.collisions[n22 + i * levelMap9.wid];
                                                 if (collision & 8 != 0) {
@@ -573,7 +561,7 @@ class NunchuckPan extends tool.Weapon {
                                     }
                                     var flag17: Bool;
                                     if (!flag9) {
-                                        var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap10: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
                                         var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -602,7 +590,7 @@ class NunchuckPan extends tool.Weapon {
                             } else {
                                 var n29: Int;
                                 for (i2 in n6...(n7 + 1)) {
-                                    var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap11: LevelMap = rtOwner.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var list2: Array<Int>;
                                     var n30: Int;
@@ -611,11 +599,7 @@ class NunchuckPan extends tool.Weapon {
                                     var flag18: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = rtOwner._level.map;
-                                            }
+                                            levelMap12 = rtOwner.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                                 collision2 = levelMap12.collisions[i2 + n22 * levelMap12.wid];
                                                 if (collision2 & 8 != 0) {
@@ -639,7 +623,7 @@ class NunchuckPan extends tool.Weapon {
                                     }
                                     var flag19: Bool;
                                     if (!flag18) {
-                                        var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap13: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
                                         var cellIdx: Int = i2 + n22 * levelMap13.wid;

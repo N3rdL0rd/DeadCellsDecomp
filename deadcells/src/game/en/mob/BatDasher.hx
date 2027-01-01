@@ -52,11 +52,7 @@ class BatDasher extends en.mob.Bat {
         atk.canUseOn = function(e: Entity): Bool {
         var levelMap: LevelMap;
         if (!this.charging && !this.cd.has("wokeUp")) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
         } else {
             return false;
         }
@@ -109,7 +105,7 @@ class BatDasher extends en.mob.Bat {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk2.addFrontRect(inf4.radius, 1.0, cast 1, null, null);
         atk2.canUseOn = function(e: Entity): Bool {
-        if ((!this.charging && !this.cd.has("wokeUp") ? !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy)) : false) && !this.cd.has("allowCharge2")) {
+        if ((!this.charging && !this.cd.has("wokeUp") ? !(this.getLevelMap().hasColl(this.cx, this.cy)) : false) && !this.cd.has("allowCharge2")) {
             return !this.cd.has("allowCharge3");
         }
         return false;
@@ -279,11 +275,7 @@ class BatDasher extends en.mob.Bat {
         }
         var aTarget6: Entity = this.aTarget;
         var dir2: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir3: Int = (dir2 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir3) {
-            this.onDirChange(dir3);
-        }
-        @:bypassAccessor this.dir = dir3;
+        this.dir = dir2;
         this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.chargeAng, 240.0, 0.3, 12877850, null);
     }
 

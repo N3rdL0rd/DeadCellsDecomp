@@ -246,11 +246,7 @@ class DamageAura extends Power {
                 var tr0_rtOwner0:Entity = owner7;
                 var hasColl: Bool;
                 if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
-                    if (owner7._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = owner7._level.map;
-                    }
+                    levelMap = owner7.getLevelMap();
                     var tr0_eCx: Int = e2.cx;
                     var tr0_eCy: Int = e2.cy;
                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -411,19 +407,11 @@ class DamageAura extends Power {
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap8 = null;
-                                    } else {
-                                        levelMap8 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap8 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var58: Bool;
                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap9 = null;
-                                            } else {
-                                                levelMap9 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap9 = tr0_rtOwner0.getLevelMap();
                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                 if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -446,11 +434,7 @@ class DamageAura extends Power {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap10 = null;
-                                        } else {
-                                            levelMap10 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap10 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -476,19 +460,11 @@ class DamageAura extends Power {
                                 }
                             } else {
                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap11 = null;
-                                    } else {
-                                        levelMap11 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap11 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var571: Bool;
                                     if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap12 = null;
-                                            } else {
-                                                levelMap12 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap12 = tr0_rtOwner0.getLevelMap();
                                             if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -511,11 +487,7 @@ class DamageAura extends Power {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap13 = null;
-                                        } else {
-                                            levelMap13 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap13 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {

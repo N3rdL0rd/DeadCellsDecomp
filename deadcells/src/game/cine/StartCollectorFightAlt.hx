@@ -73,23 +73,15 @@ class StartCollectorFightAlt extends GameCinematic {
                     this.closeAllSays();
                     this.boss.spr.get_anim().play("idleAbsorb", null, null).play("absorb", 99999, true);
                     200;
+                    this.cm.__addParallel(function() {
+                        var playCustomSequence: AnimManager = hero.spr.get_anim().playCustomSequence("fear", 0, 6, null);
+                        playCustomSequence.playCustomSequence("fear", 4, 7, true);
+                        playCustomSequence.loop(null);
+                    }, 75, null);
+                    this.cd.setS("heroElectric", 99999.0);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_absorb, null, null, null).holdWhile(() -> this.cd.has("heroElectric"), true, 0.25, null);
+                    500;
                 });
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function() {
-        var playCustomSequence: AnimManager = hero.spr.get_anim().playCustomSequence("fear", 0, 6, null);
-        playCustomSequence.playCustomSequence("fear", 4, 7, true);
-        playCustomSequence.loop(null);
-    }, 75, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        var langT: CdInst;
-        this.cd.setS("heroElectric", 99999.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_absorb, null, null, null).holdWhile(() -> this.cd.has("heroElectric"), true, 0.25, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
                 for (c in cells) {
                     this.cm.__add(function(): Void {
         var moved7056: Float = (hero.cx + hero.xr) * 24.0;
@@ -216,22 +208,14 @@ class StartCollectorFightAlt extends GameCinematic {
         if (arg0Boss._level == null) {
             roomAt = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = arg0Boss._level.map;
-            }
+            levelMap = arg0Boss.getLevelMap();
             roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker: Marker = roomAt.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
         if (arg0Boss._level == null) {
             roomAt2 = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = arg0Boss._level.map;
-            }
+            levelMap2 = arg0Boss.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker2: Marker = roomAt2.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
@@ -304,8 +288,7 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -355,22 +338,14 @@ class StartCollectorFightAlt extends GameCinematic {
         if (arg0Boss._level == null) {
             roomAt = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = arg0Boss._level.map;
-            }
+            levelMap = arg0Boss.getLevelMap();
             roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker: Marker = roomAt.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
         if (arg0Boss._level == null) {
             roomAt2 = null;
         } else {
-            if (arg0Boss._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = arg0Boss._level.map;
-            }
+            levelMap2 = arg0Boss.getLevelMap();
             roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
         var marker2: Marker = roomAt2.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
@@ -435,8 +410,7 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);

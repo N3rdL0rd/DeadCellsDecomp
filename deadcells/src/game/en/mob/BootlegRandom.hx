@@ -248,11 +248,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         }
         if (this.soulHead != null) {
             var soulHead: en.SmallSoul = this.soulHead;
-            var dir: Int = (this.dir >= 0 ? 1 : -1);
-            if (soulHead.onDirChange != null && soulHead.dir != dir) {
-                soulHead.onDirChange(dir);
-            }
-            @:bypassAccessor soulHead.dir = dir;
+            soulHead.dir = this.dir;
         }
         super.postUpdate();
         if (this.hidden) {

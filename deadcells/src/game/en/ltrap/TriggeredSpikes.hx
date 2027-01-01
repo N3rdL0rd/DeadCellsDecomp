@@ -64,11 +64,11 @@ class TriggeredSpikes extends en.ltrap.Spikes {
             flag = true;
         }
         if (flag) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             levelMap.removeSpot(21, this.cx, this.cy);
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             levelMap2.removeSpot(21, this.cx, this.cy + 1);
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             levelMap3.removeSpot(21, this.cx, this.cy + 2);
         }
     }
@@ -124,11 +124,11 @@ class TriggeredSpikes extends en.ltrap.Spikes {
             flag = true;
         }
         if (flag) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             levelMap.addSpot(21, this.cx, this.cy);
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             levelMap2.addSpot(21, this.cx, this.cy + 1);
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             levelMap3.addSpot(21, this.cx, this.cy + 2);
         }
     }

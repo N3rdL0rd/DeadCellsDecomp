@@ -45,11 +45,7 @@ class MedusaHeadBullet extends en.Bullet {
         this.baseDx = this.dx;
         this.hitFrequency = cast(weapon.get_curSkillInf().props.tick, Float);
         this.hei = 12.0;
-        var dir: Int = (this.owner.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.owner.dir;
         this.dx *= this.dir;
         this.collisionMode = CollisionMode.Normal;
         this.ignoreOneWays = true;
@@ -68,11 +64,7 @@ class MedusaHeadBullet extends en.Bullet {
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
         super.initOrigin(x, y);
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        levelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var tileTest: Bool = cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 512 != 0;
@@ -95,19 +87,11 @@ class MedusaHeadBullet extends en.Bullet {
             flag2 = false;
         }
         if (flag2) {
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             this.yr = levelMap2.getGroundYr(this.cx, this.cy, this.xr, cast 0);
             super.initOrigin((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         } else {
-            if (this._level == null) {
-                levelMap3 = null;
-            } else {
-                levelMap3 = this._level.map;
-            }
+            levelMap3 = this.getLevelMap();
             var cx3: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             var isSlope: Bool = cx3 >= 0 && cx3 < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 + aboveCy * levelMap3.wid] & 512 != 0;
@@ -131,11 +115,7 @@ class MedusaHeadBullet extends en.Bullet {
             }
             if (flag5) {
                 this.cy--;
-                if (this._level == null) {
-                    levelMap4 = null;
-                } else {
-                    levelMap4 = this._level.map;
-                }
+                levelMap4 = this.getLevelMap();
                 this.yr = levelMap4.getGroundYr(this.cx, this.cy, this.xr, cast 0);
                 super.initOrigin((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
             }
@@ -165,7 +145,7 @@ class MedusaHeadBullet extends en.Bullet {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         var target: Float = (flag ? 1.0 : 0.0);
         chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
     });
@@ -195,10 +175,7 @@ class MedusaHeadBullet extends en.Bullet {
         super.fixedUpdate();
         if (this.frict < 1.0 && this.isMoving) {
             var lerpVal: Float = Math.abs(this.dx) / this.baseDx;
-            var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = lerpVal;
-            }
+            this.spr.get_anim().setSpeed(lerpVal);
         }
     }
 
@@ -231,11 +208,7 @@ class MedusaHeadBullet extends en.Bullet {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var dir: Int = (-wDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = -wDir;
         var dx2: Float = this.dx;
         this.dx = (dx2 < 0.0 ? -dx2 : dx2) * this.dir;
         this.storedCoveredDist = this.getCoveredDistSqr();
@@ -247,11 +220,7 @@ class MedusaHeadBullet extends en.Bullet {
 
     public override function onHitWall(): Void {
         var self: MedusaHeadBullet = this;
-        var dir: Int = (self.dir * -1 >= 0 ? 1 : -1);
-        if (self.onDirChange != null && self.dir != dir) {
-            self.onDirChange(dir);
-        }
-        @:bypassAccessor self.dir = dir;
+        self.dir = self.dir * -1;
     }
 
     public override function reachMaxDist(): Void {
@@ -278,11 +247,7 @@ class MedusaHeadBullet extends en.Bullet {
         this.delayer.addS(null, this.startVanish, cast(this.itemInf.props.duration2, Float));
         this.frict = 0.0;
         this.isMoving = false;
-        var play: AnimManager = this.spr.get_anim().play("AtkMedusaPetrification", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.5;
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play("AtkMedusaPetrification", null, null).setSpeed(1.5).stopOnLastFrame();
         var areaRadius: Float = 0.5 * this.aoeSkillInf.area.width * 24.0;
         var aoeArea: tool.Area = new tool.Area(areaRadius, null);
         aoeArea.setRelativePos(this, 0.0, 0.0);

@@ -143,12 +143,7 @@ class GreenhouseFountainBig extends en.Deco {
         spr3.rawTile.dx = iPoint2.x;
         spr3.rawTile.dy = iPoint2.y;
         var baseY: Float = value4 - pivotCenterFactorY * spr3.rawTile.height;
-        var levelMap: level.LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: level.LevelMap = this.getLevelMap();
         var color: Int = levelMap.biome.water;
         var posX: Float = baseX + w.x;
         var posY: Float = baseY + w.y;

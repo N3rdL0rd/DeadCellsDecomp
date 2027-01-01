@@ -51,28 +51,16 @@ class Comboter extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -107,28 +95,16 @@ class Comboter extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -160,28 +136,16 @@ class Comboter extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             if (levelMap4 != null) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = this._level.map;
-                        }
+                        levelMap3 = this.getLevelMap();
                         cx = this.cx;
                         cy = this.cy;
                         flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -398,11 +362,7 @@ class Comboter extends en.Mob {
             var tr0_rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap13 = null;
-                } else {
-                    levelMap13 = this._level.map;
-                }
+                levelMap13 = this.getLevelMap();
                 var tr0_eCx: Int = e.cx;
                 var tr0_eCy: Int = e.cy;
                 hasColl = levelMap13.hasColl(tr0_eCx, tr0_eCy);
@@ -422,19 +382,11 @@ class Comboter extends en.Mob {
                     var tr0_var29: Int = centerCy;
                     var tr0_var30: Int = eCx;
                     var tr0_var31: Int = eCenterCy;
-                    if (tr0_rtOwner0._level == null) {
-                        levelMap14 = null;
-                    } else {
-                        levelMap14 = tr0_rtOwner0._level.map;
-                    }
+                    levelMap14 = tr0_rtOwner0.getLevelMap();
                     var tr0_var37: Bool;
                     if (!(cx >= 0 && cx < levelMap14.wid && centerCy >= 0 && centerCy < levelMap14.hei) || levelMap14.hasColl(cx, centerCy) && levelMap14.collisions[cx + centerCy * levelMap14.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap15 = null;
-                            } else {
-                                levelMap15 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap15 = tr0_rtOwner0.getLevelMap();
                             if (cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) {
                                 if (levelMap15.collisions[cx + centerCy * levelMap15.wid] & 8 != 0) {
                                     if (levelMap15.hasColl(cx, centerCy + 1)) {
@@ -457,11 +409,7 @@ class Comboter extends en.Mob {
                     }
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap16 = null;
-                        } else {
-                            levelMap16 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap16 = tr0_rtOwner0.getLevelMap();
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap16.wid;
                         if (cellIdx >= levelMap16.fastSpots.length) {
@@ -476,19 +424,11 @@ class Comboter extends en.Mob {
                     }
                     var tr0_var341: Bool;
                     if (tr0_var40) {
-                        if (tr0_rtOwner0._level == null) {
-                            levelMap17 = null;
-                        } else {
-                            levelMap17 = tr0_rtOwner0._level.map;
-                        }
+                        levelMap17 = tr0_rtOwner0.getLevelMap();
                         var tr0_var44: Bool;
                         if (!(eCx >= 0 && eCx < levelMap17.wid && eCenterCy >= 0 && eCenterCy < levelMap17.hei) || levelMap17.hasColl(eCx, eCenterCy) && levelMap17.collisions[eCx + eCenterCy * levelMap17.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap18 = null;
-                                } else {
-                                    levelMap18 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap18 = tr0_rtOwner0.getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap18.wid && eCenterCy >= 0 && eCenterCy < levelMap18.hei) {
                                     if (levelMap18.collisions[eCx + eCenterCy * levelMap18.wid] & 8 != 0) {
                                         if (levelMap18.hasColl(eCx, eCenterCy + 1)) {
@@ -511,11 +451,7 @@ class Comboter extends en.Mob {
                         }
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
-                            if (tr0_rtOwner0._level == null) {
-                                levelMap19 = null;
-                            } else {
-                                levelMap19 = tr0_rtOwner0._level.map;
-                            }
+                            levelMap19 = tr0_rtOwner0.getLevelMap();
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap19.wid;
                             if (cellIdx >= levelMap19.fastSpots.length) {
@@ -564,19 +500,11 @@ class Comboter extends en.Mob {
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap20 = null;
-                                } else {
-                                    levelMap20 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap20 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var58: Bool;
                                 if (!(tr0_var49 >= 0 && tr0_var49 < levelMap20.wid && i >= 0 && i < levelMap20.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap20.wid && i >= 0 && i < levelMap20.hei ? levelMap20.collisions[tr0_var49 + i * levelMap20.wid] & 1 != 0 : true) && levelMap20.collisions[tr0_var49 + i * levelMap20.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap21 = null;
-                                        } else {
-                                            levelMap21 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap21 = tr0_rtOwner0.getLevelMap();
                                         if (tr0_var49 >= 0 && tr0_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) {
                                             if (levelMap21.collisions[tr0_var49 + i * levelMap21.wid] & 8 != 0) {
                                                 if (levelMap21.hasColl(tr0_var49, i + 1)) {
@@ -599,11 +527,7 @@ class Comboter extends en.Mob {
                                 }
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap22 = null;
-                                    } else {
-                                        levelMap22 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap22 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = tr0_var49 + i * levelMap22.wid;
                                     if (cellIdx >= levelMap22.fastSpots.length) {
@@ -629,19 +553,11 @@ class Comboter extends en.Mob {
                             }
                         } else {
                             for (i in tr0_var127...(tr0_var30 + 1)) {
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap23 = null;
-                                } else {
-                                    levelMap23 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap23 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var571: Bool;
                                 if (!(i >= 0 && i < levelMap23.wid && tr0_var49 >= 0 && tr0_var49 < levelMap23.hei) || (i >= 0 && i < levelMap23.wid && tr0_var49 >= 0 && tr0_var49 < levelMap23.hei ? levelMap23.collisions[i + tr0_var49 * levelMap23.wid] & 1 != 0 : true) && levelMap23.collisions[i + tr0_var49 * levelMap23.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap24 = null;
-                                        } else {
-                                            levelMap24 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap24 = tr0_rtOwner0.getLevelMap();
                                         if (i >= 0 && i < levelMap24.wid && tr0_var49 >= 0 && tr0_var49 < levelMap24.hei) {
                                             if (levelMap24.collisions[i + tr0_var49 * levelMap24.wid] & 8 != 0) {
                                                 if (levelMap24.hasColl(i, tr0_var49 + 1)) {
@@ -664,11 +580,7 @@ class Comboter extends en.Mob {
                                 }
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap25 = null;
-                                    } else {
-                                        levelMap25 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap25 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = i + tr0_var49 * levelMap25.wid;
                                     if (cellIdx >= levelMap25.fastSpots.length) {
@@ -946,11 +858,7 @@ class Comboter extends en.Mob {
             var tr1_rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap13 = null;
-                } else {
-                    levelMap13 = this._level.map;
-                }
+                levelMap13 = this.getLevelMap();
                 var tr1_eCx: Int = inf.cx;
                 var tr1_eCy: Int = inf.cy;
                 hasColl = levelMap13.hasColl(tr1_eCx, tr1_eCy);
@@ -970,19 +878,11 @@ class Comboter extends en.Mob {
                     var tr1_var29: Int = centerCy;
                     var tr1_var30: Int = infCx;
                     var tr1_var31: Int = infCenterCy;
-                    if (tr1_rtOwner0._level == null) {
-                        levelMap14 = null;
-                    } else {
-                        levelMap14 = tr1_rtOwner0._level.map;
-                    }
+                    levelMap14 = tr1_rtOwner0.getLevelMap();
                     var tr1_var37: Bool;
                     if (!(cx >= 0 && cx < levelMap14.wid && centerCy >= 0 && centerCy < levelMap14.hei) || levelMap14.hasColl(cx, centerCy) && levelMap14.collisions[cx + centerCy * levelMap14.wid] & 4 == 0) {
                         if (tr1_rtFlag0) {
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap15 = null;
-                            } else {
-                                levelMap15 = tr1_rtOwner0._level.map;
-                            }
+                            levelMap15 = tr1_rtOwner0.getLevelMap();
                             if (cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) {
                                 if (levelMap15.collisions[cx + centerCy * levelMap15.wid] & 8 != 0) {
                                     if (levelMap15.hasColl(cx, centerCy + 1)) {
@@ -1005,11 +905,7 @@ class Comboter extends en.Mob {
                     }
                     var tr1_var40: Bool;
                     if (!tr1_var37) {
-                        if (tr1_rtOwner0._level == null) {
-                            levelMap16 = null;
-                        } else {
-                            levelMap16 = tr1_rtOwner0._level.map;
-                        }
+                        levelMap16 = tr1_rtOwner0.getLevelMap();
                         var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap16.wid;
                         if (cellIdx >= levelMap16.fastSpots.length) {
@@ -1024,19 +920,11 @@ class Comboter extends en.Mob {
                     }
                     var tr1_var341: Bool;
                     if (tr1_var40) {
-                        if (tr1_rtOwner0._level == null) {
-                            levelMap17 = null;
-                        } else {
-                            levelMap17 = tr1_rtOwner0._level.map;
-                        }
+                        levelMap17 = tr1_rtOwner0.getLevelMap();
                         var tr1_var44: Bool;
                         if (!(infCx >= 0 && infCx < levelMap17.wid && infCenterCy >= 0 && infCenterCy < levelMap17.hei) || levelMap17.hasColl(infCx, infCenterCy) && levelMap17.collisions[infCx + infCenterCy * levelMap17.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap18 = null;
-                                } else {
-                                    levelMap18 = tr1_rtOwner0._level.map;
-                                }
+                                levelMap18 = tr1_rtOwner0.getLevelMap();
                                 if (infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) {
                                     if (levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 8 != 0) {
                                         if (levelMap18.hasColl(infCx, infCenterCy + 1)) {
@@ -1059,11 +947,7 @@ class Comboter extends en.Mob {
                         }
                         var tr1_var45: Bool;
                         if (!tr1_var44) {
-                            if (tr1_rtOwner0._level == null) {
-                                levelMap19 = null;
-                            } else {
-                                levelMap19 = tr1_rtOwner0._level.map;
-                            }
+                            levelMap19 = tr1_rtOwner0.getLevelMap();
                             var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                             var cellIdx: Int = infCx + infCenterCy * levelMap19.wid;
                             if (cellIdx >= levelMap19.fastSpots.length) {
@@ -1112,19 +996,11 @@ class Comboter extends en.Mob {
                         var tr1_var361: Bool = true;
                         if (tr1_var350) {
                             for (i in tr1_var127...(tr1_var30 + 1)) {
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap20 = null;
-                                } else {
-                                    levelMap20 = tr1_rtOwner0._level.map;
-                                }
+                                levelMap20 = tr1_rtOwner0.getLevelMap();
                                 var tr1_var58: Bool;
                                 if (!(tr1_var49 >= 0 && tr1_var49 < levelMap20.wid && i >= 0 && i < levelMap20.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap20.wid && i >= 0 && i < levelMap20.hei ? levelMap20.collisions[tr1_var49 + i * levelMap20.wid] & 1 != 0 : true) && levelMap20.collisions[tr1_var49 + i * levelMap20.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap21 = null;
-                                        } else {
-                                            levelMap21 = tr1_rtOwner0._level.map;
-                                        }
+                                        levelMap21 = tr1_rtOwner0.getLevelMap();
                                         if (tr1_var49 >= 0 && tr1_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) {
                                             if (levelMap21.collisions[tr1_var49 + i * levelMap21.wid] & 8 != 0) {
                                                 if (levelMap21.hasColl(tr1_var49, i + 1)) {
@@ -1147,11 +1023,7 @@ class Comboter extends en.Mob {
                                 }
                                 var tr1_var60: Bool;
                                 if (!tr1_var58) {
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap22 = null;
-                                    } else {
-                                        levelMap22 = tr1_rtOwner0._level.map;
-                                    }
+                                    levelMap22 = tr1_rtOwner0.getLevelMap();
                                     var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                     var cellIdx: Int = tr1_var49 + i * levelMap22.wid;
                                     if (cellIdx >= levelMap22.fastSpots.length) {
@@ -1177,19 +1049,11 @@ class Comboter extends en.Mob {
                             }
                         } else {
                             for (i in tr1_var127...(tr1_var30 + 1)) {
-                                if (tr1_rtOwner0._level == null) {
-                                    levelMap23 = null;
-                                } else {
-                                    levelMap23 = tr1_rtOwner0._level.map;
-                                }
+                                levelMap23 = tr1_rtOwner0.getLevelMap();
                                 var tr1_var571: Bool;
                                 if (!(i >= 0 && i < levelMap23.wid && tr1_var49 >= 0 && tr1_var49 < levelMap23.hei) || (i >= 0 && i < levelMap23.wid && tr1_var49 >= 0 && tr1_var49 < levelMap23.hei ? levelMap23.collisions[i + tr1_var49 * levelMap23.wid] & 1 != 0 : true) && levelMap23.collisions[i + tr1_var49 * levelMap23.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
-                                        if (tr1_rtOwner0._level == null) {
-                                            levelMap24 = null;
-                                        } else {
-                                            levelMap24 = tr1_rtOwner0._level.map;
-                                        }
+                                        levelMap24 = tr1_rtOwner0.getLevelMap();
                                         if (i >= 0 && i < levelMap24.wid && tr1_var49 >= 0 && tr1_var49 < levelMap24.hei) {
                                             if (levelMap24.collisions[i + tr1_var49 * levelMap24.wid] & 8 != 0) {
                                                 if (levelMap24.hasColl(i, tr1_var49 + 1)) {
@@ -1212,11 +1076,7 @@ class Comboter extends en.Mob {
                                 }
                                 var tr1_var581: Bool;
                                 if (!tr1_var571) {
-                                    if (tr1_rtOwner0._level == null) {
-                                        levelMap25 = null;
-                                    } else {
-                                        levelMap25 = tr1_rtOwner0._level.map;
-                                    }
+                                    levelMap25 = tr1_rtOwner0.getLevelMap();
                                     var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                     var cellIdx: Int = i + tr1_var49 * levelMap25.wid;
                                     if (cellIdx >= levelMap25.fastSpots.length) {
@@ -1407,20 +1267,11 @@ class Comboter extends en.Mob {
             }
             slash2.playReleaseSfx(null, null);
             for(o in 1...({var value11:Float = cast(inf2.props.distance, Float) + 2.0;Std.int(value11 > 0.0 ? value11+0.5 : value11 < 0.0 ? value11-0.5 : 0.0);})) {
-                var levelMap13: LevelMap;
-                if (this._level == null) {
-                    levelMap13 = null;
-                } else {
-                    levelMap13 = this._level.map;
-                }
+                var levelMap13: LevelMap = this.getLevelMap();
                 var cx = this.cx + this.dir * o; var belowCy = this.cy + 1;
                 var flag14: Bool;
                 if (levelMap13.hasColl(cx, belowCy)) {
-                    if (this._level == null) {
-                        levelMap = null;
-                    } else {
-                        levelMap = this._level.map;
-                    }
+                    levelMap = this.getLevelMap();
                     var cx: Int = this.cx + this.dir * o;
                     var cy3: Int = this.cy;
                     flag14 = !(levelMap.hasColl(cx, cy3));
@@ -1509,11 +1360,7 @@ class Comboter extends en.Mob {
             var tr2_rtOwner0:Entity = this;
             var hasColl: Bool;
             if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap7 = null;
-                } else {
-                    levelMap7 = this._level.map;
-                }
+                levelMap7 = this.getLevelMap();
                 var tr2_eCx: Int = inf.cx;
                 var tr2_eCy: Int = inf.cy;
                 hasColl = levelMap7.hasColl(tr2_eCx, tr2_eCy);
@@ -1533,19 +1380,11 @@ class Comboter extends en.Mob {
                     var tr2_var29: Int = centerCy;
                     var tr2_var30: Int = infCx;
                     var tr2_var31: Int = infCenterCy;
-                    if (tr2_rtOwner0._level == null) {
-                        levelMap8 = null;
-                    } else {
-                        levelMap8 = tr2_rtOwner0._level.map;
-                    }
+                    levelMap8 = tr2_rtOwner0.getLevelMap();
                     var tr2_var37: Bool;
                     if (!(cx >= 0 && cx < levelMap8.wid && centerCy >= 0 && centerCy < levelMap8.hei) || levelMap8.hasColl(cx, centerCy) && levelMap8.collisions[cx + centerCy * levelMap8.wid] & 4 == 0) {
                         if (tr2_rtFlag0) {
-                            if (tr2_rtOwner0._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = tr2_rtOwner0._level.map;
-                            }
+                            levelMap9 = tr2_rtOwner0.getLevelMap();
                             if (cx >= 0 && cx < levelMap9.wid && centerCy >= 0 && centerCy < levelMap9.hei) {
                                 if (levelMap9.collisions[cx + centerCy * levelMap9.wid] & 8 != 0) {
                                     if (levelMap9.hasColl(cx, centerCy + 1)) {
@@ -1568,11 +1407,7 @@ class Comboter extends en.Mob {
                     }
                     var tr2_var40: Bool;
                     if (!tr2_var37) {
-                        if (tr2_rtOwner0._level == null) {
-                            levelMap10 = null;
-                        } else {
-                            levelMap10 = tr2_rtOwner0._level.map;
-                        }
+                        levelMap10 = tr2_rtOwner0.getLevelMap();
                         var tr2_var217: Int = cast(tr2_rtLimit0, Int);
                         var cellIdx: Int = cx + centerCy * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
@@ -1587,19 +1422,11 @@ class Comboter extends en.Mob {
                     }
                     var tr2_var341: Bool;
                     if (tr2_var40) {
-                        if (tr2_rtOwner0._level == null) {
-                            levelMap11 = null;
-                        } else {
-                            levelMap11 = tr2_rtOwner0._level.map;
-                        }
+                        levelMap11 = tr2_rtOwner0.getLevelMap();
                         var tr2_var44: Bool;
                         if (!(infCx >= 0 && infCx < levelMap11.wid && infCenterCy >= 0 && infCenterCy < levelMap11.hei) || levelMap11.hasColl(infCx, infCenterCy) && levelMap11.collisions[infCx + infCenterCy * levelMap11.wid] & 4 == 0) {
                             if (tr2_rtFlag0) {
-                                if (tr2_rtOwner0._level == null) {
-                                    levelMap12 = null;
-                                } else {
-                                    levelMap12 = tr2_rtOwner0._level.map;
-                                }
+                                levelMap12 = tr2_rtOwner0.getLevelMap();
                                 if (infCx >= 0 && infCx < levelMap12.wid && infCenterCy >= 0 && infCenterCy < levelMap12.hei) {
                                     if (levelMap12.collisions[infCx + infCenterCy * levelMap12.wid] & 8 != 0) {
                                         if (levelMap12.hasColl(infCx, infCenterCy + 1)) {
@@ -1622,11 +1449,7 @@ class Comboter extends en.Mob {
                         }
                         var tr2_var45: Bool;
                         if (!tr2_var44) {
-                            if (tr2_rtOwner0._level == null) {
-                                levelMap13 = null;
-                            } else {
-                                levelMap13 = tr2_rtOwner0._level.map;
-                            }
+                            levelMap13 = tr2_rtOwner0.getLevelMap();
                             var tr2_var324: Int = cast(tr2_rtLimit0, Int);
                             var cellIdx: Int = infCx + infCenterCy * levelMap13.wid;
                             if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1675,19 +1498,11 @@ class Comboter extends en.Mob {
                         var tr2_var361: Bool = true;
                         if (tr2_var350) {
                             for (i in tr2_var127...(tr2_var30 + 1)) {
-                                if (tr2_rtOwner0._level == null) {
-                                    levelMap14 = null;
-                                } else {
-                                    levelMap14 = tr2_rtOwner0._level.map;
-                                }
+                                levelMap14 = tr2_rtOwner0.getLevelMap();
                                 var tr2_var58: Bool;
                                 if (!(tr2_var49 >= 0 && tr2_var49 < levelMap14.wid && i >= 0 && i < levelMap14.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap14.wid && i >= 0 && i < levelMap14.hei ? levelMap14.collisions[tr2_var49 + i * levelMap14.wid] & 1 != 0 : true) && levelMap14.collisions[tr2_var49 + i * levelMap14.wid] & 4 == 0) {
                                     if (tr2_rtFlag0) {
-                                        if (tr2_rtOwner0._level == null) {
-                                            levelMap15 = null;
-                                        } else {
-                                            levelMap15 = tr2_rtOwner0._level.map;
-                                        }
+                                        levelMap15 = tr2_rtOwner0.getLevelMap();
                                         if (tr2_var49 >= 0 && tr2_var49 < levelMap15.wid && i >= 0 && i < levelMap15.hei) {
                                             if (levelMap15.collisions[tr2_var49 + i * levelMap15.wid] & 8 != 0) {
                                                 if (levelMap15.hasColl(tr2_var49, i + 1)) {
@@ -1710,11 +1525,7 @@ class Comboter extends en.Mob {
                                 }
                                 var tr2_var60: Bool;
                                 if (!tr2_var58) {
-                                    if (tr2_rtOwner0._level == null) {
-                                        levelMap16 = null;
-                                    } else {
-                                        levelMap16 = tr2_rtOwner0._level.map;
-                                    }
+                                    levelMap16 = tr2_rtOwner0.getLevelMap();
                                     var tr2_var453: Int = cast(tr2_rtLimit0, Int);
                                     var cellIdx: Int = tr2_var49 + i * levelMap16.wid;
                                     if (cellIdx >= levelMap16.fastSpots.length) {
@@ -1740,19 +1551,11 @@ class Comboter extends en.Mob {
                             }
                         } else {
                             for (i in tr2_var127...(tr2_var30 + 1)) {
-                                if (tr2_rtOwner0._level == null) {
-                                    levelMap17 = null;
-                                } else {
-                                    levelMap17 = tr2_rtOwner0._level.map;
-                                }
+                                levelMap17 = tr2_rtOwner0.getLevelMap();
                                 var tr2_var571: Bool;
                                 if (!(i >= 0 && i < levelMap17.wid && tr2_var49 >= 0 && tr2_var49 < levelMap17.hei) || (i >= 0 && i < levelMap17.wid && tr2_var49 >= 0 && tr2_var49 < levelMap17.hei ? levelMap17.collisions[i + tr2_var49 * levelMap17.wid] & 1 != 0 : true) && levelMap17.collisions[i + tr2_var49 * levelMap17.wid] & 4 == 0) {
                                     if (tr2_rtFlag0) {
-                                        if (tr2_rtOwner0._level == null) {
-                                            levelMap18 = null;
-                                        } else {
-                                            levelMap18 = tr2_rtOwner0._level.map;
-                                        }
+                                        levelMap18 = tr2_rtOwner0.getLevelMap();
                                         if (i >= 0 && i < levelMap18.wid && tr2_var49 >= 0 && tr2_var49 < levelMap18.hei) {
                                             if (levelMap18.collisions[i + tr2_var49 * levelMap18.wid] & 8 != 0) {
                                                 if (levelMap18.hasColl(i, tr2_var49 + 1)) {
@@ -1775,11 +1578,7 @@ class Comboter extends en.Mob {
                                 }
                                 var tr2_var581: Bool;
                                 if (!tr2_var571) {
-                                    if (tr2_rtOwner0._level == null) {
-                                        levelMap19 = null;
-                                    } else {
-                                        levelMap19 = tr2_rtOwner0._level.map;
-                                    }
+                                    levelMap19 = tr2_rtOwner0.getLevelMap();
                                     var tr2_var575: Int = cast(tr2_rtLimit0, Int);
                                     var cellIdx: Int = i + tr2_var49 * levelMap19.wid;
                                     if (cellIdx >= levelMap19.fastSpots.length) {

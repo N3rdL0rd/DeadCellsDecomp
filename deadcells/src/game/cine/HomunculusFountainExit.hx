@@ -47,14 +47,12 @@ class HomunculusFountainExit extends GameCinematic {
             end("move");
             this.hom.visible = false;
             pr.Game.ME.curLevel.fx.throneFountainEnterDrips(this.hom.getFootX(), this.hom.getCenterY() + 5.0, this.hom.color);
+            this.cm.__addParallel(function(): Void {
+            var arg0Hom: en.Homunculus = (this).hom;
+            var arg0Hom2: en.Homunculus = (this).hom;
+            pr.Game.ME.curLevel.fx.throneFountainEnterDrips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0 - arg0Hom2.hei * 0.5 + 5.0, (this).hom.color);
+            }, 500, null);
         });
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var arg0Hom: en.Homunculus = (this).hom;
-        var arg0Hom2: en.Homunculus = (this).hom;
-        pr.Game.ME.curLevel.fx.throneFountainEnterDrips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0 - arg0Hom2.hei * 0.5 + 5.0, (this).hom.color);
-        }, 500, null);
-    }, 0, null);
         this.cm.__add(function() {
         var arg0Hom: en.Homunculus = this.hom;
         var arg0Hom2: en.Homunculus = this.hom;
@@ -90,9 +88,7 @@ class HomunculusFountainExit extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, insideVol, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
         this.moveViewport(5.0, 100.0);
@@ -126,9 +122,7 @@ class HomunculusFountainExit extends GameCinematic {
         this.moveViewport(0.0, 130.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.unset("slow");
+        pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 400, null);

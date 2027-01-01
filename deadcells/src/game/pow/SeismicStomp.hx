@@ -25,13 +25,13 @@ class SeismicStomp extends Power {
         super.setDurationS(4.0);
         var flag: Bool;
         if (!o.cd.has("onGroundRecent")) {
-            if (o._level != null && (o._level == null ? null : o._level.map) != null) {
-                var levelMap: LevelMap = (o._level == null ? null : o._level.map);
+            if (o._level != null && o.getLevelMap() != null) {
+                var levelMap: LevelMap = o.getLevelMap();
                 var oCx: Int = o.cx;
                 var belowOCy: Int = o.cy + 1;
-                if (!(levelMap.hasColl(oCx, belowOCy) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0)) {
+                if (!(levelMap.hasColl(oCx, belowOCy) && o.yr >= o.getLevelMap().getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0)) {
                     if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
-                        var levelMap2: LevelMap = (o._level == null ? null : o._level.map);
+                        var levelMap2: LevelMap = o.getLevelMap();
                         var cx: Int = o.cx;
                         var cy: Int = o.cy;
                         flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;

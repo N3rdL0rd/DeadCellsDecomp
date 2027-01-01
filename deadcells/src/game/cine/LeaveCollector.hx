@@ -36,8 +36,7 @@ class LeaveCollector extends GameCinematic {
         });
         this.onSkip = function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         coll.closeSay();
         pr.Game.ME.user.story.incNpcProgress(NpcId.Collector);
         this.destroyed = true;

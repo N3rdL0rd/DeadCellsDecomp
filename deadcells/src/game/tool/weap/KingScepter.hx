@@ -199,11 +199,7 @@ class KingScepter extends tool.Weapon {
             var rtOwner:Entity = owner3;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                if (owner3._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = owner3._level.map;
-                }
+                levelMap = owner3.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -222,19 +218,11 @@ class KingScepter extends tool.Weapon {
                     var n18: Int = ownerCenterCy;
                     var n19: Int = eCx;
                     var n20: Int = eCenterCy;
-                    if (owner3._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = owner3._level.map;
-                    }
+                    levelMap2 = owner3.getLevelMap();
                     var flag3: Bool;
                     if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if (owner3._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = owner3._level.map;
-                            }
+                            levelMap3 = owner3.getLevelMap();
                             if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
                                 if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
@@ -257,11 +245,7 @@ class KingScepter extends tool.Weapon {
                     }
                     var flag5: Bool;
                     if (!flag3) {
-                        if (owner3._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = owner3._level.map;
-                        }
+                        levelMap4 = owner3.getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -275,19 +259,11 @@ class KingScepter extends tool.Weapon {
                     }
                     var flag8: Bool;
                     if (flag5) {
-                        if (owner3._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = owner3._level.map;
-                        }
+                        levelMap5 = owner3.getLevelMap();
                         var flag9: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if (owner3._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = owner3._level.map;
-                                }
+                                levelMap6 = owner3.getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -310,11 +286,7 @@ class KingScepter extends tool.Weapon {
                         }
                         var flag10: Bool;
                         if (!flag9) {
-                            if (owner3._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = owner3._level.map;
-                            }
+                            levelMap7 = owner3.getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -363,19 +335,11 @@ class KingScepter extends tool.Weapon {
                         var flag12: Bool = true;
                         if (flag11) {
                             for (i in n17...(n19 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(n7 >= 0 && n7 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n7 >= 0 && n7 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n7 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n7 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n7 >= 0 && n7 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n7 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n7, i + 1)) {
@@ -398,11 +362,7 @@ class KingScepter extends tool.Weapon {
                                 }
                                 var flag7: Bool;
                                 if (!flag13) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n7 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -428,19 +388,11 @@ class KingScepter extends tool.Weapon {
                             }
                         } else {
                             for (i2 in n17...(n19 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag14: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n7 >= 0 && n7 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n7 >= 0 && n7 < levelMap11.hei ? levelMap11.collisions[i2 + n7 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n7 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n7 >= 0 && n7 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n7 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n7 + 1)) {
@@ -463,11 +415,7 @@ class KingScepter extends tool.Weapon {
                                 }
                                 var flag15: Bool;
                                 if (!flag14) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n7 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {

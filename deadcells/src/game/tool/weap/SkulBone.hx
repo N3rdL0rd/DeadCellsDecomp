@@ -20,11 +20,7 @@ class SkulBone extends tool.Weapon {
         super.initSkill(idx, chainInf, s);
         if (idx == this.wInfos.strikeChain.length - 1) {
             s.dynOnChargeStart = () -> {
-        var play: AnimManager = this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
-        play.stopOnLastFrame();
+        this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null).setSpeed(0.5).stopOnLastFrame();
         this.launchWhirlwindAttack();
         return;
     };

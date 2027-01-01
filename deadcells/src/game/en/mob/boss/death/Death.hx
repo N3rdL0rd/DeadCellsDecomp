@@ -273,10 +273,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var sbFx: HSpriteBatch = this.sbFx;
             var fxId: String = inf.fxId;
             this.scytheComboFx = fx2.playDynamicAtlasAnim(sbFx, DynamicLoadAtlas.FxDeath, fxId, (this.cx+this.xr)*24.0, (this.cy+this.yr)*24.0, this.dir, true, 99999, 1.0, cast(inf.execAnimSpd,Float)*this.scytheCombo.getCastSpeed());
-            var loop: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf.execAnim, null, null).loop(null).setSpeed(cast(inf.execAnimSpd, Float));
             this.cd.setF("scytheCombo", 99999.0 * this.cd.baseFps, false);
             this.lockAiS(99999.0);
             this.resistAllAffects();
@@ -354,18 +351,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var px=(this.cx+this.xr)*24.0; dir3=((gameHero.cx+gameHero.xr)*24.0 < px ? -1 : 1);
                 }
-                var dir4: Int = (dir3 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir4) {
-                    this.onDirChange(dir4);
-                }
-                @:bypassAccessor this.dir = dir4;
+                this.dir = dir3;
             }
         };
         this.bigScytheAtkDown.dynOnAttackAnim = function(): Void {
-            var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
             if (!this.bigScytheAtkUp.isReady()) {
                 var cd2: tool.Cooldown = this.cd;
                 cd2.setF("bsadDeleteScytheFx", (this.spr.get_anim().getDurationF() - 1.0), false);
@@ -422,9 +412,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bigScytheAtkUp.dynOnChargeStart = () -> {
             this.bigScytheAtkUp.playChargeSfx(null, null);
             var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-            }
+            play.setSpeed(cast(inf2.chargeAnimSpd, Float));
             play.play("fauchageUp_charge", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
@@ -433,10 +421,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         this.bigScytheAtkUp.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
             this.cd.setF("bsauDeleteScytheFx", (this.spr.get_anim().getDurationF() - 1.0), false);
             var xFx: Float = (this.cx + this.xr) * 24.0 + this.dir * cast(inf2.props.x, Float);
             var yFx: Float = (this.cy + this.yr) * 24.0 + cast(inf2.props.y, Float);
@@ -510,11 +495,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         this.scytheThrow.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-            }
-            play.play("lanceFaux_endNoSythe", 1, true);
+            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).play("lanceFaux_endNoSythe", 1, true);
             this.resistAllAffects();
             return;
         };
@@ -555,9 +536,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulShot.dynOnChargeStart = () -> {
             this.soulShot.playChargeSfx(null, null);
             var play: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
-            }
+            play.setSpeed(cast(inf4.chargeAnimSpd, Float));
             play.play("teteChercheuse_charge", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
@@ -565,10 +544,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         this.soulShot.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
             return;
         };
         this.soulShot.dynOnExecute = function(_arg: Float) {
@@ -595,9 +571,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.soulBlast.playChargeSfx(null, null);
             var fxCharge: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkExplosion", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, cast(inf5.chargeAnimSpd, Float) * this.soulBlast.getCastSpeed());
             var play: AnimManager = this.spr.get_anim().play(inf5.chargeAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf5.chargeAnimSpd, Float);
-            }
+            play.setSpeed(cast(inf5.chargeAnimSpd, Float));
             play.play("explosion_charge", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf5.chargeAnimSpd, Float);
@@ -611,10 +585,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
         };
         this.soulBlast.dynOnAttackAnim = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf5.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf5.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf5.execAnim, null, null).setSpeed(cast(inf5.execAnimSpd, Float));
             return;
         };
         this.soulBlast.dynOnExecute = (inf) -> {
@@ -674,10 +645,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var mobSkill: Data.Mob_skill;
             var fn: ((Float) -> Void);
             this.soulUltimate.playChargeSfx(null, null);
-            var loop: AnimManager = this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
-            if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf6.chargeAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null).setSpeed(cast(inf6.chargeAnimSpd, Float));
             var value10: Float;
             for (orb in this.soulOrbs) {
                 orb.speed = 0.2;
@@ -705,8 +673,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.ultiDarkness.endFill();
             this._level.scroller.addChildAt(this.ultiDarkness, Const.DP_ROOM_MAIN);
             this._level.scroller.under(this.ultiDarkness);
-            var viewport4: Viewport = this._level.viewport;
-            viewport4.tw.createMs(viewport4.zoom, 1.2, 3000.0).update(viewport4.updateSizes);
+            this._level.viewport.tweenZoom(1.2, 3000.0);
             HUD.ME.hide(null);
             return;
         };
@@ -718,10 +685,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         this.soulUltimate.dynOnAttackAnim = () -> {
             var fxUlti: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf6.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, cast(inf6.execAnimSpd, Float) * this.soulUltimate.getCastSpeed());
-            var play: AnimManager = this.spr.get_anim().play(inf6.execAnim, null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf6.execAnimSpd, Float);
-            }
+            this.spr.get_anim().play(inf6.execAnim, null, null).setSpeed(cast(inf6.execAnimSpd, Float));
             fxUlti.set_lifeF(this.spr.get_anim().getDurationF());
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("waitMove", this.spr.get_anim().getDurationF(), false);
@@ -753,8 +717,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, 1.0, 0.5);
             this._level.fx.customMask(16711680, 0.5, 0.0, 0.1, 0.15, null);
             this._level.viewport.shakeS(2.0, 2.0, 0.3);
-            var viewport2: Viewport = this._level.viewport;
-            viewport2.tw.createMs(viewport2.zoom, 1.0, 300.0).update(viewport2.updateSizes);
+            this._level.viewport.tweenZoom(1.0, 300.0);
             Boot.ME.slowMoTweenie(0.0, 0.1, 0.5, 0.1, TType.TEaseOut, TType.TEaseIn);
             this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
             this._level.tw.createMs(this._level.scroller.lightningAmount, 1>0.0, 600.0);
@@ -956,11 +919,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.phases[this.bossLevel] == 0) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
         }
         var flag: Bool;
         if (this.sicklesEnabled) {
@@ -985,11 +944,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.cd.has("goToScythe")) {
             var scythe: en.mob.boss.death.DeathScythe = this.scythe;
             var dir3: Int = (scythe == null ? this.dir : ((scythe.cx + scythe.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var dir4: Int = (dir3 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir4) {
-                this.onDirChange(dir4);
-            }
-            @:bypassAccessor this.dir = dir4;
+            this.dir = dir3;
             return;
         }
         var a: tool.atk.AttackData;
@@ -1362,10 +1317,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         Achievements.setAchievement(EAchievement.FEAT_CAT_KILL_DEATH);
     }
     var gc: GameCinematic = new GameCinematic();
-    gc.cm.__beginNewQueue();
-    gc.cm.__add(function() {
+    gc.cm.create({
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die1, cast 1, null, null);
-    }, 0, null);
+    });
     gc.cm.__add(function() {
         var play: AnimManager = this.spr.get_anim().play("implosion", null, null);
         play.play("implosion_loop", 99999, true);
@@ -1376,11 +1330,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     gc.cm.__add(function() {
         var cx2: Int = this.cx;
         var n: Int = (moveDestX < cx2 ? -1 : 1);
-        var dir: Int = (n >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = n;
     }, 0, null);
     gc.cm.__add(function() {
         this.cd.setS("dyingMove", 99999.0, false);
@@ -1405,10 +1355,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         destroyForceFields();
     }, 0, null);
     gc.cm.__add(function() {
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
     }, 0, null);
     gc.cm.__add(function() {
         this.spr.get_anim().play("death_start", null, null).play("death_loop", 99999, true);
@@ -1417,8 +1364,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die2, cast 1, null, null);
     }, 0, null);
     gc.cm.__add(function() {
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 0.85, 4000.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(0.85, 4000.0);
     }, 0, null);
     gc.cm.__add(function() {
     }, 4000, null);
@@ -1452,8 +1398,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onDie();
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         Boot.ME.slowMo(1.5, 0.35, true, false);
-        var viewport: Viewport = this._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 4000.0).update(viewport.updateSizes);
+        this._level.viewport.tweenZoom(1.0, 4000.0);
         this._level.game.delayer.addS(null, function() {
         if (this._level.viewport.tracked != this._level.game.hero) {
             this._level.viewport.track(this._level.game.hero, null);
@@ -1574,11 +1519,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.frict = 0.97;
                 var gameHero: en.Hero = this._level.game.hero;
                 var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                var dir2: Int = (dir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir2) {
-                    this.onDirChange(dir2);
-                }
-                @:bypassAccessor this.dir = dir2;
+                this.dir = dir;
                 this.hoverHero();
             }
         }
@@ -1703,11 +1644,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     dir = ((gameHero5.cx + gameHero5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
-                var dir13: Int = (dir >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir13) {
-                    this.onDirChange(dir13);
-                }
-                @:bypassAccessor this.dir = dir13;
+                this.dir = dir;
                 this.bigScytheAtkUp.prepareOnOwnerTarget(true, null);
             case 3:
                 if (this.moveDest == null) {
@@ -2092,11 +2029,7 @@ class SoulOrb extends Entity {
             } else {
                 dir = ((parent.cx + parent.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
             }
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
             this.startX = this._level.game.hero.get_headX();
             this.startY = this._level.game.hero.get_headY() + 18.0;
             this.setPosPixel(this.startX, this.startY);
@@ -2105,10 +2038,7 @@ class SoulOrb extends Entity {
             var initTw: Tween = _tween;
             _tween.onEnd = function() {
         this.initPos = false;
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        @:bypassAccessor this.dir = 1;
+        this.dir = 1;
         this.spr.get_anim().play("soulShard", null, null).loop(null);
     };
         } else {

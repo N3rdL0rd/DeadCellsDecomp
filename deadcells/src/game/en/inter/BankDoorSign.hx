@@ -25,11 +25,7 @@ class BankDoorSign extends en.Interactive {
             var x = (this.cx + this.xr) * 24.0;
             (door.cx + door.xr) * 24.0 < x ? -1 : 1;
         };
-        var dir = direction >= 0 ? 1 : -1;
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = direction;
         if (cast(pr.Game.ME.getBiomeVisitCount("Bank"), Int) > 1 && !this.droppedKey) {
             this.droppedKey = true;
             var key: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true);

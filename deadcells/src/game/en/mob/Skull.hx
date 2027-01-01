@@ -95,10 +95,7 @@ class Skull extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
             cd2.setF("bite", (0.4 + Math.random() * 1.1) * checkedCooldown.baseFps, false);
-            var play: AnimManager = this.spr.get_anim().play("skullBite", null, null);
-            if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = 0.4;
-            }
+            this.spr.get_anim().play("skullBite", null, null).setSpeed(0.4);
         }
         var cd3: tool.Cooldown = this.cd;
         var frames: Float = 0.06 * this.cd.baseFps;
@@ -120,7 +117,7 @@ class Skull extends en.Mob {
                 var fx2: Fx = this._level.fx;
                 var cellX: Float = this.cx + this.xr;
                 var groundY2: Float = this.groundY;
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cellY: Int = Std.int(this.groundY / 24.0);
                 fx2.lightningWallBase(cellX * 24.0, groundY2, c1, c2, levelMap.hasColl(cx2, cellY));
@@ -130,7 +127,7 @@ class Skull extends en.Mob {
                 var fx3: Fx = this._level.fx;
                 var cellX: Float = this.cx + this.xr;
                 var ceilY2: Float = this.ceilY;
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx3: Int = this.cx;
                 var cy: Int = Std.int((this.ceilY - 1.0) / 24.0);
                 fx3.lightningWallBase(cellX * 24.0, ceilY2, c1, c2, levelMap2.hasColl(cx3, cy));
@@ -157,11 +154,7 @@ class Skull extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var dir: Int = (this.moveDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.moveDir;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.moveBlocked()) {
             this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd.getRatio("slow")) * super.getMoveSpeedMul();
@@ -174,48 +167,23 @@ class Skull extends en.Mob {
                 }
             }
         }
-        var levelMap: LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: LevelMap = this.getLevelMap();
         if (levelMap.hasColl(this.cx, this.cy)) {
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16757504, 15812366);
             super.destroy();
         }
         this.groundY = this.ceilY = -1.0;
         if (!this.cd.has("charging")) {
-            var levelMap2: LevelMap;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            var levelMap2: LevelMap = this.getLevelMap();
             if (!(levelMap2.hasColl(this.cx, this.cy)) && super.distToCeilCase(null) <= cast(this.wallSkill.props.distance, Float)) {
-                var levelMap3: LevelMap;
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                var levelMap3: LevelMap = this.getLevelMap();
                 this.ceilY = levelMap3.getCeilY(this.cx, this.cy, null, null) * 24;
             } else {
                 this.ceilY = (this.cy + this.yr) * 24.0 - cast(this.wallSkill.props.distance, Float) * 24.0;
             }
-            var levelMap4: LevelMap;
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            var levelMap4: LevelMap = this.getLevelMap();
             if (!(levelMap4.hasColl(this.cx, this.cy)) && super.distToGroundCase() <= cast(this.wallSkill.props.distance, Float)) {
-                var levelMap5: LevelMap;
-                if (this._level == null) {
-                    levelMap5 = null;
-                } else {
-                    levelMap5 = this._level.map;
-                }
+                var levelMap5: LevelMap = this.getLevelMap();
                 this.groundY = (levelMap5.getGroundY(this.cx, this.cy) + 1) * 24;
             } else {
                 this.groundY = (this.cy + this.yr) * 24.0 + cast(this.wallSkill.props.distance, Float) * 24.0;
@@ -223,12 +191,7 @@ class Skull extends en.Mob {
         }
         var noColl: Bool;
         if (!this.cd.has("charging")) {
-            var levelMap6: LevelMap;
-            if (this._level == null) {
-                levelMap6 = null;
-            } else {
-                levelMap6 = this._level.map;
-            }
+            var levelMap6: LevelMap = this.getLevelMap();
             noColl = !(levelMap6.hasColl(this.cx, this.cy));
         } else {
             noColl = false;

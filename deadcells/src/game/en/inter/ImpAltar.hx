@@ -59,10 +59,10 @@ class ImpAltar extends en.Interactive {
     public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var noColl: Bool = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1)))
-                && !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
+            var noColl: Bool = !((this.getLevelMap()).hasColl(element1.x, (element1.y - 1)))
+                && !((this.getLevelMap()).hasColl(element1.x, element1.y));
             var hasColl: Bool;
-            hasColl = noColl && ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
+            hasColl = noColl && (this.getLevelMap()).hasColl(element1.x, (element1.y + 1));
             return hasColl;
         });
         dh.score(function(element2) {
@@ -74,7 +74,7 @@ class ImpAltar extends en.Interactive {
             return Math.sqrt((gameHeroCellX - value3) * (gameHeroCellX - value3) + (gameHeroCenterY - value4) * (gameHeroCenterY - value4)) * 5.0;
         });
         dh.score(function(element3) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             return levelMap.platformGrid[element3.x + (element3.y + 1) * levelMap.wid] != m.get_pf() ? 10.0 : 0.0;
         });
         dh.score(function(element4) {

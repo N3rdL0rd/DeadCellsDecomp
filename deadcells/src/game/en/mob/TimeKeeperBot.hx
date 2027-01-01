@@ -65,7 +65,7 @@ class TimeKeeperBot extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -83,7 +83,7 @@ class TimeKeeperBot extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -105,7 +105,7 @@ class TimeKeeperBot extends en.Mob {
         this.dash.useSoundsFromMob(this.dashInf);
         this.dash.hitFrame = this.dashInf.hitFrame;
         this.dash.dynOnChargeStart = function(): Void {
-            if (this.get_pf() == null || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) == null) {
+            if (this.get_pf() == null || this.getRoom() == null) {
             this.dash.interrupt();
             return;
         }
@@ -115,7 +115,7 @@ class TimeKeeperBot extends en.Mob {
                     if (this._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     var id2: Int = roomAt.id;
@@ -143,7 +143,7 @@ class TimeKeeperBot extends en.Mob {
                                 if (this._level == null) {
                                     roomAt2 = null;
                                 } else {
-                                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap2: LevelMap = this.getLevelMap();
                                     roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                                 }
                                 if (pfRoomId != roomAt2.id) {
@@ -224,11 +224,7 @@ class TimeKeeperBot extends en.Mob {
         this.smokebomb.useSoundsFromMob(this.smokebombInf);
         this.smokebomb.dynOnChargeStart = function() {
         var group: String = (this.wasStunned ? "riseVanish" : "slashStartVanish");
-        var play: AnimManager = this.spr.get_anim().play(group, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.8;
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(group, null, null).setSpeed(0.8).stopOnLastFrame();
     };
         this.smokebomb.dynOnExecute = function(_arg: Float) {
         this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 96.0, 15132390, null);
@@ -563,11 +559,7 @@ class TimeKeeperBot extends en.Mob {
         this.dashCount = 1 + Std.random(2);
         var nemesisTarget: Entity = this.nemesisTarget;
         var dir: Int = (nemesisTarget == null ? this.dir : ((nemesisTarget.cx + nemesisTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.dash.prepare(null);
     }
 
@@ -579,11 +571,7 @@ class TimeKeeperBot extends en.Mob {
             this.delayedVolte = null;
         }
         if (!forceEnd && this.dashCount != 0) {
-            var dir: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = -this.dir;
             this.dash.prepare(null);
             this.spr.get_anim().play("slashStart", null, null).setPlayRatio(1.0).stopOnLastFrame();
         } else {
@@ -765,11 +753,7 @@ class TimeKeeperBot extends en.Mob {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                levelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -788,19 +772,11 @@ class TimeKeeperBot extends en.Mob {
                     var n2: Int = centerCy;
                     var n3: Int = eCx;
                     var n5: Int = eCenterCy;
-                    if ((this : Entity)._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = (this : Entity)._level.map;
-                    }
+                    levelMap2 = (this : Entity).getLevelMap();
                     var flag3: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -823,11 +799,7 @@ class TimeKeeperBot extends en.Mob {
                     }
                     var flag8: Bool;
                     if (!flag3) {
-                        if ((this : Entity)._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = (this : Entity)._level.map;
-                        }
+                        levelMap4 = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -841,19 +813,11 @@ class TimeKeeperBot extends en.Mob {
                     }
                     var flag9: Bool;
                     if (flag8) {
-                        if ((this : Entity)._level == null) {
-                            levelMap5 = null;
-                        } else {
-                            levelMap5 = (this : Entity)._level.map;
-                        }
+                        levelMap5 = (this : Entity).getLevelMap();
                         var flag10: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -876,11 +840,7 @@ class TimeKeeperBot extends en.Mob {
                         }
                         var flag4: Bool;
                         if (!flag10) {
-                            if ((this : Entity)._level == null) {
-                                levelMap7 = null;
-                            } else {
-                                levelMap7 = (this : Entity)._level.map;
-                            }
+                            levelMap7 = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -929,19 +889,11 @@ class TimeKeeperBot extends en.Mob {
                         var detected2: Bool = true;
                         if (flag11) {
                             for (i in n19...(n3 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap8 = null;
-                                } else {
-                                    levelMap8 = rtOwner._level.map;
-                                }
+                                levelMap8 = rtOwner.getLevelMap();
                                 var flag6: Bool;
                                 if (!(n10 >= 0 && n10 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n10 >= 0 && n10 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n10 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n10 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = rtOwner._level.map;
-                                        }
+                                        levelMap9 = rtOwner.getLevelMap();
                                         if (n10 >= 0 && n10 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n10 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n10, i + 1)) {
@@ -964,11 +916,7 @@ class TimeKeeperBot extends en.Mob {
                                 }
                                 var flag7: Bool;
                                 if (!flag6) {
-                                    if (rtOwner._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = rtOwner._level.map;
-                                    }
+                                    levelMap10 = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = n10 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -994,19 +942,11 @@ class TimeKeeperBot extends en.Mob {
                             }
                         } else {
                             for (i2 in n19...(n3 + 1)) {
-                                if (rtOwner._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = rtOwner._level.map;
-                                }
+                                levelMap11 = rtOwner.getLevelMap();
                                 var flag13: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n10 >= 0 && n10 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n10 >= 0 && n10 < levelMap11.hei ? levelMap11.collisions[i2 + n10 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n10 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag) {
-                                        if (rtOwner._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = rtOwner._level.map;
-                                        }
+                                        levelMap12 = rtOwner.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n10 >= 0 && n10 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n10 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n10 + 1)) {
@@ -1029,11 +969,7 @@ class TimeKeeperBot extends en.Mob {
                                 }
                                 var flag14: Bool;
                                 if (!flag13) {
-                                    if (rtOwner._level == null) {
-                                        levelMap13 = null;
-                                    } else {
-                                        levelMap13 = rtOwner._level.map;
-                                    }
+                                    levelMap13 = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var cellIdx: Int = i2 + n10 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1146,11 +1082,7 @@ class TimeKeeperBot extends en.Mob {
 
     public override function onDetectRevealer(h: en.Hero): Void {
         var dir: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.reveal();
     }
 

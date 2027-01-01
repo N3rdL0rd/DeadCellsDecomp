@@ -110,28 +110,16 @@ class U28_VacuumCleaner extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         enumIndex = this.cx;
                         cy = this.cy;
                         flag = enumIndex >= 0 && enumIndex < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[enumIndex + cy * levelMap4.wid] & 512 != 0;
@@ -166,28 +154,16 @@ class U28_VacuumCleaner extends en.Mob {
         var cy: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             if (levelMap != null) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
                 belowCy = this.cy + 1;
-                if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = this._level.map;
-                        }
+                        levelMap4 = this.getLevelMap();
                         enumIndex = this.cx;
                         cy = this.cy;
                         flag = enumIndex >= 0 && enumIndex < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[enumIndex + cy * levelMap4.wid] & 512 != 0;
@@ -422,11 +398,7 @@ class U28_VacuumCleaner extends en.Mob {
             this.resetNextIsTeleport();
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
             var dir = this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir;
-            var dir2: Int = (dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = dir;
             this.setPosCase(this.tcx, this.tcy, null, null);
             this.interruptRunningEliteSkills();
             atk2.playReleaseSfx(null, null);
@@ -451,7 +423,7 @@ class U28_VacuumCleaner extends en.Mob {
             var n4: Int;
             var downcast: Bool;
             if (!this.cd.has("evolving") && this.state == en.mob.VacuumState.OofSize && this.countForTeleport > 0) {
-                downcast = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                downcast = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 downcast = false;
             }
@@ -528,11 +500,11 @@ class U28_VacuumCleaner extends en.Mob {
                 if (!this.cd.hasSetF("landFx", 0.04 * this.cd.baseFps, false)) {
                     var _radius: Int = Std.int(cast(inf3.props.width, Float) * (this.upgradeMultiplier * 2.5) / 2.0);
                     for (tcx in atkPos[0].cx - _radius...(atkPos[0].cx + _radius + 1)) {
-                        levelMap = (this._level == null ? null : this._level.map);
+                        levelMap = this.getLevelMap();
                         var cy2 = atkPos[0].cy;
                         var flag3: Bool;
                         if (levelMap.hasColl(tcx, cy2)) {
-                            levelMap2 = (this._level == null ? null : this._level.map);
+                            levelMap2 = this.getLevelMap();
                             var aboveAtkPoCy: Int = atkPos[0].cy - 1;
                             flag3 = !(levelMap2.hasColl(tcx, aboveAtkPoCy));
                         } else {
@@ -789,7 +761,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
             while (o.hasNext()) {
                 var o: Entity = o.next();
-                var flag5: Bool = o._level != null && (o._level == null ? null : o._level.map) != null && ((o._level == null ? null : o._level.map).hasColl(o.cx, o.cy + 1) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = (o._level == null ? null : o._level.map); var slopeX: Int = o.cx; var slopeY: Int = o.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag5: Bool = o._level != null && o.getLevelMap() != null && (o.getLevelMap().hasColl(o.cx, o.cy + 1) && o.yr >= o.getLevelMap().getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = o.getLevelMap(); var slopeX: Int = o.cx; var slopeY: Int = o.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag5) {
                     var o1Cx2: Int = o.cx;
                     var atkPo3: tool.CPoint = atkPos[0];
@@ -852,7 +824,7 @@ class U28_VacuumCleaner extends en.Mob {
         for (i in 0...n) {
             var spawnPosX: Float = tcx * 24 + (-spawnRangeRadius + spawnRange * i);
             var spawnPosY: Int = tcy * 24;
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var n2: Int = Std.int(spawnPosX / 24.0);
             var hasCollBit: Bool = (n2 >= 0 && n2 < levelMap.wid && tcy >= 0 && tcy < levelMap.hei ? levelMap.collisions[n2 + tcy * levelMap.wid] & 1 != 0 : true);
             if (hasCollBit && this.fxGoldGorger != null) {
@@ -1201,7 +1173,7 @@ class U28_VacuumCleaner extends en.Mob {
             var flag4: Bool;
             if (flag3) {
                 var aTarget2: Entity = this.aTarget;
-                flag4 = aTarget2._level != null && (aTarget2._level == null ? null : aTarget2._level.map) != null && ((aTarget2._level == null ? null : aTarget2._level.map).hasColl(aTarget2.cx, aTarget2.cy + 1) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0 || !aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map); var slopeX: Int = aTarget2.cx; var slopeY: Int = aTarget2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag4 = aTarget2._level != null && aTarget2.getLevelMap() != null && (aTarget2.getLevelMap().hasColl(aTarget2.cx, aTarget2.cy + 1) && aTarget2.yr >= aTarget2.getLevelMap().getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0 || !aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget2.getLevelMap(); var slopeX: Int = aTarget2.cx; var slopeY: Int = aTarget2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag4 = false;
             }
@@ -1209,12 +1181,12 @@ class U28_VacuumCleaner extends en.Mob {
                 var infRadius: Float = inf.radius;
                 var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
                 for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(infRadius))) {
-                    var levelMap: LevelMap = ((this : U28_VacuumCleaner)._level == null ? null : (this : U28_VacuumCleaner)._level.map);
+                    var levelMap: LevelMap = (this : U28_VacuumCleaner).getLevelMap();
                     var x2: Int = item.x;
                     var y2: Int = item.y;
                     var hasColl: Bool;
                     if (!(levelMap.hasColl(x2, y2))) {
-                        var levelMap2: LevelMap = ((this : U28_VacuumCleaner)._level == null ? null : (this : U28_VacuumCleaner)._level.map);
+                        var levelMap2: LevelMap = (this : U28_VacuumCleaner).getLevelMap();
                         var x3: Int = item.x;
                         var belowItemY: Int = item.y + 1;
                         hasColl = levelMap2.hasColl(x3, belowItemY);
@@ -1223,7 +1195,7 @@ class U28_VacuumCleaner extends en.Mob {
                     }
                     var flag5: Bool;
                     if (hasColl) {
-                        var levelMap3: LevelMap = ((this : U28_VacuumCleaner)._level == null ? null : (this : U28_VacuumCleaner)._level.map);
+                        var levelMap3: LevelMap = (this : U28_VacuumCleaner).getLevelMap();
                         var spotK: Int = 17;
                         var cellIdx: Int = item.x + item.y * levelMap3.wid;
                         var flag6: Bool;
@@ -1239,10 +1211,10 @@ class U28_VacuumCleaner extends en.Mob {
                     }
                     var flag7: Bool;
                     if (flag5) {
-                        var levelMap4: LevelMap = ((this : U28_VacuumCleaner)._level == null ? null : (this : U28_VacuumCleaner)._level.map);
+                        var levelMap4: LevelMap = (this : U28_VacuumCleaner).getLevelMap();
                         var flag8: Bool;
                         if (levelMap4.platformGrid[item.x + item.y * levelMap4.wid] != null) {
-                            var levelMap5: LevelMap = ((this : U28_VacuumCleaner)._level == null ? null : (this : U28_VacuumCleaner)._level.map);
+                            var levelMap5: LevelMap = (this : U28_VacuumCleaner).getLevelMap();
                             flag8 = levelMap5.platformGrid[item.x + item.y * levelMap5.wid].wid < 3;
                         } else {
                             flag8 = false;
@@ -1366,7 +1338,7 @@ class U28_VacuumCleaner extends en.Mob {
                 if (noColl) {
                     var n4: Int = this.cx - 6;
                     var left: Int = super.get_pf().left;
-                    flag2 = left + this.pfEndMinDist >= n4 && this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    flag2 = left + this.pfEndMinDist >= n4 && this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 } else {
                     flag2 = false;
                 }
@@ -1396,7 +1368,7 @@ class U28_VacuumCleaner extends en.Mob {
                     }
                     var flag5: Bool;
                     if (flag4) {
-                        flag5 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                        flag5 = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     } else {
                         flag5 = false;
                     }

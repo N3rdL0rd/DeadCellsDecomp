@@ -404,7 +404,7 @@ class PetMob extends en.Mob {
             var rtOwner:Entity = this;
             var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
@@ -424,15 +424,11 @@ class PetMob extends en.Mob {
                     var n6: Int = centerCy;
                     var n7: Int = eCx;
                     var n8: Int = eCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag3: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
-                        if ((this : Entity)._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = (this : Entity)._level.map;
-                        }
+                        levelMap3 = (this : Entity).getLevelMap();
                         if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                             if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                 if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -452,7 +448,7 @@ class PetMob extends en.Mob {
                     }
                     var flag4: Bool;
                     if (!flag3) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var rtLimit2: Int = cast(rtLimit, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -466,15 +462,11 @@ class PetMob extends en.Mob {
                     }
                     var flag5: Bool;
                     if (flag4) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag6: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
-                            if ((this : Entity)._level == null) {
-                                levelMap6 = null;
-                            } else {
-                                levelMap6 = (this : Entity)._level.map;
-                            }
+                            levelMap6 = (this : Entity).getLevelMap();
                             if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                 if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                     if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -494,7 +486,7 @@ class PetMob extends en.Mob {
                         }
                         var flag7: Bool;
                         if (!flag6) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit3: Int = cast(rtLimit, Int);
                             var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -545,15 +537,11 @@ class PetMob extends en.Mob {
                         if (flag8) {
                             var n24: Int;
                             for (i in n5...(n7 + 1)) {
-                                var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap8: LevelMap = rtOwner.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag10: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
-                                    if (rtOwner._level == null) {
-                                        levelMap9 = null;
-                                    } else {
-                                        levelMap9 = rtOwner._level.map;
-                                    }
+                                    levelMap9 = rtOwner.getLevelMap();
                                     if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                         if (levelMap9.collisions[n22 + i * levelMap9.wid] & 8 != 0) {
                                             if (levelMap9.hasColl(n22, i + 1)) {
@@ -573,7 +561,7 @@ class PetMob extends en.Mob {
                                 }
                                 var flag11: Bool;
                                 if (!flag10) {
-                                    var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap10: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit, Int);
                                     var wid4: Int;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
@@ -601,15 +589,11 @@ class PetMob extends en.Mob {
                         } else {
                             var n27: Int;
                             for (i2 in n5...(n7 + 1)) {
-                                var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var levelMap11: LevelMap = rtOwner.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag12: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
-                                    if (rtOwner._level == null) {
-                                        levelMap12 = null;
-                                    } else {
-                                        levelMap12 = rtOwner._level.map;
-                                    }
+                                    levelMap12 = rtOwner.getLevelMap();
                                     if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                         if (levelMap12.collisions[i2 + n22 * levelMap12.wid] & 8 != 0) {
                                             if (levelMap12.hasColl(i2, n22 + 1)) {
@@ -629,7 +613,7 @@ class PetMob extends en.Mob {
                                 }
                                 var flag13: Bool;
                                 if (!flag12) {
-                                    var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap13: LevelMap = rtOwner.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit, Int);
                                     var wid7: Int;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
@@ -733,11 +717,7 @@ class PetMob extends en.Mob {
         }
         var levelMap14: LevelMap;
         if (flag2) {
-            if (this._level == null) {
-                levelMap14 = null;
-            } else {
-                levelMap14 = this._level.map;
-            }
+            levelMap14 = this.getLevelMap();
         } else {
             return false;
         }

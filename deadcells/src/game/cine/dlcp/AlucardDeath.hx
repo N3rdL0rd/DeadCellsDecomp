@@ -34,11 +34,7 @@ class AlucardDeath extends GameCinematic {
             var npcCellX: Float = npc.cx + npc.xr;
             dir = ((hero.cx + hero.xr) * 24.0 < npcCellX * 24.0 ? -1 : 1);
         }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (npc.onDirChange != null && npc.dir != dir2) {
-            npc.onDirChange(dir2);
-        }
-        @:bypassAccessor npc.dir = dir2;
+        npc.dir = dir;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -52,29 +48,17 @@ class AlucardDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 2000, null);
         this.cm.__add(function(): Void {
-        var reverse: AnimManager = npc.spr.get_anim().play("alucardMorphBat", null, null).reverse();
-        if (!reverse.destroyed && reverse.stack.length > 0) {
-            reverse.stack[reverse.stack.length - 1].speed = 0.4;
-        }
-        reverse.onEnd(() -> this.cm.signal("next"));
+        npc.spr.get_anim().play("alucardMorphBat", null, null).reverse().setSpeed(0.4).onEnd(() -> this.cm.signal("next"));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "next");
         this.cm.__add(function(): Void {
-        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.4;
-        }
-        play.onEnd(() -> this.cm.signal("next1"));
+        npc.spr.get_anim().play("alucardCoffinTPStart", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next1"));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "next1");
         this.cm.__add(function(): Void {
-        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.4;
-        }
-        play.onEnd(() -> this.cm.signal("next2"));
+        npc.spr.get_anim().play("alucardCoffinTP", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next2"));
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);

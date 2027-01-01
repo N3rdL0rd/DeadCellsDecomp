@@ -74,11 +74,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
         var hero2: en.Hero = this.hero;
         this.hero._level.fx.chargeCancel((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5);
         this.hero.lockControlsS(0.5);
-        var playCustomSequence: AnimManager = this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null);
-        if (!playCustomSequence.destroyed && playCustomSequence.stack.length > 0) {
-            playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = 2.0;
-        }
-        playCustomSequence.playCustomSequence("drink", 14, 0, true);
+        this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null).setSpeed(2.0).playCustomSequence("drink", 14, 0, true);
         if (!this.cd.hasSetS("healTip", 3.0, false)) {
             this.hero.popText(Lang.t._("Maintenir pour se soigner"), 16757504);
         }

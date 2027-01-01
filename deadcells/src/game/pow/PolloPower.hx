@@ -33,11 +33,7 @@ class PolloPower extends Entity {
         this.pHero.hasGravity = true;
         this.destroy();
     };
-        var dir: Int = (this.pHero.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.pHero.dir;
         this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.active.active_pollo, 3.0, null, null);
         var loopAudio: Event = this._level.lAudio.playEvent(hxd.Res.sfx.active.active_pollo_loop, 2.5, null, null);
@@ -151,7 +147,7 @@ class PolloPower extends Entity {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         return flag && this.dir != 0 && this.dx != 0.0;
     });
         this.spr.get_anim().registerStateAnim("chicken_jump", 3, null, function(): Bool {
@@ -165,7 +161,7 @@ class PolloPower extends Entity {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         return !flag;
     });
         this.spr.get_anim().registerStateAnim("chicken_idle", 0, 0.6, null);
@@ -190,12 +186,7 @@ class PolloPower extends Entity {
     public function dropBomb(): Void {
         var g: en.gr.ChickenGrenade = new en.gr.ChickenGrenade(this, this.pHero, this.item);
         g.init();
-        var levelMap: level.LevelMap;
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        var levelMap: level.LevelMap = this.getLevelMap();
         var n: Int = g.cx - this.dir * (Std.int(cast(this.baseInf.props.offsetX, Float)) : Int);
         var n2: Int = g.cy - (Std.int(cast(this.baseInf.props.offsetY, Float)) : Int);
         var flag: Bool;
@@ -322,13 +313,13 @@ class PolloPower extends Entity {
         }
         var flag: Bool;
         if (isDown) {
-            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (this._level != null && this.getLevelMap() != null) {
+                var groundMap: LevelMap = this.getLevelMap();
                 var groundX: Int = this.cx;
                 var groundY: Int = this.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeMap: LevelMap = this.getLevelMap();
                         var slopeX: Int = this.cx;
                         var slopeY: Int = this.cy;
                         flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -367,7 +358,7 @@ class PolloPower extends Entity {
         this.pHero.bdy = 0.0;
         var flag: Bool;
         if (-cast(this.baseInf.props.bump, Float) / 4.0 < this.dy && this.dy < 0.0) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if ((cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) && ((cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) && (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 8 != 0))) {
@@ -398,10 +389,10 @@ class PolloPower extends Entity {
             var axisValue: Float = pHeroController2.axisValue(12, 10, movementSticks, leftDeadZone, scale);
             isDown = axisValue < 0.0;
         }
-        var flag2: Bool = (isDown) && ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) && (((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= ((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var levelMap2: LevelMap = (this._level == null ? null : this._level.map); var cx3: Int = this.cx; var cy: Int = this.cy; cx3 >= 0 && cx3 < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx3 + cy * levelMap2.wid] & 512 != 0; }));
+        var flag2: Bool = (isDown) && ((this._level != null) && ((this.getLevelMap()) != null)) && ((this.getLevelMap()).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this.getLevelMap()).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var levelMap2: LevelMap = this.getLevelMap(); var cx3: Int = this.cx; var cy: Int = this.cy; cx3 >= 0 && cx3 < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx3 + cy * levelMap2.wid] & 512 != 0; }));
         var flag3: Bool;
         if (flag2) {
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             var cx4: Int = this.cx;
             var belowCy: Int = this.cy + 1;
             if ((cx4 >= 0 && cx4 < levelMap3.wid && belowCy >= 0 && belowCy < levelMap3.hei) && (levelMap3.collisions[cx4 + belowCy * levelMap3.wid] & 8 != 0)) {

@@ -87,16 +87,16 @@ class AlchemicGun extends tool.weap.BaseBow {
         var cy: Int = b.lastStablePt.cy;
         var this2: Int = x2;
         var n5: Int = y;
-        var sightAMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightAMap: LevelMap = entity.getLevelMap();
         var sightA: Bool;
         if (sightAMap == null) {
             sightA = true;
         } else {
-            var sightAM: LevelMap = (entity._level == null ? null : entity._level.map);
+            var sightAM: LevelMap = entity.getLevelMap();
             var sightAOpen: Bool;
             if (!(cx >= 0 && cx < sightAM.wid && cy >= 0 && cy < sightAM.hei) || sightAM.hasColl(cx, cy) && sightAM.collisions[cx + cy * sightAM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightAW: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightAW: LevelMap = entity.getLevelMap();
                     sightAOpen = cx >= 0 && cx < sightAW.wid && cy >= 0 && cy < sightAW.hei && (sightAW.collisions[cx + cy * sightAW.wid] & 8 != 0 && (!(sightAW.hasColl(cx, cy + 1)) || ({ var rtIndex = cy - 1; cx >= 0 && cx < sightAW.wid && rtIndex >= 0 && rtIndex < sightAW.hei && sightAW.collisions[cx + (rtIndex) * sightAW.wid] & 512 != 0; })));
                 } else {
                     sightAOpen = false;
@@ -106,7 +106,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             }
             if (!sightAOpen) {
                 if (sightSpot != null) {
-                    var sightAS: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightAS: LevelMap = entity.getLevelMap();
                     var sightABit: Int = cast(sightSpot, Int);
                     var sightAI: Int = cx + cy * sightAS.wid;
                     if (sightAI >= sightAS.fastSpots.length) {
@@ -124,16 +124,16 @@ class AlchemicGun extends tool.weap.BaseBow {
         }
         var sightBad: Bool;
         if (sightA) {
-        var sightBMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightBMap: LevelMap = entity.getLevelMap();
         var sightB: Bool;
         if (sightBMap == null) {
             sightB = true;
         } else {
-            var sightBM: LevelMap = (entity._level == null ? null : entity._level.map);
+            var sightBM: LevelMap = entity.getLevelMap();
             var sightBOpen: Bool;
             if (!(this2 >= 0 && this2 < sightBM.wid && n5 >= 0 && n5 < sightBM.hei) || sightBM.hasColl(this2, n5) && sightBM.collisions[this2 + n5 * sightBM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightBW: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightBW: LevelMap = entity.getLevelMap();
                     sightBOpen = this2 >= 0 && this2 < sightBW.wid && n5 >= 0 && n5 < sightBW.hei && (sightBW.collisions[this2 + n5 * sightBW.wid] & 8 != 0 && (!(sightBW.hasColl(this2, n5 + 1)) || ({ var rtIndex = n5 - 1; this2 >= 0 && this2 < sightBW.wid && rtIndex >= 0 && rtIndex < sightBW.hei && sightBW.collisions[this2 + (rtIndex) * sightBW.wid] & 512 != 0; })));
                 } else {
                     sightBOpen = false;
@@ -143,7 +143,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             }
             if (!sightBOpen) {
                 if (sightSpot != null) {
-                    var sightBS: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightBS: LevelMap = entity.getLevelMap();
                     var sightBBit: Int = cast(sightSpot, Int);
                     var sightBI: Int = this2 + n5 * sightBS.wid;
                     if (sightBI >= sightBS.fastSpots.length) {
@@ -198,16 +198,16 @@ class AlchemicGun extends tool.weap.BaseBow {
             var clear: Bool = true;
             if (steep) {
                 for (i in cx...this2 + 1) {
-        var sightPMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightPMap: LevelMap = entity.getLevelMap();
         var sightP: Bool;
         if (sightPMap == null) {
             sightP = true;
         } else {
-            var sightPM: LevelMap = (entity._level == null ? null : entity._level.map);
+            var sightPM: LevelMap = entity.getLevelMap();
             var sightPOpen: Bool;
             if (!(walk >= 0 && walk < sightPM.wid && i >= 0 && i < sightPM.hei) || sightPM.hasColl(walk, i) && sightPM.collisions[walk + i * sightPM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightPW: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightPW: LevelMap = entity.getLevelMap();
                     sightPOpen = walk >= 0 && walk < sightPW.wid && i >= 0 && i < sightPW.hei && (sightPW.collisions[walk + i * sightPW.wid] & 8 != 0 && (!(sightPW.hasColl(walk, i + 1)) || ({ var rtIndex = i - 1; walk >= 0 && walk < sightPW.wid && rtIndex >= 0 && rtIndex < sightPW.hei && sightPW.collisions[walk + (rtIndex) * sightPW.wid] & 512 != 0; })));
                 } else {
                     sightPOpen = false;
@@ -217,7 +217,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             }
             if (!sightPOpen) {
                 if (sightSpot != null) {
-                    var sightPS: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightPS: LevelMap = entity.getLevelMap();
                     var sightPBit: Int = cast(sightSpot, Int);
                     var sightPI: Int = walk + i * sightPS.wid;
                     if (sightPI >= sightPS.fastSpots.length) {
@@ -245,16 +245,16 @@ class AlchemicGun extends tool.weap.BaseBow {
                 }
             } else {
                 for (i in cx...this2 + 1) {
-        var sightQMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightQMap: LevelMap = entity.getLevelMap();
         var sightQ: Bool;
         if (sightQMap == null) {
             sightQ = true;
         } else {
-            var sightQM: LevelMap = (entity._level == null ? null : entity._level.map);
+            var sightQM: LevelMap = entity.getLevelMap();
             var sightQOpen: Bool;
             if (!(i >= 0 && i < sightQM.wid && walk >= 0 && walk < sightQM.hei) || sightQM.hasColl(i, walk) && sightQM.collisions[i + walk * sightQM.wid] & 4 == 0) {
                 if (sightOneWay) {
-                    var sightQW: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightQW: LevelMap = entity.getLevelMap();
                     sightQOpen = i >= 0 && i < sightQW.wid && walk >= 0 && walk < sightQW.hei && (sightQW.collisions[i + walk * sightQW.wid] & 8 != 0 && (!(sightQW.hasColl(i, walk + 1)) || ({ var rtIndex = walk - 1; i >= 0 && i < sightQW.wid && rtIndex >= 0 && rtIndex < sightQW.hei && sightQW.collisions[i + (rtIndex) * sightQW.wid] & 512 != 0; })));
                 } else {
                     sightQOpen = false;
@@ -264,7 +264,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             }
             if (!sightQOpen) {
                 if (sightSpot != null) {
-                    var sightQS: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var sightQS: LevelMap = entity.getLevelMap();
                     var sightQBit: Int = cast(sightSpot, Int);
                     var sightQI: Int = i + walk * sightQS.wid;
                     if (sightQI >= sightQS.fastSpots.length) {

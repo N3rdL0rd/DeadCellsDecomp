@@ -41,7 +41,7 @@ class GreenhouseFountain extends en.Deco {
         var tileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
         var smallTileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
         this.widWater = tileWater.width;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var color: Int = levelMap.biome.water;
         this.cont = new h2d.Object(null);
         var cont2: h2d.Object = this.cont;

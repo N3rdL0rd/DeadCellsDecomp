@@ -33,11 +33,7 @@ class NunchuckPanIntro extends GameCinematic {
             var smallShroomCellX: Float = smallShroom3.cx + smallShroom3.xr;
             dir = ((hero.cx + hero.xr) * 24.0 < smallShroomCellX * 24.0 ? -1 : 1);
         }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (smallShroom2.onDirChange != null && smallShroom2.dir != dir2) {
-            smallShroom2.onDirChange(dir2);
-        }
-        @:bypassAccessor smallShroom2.dir = dir2;
+        smallShroom2.dir = dir;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

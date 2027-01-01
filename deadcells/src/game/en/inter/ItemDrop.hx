@@ -63,11 +63,7 @@ class ItemDrop extends en.Interactive {
         this.isNew = isNew;
         this.inArmory = inArmory;
         this.midFx = inArmory;
-        var dir: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = Std.random(2) * 2 - 1;
         this.frict = 0.92;
         this.floatCpt = 0.0;
         this.hei = 31.200000000000003;
@@ -196,20 +192,12 @@ class ItemDrop extends en.Interactive {
         @:bypassAccessor this.floating = inf == null || inf.commonProps.disableFloatAnim != true;
         var flag2: Bool;
         if (isNew) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var flag: Bool;
             if (levelMap.hasColl(cx2, cy2)) {
-                if (this._level == null) {
-                    levelMap2 = null;
-                } else {
-                    levelMap2 = this._level.map;
-                }
+                levelMap2 = this.getLevelMap();
                 flag = levelMap2.collisions[this.cx + this.cy * levelMap2.wid] & 128 != 0;
             } else {
                 flag = false;
@@ -244,39 +232,23 @@ class ItemDrop extends en.Interactive {
             }
             fx2.lootSpawn(this, 1.5, 3, tierColor2);
         }
-        if (this._level == null) {
-            levelMap3 = null;
-        } else {
-            levelMap3 = this._level.map;
-        }
+        levelMap3 = this.getLevelMap();
         var cx3: Int = this.cx;
         var cy3: Int = this.cy;
         var flag3: Bool;
         if (levelMap3.hasColl(cx3, cy3)) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             flag3 = levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 128 != 0;
         } else {
             flag3 = false;
         }
         this.wasHidden = flag3 && !this.cd.has("disableHidden");
-        if (this._level == null) {
-            levelMap5 = null;
-        } else {
-            levelMap5 = this._level.map;
-        }
+        levelMap5 = this.getLevelMap();
         var cx4: Int = this.cx;
         var cy4: Int = this.cy;
         var flag4: Bool;
         if (levelMap5.hasColl(cx4, cy4)) {
-            if (this._level == null) {
-                levelMap6 = null;
-            } else {
-                levelMap6 = this._level.map;
-            }
+            levelMap6 = this.getLevelMap();
             flag4 = levelMap6.collisions[this.cx + this.cy * levelMap6.wid] & 128 != 0;
         } else {
             flag4 = false;
@@ -294,33 +266,19 @@ class ItemDrop extends en.Interactive {
         var flag: Bool;
         if (!super.canUpdate()) {
             if (this._level != null) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -420,7 +378,7 @@ class ItemDrop extends en.Interactive {
         var options2: Options;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        super.initSprite(assetsGameElements, "empty", 0.5, cast 1, ((this._level == null ? null : this._level.map).hasMarker("FakeBlackWall", this.cx, this.cy) || (this._level == null ? null : this._level.map).hasMarker("SecretBlackWall", this.cx, this.cy) || ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rTemplate == "PrisonArmory") ? Const.DP_ROOM_FRONT_HERO : Const.DP_FOREGROUND), null, null, null);
+        super.initSprite(assetsGameElements, "empty", 0.5, cast 1, (this.getLevelMap().hasMarker("FakeBlackWall", this.cx, this.cy) || this.getLevelMap().hasMarker("SecretBlackWall", this.cx, this.cy) || (this.getRoom() != null && this.getRoom().rTemplate == "PrisonArmory") ? Const.DP_ROOM_FRONT_HERO : Const.DP_FOREGROUND), null, null, null);
         super.set_easeSpritePos(true);
         var allowLight: Bool = true;
         for (e in this._level.getEntities(en.inter.ItemDrop)) {
@@ -548,18 +506,18 @@ class ItemDrop extends en.Interactive {
 
     public override function minimapTracking(): Void {
         super.minimapTracking();
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var flag: Bool;
         if (levelMap.hasColl(cx2, cy2)) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             flag = levelMap2.collisions[this.cx + this.cy * levelMap2.wid] & 128 != 0;
         } else {
             flag = false;
         }
         if (!flag || this.cd.has("disableHidden")) {
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             if (!levelMap3.hasMarker("NoMinimap", this.cx, this.cy)) {
                 var minimap: MiniMap;
                 minimap = HUD.ME.minimap;
@@ -953,7 +911,7 @@ class ItemDrop extends en.Interactive {
         var n: Int;
         var flag: Bool;
         if (!this.pickLocked) {
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag = false;
         }
@@ -974,8 +932,8 @@ class ItemDrop extends en.Interactive {
             this.spawnFx();
         }
         var flag2: Bool = this._level != null
-            && (this._level == null ? null : this._level.map) != null
-            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            && this.getLevelMap() != null
+            && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag2 || this.inArmory) {
             var rotationOwner = this;
             var dr2: Float = rotationOwner.dr;
@@ -1025,8 +983,8 @@ class ItemDrop extends en.Interactive {
             var flag4: Bool;
             if (this.landed) {
                 var flag5: Bool = this._level != null
-                    && (this._level == null ? null : this._level.map) != null
-                    && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    && this.getLevelMap() != null
+                    && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 flag4 = !flag5;
             } else {
                 flag4 = false;
@@ -1159,33 +1117,19 @@ class ItemDrop extends en.Interactive {
             var flag: Bool;
         if (super.canBeActivated(by) && this.visible) {
             if (by._level != null) {
-                var levelMap: LevelMap;
-                if (by._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = by._level.map;
-                }
+                var levelMap: LevelMap = by.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (by._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = by._level.map;
-                    }
+                    var levelMap2: LevelMap = by.getLevelMap();
                     var byCx: Int = by.cx;
                     var belowByCy: Int = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= by.getLevelMap().getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            if (by._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = by._level.map;
-                            }
+                            levelMap3 = by.getLevelMap();
                             cx = by.cx;
                             cy = by.cy;
                             flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -1204,12 +1148,7 @@ class ItemDrop extends en.Interactive {
         }
             var flag2: Bool;
         if (flag) {
-            var levelMap4: LevelMap;
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            var levelMap4: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if (!(levelMap4.hasColl(cx2, cy2))) {
@@ -1218,12 +1157,7 @@ class ItemDrop extends en.Interactive {
                 var rtOwner:Entity = by;
                 var hasColl: Bool;
                 if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                    var levelMap5: LevelMap;
-                    if (by._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = by._level.map;
-                    }
+                    var levelMap5: LevelMap = by.getLevelMap();
                     var cx3: Int = this.cx;
                     var cy3: Int = this.cy;
                     hasColl = levelMap5.hasColl(cx3, cy3);
@@ -1243,21 +1177,12 @@ class ItemDrop extends en.Interactive {
                         var n7: Int = byCenterCy;
                         var n8: Int = cx;
                         var n9: Int = centerCy;
-                        var levelMap7: LevelMap;
-                        if (by._level == null) {
-                            levelMap7 = null;
-                        } else {
-                            levelMap7 = by._level.map;
-                        }
+                        var levelMap7: LevelMap = by.getLevelMap();
                         var levelMap6: LevelMap;
                         var flag3: Bool;
                         if (!(byCx >= 0 && byCx < levelMap7.wid && byCenterCy >= 0 && byCenterCy < levelMap7.hei) || levelMap7.hasColl(byCx, byCenterCy) && levelMap7.collisions[byCx + byCenterCy * levelMap7.wid] & 4 == 0) {
                             if (rtFlag) {
-                                if (by._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = by._level.map;
-                                }
+                                levelMap6 = by.getLevelMap();
                                 if (byCx >= 0 && byCx < levelMap6.wid && byCenterCy >= 0 && byCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[byCx + byCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(byCx, byCenterCy + 1)) {
@@ -1280,12 +1205,7 @@ class ItemDrop extends en.Interactive {
                         }
                         var flag4: Bool;
                         if (!flag3) {
-                            var levelMap8: LevelMap;
-                            if (by._level == null) {
-                                levelMap8 = null;
-                            } else {
-                                levelMap8 = by._level.map;
-                            }
+                            var levelMap8: LevelMap = by.getLevelMap();
                             var rtLimit2: Int = cast(rtLimit, Int);
                             var cellIdx: Int = byCx + byCenterCy * levelMap8.wid;
                             if (cellIdx >= levelMap8.fastSpots.length) {
@@ -1299,21 +1219,12 @@ class ItemDrop extends en.Interactive {
                         }
                         var flag5: Bool;
                         if (flag4) {
-                            var levelMap9: LevelMap;
-                            if (by._level == null) {
-                                levelMap9 = null;
-                            } else {
-                                levelMap9 = by._level.map;
-                            }
+                            var levelMap9: LevelMap = by.getLevelMap();
                             var levelMap10: LevelMap;
                             var flag6: Bool;
                             if (!(cx >= 0 && cx < levelMap9.wid && centerCy >= 0 && centerCy < levelMap9.hei) || levelMap9.hasColl(cx, centerCy) && levelMap9.collisions[cx + centerCy * levelMap9.wid] & 4 == 0) {
                                 if (rtFlag) {
-                                    if (by._level == null) {
-                                        levelMap10 = null;
-                                    } else {
-                                        levelMap10 = by._level.map;
-                                    }
+                                    levelMap10 = by.getLevelMap();
                                     if (cx >= 0 && cx < levelMap10.wid && centerCy >= 0 && centerCy < levelMap10.hei) {
                                         if (levelMap10.collisions[cx + centerCy * levelMap10.wid] & 8 != 0) {
                                             if (levelMap10.hasColl(cx, centerCy + 1)) {
@@ -1336,12 +1247,7 @@ class ItemDrop extends en.Interactive {
                             }
                             var flag7: Bool;
                             if (!flag6) {
-                                var levelMap11: LevelMap;
-                                if (by._level == null) {
-                                    levelMap11 = null;
-                                } else {
-                                    levelMap11 = by._level.map;
-                                }
+                                var levelMap11: LevelMap = by.getLevelMap();
                                 var rtLimit3: Int = cast(rtLimit, Int);
                                 var cellIdx: Int = cx + centerCy * levelMap11.wid;
                                 if (cellIdx >= levelMap11.fastSpots.length) {
@@ -1392,21 +1298,12 @@ class ItemDrop extends en.Interactive {
                             if (flag8) {
                                 var n25: Int;
                                 for (i in n6...(n8 + 1)) {
-                                    var levelMap12: LevelMap;
-                                    if (rtOwner._level == null) {
-                                        levelMap12 = null;
-                                    } else {
-                                        levelMap12 = rtOwner._level.map;
-                                    }
+                                    var levelMap12: LevelMap = rtOwner.getLevelMap();
                                     var levelMap13: LevelMap;
                                     var flag10: Bool;
                                     if (!(n23 >= 0 && n23 < levelMap12.wid && i >= 0 && i < levelMap12.hei) || (n23 >= 0 && n23 < levelMap12.wid && i >= 0 && i < levelMap12.hei ? levelMap12.collisions[n23 + i * levelMap12.wid] & 1 != 0 : true) && levelMap12.collisions[n23 + i * levelMap12.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap13 = null;
-                                            } else {
-                                                levelMap13 = rtOwner._level.map;
-                                            }
+                                            levelMap13 = rtOwner.getLevelMap();
                                             if (n23 >= 0 && n23 < levelMap13.wid && i >= 0 && i < levelMap13.hei) {
                                                 if (levelMap13.collisions[n23 + i * levelMap13.wid] & 8 != 0) {
                                                     if (levelMap13.hasColl(n23, i + 1)) {
@@ -1429,12 +1326,7 @@ class ItemDrop extends en.Interactive {
                                     }
                                     var flag11: Bool;
                                     if (!flag10) {
-                                        var levelMap14: LevelMap;
-                                        if (rtOwner._level == null) {
-                                            levelMap14 = null;
-                                        } else {
-                                            levelMap14 = rtOwner._level.map;
-                                        }
+                                        var levelMap14: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
                                         var cellIdx: Int = n23 + i * levelMap14.wid;
@@ -1462,21 +1354,12 @@ class ItemDrop extends en.Interactive {
                             } else {
                                 var n28: Int;
                                 for (i2 in n6...(n8 + 1)) {
-                                    var levelMap15: LevelMap;
-                                    if (rtOwner._level == null) {
-                                        levelMap15 = null;
-                                    } else {
-                                        levelMap15 = rtOwner._level.map;
-                                    }
+                                    var levelMap15: LevelMap = rtOwner.getLevelMap();
                                     var levelMap16: LevelMap;
                                     var flag12: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap15.wid && n23 >= 0 && n23 < levelMap15.hei) || (i2 >= 0 && i2 < levelMap15.wid && n23 >= 0 && n23 < levelMap15.hei ? levelMap15.collisions[i2 + n23 * levelMap15.wid] & 1 != 0 : true) && levelMap15.collisions[i2 + n23 * levelMap15.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            if (rtOwner._level == null) {
-                                                levelMap16 = null;
-                                            } else {
-                                                levelMap16 = rtOwner._level.map;
-                                            }
+                                            levelMap16 = rtOwner.getLevelMap();
                                             if (i2 >= 0 && i2 < levelMap16.wid && n23 >= 0 && n23 < levelMap16.hei) {
                                                 if (levelMap16.collisions[i2 + n23 * levelMap16.wid] & 8 != 0) {
                                                     if (levelMap16.hasColl(i2, n23 + 1)) {
@@ -1499,12 +1382,7 @@ class ItemDrop extends en.Interactive {
                                     }
                                     var flag13: Bool;
                                     if (!flag12) {
-                                        var levelMap17: LevelMap;
-                                        if (rtOwner._level == null) {
-                                            levelMap17 = null;
-                                        } else {
-                                            levelMap17 = rtOwner._level.map;
-                                        }
+                                        var levelMap17: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
                                         var cellIdx: Int = i2 + n23 * levelMap17.wid;
@@ -1704,33 +1582,19 @@ class ItemDrop extends en.Interactive {
         if (!this.item.hasAffix("InfectedFood") && !this.item.hasAffix("CursedFood") && !this.pickLocked) {
             var flag4: Bool;
             if (this._level != null) {
-                var levelMap: LevelMap;
-                if (this._level == null) {
-                    levelMap = null;
-                } else {
-                    levelMap = this._level.map;
-                }
+                var levelMap: LevelMap = this.getLevelMap();
                 if (levelMap != null) {
-                    var levelMap2: LevelMap;
-                    if (this._level == null) {
-                        levelMap2 = null;
-                    } else {
-                        levelMap2 = this._level.map;
-                    }
+                    var levelMap2: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag4 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = this._level.map;
-                            }
+                            levelMap3 = this.getLevelMap();
                             cx = this.cx;
                             cy = this.cy;
                             flag4 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
@@ -2094,11 +1958,7 @@ class ItemDrop extends en.Interactive {
 
     public override function onTouchWall(wDir: Int): Void {
         var self = this;
-        var nextDir = (self.dir * -1 >= 0 ? 1 : -1);
-        if (self.onDirChange != null && self.dir != nextDir) {
-            self.onDirChange(nextDir);
-        }
-        @:bypassAccessor self.dir = nextDir;
+        self.dir = self.dir * -1;
         this.dx *= -1.0;
         this.dx += this.dir * 0.2;
     }
@@ -2107,18 +1967,18 @@ class ItemDrop extends en.Interactive {
         var rpOwner = this;
         var tier: Data.Tier;
         super.fixedUpdate();
-            this.needsLongPress = this.longPressPickup || ((this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0 ? this._level.game.data.cgData.numRecycling > 0 : (this._level == null ? null : this._level.game.user).itemMeta.canRecycle()) && !this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle");
+            this.needsLongPress = this.longPressPickup || ((this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0 ? this._level.game.data.cgData.numRecycling > 0 : this.getUser().itemMeta.canRecycle()) && !this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle");
         if (!this.cd.hasSetF("patch", this.cd.baseFps, false)) {
             this.patchUsingOptions();
         }
         var flag: Bool;
         if (this.wasHidden) {
-            var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap9: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var flag2: Bool;
             if (levelMap9.hasColl(cx2, cy2)) {
-                var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap10: LevelMap = this.getLevelMap();
                 flag2 = levelMap10.collisions[this.cx + this.cy * levelMap10.wid] & 128 != 0;
             } else {
                 flag2 = false;
@@ -2160,14 +2020,14 @@ class ItemDrop extends en.Interactive {
             }
             fx2.lootSpawn(this, 1.5, 3, tierColor2);
         }
-        var flag4: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag4: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag4
             && !this.cd.hasSetS("deinterlace", 0.35, false)
             && this.item.getItemData().group != Data.Item_group.PreciousLoot) {
             for (e in this._level.getEntities(en.Interactive)) {
                 var flag6: Bool;
                 if (e != this && this.cx == e.cx && this.cy == e.cy) {
-                    var value = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    var value = e._level != null && e.getLevelMap() != null && (e.getLevelMap().hasColl(e.cx, e.cy + 1) && e.yr >= e.getLevelMap().getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = e.getLevelMap(); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     flag6 = !value;
                 } else {
                     flag6 = true;
@@ -2184,14 +2044,14 @@ class ItemDrop extends en.Interactive {
                 }
             }
         }
-        var flag7: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag7: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag7) {
             this.dx *= 0.8;
             this.bdx *= 0.8;
         }
         var noColl: Bool = !this.pickLocked
             && this.pickOnTouch
-            && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+            && !(this.getLevelMap().hasColl(this.cx, this.cy));
         var gameHeroAlive: Bool;
         if (noColl && !this.cd.has("pickOnTouchLock") && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -2221,12 +2081,12 @@ class ItemDrop extends en.Interactive {
         }
         var flag11: Bool;
         if (this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls) {
-            var levelMap12: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap12: LevelMap = this.getLevelMap();
             var cx6: Int = this.cx;
             var cy4: Int = this.cy;
             var flag12: Bool;
             if (levelMap12.hasColl(cx6, cy4)) {
-                var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap13: LevelMap = this.getLevelMap();
                 flag12 = levelMap13.collisions[this.cx + this.cy * levelMap13.wid] & 128 != 0;
             } else {
                 flag12 = false;
@@ -2236,7 +2096,7 @@ class ItemDrop extends en.Interactive {
             flag11 = false;
         }
         var hasColl: Bool;
-        hasColl = flag11 && (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy);
+        hasColl = flag11 && this.getLevelMap().hasColl(this.cx, this.cy);
         var pt: h2d.col.IPoint;
         if (hasColl && !this.cd.hasSetS("stuck", 99999.0, false)) {
             var inBlock: Bool = false;
@@ -2254,7 +2114,7 @@ class ItemDrop extends en.Interactive {
                         var all: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i];
                         var item5: h2d.col.IPoint = all.item;
                         var item2: h2d.col.IPoint = item5;
-                        var levelMap15: LevelMap = (rpOwner._level == null ? null : rpOwner._level.map);
+                        var levelMap15: LevelMap = rpOwner.getLevelMap();
                         var x2: Int = item2.x;
                         var y2: Int = item2.y;
                         flag14 = !(x2 >= 0 && x2 < levelMap15.wid && y2 >= 0 && y2 < levelMap15.hei)
@@ -2293,7 +2153,7 @@ class ItemDrop extends en.Interactive {
                         var all4: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i3];
                         var item8: h2d.col.IPoint = all4.item;
                         var item9: h2d.col.IPoint = item8;
-                        var levelMap16: LevelMap = (rpOwner._level == null ? null : rpOwner._level.map);
+                        var levelMap16: LevelMap = rpOwner.getLevelMap();
                         var x4: Int = item9.x;
                         var y4: Int = item9.y;
                         var nextY: Int = y4 + 1;
@@ -2310,7 +2170,7 @@ class ItemDrop extends en.Interactive {
                 }
             }
         }
-        var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap17: LevelMap = this.getLevelMap();
         var spotK: Int = 12;
         var cellIdx: Int = this.cx + (this.cy - 8) * levelMap17.wid;
         var flag16: Bool;
@@ -2328,7 +2188,7 @@ class ItemDrop extends en.Interactive {
                     var all6: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i4];
                     var item10: h2d.col.IPoint = all6.item;
                     var item11: h2d.col.IPoint = item10;
-                    var levelMap18: LevelMap = (rpOwner._level == null ? null : rpOwner._level.map);
+                    var levelMap18: LevelMap = rpOwner.getLevelMap();
                     var x5: Int = item11.x;
                     var y5: Int = item11.y;
                     flag17 = !!levelMap18.hasColl(x5, y5);
@@ -2366,7 +2226,7 @@ class ItemDrop extends en.Interactive {
                     var all9: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
                     var item14: h2d.col.IPoint = all9.item;
                     var item15: h2d.col.IPoint = item14;
-                    var levelMap19: LevelMap = (rpOwner._level == null ? null : rpOwner._level.map);
+                    var levelMap19: LevelMap = rpOwner.getLevelMap();
                     var x7: Int = item15.x;
                     var y7: Int = item15.y;
                     var nextY: Int = y7 + 1;
@@ -2388,11 +2248,7 @@ class ItemDrop extends en.Interactive {
             }
             pt = dh.getBest();
             if (pt != null) {
-                var dir3: Int = ((this : en.inter.ItemDrop).dir * -1 >= 0 ? 1 : -1);
-                if ((this : en.inter.ItemDrop).onDirChange != null && (this : en.inter.ItemDrop).dir != dir3) {
-                    (this : en.inter.ItemDrop).onDirChange(dir3);
-                }
-                @:bypassAccessor (this : en.inter.ItemDrop).dir = dir3;
+                (this : en.inter.ItemDrop).dir = (this : en.inter.ItemDrop).dir * -1;
                 super.setPosCase(pt.x, pt.y, null, null);
             } else {
                 super.destroy();

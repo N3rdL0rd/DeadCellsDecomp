@@ -405,8 +405,7 @@ class Game extends Process implements hxbit.Serializable {
                     @:bypassAccessor e.scaleY *= -1.0;
             }
             var rotation: Float = Math.random() * 6.28;
-            e.posChanged = true;
-            @:bypassAccessor e.rotation = rotation;
+            e.rotation = rotation;
             e.alpha = 0.6;
             e.set_visible(false);
             this.darkness[i] = e;
@@ -751,11 +750,7 @@ class Game extends Process implements hxbit.Serializable {
                                         var tr0_rtOwner0:Entity = g;
                                         var hasColl: Bool;
                                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                                            if (g._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = g._level.map;
-                                            }
+                                            levelMap = g.getLevelMap();
                                             var tr0_eCx: Int = e.cx;
                                             var tr0_eCy: Int = e.cy;
                                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -774,19 +769,11 @@ class Game extends Process implements hxbit.Serializable {
                                                 var tr0_var29: Int = gCenterCy;
                                                 var tr0_var30: Int = eCx;
                                                 var tr0_var31: Int = eCenterCy;
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap2 = null;
-                                                } else {
-                                                    levelMap2 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap2 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var37: Bool;
                                                 if (!(gCx >= 0 && gCx < levelMap2.wid && gCenterCy >= 0 && gCenterCy < levelMap2.hei) || levelMap2.hasColl(gCx, gCenterCy) && levelMap2.collisions[gCx + gCenterCy * levelMap2.wid] & 4 == 0) {
                                                     if (tr0_rtFlag0) {
-                                                        if (tr0_rtOwner0._level == null) {
-                                                            levelMap3 = null;
-                                                        } else {
-                                                            levelMap3 = tr0_rtOwner0._level.map;
-                                                        }
+                                                        levelMap3 = tr0_rtOwner0.getLevelMap();
                                                         if (gCx >= 0 && gCx < levelMap3.wid && gCenterCy >= 0 && gCenterCy < levelMap3.hei) {
                                                             if (levelMap3.collisions[gCx + gCenterCy * levelMap3.wid] & 8 != 0) {
                                                                 if (levelMap3.hasColl(gCx, gCenterCy + 1)) {
@@ -809,11 +796,7 @@ class Game extends Process implements hxbit.Serializable {
                                                 }
                                                 var tr0_var40: Bool;
                                                 if (!tr0_var37) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap4 = null;
-                                                    } else {
-                                                        levelMap4 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap4 = tr0_rtOwner0.getLevelMap();
                                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                                     var cellIdx: Int = gCx + gCenterCy * levelMap4.wid;
                                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -828,19 +811,11 @@ class Game extends Process implements hxbit.Serializable {
                                                 }
                                                 var tr0_var341: Bool;
                                                 if (tr0_var40) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap5 = null;
-                                                    } else {
-                                                        levelMap5 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap5 = tr0_rtOwner0.getLevelMap();
                                                     var tr0_var44: Bool;
                                                     if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                                         if (tr0_rtFlag0) {
-                                                            if (tr0_rtOwner0._level == null) {
-                                                                levelMap6 = null;
-                                                            } else {
-                                                                levelMap6 = tr0_rtOwner0._level.map;
-                                                            }
+                                                            levelMap6 = tr0_rtOwner0.getLevelMap();
                                                             if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                                                 if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                                                     if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -863,11 +838,7 @@ class Game extends Process implements hxbit.Serializable {
                                                     }
                                                     var tr0_var45: Bool;
                                                     if (!tr0_var44) {
-                                                        if (tr0_rtOwner0._level == null) {
-                                                            levelMap7 = null;
-                                                        } else {
-                                                            levelMap7 = tr0_rtOwner0._level.map;
-                                                        }
+                                                        levelMap7 = tr0_rtOwner0.getLevelMap();
                                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                                         var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -916,19 +887,11 @@ class Game extends Process implements hxbit.Serializable {
                                                     var tr0_var361: Bool = true;
                                                     if (tr0_var350) {
                                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                                            if (tr0_rtOwner0._level == null) {
-                                                                levelMap8 = null;
-                                                            } else {
-                                                                levelMap8 = tr0_rtOwner0._level.map;
-                                                            }
+                                                            levelMap8 = tr0_rtOwner0.getLevelMap();
                                                             var tr0_var58: Bool;
                                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                                 if (tr0_rtFlag0) {
-                                                                    if (tr0_rtOwner0._level == null) {
-                                                                        levelMap9 = null;
-                                                                    } else {
-                                                                        levelMap9 = tr0_rtOwner0._level.map;
-                                                                    }
+                                                                    levelMap9 = tr0_rtOwner0.getLevelMap();
                                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -951,11 +914,7 @@ class Game extends Process implements hxbit.Serializable {
                                                             }
                                                             var tr0_var60: Bool;
                                                             if (!tr0_var58) {
-                                                                if (tr0_rtOwner0._level == null) {
-                                                                    levelMap10 = null;
-                                                                } else {
-                                                                    levelMap10 = tr0_rtOwner0._level.map;
-                                                                }
+                                                                levelMap10 = tr0_rtOwner0.getLevelMap();
                                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -981,19 +940,11 @@ class Game extends Process implements hxbit.Serializable {
                                                         }
                                                     } else {
                                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                                            if (tr0_rtOwner0._level == null) {
-                                                                levelMap11 = null;
-                                                            } else {
-                                                                levelMap11 = tr0_rtOwner0._level.map;
-                                                            }
+                                                            levelMap11 = tr0_rtOwner0.getLevelMap();
                                                             var tr0_var571: Bool;
                                                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                                 if (tr0_rtFlag0) {
-                                                                    if (tr0_rtOwner0._level == null) {
-                                                                        levelMap12 = null;
-                                                                    } else {
-                                                                        levelMap12 = tr0_rtOwner0._level.map;
-                                                                    }
+                                                                    levelMap12 = tr0_rtOwner0.getLevelMap();
                                                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -1016,11 +967,7 @@ class Game extends Process implements hxbit.Serializable {
                                                             }
                                                             var tr0_var581: Bool;
                                                             if (!tr0_var571) {
-                                                                if (tr0_rtOwner0._level == null) {
-                                                                    levelMap13 = null;
-                                                                } else {
-                                                                    levelMap13 = tr0_rtOwner0._level.map;
-                                                                }
+                                                                levelMap13 = tr0_rtOwner0.getLevelMap();
                                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -2491,11 +2438,7 @@ class Game extends Process implements hxbit.Serializable {
         this.hero.onLevelChanged(oldLevel);
         if (from != null) {
             var hero: en.Hero = this.hero;
-            var dir: Int = (from.dir >= 0 ? 1 : -1);
-            if (hero.onDirChange != null && hero.dir != dir) {
-                hero.onDirChange(dir);
-            }
-            @:bypassAccessor hero.dir = dir;
+            hero.dir = from.dir;
             this.hero.xr = from.xr;
             this.hero.yr = from.yr;
         }
@@ -2874,12 +2817,7 @@ class Game extends Process implements hxbit.Serializable {
                     if (hero2._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: level.LevelMap;
-                        if (hero2._level == null) {
-                            levelMap = null;
-                        } else {
-                            levelMap = hero2._level.map;
-                        }
+                        var levelMap: level.LevelMap = hero2.getLevelMap();
                         roomAt = levelMap.getRoomAt(hero2.cx, hero2.cy);
                     }
                     flag = roomAt != null;
@@ -2893,12 +2831,7 @@ class Game extends Process implements hxbit.Serializable {
                     if (hero3._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap2: level.LevelMap;
-                        if (hero3._level == null) {
-                            levelMap2 = null;
-                        } else {
-                            levelMap2 = hero3._level.map;
-                        }
+                        var levelMap2: level.LevelMap = hero3.getLevelMap();
                         roomAt2 = levelMap2.getRoomAt(hero3.cx, hero3.cy);
                     }
                     hasGenData = roomAt2.genData != null;
@@ -2912,12 +2845,7 @@ class Game extends Process implements hxbit.Serializable {
                     if (hero4._level == null) {
                         roomAt3 = null;
                     } else {
-                        var levelMap3: level.LevelMap;
-                        if (hero4._level == null) {
-                            levelMap3 = null;
-                        } else {
-                            levelMap3 = hero4._level.map;
-                        }
+                        var levelMap3: level.LevelMap = hero4.getLevelMap();
                         roomAt3 = levelMap3.getRoomAt(hero4.cx, hero4.cy);
                     }
                     flag3 = roomAt3.genData.forcePauseTimer != null;
@@ -2931,12 +2859,7 @@ class Game extends Process implements hxbit.Serializable {
                     if (hero5._level == null) {
                         roomAt4 = null;
                     } else {
-                        var levelMap4: level.LevelMap;
-                        if (hero5._level == null) {
-                            levelMap4 = null;
-                        } else {
-                            levelMap4 = hero5._level.map;
-                        }
+                        var levelMap4: level.LevelMap = hero5.getLevelMap();
                         roomAt4 = levelMap4.getRoomAt(hero5.cx, hero5.cy);
                     }
                     forcePauseTimer = roomAt4.genData.forcePauseTimer == true;
@@ -2957,12 +2880,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (hero6._level == null) {
                     roomAt5 = null;
                 } else {
-                    var levelMap5: level.LevelMap;
-                    if (hero6._level == null) {
-                        levelMap5 = null;
-                    } else {
-                        levelMap5 = hero6._level.map;
-                    }
+                    var levelMap5: level.LevelMap = hero6.getLevelMap();
                     roomAt5 = levelMap5.getRoomAt(hero6.cx, hero6.cy);
                 }
                 flag5 = roomAt5 != null;
@@ -2975,12 +2893,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (hero7._level == null) {
                     roomAt6 = null;
                 } else {
-                    var levelMap6: level.LevelMap;
-                    if (hero7._level == null) {
-                        levelMap6 = null;
-                    } else {
-                        levelMap6 = hero7._level.map;
-                    }
+                    var levelMap6: level.LevelMap = hero7.getLevelMap();
                     roomAt6 = levelMap6.getRoomAt(hero7.cx, hero7.cy);
                 }
             } else {

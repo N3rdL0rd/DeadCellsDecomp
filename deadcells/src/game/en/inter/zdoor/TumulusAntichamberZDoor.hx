@@ -132,7 +132,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         if (roomAt.rGroup != 88) {
@@ -140,7 +140,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             if (this._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt2.rGroup != 90) {
@@ -148,7 +148,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                 if (this._level == null) {
                     roomAt3 = null;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
                 if (roomAt3.rTemplate != "TumulusSalleTresor") {
@@ -156,7 +156,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                     if (this._level == null) {
                         roomAt4 = null;
                     } else {
-                        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap4: LevelMap = this.getLevelMap();
                         roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
                     }
                     if (roomAt4.rTemplate != "TumulusSalleTresorLoot") {
@@ -164,7 +164,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                         if (this._level == null) {
                             roomAt5 = null;
                         } else {
-                            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap5: LevelMap = this.getLevelMap();
                             roomAt5 = levelMap5.getRoomAt(this.cx, this.cy);
                         }
                         if (roomAt5.rTemplate != "TumulusPlantsBlood") {
@@ -172,7 +172,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                             if (this._level == null) {
                                 roomAt6 = null;
                             } else {
-                                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap6: LevelMap = this.getLevelMap();
                                 roomAt6 = levelMap6.getRoomAt(this.cx, this.cy);
                             }
                             if (roomAt6.rTemplate != "FlyingSword") {
@@ -180,7 +180,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 if (this._level == null) {
                                     roomAt7 = null;
                                 } else {
-                                    var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                                    var levelMap7: LevelMap = this.getLevelMap();
                                     roomAt7 = levelMap7.getRoomAt(this.cx, this.cy);
                                 }
                                 if (roomAt7.rTemplate != "TU_SwordArena") {
@@ -293,7 +293,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
             if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var hCx: Int = h.cx;
                 var hCy: Int = h.cy;
                 hasColl = levelMap.hasColl(hCx, hCy);
@@ -313,16 +313,12 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                     var n7: Int = centerCy;
                     var n8: Int = hCx;
                     var n9: Int = hCenterCy;
-                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap2: LevelMap = (this : Entity).getLevelMap();
                     var levelMap3: LevelMap;
                     var flag3: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag2) {
-                            if ((this : Entity)._level == null) {
-                                levelMap3 = null;
-                            } else {
-                                levelMap3 = (this : Entity)._level.map;
-                            }
+                            levelMap3 = (this : Entity).getLevelMap();
                             if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                 if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -345,7 +341,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                     }
                     var flag4: Bool;
                     if (!flag3) {
-                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap4: LevelMap = (this : Entity).getLevelMap();
                         var n10: Int = cast(n, Int);
                         var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
@@ -359,16 +355,12 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                     }
                     var flag5: Bool;
                     if (flag4) {
-                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap5: LevelMap = (this : Entity).getLevelMap();
                         var levelMap6: LevelMap;
                         var flag6: Bool;
                         if (!(hCx >= 0 && hCx < levelMap5.wid && hCenterCy >= 0 && hCenterCy < levelMap5.hei) || levelMap5.hasColl(hCx, hCenterCy) && levelMap5.collisions[hCx + hCenterCy * levelMap5.wid] & 4 == 0) {
                             if (flag2) {
-                                if ((this : Entity)._level == null) {
-                                    levelMap6 = null;
-                                } else {
-                                    levelMap6 = (this : Entity)._level.map;
-                                }
+                                levelMap6 = (this : Entity).getLevelMap();
                                 if (hCx >= 0 && hCx < levelMap6.wid && hCenterCy >= 0 && hCenterCy < levelMap6.hei) {
                                     if (levelMap6.collisions[hCx + hCenterCy * levelMap6.wid] & 8 != 0) {
                                         if (levelMap6.hasColl(hCx, hCenterCy + 1)) {
@@ -391,7 +383,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                         }
                         var flag7: Bool;
                         if (!flag6) {
-                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap7: LevelMap = (this : Entity).getLevelMap();
                             var n12: Int = cast(n, Int);
                             var cellIdx: Int = hCx + hCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
@@ -440,16 +432,12 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                         var flag9: Bool = true;
                         if (flag8) {
                             for (i in n6...(n8 + 1)) {
-                                var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap8: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap9: LevelMap;
                                 var flag10: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                     if (flag2) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap9 = null;
-                                        } else {
-                                            levelMap9 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap9 = roundtripReceiver.getLevelMap();
                                         if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                             if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
                                                 if (levelMap9.hasColl(n25, i + 1)) {
@@ -472,7 +460,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 }
                                 var flag11: Bool;
                                 if (!flag10) {
-                                    var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap10: LevelMap = roundtripReceiver.getLevelMap();
                                     var n27: Int = cast(n, Int);
                                     var cellIdx: Int = n25 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
@@ -497,16 +485,12 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                             }
                         } else {
                             for (i2 in n6...(n8 + 1)) {
-                                var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap11: LevelMap = roundtripReceiver.getLevelMap();
                                 var levelMap12: LevelMap;
                                 var flag12: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                     if (flag2) {
-                                        if (roundtripReceiver._level == null) {
-                                            levelMap12 = null;
-                                        } else {
-                                            levelMap12 = roundtripReceiver._level.map;
-                                        }
+                                        levelMap12 = roundtripReceiver.getLevelMap();
                                         if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                             if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
                                                 if (levelMap12.hasColl(i2, n25 + 1)) {
@@ -529,7 +513,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 }
                                 var flag13: Bool;
                                 if (!flag12) {
-                                    var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var levelMap13: LevelMap = roundtripReceiver.getLevelMap();
                                     var n30: Int = cast(n, Int);
                                     var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {

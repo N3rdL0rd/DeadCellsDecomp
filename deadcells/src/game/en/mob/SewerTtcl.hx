@@ -465,11 +465,7 @@ class SewerTtcl extends en.Mob {
                 }
             }
             this.move.stop();
-            var dir: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = -this.dir;
         }
     }
 
@@ -758,11 +754,11 @@ class SewerTtcl extends en.Mob {
         while (true) {
             var cx: Int = this.cx + rightCount + 1;
             var cy2: Int = this.cy;
-            var levelMap: LevelMap = (self._level == null ? null : self._level.map);
-            var flag: Bool = levelMap.hasColl(cx, cy2 + 1) && !((self._level == null ? null : self._level.map).hasColl(cx, cy2));
+            var levelMap: LevelMap = self.getLevelMap();
+            var flag: Bool = levelMap.hasColl(cx, cy2 + 1) && !(self.getLevelMap().hasColl(cx, cy2));
             var flag2: Bool;
             if (flag) {
-                var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap3: LevelMap = self.getLevelMap();
                 var belowCy: Int = cy2 + 1;
                 flag2 = !(cx >= 0
                     && cx < levelMap3.wid
@@ -786,12 +782,12 @@ class SewerTtcl extends en.Mob {
         while (true) {
             var prevDiff: Int = this.cx - leftCount - 1;
             var cy3: Int = this.cy;
-            var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+            var levelMap4: LevelMap = self.getLevelMap();
             var flag4: Bool = levelMap4.hasColl(prevDiff, cy3 + 1)
-                && !((self._level == null ? null : self._level.map).hasColl(prevDiff, cy3));
+                && !(self.getLevelMap().hasColl(prevDiff, cy3));
             var flag5: Bool;
             if (flag4) {
-                var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap6: LevelMap = self.getLevelMap();
                 var belowCy: Int = cy3 + 1;
                 flag5 = !(prevDiff >= 0
                     && prevDiff < levelMap6.wid

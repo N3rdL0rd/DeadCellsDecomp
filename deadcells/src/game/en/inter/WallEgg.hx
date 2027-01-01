@@ -31,12 +31,12 @@ class WallEgg extends en.Interactive {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(cx, cy, 9) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
             var hasColl: Bool;
-            if (!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y))) {
-                var hasColl2: Bool = ((this._level == null ? null : this._level.map)).hasColl((element1.x - 1), element1.y)
-                    || ((this._level == null ? null : this._level.map)).hasColl((element1.x + 1), element1.y);
+            if (!((this.getLevelMap()).hasColl(element1.x, element1.y))) {
+                var hasColl2: Bool = (this.getLevelMap()).hasColl((element1.x - 1), element1.y)
+                    || (this.getLevelMap()).hasColl((element1.x + 1), element1.y);
                 var hasColl3: Bool = hasColl2
-                    || ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1));
-                hasColl = hasColl3 || ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
+                    || (this.getLevelMap()).hasColl(element1.x, (element1.y - 1));
+                hasColl = hasColl3 || (this.getLevelMap()).hasColl(element1.x, (element1.y + 1));
             } else {
                 hasColl = false;
             }
@@ -49,17 +49,17 @@ class WallEgg extends en.Interactive {
         }
         dh.remove(function(element3) {
             var y5: Int = element3.y;
-            return ((this._level == null ? null : this._level.map)).getGroundY(element3.x, y5) - y5 > 7;
+            return (this.getLevelMap()).getGroundY(element3.x, y5) - y5 > 7;
         });
         dh.score(function(element4) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var x5: Int = element4.x;
             var y6: Int = element4.y;
             var cellToRoom: Int;
             if (this._level == null) {
                 cellToRoom = -1;
             } else {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 cellToRoom = ((cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1));
@@ -68,12 +68,12 @@ class WallEgg extends en.Interactive {
         });
         dh.score(function(element5) return this.sightCheckCase(element5.x, element5.y, (null : Null<Int>)) ? 10.0 : 0.0);
         dh.score(function(element6) {
-            return ((this._level == null ? null : this._level.map)).hasColl(element6.x, (element6.y + 1)) ? 2.0 : 0.0;
+            return (this.getLevelMap()).hasColl(element6.x, (element6.y + 1)) ? 2.0 : 0.0;
         });
         dh.score(function(element7) {
             var result: Float;
-            if (((this._level == null ? null : this._level.map)).hasColl((element7.x - 1), element7.y)) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            if ((this.getLevelMap()).hasColl((element7.x - 1), element7.y)) {
+                var levelMap3: LevelMap = this.getLevelMap();
                 var leftElementX: Int = element7.x - 1;
                 var y8: Int = element7.y;
                 var flag: Bool;
@@ -98,8 +98,8 @@ class WallEgg extends en.Interactive {
         });
         dh.score(function(element8) {
             var result2: Float;
-            if (((this._level == null ? null : this._level.map)).hasColl((element8.x + 1), element8.y)) {
-                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            if ((this.getLevelMap()).hasColl((element8.x + 1), element8.y)) {
+                var levelMap4: LevelMap = this.getLevelMap();
                 var rightElementX: Int = element8.x + 1;
                 var y10: Int = element8.y;
                 var flag2: Bool;
@@ -124,8 +124,8 @@ class WallEgg extends en.Interactive {
         });
         dh.score(function(element9) {
             var result3: Float;
-            if (((this._level == null ? null : this._level.map)).hasColl(element9.x, (element9.y - 1))) {
-                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            if ((this.getLevelMap()).hasColl(element9.x, (element9.y - 1))) {
+                var levelMap5: LevelMap = this.getLevelMap();
                 var x8: Int = element9.x;
                 var aboveElementY: Int = element9.y - 1;
                 var flag3: Bool;
@@ -740,7 +740,7 @@ class WallEgg extends en.Interactive {
                 var rtOwner:Entity = this;
                 var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = this.getLevelMap();
                     var cx2: Int = e.cx;
                     var cy2: Int = e.cy;
                     hasColl = levelMap.hasColl(cx2, cy2);
@@ -760,12 +760,12 @@ class WallEgg extends en.Interactive {
                         var n6: Int = centerCy;
                         var n7: Int = eCx;
                         var n8: Int = eCenterCy;
-                        var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap2: LevelMap = (this : Entity).getLevelMap();
                         var levelMap3: LevelMap;
                         var flag3: Bool;
                         if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (rtFlag) {
-                                levelMap3 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                levelMap3 = (this : Entity).getLevelMap();
                                 if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
                                     if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(cx, centerCy + 1)) {
@@ -788,7 +788,7 @@ class WallEgg extends en.Interactive {
                         }
                         var flag4: Bool;
                         if (!flag3) {
-                            var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap4: LevelMap = (this : Entity).getLevelMap();
                             var rtLimit2: Int = cast(rtLimit, Int);
                             var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
@@ -802,12 +802,12 @@ class WallEgg extends en.Interactive {
                         }
                         var flag5: Bool;
                         if (flag4) {
-                            var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap5: LevelMap = (this : Entity).getLevelMap();
                             var levelMap6: LevelMap;
                             var flag6: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (rtFlag) {
-                                    levelMap6 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                    levelMap6 = (this : Entity).getLevelMap();
                                     if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                         if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -830,7 +830,7 @@ class WallEgg extends en.Interactive {
                             }
                             var flag7: Bool;
                             if (!flag6) {
-                                var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var levelMap7: LevelMap = (this : Entity).getLevelMap();
                                 var rtLimit3: Int = cast(rtLimit, Int);
                                 var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
@@ -880,12 +880,12 @@ class WallEgg extends en.Interactive {
                             var flag9: Bool = true;
                             if (flag8) {
                                 for (i2 in n5...n7 + 1) {
-                                    var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap8: LevelMap = rtOwner.getLevelMap();
                                     var levelMap9: LevelMap;
                                     var flag10: Bool;
                                     if (!(n22 >= 0 && n22 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei ? levelMap8.collisions[n22 + i2 * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i2 * levelMap8.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            levelMap9 = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            levelMap9 = rtOwner.getLevelMap();
                                             if (n22 >= 0 && n22 < levelMap9.wid && i2 >= 0 && i2 < levelMap9.hei) {
                                                 if (levelMap9.collisions[n22 + i2 * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n22, i2 + 1)) {
@@ -908,7 +908,7 @@ class WallEgg extends en.Interactive {
                                     }
                                     var flag11: Bool;
                                     if (!flag10) {
-                                        var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap10: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
                                         var cellIdx: Int = n22 + i2 * levelMap10.wid;
@@ -934,12 +934,12 @@ class WallEgg extends en.Interactive {
                                 }
                             } else {
                                 for (i3 in n5...n7 + 1) {
-                                    var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                    var levelMap11: LevelMap = rtOwner.getLevelMap();
                                     var levelMap12: LevelMap;
                                     var flag12: Bool;
                                     if (!(i3 >= 0 && i3 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i3 >= 0 && i3 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i3 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i3 + n22 * levelMap11.wid] & 4 == 0) {
                                         if (rtFlag) {
-                                            levelMap12 = (rtOwner._level == null ? null : rtOwner._level.map);
+                                            levelMap12 = rtOwner.getLevelMap();
                                             if (i3 >= 0 && i3 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i3 + n22 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i3, n22 + 1)) {
@@ -962,7 +962,7 @@ class WallEgg extends en.Interactive {
                                     }
                                     var flag13: Bool;
                                     if (!flag12) {
-                                        var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                        var levelMap13: LevelMap = rtOwner.getLevelMap();
                                         var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
                                         var cellIdx: Int = i3 + n22 * levelMap13.wid;
@@ -1163,7 +1163,7 @@ class WallEgg extends en.Interactive {
                     var tr0RtOwner0:Entity = this;
                     var tr0Var24: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var tr0Var22: LevelMap = (this._level == null ? null : this._level.map);
+                        var tr0Var22: LevelMap = this.getLevelMap();
                         var tr0HCx: Int = e.cx;
                         var tr0HCy: Int = e.cy;
                         tr0Var24 = tr0Var22.hasColl(tr0HCx, tr0HCy);
@@ -1182,19 +1182,11 @@ class WallEgg extends en.Interactive {
                             var tr0Var34: Int = tr0Var140;
                             var tr0Var35: Int = tr0Var149;
                             var tr0Var36: Int = tr0Var162;
-                            if ((this : Entity)._level == null) {
-                                tr0Var165 = null;
-                            } else {
-                                tr0Var165 = (this : Entity)._level.map;
-                            }
+                            tr0Var165 = (this : Entity).getLevelMap();
                             var tr0Var42: Bool;
                             if (!(tr0Var132 >= 0 && tr0Var132 < tr0Var165.wid && tr0Var140 >= 0 && tr0Var140 < tr0Var165.hei) || tr0Var165.hasColl(tr0Var132, tr0Var140) && tr0Var165.collisions[tr0Var132 + tr0Var140 * tr0Var165.wid] & 4 == 0) {
                                 if (tr0RtFlag0) {
-                                    if ((this : Entity)._level == null) {
-                                        tr0Var27 = null;
-                                    } else {
-                                        tr0Var27 = (this : Entity)._level.map;
-                                    }
+                                    tr0Var27 = (this : Entity).getLevelMap();
                                     if (tr0Var132 >= 0 && tr0Var132 < tr0Var27.wid && tr0Var140 >= 0 && tr0Var140 < tr0Var27.hei) {
                                         if (tr0Var27.collisions[tr0Var132 + tr0Var140 * tr0Var27.wid] & 8 != 0) {
                                             if (tr0Var27.hasColl(tr0Var132, tr0Var140 + 1)) {
@@ -1217,11 +1209,7 @@ class WallEgg extends en.Interactive {
                             }
                             var tr0Var45: Bool;
                             if (!tr0Var42) {
-                                if ((this : Entity)._level == null) {
-                                    tr0Var251 = null;
-                                } else {
-                                    tr0Var251 = (this : Entity)._level.map;
-                                }
+                                tr0Var251 = (this : Entity).getLevelMap();
                                 var tr0Var253: Int = cast(tr0RtLimit0, Int);
                                 var tr0Var256: Int = tr0Var132 + tr0Var140 * tr0Var251.wid;
                                 if (tr0Var256 >= tr0Var251.fastSpots.length) {
@@ -1236,19 +1224,11 @@ class WallEgg extends en.Interactive {
                             }
                             var tr0Var377: Bool;
                             if (tr0Var45) {
-                                if ((this : Entity)._level == null) {
-                                    tr0Var267 = null;
-                                } else {
-                                    tr0Var267 = (this : Entity)._level.map;
-                                }
+                                tr0Var267 = (this : Entity).getLevelMap();
                                 var tr0Var49: Bool;
                                 if (!(tr0Var149 >= 0 && tr0Var149 < tr0Var267.wid && tr0Var162 >= 0 && tr0Var162 < tr0Var267.hei) || tr0Var267.hasColl(tr0Var149, tr0Var162) && tr0Var267.collisions[tr0Var149 + tr0Var162 * tr0Var267.wid] & 4 == 0) {
                                     if (tr0RtFlag0) {
-                                        if ((this : Entity)._level == null) {
-                                            tr0Var40 = null;
-                                        } else {
-                                            tr0Var40 = (this : Entity)._level.map;
-                                        }
+                                        tr0Var40 = (this : Entity).getLevelMap();
                                         if (tr0Var149 >= 0 && tr0Var149 < tr0Var40.wid && tr0Var162 >= 0 && tr0Var162 < tr0Var40.hei) {
                                             if (tr0Var40.collisions[tr0Var149 + tr0Var162 * tr0Var40.wid] & 8 != 0) {
                                                 if (tr0Var40.hasColl(tr0Var149, tr0Var162 + 1)) {
@@ -1271,11 +1251,7 @@ class WallEgg extends en.Interactive {
                                 }
                                 var tr0Var50: Bool;
                                 if (!tr0Var49) {
-                                    if ((this : Entity)._level == null) {
-                                        tr0Var358 = null;
-                                    } else {
-                                        tr0Var358 = (this : Entity)._level.map;
-                                    }
+                                    tr0Var358 = (this : Entity).getLevelMap();
                                     var tr0Var360: Int = cast(tr0RtLimit0, Int);
                                     var tr0Var363: Int = tr0Var149 + tr0Var162 * tr0Var358.wid;
                                     if (tr0Var363 >= tr0Var358.fastSpots.length) {
@@ -1324,11 +1300,11 @@ class WallEgg extends en.Interactive {
                                 var tr0Var397: Bool = true;
                                 if (tr0Var386) {
                                     for (tr0Var398 in tr0Var163...(tr0Var35 + 1)) {
-                                        var tr0Var400: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                        var tr0Var400: LevelMap = tr0RtOwner0.getLevelMap();
                                         var tr0Var63: Bool;
                                         if (!(tr0Var54 >= 0 && tr0Var54 < tr0Var400.wid && tr0Var398 >= 0 && tr0Var398 < tr0Var400.hei) || (tr0Var54 >= 0 && tr0Var54 < tr0Var400.wid && tr0Var398 >= 0 && tr0Var398 < tr0Var400.hei ? tr0Var400.collisions[tr0Var54 + tr0Var398 * tr0Var400.wid] & 1 != 0 : true) && tr0Var400.collisions[tr0Var54 + tr0Var398 * tr0Var400.wid] & 4 == 0) {
                                             if (tr0RtFlag0) {
-                                                var tr0Var433: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                                var tr0Var433: LevelMap = tr0RtOwner0.getLevelMap();
                                                 if (tr0Var54 >= 0 && tr0Var54 < tr0Var433.wid && tr0Var398 >= 0 && tr0Var398 < tr0Var433.hei) {
                                                     if (tr0Var433.collisions[tr0Var54 + tr0Var398 * tr0Var433.wid] & 8 != 0) {
                                                         if (tr0Var433.hasColl(tr0Var54, tr0Var398 + 1)) {
@@ -1351,7 +1327,7 @@ class WallEgg extends en.Interactive {
                                         }
                                         var tr0Var65: Bool;
                                         if (!tr0Var63) {
-                                            var tr0Var487: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                            var tr0Var487: LevelMap = tr0RtOwner0.getLevelMap();
                                             var tr0Var489: Int = cast(tr0RtLimit0, Int);
                                             var tr0Var492: Int = tr0Var54 + tr0Var398 * tr0Var487.wid;
                                             if (tr0Var492 >= tr0Var487.fastSpots.length) {
@@ -1376,11 +1352,11 @@ class WallEgg extends en.Interactive {
                                     }
                                 } else {
                                     for (tr0Var514 in tr0Var163...(tr0Var35 + 1)) {
-                                        var tr0Var516: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                        var tr0Var516: LevelMap = tr0RtOwner0.getLevelMap();
                                         var tr0Var607: Bool;
                                         if (!(tr0Var514 >= 0 && tr0Var514 < tr0Var516.wid && tr0Var54 >= 0 && tr0Var54 < tr0Var516.hei) || (tr0Var514 >= 0 && tr0Var514 < tr0Var516.wid && tr0Var54 >= 0 && tr0Var54 < tr0Var516.hei ? tr0Var516.collisions[tr0Var514 + tr0Var54 * tr0Var516.wid] & 1 != 0 : true) && tr0Var516.collisions[tr0Var514 + tr0Var54 * tr0Var516.wid] & 4 == 0) {
                                             if (tr0RtFlag0) {
-                                                var tr0Var552: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                                var tr0Var552: LevelMap = tr0RtOwner0.getLevelMap();
                                                 if (tr0Var514 >= 0 && tr0Var514 < tr0Var552.wid && tr0Var54 >= 0 && tr0Var54 < tr0Var552.hei) {
                                                     if (tr0Var552.collisions[tr0Var514 + tr0Var54 * tr0Var552.wid] & 8 != 0) {
                                                         if (tr0Var552.hasColl(tr0Var514, tr0Var54 + 1)) {
@@ -1403,7 +1379,7 @@ class WallEgg extends en.Interactive {
                                         }
                                         var tr0Var617: Bool;
                                         if (!tr0Var607) {
-                                            var tr0Var609: LevelMap = (tr0RtOwner0._level == null ? null : tr0RtOwner0._level.map);
+                                            var tr0Var609: LevelMap = tr0RtOwner0.getLevelMap();
                                             var tr0Var611: Int = cast(tr0RtLimit0, Int);
                                             var tr0Var614: Int = tr0Var514 + tr0Var54 * tr0Var609.wid;
                                             if (tr0Var614 >= tr0Var609.fastSpots.length) {

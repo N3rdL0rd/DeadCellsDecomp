@@ -25,10 +25,7 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
             return;
         }
         this.spr.get_anim().play(this.group, null, null).onEnd(() -> this.spr.setFrame(0));
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = this.speed;
-        }
+        this.spr.get_anim().setSpeed(this.speed);
         var minDelayS2: Float = this.minDelayS;
         var diff: Float = this.maxDelayS - minDelayS2;
         var roll: Float = (null == null ? Math.random() : (null : () -> Dynamic)());

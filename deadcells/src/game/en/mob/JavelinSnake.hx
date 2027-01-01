@@ -72,7 +72,7 @@ class JavelinSnake extends en.Mob {
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -90,7 +90,7 @@ class JavelinSnake extends en.Mob {
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -125,7 +125,7 @@ class JavelinSnake extends en.Mob {
         if (this._level == null) {
             roomAt = null;
         } else {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var flag: Bool;
@@ -134,7 +134,7 @@ class JavelinSnake extends en.Mob {
             if (e._level == null) {
                 roomAt2 = null;
             } else {
-                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = e.getLevelMap();
                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
             if (roomAt2 != null) {
@@ -142,7 +142,7 @@ class JavelinSnake extends en.Mob {
                 if (this._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = this.getLevelMap();
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
@@ -152,13 +152,13 @@ class JavelinSnake extends en.Mob {
                 if (e._level == null) {
                     cellToRoom = -1;
                 } else {
-                    var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap4: LevelMap = e.getLevelMap();
                     var eCx: Int = e.cx;
                     var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
-                flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected(e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy));
+                flag = cellToRoom2 == cellToRoom || this.getRoom().isConnected(e.getRoom());
             } else {
                 flag = false;
             }
@@ -186,14 +186,14 @@ class JavelinSnake extends en.Mob {
         } else {
             flag2 = false;
         }
-        var noColl: Bool = flag2 && !((this._level == null ? null : this._level.map).hasColl(e.cx, e.cy));
+        var noColl: Bool = flag2 && !(this.getLevelMap().hasColl(e.cx, e.cy));
         if (noColl) {
             var flag4: Bool = false;
             var n3: Null<Int> = null;
             var entity: Entity = this;
             var hasColl: Bool;
             hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
-                && (this._level == null ? null : this._level.map).hasColl(e.cx, e.cy);
+                && this.getLevelMap().hasColl(e.cx, e.cy);
         if (hasColl) {
             if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
@@ -209,12 +209,12 @@ class JavelinSnake extends en.Mob {
             var n9: Int = centerCy;
             var n10: Int = eCx;
             var n11: Int = eCenterCy;
-            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+            var levelMap7: LevelMap = (this : Entity).getLevelMap();
             var levelMap8: LevelMap;
             var flag5: Bool;
             if (!(cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei) || levelMap7.hasColl(cx, centerCy) && levelMap7.collisions[cx + centerCy * levelMap7.wid] & 4 == 0) {
                 if (flag4) {
-                    levelMap8 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    levelMap8 = (this : Entity).getLevelMap();
                     var rtIndex = centerCy - 1;
                     flag5 = cx >= 0 && cx < levelMap8.wid && centerCy >= 0 && centerCy < levelMap8.hei && (levelMap8.collisions[cx + centerCy * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(cx, centerCy + 1)) || cx >= 0 && cx < levelMap8.wid && rtIndex >= 0 && rtIndex < levelMap8.hei && levelMap8.collisions[cx + (rtIndex) * levelMap8.wid] & 512 != 0));
                 } else {
@@ -225,7 +225,7 @@ class JavelinSnake extends en.Mob {
             }
             var flag6: Bool;
             if (!flag5) {
-                var levelMap9: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap9: LevelMap = (this : Entity).getLevelMap();
                 var n12: Int = cast(n3, Int);
                 var cellIdx: Int = cx + centerCy * levelMap9.wid;
                 if (cellIdx >= levelMap9.fastSpots.length) {
@@ -239,12 +239,12 @@ class JavelinSnake extends en.Mob {
             }
             var flag7: Bool;
             if (flag6) {
-                var levelMap10: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap10: LevelMap = (this : Entity).getLevelMap();
                 var levelMap11: LevelMap;
                 var flag8: Bool;
                 if (!(eCx >= 0 && eCx < levelMap10.wid && eCenterCy >= 0 && eCenterCy < levelMap10.hei) || levelMap10.hasColl(eCx, eCenterCy) && levelMap10.collisions[eCx + eCenterCy * levelMap10.wid] & 4 == 0) {
                     if (flag4) {
-                        levelMap11 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        levelMap11 = (this : Entity).getLevelMap();
                         var rtIndex = eCenterCy - 1;
                         flag8 = eCx >= 0 && eCx < levelMap11.wid && eCenterCy >= 0 && eCenterCy < levelMap11.hei && (levelMap11.collisions[eCx + eCenterCy * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(eCx, eCenterCy + 1)) || eCx >= 0 && eCx < levelMap11.wid && rtIndex >= 0 && rtIndex < levelMap11.hei && levelMap11.collisions[eCx + (rtIndex) * levelMap11.wid] & 512 != 0));
                     } else {
@@ -255,7 +255,7 @@ class JavelinSnake extends en.Mob {
                 }
                 var flag9: Bool;
                 if (!flag8) {
-                    var levelMap12: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap12: LevelMap = (this : Entity).getLevelMap();
                     var n14: Int = cast(n3, Int);
                     var cellIdx: Int = eCx + eCenterCy * levelMap12.wid;
                     if (cellIdx >= levelMap12.fastSpots.length) {
@@ -303,12 +303,12 @@ class JavelinSnake extends en.Mob {
             var result: Bool = true;
             if (flag10) {
                 for (i in n8...n10 + 1) {
-                    var levelMap13: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap13: LevelMap = entity.getLevelMap();
                     var levelMap14: LevelMap;
                     var flag11: Bool;
                     if (!(n27 >= 0 && n27 < levelMap13.wid && i >= 0 && i < levelMap13.hei) || (n27 >= 0 && n27 < levelMap13.wid && i >= 0 && i < levelMap13.hei ? levelMap13.collisions[n27 + i * levelMap13.wid] & 1 != 0 : true) && levelMap13.collisions[n27 + i * levelMap13.wid] & 4 == 0) {
                         if (flag4) {
-                            levelMap14 = (entity._level == null ? null : entity._level.map);
+                            levelMap14 = entity.getLevelMap();
                             var rtIndex = i - 1;
                             flag11 = n27 >= 0 && n27 < levelMap14.wid && i >= 0 && i < levelMap14.hei && (levelMap14.collisions[n27 + i * levelMap14.wid] & 8 != 0 && (!(levelMap14.hasColl(n27, i + 1)) || n27 >= 0 && n27 < levelMap14.wid && rtIndex >= 0 && rtIndex < levelMap14.hei && levelMap14.collisions[n27 + (rtIndex) * levelMap14.wid] & 512 != 0));
                         } else {
@@ -319,7 +319,7 @@ class JavelinSnake extends en.Mob {
                     }
                     var flag12: Bool;
                     if (!flag11) {
-                        var levelMap15: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap15: LevelMap = entity.getLevelMap();
                         var n29: Int = cast(n3, Int);
                         var wid4: Int;
                         var cellIdx: Int = n27 + i * levelMap15.wid;
@@ -345,12 +345,12 @@ class JavelinSnake extends en.Mob {
                 }
             } else {
                 for (i2 in n8...n10 + 1) {
-                    var levelMap16: LevelMap = (entity._level == null ? null : entity._level.map);
+                    var levelMap16: LevelMap = entity.getLevelMap();
                     var levelMap17: LevelMap;
                     var flag13: Bool;
                     if (!(i2 >= 0 && i2 < levelMap16.wid && n27 >= 0 && n27 < levelMap16.hei) || (i2 >= 0 && i2 < levelMap16.wid && n27 >= 0 && n27 < levelMap16.hei ? levelMap16.collisions[i2 + n27 * levelMap16.wid] & 1 != 0 : true) && levelMap16.collisions[i2 + n27 * levelMap16.wid] & 4 == 0) {
                         if (flag4) {
-                            levelMap17 = (entity._level == null ? null : entity._level.map);
+                            levelMap17 = entity.getLevelMap();
                             var rtIndex = n27 - 1;
                             flag13 = i2 >= 0 && i2 < levelMap17.wid && n27 >= 0 && n27 < levelMap17.hei && (levelMap17.collisions[i2 + n27 * levelMap17.wid] & 8 != 0 && (!(levelMap17.hasColl(i2, n27 + 1)) || i2 >= 0 && i2 < levelMap17.wid && rtIndex >= 0 && rtIndex < levelMap17.hei && levelMap17.collisions[i2 + (rtIndex) * levelMap17.wid] & 512 != 0));
                         } else {
@@ -361,7 +361,7 @@ class JavelinSnake extends en.Mob {
                     }
                     var flag14: Bool;
                     if (!flag13) {
-                        var levelMap18: LevelMap = (entity._level == null ? null : entity._level.map);
+                        var levelMap18: LevelMap = entity.getLevelMap();
                         var n32: Int = cast(n3, Int);
                         var wid7: Int;
                         var cellIdx: Int = i2 + n27 * levelMap18.wid;
@@ -578,12 +578,7 @@ class JavelinSnake extends en.Mob {
                                 var tr0_rtOwner0:Entity = this;
                                 var hasColl: Bool;
                                 if (Std.is(aTarget7, en.inter.Door) || Std.is(aTarget7, en.active.EtheralDoorSocle)) {
-                                    var levelMap: level.LevelMap;
-                                    if (this._level == null) {
-                                        levelMap = null;
-                                    } else {
-                                        levelMap = this._level.map;
-                                    }
+                                    var levelMap: level.LevelMap = this.getLevelMap();
                                     var tr0_eCx: Int = aTarget7.cx;
                                     var tr0_eCy: Int = aTarget7.cy;
                                     hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -602,21 +597,11 @@ class JavelinSnake extends en.Mob {
                                         var tr0_var29: Int = centerCy;
                                         var tr0_var30: Int = aTargetCx;
                                         var tr0_var31: Int = aTargetCenterCy;
-                                        var levelMap: level.LevelMap;
-                                        if ((this : Entity)._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = (this : Entity)._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                         var tr0_var37: Bool;
                                         if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var levelMap: level.LevelMap;
-                                                if ((this : Entity)._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = (this : Entity)._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                 if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                                     if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                                         if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -639,12 +624,7 @@ class JavelinSnake extends en.Mob {
                                         }
                                         var tr0_var40: Bool;
                                         if (!tr0_var37) {
-                                            var levelMap: level.LevelMap;
-                                            if ((this : Entity)._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = (this : Entity)._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                             var cellIdx: Int = cx + centerCy * levelMap.wid;
                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -659,21 +639,11 @@ class JavelinSnake extends en.Mob {
                                         }
                                         var tr0_var341: Bool;
                                         if (tr0_var40) {
-                                            var levelMap: level.LevelMap;
-                                            if ((this : Entity)._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = (this : Entity)._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                             var tr0_var44: Bool;
                                             if (!(aTargetCx >= 0 && aTargetCx < levelMap.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap.hei) || levelMap.hasColl(aTargetCx, aTargetCenterCy) && levelMap.collisions[aTargetCx + aTargetCenterCy * levelMap.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    var levelMap: level.LevelMap;
-                                                    if ((this : Entity)._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = (this : Entity)._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                     if (aTargetCx >= 0 && aTargetCx < levelMap.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap.hei) {
                                                         if (levelMap.collisions[aTargetCx + aTargetCenterCy * levelMap.wid] & 8 != 0) {
                                                             if (levelMap.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -696,12 +666,7 @@ class JavelinSnake extends en.Mob {
                                             }
                                             var tr0_var45: Bool;
                                             if (!tr0_var44) {
-                                                var levelMap: level.LevelMap;
-                                                if ((this : Entity)._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = (this : Entity)._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap.wid;
                                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -751,21 +716,11 @@ class JavelinSnake extends en.Mob {
                                             var tr0_var361: Bool = true;
                                             if (tr0_var350) {
                                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                                    var levelMap: level.LevelMap;
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = tr0_rtOwner0._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                     var tr0_var58: Bool;
                                                     if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                                         if (tr0_rtFlag0) {
-                                                            var levelMap: level.LevelMap;
-                                                            if (tr0_rtOwner0._level == null) {
-                                                                levelMap = null;
-                                                            } else {
-                                                                levelMap = tr0_rtOwner0._level.map;
-                                                            }
+                                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                             if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                                 if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
                                                                     if (levelMap.hasColl(tr0_var49, i + 1)) {
@@ -788,12 +743,7 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                     var tr0_var60: Bool;
                                                     if (!tr0_var58) {
-                                                        var levelMap: level.LevelMap;
-                                                        if (tr0_rtOwner0._level == null) {
-                                                            levelMap = null;
-                                                        } else {
-                                                            levelMap = tr0_rtOwner0._level.map;
-                                                        }
+                                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                         var cellIdx: Int = tr0_var49 + i * levelMap.wid;
                                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -819,21 +769,11 @@ class JavelinSnake extends en.Mob {
                                                 }
                                             } else {
                                                 for (i in tr0_var127...(tr0_var30 + 1)) {
-                                                    var levelMap: level.LevelMap;
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = tr0_rtOwner0._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                     var tr0_var571: Bool;
                                                     if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                                         if (tr0_rtFlag0) {
-                                                            var levelMap: level.LevelMap;
-                                                            if (tr0_rtOwner0._level == null) {
-                                                                levelMap = null;
-                                                            } else {
-                                                                levelMap = tr0_rtOwner0._level.map;
-                                                            }
+                                                            var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                             if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
                                                                 if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
                                                                     if (levelMap.hasColl(i, tr0_var49 + 1)) {
@@ -856,12 +796,7 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                     var tr0_var581: Bool;
                                                     if (!tr0_var571) {
-                                                        var levelMap: level.LevelMap;
-                                                        if (tr0_rtOwner0._level == null) {
-                                                            levelMap = null;
-                                                        } else {
-                                                            levelMap = tr0_rtOwner0._level.map;
-                                                        }
+                                                        var levelMap: level.LevelMap = tr0_rtOwner0.getLevelMap();
                                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                         var cellIdx: Int = i + tr0_var49 * levelMap.wid;
                                                         if (cellIdx >= levelMap.fastSpots.length) {
@@ -963,11 +898,7 @@ class JavelinSnake extends en.Mob {
                                 var aTarget8: Entity = this.aTarget;
                                 var dir5: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
                                 if (dir5 != this.dir) {
-                                    var dir6: Int = (-this.dir >= 0 ? 1 : -1);
-                                    if (this.onDirChange != null && this.dir != dir6) {
-                                        this.onDirChange(dir6);
-                                    }
-                                    @:bypassAccessor this.dir = dir6;
+                                    this.dir = -this.dir;
                                 }
                                 return;
                             }
@@ -1003,12 +934,7 @@ class JavelinSnake extends en.Mob {
                                     var tr1_rtOwner0:Entity = this;
                                     var hasColl: Bool;
                                     if (Std.is(aTarget10, en.inter.Door) || Std.is(aTarget10, en.active.EtheralDoorSocle)) {
-                                        var levelMap: level.LevelMap;
-                                        if (this._level == null) {
-                                            levelMap = null;
-                                        } else {
-                                            levelMap = this._level.map;
-                                        }
+                                        var levelMap: level.LevelMap = this.getLevelMap();
                                         var tr1_eCx: Int = aTarget10.cx;
                                         var tr1_eCy: Int = aTarget10.cy;
                                         hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
@@ -1027,21 +953,11 @@ class JavelinSnake extends en.Mob {
                                             var tr1_var29: Int = centerCy;
                                             var tr1_var30: Int = aTargetCx;
                                             var tr1_var31: Int = aTargetCenterCy;
-                                            var levelMap: level.LevelMap;
-                                            if ((this : Entity)._level == null) {
-                                                levelMap = null;
-                                            } else {
-                                                levelMap = (this : Entity)._level.map;
-                                            }
+                                            var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                             var tr1_var37: Bool;
                                             if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                                 if (tr1_rtFlag0) {
-                                                    var levelMap: level.LevelMap;
-                                                    if ((this : Entity)._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = (this : Entity)._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                     if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
                                                         if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
                                                             if (levelMap.hasColl(cx, centerCy + 1)) {
@@ -1064,12 +980,7 @@ class JavelinSnake extends en.Mob {
                                             }
                                             var tr1_var40: Bool;
                                             if (!tr1_var37) {
-                                                var levelMap: level.LevelMap;
-                                                if ((this : Entity)._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = (this : Entity)._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                 var tr1_var217: Int = cast(tr1_rtLimit0, Int);
                                                 var cellIdx: Int = cx + centerCy * levelMap.wid;
                                                 if (cellIdx >= levelMap.fastSpots.length) {
@@ -1084,21 +995,11 @@ class JavelinSnake extends en.Mob {
                                             }
                                             var tr1_var341: Bool;
                                             if (tr1_var40) {
-                                                var levelMap: level.LevelMap;
-                                                if ((this : Entity)._level == null) {
-                                                    levelMap = null;
-                                                } else {
-                                                    levelMap = (this : Entity)._level.map;
-                                                }
+                                                var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                 var tr1_var44: Bool;
                                                 if (!(aTargetCx >= 0 && aTargetCx < levelMap.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap.hei) || levelMap.hasColl(aTargetCx, aTargetCenterCy) && levelMap.collisions[aTargetCx + aTargetCenterCy * levelMap.wid] & 4 == 0) {
                                                     if (tr1_rtFlag0) {
-                                                        var levelMap: level.LevelMap;
-                                                        if ((this : Entity)._level == null) {
-                                                            levelMap = null;
-                                                        } else {
-                                                            levelMap = (this : Entity)._level.map;
-                                                        }
+                                                        var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                         if (aTargetCx >= 0 && aTargetCx < levelMap.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap.hei) {
                                                             if (levelMap.collisions[aTargetCx + aTargetCenterCy * levelMap.wid] & 8 != 0) {
                                                                 if (levelMap.hasColl(aTargetCx, aTargetCenterCy + 1)) {
@@ -1121,12 +1022,7 @@ class JavelinSnake extends en.Mob {
                                                 }
                                                 var tr1_var45: Bool;
                                                 if (!tr1_var44) {
-                                                    var levelMap: level.LevelMap;
-                                                    if ((this : Entity)._level == null) {
-                                                        levelMap = null;
-                                                    } else {
-                                                        levelMap = (this : Entity)._level.map;
-                                                    }
+                                                    var levelMap: level.LevelMap = (this : Entity).getLevelMap();
                                                     var tr1_var324: Int = cast(tr1_rtLimit0, Int);
                                                     var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap.wid;
                                                     if (cellIdx >= levelMap.fastSpots.length) {
@@ -1176,21 +1072,11 @@ class JavelinSnake extends en.Mob {
                                                 var tr1_var361: Bool = true;
                                                 if (tr1_var350) {
                                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                                        var levelMap: level.LevelMap;
-                                                        if (tr1_rtOwner0._level == null) {
-                                                            levelMap = null;
-                                                        } else {
-                                                            levelMap = tr1_rtOwner0._level.map;
-                                                        }
+                                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                         var tr1_var58: Bool;
                                                         if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                                             if (tr1_rtFlag0) {
-                                                                var levelMap: level.LevelMap;
-                                                                if (tr1_rtOwner0._level == null) {
-                                                                    levelMap = null;
-                                                                } else {
-                                                                    levelMap = tr1_rtOwner0._level.map;
-                                                                }
+                                                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                                 if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
                                                                     if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
                                                                         if (levelMap.hasColl(tr1_var49, i + 1)) {
@@ -1213,12 +1099,7 @@ class JavelinSnake extends en.Mob {
                                                         }
                                                         var tr1_var60: Bool;
                                                         if (!tr1_var58) {
-                                                            var levelMap: level.LevelMap;
-                                                            if (tr1_rtOwner0._level == null) {
-                                                                levelMap = null;
-                                                            } else {
-                                                                levelMap = tr1_rtOwner0._level.map;
-                                                            }
+                                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                             var tr1_var453: Int = cast(tr1_rtLimit0, Int);
                                                             var cellIdx: Int = tr1_var49 + i * levelMap.wid;
                                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -1244,21 +1125,11 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                 } else {
                                                     for (i in tr1_var127...(tr1_var30 + 1)) {
-                                                        var levelMap: level.LevelMap;
-                                                        if (tr1_rtOwner0._level == null) {
-                                                            levelMap = null;
-                                                        } else {
-                                                            levelMap = tr1_rtOwner0._level.map;
-                                                        }
+                                                        var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                         var tr1_var571: Bool;
                                                         if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                                             if (tr1_rtFlag0) {
-                                                                var levelMap: level.LevelMap;
-                                                                if (tr1_rtOwner0._level == null) {
-                                                                    levelMap = null;
-                                                                } else {
-                                                                    levelMap = tr1_rtOwner0._level.map;
-                                                                }
+                                                                var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                                 if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
                                                                     if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
                                                                         if (levelMap.hasColl(i, tr1_var49 + 1)) {
@@ -1281,12 +1152,7 @@ class JavelinSnake extends en.Mob {
                                                         }
                                                         var tr1_var581: Bool;
                                                         if (!tr1_var571) {
-                                                            var levelMap: level.LevelMap;
-                                                            if (tr1_rtOwner0._level == null) {
-                                                                levelMap = null;
-                                                            } else {
-                                                                levelMap = tr1_rtOwner0._level.map;
-                                                            }
+                                                            var levelMap: level.LevelMap = tr1_rtOwner0.getLevelMap();
                                                             var tr1_var575: Int = cast(tr1_rtLimit0, Int);
                                                             var cellIdx: Int = i + tr1_var49 * levelMap.wid;
                                                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -1389,11 +1255,7 @@ class JavelinSnake extends en.Mob {
                                     var aTarget11: Entity = this.aTarget;
                                     var dir8: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
                                     if (dir8 != this.dir) {
-                                        var dir9: Int = (-this.dir >= 0 ? 1 : -1);
-                                        if (this.onDirChange != null && this.dir != dir9) {
-                                            this.onDirChange(dir9);
-                                        }
-                                        @:bypassAccessor this.dir = dir9;
+                                        this.dir = -this.dir;
                                     }
                                     return;
                                 }
@@ -1413,11 +1275,11 @@ class JavelinSnake extends en.Mob {
             return;
         }
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
-            var flag7: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag7: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag8: Bool;
             if (flag7 || this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) {
                 var aTarget13: Entity = this.aTarget;
-                flag8 = aTarget13._level != null && (aTarget13._level == null ? null : aTarget13._level.map) != null && ((aTarget13._level == null ? null : aTarget13._level.map).hasColl(aTarget13.cx, aTarget13.cy + 1) && aTarget13.yr >= (aTarget13._level == null ? null : aTarget13._level.map).getGroundYr(aTarget13.cx, aTarget13.cy, aTarget13.xr, aTarget13.yr) && aTarget13.dy == 0.0 || !aTarget13.ignoreSlopes && Math.abs(aTarget13.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget13._level == null ? null : aTarget13._level.map); var slopeX: Int = aTarget13.cx; var slopeY: Int = aTarget13.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag8 = aTarget13._level != null && aTarget13.getLevelMap() != null && (aTarget13.getLevelMap().hasColl(aTarget13.cx, aTarget13.cy + 1) && aTarget13.yr >= aTarget13.getLevelMap().getGroundYr(aTarget13.cx, aTarget13.cy, aTarget13.xr, aTarget13.yr) && aTarget13.dy == 0.0 || !aTarget13.ignoreSlopes && Math.abs(aTarget13.dy) < 0.1 && ({ var slopeMap: LevelMap = aTarget13.getLevelMap(); var slopeX: Int = aTarget13.cx; var slopeY: Int = aTarget13.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag8 = false;
             }
@@ -1463,11 +1325,7 @@ class JavelinSnake extends en.Mob {
             var cellX: Float = this.cx + this.xr;
             dir = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
         }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.javelinAndTeleportPhase = false;
         this.spr.get_anim().play(e.execAnim, null, null);
         atk.playReleaseSfx(null, null);
@@ -1505,21 +1363,13 @@ class JavelinSnake extends en.Mob {
         var n2: Int;
         var flag: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             if (levelMap2 != null) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 var arg0Cx: Int = this.cx;
                 var belowCy: Int = this.cy + 1;
-                flag = levelMap3.hasColl(arg0Cx, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
-                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                flag = levelMap3.hasColl(arg0Cx, belowCy) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                    var slopeMap: LevelMap = this.getLevelMap();
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
@@ -1533,11 +1383,7 @@ class JavelinSnake extends en.Mob {
         return flag && this.aTarget != null && this.stuckInGroundJavelin == null && this.get_pf() != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != this.get_pf();
     };
         javelinThrow.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
-        play.stopOnLastFrame();
+        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         javelinThrow.playChargeSfx(null, null);
         return;
     };
@@ -1554,10 +1400,7 @@ class JavelinSnake extends en.Mob {
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
     };
         javelinThrow.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         javelinThrow.playReleaseSfx(null, null);
         return;
     };
@@ -1615,18 +1458,12 @@ class JavelinSnake extends en.Mob {
         atk4.canUse = () -> !this.lastAttackUsed;
         atk4.dynOnChargeStart = () -> {
         this.lastAttackUsed = true;
-        var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk4.playChargeSfx(null, null);
         return;
     };
         atk4.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk4.playReleaseSfx(null, null);
         return;
     };
@@ -1682,18 +1519,12 @@ class JavelinSnake extends en.Mob {
         if (this.aTarget != null) {
             this.lookAt(this.aTarget);
         }
-        var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -1754,18 +1585,12 @@ class JavelinSnake extends en.Mob {
         } else {
             this.lastAttackUsed = false;
         }
-        var play: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float));
         atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
-        }
+        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
         return;
     };
         atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null); };

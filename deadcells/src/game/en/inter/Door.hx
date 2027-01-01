@@ -68,7 +68,7 @@ class Door extends en.Interactive {
     }
 
     public function applyPermanentlyOpen(): Void {
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         levelMap.removeSpot(3, this.cx, this.cy);
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
     }
@@ -554,11 +554,7 @@ class Door extends en.Interactive {
             return;
         }
         this.set_closed(false);
-        var dir: Int = (openDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = openDir;
         this.openFactor = cast(finalRatio, Float);
         if (cast(finalRatio, Float) < 1.0) {
             this.tw.createMs(this.fxOpenFactor, 0>this.openFactor + 0.09, TType.TLinear, (durationMs != null ? (cast(durationMs, Int) : Float) : null)).chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
@@ -604,9 +600,7 @@ class Door extends en.Interactive {
         cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
         var play: AnimManager = by.spr.get_anim().play("rollStart", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
+        play.setSpeed(0.5);
         play.play("rollEnd", 1, true);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.75;
@@ -631,11 +625,7 @@ class Door extends en.Interactive {
     }
 
     public function openFast(dir: Int, finalFactor: Null<Float> = 0.7): Void {
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         var value: Null<Float> = 0.04;
@@ -697,11 +687,7 @@ class Door extends en.Interactive {
             dir = a.dirSourceToTarget();
         }
         this.lastHitDir = dir;
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
             a.source.bdx *= 0.5;
             a.source.bump(-a.dirSourceToTarget() * 0.04, 0.0, null);
@@ -894,11 +880,7 @@ class Door extends en.Interactive {
                         var tr0_rtOwner0:Entity = g;
                         var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                            if (g._level == null) {
-                                levelMap = null;
-                            } else {
-                                levelMap = g._level.map;
-                            }
+                            levelMap = g.getLevelMap();
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
                             hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
@@ -917,19 +899,11 @@ class Door extends en.Interactive {
                                 var tr0_var29: Int = gCenterCy;
                                 var tr0_var30: Int = eCx;
                                 var tr0_var31: Int = eCenterCy;
-                                if (tr0_rtOwner0._level == null) {
-                                    levelMap2 = null;
-                                } else {
-                                    levelMap2 = tr0_rtOwner0._level.map;
-                                }
+                                levelMap2 = tr0_rtOwner0.getLevelMap();
                                 var tr0_var37: Bool;
                                 if (!(gCx >= 0 && gCx < levelMap2.wid && gCenterCy >= 0 && gCenterCy < levelMap2.hei) || levelMap2.hasColl(gCx, gCenterCy) && levelMap2.collisions[gCx + gCenterCy * levelMap2.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap3 = null;
-                                        } else {
-                                            levelMap3 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap3 = tr0_rtOwner0.getLevelMap();
                                         if (gCx >= 0 && gCx < levelMap3.wid && gCenterCy >= 0 && gCenterCy < levelMap3.hei) {
                                             if (levelMap3.collisions[gCx + gCenterCy * levelMap3.wid] & 8 != 0) {
                                                 if (levelMap3.hasColl(gCx, gCenterCy + 1)) {
@@ -952,11 +926,7 @@ class Door extends en.Interactive {
                                 }
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap4 = null;
-                                    } else {
-                                        levelMap4 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap4 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
                                     var cellIdx: Int = gCx + gCenterCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
@@ -971,19 +941,11 @@ class Door extends en.Interactive {
                                 }
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
-                                    if (tr0_rtOwner0._level == null) {
-                                        levelMap5 = null;
-                                    } else {
-                                        levelMap5 = tr0_rtOwner0._level.map;
-                                    }
+                                    levelMap5 = tr0_rtOwner0.getLevelMap();
                                     var tr0_var44: Bool;
                                     if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap6 = null;
-                                            } else {
-                                                levelMap6 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap6 = tr0_rtOwner0.getLevelMap();
                                             if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
                                                 if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
                                                     if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
@@ -1006,11 +968,7 @@ class Door extends en.Interactive {
                                     }
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
-                                        if (tr0_rtOwner0._level == null) {
-                                            levelMap7 = null;
-                                        } else {
-                                            levelMap7 = tr0_rtOwner0._level.map;
-                                        }
+                                        levelMap7 = tr0_rtOwner0.getLevelMap();
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
                                         var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
@@ -1059,19 +1017,11 @@ class Door extends en.Interactive {
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap8 = null;
-                                            } else {
-                                                levelMap8 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap8 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var58: Bool;
                                             if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap9 = null;
-                                                    } else {
-                                                        levelMap9 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap9 = tr0_rtOwner0.getLevelMap();
                                                     if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                         if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
                                                             if (levelMap9.hasColl(tr0_var49, i + 1)) {
@@ -1094,11 +1044,7 @@ class Door extends en.Interactive {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap10 = null;
-                                                } else {
-                                                    levelMap10 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap10 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
@@ -1124,19 +1070,11 @@ class Door extends en.Interactive {
                                         }
                                     } else {
                                         for (i in tr0_var127...(tr0_var30 + 1)) {
-                                            if (tr0_rtOwner0._level == null) {
-                                                levelMap11 = null;
-                                            } else {
-                                                levelMap11 = tr0_rtOwner0._level.map;
-                                            }
+                                            levelMap11 = tr0_rtOwner0.getLevelMap();
                                             var tr0_var571: Bool;
                                             if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    if (tr0_rtOwner0._level == null) {
-                                                        levelMap12 = null;
-                                                    } else {
-                                                        levelMap12 = tr0_rtOwner0._level.map;
-                                                    }
+                                                    levelMap12 = tr0_rtOwner0.getLevelMap();
                                                     if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
                                                         if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
                                                             if (levelMap12.hasColl(i, tr0_var49 + 1)) {
@@ -1159,11 +1097,7 @@ class Door extends en.Interactive {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                if (tr0_rtOwner0._level == null) {
-                                                    levelMap13 = null;
-                                                } else {
-                                                    levelMap13 = tr0_rtOwner0._level.map;
-                                                }
+                                                levelMap13 = tr0_rtOwner0.getLevelMap();
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
                                                 var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
@@ -1880,22 +1814,14 @@ class Door extends en.Interactive {
         var n6: Int;
         var n7: Int = Std.int(this.hei / 24.0);
         for (d in 0...n7) {
-            if (this._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = this._level.map;
-            }
+            levelMap = this.getLevelMap();
             c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c2 = c & -3;
             c2 = (this._closed ? c2 | 1 : c2 & -2);
             c2 = c2 & -5;
             c2 = c2 | 32;
             c = c2;
-            if (this._level == null) {
-                levelMap2 = null;
-            } else {
-                levelMap2 = this._level.map;
-            }
+            levelMap2 = this.getLevelMap();
             levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c2;
         }
         var flag2: Bool;

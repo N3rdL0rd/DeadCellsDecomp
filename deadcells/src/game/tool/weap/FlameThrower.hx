@@ -533,7 +533,7 @@ class FlameThrower extends tool.Weapon {
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag14 = false;
                     } else {
-                        var levelMap: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                        var levelMap: LevelMap = owner11.getLevelMap();
                         var e1Cx15: Int = e2.cx;
                         var e1Cy15: Int = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
@@ -575,7 +575,7 @@ class FlameThrower extends tool.Weapon {
                             var n11: Int = n7;
                             var n12: Int = cx2;
                             var n3: Int = n9;
-                            var levelMap2: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                            var levelMap2: LevelMap = owner11.getLevelMap();
                             var levelMap3: LevelMap;
                             var collisions: Array<Int>;
                             var wid: Int;
@@ -594,11 +594,7 @@ class FlameThrower extends tool.Weapon {
                                     var wid5: Int = levelMap2.wid;
                                     if (levelMap2.collisions[cx + n7 * levelMap2.wid] & 4 == 0) {
                                         if (pickFlag) {
-                                            if (owner11._level == null) {
-                                                levelMap3 = null;
-                                            } else {
-                                                levelMap3 = owner11._level.map;
-                                            }
+                                            levelMap3 = owner11.getLevelMap();
                                             if (cx >= 0 && cx < levelMap3.wid && n7 >= 0 && n7 < levelMap3.hei) {
                                                 collisions = cast levelMap3.collisions;
                                                 wid = levelMap3.wid;
@@ -620,11 +616,7 @@ class FlameThrower extends tool.Weapon {
                                 }
                             } else {
                                 if (pickFlag) {
-                                    if (owner11._level == null) {
-                                        levelMap3 = null;
-                                    } else {
-                                        levelMap3 = owner11._level.map;
-                                    }
+                                    levelMap3 = owner11.getLevelMap();
                                     if (cx >= 0 && cx < levelMap3.wid && n7 >= 0 && n7 < levelMap3.hei) {
                                         collisions = cast levelMap3.collisions;
                                         wid = levelMap3.wid;
@@ -641,7 +633,7 @@ class FlameThrower extends tool.Weapon {
                             }
                             var flag11: Bool;
                             if (!flag10) {
-                                var levelMap4: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                                var levelMap4: LevelMap = owner11.getLevelMap();
                                 var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid6: Int = levelMap4.wid;
                                 var cellIdx: Int = cx + n7 * levelMap4.wid;
@@ -658,7 +650,7 @@ class FlameThrower extends tool.Weapon {
                             }
                             var flag19: Bool;
                             if (flag11) {
-                                var levelMap5: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                                var levelMap5: LevelMap = owner11.getLevelMap();
                                 var levelMap6: LevelMap;
                                 var collisions2: Array<Int>;
                                 var wid17: Int;
@@ -677,11 +669,7 @@ class FlameThrower extends tool.Weapon {
                                         var wid8: Int = levelMap5.wid;
                                         if (levelMap5.collisions[cx2 + n9 * levelMap5.wid] & 4 == 0) {
                                             if (pickFlag) {
-                                                if (owner11._level == null) {
-                                                    levelMap6 = null;
-                                                } else {
-                                                    levelMap6 = owner11._level.map;
-                                                }
+                                                levelMap6 = owner11.getLevelMap();
                                                 if (cx2 >= 0 && cx2 < levelMap6.wid && n9 >= 0 && n9 < levelMap6.hei) {
                                                     collisions2 = cast levelMap6.collisions;
                                                     wid17 = levelMap6.wid;
@@ -703,11 +691,7 @@ class FlameThrower extends tool.Weapon {
                                     }
                                 } else {
                                     if (pickFlag) {
-                                        if (owner11._level == null) {
-                                            levelMap6 = null;
-                                        } else {
-                                            levelMap6 = owner11._level.map;
-                                        }
+                                        levelMap6 = owner11.getLevelMap();
                                         if (cx2 >= 0 && cx2 < levelMap6.wid && n9 >= 0 && n9 < levelMap6.hei) {
                                             collisions2 = cast levelMap6.collisions;
                                             wid17 = levelMap6.wid;
@@ -724,7 +708,7 @@ class FlameThrower extends tool.Weapon {
                                 }
                                 var flag21: Bool;
                                 if (!flag12) {
-                                    var levelMap7: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                                    var levelMap7: LevelMap = owner11.getLevelMap();
                                     var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid9: Int = levelMap7.wid;
                                     var cellIdx: Int = cx2 + n9 * levelMap7.wid;
@@ -777,7 +761,7 @@ class FlameThrower extends tool.Weapon {
                                 if (flag22) {
                                     var n5: Int = n12 + 1;
                                     for (i in n10...n5) {
-                                        var levelMap8: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                                        var levelMap8: LevelMap = owner11.getLevelMap();
                                         var levelMap9: LevelMap;
                                         var collisions3: Array<Int>;
                                         var wid18: Int;
@@ -796,11 +780,7 @@ class FlameThrower extends tool.Weapon {
                                                 var wid10: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n2 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner11._level == null) {
-                                                            levelMap9 = null;
-                                                        } else {
-                                                            levelMap9 = owner11._level.map;
-                                                        }
+                                                        levelMap9 = owner11.getLevelMap();
                                                         if (n2 >= 0 && n2 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                             collisions3 = cast levelMap9.collisions;
                                                             wid18 = levelMap9.wid;
@@ -822,11 +802,7 @@ class FlameThrower extends tool.Weapon {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner11._level == null) {
-                                                    levelMap9 = null;
-                                                } else {
-                                                    levelMap9 = owner11._level.map;
-                                                }
+                                                levelMap9 = owner11.getLevelMap();
                                                 if (n2 >= 0 && n2 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                                     collisions3 = cast levelMap9.collisions;
                                                     wid18 = levelMap9.wid;
@@ -843,7 +819,7 @@ class FlameThrower extends tool.Weapon {
                                         }
                                         var flag18: Bool;
                                         if (!flag16) {
-                                            var levelMap10: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                                            var levelMap10: LevelMap = owner11.getLevelMap();
                                             var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid11: Int = levelMap10.wid;
                                             var cellIdx: Int = n2 + i * levelMap10.wid;
@@ -872,7 +848,7 @@ class FlameThrower extends tool.Weapon {
                                 } else {
                                     var n32: Int = n12 + 1;
                                     for (i2 in n10...n32) {
-                                        var levelMap11: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                                        var levelMap11: LevelMap = owner11.getLevelMap();
                                         var levelMap12: LevelMap;
                                         var collisions4: Array<Int>;
                                         var wid19: Int;
@@ -891,11 +867,7 @@ class FlameThrower extends tool.Weapon {
                                                 var wid13: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i2 + n2 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
-                                                        if (owner11._level == null) {
-                                                            levelMap12 = null;
-                                                        } else {
-                                                            levelMap12 = owner11._level.map;
-                                                        }
+                                                        levelMap12 = owner11.getLevelMap();
                                                         if (i2 >= 0 && i2 < levelMap12.wid && n2 >= 0 && n2 < levelMap12.hei) {
                                                             collisions4 = cast levelMap12.collisions;
                                                             wid19 = levelMap12.wid;
@@ -917,11 +889,7 @@ class FlameThrower extends tool.Weapon {
                                             }
                                         } else {
                                             if (pickFlag) {
-                                                if (owner11._level == null) {
-                                                    levelMap12 = null;
-                                                } else {
-                                                    levelMap12 = owner11._level.map;
-                                                }
+                                                levelMap12 = owner11.getLevelMap();
                                                 if (i2 >= 0 && i2 < levelMap12.wid && n2 >= 0 && n2 < levelMap12.hei) {
                                                     collisions4 = cast levelMap12.collisions;
                                                     wid19 = levelMap12.wid;
@@ -938,7 +906,7 @@ class FlameThrower extends tool.Weapon {
                                         }
                                         var flag27: Bool;
                                         if (!flag25) {
-                                            var levelMap13: LevelMap = (owner11._level == null ? null : owner11._level.map);
+                                            var levelMap13: LevelMap = owner11.getLevelMap();
                                             var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid14: Int = levelMap13.wid;
                                             var cellIdx: Int = i2 + n2 * levelMap13.wid;

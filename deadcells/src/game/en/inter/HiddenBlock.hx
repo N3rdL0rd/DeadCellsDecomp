@@ -29,11 +29,7 @@ class HiddenBlock extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, i: tool.InventItem) {
         super(lvl, x, y);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = dir;
         this.xr = 0.5;
         this.item = i;
         this.bumpResistance = 1.0;
@@ -151,7 +147,7 @@ class HiddenBlock extends en.Interactive {
     public override function onDie(): Void {
         var item3: h2d.Tile;
         var pivot: SpritePivot;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = this.getLevelMap();
         var genFlag: Null<Int> = null;
         var lootFlag: Null<Int> = null;
         var n: Null<Int> = 3;
@@ -167,7 +163,7 @@ class HiddenBlock extends en.Interactive {
             || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var level2: pr.Level = this._level;
             var spawnCx: Int = this.cx + this.dir;
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap2: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap2.getGroundY(this.cx + this.dir, this.cy);
             var perma: Null<Bool> = true;
             if (perma == null) {
@@ -437,7 +433,7 @@ class HiddenBlock extends en.Interactive {
                     if (this._level == null) {
                         roomAt = null;
                     } else {
-                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = this.getLevelMap();
                         roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     if (roomAt != null) {
@@ -445,7 +441,7 @@ class HiddenBlock extends en.Interactive {
                         if (this._level == null) {
                             roomAt2 = null;
                         } else {
-                            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                            var levelMap2: LevelMap = this.getLevelMap();
                             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                         }
                         if (roomAt2.rType != "FlaskRoom") {
@@ -453,7 +449,7 @@ class HiddenBlock extends en.Interactive {
                             if (this._level == null) {
                                 roomAt3 = null;
                             } else {
-                                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                                var levelMap3: LevelMap = this.getLevelMap();
                                 roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                             }
                             if (roomAt3.rType != "TubeEntrance") {
@@ -492,11 +488,11 @@ class HiddenBlock extends en.Interactive {
             return super.canBeHitBy(by);
         }
         if ((by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) != this.dir) {
-            if ((this._level == null ? null : this._level.map).hasColl(this.cx - this.dir, this.cy)) {
+            if (this.getLevelMap().hasColl(this.cx - this.dir, this.cy)) {
                 return false;
             }
         }
-        if (!(this._level == null ? null : this._level.map).hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 1) && !(this._level == null ? null : this._level.map).hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 2)) {
+        if (!this.getLevelMap().hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 1) && !this.getLevelMap().hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 2)) {
             return false;
         }
         return super.canBeHitBy(by) && by.cy >= this.cy;

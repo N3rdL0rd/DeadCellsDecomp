@@ -136,11 +136,7 @@ class Bullet extends Entity {
         if (this.spr == null) {
             return;
         }
-        var dir: Int = (this.dir >= 0 ? 1 : -1);
-        if (a.onDirChange != null && a.dir != dir) {
-            a.onDirChange(dir);
-        }
-        @:bypassAccessor a.dir = dir;
+        a.dir = this.dir;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;
@@ -434,11 +430,7 @@ class Bullet extends Entity {
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
         super.onStep();
-        if (this._level == null) {
-            levelMap = null;
-        } else {
-            levelMap = this._level.map;
-        }
+        levelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (!(levelMap.hasColl(cx2, cy2))) {
@@ -446,11 +438,7 @@ class Bullet extends Entity {
             lastStablePt.cx = this.cx;
             lastStablePt.cy = this.cy;
         }
-        if (this._level == null) {
-            levelMap2 = null;
-        } else {
-            levelMap2 = this._level.map;
-        }
+        levelMap2 = this.getLevelMap();
         var cx3: Int = this.cx;
         var cy3: Int = this.cy;
         var hasCollOnSpot: Bool = levelMap2.hasColl(cx3, cy3);
@@ -497,11 +485,7 @@ class Bullet extends Entity {
         var flag2: Bool;
         if (!this.destroyed && !this.ignoreWalls && hasCollOnSpot) {
             if (this.ignoreOneWays) {
-                if (this._level == null) {
-                    levelMap3 = null;
-                } else {
-                    levelMap3 = this._level.map;
-                }
+                levelMap3 = this.getLevelMap();
                 var cx4: Int = this.cx;
                 var cy4: Int = this.cy;
                 if (cx4 >= 0 && cx4 < levelMap3.wid && cy4 >= 0 && cy4 < levelMap3.hei) {
@@ -530,11 +514,7 @@ class Bullet extends Entity {
         }
         var flag3: Bool;
         if (flag2) {
-            if (this._level == null) {
-                levelMap4 = null;
-            } else {
-                levelMap4 = this._level.map;
-            }
+            levelMap4 = this.getLevelMap();
             var cx5: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             var tileTest: Bool = cx5 >= 0 && cx5 < levelMap4.wid && aboveCy >= 0 && aboveCy < levelMap4.hei && levelMap4.collisions[cx5 + aboveCy * levelMap4.wid] & 512 != 0;
@@ -707,7 +687,7 @@ class Bullet extends Entity {
             tries--;
             var noColl: Bool;
             if (tries2 > 0) {
-                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = this.getLevelMap();
                 var cellX: Int = Std.int(s.x / 24.0);
                 var cellY: Int = Std.int(s.y / 24.0);
                 noColl = !(levelMap.hasColl(cellX, cellY));
@@ -1612,16 +1592,10 @@ if (t <= 0.0) {
     public function updateDir(): Void {
         if (this.autoSetDir) {
             if (this.dx < 0.0) {
-                if (this.onDirChange != null && this.dir != -1) {
-                    this.onDirChange(-1);
-                }
-                @:bypassAccessor this.dir = -1;
+                this.dir = -1;
             }
             if (this.dx > 0.0) {
-                if (this.onDirChange != null && this.dir != 1) {
-                    this.onDirChange(1);
-                }
-                @:bypassAccessor this.dir = 1;
+                this.dir = 1;
             }
         }
     }
@@ -1632,7 +1606,7 @@ if (t <= 0.0) {
         }
         var hasColl: Bool;
         if (!this.ignoreWalls) {
-            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = this.getLevelMap();
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             hasColl = levelMap.hasColl(cx2, cy2);
@@ -1642,7 +1616,7 @@ if (t <= 0.0) {
         var flag: Bool;
         if (hasColl) {
             if (this.ignoreOneWays) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = this.getLevelMap();
                 var cx3: Int = this.cx;
                 var cy3: Int = this.cy;
                 var tileTest: Bool = cx3 >= 0
@@ -1659,7 +1633,7 @@ if (t <= 0.0) {
         }
         var flag3: Bool;
         if (flag) {
-            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = this.getLevelMap();
             var cx4: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             var tileTest: Bool = cx4 >= 0 && cx4 < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx4 + aboveCy * levelMap3.wid] & 512 != 0;
@@ -1687,8 +1661,8 @@ if (t <= 0.0) {
         this.updateDir();
         if (this.atk != null && super.hasReceivedAffix("FireBullet") && super.distToGroundCase() <= 2.0) {
             var inf = Data.affix.byId.get("FireBullet");
-            this._level.addAreaAffectS(this.cx, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy), (0.8 + Math.random() * 0.19999999999999996) * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, null);
-            this._level.addAreaAffectS(this.cx + this.dir, (this._level == null ? null : this._level.map).getGroundY(this.cx + this.dir, this.cy), (0.8 + Math.random() * 0.19999999999999996) * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, null);
+            this._level.addAreaAffectS(this.cx, this.getLevelMap().getGroundY(this.cx, this.cy), (0.8 + Math.random() * 0.19999999999999996) * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, null);
+            this._level.addAreaAffectS(this.cx + this.dir, this.getLevelMap().getGroundY(this.cx + this.dir, this.cy), (0.8 + Math.random() * 0.19999999999999996) * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, null);
         }
         var reach: Float = this.maxDist;
         if (this.getCoveredDistSqr() >= reach * reach) {
