@@ -7,7 +7,6 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 import libs.Delayer;
-import libs.Process as Pkg_libs_Process;
 import libs.Rand;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
@@ -132,11 +131,11 @@ class CollectorPanel extends Process {
         var label2: String = Lang.t.get("Retour", null);
         super.createControlLabel(cast ([cast info, { acts: [21], label: label, cond: (null : (Void -> Bool)) }, { acts: [16], label: label2, cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
         var mainFlow3: FlowBox = this.mainFlow;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         mainFlow3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.mainFlow.y, this.mainFlow.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.mainFlow.y, this.mainFlow.y + h(), TType.TBurnIn, 150.0).onEnd = function() {
 
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
@@ -943,7 +942,7 @@ class CollectorPanel extends Process {
     }
     this.controller = null;
     this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-    this.mainFlowTween = this.tw.createMs(this.mainFlow.y, this.mainFlow.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
+    this.mainFlowTween = this.tw.createMs(this.mainFlow.y, this.mainFlow.y - h(), TType.TBurnIn, 150.0);
     this.mainFlowTween.onEnd = function() {
         this.mainFlowTween = null;
         this.destroyed = true;
@@ -1058,7 +1057,7 @@ class CollectorPanel extends Process {
     public override function onResize(): Void {
         super.onResize();
         var leftRightRatio: Float = 0.6;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var value: Float = customStageWidth * 0.85;
         var totalWidth: Int = Std.int(value);
         var leftWidth: Int = Math.ceil(totalWidth * leftRightRatio);
@@ -1087,14 +1086,14 @@ class CollectorPanel extends Process {
         this.mainFlow.reflow();
         if (this.mainFlowTween != null) {
             var mainFlow2: FlowBox = this.mainFlow;
-            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             var x: Float = Std.int(customStageWidth2 - this.mainFlow.outerWidth) >> 1;
             var y: Int = Std.int(this.fControlLabel.y - this.mainFlow.outerHeight) >> 1;
             mainFlow2.x = x;
             mainFlow2.y = y;
         } else {
             var mainFlow3: FlowBox = this.mainFlow;
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth3: Int = w();
             var value2: Float = customStageWidth3 - this.mainFlow.outerWidth;
             var x2: Int = Std.int(value2) >> 1;
             mainFlow3.x = x2;

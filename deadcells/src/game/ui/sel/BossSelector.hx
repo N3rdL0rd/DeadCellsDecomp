@@ -4,7 +4,6 @@ package ui.sel;
 import cine.UseBRDoor;
 import ui.Confirmation;
 import ui.sel.GridSelector;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
@@ -57,7 +56,7 @@ class BossSelector extends GridSelector {
     }
 
     public override function get_maxPixelHei(): Int {
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         return Std.int(customStageHeight * 0.75);
     }
 
@@ -416,7 +415,7 @@ class BossSelector extends GridSelector {
 
     public override function onResize(): Void {
         super.onResize();
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var value: Float = customStageWidth * 0.5;
         var totalWidth: Int = Std.int(value);
         for (s in this.separators) {

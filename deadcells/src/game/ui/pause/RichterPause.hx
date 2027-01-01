@@ -2,7 +2,6 @@
 package ui.pause;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.GamePad;
@@ -444,7 +443,7 @@ class RichterPause extends Pause {
         this.title.onResize();
         {
         var title3: Text = this.title;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var title2: Text = this.title;
         var x: Float = Std.int(customStageWidth - Std.int(title2.textWidth * title2.scaleX)) >> 1;
         title3.x = x;
@@ -456,7 +455,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg5.process;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var title5: Text = this.title;
         var value: Float = title5.textHeight * title5.scaleY;
         var y: Float = (cast(v02, Float) * 0.01 * customStageHeight - Std.int(value)) * 0.5;
@@ -468,9 +467,9 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         var padH: Float = cast(v07, Float) * this.pixelScale;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var itemDescWid: Float = customStageWidth2 * 0.4;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var bg6: BG = this.bg;
         var str2: String = (bg6.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v03: Null<Float> = Data.gui.byId.get(str2).v0;
@@ -478,7 +477,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str2;
         }
         var process6: Process = bg6.process;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         var bg2: BG = this.bg;
         var str3: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v04: Null<Float> = Data.gui.byId.get(str3).v0;
@@ -486,13 +485,13 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str3;
         }
         var process3: Process = bg2.process;
-        var itemDescHei: Float = (customStageHeight2 - cast(v03, Float) * 0.01 * customStageHeight3 - cast(v04, Float) * 0.01 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.6;
+        var itemDescHei: Float = (customStageHeight2 - cast(v03, Float) * 0.01 * customStageHeight3 - cast(v04, Float) * 0.01 * h()) * 0.6;
         this.weapon.onResize(itemDescWid, itemDescHei);
         var weapon2: NewItemDesc = this.weapon;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth3: Int = w();
         weapon2.x = (customStageWidth3 - this.weapon.wid * 2 - padH) * 0.5;
         var weapon3: NewItemDesc = this.weapon;
-        var customStageHeight4: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight4: Int = h();
         weapon3.y = (customStageHeight4 - this.weapon.hei) * 0.5;
         this.skill.onResize(itemDescWid, itemDescHei);
         var skill2: NewItemDesc = this.skill;
@@ -521,7 +520,7 @@ class RichterPause extends Pause {
                 n2 += Std.int(this.heartCounter.pixelScale * width);
             }
             var t2: Text = option.t;
-            var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth4: Int = w();
             var value2: Float = (customStageWidth4 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
             var minWidth: Int = Std.int(value2);
             var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
@@ -544,12 +543,12 @@ class RichterPause extends Pause {
         }
         var process4: Process = bg3.process;
         var value4: Float = cast(v05, Float) * 0.01;
-        var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight5: Int = h();
         var rpHeight = value4 * customStageHeight5;
         botMenu4.minHeight = botMenu3.maxHeight = Std.int(rpHeight);
         this.botMenu.reflow();
         var botMenu5: h2d.Flow = this.botMenu;
-        var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight6: Int = h();
         var bg4: BG = this.bg;
         var str5: String = (bg4.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v06: Null<Float> = Data.gui.byId.get(str5).v0;
@@ -557,7 +556,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str5;
         }
         var process5: Process = bg4.process;
-        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight7: Int = h();
         botMenu5.y = customStageHeight6 - cast(v06, Float) * 0.01 * customStageHeight7;
         var selection2: HSprite = this.selection;
         var pixelScale: Float = this.pixelScale;

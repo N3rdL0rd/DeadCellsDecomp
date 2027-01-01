@@ -74,9 +74,9 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var langT: GetText = Lang.t;
         var nameBossTxt: Text = Assets.makeMedievalText(langT.get(this.servante.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var moved5189: Float = (Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1);
+        var moved5189: Float = (Std.int((w()) - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1);
         nameBossTxt.x = moved5189;
-        var moved5432: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.18;
+        var moved5432: Float = (h()) * 0.18;
         nameBossTxt.y = moved5432;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);

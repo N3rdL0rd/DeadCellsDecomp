@@ -162,9 +162,9 @@ class AssistMode extends OptionsBase {
         this.tutoBox.isVertical = true;
         this.tutoBox.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.tutoBox.verticalAlign = h2d.Flow.FlowAlign.Middle;
-        this.tutoBox.minWidth = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.6);
-        this.tutoBox.maxWidth = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.6);
-        this.tutoBox.minHeight = Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.5);
+        this.tutoBox.minWidth = Std.int(w() * 0.6);
+        this.tutoBox.maxWidth = Std.int(w() * 0.6);
+        this.tutoBox.minHeight = Std.int(h() * 0.5);
         this.tutoBox.padBot = cast 35;
         this.mainFlow.minWidth = this.mainFlow.maxWidth;
         var mf: h2d.Flow = this.mainFlow;
@@ -176,7 +176,7 @@ class AssistMode extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process: Process = bg.process;
-        mf.minHeight = Std.int((cast(maxH, Int) - (cast(v02, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height))));
+        mf.minHeight = Std.int((cast(maxH, Int) - (cast(v02, Float) * 0.01) * (h())));
         var properties: h2d.Flow.FlowProperties = this.mainFlow.getProperties(this.tutoBox);
         properties.verticalAlign = h2d.Flow.FlowAlign.Middle;
         properties.horizontalAlign = h2d.Flow.FlowAlign.Middle;

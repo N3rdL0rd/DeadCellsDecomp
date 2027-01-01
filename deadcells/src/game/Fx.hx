@@ -4036,7 +4036,7 @@ class Fx extends Process {
         var eColor: h2d.col.IPoint;
         var customStageHeight: Int;
         var iPoint: h2d.col.IPoint;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
             var eFrameData: FrameData = e.frameData;
             e.rawTile.setPosition(eFrameData.x, eFrameData.y);
@@ -4073,11 +4073,7 @@ class Fx extends Process {
         e.rawTile.dy = eColor.y;
         var scaleX: Float = customStageWidth / e.rawTile.width;
         e.scaleX = scaleX;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight = hxd.Window.getInstance().height;
-        }
+        customStageHeight = h();
         if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
             var eFrameData2: FrameData = e.frameData;
             e.rawTile.setPosition(eFrameData2.x, eFrameData2.y);
@@ -10085,7 +10081,7 @@ class Fx extends Process {
         this.level.scroller.addChildAt(e, Const.DP_FOREGROUND);
         e.x = px;
         e.y = 0.0;
-        e.scaleY = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * e.tile.height / this.level.scroller.scaleX;
+        e.scaleY = h() * e.tile.height / this.level.scroller.scaleX;
         var scaleX: Float = wid / e.tile.width;
         e.scaleX = scaleX;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -10109,9 +10105,9 @@ class Fx extends Process {
                 var ny: Float = -this.level.scroller.y / scrollerScale - padding;
                 e2.x = nx;
                 e2.y = ny;
-                var nsx: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / scrollerScale + padding * 2) / e2.tile.width;
+                var nsx: Float = (w() / scrollerScale + padding * 2) / e2.tile.width;
                 e2.scaleX = nsx;
-                var nsy: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / scrollerScale + padding * 2) / e2.tile.height;
+                var nsy: Float = (h() / scrollerScale + padding * 2) / e2.tile.height;
                 e2.scaleY = nsy;
                 e2.alpha -= 0.1;
                 if (e2.alpha <= 0) {
@@ -33009,7 +33005,7 @@ class Fx extends Process {
         this.level.scroller.addChildAt(e, Const.DP_FOREGROUND);
         e.x = x;
         e.y = 0.0;
-        var customStageHeight: Int = Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height;
+        var customStageHeight: Int = h();
         var scaleY: Float = customStageHeight * e.tile.height / this.level.scroller.scaleX;
         e.scaleY = scaleY;
         e.scaleX = 0.0;

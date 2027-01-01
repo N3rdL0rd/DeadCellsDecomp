@@ -130,9 +130,9 @@ class EndScoreMode extends Process {
         this.cm.create({
             @:step {
                 var fb: FlowBox = this.fb;
-                setY(fb, fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)));
+                setY(fb, fb.y - (h()));
             };
-            this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 300.0).end(() -> this.cm.signal(null));
+            this.tw.createMs(this.fb.y, this.fb.y + h(), 300.0).end(() -> this.cm.signal(null));
             end;
             1000;
             if (this.stepBonus != null) {
@@ -274,7 +274,7 @@ class EndScoreMode extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         this.wid = Std.int(customStageWidth * 0.6);
         this.fb.minWidth = this.fb.maxWidth = this.wid;
         this.titleText.onResize();
@@ -313,7 +313,7 @@ class EndScoreMode extends Process {
         this.fb.verticalSpacing = Std.int(this.pixelScale * 5.0);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var x: Float = customStageWidth2 - this.fb.outerWidth >> 1;
         var y: Int = Std.int(this.fControlLabel.y - this.fb.outerHeight) >> 1;
         fb2.x = x;

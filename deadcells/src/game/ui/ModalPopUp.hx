@@ -2,7 +2,6 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
@@ -127,19 +126,19 @@ class ModalPopUp extends Process {
         }
         this.fb.verticalSpacing = Std.int(this.pixelScale * 10.0);
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         fb2.maxWidth = Std.int(customStageWidth * 0.5);
         var fb3: FlowBox = this.fb;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         fb3.minHeight = Std.int(customStageHeight * 0.4);
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var value: Float = customStageWidth2 - this.fb.outerWidth;
         var x: Int = Std.int(value) >> 1;
         fb4.x = x;
         var fb5: FlowBox = this.fb;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var value2: Float = customStageHeight2 - this.fb.outerHeight;
         var y: Int = Std.int(value2) >> 1;
         fb5.y = y;
@@ -153,7 +152,7 @@ class ModalPopUp extends Process {
         }
         if (!this.root.visible) {
             this.root.visible = true;
-            this.tw.createMs(this.root.y, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int) : Float)>this.root.y, TType.TElasticEnd, 200.0);
+            this.tw.createMs(this.root.y, ((h() : Int) : Float)>this.root.y, TType.TElasticEnd, 200.0);
         }
         if (!this.cd.has("lock") && (this.controller.isPressed(GameAction.VALIDATE) || this.controller.isPressed(GameAction.CANCEL))) {
             this.close();

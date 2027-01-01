@@ -3,7 +3,6 @@ package ui;
 
 import tool.GameAction;
 import ui.CustomGame;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -4363,12 +4362,7 @@ class CustomItemChooser extends Process {
         }
         itemDesc2.setItem(userItemMeta.hasUnlockedItem(kindId) ? this.getItemAt(this.curX, this.curY).ii : null);
         var itemDesc3: NewItemDesc = this.itemDesc;
-        var customStageWidth: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        var customStageWidth: Int = w();
         var x2: Int = Std.int(customStageWidth * 0.5 + Std.int(this.pixelScale * 20.0));
         itemDesc3.x = x2;
         var itemDesc4: NewItemDesc = this.itemDesc;
@@ -4491,10 +4485,10 @@ class CustomItemChooser extends Process {
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         blackBG3.scaleY = customStageHeight;
         if (this.curSkillSelected == null) {
             var nativeArray = new hl.NativeArray<FullControllerAction>(5);
@@ -4541,14 +4535,14 @@ class CustomItemChooser extends Process {
         this.fbItems.minHeight = this.fbItems.maxHeight = Std.int(this.pixelScale * 250.0);
         this.fbItems.reflow();
         var fbItems2: FlowBox = this.fbItems;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var fbItemsBox: UIBox = this.fbItems.box;
         var wid: Int = fbItemsBox.wid;
         var value: Float = fbItemsBox.padH * fbItemsBox.pixelScale;
         var x2: Int = Std.int(customStageWidth2 * 0.5 - (wid + Std.int(value) * 2) - Std.int(this.pixelScale * 20.0));
         fbItems2.x = x2;
         var fbItems3: FlowBox = this.fbItems;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var fbItemsBox3: UIBox = this.fbItems.box;
         var y2: Int = Std.int(customStageHeight2 - (fbItemsBox3.hei + Std.int(fbItemsBox3.padV * fbItemsBox3.pixelScale) * 2)) >> 1;
         fbItems3.y = y2;
@@ -4601,10 +4595,10 @@ class CustomItemChooser extends Process {
         this.selectItem(0, 0);
         this.title.onResize();
         var title3: Text = this.title;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth3: Int = w();
         var title2: Text = this.title;
         var x6: Float = customStageWidth3 - Std.int(title2.textWidth * title2.scaleX) >> 1;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         var value4: Float = customStageHeight3 * 0.025;
         var value5: Int = Std.int(value4);
         title3.x = x6;
@@ -4612,7 +4606,7 @@ class CustomItemChooser extends Process {
         this.flowHelp.reflow();
         var flowHelp: h2d.Flow = this.flowHelp;
         var x7: Float = Std.int(this.fbItems.x - this.flowHelp.outerWidth) >> 1;
-        var customStageHeight4: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight4: Int = h();
         var value6: Float = customStageHeight4 - this.flowHelp.outerHeight;
         var y6: Int = Std.int(value6) >> 1;
         flowHelp.x = x7;

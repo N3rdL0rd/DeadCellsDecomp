@@ -8,7 +8,6 @@ import libs.misc.Tweenie;
 import ui.Text;
 import ui.TierSelect.TierInfo;
 
-import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie.TType;
@@ -443,7 +442,7 @@ class TierSelectFree extends TierSelect {
         }
         var ts: ui.TierSelect = this;
         this.tw.createMs(ts.fControlLabel.alpha, 0.0, 100.0);
-        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
+        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - h(), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
@@ -461,7 +460,7 @@ class TierSelectFree extends TierSelect {
         }
         var ts: ui.TierSelect = this;
         this.tw.createMs(ts.fControlLabel.alpha, 0.0, 100.0);
-        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
+        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - h(), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();

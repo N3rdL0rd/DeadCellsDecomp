@@ -546,32 +546,32 @@ class Main extends Process {
         Process.CUSTOM_STAGE_HEIGHT = ((n2 < height ? n2 : height));
         var pad: Int = 2;
         this.vpMask.clear();
-        if ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) < stage.width) {
+        if (w() < stage.width) {
             var root2: h2d.Layers = this.root;
-            var rootX: Float = Std.int((stage.width - (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.5);
+            var rootX: Float = Std.int((stage.width - w()) * 0.5);
             root2.x = rootX;
             this.vpMask.beginFill(0, cast 1);
             this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, this.root.x + pad, stage.height + 2 * pad);
-            this.vpMask.drawRect(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int), (-this.root.y - pad), stage.width - ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) + pad, stage.height + 2 * pad);
+            this.vpMask.drawRect((w() : Int), (-this.root.y - pad), stage.width - (w()) + pad, stage.height + 2 * pad);
             this.vpMask.endFill();
         } else {
             var root3: h2d.Layers = this.root;
             root3.x = 0.0;
         }
-        if ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) < stage.height) {
+        if (h() < stage.height) {
             var root4: h2d.Layers = this.root;
-            var rootY: Float = Std.int((stage.height - (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.5);
+            var rootY: Float = Std.int((stage.height - h()) * 0.5);
             root4.y = rootY;
             this.vpMask.beginFill(0, cast 1);
             this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, stage.width + 2 * pad, this.root.y + pad);
-            this.vpMask.drawRect((-this.root.x - pad), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int), (stage.width + 2 * pad), stage.height - ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) + pad);
+            this.vpMask.drawRect((-this.root.x - pad), (h() : Int), (stage.width + 2 * pad), stage.height - (h()) + pad);
             this.vpMask.endFill();
         } else {
             var root5: h2d.Layers = this.root;
             root5.y = 0.0;
         }
         if (this.loading != null) {
-            this.loading.onResize(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)));
+            this.loading.onResize((w()), (h()));
         }
     }
 

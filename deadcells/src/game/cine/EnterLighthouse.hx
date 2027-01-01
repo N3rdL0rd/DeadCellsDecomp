@@ -46,10 +46,10 @@ class EnterLighthouse extends GameCinematic {
         var playerFinalPos: Marker = this.entranceRoom.getMarker("CustomSpot", "PlayerFinalPos");
         var nameBossTxt: Text = Assets.makeMedievalText(Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var stageW: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var stageW: Int = w();
         var textX: Int = (Std.int(stageW - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1);
         nameBossTxt.x = textX;
-        var stageH: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var stageH: Int = h();
         nameBossTxt.y = stageH * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);

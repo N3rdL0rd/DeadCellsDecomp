@@ -41,9 +41,9 @@ class EnterRoomDeathBoss extends GameCinematic {
             var name: String = langT.get(boss.infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var x: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
+            var x: Int = Std.int((w()) - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.x = x;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             nameBossTxt.y = customStageHeight * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);

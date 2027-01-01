@@ -372,7 +372,7 @@ class HUD extends Process {
                     parentFlow.isVertical = false;
                     parentFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
                     parentFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
-                    var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                    var customStageWidth: Int = w();
                     var ctlKey4736 = "shp_levelParentFlowWidth";
                     var dataGui: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                     var get2: Dynamic = dataGui.byId.get(ctlKey4736);
@@ -400,7 +400,7 @@ class HUD extends Process {
                     textF1.isVertical = false;
                     textF1.horizontalAlign = h2d.Flow.FlowAlign.Left;
                     textF1.verticalAlign = h2d.Flow.FlowAlign.Middle;
-                    var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                    var customStageWidth2: Int = w();
                     {
                         var ctlKey7074 = "shp_levelNameWidth";
                         var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
@@ -428,7 +428,7 @@ class HUD extends Process {
                         textDelta.isVertical = false;
                         textDelta.horizontalAlign = h2d.Flow.FlowAlign.Left;
                         textDelta.verticalAlign = h2d.Flow.FlowAlign.Middle;
-                        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                        var customStageWidth3: Int = w();
                         var ctlKey9506 = "shp_levelDeltaTWidth";
                         var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                         var get6: Dynamic = dataGui5.byId.get(ctlKey9506);
@@ -468,7 +468,7 @@ class HUD extends Process {
                     textF2.isVertical = false;
                     textF2.horizontalAlign = h2d.Flow.FlowAlign.Right;
                     textF2.verticalAlign = h2d.Flow.FlowAlign.Middle;
-                    var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                    var customStageWidth4: Int = w();
                     var ctlKey12681 = "shp_levelTimeWidth";
                     var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                     var get8: Dynamic = dataGui7.byId.get(ctlKey12681);
@@ -508,11 +508,11 @@ class HUD extends Process {
             timeFlowP.verticalAlign = h2d.Flow.FlowAlign.Middle;
             timeFlowP.horizontalAlign = h2d.Flow.FlowAlign.Right;
             if (i > 0) {
-                var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth5: Int = w();
                 timeFlowP.minWidth = timeFlowP.maxWidth = Std.int(customStageWidth5 * 0.17);
                 timeFlowP.paddingTop = Std.int(this.pixelScale * 2.0);
             } else {
-                var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth6: Int = w();
                 timeFlowP.minWidth = Std.int(customStageWidth6 * 0.09);
             }
             this.speedrunLastTime = new Text(timeFlowP, true, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
@@ -1827,8 +1827,8 @@ class HUD extends Process {
             o.y = y;
         }
         super.onResize();
-        var wid: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-        var hei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var wid: Int = w();
+        var hei: Int = h();
         var hmargin: Int = Math.ceil(wid * 0.025);
         var vmargin: Int = Math.ceil(hei * 0.025);
         this.leftFlow.verticalSpacing = Std.int(this.pixelScale * 8.0);

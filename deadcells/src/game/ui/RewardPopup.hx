@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
@@ -207,16 +206,16 @@ var iconHei: Float = (iconbgSize + n6) * icon.pixelScale;
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         blackBG3.scaleY = customStageHeight;
         var box2: UIBox = this.box;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var value: Float = customStageWidth2 * 0.4;
         var value2: Int = Std.int(value);
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         box2.onResize(value2, Std.int(customStageHeight2 * 0.4));
         this.title.onResize();
         var title3: Text = this.title;
@@ -286,10 +285,10 @@ var iconHei: Float = (iconbgSize + n6) * icon.pixelScale;
         botLine4.x = x6;
         botLine4.y = y2;
         var wrapper: h2d.Object = this.wrapper;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth3: Int = w();
         var box4: UIBox = this.box;
         var x7: Float = customStageWidth3 - (box4.wid + Std.int(box4.padH * box4.pixelScale) * 2) >> 1;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         var box3: UIBox = this.box;
         var y3: Int = customStageHeight3 - (box3.hei + Std.int(box3.padV * box3.pixelScale) * 2) >> 1;
         wrapper.x = x7;

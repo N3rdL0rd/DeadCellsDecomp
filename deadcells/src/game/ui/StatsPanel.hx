@@ -3,7 +3,6 @@ package ui;
 
 import tool.GameAction;
 import achievements.EAchievement;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.GamePad;
 import libs.heaps.slib.SpriteLib;
@@ -70,12 +69,7 @@ class StatsPanel extends Process {
             var n2: Int = Std.int(cast(this.fStats.minWidth, Int) * 0.35);
             var maxWidth: Null<Int> = fCategory.maxWidth = n2;
             fCategory.minWidth = maxWidth;
-            var customStageHeight: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                customStageHeight = hxd.Window.getInstance().height;
-            }
+            var customStageHeight: Int = h();
             var centerFactorX: Float = customStageHeight * 0.7;
             var centerFactorY: Int = Std.int(centerFactorX);
             var maxHeight: Null<Int> = fCategory.maxHeight = centerFactorY;
@@ -195,12 +189,7 @@ class StatsPanel extends Process {
         this.fContent.isVertical = true;
         this.fContent.onBeforeReflow = () -> {
             this.contentMask.width = ((Std.int(cast(this.fStats.minWidth, Int) * 0.65)) : Int);
-            var customStageHeight2: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                customStageHeight2 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                customStageHeight2 = hxd.Window.getInstance().height;
-            }
+            var customStageHeight2: Int = h();
             var n3: Float = customStageHeight2 * 0.7;
             var extent = Std.int(n3);
             this.contentMask.height = extent;
@@ -340,7 +329,7 @@ class StatsPanel extends Process {
         this.fStats.onBeforeReflow = () -> {
             var fStats2: h2d.Flow = this.fStats;
             var fStats3: h2d.Flow = this.fStats;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var rpGuiKey2 = "co_windowWid";
             var v02: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
             if (v02 == null) {
@@ -356,10 +345,10 @@ class StatsPanel extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         fb3.y = y2 - customStageHeight3;
         this.fControlLabel.alpha = 0.0;
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + h(), TType.TBurnIn, 150.0).onEnd = function() {
             this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
         };
     }
@@ -7117,7 +7106,7 @@ class StatsPanel extends Process {
         this.fb.reflow();
         this.fb.verticalSpacing = Std.int(this.pixelScale * 2.0);
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var fbBox: UIBox = this.fb.box;
         var x: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2)) >> 1;
         var y: Int = Std.int(this.pixelScale * 20.0);
@@ -7271,7 +7260,7 @@ class StatsPanel extends Process {
 
                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - (h()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

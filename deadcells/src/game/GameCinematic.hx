@@ -122,12 +122,12 @@ class GameCinematic extends Process {
         }
         this.timeText = Assets.makeText(Lang.t._("{Temps total de la partie@ST}\n::time::",{ time: Lang.ftime(pr.Game.ME.data.gameTimeS, false, displayMilliseconds) }), null, null, null);
         var t: Text = this.timeText;
-        var h: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var h: Int = h();
         var y: Float = Std.int(h * 0.95 - this.timeText.textHeight * 0.5);
         t.x = 0.0;
         t.y = y;
         var t2: Text = this.timeText;
-        var w: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var w: Int = w();
         t2.maxWidthWanted = w;
         t2.onResize();
         this.timeText.textAlign = h2d.Text.Align.Center;
@@ -204,13 +204,13 @@ class GameCinematic extends Process {
         }
         if (this.timeText != null) {
             var timeText2: Text = this.timeText;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var value: Float = customStageHeight * 0.95;
             var y: Int = Std.int(value - this.timeText.textHeight * 0.5);
             timeText2.x = 0.0;
             timeText2.y = y;
             var timeText3: Text = this.timeText;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             timeText3.maxWidthWanted = customStageWidth;
             timeText3.onResize();
             this.timeText.onResize();
@@ -357,17 +357,17 @@ class GameCinematic extends Process {
 
     public function updateBars(): Void {
         var topBar2: h2d.Bitmap = this.topBar;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         topBar2.scaleX = customStageWidth;
         var topBar3: h2d.Bitmap = this.topBar;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         topBar3.scaleY = customStageHeight * 0.1 * this.bars;
         var bottomBar2: h2d.Bitmap = this.bottomBar;
         bottomBar2.scaleX = this.topBar.scaleX;
         var bottomBar3: h2d.Bitmap = this.bottomBar;
         bottomBar3.scaleY = this.topBar.scaleY;
         var bottomBar4: h2d.Bitmap = this.bottomBar;
-        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         bottomBar4.y = customStageHeight2 - this.bottomBar.scaleY;
     }
 
@@ -376,13 +376,13 @@ class GameCinematic extends Process {
         this.updateBars();
         if (this.skipTip != null) {
             var skipTip2: ControlLabel = this.skipTip;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var value: Float = customStageWidth * 0.95;
             var n: Int = Std.int(value) - this.skipTip.outerWidth;
             var pixelScale2: Int = Std.int(Main.ME.pixelScale);
             skipTip2.x = n - pixelScale2;
             var skipTip3: ControlLabel = this.skipTip;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var value2: Float = customStageHeight * 0.95;
             var n2: Int = Std.int(value2) - this.skipTip.outerHeight;
             var pixelScale3: Int = Std.int(Main.ME.pixelScale);

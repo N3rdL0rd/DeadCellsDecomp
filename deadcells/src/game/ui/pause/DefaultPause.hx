@@ -2,7 +2,6 @@
 package ui.pause;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.GamePad;
@@ -2572,7 +2571,7 @@ class DefaultPause extends Pause {
         this.title.onResize();
         {
         var title3: Text = this.title;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var title2: Text = this.title;
         var x: Float = Std.int(customStageWidth - Std.int(title2.textWidth * title2.scaleX)) >> 1;
         title3.posChanged = true;
@@ -2585,7 +2584,7 @@ class DefaultPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg4.process;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var title5: Text = this.title;
         var value: Float = title5.textHeight * title5.scaleY;
         var y: Float = (cast(v02, Float) * 0.01 * customStageHeight - Std.int(value)) * 0.5;
@@ -2593,7 +2592,7 @@ class DefaultPause extends Pause {
         @:bypassAccessor title4.y = y;
         }
         this.weaLeft.onResize();
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var bg5: BG = this.bg;
         var str2: String = (bg5.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v07: Null<Float> = Data.gui.byId.get(str2).v0;
@@ -2601,7 +2600,7 @@ class DefaultPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str2;
         }
         var process6: Process = bg5.process;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         var str3: String = (bg5.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v03: Null<Float> = Data.gui.byId.get(str3).v0;
         if (v03 == null) {
@@ -2611,7 +2610,7 @@ class DefaultPause extends Pause {
         var customStageHeight4: Float = customStageHeight2;
         var value2: Float = cast(v07, Float) * 0.01 * customStageHeight3;
         var value3: Float = cast(v03, Float) * 0.01;
-        var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight5: Int = h();
         var value4: Float = customStageHeight4 - (value2 + value3 * customStageHeight5);
         var padV: Int = Std.int((value4 - this.weaLeft.hei * 2) / 3.0);
         var weaLeft2: NewItemDesc = this.weaLeft;
@@ -2631,7 +2630,7 @@ class DefaultPause extends Pause {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         var process4: Process = bg2.process;
-        var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight6: Int = h();
         weaLeft3.posChanged = true;
         @:bypassAccessor weaLeft3.y = cast(v08, Float) * 0.01 * customStageHeight6 + padV;
         var arrowTopWea: HSprite = this.arrowTopWea;
@@ -2716,7 +2715,7 @@ class DefaultPause extends Pause {
         amulet3.posChanged = true;
         @:bypassAccessor amulet3.y = this.weaLeft.y;
         var amulet4: NewItemDesc = this.amulet;
-        var value5: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - this.amulet.x;
+        var value5: Float = w() - this.amulet.x;
         rpGuiKey = "pa_paddingLeftRight";
         var v09: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v09 == null) {
@@ -2792,7 +2791,7 @@ class DefaultPause extends Pause {
                 n2 += Std.int(Math.round(tierBar.widAsk * tierBar.pixelScale) * 3 + Std.int(2.0 * tierBar.pixelScale) * 2);
             }
             var t2: Text = option.t;
-            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             var value7: Float = (customStageWidth2 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
             var minWidth: Int = Std.int(value7);
             var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
@@ -2815,12 +2814,12 @@ class DefaultPause extends Pause {
         }
         var process7: Process = bg6.process;
         var value9: Float = cast(v05, Float) * 0.01;
-        var rpHeight = value9 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var rpHeight = value9 * h();
         botMenu3.minHeight = botMenu4.maxHeight = Std.int(rpHeight);
         this.botMenu.reflow();
         {
         var botMenu5: h2d.Flow = this.botMenu;
-        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight7: Int = h();
         var bg3: BG = this.bg;
         var str5: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v06: Null<Float> = Data.gui.byId.get(str5).v0;
@@ -2828,7 +2827,7 @@ class DefaultPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str5;
         }
         var process5: Process = bg3.process;
-        var customStageHeight8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight8: Int = h();
         botMenu5.posChanged = true;
         @:bypassAccessor botMenu5.y = customStageHeight7 - cast(v06, Float) * 0.01 * customStageHeight8;
         }

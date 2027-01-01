@@ -190,7 +190,7 @@ class NewsPanel extends Process {
         }
     };
         var root2: h2d.Layers = this.root;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var outerWidth2: Int = this.flow.outerWidth;
         var value: Float = this.pixelScale * 6.0;
         var x: Float = customStageWidth - outerWidth2 - value;

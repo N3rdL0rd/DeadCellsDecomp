@@ -3,7 +3,6 @@ package ui.sel;
 
 import ui.sel.GridSelector;
 import ui.HUD;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
@@ -289,9 +288,9 @@ class BossRushStatueSelector extends GridSelector {
     public override function setMainFlowPos(): Void {
         this.mainFlow.reflow();
         var mainFlow: h2d.Flow = this.mainFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var x: Float = customStageWidth / 3.0 - this.mainFlow.outerWidth / 2.0;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var y: Float = customStageHeight / 2.0 - this.mainFlow.outerHeight / 2.0;
         mainFlow.x = x;
         mainFlow.y = y;

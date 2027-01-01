@@ -139,7 +139,7 @@ class RichterDeath extends HeroDeathBase {
         titleMask3.y = 0.0;
         if (this.titleScreenBg != null) {
             var wrapper4: h2d.Object = this.wrapper;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var titleScreenBgBg: HSprite = this.titleScreenBg.bg;
             var iPoint: h2d.col.IPoint;
             if (!titleScreenBgBg.destroyed && titleScreenBgBg.lib != null && titleScreenBgBg.groupName != null && titleScreenBgBg.frameData != null) {
@@ -182,7 +182,7 @@ class RichterDeath extends HeroDeathBase {
             titleScreenBgBg.rawTile.dy = iPoint.y;
             wrapper4.scaleX = customStageWidth / titleScreenBgBg.rawTile.width;
             var wrapper5: h2d.Object = this.wrapper;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var titleScreenBgBg2: HSprite = this.titleScreenBg.bg;
             var iPoint2: h2d.col.IPoint;
             if (!titleScreenBgBg2.destroyed && titleScreenBgBg2.lib != null && titleScreenBgBg2.groupName != null && titleScreenBgBg2.frameData != null) {
@@ -225,10 +225,10 @@ class RichterDeath extends HeroDeathBase {
             titleScreenBgBg2.rawTile.dy = iPoint2.y;
             wrapper5.scaleY = customStageHeight / titleScreenBgBg2.rawTile.height;
             var titleMaskTile: h2d.Tile = this.titleMask.tile;
-            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             var customStageWidth3: Float = customStageWidth2;
             var customStageWidth4: Int = Std.int(customStageWidth3);
-            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight2: Int = h();
             var rtBatchSize: Float = customStageHeight2;
             titleMaskTile.setSize(customStageWidth4, Std.int(rtBatchSize));
             this.titleScreenBg.updateTitleScreen();

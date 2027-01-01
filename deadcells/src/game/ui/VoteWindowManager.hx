@@ -58,8 +58,8 @@ class VoteWindowManager extends Process {
                 var n: Int;
                 if (Main.ME.options.twitchUIIsOnRight) {
                     var tw2: Tweenie = this.tw;
-                    var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
-                    var customStageWidth2: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
+                    var customStageWidth: Int = w();
+                    var customStageWidth2: Int = w();
                     var windowBox: UIBox = v.window.box;
                     n = customStageWidth2 - (windowBox.wid + Std.int(windowBox.padH * windowBox.pixelScale) * 2) - Std.int(this.pixelScale);
                     tw2.createS(v.window.x, (customStageWidth : Float)>n, TType.TElasticEnd, v.cd.getF("isArriving") / v.cd.baseFps);
@@ -77,7 +77,7 @@ class VoteWindowManager extends Process {
                     var vWindow3: FlowBox = v.window;
                     var pixelScale2: Float;
                     if (Main.ME.options.twitchUIIsOnRight) {
-                        var customStageWidth3: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
+                        var customStageWidth3: Int = w();
                         var windowBox3: UIBox = v.window.box;
                         pixelScale2 = customStageWidth3 - (windowBox3.wid + Std.int(windowBox3.padH * windowBox3.pixelScale) * 2) - Std.int(this.pixelScale);
                     } else {

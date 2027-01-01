@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
 import libs.StdUtils.ArrayStd;
 import libs.data.GetText;
 import libs.heaps.slib.SpriteLib;
@@ -124,75 +123,50 @@ class UpdatePopUp extends Process {
         this.rightMidSprites = ([] : Array<HSprite>);
         this.onResize();
         var fb3: FlowBox = this.fb;
-        setBoxY(fb3, fb3.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+        setBoxY(fb3, fb3.y + h());
 
-        this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y - (h()), 200.0);
         var leftCorner: HSprite = this.leftCorner;
-        setSprY(leftCorner, leftCorner.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+        setSprY(leftCorner, leftCorner.y + h());
 
-        this.tw.createMs(this.leftCorner.y, this.leftCorner.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), 200.0);
+        this.tw.createMs(this.leftCorner.y, this.leftCorner.y - (h()), 200.0);
         var rightCornerTop: HSprite = this.rightCornerTop;
-        setSprY(rightCornerTop, rightCornerTop.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+        setSprY(rightCornerTop, rightCornerTop.y + h());
 
-        this.tw.createMs(this.rightCornerTop.y, this.rightCornerTop.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), 200.0);
+        this.tw.createMs(this.rightCornerTop.y, this.rightCornerTop.y - (h()), 200.0);
         var rightCornerBot: HSprite = this.rightCornerBot;
-        setSprY(rightCornerBot, rightCornerBot.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+        setSprY(rightCornerBot, rightCornerBot.y + h());
 
-        this.tw.createMs(this.rightCornerBot.y, this.rightCornerBot.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), 200.0);
+        this.tw.createMs(this.rightCornerBot.y, this.rightCornerBot.y - (h()), 200.0);
         for (spr in this.rightMidSprites) {
-            setSprY(spr, spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+            setSprY(spr, spr.y + h());
 
-            this.tw.createMs(spr.y, spr.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), 200.0);
+            this.tw.createMs(spr.y, spr.y - (h()), 200.0);
         }
     }
 
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var customStageWidth: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        var customStageWidth: Int = w();
         blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var customStageHeight: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight = hxd.Window.getInstance().height;
-        }
+        var customStageHeight: Int = h();
         blackBG3.scaleY = customStageHeight;
-        var customStageWidth2: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth2 = hxd.Window.getInstance().width;
-        }
+        var customStageWidth2: Int = w();
         var s: Float = customStageWidth2 * 0.4 / this.bmp.tile.width;
         var bmp: h2d.Bitmap = this.bmp;
         bmp.scaleX = s;
         bmp.scaleY = s;
         var line2: HSprite = this.line;
-        var customStageWidth3: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth3 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth3 = hxd.Window.getInstance().width;
-        }
+        var customStageWidth3: Int = w();
         line2.scaleX = customStageWidth3 * 0.4;
         var line3: HSprite = this.line;
         var pixelScale: Float = this.pixelScale;
         line3.scaleY = pixelScale;
         this.title.onResize();
         this.text.onResize();
-        var customStageWidth4: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth4 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth4 = hxd.Window.getInstance().width;
-        }
+        var customStageWidth4: Int = w();
         var scale: Float = 2.0 * (customStageWidth4 / 1920.0);
         var leftCorner2: HSprite = this.leftCorner;
         leftCorner2.scaleX = scale;
@@ -427,28 +401,13 @@ class UpdatePopUp extends Process {
         var rightCornerBotHeight: Float = rightCornerBot4.rawTile.height * this.rightCornerBot.scaleY;
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth5: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth5 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth5 = hxd.Window.getInstance().width;
-        }
+        var customStageWidth5: Int = w();
         fb2.minWidth = fb3.maxWidth = Std.int(customStageWidth5 * 0.45);
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var customStageWidth6: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth6 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth6 = hxd.Window.getInstance().width;
-        }
+        var customStageWidth6: Int = w();
         var x: Float = customStageWidth6 - this.fb.outerWidth >> 1;
-        var customStageHeight2: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight2 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight2 = hxd.Window.getInstance().height;
-        }
+        var customStageHeight2: Int = h();
         var y: Float = (customStageHeight2 - this.fb.outerHeight >> 1) + rightCornerTopHeight / 2.5;
         fb4.x = x;
         fb4.y = y;
@@ -476,7 +435,7 @@ class UpdatePopUp extends Process {
             }
         }
         this.rightMidSprites = ([] : Array<HSprite>);
-        var scale: Float = 2.0 * (((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) / 1920.0);
+        var scale: Float = 2.0 * ((w()) / 1920.0);
         var tolerance: Int = Std.int(this.pixelScale * 5.0);
         var rightCornerTop2: HSprite = this.rightCornerTop;
         var iPoint: h2d.col.IPoint;
@@ -733,12 +692,12 @@ class UpdatePopUp extends Process {
         }
         this.controller = null;
         this.tw.createMs(this.blackBG.alpha, 0.0, 200.0);
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
-        this.tw.createMs(this.leftCorner.y, this.leftCorner.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
-        this.tw.createMs(this.rightCornerTop.y, this.rightCornerTop.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
-        this.tw.createMs(this.rightCornerBot.y, this.rightCornerBot.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y + h(), 200.0);
+        this.tw.createMs(this.leftCorner.y, this.leftCorner.y + h(), 200.0);
+        this.tw.createMs(this.rightCornerTop.y, this.rightCornerTop.y + h(), 200.0);
+        this.tw.createMs(this.rightCornerBot.y, this.rightCornerBot.y + h(), 200.0);
         for (spr in this.rightMidSprites) {
-            this.tw.createMs(spr.y, spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
+            this.tw.createMs(spr.y, spr.y + h(), 200.0);
         }
         this.cd.setS("destroy", 0.2, true, this.destroy);
     }

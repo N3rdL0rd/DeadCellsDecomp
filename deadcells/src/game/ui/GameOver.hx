@@ -2,7 +2,6 @@
 package ui;
 
 import achievements.EAchievement;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -72,10 +71,10 @@ class GameOver extends Process {
         s.scaleY = p;
         s = this.botLine;
         s.scaleY *= -1.0;
-        this.f.minWidth = this.f.maxWidth = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width : Int);
+        this.f.minWidth = this.f.maxWidth = (w() : Int);
         this.f.reflow();
         var flow: h2d.Flow = this.f;
-        var y: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.25 - this.f.outerHeight * 0.5;
+        var y: Float = h() * 0.25 - this.f.outerHeight * 0.5;
         flow.y = y;
     }
 

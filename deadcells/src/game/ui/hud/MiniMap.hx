@@ -263,15 +263,11 @@ class MiniMap extends Process {
         this.fControl.onAfterReflow = function() {
         var customStageHeight: Int;
         var arg0FControl: h2d.Flow = this.fControl;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var x: Float = Std.int(customStageWidth * 0.95) - this.fControl.outerWidth - Std.int(this.pixelScale * 5.0) - this.root.x;
         arg0FControl.x = x;
         var arg0FControl2: h2d.Flow = this.fControl;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight = hxd.Window.getInstance().height;
-        }
+        customStageHeight = h();
         var y: Float = Std.int(customStageHeight * 0.95) - this.fControl.outerHeight - Std.int(this.pixelScale * 5.0) - this.root.y;
         arg0FControl2.y = y;
     };
@@ -887,13 +883,13 @@ class MiniMap extends Process {
         }
         this.updateTitles();
         this.fControl.reflow();
-        this.setSize(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.85), Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.8), 2.0);
+        this.setSize(Std.int(w() * 0.85), Std.int(h() * 0.8), 2.0);
         this.worldMapSize = this.worldMapStruct.draw(this.worldMap, this.innerWid);
         var root2: h2d.Layers = this.root;
-        var x: Float = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - this.outerWid) * 0.5;
+        var x: Float = (w() - this.outerWid) * 0.5;
         root2.x = x;
         var root3: h2d.Layers = this.root;
-        var y: Float = ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.95 - this.outerHei) * 0.5;
+        var y: Float = (h() * 0.95 - this.outerHei) * 0.5;
         root3.y = y;
         this.root.alpha = 1.0;
         this.bgSb.visible = true;

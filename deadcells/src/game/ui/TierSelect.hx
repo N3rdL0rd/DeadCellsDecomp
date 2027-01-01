@@ -13,7 +13,6 @@ import ui.Text;
 import ui.UIBox;
 import ui.icon.Icon;
 
-import libs.Process as Pkg_libs_Process;
 import libs.misc.Tweenie.TType;
 import ui.ControlLabel;
 import ui.FlowBox;
@@ -2786,7 +2785,7 @@ class TierSelect extends Process {
             this.fTier.removeChildren();
             var fTier3: h2d.Flow = this.fTier;
             var fTier2: h2d.Flow = this.fTier;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var v02: Null<Float> = Data.gui.byId.get("co_windowWid").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -2874,15 +2873,11 @@ class TierSelect extends Process {
         this.curTierId = 0;
         this.firstOnResize();
         var fb3: FlowBox = this.fb;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight = hxd.Window.getInstance().height;
-        }
+        customStageHeight = h();
         fb3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + h(), TType.TBurnIn, 150.0).onEnd = function() {
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
@@ -3056,7 +3051,7 @@ class TierSelect extends Process {
             pr.Game.ME.resume();
         }
         this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-        var tween2: Tween = this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
+        var tween2: Tween = this.tw.createMs(this.fb.y, this.fb.y - h(), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
@@ -3132,7 +3127,7 @@ class TierSelect extends Process {
         line4.scaleY = pixelScale;
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var fbBox: UIBox = this.fb.box;
         var x: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2)) >> 1;
         var y2: Float = pr.Game.ME.hud.leftFlowT.localToGlobal(null).y;

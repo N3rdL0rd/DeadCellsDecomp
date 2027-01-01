@@ -2,7 +2,6 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -100,11 +99,11 @@ class ReplaceSingleItem extends Process {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();
         var fb2: FlowBox = this.fb;
-        var stageHei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var stageHei: Int = h();
         fb2.y -= stageHei;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + (h()), TType.TBurnIn, 150.0).onEnd = function() {
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
@@ -147,7 +146,7 @@ class ReplaceSingleItem extends Process {
         this.cd.setS("lock", 0.3, true, null);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+        this.tw.createMs(this.fb.y, this.fb.y - h(), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
         }
@@ -268,7 +267,7 @@ class ReplaceSingleItem extends Process {
         selection2.height = Std.int((this.oiDesc.hei + (Std.int(this.pixelScale * 7.0))) / (this.pixelScale));
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var x3: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - wid) >> 1;
+        var x3: Float = Std.int((w()) - wid) >> 1;
         var y3: Int = Std.int(this.fControlLabel.y - hei) >> 1;
         fb2.x = x3;
         fb2.y = y3;
@@ -373,7 +372,7 @@ class ReplaceSingleItem extends Process {
 
                     this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                    this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                    this.tw.createMs(this.fb.y, this.fb.y - h(), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();
                     }

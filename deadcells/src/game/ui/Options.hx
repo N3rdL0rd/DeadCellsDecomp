@@ -279,11 +279,11 @@ class Options extends OptionsBase {
     public function showGamepadRebind(): Void {
         super.createScroller(0.75);
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         scrollerFlow2.paddingLeft = Std.int(customStageWidth * 0.1) + Std.int(this.pixelScale * 40.0);
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var rtScale = customStageWidth2 * 0.8;
         scrollerFlow3.minWidth = scrollerFlow4.maxWidth = Std.int(rtScale);
         var padTxt: String = this.getPadTxt();
@@ -341,11 +341,11 @@ class Options extends OptionsBase {
     public function showKeyboardRebind(): Void {
         super.createScroller(0.75);
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         scrollerFlow2.paddingLeft = Std.int(customStageWidth * 0.1) + Std.int(this.pixelScale * 40.0);
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         scrollerFlow3.minWidth = scrollerFlow4.maxWidth = Std.int(customStageWidth2 * 0.8);
         this.title.text = Lang.t._("CLAVIER - SOURIS");
         super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Haut"), GameAction.UP);
@@ -774,7 +774,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey;
             }
             var value: Float = cast(v02, Float) * 0.01;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var customStageWidth2: Float = customStageWidth;
             var paddingLeft: Int = Std.int(value * customStageWidth2);
             this.scrollerFlow.getProperties(text).paddingLeft = paddingLeft;
@@ -1119,7 +1119,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
             var value: Float = cast(v02, Float) * 0.01;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var customStageWidth2: Float = customStageWidth;
             var paddingLeft: Int = Std.int(value * customStageWidth2);
             this.scrollerFlow.getProperties(text).paddingLeft = paddingLeft;
@@ -1151,11 +1151,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + layoutKey_1;
             }
             var value: Float = cast(v02, Float) * 0.01;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            customStageWidth = w();
             var customStageWidth3: Float = customStageWidth;
             var paddingLeft: Int = Std.int(value * customStageWidth3);
             this.mainFlow.getProperties(text).paddingLeft = paddingLeft;
@@ -1168,11 +1164,7 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + layoutKey_2;
         }
         var value2: Float = cast(v03, Float) * 0.01;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth2 = hxd.Window.getInstance().width;
-        }
+        customStageWidth2 = w();
         var customStageWidth4: Float = customStageWidth2;
         var paddingLeft2: Int = Std.int(value2 * customStageWidth4);
         this.mainFlow.getProperties(t).paddingLeft = paddingLeft2;
@@ -1304,11 +1296,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
             var value: Float = cast(v02, Float) * 0.01;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            customStageWidth = w();
             var customStageWidth2: Float = customStageWidth;
             var paddingLeft: Int = Std.int(value * customStageWidth2);
             this.mainFlow.getProperties(text).paddingLeft = paddingLeft;
@@ -1332,11 +1320,7 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
         }
         var value: Float = cast(v02, Float) * 0.01;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        customStageWidth = w();
         var customStageWidth2: Float = customStageWidth;
         var paddingLeft: Int = Std.int(value * customStageWidth2);
         this.mainFlow.getProperties(t).paddingLeft = paddingLeft;
@@ -1401,7 +1385,7 @@ class Options extends OptionsBase {
         var modStates: Array<tool.mod.ModManager.ModState> = cast tool.mod.ModManager.instance.getMods();
         this.title.text = Lang.t._("MODS");
         var text: Text = Assets.makeText(Lang.t._("Les nouveaux abonnement de mod peuvent mettre un peu de temps à s'afficher ici."), Text.COLORS.get("ST"), true, this.mainFlow);
-        text.maxWidth = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int);
+        text.maxWidth = (w() : Int);
         text.textAlign = h2d.Text.Align.Center;
         super.addRadioWidget(Lang.t._("Aucun"), null, function(): Void { this.activatedMods = ([] : Array<haxe.Int64>); }, this.activatedMods.length == 0, this.scrollerFlow);
         for (modState in modStates) {
@@ -1477,14 +1461,14 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + str;
             }
             var process2: Process = bg2.process;
-            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var pixelScale: Float = this.pixelScale;
             var y: Float = cast(v02, Float) * 0.01 * customStageHeight + Std.int(pixelScale);
             mainFlow.y = y;
         }
         this.mainFlow.verticalSpacing = 0;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-        var maskHeight2:Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) - this.mainFlow.y;
+        var customStageWidth: Int = w();
+        var maskHeight2:Float = h() - this.mainFlow.y;
         var maskHeight:Float = maskHeight2;
         var bg3: BG = this.bg;
         var str2: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
@@ -1494,7 +1478,7 @@ class Options extends OptionsBase {
         }
         var process3: Process = bg3.process;
         {
-            var value2: Float = cast(v06, Float) * 0.01 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var value2: Float = cast(v06, Float) * 0.01 * h();
             maskHeight -= value2;
             this.cbmpScroller=new h2d.Mask(customStageWidth,Std.int(maskHeight),null);
         }
@@ -1510,7 +1494,7 @@ class Options extends OptionsBase {
         this.creditsFlow.isVertical = false;
         this.creditsFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
         var f: h2d.Flow = new h2d.Flow(this.creditsFlow);
-        f.minWidth = f.maxWidth = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1);
+        f.minWidth = f.maxWidth = (w() >> 1);
         f.isVertical = true;
         var ctlKey3246 = "op_paddingLeftSub";
         var v03: Null<Float> = Data.gui.byId.get(ctlKey3246).v0;
@@ -1518,7 +1502,7 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + ctlKey3246;
         }
         var value3: Float = cast(v03, Float) * 0.01;
-        f.paddingLeft = Std.int(value3 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.5);
+        f.paddingLeft = Std.int(value3 * w() * 0.5);
         f.verticalSpacing = Std.int(this.pixelScale * 5.0);
         Assets.makeText(Lang.t.untranslated("Motion Twin"), null, true, f);
         Assets.makeText("Sébastien \"deepnight\" BÉNARD", Text.COLORS.get("ST"), true, f);
@@ -1579,14 +1563,14 @@ class Options extends OptionsBase {
         f.reflow();
         var f2 = new h2d.Flow(this.creditsFlow);
         f2.isVertical = true;
-        f2.minWidth = f2.maxWidth = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1);
+        f2.minWidth = f2.maxWidth = (w() >> 1);
         var ctlKey8907 = "op_paddingLeftSub";
         var v04: Null<Float> = Data.gui.byId.get(ctlKey8907).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + ctlKey8907;
         }
         var value4: Float = cast(v04, Float) * 0.01;
-        f2.paddingRight = Std.int(value4 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.5);
+        f2.paddingRight = Std.int(value4 * w() * 0.5);
         f2.verticalSpacing = Std.int(this.pixelScale * 5.0);
         Assets.makeText(Lang.t._("Remerciements"), null, true, f2);
         var cncLogo: HSprite = Assets.ui.h_get("logoCNC", f2);
@@ -1604,7 +1588,7 @@ class Options extends OptionsBase {
         {
             var f = new h2d.Flow(this.mainFlow);
             f.paddingLeft = Std.int(this.pixelScale * 20.0);
-            f.minWidth = (((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) : Int);
+            f.minWidth = ((w()) : Int);
             f.horizontalAlign = h2d.Flow.FlowAlign.Middle;
             f.horizontalSpacing = Std.int(this.pixelScale * 10.0);
             var createWidgetLogo = function(text2:String, idImg2:String, dest:String):Void {
@@ -1688,7 +1672,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + ctlKey12444;
             }
             var value5: Float = cast(v05, Float) * 0.01;
-            var y2 = Std.int(value5 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width));
+            var y2 = Std.int(value5 * w());
             var boxScroller2: UIBox = this.boxScroller;
             var n: Int = y2 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2);
             var newX:Float = n - Std.int(this.pixelScale*20.0);
@@ -1762,7 +1746,7 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
         }
         var value: Float = cast(v02, Float) * 0.01;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var value2: Float = value * customStageWidth;
         var paddingLeft: Int = Std.int(value2 + 10.0 * this.pixelScale);
         this.scrollerFlow.getProperties(text2).paddingLeft = paddingLeft;
@@ -1789,7 +1773,7 @@ class Options extends OptionsBase {
         title.text = titleStr;
         if (this.streamStatus == null) {
             this.mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
-            this.mainFlow.minWidth = this.mainFlow.maxWidth = cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), Int);
+            this.mainFlow.minWidth = this.mainFlow.maxWidth = cast(w(), Int);
             Assets.makeText(Lang.t._("Chargement..."), null, true, this.mainFlow);
             if (!this.cd.has("streamRefresh")) {
                 tool.ServerApi.getStreamStatus(this.onStreamStatus);
@@ -1800,7 +1784,7 @@ class Options extends OptionsBase {
             switch (this.streamStatus) {
                 case Error(e):
                     this.mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
-                    this.mainFlow.minWidth = this.mainFlow.maxWidth = cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), Int);
+                    this.mainFlow.minWidth = this.mainFlow.maxWidth = cast(w(), Int);
                     Assets.makeText(Lang.t._("Erreur de chargement : ::e::",{ e: e }), null, true, this.mainFlow);
                 case Data(payload):
                     var d: StreamAccount = payload;
@@ -1812,11 +1796,7 @@ class Options extends OptionsBase {
                         throw "Castle - GUI : there is no float value for " + layoutKey;
                     }
                     var value: Float = cast(v02, Float) * 0.01;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                        customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        customStageWidth = hxd.Window.getInstance().width;
-                    }
+                    customStageWidth = w();
                     var paddingLeft: Int = Std.int((value * customStageWidth) * 1.5);
                     this.mainFlow.getProperties(warningText).paddingLeft = paddingLeft;
                     this.mainFlow.addSpacing(Std.int(this.pixelScale * 10.0));

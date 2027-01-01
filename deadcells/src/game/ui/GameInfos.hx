@@ -60,12 +60,7 @@ class GameInfos extends Process {
                 this.fGameplayMod.paddingTop = Std.int(this.pixelScale * 5.0);
                 var arg0FGameplayMod2: h2d.Flow = this.fGameplayMod;
                 var arg0FGameplayMod3: h2d.Flow = this.fGameplayMod;
-                var customStageWidth3: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                    customStageWidth3 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    customStageWidth3 = hxd.Window.getInstance().width;
-                }
+                var customStageWidth3: Int = w();
                 var dim:Float = customStageWidth3 * 0.3;     arg0FGameplayMod2.minWidth = arg0FGameplayMod3.maxWidth = Std.int(dim);
                 this.fGameplayMod.minHeight = this.fGameplayMod.maxHeight = this.heiContent;
                 var user: User = pr.Game.ME.user;
@@ -236,9 +231,9 @@ class GameInfos extends Process {
             var childrenLength: Int = this.mainFlow.children.length;
             var n2: Null<Int>;
             if (childrenLength >= 2) {
-                n2 = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.25);
+                n2 = Std.int((w()) * 0.25);
             } else {
-                var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth: Int = w();
                 n2 = Std.int(customStageWidth * 0.2);
             }
             fBlueprint3.minWidth = fBlueprint4.maxWidth = n2;
@@ -518,11 +513,7 @@ class GameInfos extends Process {
             this.fTimers.verticalSpacing = Std.int(this.pixelScale * 5.0);
             var arg0FTimers: FlowBox = this.fTimers;
             var arg0FTimers2: FlowBox = this.fTimers;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            customStageWidth = w();
             var dim:Float = customStageWidth * 0.35;     arg0FTimers.minWidth = arg0FTimers2.maxWidth = Std.int(dim);
             this.fTimers.minHeight = this.fTimers.maxHeight = this.heiContent;
             this.fTimers.removeChildren();
@@ -632,7 +623,7 @@ class GameInfos extends Process {
         super.createControlLabel([
         cast { acts: [11, 13], label: Lang.t._("Défiler"), cond: function(): Bool {
                 var outerWidth: Int = this.mainFlow.outerWidth;
-                return outerWidth > ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width));
+                return outerWidth > (w());
             } },
         cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }
         ]);
@@ -644,7 +635,7 @@ class GameInfos extends Process {
         this.bg.onResize();
         this.title.onResize();
         var title3: Text = this.title;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var title2: Text = this.title;
         var titleX2: Int = Std.int(customStageWidth - Std.int(title2.textWidth * title2.scaleX)) >> 1;
         var titleX: Float = titleX2;
@@ -658,7 +649,7 @@ class GameInfos extends Process {
                 throw "Castle - GUI : there is no float value for " + str;
             }
             var process2: Process = bg2.process;
-            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var title5: Text = this.title;
             var value: Float = title5.textHeight * title5.scaleY;
             var value2: Float = cast(v02, Float) * 0.01 * customStageHeight - Std.int(value);
@@ -666,13 +657,13 @@ class GameInfos extends Process {
             title4.y = titleY;
         }
         var boxScroller2: UIBox = this.boxScroller;
-        boxScroller2.onResize(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.9, 10.0 * this.pixelScale);
+        boxScroller2.onResize((w()) * 0.9, 10.0 * this.pixelScale);
         var boxScroller5: UIBox = this.boxScroller;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var boxScroller3: UIBox = this.boxScroller;
         var x: Float = customStageWidth2 - (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2) >> 1;
         {
-            var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight2: Int = h();
             var bg3: BG = this.bg;
             var str2: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
             var v03: Null<Float> = Data.gui.byId.get(str2).v0;
@@ -680,7 +671,7 @@ class GameInfos extends Process {
                 throw "Castle - GUI : there is no float value for " + str2;
             }
             var process3: Process = bg3.process;
-            var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight3: Int = h();
             var boxScroller4: UIBox = this.boxScroller;
             var hei: Int = boxScroller4.hei;
             var value3: Float = boxScroller4.padV * boxScroller4.pixelScale;
@@ -697,7 +688,7 @@ class GameInfos extends Process {
         var boxScroller6: UIBox = this.boxScroller;
         var y2: Float = boxScrollerY + (boxScroller6.hei + Std.int(boxScroller6.padV * boxScroller6.pixelScale) * 2 >> 1);
         sliderScroller3.y = y2;
-        this.boxScroller.visible = this.sliderScroller.visible = this.mainFlow.outerWidth > ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width));
+        this.boxScroller.visible = this.sliderScroller.visible = this.mainFlow.outerWidth > (w());
         var padV: Int = Std.int(this.pixelScale * 5.0);
         {
             var mainFlow2: h2d.Flow = this.mainFlow;
@@ -708,7 +699,7 @@ class GameInfos extends Process {
                 throw "Castle - GUI : there is no float value for " + str3;
             }
             var process4: Process = bg4.process;
-            var customStageHeight4: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight4: Int = h();
             mainFlow2.y = cast(v04, Float) * 0.01 * customStageHeight4 + padV;
         }
         {
@@ -724,12 +715,12 @@ class GameInfos extends Process {
         }
         this.mainFlow.horizontalSpacing = Std.int(this.pixelScale * 3.0);
         var outerWidth2: Int = this.mainFlow.outerWidth;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth3: Int = w();
         var value4: Float;
         if (customStageWidth3 < outerWidth2) {
             value4 = this.boxScroller.y - Std.int(this.pixelScale * 10.0);
         } else {
-            var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight5: Int = h();
             var bg5: BG = this.bg;
             var str4: String = (bg5.topBotSame ? "op_paddingTop" : "op_paddingBot");
             var v06: Null<Float> = Data.gui.byId.get(str4).v0;
@@ -739,7 +730,7 @@ class GameInfos extends Process {
             var process5: Process = bg5.process;
             var customStageHeight6: Float = customStageHeight5;
             var value5: Float = cast(v06, Float) * 0.01;
-            var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight7: Int = h();
             value4 = customStageHeight6 - value5 * customStageHeight7 - padV;
         }
         this.heiContent = Std.int(value4 - this.mainFlow.y);
@@ -757,12 +748,12 @@ class GameInfos extends Process {
         this.mainFlow.reflow();
         var mainFlow4: h2d.Flow = this.mainFlow;
         var outerWidth3: Int = this.mainFlow.outerWidth;
-        var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth4: Int = w();
         var x2: Float;
         if (customStageWidth4 < outerWidth3) {
             x2 = 0.0;
         } else {
-            var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth5: Int = w();
             x2 = customStageWidth5 - this.mainFlow.outerWidth >> 1;
         }
         mainFlow4.x = x2;
@@ -772,7 +763,7 @@ class GameInfos extends Process {
         var n3: Int = boxScroller8.wid + Std.int(boxScroller8.padH * boxScroller8.pixelScale) * 2;
         var mainFlowX: Float = this.mainFlow.x;
         var outerWidth4: Int = this.mainFlow.outerWidth;
-        var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth6: Int = w();
         var value6: Float = -(mainFlowX / (outerWidth4 - customStageWidth6));
         sliderScroller5.x = boxScrollerX + n3 * (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6));
     }
@@ -791,7 +782,7 @@ class GameInfos extends Process {
             o.x = v;
         }
                 super.update();
-        if (this.mainFlow.outerWidth > (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) {
+        if (this.mainFlow.outerWidth > w()) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction422: Int = 13;
             var flag: Bool;
@@ -824,14 +815,14 @@ class GameInfos extends Process {
             if (flag) {
                 var mainFlow2: h2d.Flow = this.mainFlow;
                 setFlowX(mainFlow2, mainFlow2.x - Std.int(this.pixelScale * 5.0));
-                if (this.mainFlow.x < (-this.mainFlow.outerWidth + ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)))) {
+                if (this.mainFlow.x < (-this.mainFlow.outerWidth + (w()))) {
                     var mainFlow3: h2d.Flow = this.mainFlow;
                     var minX: Int = -this.mainFlow.outerWidth;
-                    var stageWid: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                    var stageWid: Int = w();
                     mainFlow3.x = minX + stageWid;
                 }
                 var sliderScroller2: HSprite = this.sliderScroller;
-                setX(sliderScroller2, this.boxScroller.x + ({ var box: UIBox = this.boxScroller; box.wid + Std.int(box.padH * box.pixelScale) * 2; }) * ({ var ratio: Float = -(this.mainFlow.x / (this.mainFlow.outerWidth - ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)))); ratio < 0.0 ? 0.0 : (ratio > 1.0 ? 1.0 : ratio); }));
+                setX(sliderScroller2, this.boxScroller.x + ({ var box: UIBox = this.boxScroller; box.wid + Std.int(box.padH * box.pixelScale) * 2; }) * ({ var ratio: Float = -(this.mainFlow.x / (this.mainFlow.outerWidth - (w()))); ratio < 0.0 ? 0.0 : (ratio > 1.0 ? 1.0 : ratio); }));
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction4818: Int = 11;
@@ -870,7 +861,7 @@ class GameInfos extends Process {
                     mainFlow5.x = 0.0;
                 }
                 var sliderScroller3: HSprite = this.sliderScroller;
-                setX(sliderScroller3, this.boxScroller.x + ({ var box: UIBox = this.boxScroller; box.wid + Std.int(box.padH * box.pixelScale) * 2; }) * ({ var ratio: Float = -(this.mainFlow.x / (this.mainFlow.outerWidth - ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)))); ratio < 0.0 ? 0.0 : (ratio > 1.0 ? 1.0 : ratio); }));
+                setX(sliderScroller3, this.boxScroller.x + ({ var box: UIBox = this.boxScroller; box.wid + Std.int(box.padH * box.pixelScale) * 2; }) * ({ var ratio: Float = -(this.mainFlow.x / (this.mainFlow.outerWidth - (w()))); ratio < 0.0 ? 0.0 : (ratio > 1.0 ? 1.0 : ratio); }));
             }
         }
         var controller4: tool.Controller.ControllerAccess = this.controller;

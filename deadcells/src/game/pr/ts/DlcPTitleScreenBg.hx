@@ -122,7 +122,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             sb_bats3.y = this.wrapper.y;
         }
         var sb_bats4: HSpriteBatch = this.sb_bats;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var value: Float = customStageWidth / ({
         var bg2: HSprite = this.bg;
         var iPoint: h2d.col.IPoint;
@@ -166,7 +166,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dy = iPoint.y;
         bg2.rawTile;
         }).width;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var value2: Float = customStageHeight / ({
         var bg3: HSprite = this.bg;
         var iPoint2: h2d.col.IPoint;
@@ -212,7 +212,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }).height;
         sb_bats4.scaleX = (value2 < value ? value : value2);
         var sb_bats5: HSpriteBatch = this.sb_bats;
-        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var value3: Float = customStageWidth2 / ({
         var bg4: HSprite = this.bg;
         var iPoint3: h2d.col.IPoint;
@@ -256,7 +256,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg4.rawTile.dy = iPoint3.y;
         bg4.rawTile;
         }).width;
-        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var value4: Float = customStageHeight2 / ({
         var bg5: HSprite = this.bg;
         var iPoint4: h2d.col.IPoint;

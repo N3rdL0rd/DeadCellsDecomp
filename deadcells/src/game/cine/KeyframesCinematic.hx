@@ -131,10 +131,10 @@ class KeyframesCinematic extends GameCinematic {
     public override function onResize(): Void {
         super.onResize();
         var scale: Float = Main.ME.pixelScale / 3.0;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var value: Float = (customStageWidth - 1920.0 * scale) * 0.5;
         var x: Int = Std.int(value);
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var value2: Float = (customStageHeight - 1080.0 * scale) * 0.5;
         var y: Int = Std.int(value2);
         var xMax: Int = x + Std.int(scale * 1920.0);
@@ -145,18 +145,18 @@ class KeyframesCinematic extends GameCinematic {
             if (x > 0) {
                 var mask2: h2d.Graphics;
                 mask2 = this.mask;
-                mask2.drawRect(0.0, 0.0, x, ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int));
+                mask2.drawRect(0.0, 0.0, x, (h() : Int));
                 var mask3: h2d.Graphics;
                 mask3 = this.mask;
-                mask3.drawRect(xMax, 0.0, (((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int) - xMax), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int));
+                mask3.drawRect(xMax, 0.0, ((w() : Int) - xMax), (h() : Int));
             }
             if (y > 0) {
                 var mask4: h2d.Graphics;
                 mask4 = this.mask;
-                mask4.drawRect(0.0, 0.0, ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int), y);
+                mask4.drawRect(0.0, 0.0, (w() : Int), y);
                 var mask5: h2d.Graphics;
                 mask5 = this.mask;
-                mask5.drawRect(0.0, yMax, ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int), (((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int) - yMax));
+                mask5.drawRect(0.0, yMax, (w() : Int), ((h() : Int) - yMax));
             }
             this.mask.endFill();
         }
@@ -164,7 +164,7 @@ class KeyframesCinematic extends GameCinematic {
             this.bg.clear();
             this.bg.beginFill(0, cast 1);
             var bg2: h2d.Graphics = this.bg;
-            bg2.drawRect(0.0, 0.0, ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int));
+            bg2.drawRect(0.0, 0.0, (w() : Int), (h() : Int));
         }
         if (this.zoomWrapper != null) {
             var zoomWrapper2: h2d.Object = this.zoomWrapper;

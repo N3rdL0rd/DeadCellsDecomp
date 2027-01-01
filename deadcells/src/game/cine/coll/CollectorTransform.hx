@@ -48,13 +48,13 @@ class CollectorTransform extends KeyframesCinematic {
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
-            this.endMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+            this.endMask.drawRect(0.0, 0.0, cast w(), cast h());
             this.endMask.endFill();
         }
         if (this.startMask != null) {
             this.startMask.clear();
             this.startMask.beginFill(16777215, 1.0);
-            this.startMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+            this.startMask.drawRect(0.0, 0.0, cast w(), cast h());
             this.startMask.endFill();
         }
     }

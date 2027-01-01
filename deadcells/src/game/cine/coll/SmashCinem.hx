@@ -92,8 +92,8 @@ class SmashCinem extends KeyframesCinematic {
         if (nt != null) {
             this.cs = new CollectorSaying(this, nt, this.speechSfxDeck, null);
             var csRoot: h2d.Layers = this.cs.root;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageWidth: Int = w();
+            var customStageHeight: Int = h();
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
             csRoot.x = customStageWidth * 0.2;
             csRoot.y = customStageHeight * 0.3 - (bounds.yMax - bounds.yMin) * 0.5;
@@ -105,19 +105,19 @@ class SmashCinem extends KeyframesCinematic {
         if (this.startMask != null) {
             this.startMask.clear();
             this.startMask.beginFill(16777215, 1.0);
-            this.startMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
+            this.startMask.drawRect(0.0, 0.0, cast(w(), Int), cast(h(), Int));
             this.startMask.endFill();
         }
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(16777215, 1.0);
-            this.endMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
+            this.endMask.drawRect(0.0, 0.0, cast(w(), Int), cast(h(), Int));
             this.endMask.endFill();
         }
         if (this.cs != null) {
             var csRoot: h2d.Layers = this.cs.root;
-            var customStageWidth = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-            var customStageHeight = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageWidth = w();
+            var customStageHeight = h();
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
             csRoot.x = customStageWidth * 0.2;
             csRoot.y = customStageHeight * 0.3 - (bounds.yMax - bounds.yMin) * 0.5;
@@ -125,8 +125,8 @@ class SmashCinem extends KeyframesCinematic {
         if (this.clb != null) {
             this.clb.reflow();
             var clb: ControlLabel = this.clb;
-            var x: Float = Std.int(cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int) * 0.95) - this.clb.outerWidth - Std.int(this.pixelScale * 5.0);
-            var y: Float = Std.int(cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int) * 0.95) - this.clb.outerHeight - Std.int(this.pixelScale * 5.0);
+            var x: Float = Std.int(cast(w(), Int) * 0.95) - this.clb.outerWidth - Std.int(this.pixelScale * 5.0);
+            var y: Float = Std.int(cast(h(), Int) * 0.95) - this.clb.outerHeight - Std.int(this.pixelScale * 5.0);
             clb.x = x;
             clb.y = y;
         }
@@ -158,7 +158,7 @@ class SmashCinem extends KeyframesCinematic {
         if (!flag && !this.cd.has("lock")) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxLightningA: tool.FxTileCache.FxTile = assetsFxTile2._fxLightningA[Std.random(assetsFxTile2._fxLightningA.length)];
-            var value3: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / this.fxSbAdd.scaleX;
+            var value3: Float = w() / this.fxSbAdd.scaleX;
             if (value3 > 0.0) {
                 var n3: Int = Std.int(value3 + 0.5);
                 n = (n3 < value3 ? n3 + 1 : n3);
@@ -170,7 +170,7 @@ class SmashCinem extends KeyframesCinematic {
                     n = 0;
                 }
             }
-            var value4: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / this.fxSbAdd.scaleY;
+            var value4: Float = h() / this.fxSbAdd.scaleY;
             if (value4 > 0.0) {
                 var n5: Int = Std.int(value4 + 0.5);
                 n2 = (n5 < value4 ? n5 + 1 : n5);
@@ -190,7 +190,7 @@ class SmashCinem extends KeyframesCinematic {
         var n8: Int;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLightningB: tool.FxTileCache.FxTile = assetsFxTile._fxLightningB[Std.random(assetsFxTile._fxLightningB.length)];
-        var value5: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) / this.fxSbAdd.scaleX;
+        var value5: Float = (w()) / this.fxSbAdd.scaleX;
         if (value5 > 0.0) {
             var n9: Int = Std.int(value5 + 0.5);
             n7 = (n9 < value5 ? n9 + 1 : n9);
@@ -202,7 +202,7 @@ class SmashCinem extends KeyframesCinematic {
                 n7 = 0;
             }
         }
-        var value: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / this.fxSbAdd.scaleY;
+        var value: Float = h() / this.fxSbAdd.scaleY;
         if (value > 0.0) {
             var n11: Int = Std.int(value + 0.5);
             n8 = (n11 < value ? n11 + 1 : n11);
@@ -281,7 +281,7 @@ class SmashCinem extends KeyframesCinematic {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxWhiteRay: tool.FxTileCache.FxTile = assetsFxTile._fxWhiteRay[Std.random(assetsFxTile._fxWhiteRay.length)];
             var value2: Float = Math.random() * 17.0;
-            var value3: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / this.fxSbAdd.scaleX;
+            var value3: Float = w() / this.fxSbAdd.scaleX;
             if (value3 > 0.0) {
                 var n2: Int = Std.int(value3 + 0.5);
                 n = (n2 < value3 ? n2 + 1 : n2);

@@ -98,7 +98,7 @@ class DebugHud extends Pkg_libs_Process {
     public override function onResize(): Void {
         super.onResize();
         var flow: h2d.Flow = this.flow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         flow.x = customStageWidth - cast(this.flow.maxWidth, Int) * this.flow.scaleX;
         var posX: Int = 0;
         if (this.logsFlow != null && this.logsFlow.visible) {

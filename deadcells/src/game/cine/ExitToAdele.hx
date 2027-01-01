@@ -23,10 +23,10 @@ class ExitToAdele extends GameCinematic {
         this.exit = exit;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         blackScreen2.scaleX = customStageWidth;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         blackScreen3.scaleY = customStageHeight;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
@@ -106,12 +106,7 @@ class ExitToAdele extends GameCinematic {
         pr.Game.ME.curLevel.scroller.addChildAt(this.gradient, Const.DP_FOREGROUND);
         this.gradient.colorize(65348);
         var gradient3: libs.heaps.slib.HSprite = this.gradient;
-        var customStageWidth: Int;
-        if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = libs.Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        var customStageWidth: Int = w();
         var gradient2: libs.heaps.slib.HSprite = this.gradient;
         var iPoint: h2d.col.IPoint;
         if (!gradient2.destroyed && gradient2.lib != null && gradient2.groupName != null && gradient2.frameData != null) {

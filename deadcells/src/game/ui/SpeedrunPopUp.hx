@@ -44,18 +44,18 @@ class SpeedrunScoreLine extends h2d.Flow {
         super.set_backgroundTile(h2d.Tile.fromColor(guiColor, null, null, cast(v02, Float), null));
         super.set_paddingLeft(Std.int(pop.pixelScale * 5.0));
         super.set_paddingRight(Std.int(pop.pixelScale * 5.0));
-        var fl_leveltext: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.23), null, h2d.Flow.FlowAlign.Left, null);
+        var fl_leveltext: LineSection = new LineSection(this, Std.int((pop.w()) * 0.23), null, h2d.Flow.FlowAlign.Left, null);
         var t: Text = new Text(fl_leveltext, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         t.text = Lang.t.get(lvl.name, null) + "\t\t";
         var guiColor2: Int = (idx % 2 == 0 ? Cdb.getGUIColor("shp_levelColorOdd") : Cdb.getGUIColor("shp_levelColorEven"));
         t.textColor = guiColor2;
-        var fl_bestLevelTime: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.11), null, h2d.Flow.FlowAlign.Middle, null);
+        var fl_bestLevelTime: LineSection = new LineSection(this, Std.int((pop.w()) * 0.11), null, h2d.Flow.FlowAlign.Middle, null);
         var tBestLevelTime: Text = new Text(fl_bestLevelTime, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         tBestLevelTime.text = Lang.sprTime(Math.abs(cast(bestLevelTime, Float)), true, false);
         tBestLevelTime.textColor = Cdb.getGUIColor("shp_bestTimeTextColor");
         fl_bestLevelTime.backgroundTile = h2d.Tile.fromColor(0, null, null, 0.2, null);
         tBestLevelTime.textAlign = h2d.Text.Align.Left;
-        var fl_LevelTime: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.11), null, h2d.Flow.FlowAlign.Middle, null);
+        var fl_LevelTime: LineSection = new LineSection(this, Std.int((pop.w()) * 0.11), null, h2d.Flow.FlowAlign.Middle, null);
         var tLevelTime: Text = new Text(fl_LevelTime, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         tLevelTime.text = Lang.sprTime(cast(levelTime, Float), true, false);
         tLevelTime.textAlign = h2d.Text.Align.Left;
@@ -64,7 +64,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         } else {
             tLevelTime.textColor = Cdb.getGUIColor("shp_badTimeTextColor");
         }
-        var fl_textDelta: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.11), null, h2d.Flow.FlowAlign.Middle, null);
+        var fl_textDelta: LineSection = new LineSection(this, Std.int((pop.w()) * 0.11), null, h2d.Flow.FlowAlign.Middle, null);
         var tTimeDelta: Text = new Text(fl_textDelta, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         tTimeDelta.textAlign = h2d.Text.Align.Left;
         if (anchoredDeltaT != null && anchoredDeltaT != (cast 0)) {
@@ -77,10 +77,10 @@ class SpeedrunScoreLine extends h2d.Flow {
         } else {
             tTimeDelta.text = "---";
         }
-        var fl_timeBestText: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.12), Lang.sprTime(cast(pr.Game.ME.user.userStats.speedrunData.getAnchoredLevelBestTime(levelId), Float), true, false), h2d.Flow.FlowAlign.Middle, 1.1);
+        var fl_timeBestText: LineSection = new LineSection(this, Std.int((pop.w()) * 0.12), Lang.sprTime(cast(pr.Game.ME.user.userStats.speedrunData.getAnchoredLevelBestTime(levelId), Float), true, false), h2d.Flow.FlowAlign.Middle, 1.1);
         fl_timeBestText.t.textColor = Cdb.getGUIColor("shp_bestTimeTextColor");
         fl_timeBestText.backgroundTile = h2d.Tile.fromColor(0, null, null, 0.2, null);
-        var fl_timeText: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.12), Lang.sprTime(time, true, false), null, 1.1);
+        var fl_timeText: LineSection = new LineSection(this, Std.int((pop.w()) * 0.12), Lang.sprTime(time, true, false), null, 1.1);
         if (cast(levelTDelta, Float) <= 0.0) {
             fl_timeText.t.textColor = Cdb.getGUIColor("shp_bestTimeTextColor");
         } else {
@@ -278,9 +278,9 @@ class SpeedrunPopUp extends Process {
         if (pr.Game.ME != null && pr.Game.ME.user.userStats.speedrunData != null) {
             var idx: Int = 0;
             var mainLevels: Array<TimedId> = cast pr.Game.ME.data.gameTimePerLevel;
-            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             var n: Int = Std.int((customStageWidth2) * (this.lineWidth * 1.02));
-            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var maskHei: Float = customStageHeight * 0.58;
             this.mask = new h2d.Mask(n, Std.int(maskHei), null);
             fl_scoreLinesContainer.addChild(this.mask);
@@ -295,12 +295,12 @@ class SpeedrunPopUp extends Process {
                     fl_scoreLines = this.fl_scoreLines;
                     var tId: String = t.id;
                     var tT: Float = t.t;
-                    var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                    var customStageHeight2: Int = h();
                     var parentFlow: Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine;
                     var lineHei: Float = customStageHeight2 * 0.075;
                     parentFlow = new Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine(fl_scoreLines, this, tId, idx, tT, Std.int(lineHei));
                     this.lines.push(parentFlow);
-                    var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                    var customStageWidth3: Int = w();
                     var maxWidth: Null<Int> = parentFlow.maxWidth = Std.int(customStageWidth3 * this.lineWidth);
                     parentFlow.minWidth = maxWidth;
                     idx++;
@@ -420,10 +420,10 @@ class SpeedrunPopUp extends Process {
         this.fb.getProperties(this.fControl).isAbsolute = true;
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         fb3.y += customStageHeight3;
 
-        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y - h(), 200.0);
     }
 
     public function needScroll(): Bool {
@@ -460,7 +460,7 @@ class SpeedrunPopUp extends Process {
             this.bg.clear();
             this.bg.beginFill(0);
             var bg2: h2d.Graphics = this.bg;
-            bg2.drawRect(0.0, 0.0, ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int), ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int));
+            bg2.drawRect(0.0, 0.0, (w() : Int), (h() : Int));
             this.bg.endFill();
         }
         this.bossCellCount.setValue(pr.Game.ME.user.br_numActivated());
@@ -468,13 +468,13 @@ class SpeedrunPopUp extends Process {
         this.bossCellCount.get_pixelScale = this.get_pixelScale;
         this.bossCellCount.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         blackBG3.scaleY = customStageHeight;
         var line2: HSprite = this.line;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         line2.scaleX = customStageWidth2 * 0.4;
         var line3: HSprite = this.line;
         var pixelScale: Float = this.pixelScale;
@@ -482,13 +482,13 @@ class SpeedrunPopUp extends Process {
         this.title.onResize();
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth3: Int = w();
         fb2.minWidth = fb3.maxWidth = Std.int(customStageWidth3 * 0.45);
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth4: Int = w();
         var x: Float = customStageWidth4 - this.fb.outerWidth >> 1;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var n: Int = customStageHeight2 - this.fb.outerHeight;
         fb4.x = x;
         fb4.y = n >> 1;
@@ -518,7 +518,7 @@ class SpeedrunPopUp extends Process {
         }
         this.controller = null;
         this.tw.createMs(this.blackBG.alpha, 0.0, 200.0);
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y + h(), 200.0);
         this.cd.setS("destroy", 0.2, true, this.destroy);
         if (!this.onEndDone && this.onEnd != null) {
             this.onEndDone = true;

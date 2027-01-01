@@ -3,7 +3,6 @@ package ui;
 
 import tool.GameAction;
 import level.ItemGen;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
@@ -154,11 +153,11 @@ class ForgeUnderground extends Process {
         }
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         fb3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + h(), TType.TBurnIn, 150.0).onEnd = function() {
 
         this.tw.createMs(this.fCount.alpha, 1.0, 100.0);
 
@@ -846,7 +845,7 @@ class ForgeUnderground extends Process {
         }
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var rtGui737 = "co_windowWid";
         var v02: Null<Float> = Data.gui.byId.get(rtGui737).v0;
         if (v02 == null) {
@@ -857,7 +856,7 @@ class ForgeUnderground extends Process {
             c.f.reflow();
         }
         this.choicesFlow.reflow();
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var rtGui1391 = "co_windowWid";
         var v03: Null<Float> = Data.gui.byId.get(rtGui1391).v0;
         if (v03 == null) {
@@ -992,7 +991,7 @@ class ForgeUnderground extends Process {
         this.fb.reflow();
         {
             var fb4: FlowBox = this.fb;
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth3: Int = w();
             var y2:Float = customStageWidth3 - this.fb.outerWidth >> 1;
             var y3: Float = Std.int(this.fCount.y - this.fb.outerHeight) >> 1;
             fb4.posChanged = true;
@@ -1242,7 +1241,7 @@ class ForgeUnderground extends Process {
 
                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - (h()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

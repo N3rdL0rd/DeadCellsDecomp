@@ -229,7 +229,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
     }
 
-    public override function onResize(): Void { super.onResize(); if (this.endMask != null) { this.endMask.clear(); this.endMask.beginFill(0, 1.0); this.endMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)); this.endMask.endFill(); } }
+    public override function onResize(): Void { super.onResize(); if (this.endMask != null) { this.endMask.clear(); this.endMask.beginFill(0, 1.0); this.endMask.drawRect(0.0, 0.0, cast w(), cast h()); this.endMask.endFill(); } }
 
     public override function update(): Void {
         super.update();

@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
 import libs.RandDeck;
 import libs.misc.Color;
 import ui.Process;
@@ -183,7 +182,7 @@ class Saying extends Process {
         root3.y = y;
         while (true) {
             var rootY: Float = this.root.y;
-            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             if (!(rootY < customStageHeight * 0.11) || !(this.root.y < this.e.globalUiY)) {
                 break;
             }

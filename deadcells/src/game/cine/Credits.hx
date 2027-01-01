@@ -619,7 +619,7 @@ class Credits extends GameCinematic {
     public function startBullshitSections(): Void {
         this.bullshitCredits = true;
         var s: Pkg_cine_Credits_Section = this.createRandomSection(true, false);
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         s.y = customStageHeight;
         this.activeSections.push(s);
         this.cont.addChild(s);
@@ -657,7 +657,7 @@ class Credits extends GameCinematic {
             }
             if (!this.waitAndStop) {
                 while (true) {
-                    var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                    var customStageHeight: Int = h();
                     if (!(lastY < customStageHeight)) {
                         break;
                     }
@@ -681,22 +681,22 @@ class Credits extends GameCinematic {
         if (this.bg != null) {
             this.bg.clear();
             this.bg.beginFill(0);
-            this.bg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
+            this.bg.drawRect(0.0, 0.0, cast(w(), Int), cast(h(), Int));
             this.bg.endFill();
         }
         if (this.fg != null) {
             this.fg.clear();
             this.fg.beginFill(0);
-            this.fg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
+            this.fg.drawRect(0.0, 0.0, cast(w(), Int), cast(h(), Int));
             this.fg.endFill();
         }
         if (this.activeSections != null) {
             for (s in this.activeSections) {
                 s.onResize();
-                var x: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - s.outerWidth) >> 1;
+                var x: Float = (w() - s.outerWidth) >> 1;
                 s.x = x;
                 if (!s.scrolling) {
-                    var y: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) - s.outerHeight) >> 1;
+                    var y: Float = (h() - s.outerHeight) >> 1;
                     s.y = y;
                 }
             }

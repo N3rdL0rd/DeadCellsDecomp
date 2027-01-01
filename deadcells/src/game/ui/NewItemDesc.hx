@@ -2,7 +2,6 @@
 package ui;
 import Options;
 
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.slib.HSprite;
@@ -3823,11 +3822,7 @@ class NewItemDesc extends h2d.Layers {
             if (!valid) {
                 pprocess = this.pprocess;
                 var wid5:Float=this.wid;
-                if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                    customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    customStageWidth = hxd.Window.getInstance().width;
-                }
+                customStageWidth = pprocess.w();
                 var limit:Float=customStageWidth*0.4; flag10=wid5<limit;
             } else {
                 flag10 = false;

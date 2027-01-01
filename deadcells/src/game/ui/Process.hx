@@ -84,13 +84,9 @@ class Process extends Pkg_libs_Process {
         this.fControlLabel.onAfterReflow = function() {
         var customStageHeight: Int;
         var arg0FControlLabel: h2d.Flow = this.fControlLabel;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var x: Float = Std.int(customStageWidth * 0.95) - this.fControlLabel.outerWidth - Std.int(this.pixelScale * 5.0);
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight = hxd.Window.getInstance().height;
-        }
+        customStageHeight = h();
         var value: Float = customStageHeight * 0.95;
         var n2: Int = Std.int(value) - this.fControlLabel.outerHeight;
         var n3: Int = Std.int(this.pixelScale * 5.0);

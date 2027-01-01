@@ -2,7 +2,6 @@
 package ui;
 
 import ui.Window;
-import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
@@ -105,7 +104,7 @@ class Tooltip extends Window {
         itemDesc.onResize(itemDesc.wid);
         this.disableBG = true;
         this.postUpdate();
-        while (this.win.y + this.itemDesc.hei > this.getTrackedY() && this.itemDesc.wid < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int) * 0.4) {
+        while (this.win.y + this.itemDesc.hei > this.getTrackedY() && this.itemDesc.wid < (w() : Int) * 0.4) {
             this.itemDesc.onResize(this.itemDesc.wid + Std.int(this.pixelScale * 50.0));
             this.postUpdate();
         }
@@ -134,7 +133,7 @@ class Tooltip extends Window {
         if (this.itemDesc != null) {
             this.itemDesc.onResize(Std.int(this.uMaxWid * this.pixelScale));
             this.postUpdate();
-            while (this.win.y + this.itemDesc.hei > this.getTrackedY() && this.itemDesc.wid < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int) * 0.4) {
+            while (this.win.y + this.itemDesc.hei > this.getTrackedY() && this.itemDesc.wid < (w() : Int) * 0.4) {
                 this.itemDesc.onResize(this.itemDesc.wid + Std.int(this.pixelScale * 20.0));
                 this.postUpdate();
             }
@@ -219,39 +218,39 @@ class Tooltip extends Window {
         var clampOffY: Float = 0.0;
         if (this.clampInScreen) {
             var winX2: Float = this.win.x;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var value3: Float = customStageWidth * 0.01;
             if (winX2 < value3) {
-                var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth2: Int = w();
                 clampOffX = customStageWidth2 * 0.01 - this.win.x;
             }
             var winY2: Float = this.win.y;
-            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var value4: Float = customStageHeight * 0.01;
             if (winY2 < value4) {
-                var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                var customStageHeight2: Int = h();
                 clampOffY = customStageHeight2 * 0.01 - this.win.y;
             }
             var value5: Float = this.win.x + wid;
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth3: Int = w();
             var customStageWidth4: Float = customStageWidth3;
-            var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth5: Int = w();
             var value6: Float = customStageWidth5 * 0.01;
             if (customStageWidth4 - value6 < value5) {
-                var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth6: Int = w();
                 var customStageWidth7: Float = customStageWidth6;
-                var customStageWidth8: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth8: Int = w();
                 clampOffX = customStageWidth7 - customStageWidth8 * 0.01 - (this.win.x + wid);
             }
             var value7: Float = this.win.y + hei;
-            var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight3: Int = h();
             var customStageHeight4: Float = customStageHeight3;
-            var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight5: Int = h();
             var value8: Float = customStageHeight5 * 0.01;
             if (customStageHeight4 - value8 < value7) {
-                var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                var customStageHeight6: Int = h();
                 var customStageHeight7: Float = customStageHeight6;
-                var customStageHeight8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                var customStageHeight8: Int = h();
                 clampOffY = customStageHeight7 - customStageHeight8 * 0.01 - (this.win.y + hei);
             }
             var win6: Wrapper = this.win;

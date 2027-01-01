@@ -29,7 +29,7 @@ class DebugPopUp extends Window {
     public function new(p: Pkg_libs_Process) {
         this.pageIncr = 25;
         super(p, null);
-        this.flow.maxHeight = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.9);
+        this.flow.maxHeight = Std.int((h()) * 0.9);
         this.flow.multiline = true;
         DebugPopUp.ALL.push(this);
         this.controller = Boot.ME.controller.createAccess("popUp", true);
@@ -108,16 +108,16 @@ class DebugPopUp extends Window {
     public override function render(): Void {
         super.render();
         var ctrap: h2d.Interactive = this.ctrap;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         ctrap.scaleX = customStageWidth / this.ctrap.width;
         var ctrap2: h2d.Interactive = this.ctrap;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         ctrap2.scaleY = customStageHeight / this.ctrap.height;
         var b: h2d.col.Bounds = this.flow.getSize(null);
         var win: Wrapper = this.win;
-        var x: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.5 - (b.xMax - b.xMin) * 0.5);
+        var x: Float = Std.int(w() * 0.5 - (b.xMax - b.xMin) * 0.5);
         win.x = x;
-        this.tw.createMs(this.win.y, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.5 - (b.yMax - b.yMin) * 0.5, 150);
+        this.tw.createMs(this.win.y, h() * 0.5 - (b.yMax - b.yMin) * 0.5, 150);
     }
 
     public function getFirstInteractive(): WindowElement {

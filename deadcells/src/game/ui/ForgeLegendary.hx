@@ -2,7 +2,6 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
@@ -129,11 +128,11 @@ class ForgeLegendary extends Process {
         this.currentIdx = 0;
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var screenHei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var screenHei: Int = h();
         fb3.y -= screenHei;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + (h()), TType.TBurnIn, 150.0).onEnd = function() {
         this.tw.createMs(this.fCount.alpha, 1.0, 100.0);
 
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
@@ -540,7 +539,7 @@ class ForgeLegendary extends Process {
         fCount.y = y2;
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var layoutKey: String = "co_windowWid";
         var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
@@ -601,7 +600,7 @@ class ForgeLegendary extends Process {
         this.fb.verticalSpacing = Std.int(this.pixelScale * 2.0);
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         setPos(fb4, customStageWidth2 - this.fb.outerWidth >> 1, Std.int(this.fCount.y - this.fb.outerHeight) >> 1);
         var cursor: h2d.ScaleGrid = this.cursor;
         var pixelScale2: Float = this.pixelScale;
@@ -703,7 +702,7 @@ class ForgeLegendary extends Process {
 
                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - (h()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

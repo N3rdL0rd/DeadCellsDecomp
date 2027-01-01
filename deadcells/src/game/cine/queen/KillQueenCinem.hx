@@ -112,7 +112,7 @@ class KillQueenCinem extends KeyframesCinematic {
                     deg = MLib.toDeg;
                     cos = Math.cos;
                 var rpOwner = this;
-                    var value2: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / this.fxSbAdd.scaleX;
+                    var value2: Float = w() / this.fxSbAdd.scaleX;
                     var n: Int;
                     if (value2 > 0.0) {
                         var n2: Int = Std.int(value2 + 0.5);
@@ -126,7 +126,7 @@ class KillQueenCinem extends KeyframesCinematic {
                         }
                     }
                     var centerX2: Float = n / 2.0;
-                    var value4: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / this.fxSbAdd.scaleY;
+                    var value4: Float = h() / this.fxSbAdd.scaleY;
                     var n4: Int;
                     if (value4 > 0.0) {
                         var n5: Int = Std.int(value4 + 0.5);
@@ -140,7 +140,7 @@ class KillQueenCinem extends KeyframesCinematic {
                         }
                     }
                     var centerY2: Float = n4 / 2.0;
-                    var value6: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / this.fxSbAdd.scaleX;
+                    var value6: Float = w() / this.fxSbAdd.scaleX;
                     var n7: Int;
                     if (value6 > 0.0) {
                         var n8: Int = Std.int(value6 + 0.5);
@@ -154,7 +154,7 @@ class KillQueenCinem extends KeyframesCinematic {
                         }
                     }
                     var value7: Float = n7;
-                    var value8: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / this.fxSbAdd.scaleY;
+                    var value8: Float = h() / this.fxSbAdd.scaleY;
                     var n10: Int;
                     if (value8 > 0.0) {
                         var n11: Int = Std.int(value8 + 0.5);
@@ -277,8 +277,8 @@ class KillQueenCinem extends KeyframesCinematic {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
             this.endMask.drawRect(0.0, 0.0,
-                cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width),
-                cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+                cast(w()),
+                cast(h()));
             this.endMask.endFill();
         }
     }

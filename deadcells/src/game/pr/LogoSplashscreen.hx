@@ -58,8 +58,8 @@ class LogoSplashscreen extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var processHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
-        var processWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var processHeight: Int = h();
+        var processWidth: Int = w();
         var logoMT2: h2d.Bitmap = this.logoMT;
         var scaleX: Float = 1.0 / ((this.logoMT.tile.height + this.heightOffset) / processHeight);
         logoMT2.scaleX = scaleX;

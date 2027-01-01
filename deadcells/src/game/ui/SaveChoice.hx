@@ -2,7 +2,6 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.slib.HSprite;
@@ -76,11 +75,7 @@ class SaveChoice extends Process {
         var arg0FSave: h2d.Flow = this.fSave;
         arg0FSave.x = 0.0;
         this.fSave.removeChildren();
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        customStageWidth = w();
         var widF: Float = customStageWidth;
         this.saveMask.width = Std.int(widF);
         this.fSave.horizontalSpacing = Std.int(this.pixelScale * 5.0);
@@ -162,11 +157,11 @@ class SaveChoice extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         fb3.y = y2 - customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void {
+        this.tw.createMs(this.fb.y, this.fb.y + h(), TType.TBurnIn, 150.0).onEnd = function(): Void {
 
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
@@ -353,7 +348,7 @@ class SaveChoice extends Process {
             this.fControlLabel.reflow();
         } else {
             this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-            this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+            this.tw.createMs(this.fb.y, this.fb.y - h(), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
             if (this.controller != null) {
                 this.controller.dispose();
             }
@@ -417,7 +412,7 @@ class SaveChoice extends Process {
         this.fb.getProperties(this.title).paddingBottom = paddingBottom;
         this.title.onResize();
         var line3: HSprite = this.line;
-        var n2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - Std.int(this.pixelScale * 12.0);
+        var n2: Int = w() - Std.int(this.pixelScale * 12.0);
         var line2: HSprite = this.line;
         var iPoint: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
@@ -460,7 +455,7 @@ class SaveChoice extends Process {
         line4.scaleY = pixelScale2;
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var fbBox: UIBox = this.fb.box;
         var x2: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2)) >> 1;
         var fControlLabelY: Float = this.fControlLabel.y;

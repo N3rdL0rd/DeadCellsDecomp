@@ -2,7 +2,6 @@
 package ui.sel;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
@@ -122,7 +121,7 @@ class GridSelector extends Process {
 
     public var maxPixelHei(get, never): Int;
     public function get_maxPixelHei(): Int {
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         return Std.int(customStageHeight * 0.6);
     }
 
@@ -515,8 +514,8 @@ class GridSelector extends Process {
         sliderScroller3.y = this.boxScroller.y;
         this.title.onResize();
         var title: Text = this.title;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageWidth: Int = w();
+        var customStageHeight: Int = h();
         title.x = customStageWidth / 2.0;
         title.y = customStageHeight * 0.05;
         this.setMainFlowPos();
@@ -528,9 +527,9 @@ class GridSelector extends Process {
     public function setMainFlowPos(): Void {
         this.mainFlow.reflow();
         var mainFlow: h2d.Flow = this.mainFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var x: Float = customStageWidth / 2.0 - this.mainFlow.outerWidth / 2.0;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var y: Float = customStageHeight / 2.0 - this.mainFlow.outerHeight / 2.0;
         mainFlow.x = x;
         mainFlow.y = y;

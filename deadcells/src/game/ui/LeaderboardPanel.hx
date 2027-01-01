@@ -257,7 +257,7 @@ class LeaderboardPanel extends Process {
             o.y = y;
         }
         super.onResize();
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var wid: Int = Std.int((customStageWidth * 0.4));
         var wasInvisible: Bool = true;
         if (this.root != null) {
@@ -326,16 +326,16 @@ class LeaderboardPanel extends Process {
         var outerWid: Int = this.mainFlow.outerWidth;
         var outerHei: Int = this.mainFlow.outerHeight;
         var mainFlow: FlowBox = this.mainFlow;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         mainFlow.x = 0.0;
         mainFlow.y = customStageHeight2 * 0.44 - (outerHei >> 1);
         var root3: h2d.Layers = this.root;
         var x2: Float;
         if (this.visible) {
-            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             x2 = customStageWidth2 - this.mainFlow.outerWidth + Std.int(this.pixelScale * 8.0);
         } else {
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth3: Int = w();
             x2 = customStageWidth3;
         }
         root3.x = x2;
@@ -485,9 +485,9 @@ class LeaderboardPanel extends Process {
         scrollerHnd3.y = handleY + value;
         var target: Int;
         if (this.visible) {
-            target = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - this.mainFlow.outerWidth + Std.int(this.pixelScale * 8.0);
+            target = (w()) - this.mainFlow.outerWidth + Std.int(this.pixelScale * 8.0);
         } else {
-            target = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width));
+            target = (w());
         }
         var root: h2d.Layers = this.root;
         var moved7765: Float = (root.x + (target - this.root.x) * 0.2 * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0));

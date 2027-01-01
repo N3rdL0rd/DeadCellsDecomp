@@ -320,13 +320,13 @@ class DoubleHero extends GameCinematic {
         if (this.whiteFlash != null) {
             this.whiteFlash.clear();
             this.whiteFlash.beginFill(16777215);
-            this.whiteFlash.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
+            this.whiteFlash.drawRect(0.0, 0.0, cast(w(), Int), cast(h(), Int));
             this.whiteFlash.endFill();
         }
         if (this.blackMask != null) {
             this.blackMask.clear();
             this.blackMask.beginFill(0);
-            this.blackMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
+            this.blackMask.drawRect(0.0, 0.0, cast(w(), Int), cast(h(), Int));
             this.blackMask.endFill();
         }
         if (this.logo != null) {
@@ -335,8 +335,8 @@ class DoubleHero extends GameCinematic {
             logo.scaleX = scaleX;
             logo.scaleY = scaleX;
             logo = this.logo;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageWidth: Int = w();
+            var customStageHeight: Int = h();
             logo.x = customStageWidth >> 1;
             logo.y = customStageHeight >> 1;
         }
@@ -401,9 +401,9 @@ class DoubleHero extends GameCinematic {
                 var z: Float = Math.random() * 0.9;
                 var assetsFxTile: tool.FxTileCache = Assets.fxTile;
                 var fxDotLarge: tool.FxTileCache.FxTile = assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)];
-                var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth: Int = w();
                 var random: Float = Std.random(customStageWidth);
-                var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                var customStageHeight: Int = h();
                 var rand: Float = 0.9 + Math.random() * 0.4999999999999999;
                 var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxDotLarge, random, customStageHeight * rand, (null : AllocPos), null);
                 var c1_2: Int = (Std.random(2) == 0 ? c1 : c2);

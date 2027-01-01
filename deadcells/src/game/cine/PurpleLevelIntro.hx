@@ -26,29 +26,29 @@ class PurpleLevelIntro extends GameCinematic {
             this.finalStageTxt = Assets.makeMedievalText(Lang.t._("DLCP_FINAL_STAGE"), false, null, null);
             game.root.addChildAt(this.finalStageTxt, Const.ROOT_DP_HUD);
             var finalStageTxt2: Text = this.finalStageTxt;
-            var stage1: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var stage1: Int = w();
             finalStageTxt2.x = 0.0 - stage1 * 0.3;
             var finalStageTxt3: Text = this.finalStageTxt;
-            var stage2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var stage2: Int = h();
             finalStageTxt3.y = stage2 * 0.3;
             this.finalStageTxt.alpha = 0.0;
         }
         this.lvlNameTxt = Assets.makeMedievalText("\"" + Lang.t.get(Data.level.byId.get(mainId).name, null) + "\"", true, null, null);
         game.root.addChildAt(this.lvlNameTxt, Const.ROOT_DP_HUD);
         var lvlNameTxt2: Text = this.lvlNameTxt;
-        var stage3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var stage3: Int = w();
         lvlNameTxt2.x = stage3 * 1.3;
         var lvlNameTxt3: Text = this.lvlNameTxt;
-        var stage4: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var stage4: Int = h();
         lvlNameTxt3.y = stage4 * 0.34;
         this.lvlNameTxt.alpha = 0.0;
         this.triangle = new h2d.Bitmap(Assets.ui.getTile("PurpleTriangle"), null);
         game.root.addChildAt(this.triangle, Const.ROOT_DP_MENU);
         var triangle2: h2d.Bitmap = this.triangle;
-        var stage5: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var stage5: Int = w();
         triangle2.x = stage5 * 0.35;
         var triangle3: h2d.Bitmap = this.triangle;
-        var stage6: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var stage6: Int = h();
         triangle3.y = 0.0 - stage6 * 0.36;
         var triangle4: h2d.Bitmap = this.triangle;
         var scaleX: Float = Main.ME.pixelScale * 2.65;
@@ -59,10 +59,10 @@ class PurpleLevelIntro extends GameCinematic {
         this.cm.create({
             hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             if (this.finalStageTxt != null) {
-                this.tw.createMs(this.finalStageTxt.x, ((0 - (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Float))>this.triangle.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.07, TType.TEaseOut, 1100);
+                this.tw.createMs(this.finalStageTxt.x, ((0 - w() : Float))>this.triangle.x + w() * 0.07, TType.TEaseOut, 1100);
             }
-            this.tw.createMs(this.lvlNameTxt.x, (((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 2 : Float))>this.triangle.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.08, TType.TEaseOut, 1400);
-            this.tw.createMs(this.triangle.y, (0.0 - (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.4)>(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.19, TType.TEaseOut, 1600);
+            this.tw.createMs(this.lvlNameTxt.x, ((w() * 2 : Float))>this.triangle.x + w() * 0.08, TType.TEaseOut, 1400);
+            this.tw.createMs(this.triangle.y, (0.0 - h() * 0.4)>h() * 0.19, TType.TEaseOut, 1600);
             if (this.finalStageTxt != null) {
                 game.tw.createMs(this.finalStageTxt.alpha, 0>1.0, TType.TEaseIn, 1000);
             }

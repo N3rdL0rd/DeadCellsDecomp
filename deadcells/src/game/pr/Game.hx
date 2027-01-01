@@ -2273,18 +2273,18 @@ class Game extends Process implements hxbit.Serializable {
     public override function onResize(): Void {
         super.onResize();
         var ctrap:h2d.Interactive = this.ctrap;
-        var w:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var w:Int = w();
         ctrap.scaleX = w;
         ctrap = this.ctrap;
-        var h:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var h:Int = h();
         ctrap.scaleY = h;
         for (e in this.outlines) {
-            var ew:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-            var eh:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var ew:Int = this.w();
+            var eh:Int = this.h();
             e.x = ew * 0.5;
             e.y = eh * 0.5;
             var sx:Float = e.scaleX;
-            var sw:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var sw:Int = this.w();
             var offset:h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var fd:FrameData = e.frameData;
@@ -2326,7 +2326,7 @@ class Game extends Process implements hxbit.Serializable {
             e.rawTile.dy = offset.y;
             e.scaleX = (sx > 0.0 ? 1 : (sx < 0.0 ? -1 : 0)) * sw / e.rawTile.width;
             var sy:Float = e.scaleY;
-            var sh:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var sh:Int = this.h();
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var fd2:FrameData = e.frameData;
                 e.rawTile.setPosition(fd2.x, fd2.y);
@@ -2745,7 +2745,7 @@ class Game extends Process implements hxbit.Serializable {
             var diff: Float = ta - e.alpha;
             e.alpha = eAlpha + diff * 0.15;
             var eScaleX: Float = e.scaleX;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var iPoint: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: FrameData = e.frameData;
@@ -2787,7 +2787,7 @@ class Game extends Process implements hxbit.Serializable {
             e.rawTile.dy = iPoint.y;
             var sx: Float = (eScaleX > 0.0 ? 1 : (eScaleX < 0.0 ? -1 : 0)) * customStageWidth / e.rawTile.width;
             var eScaleY: Float = e.scaleY;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var iPoint2: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData2: FrameData = e.frameData;
@@ -2856,13 +2856,13 @@ class Game extends Process implements hxbit.Serializable {
             var r: Float = (darknessCounterRatio < 0.0 ? 0.0 : (darknessCounterRatio > 1.0 ? 1.0 : darknessCounterRatio));
             for (e in this.darkness) {
                 e.visible = true;
-                var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth2: Int = w();
                 e.x = customStageWidth2 * 0.5;
-                var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                var customStageHeight2: Int = h();
                 e.y = customStageHeight2 * 0.5;
-                var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth3: Int = w();
                 var customStageWidth4: Float = customStageWidth3;
-                var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+                var customStageHeight3: Int = h();
                 var customStageHeight4: Float = customStageHeight3;
                 var s: Float = 1.3 * (customStageHeight4 < customStageWidth4 ? customStageWidth4 : customStageHeight4) / e.tile.width + (1.0 - r) * 0.5;
                 var scaleX2: Float = s * (1.03 + 0.03 * Math.cos(this.ftime * 0.021));

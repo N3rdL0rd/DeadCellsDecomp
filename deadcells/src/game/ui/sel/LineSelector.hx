@@ -114,13 +114,13 @@ class LineSelector extends Process {
 
     public var widBox(get, never): Int;
     public function get_widBox(): Int {
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         return Std.int(customStageWidth * 0.4);
     }
 
     public var heiBox(get, never): Int;
     public function get_heiBox(): Int {
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         return Std.int(customStageHeight * 0.4);
     }
 
@@ -206,8 +206,8 @@ class LineSelector extends Process {
     public override function onResize(): Void {
         super.onResize();
         var root: h2d.Layers = this.root;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageWidth: Int = w();
+        var customStageHeight: Int = h();
         root.x = customStageWidth >> 1;
         root.y = customStageHeight >> 1;
         var leftArrow: HSprite = this.leftArrow;
@@ -240,7 +240,7 @@ class LineSelector extends Process {
         var currentText3: Text = this.currentText;
         var currentText2: Text = this.currentText;
         var x3: Float = -Std.int(currentText2.textWidth * currentText2.scaleX) >> 1;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var value: Float = customStageHeight2 * 0.1;
         var value2: Int = Std.int(value);
         currentText3.x = x3;
@@ -262,7 +262,7 @@ class LineSelector extends Process {
         wrapperSkin2.scaleY = pixelScale3;
         var wrapperSkin3: h2d.Object = this.wrapperSkin;
         var n2: Int = this.heiBox >> 1;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         var n3: Int = Std.int(customStageHeight3 * 0.1);
         wrapperSkin3.y = n2 + n3;
         this.updatePos(this.curId, cast 0);

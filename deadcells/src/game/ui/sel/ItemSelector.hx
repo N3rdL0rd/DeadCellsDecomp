@@ -2,7 +2,6 @@
 package ui.sel;
 
 import ui.sel.GridSelector;
-import libs.Process as Pkg_libs_Process;
 import ui.NewItemDesc;
 import ui.icon.Icon;
 
@@ -88,12 +87,12 @@ class ItemSelector extends GridSelector {
 
     public override function updateRightFlow(): Void {
         var flow: h2d.Flow = this.rightFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var value: Float = this.pixelScale * 20.0;
         var x: Float = Std.int(customStageWidth * 0.5 + Std.int(value));
         flow.x = x;
         var flow2: h2d.Flow = this.rightFlow;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var diff: Float = customStageHeight - this.itemDesc.hei;
         var y: Float = Std.int(diff) >> 1;
         flow2.y = y;

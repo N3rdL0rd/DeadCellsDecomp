@@ -44,7 +44,7 @@ class KillKingCinem extends KeyframesCinematic {
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
-            this.endMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height));
+            this.endMask.drawRect(0.0, 0.0, cast w(), cast h());
             this.endMask.endFill();
         }
     }
@@ -70,7 +70,7 @@ class KillKingCinem extends KeyframesCinematic {
         var isNaN: Bool = Math.isNaN(p.data7);
         if (isNaN && this.cd.has("stopRocks")) {
             p.data7 = 1.0;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var value: Float = customStageWidth / this.fxSbAdd.scaleX;
             var n: Int;
             if (value > 0.0) {
@@ -84,7 +84,7 @@ class KillKingCinem extends KeyframesCinematic {
                     n = 0;
                 }
             }
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var value2: Float = customStageHeight / this.fxSbAdd.scaleY;
             var n4: Int;
             if (value2 > 0.0) {
@@ -119,7 +119,7 @@ class KillKingCinem extends KeyframesCinematic {
         for (i in 0...n) {
             d = Math.random() * 300.0;
             x = Math.cos(-0.6) * d;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var value: Float = customStageHeight / this.fxSbAdd.scaleY;
             var n2: Int;
             if (value > 0.0) {
@@ -140,7 +140,7 @@ class KillKingCinem extends KeyframesCinematic {
             var value2: Float = Math.random() * 150.0;
             p = this.fxPool.alloc(this.fxSbNormal, rockPart2, x, y + value2, (null : AllocPos), null);
             var pX: Float = p.x;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var value3: Float = customStageWidth / this.fxSbAdd.scaleX;
             var n5: Int;
             if (value3 > 0.0) {
@@ -162,7 +162,7 @@ class KillKingCinem extends KeyframesCinematic {
             var rand: Float = z * (0.3 + Math.random() * 0.2);
             p.scaleX = p.scaleY = 0.1 + rand;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
-            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             var value7: Float = customStageWidth2 / this.fxSbAdd.scaleX;
             var n8: Int;
             if (value7 > 0.0) {
@@ -176,7 +176,7 @@ class KillKingCinem extends KeyframesCinematic {
                     n8 = 0;
                 }
             }
-            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight2: Int = h();
             var value8: Float = customStageHeight2 / this.fxSbAdd.scaleY;
             var n11: Int;
             if (value8 > 0.0) {
@@ -213,7 +213,7 @@ class KillKingCinem extends KeyframesCinematic {
         n = 30;
         for (i in 0...n) {
             d = Math.random() * 300.0;
-            var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth3: Int = w();
             var value16: Float = customStageWidth3 / this.fxSbAdd.scaleX;
             var n14: Int;
             if (value16 > 0.0) {
@@ -228,7 +228,7 @@ class KillKingCinem extends KeyframesCinematic {
                 }
             }
             x = n14 * 0.7 + Math.cos(-1.0) * d;
-            var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight3: Int = h();
             var value17: Float = customStageHeight3 / this.fxSbAdd.scaleY;
             var n17: Int;
             if (value17 > 0.0) {
@@ -254,7 +254,7 @@ class KillKingCinem extends KeyframesCinematic {
             var rand: Float = z * (0.3 + Math.random() * 0.3);
             p.scaleX = p.scaleY = 0.2 + rand;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
-            var customStageWidth4: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth4: Int = w();
             var value20: Float = customStageWidth4 / this.fxSbAdd.scaleX;
             var n20: Int;
             if (value20 > 0.0) {
@@ -268,7 +268,7 @@ class KillKingCinem extends KeyframesCinematic {
                     n20 = 0;
                 }
             }
-            var customStageHeight4: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight4: Int = h();
             var value21: Float = customStageHeight4 / this.fxSbAdd.scaleY;
             var n23: Int;
             if (value21 > 0.0) {
@@ -311,7 +311,7 @@ class KillKingCinem extends KeyframesCinematic {
             var z: Float = Math.random();
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var rockPart: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var value: Float = customStageWidth / this.fxSbAdd.scaleX;
             var n2: Int;
             if (value > 0.0) {
@@ -325,7 +325,7 @@ class KillKingCinem extends KeyframesCinematic {
                     n2 = 0;
                 }
             }
-            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             var value2: Float = customStageWidth2 / this.fxSbAdd.scaleX;
             var n5: Int;
             if (value2 > 0.0) {
@@ -340,7 +340,7 @@ class KillKingCinem extends KeyframesCinematic {
                 }
             }
             var x: Float = n2 * 0.5 + n5 * ((0.1 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             var value4: Float = customStageHeight / this.fxSbAdd.scaleY;
             var n8: Int;
             if (value4 > 0.0) {
@@ -361,7 +361,7 @@ class KillKingCinem extends KeyframesCinematic {
             var rand2: Float = z * (0.15 + Math.random() * 0.35);
             p.scaleX = p.scaleY = 0.1 + rand2;
             p.scaleMul = 0.992 + Math.random() * 0.0030000000000000027;
-            var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth3: Int = w();
             var value15: Float = customStageWidth3 / this.fxSbAdd.scaleX;
             var n11: Int;
             if (value15 > 0.0) {
@@ -375,7 +375,7 @@ class KillKingCinem extends KeyframesCinematic {
                     n11 = 0;
                 }
             }
-            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight2: Int = h();
             var value16: Float = customStageHeight2 / this.fxSbAdd.scaleY;
             var n14: Int;
             if (value16 > 0.0) {
@@ -418,7 +418,7 @@ class KillKingCinem extends KeyframesCinematic {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var dustLensFG: tool.FxTileCache.FxTile = assetsFxTile._dustLensFG[Std.random(assetsFxTile._dustLensFG.length)];
         var negPadding: Float = -padding;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var value2: Float = customStageWidth / this.fxSbAdd.scaleX;
         var n: Int;
         if (value2 > 0.0) {
@@ -435,7 +435,7 @@ class KillKingCinem extends KeyframesCinematic {
         var value3: Float = (n : Float) + padding;
         var x: Float = negPadding + Math.random() * (value3 - negPadding);
         var negPadding2: Float = -padding;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var value6: Float = customStageHeight / this.fxSbAdd.scaleY;
         var n4: Int;
         if (value6 > 0.0) {
@@ -465,7 +465,7 @@ class KillKingCinem extends KeyframesCinematic {
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxParallaxDust: tool.FxTileCache.FxTile = assetsFxTile2._fxParallaxDust[Std.random(assetsFxTile2._fxParallaxDust.length)];
         var negPadding3: Float = -padding2;
-        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var value11: Float = customStageWidth2 / this.fxSbAdd.scaleX;
         var n7: Int;
         if (value11 > 0.0) {
@@ -482,7 +482,7 @@ class KillKingCinem extends KeyframesCinematic {
         var value12: Float = (n7 : Float) + padding2;
         var x2: Float = negPadding3 + Math.random() * (value12 - negPadding3);
         var negPadding4: Float = -padding2;
-        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var value15: Float = customStageHeight2 / this.fxSbAdd.scaleY;
         var n10: Int;
         if (value15 > 0.0) {
@@ -513,7 +513,7 @@ class KillKingCinem extends KeyframesCinematic {
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         var fxParallaxDust2: tool.FxTileCache.FxTile = assetsFxTile3._fxParallaxDust[Std.random(assetsFxTile3._fxParallaxDust.length)];
         var negPadding5: Float = -padding3;
-        var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth3: Int = w();
         var value20: Float = customStageWidth3 / this.fxSbAdd.scaleX;
         var n13: Int;
         if (value20 > 0.0) {
@@ -530,7 +530,7 @@ class KillKingCinem extends KeyframesCinematic {
         var value21: Float = (n13 : Float) + padding3;
         var x3: Float = negPadding5 + Math.random() * (value21 - negPadding5);
         var negPadding6: Float = -padding3;
-        var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         var value24: Float = customStageHeight3 / this.fxSbAdd.scaleY;
         var n16: Int;
         if (value24 > 0.0) {

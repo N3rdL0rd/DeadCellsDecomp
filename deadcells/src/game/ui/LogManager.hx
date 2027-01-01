@@ -92,7 +92,7 @@ class LogManager extends Process {
         tf.text = str;
         tf.textColor = cast(c, Int);
         fb.onBeforeReflow = () -> {
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var maxWidthWanted: Float = 50.0 * customStageWidth2 / 100.0;
         tf.maxWidthWanted = maxWidthWanted;
         tf.onResize();
@@ -239,11 +239,7 @@ class LogManager extends Process {
                 this.tw.createMs(e.e.y, Std.int(scaleX), TType.TEaseIn, 300.0);
             }
             tw4 = this.tw;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            customStageWidth = w();
             value = customStageWidth - e.e.outerWidth;
             tw4.createMs(e.e.x, (Std.int(value) >> 1), TType.TEaseOut, 400.0);
             this.tw.createMs(e.e.alpha, (n6 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
@@ -272,7 +268,7 @@ class LogManager extends Process {
         line.onBeforeReflow = function(): Void {
             var n2: Int = Std.int(this.pixelScale * 2.0);
             line.horizontalSpacing = n2;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var maxWidthWanted: Float = 50.0 * customStageWidth / 100.0;
             tf.maxWidthWanted = maxWidthWanted;
             tf.onResize();
@@ -431,7 +427,7 @@ class LogManager extends Process {
                 this.tw.createMs(e.e.y, Std.int(n3), TType.TEaseIn, 300.0);
             }
             var tw3: Tweenie = this.tw;
-            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             var value8: Float = customStageWidth2 - e.e.outerWidth;
 
             tw3.createMs(e.e.x, (Std.int(value8) >> 1), TType.TEaseOut, 400.0);
@@ -447,10 +443,10 @@ class LogManager extends Process {
 
     public function twitchTaunt(user: String, str: String, c: Int): Void {
         var f: h2d.Flow = new h2d.Flow(this.tauntWrapper);
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var rand: Float = 0.2 + Math.random() * 0.49999999999999994;
         f.x = customStageWidth * rand;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var y: Float = customStageHeight * (0.5 + (0.15 + Math.random() * 0.27) * (Std.random(2) * 2 - 1));
         f.y = y;
         var rotation: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -501,7 +497,7 @@ class LogManager extends Process {
         tf.text = str;
         tf.textColor = cast(c, Int);
         fb.onBeforeReflow = function(): Void {
-            tf.maxWidthWanted = (50.0 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / 100.0 : Float);
+            tf.maxWidthWanted = (50.0 * w() / 100.0 : Float);
             tf.onResize();
             tf.onResize();
             if (bmp != null) {
@@ -631,7 +627,7 @@ class LogManager extends Process {
                 this.tw.createMs(e.e.y, Std.int(value8), TType.TEaseIn, 300.0);
             }
             var tw3: Tweenie = this.tw;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var value9: Float = customStageWidth - e.e.outerWidth;
 
             tw3.createMs(e.e.x, (Std.int(value9) >> 1), TType.TEaseOut, 400.0);
@@ -663,7 +659,7 @@ class LogManager extends Process {
         tf.textColor = cast(c, Int);
         line.onBeforeReflow = function(): Void {
             line.horizontalSpacing = Std.int(this.pixelScale * 2.0);
-            tf.maxWidthWanted = (50.0 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / 100.0 : Float);
+            tf.maxWidthWanted = (50.0 * w() / 100.0 : Float);
             tf.onResize();
             tf.onResize();
             if (bmp != null) {
@@ -678,7 +674,7 @@ class LogManager extends Process {
         fb.onBeforeReflow = () -> {
         fb.verticalSpacing = Std.int(this.pixelScale * 3.0);
         line.needReflow = true;
-        tf2.maxWidthWanted = (50.0 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / 100.0 : Float);
+        tf2.maxWidthWanted = (50.0 * w() / 100.0 : Float);
         tf2.onResize();
         tf2.onResize();
         return;
@@ -805,7 +801,7 @@ class LogManager extends Process {
                 this.tw.createMs(e.e.y, Std.int(value8), TType.TEaseIn, 300.0);
             }
             var tw3: Tweenie = this.tw;
-            var value9: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - e.e.outerWidth;
+            var value9: Float = w() - e.e.outerWidth;
 
             tw3.createMs(e.e.x, (Std.int(value9) >> 1), TType.TEaseOut, 400.0);
 
@@ -855,20 +851,12 @@ class LogManager extends Process {
         bmp.scaleY = scaleX;
         var n2: Int = Std.int(this.pixelScale * 3.0);
         fb.horizontalSpacing = n2;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        customStageWidth = w();
         var maxWidthWanted: Float = 50.0 * (customStageWidth * 0.5) / 100.0;
         tfTitle.maxWidthWanted = maxWidthWanted;
         tfTitle.onResize();
         tfTitle.onResize();
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth2 = hxd.Window.getInstance().width;
-        }
+        customStageWidth2 = w();
         var maxWidthWanted2: Float = 50.0 * (customStageWidth2 * 0.5) / 100.0;
         tfDesc.maxWidthWanted = maxWidthWanted2;
         tfDesc.onResize();
@@ -1039,11 +1027,7 @@ class LogManager extends Process {
                 this.tw.createMs(e.e.y, Std.int(value), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth3 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth3 = hxd.Window.getInstance().width;
-            }
+            customStageWidth3 = w();
             value2 = customStageWidth3 - e.e.outerWidth;
             tw3.createMs(e.e.x, (Std.int(value2) >> 1), TType.TEaseOut, 400.0);
             this.tw.createMs(e.e.alpha, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
@@ -1100,20 +1084,12 @@ class LogManager extends Process {
         var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth2 = hxd.Window.getInstance().width;
-        }
+        customStageWidth2 = w();
         var maxWidthWanted: Float = 50.0 * customStageWidth2 / 100.0;
         tf.maxWidthWanted = maxWidthWanted;
         tf.onResize();
         tf.onResize();
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            dataItem = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            dataItem = hxd.Window.getInstance().width;
-        }
+        dataItem = w();
         var maxWidthWanted2: Float = 50.0 * dataItem / 100.0;
         gpDesc.maxWidthWanted = maxWidthWanted2;
         gpDesc.onResize();
@@ -1126,11 +1102,7 @@ class LogManager extends Process {
         var n: Int = Std.int(this.pixelScale * 5.0);
         fb.verticalSpacing = n;
         itemFlow.needReflow = true;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth3 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth3 = hxd.Window.getInstance().width;
-        }
+        customStageWidth3 = w();
         var maxWidthWanted3: Float = 50.0 * customStageWidth3 / 100.0;
         title.maxWidthWanted = maxWidthWanted3;
         title.onResize();
@@ -1270,11 +1242,7 @@ class LogManager extends Process {
                 this.tw.createMs(e.e.y, Std.int(value), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            customStageWidth = w();
             value2 = customStageWidth - e.e.outerWidth;
             tw3.createMs(e.e.x, (Std.int(value2) >> 1), TType.TEaseOut, 400.0);
             this.tw.createMs(e.e.alpha, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
@@ -1335,11 +1303,7 @@ class LogManager extends Process {
         var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        customStageWidth = w();
         tf.maxWidthWanted = (50.0 * customStageWidth / 100.0);
         tf.onResize();
         tf.onResize();
@@ -1349,11 +1313,7 @@ class LogManager extends Process {
         var hSprite: Int;
         fb.verticalSpacing = (Std.int(this.pixelScale * 5.0));
         l.needReflow = true;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            hSprite = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            hSprite = hxd.Window.getInstance().width;
-        }
+        hSprite = w();
         title.maxWidthWanted = (50.0 * hSprite / 100.0);
         title.onResize();
         title.onResize();
@@ -1481,7 +1441,7 @@ class LogManager extends Process {
                 this.tw.createMs(e.e.y, Std.int(value5), TType.TEaseIn, 300.0);
             }
 
-            this.tw.createMs(e.e.x, (Std.int((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - e.e.outerWidth)) >> 1), TType.TEaseOut, 400.0);
+            this.tw.createMs(e.e.x, (Std.int(((w()) - e.e.outerWidth)) >> 1), TType.TEaseOut, 400.0);
 
             this.tw.createMs(e.e.alpha, (n4 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n4++;
@@ -1498,7 +1458,7 @@ class LogManager extends Process {
         for (c in this.content) {
             c.e.reflow();
             var cE: h2d.Flow = c.e;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var x: Float = Std.int(customStageWidth - c.e.outerWidth) >> 1;
             cE.x = x;
             if (i > 0) {
@@ -1512,7 +1472,7 @@ class LogManager extends Process {
             e.e.reflow();
         }
         var root: h2d.Layers = this.root;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var value: Float = customStageHeight * 0.19;
         var value2: Int = Std.int(value);
         root.y = value2;

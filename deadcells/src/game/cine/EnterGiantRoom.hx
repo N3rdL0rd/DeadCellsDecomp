@@ -33,12 +33,12 @@ class EnterGiantRoom extends GameCinematic {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt4: Text = this.nameBossTxt;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             var nameBossTxt3: Text = this.nameBossTxt;
             var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt3.textWidth * nameBossTxt3.scaleX)) >> 1;
             nameBossTxt4.x = x;
             var nameBossTxt5: Text = this.nameBossTxt;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var customStageHeight: Int = h();
             nameBossTxt5.y = customStageHeight * 0.18;
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);

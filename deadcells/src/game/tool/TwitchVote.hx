@@ -542,7 +542,7 @@ class TwitchVote implements hxbit.Serializable {
             if (Main.ME.options.twitchUIIsOnRight) {
                 var voteWinMan: ui.VoteWindowManager;
                 voteWinMan = pr.Game.ME.voteWinMan;
-                var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth: Int = voteWinMan.w();
                 var windowBox: UIBox = this.window.box;
                 pixelScale = customStageWidth - (windowBox.wid + Std.int(windowBox.padH * windowBox.pixelScale) * 2) - Std.int(this.pixelScale);
             } else {
@@ -609,7 +609,7 @@ class TwitchVote implements hxbit.Serializable {
         var x: Float;
         if (Main.ME.options.twitchUIIsOnRight) {
             var voteWinMan: ui.VoteWindowManager = pr.Game.ME.voteWinMan;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = voteWinMan.w();
             x = customStageWidth;
         } else {
             var windowBox: UIBox = this.window.box;

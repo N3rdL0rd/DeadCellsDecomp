@@ -61,7 +61,7 @@ class OptionWidget extends h2d.Flow {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var value: Float = cast(v02, Float) * 0.01;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = opt.w();
         super.set_paddingLeft(Std.int(value * customStageWidth));
         super.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         super.set_enableInteractive(true);
@@ -190,7 +190,7 @@ class OptionsBase extends Process {
                     ow.interactive.onMove = function(e: hxd.Event): Void {};
                 }
             }
-            this.tw.createMs(oldFlow.x, oldFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0).onEnd = () -> {
+            this.tw.createMs(oldFlow.x, oldFlow.x + w() * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0).onEnd = () -> {
         var ow: Pkg_ui_OptionsBase_OptionWidget;
         if (oldFlow != null && oldFlow.parent != null) {
             oldFlow.parent.removeChild(oldFlow);
@@ -222,22 +222,17 @@ class OptionsBase extends Process {
         this.root.addChildAt(this.mainFlow, 2);
         if (isNewSection) {
             var mainFlow3: h2d.Flow = this.mainFlow;
-            var customStageWidth: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            var customStageWidth: Int = w();
             mainFlow3.x = customStageWidth * (comingFromChild ? -1 : 1);
-            this.tw.createMs(this.mainFlow.x, this.mainFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
+            this.tw.createMs(this.mainFlow.x, this.mainFlow.x + w() * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
         }
         this.mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
         this.mainFlow.isVertical = true;
         this.mainFlow.minWidth = null;
         var mainFlow4: h2d.Flow = this.mainFlow;
-        mainFlow4.maxWidth = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int);
+        mainFlow4.maxWidth = (w() : Int);
         var mainFlow5: h2d.Flow = this.mainFlow;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         var bg2: BG = this.bg;
         var str: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v04: Null<Float> = Data.gui.byId.get(str).v0;
@@ -245,7 +240,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg2.process;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var str2: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v05: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v05 == null) {
@@ -255,12 +250,7 @@ class OptionsBase extends Process {
         var customStageHeight3: Float = customStageHeight;
         var value: Float = cast(v04, Float) * 0.01 * customStageHeight2;
         var value2: Float = cast(v05, Float) * 0.01;
-        var customStageHeight4: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight4 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight4 = hxd.Window.getInstance().height;
-        }
+        var customStageHeight4: Int = h();
         var h:Float = customStageHeight3 - (value + value2 * customStageHeight4);
         mainFlow5.maxHeight = Std.int(h);
         var mainFlow2: h2d.Flow = this.mainFlow;
@@ -271,12 +261,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str3;
         }
         var process4: Process = bg3.process;
-        var customStageHeight5: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            customStageHeight5 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            customStageHeight5 = hxd.Window.getInstance().height;
-        }
+        var customStageHeight5: Int = this.h();
         var value3: Float = this.pixelScale * 20.0;
         var y: Float = cast(v02, Float) * 0.01 * customStageHeight5 + Std.int(value3);
         mainFlow2.y = y;
@@ -302,18 +287,13 @@ class OptionsBase extends Process {
             }
             var process5: Process = bg4.process;
             var value4: Float = cast(v03, Float) * 0.01;
-            var customStageHeight6: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                customStageHeight6 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                customStageHeight6 = hxd.Window.getInstance().height;
-            }
+            var customStageHeight6: Int = this.h();
             var y2: Float = value4 * customStageHeight6 + ((cast(this.mainFlow.maxHeight, Int) : Int) - this.mainFlow.outerHeight >> 1);
             mainFlow7.y = y2;
         }
         this.title.onResize();
         var title3: Text = this.title;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var title2: Text = this.title;
         var x: Float = Std.int(customStageWidth2 - Std.int(title2.textWidth * title2.scaleX)) >> 1;
         title3.x = x;
@@ -325,7 +305,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str5;
         }
         var process6: Process = bg5.process;
-        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight7: Int = this.h();
         var title5: Text = this.title;
         var value5: Float = title5.textHeight * title5.scaleY;
         var y3: Float = (cast(v07, Float) * 0.01 * customStageHeight7 - Std.int(value5)) * 0.5;
@@ -520,8 +500,8 @@ class OptionsBase extends Process {
     }
 
     public function createScroller(numberOfElementOutsideTheScroller: Float): h2d.Graphics {
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageWidth: Int = w();
+        var customStageHeight: Int = h();
         var diff: Float = customStageHeight - this.mainFlow.y;
         var bg2: BG = this.bg;
         var str: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
@@ -530,7 +510,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process: Process = bg2.process;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         var n: Int = Std.int(this.pixelScale * 20.0);
         var value2: Float = this.pixelScale * 12.0;
         this.cbmpScroller = new h2d.Mask(customStageWidth, Std.int(diff - cast(v02, Float) * 0.01 * customStageHeight2 - numberOfElementOutsideTheScroller * (n + Std.int(value2))), null);
@@ -561,7 +541,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + key2;
         }
         var value3: Float = cast(v04, Float) * 0.01;
-        var paddingX: Int = Std.int(value3 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width));
+        var paddingX: Int = Std.int(value3 * w());
         var boxScroller2: UIBox = this.boxScroller;
         var n3: Int = paddingX - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2);
         var n4: Int = Std.int(this.pixelScale * 20.0);
@@ -643,7 +623,7 @@ class OptionsBase extends Process {
         if (mainStr != null) {
             var text: Text = Assets.makeText(mainStr, null, true, parentFlow);
             text.textAlign = h2d.Text.Align.Center;
-            var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
+            var customStageWidth: Int = w();
             text.maxWidthWanted = customStageWidth;
             text.onResize();
             customStageWidth = Std.int(this.pixelScale * 10.0);
@@ -659,7 +639,7 @@ class OptionsBase extends Process {
         var paddingLeft: Int = Std.int(this.pixelScale * 60.0);
         parentFlow.getProperties(line).paddingLeft = paddingLeft;
         parentFlow.getProperties(line).paddingTop = Std.int(this.pixelScale * (mainStr != null ? -5.0 : 5.0));
-        var scaleX: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - parentFlow.getProperties(line).paddingLeft * 2;
+        var scaleX: Float = w() - parentFlow.getProperties(line).paddingLeft * 2;
         line.scaleX = scaleX;
         var pixelScale: Float = this.pixelScale;
         line.scaleY = pixelScale;
@@ -683,7 +663,7 @@ class OptionsBase extends Process {
         Assets.makeText(mainStr, null, true, subFlow);
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth: Int = w();
             st.maxWidthWanted = Std.int(customStageWidth * 0.75);
             st.onResize();
         }
@@ -698,8 +678,8 @@ class OptionsBase extends Process {
     };
         ow.interactive.propagateEvents = true;
         ow.onAfterReflow = function() {
-        if (ow.outerWidth < (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1) {
-            ow.interactive.width = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1;
+        if (ow.outerWidth < w() >> 1) {
+            ow.interactive.width = w() >> 1;
         }
     };
         ow.reflow();
@@ -723,20 +703,12 @@ class OptionsBase extends Process {
         Assets.makeText(mainStr, null, true, subFlow);
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            customStageWidth = w();
             var rtMax: Float = Std.int(customStageWidth * 0.75);
             st.maxWidthWanted = rtMax;
             st.onResize();
         }
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth2 = hxd.Window.getInstance().width;
-        }
+        customStageWidth2 = w();
         var diff: Int = customStageWidth2 - ow.paddingLeft;
         if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null && bmp.frameData != null) {
             var bmpFrameData: FrameData = bmp.frameData;
@@ -869,9 +841,9 @@ class OptionsBase extends Process {
     };
         ow.onAfterReflow = function(): Void {
             var outerWidth: Int = ow.outerWidth;
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth3: Int = w();
             if (outerWidth < customStageWidth3 >> 1) {
-                var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                var customStageWidth4: Int = w();
                 ow.interactive.width = customStageWidth4 >> 1;
             }
         };
@@ -912,8 +884,8 @@ class OptionsBase extends Process {
         return;
     };
         ow.onAfterReflow = function() {
-        if (ow.outerWidth < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1)) {
-            ow.interactive.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1);
+        if (ow.outerWidth < (w() >> 1)) {
+            ow.interactive.width = (w() >> 1);
         }
     };
         return ow;
@@ -952,13 +924,9 @@ class OptionsBase extends Process {
         ow.onAfterReflow = function() {
         var customStageWidth: Int;
         var outerWidth: Int = ow.outerWidth;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         if (outerWidth < customStageWidth2 >> 1) {
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                customStageWidth = hxd.Window.getInstance().width;
-            }
+            customStageWidth = w();
             ow.interactive.width = customStageWidth >> 1;
         }
     };
@@ -973,12 +941,12 @@ class OptionsBase extends Process {
         ow.minHeight = Std.int(this.pixelScale * 18.0);
         var fName: h2d.Flow = new h2d.Flow(ow);
         fName.horizontalAlign = h2d.Flow.FlowAlign.Right;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         fName.minWidth = fName.maxWidth = customStageWidth >> 1;
         fName.paddingRight = Std.int(this.pixelScale * 30.0);
         var text: Text = Assets.makeText(str, null, true, fName);
         var fIcon: h2d.Flow = new h2d.Flow(ow);
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         fIcon.minWidth = fIcon.maxWidth = customStageWidth2 >> 1;
         fIcon.paddingLeft = Std.int(this.pixelScale * 40.0);
         var controller: tool.Controller = Boot.ME.controller;

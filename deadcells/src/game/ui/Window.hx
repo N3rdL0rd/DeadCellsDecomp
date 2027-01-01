@@ -154,7 +154,7 @@ class Window extends Process {
             flag = false;
         }
         if (!flag) {
-            var i = new h2d.Interactive(cast(Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int), this.win, null);
+            var i = new h2d.Interactive(cast(w(), Int), cast(h(), Int), this.win, null);
             this.tw.createMs(this.root.alpha, 0.0, 300).end(this.destroy);
         }
     }

@@ -2,7 +2,6 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.slib.SpriteLib;
@@ -319,10 +318,10 @@ class PerkSelect extends Process {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         fbMain3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
-        this.tw.createMs(view.fbMain.y, this.fbMain.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(view.fbMain.y, this.fbMain.y + h(), TType.TBurnIn, 150.0).onEnd = function() {
             var fn4: (Void -> Float);
             var fn5: ((Float) -> Void);
             view.tw.createMs(view.fCount.alpha, 1.0, 100.0);
@@ -3934,7 +3933,7 @@ class PerkSelect extends Process {
         var y: Float = this.fControlLabel.y - this.fCount.outerHeight - Std.int(this.pixelScale * 10.0);
         fCount.x = x;
         fCount.y = y;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var coWindowWid: String = "co_windowWid";
         var v02: Null<Float> = Data.gui.byId.get(coWindowWid).v0;
         if (v02 == null) {
@@ -4022,7 +4021,7 @@ class PerkSelect extends Process {
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
         var fbMain: FlowBox = this.fbMain;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         var fbMainBox: UIBox = this.fbMain.box;
         var x5: Float = Std.int(customStageWidth2 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.pixelScale) * 2)) >> 1;
         var y2: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.outerHeight) * 0.5;
@@ -4218,7 +4217,7 @@ class PerkSelect extends Process {
 
                             this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                            this.tw.createMs(this.fbMain.y, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                            this.tw.createMs(this.fbMain.y, this.fbMain.y - (h()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                             if (pr.Game.ME != null) {
                                 pr.Game.ME.resume();
                             }

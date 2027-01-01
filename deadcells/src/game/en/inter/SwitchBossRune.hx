@@ -88,7 +88,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             this.oldFb = this.fb;
             if (add != null) {
 
-                this.sbr.tw.createMs(this.oldFb.x, this.oldFb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * (cast(add, Bool) ? 1 : -1), 200.0).onEnd = this.oldFb.remove;
+                this.sbr.tw.createMs(this.oldFb.x, this.oldFb.x + w() * (cast(add, Bool) ? 1 : -1), 200.0).onEnd = this.oldFb.remove;
             } else {
                 var oldFb3: FlowBox = this.oldFb;
                 if (oldFb3 != null && oldFb3.parent != null) {
@@ -380,7 +380,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         }
         this.fb.reflow();
         var fb3: FlowBox = this.fb;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var n3: Int = customStageWidth - this.fb.outerWidth;
         var fbLeft: Float = n3 >> 1;
         fb3.x = fbLeft;
@@ -392,10 +392,10 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (add != null) {
             var fb5: FlowBox = this.fb;
             var x2: Float = fb5.x;
-            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageWidth2: Int = w();
             fb5.x = x2 - customStageWidth2 * (cast(add, Bool) ? 1 : -1);
 
-            this.sbr.tw.createMs(this.fb.x, this.fb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * (cast(add, Bool) ? 1 : -1), 200.0);
+            this.sbr.tw.createMs(this.fb.x, this.fb.x + w() * (cast(add, Bool) ? 1 : -1), 200.0);
         }
     }
 

@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -129,9 +128,9 @@ class TextInput extends Process {
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         fb2.y = y2 + customStageHeight;
-        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y - h(), 200.0);
     }
 
     public function validate(): Void {
@@ -151,10 +150,10 @@ class TextInput extends Process {
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         blackBG3.scaleY = customStageHeight;
         this.text.onResize();
         this.subText.onResize();
@@ -168,17 +167,17 @@ class TextInput extends Process {
         this.fb.verticalSpacing = Std.int(this.pixelScale * 10.0);
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth2: Int = w();
         fb2.minWidth = fb3.maxWidth = Std.int(customStageWidth2 * 0.5);
         var fb4: FlowBox = this.fb;
         var fb5: FlowBox = this.fb;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight2: Int = h();
         fb4.minHeight = fb5.maxHeight = Std.int(customStageHeight2 * 0.4);
         this.fb.reflow();
         var fb6: FlowBox = this.fb;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth3: Int = w();
         var x: Float = customStageWidth3 - this.fb.outerWidth >> 1;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight3: Int = h();
         var n: Int = customStageHeight3 - this.fb.outerHeight;
         fb6.x = x;
         fb6.y = n >> 1;
@@ -196,7 +195,7 @@ class TextInput extends Process {
         }
         this.controller = null;
         this.tw.createMs(this.blackBG.alpha, 0.0, 200.0);
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y + h(), 200.0);
         this.cd.setS("destroy", 0.2, true, this.destroy);
     }
 

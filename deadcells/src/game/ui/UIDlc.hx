@@ -2,7 +2,6 @@
 package ui;
 
 import tool.GameAction;
-import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -60,11 +59,7 @@ class UIDlc extends Process {
         var arg0FMenu: h2d.Flow = this.fMenu;
         arg0FMenu.x = 0.0;
         this.fMenu.removeChildren();
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            customStageWidth = hxd.Window.getInstance().width;
-        }
+        customStageWidth = w();
         this.mask.width = Std.int((customStageWidth:Float));
         this.fMenu.horizontalSpacing = Std.int(this.pixelScale * 5.0);
         var wid: Int = Std.int(this.pixelScale * 220.0);
@@ -161,11 +156,11 @@ class UIDlc extends Process {
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var customStageHeight: Int = h();
         fb2.y = y2 - customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + h(), TType.TBurnIn, 150.0).onEnd = function() {
 
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
@@ -322,7 +317,7 @@ class UIDlc extends Process {
         this.title.onResize();
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageWidth: Int = w();
         var fbBox: UIBox = this.fb.box;
         var x2: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2)) >> 1;
         var fControlLabelY: Float = this.fControlLabel.y;
@@ -434,7 +429,7 @@ class UIDlc extends Process {
     public function onCancel(): Void {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
         this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+        this.tw.createMs(this.fb.y, this.fb.y - h(), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
         }
