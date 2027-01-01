@@ -138,8 +138,7 @@ class ZDoor extends en.Interactive {
             this.backLayer = Const.DP_ROOM_BACK;
         }
         var slib: SpriteLib = this._level.slib;
-        var frame: Int = 0;
-        var tname: String = (frame >= 0 && slib.groups.exists("ZDoor") && (slib.groups.get("ZDoor") : LibGroup).frames.length > frame ? "ZDoor" : "exitDoor");
+        var tname: String = (slib.exists("ZDoor") ? "ZDoor" : "exitDoor");
         if (this._level.map.forcedBiome == "Castle") {
             var destMapForcedBiome: String = this.destMap.forcedBiome;
             if (destMapForcedBiome != null) {

@@ -149,8 +149,7 @@ class ClockTower extends BiomeDisp {
             for (ct in cornerTiles) {
                 var levelSlib: SpriteLib = this.level.slib;
                 var rpName = ct.tileName;
-                var rpFrame = 0;
-                if (!(rpName != null && rpFrame >= 0 && levelSlib.groups.exists(rpName) && (levelSlib.groups.get(rpName) : LibGroup).frames.length > rpFrame && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) { continue; }
+                if (!(levelSlib.exists(rpName) && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) { continue; }
                     t2 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
                     var dx: Int;
                     var dx2: Int;

@@ -571,7 +571,7 @@ class Cavern extends BiomeDisp {
                     remainingHei = hei - th;
                 }
                 var levelSlib: SpriteLib = this.level.slib;
-                if (0 >= 0 && levelSlib.groups.exists("woodenBeamTop") && (levelSlib.groups.get("woodenBeamTop") : LibGroup).frames.length > 0) {
+                if (levelSlib.exists("woodenBeamTop")) {
                     t = this.level.slib.getTileRandom("woodenBeamTop", 0.0, 0.0, this.rng.random, null);
                     th = Std.int(t.height / 24.0);
                     if (remainingHei >= th) {

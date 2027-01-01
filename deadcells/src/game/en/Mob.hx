@@ -4855,7 +4855,7 @@ class Mob extends Entity {
         var flag2: Bool;
         if (this.allowHitOverlapAnims && a.hitResult == HitResult.Critical) {
             var sprLib: SpriteLib = this.spr.lib;
-            flag2 = 0 >= 0 && sprLib.groups.exists("breach") && (sprLib.groups.get("breach") : LibGroup).frames.length > 0;
+            flag2 = sprLib.exists("breach");
         } else {
             flag2 = false;
         }
@@ -4872,7 +4872,7 @@ class Mob extends Entity {
         var flag4: Bool;
         if (this.allowHitOverlapAnims && a.dmgType == DamageType.Physical && a.hitResult != HitResult.Critical) {
             var sprLib2: SpriteLib = this.spr.lib;
-            flag4 = 0 >= 0 && sprLib2.groups.exists("hit") && (sprLib2.groups.get("hit") : LibGroup).frames.length > 0;
+            flag4 = sprLib2.exists("hit");
         } else {
             flag4 = false;
         }
@@ -5385,7 +5385,7 @@ class Mob extends Entity {
         this.setAffectS(8, this.breachStunDuration);
         this._level.fx.breach(a);
         var sprLib: SpriteLib = this.spr.lib;
-        if (0 >= 0 && sprLib.groups.exists("breach") && (sprLib.groups.get("breach") : LibGroup).frames.length > 0) {
+        if (sprLib.exists("breach")) {
             this.spr.get_anim().play("breach", null, null).setSpeed(1.25);
         }
         Boot.ME.slowMo(0.05, 0.3, null, null);

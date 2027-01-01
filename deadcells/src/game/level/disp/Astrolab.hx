@@ -364,8 +364,7 @@ class Astrolab extends BiomeDisp {
                 for (ct in cornerTiles) {
                     var levelSlib: SpriteLib = this.level.slib;
                     var tileName: String = ct.tileName;
-                    var zero: Int = 0;
-                    if (tileName != null && zero >= 0 && levelSlib.groups.exists(tileName) && (levelSlib.groups.get(tileName) : LibGroup).frames.length > zero && c.wid >= ct.angleSize && c.hei >= ct.angleSize) {
+                    if (levelSlib.exists(tileName) && c.wid >= ct.angleSize && c.hei >= ct.angleSize) {
                         var t: h2d.Tile = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
                         var dx: Int = (hdir > 0 ? -ct.angleSize : ct.angleSize);
                         var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);

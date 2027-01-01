@@ -1529,28 +1529,23 @@ class Assets {
         }
         if (spr != null && spr.lib != null) {
             var rpLib2776 = spr.lib;
-            var rpFrame2776 = 0;
-            if (rpFrame2776 >= 0 && rpLib2776.groups.exists("idle") && (rpLib2776.groups.get("idle") : LibGroup).frames.length > rpFrame2776) {
+            if (rpLib2776.exists("idle")) {
                 spr.get_anim().play("idle", null, null).loop(null);
             } else {
                 var rpLib2779 = spr.lib;
-                var rpFrame2779 = 0;
-                if (rpFrame2779 >= 0 && rpLib2779.groups.exists("Idle") && (rpLib2779.groups.get("Idle") : LibGroup).frames.length > rpFrame2779) {
+                if (rpLib2779.exists("Idle")) {
                     spr.get_anim().play("Idle", null, null).loop(null);
                 } else {
                     var rpLib2782 = spr.lib;
-                    var rpFrame2782 = 0;
-                    if (rpFrame2782 >= 0 && rpLib2782.groups.exists("fly") && (rpLib2782.groups.get("fly") : LibGroup).frames.length > rpFrame2782) {
+                    if (rpLib2782.exists("fly")) {
                         spr.get_anim().play("fly", null, null).loop(null);
                     } else {
                         var rpLib2785 = spr.lib;
-                        var rpFrame2785 = 0;
-                        if (rpFrame2785 >= 0 && rpLib2785.groups.exists("heroTrackerIdleA") && (rpLib2785.groups.get("heroTrackerIdleA") : LibGroup).frames.length > rpFrame2785) {
+                        if (rpLib2785.exists("heroTrackerIdleA")) {
                             spr.get_anim().play("heroTrackerIdleA", null, null).loop(null);
                         } else {
                             var rpLib2788 = spr.lib;
-                            var rpFrame2788 = 0;
-                            if (rpFrame2788 >= 0 && rpLib2788.groups.exists("behemothWalkIdleA") && (rpLib2788.groups.get("behemothWalkIdleA") : LibGroup).frames.length > rpFrame2788) {
+                            if (rpLib2788.exists("behemothWalkIdleA")) {
                                 spr.get_anim().play("behemothWalkIdleA", null, null).loop(null);
                             }
                         }

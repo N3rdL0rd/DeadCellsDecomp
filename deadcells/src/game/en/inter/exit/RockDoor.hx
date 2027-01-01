@@ -141,8 +141,7 @@ class RockDoor extends en.inter.Exit {
         }
         var slib: SpriteLib = this._level.slib;
         var str: String = tname + "Background";
-        var zero: Int = 0;
-        if (str != null && zero >= 0 && slib.groups.exists(str) && (slib.groups.get(str) : LibGroup).frames.length > zero) {
+        if (slib.exists(str)) {
             var hSprite2: HSprite = this._level.slib.h_get(tname + "Background", 0.5, 1);
             this.sprBg = hSprite2;
             this._level.scroller.addChildAt(this.sprBg, layer);
@@ -208,8 +207,7 @@ class RockDoor extends en.inter.Exit {
             }
             tname = tname + dest.id.toString();
             var slib: SpriteLib = this._level.slib;
-            var zero: Int = 0;
-            if (!(tname != null && zero >= 0 && slib.groups.exists(tname) && (slib.groups.get(tname) : LibGroup).frames.length > zero)) {
+            if (!(slib.exists(tname))) {
                 tname = "exitDoor";
             }
         } else {

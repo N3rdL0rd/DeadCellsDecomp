@@ -1656,23 +1656,23 @@ class Lighthouse extends DynamicBiomeDisp {
         this.renderLadders();
         var availableStamps: RandDeck<{ var size: Int; var id: String; }> = new RandDeck(this.rng.random);
         var levelSlib: SpriteLib = self.level.slib;
-        if (0 >= 0 && levelSlib.groups.exists("stampWallSmall") && (levelSlib.groups.get("stampWallSmall") : LibGroup).frames.length > 0) {
+        if (levelSlib.exists("stampWallSmall")) {
             availableStamps.push({ size: 1, id: "stampWallSmall" });
         }
         var levelSlib2: SpriteLib = self.level.slib;
-        if (0 >= 0 && levelSlib2.groups.exists("stampWallMedium") && (levelSlib2.groups.get("stampWallMedium") : LibGroup).frames.length > 0) {
+        if (levelSlib2.exists("stampWallMedium")) {
             availableStamps.push({ size: 2, id: "stampWallMedium" });
         }
         var levelSlib3: SpriteLib = self.level.slib;
-        if (0 >= 0 && levelSlib3.groups.exists("stampWallBig") && (levelSlib3.groups.get("stampWallBig") : LibGroup).frames.length > 0) {
+        if (levelSlib3.exists("stampWallBig")) {
             availableStamps.push({ size: 3, id: "stampWallBig" });
         }
         var levelSlib4: SpriteLib = self.level.slib;
-        if (0 >= 0 && levelSlib4.groups.exists("stampWallHuge") && (levelSlib4.groups.get("stampWallHuge") : LibGroup).frames.length > 0) {
+        if (levelSlib4.exists("stampWallHuge")) {
             availableStamps.push({ size: 4, id: "stampWallHuge" });
         }
         var levelSlib5: SpriteLib = self.level.slib;
-        if (0 >= 0 && levelSlib5.groups.exists("stampWallGigantic") && (levelSlib5.groups.get("stampWallGigantic") : LibGroup).frames.length > 0) {
+        if (levelSlib5.exists("stampWallGigantic")) {
             availableStamps.push({ size: 6, id: "stampWallGigantic" });
         }
         if (availableStamps.size > 0) {

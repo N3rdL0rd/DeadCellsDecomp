@@ -89,8 +89,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
                     return spriteLib.getTileRandom(noBloodSpriteName, pivotX, pivotY, rndFunc, flipMode);
                 }
             }
-            var zero: Int = 0;
-            if (spriteName != null && zero >= 0 && spriteLib.groups.exists(spriteName) && (spriteLib.groups.get(spriteName) : LibGroup).frames.length > zero) {
+            if (spriteLib.exists(spriteName)) {
                 return spriteLib.getTileRandom(spriteName, pivotX, pivotY, rndFunc, flipMode);
             }
         }

@@ -70,8 +70,7 @@ class BossRushDoor extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var glowSpriteName: String = spriteName + "_glow";
         var slib: SpriteLib = this._level.slib;
-        var zero: Int = 0;
-        if (glowSpriteName != null && zero >= 0 && slib.groups.exists(glowSpriteName) && (slib.groups.get(glowSpriteName) : LibGroup).frames.length > zero) {
+        if (slib.exists(glowSpriteName)) {
             var hSprite: HSprite = this._level.slib.h_get(glowSpriteName, 0, 0.5, 1, this.spr);
             this.glowSprite = hSprite;
         }

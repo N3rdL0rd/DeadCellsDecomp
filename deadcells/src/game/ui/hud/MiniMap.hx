@@ -573,8 +573,7 @@ class MiniMap extends Process {
         var flag: Bool;
         if (iconId != null) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var zero: Int = 0;
-            flag = !(iconId != null && zero >= 0 && assetsGameElements.groups.exists(iconId) && (assetsGameElements.groups.get(iconId) : LibGroup).frames.length > zero);
+            flag = !(assetsGameElements.exists(iconId));
         } else {
             flag = false;
         }

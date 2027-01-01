@@ -929,7 +929,7 @@ if (t <= 0.0) {
             var flag: Bool;
             if (this.spr != null) {
                 var sprLib: SpriteLib = this.spr.lib;
-                flag = 0 >= 0 && sprLib.groups.exists("magicArrow") && (sprLib.groups.get("magicArrow") : LibGroup).frames.length > 0;
+                flag = sprLib.exists("magicArrow");
             } else {
                 flag = false;
             }

@@ -416,7 +416,7 @@ class Bank extends BiomeDisp {
 
     public override function renderStructures(): Void {
         var levelSlib: SpriteLib = this.level.slib;
-        if (0 >= 0 && levelSlib.groups.exists("columnTile") && (levelSlib.groups.get("columnTile") : LibGroup).frames.length > 0) {
+        if (levelSlib.exists("columnTile")) {
             for (r in this.level.map.rooms) {
                 for (m in r.getMarkersOfType("UnderStructure")) {
                     var rng: Rand;
@@ -469,7 +469,7 @@ class Bank extends BiomeDisp {
                     var levelSlib2: SpriteLib = this.level.slib;
                     var t: h2d.Tile;
                     var th: Int;
-                    if (0 >= 0 && levelSlib2.groups.exists("columnTileTop") && (levelSlib2.groups.get("columnTileTop") : LibGroup).frames.length > 0) {
+                    if (levelSlib2.exists("columnTileTop")) {
                         t = this.level.slib.getTileRandom("column/columnTileTop", 0.0, 0.0, this.rng.random, null);
                         th = Std.int(t.height / 24.0);
                         if (hei >= th) {

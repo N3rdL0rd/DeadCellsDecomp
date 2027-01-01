@@ -131,8 +131,7 @@ class Text extends h2d.HtmlText {
         var shouldResize: Bool = false;
         while (true) {
             var assetsUi: SpriteLib = Assets.ui;
-            var frame: Int = cast 0;
-            if (k != null && frame >= 0 && assetsUi.groups.exists(k) && (assetsUi.groups.get(k) : LibGroup).frames.length > frame || curIndex < 0) {
+            if (assetsUi.exists(k) || curIndex < 0) {
                 break;
             }
             curIndex--;

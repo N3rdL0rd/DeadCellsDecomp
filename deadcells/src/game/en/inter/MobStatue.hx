@@ -50,8 +50,7 @@ class MobStatue extends Entity {
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
         var sprLib: SpriteLib = this.spr.lib;
-        var rtFirstFrame = 0;
-        if (rtFirstFrame >= 0 && sprLib.groups.exists("atkA") && (sprLib.groups.get("atkA") : LibGroup).frames.length > rtFirstFrame) {
+        if (sprLib.exists("atkA")) {
             var spr2: HSprite = this.spr;
             var rtLibA:SpriteLib = null;
             var rtFrameA = 0;

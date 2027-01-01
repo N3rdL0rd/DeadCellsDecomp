@@ -512,8 +512,7 @@ class DookuCastle extends BiomeDisp {
             str = "alcovestatue_" + frame;
             fireFxSprName = str + "_fx";
             levelSlib3 = this.level.slib;
-            var value = 0;
-            if (fireFxSprName != null && value >= 0 && levelSlib3.groups.exists(fireFxSprName) && (levelSlib3.groups.get(fireFxSprName) : LibGroup).frames.length > value) {
+            if (levelSlib3.exists(fireFxSprName)) {
                 levelSlib2 = this.level.slib;
                 sbLevelBackAdd = this.sbLevelBackAdd;
                 str2 = "alcovestatue_" + frame;

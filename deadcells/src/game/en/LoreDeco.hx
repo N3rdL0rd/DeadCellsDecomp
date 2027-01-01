@@ -435,7 +435,7 @@ class LoreDeco {
         var atlas: SpriteLib = (this.customAtlas != null ? Assets.lib.get("atlas/" + this.customAtlas + ".atlas") : this.lDisp.level.slib);
         var spriteName2: String = this.spriteName;
         var zero: Int = 0;
-        if (spriteName2 != null && zero >= 0 && atlas.groups.exists(spriteName2) && (atlas.groups.get(spriteName2) : LibGroup).frames.length > zero) {
+        if (atlas.exists(spriteName2)) {
             return atlas;
         }
         atlas = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);

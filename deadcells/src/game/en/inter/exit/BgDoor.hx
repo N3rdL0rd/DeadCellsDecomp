@@ -254,8 +254,7 @@ class BgDoor extends en.inter.Exit {
             var tname2: String = tname + dest.id.toString();
             tname = tname2;
             var slib: SpriteLib = this.slib;
-            var zero: Int = 0;
-            if (!(tname2 != null && zero >= 0 && slib.groups.exists(tname2) && (slib.groups.get(tname2) : LibGroup).frames.length > zero)) {
+            if (!(slib.exists(tname2))) {
                 tname = "exitDoor";
             }
         } else {
