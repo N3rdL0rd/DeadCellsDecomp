@@ -1074,8 +1074,7 @@ class LoreManager implements hxbit.Serializable {
                     }, 0, "");
                 case LE_InvItem(i):
                     this.gc.cm.__add(() -> {
-        var itemDrop: en.inter.ItemDrop = new en.inter.ItemDrop(this.level, by.cx, by.cy, i, true, false);
-        itemDrop.init();
+        var itemDrop: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this.level, by.cx, by.cy, i, true);
         itemDrop.dx = 0.0;
         return;
     }, 0, null);
@@ -1272,8 +1271,7 @@ class LoreManager implements hxbit.Serializable {
                 var ig: ItemGen = new ItemGen(Std.random(999999), false);
                 ig.generateStats(tridentItem, pr.Game.ME.user, 0, true, true, (null : Array<String>));
                 ig.finalizeLegendary(tridentItem);
-                var e2: en.inter.ItemDrop = new en.inter.ItemDrop(this.level, e.cx, e.cy, tridentItem, true, false);
-                e2.init();
+                var e2: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this.level, e.cx, e.cy, tridentItem, true);
                 e2.onDropAsLoot();
                 e2.dx = 0.12 * pr.Game.ME.hero.dir;
             case "guacameleeChickenEvent":
@@ -1464,15 +1462,13 @@ class LoreManager implements hxbit.Serializable {
                     if (examinableId != null) {
                         continue;
                     }
-                    var e2 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
-                    e2.init();
+                    var e2: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this.level, e.cx, e.cy, i, true);
                     e2.dx = 0.12 * (by == null ? e2.dir : ((e2.cx + e2.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
                 case LoreEventExaminableDrop(i, eid):
                     if (examinableId == null || eid != examinableId) {
                         continue;
                     }
-                    var e2 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
-                    e2.init();
+                    var e2: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this.level, e.cx, e.cy, i, true);
                     e2.dx = 0.12 * (by == null ? e2.dir : ((e2.cx + e2.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
                 default:
             }

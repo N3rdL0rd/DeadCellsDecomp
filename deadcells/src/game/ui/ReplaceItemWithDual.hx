@@ -208,7 +208,7 @@ class ReplaceItemWithDual extends Process {
         this.item.posID = (this.curDesc == this.liDesc ? 0 : 1);
         if (this.curDesc.ii != null) {
             var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
-            (new en.inter.ItemDrop(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false, false)).init();
+            en.inter.ItemDrop.spawn(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false);
         }
         var offDesc: NewItemDesc = (this.curDesc == this.riDesc ? this.liDesc : this.riDesc);
         var flag: Bool;
@@ -250,7 +250,7 @@ class ReplaceItemWithDual extends Process {
                 flag3 = false;
             }
             if (flag3) {
-                (new en.inter.ItemDrop(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, ioff, false, false)).init();
+                en.inter.ItemDrop.spawn(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, ioff, false);
             }
         }
         this.endCb(true);

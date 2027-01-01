@@ -247,8 +247,7 @@ class StaphyRoomCine extends GameCinematic {
     }
 
     public function dropKey(cx: Int, cy: Int): Void {
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(pr.Game.ME.curLevel, cx, cy, tool.InventItem.fromItem("ShipwreckKey", null), true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(pr.Game.ME.curLevel, cx, cy, tool.InventItem.fromItem("ShipwreckKey", null), true);
         e.dx = 0.2;
         e.dy = -0.2;
     }
@@ -256,8 +255,7 @@ class StaphyRoomCine extends GameCinematic {
     public function dropLilStaphy(cx: Int, cy: Int): Void {
         var activeItem: tool.InventItem = pr.Game.ME.hero.inventory.getActiveOn(0);
         if (activeItem != null) {
-            var e: en.inter.ItemDrop = new en.inter.ItemDrop(pr.Game.ME.curLevel, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, activeItem, false, false);
-            e.init();
+            var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(pr.Game.ME.curLevel, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, activeItem, false);
             e.dx = this.hero.dir * 0.2;
             e.dy = -0.2;
             pr.Game.ME.hero.inventory.remove(activeItem);

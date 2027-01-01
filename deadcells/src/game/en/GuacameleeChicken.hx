@@ -120,8 +120,7 @@ class GuacameleeChicken extends Entity {
     public function dropItem(k: String): Void {
         this._level.game.user.itemMeta.unlockItem(k);
         var i: tool.InventItem = tool.InventItem.fromItem(k, this._level.map.lootLevel);
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, i, true);
         e.onDropAsLoot();
         e.dx = 0.25 * this._level.game.hero.dir;
     }

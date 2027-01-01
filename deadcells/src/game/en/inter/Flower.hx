@@ -100,8 +100,7 @@ class Flower extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("CourtyardKey", null), true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("CourtyardKey", null), true);
         e.dx = (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
         e.dy = -0.6;
         var fx2: Fx = this._level.fx;

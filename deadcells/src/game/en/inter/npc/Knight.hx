@@ -400,8 +400,7 @@ class Knight extends en.inter.Npc {
             e.dx = -this.dir * 0.25;
             e.dy = -0.3;
         }
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx - this.dir * 2, this.cy, tool.InventItem.fromItem("HugeGem", this._level.map.lootLevel), true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx - this.dir * 2, this.cy, tool.InventItem.fromItem("HugeGem", this._level.map.lootLevel), true);
         e.dx = -this.dir * 0.4;
         e.dy = -0.2;
     }

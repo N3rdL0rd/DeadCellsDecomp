@@ -37,6 +37,13 @@ class ItemDrop extends en.Interactive {
     public var icon: Icon;
     public var lockIcon: HSprite;
 
+    /** A new dropped item, initialised. **/
+    extern public static inline function spawn(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, isNew: Bool, inArmory: Bool = false): en.inter.ItemDrop {
+        var e: en.inter.ItemDrop = new en.inter.ItemDrop(lvl, x, y, i, isNew, inArmory);
+        e.init();
+        return e;
+    }
+
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, isNew: Bool, inArmory: Bool = false) {
         var enumParam: String;
         var str: String;

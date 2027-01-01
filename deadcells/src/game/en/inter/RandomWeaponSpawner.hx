@@ -91,8 +91,7 @@ class RandomWeaponSpawner extends Entity {
         if (itemToSpawn != null) {
             en.inter.RandomWeaponSpawner.lootGen.finalizeItem(itemToSpawn, null, (null : level.Room), null);
             this.applyQualities(itemToSpawn);
-            var spawnedItem: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, itemToSpawn, true, inArmory);
-            spawnedItem.init();
+            var spawnedItem: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, itemToSpawn, true, inArmory);
             spawnedItem.setPosCase(spawnedItem.cx, spawnedItem.cy, this.xr, this.yr);
             return spawnedItem;
         }

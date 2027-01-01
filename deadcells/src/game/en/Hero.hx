@@ -2801,7 +2801,7 @@ class Hero extends Entity {
                     }
                     if (flag) {
                         old = this.dropAndUpdateItem(old);
-                        (new en.inter.ItemDrop(this._level, this.cx, this.cy, old, false, false)).init();
+                        en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, old, false);
                     }
                 }
             }
@@ -2843,7 +2843,7 @@ class Hero extends Entity {
                 old = this.inventory.getTalisman();
                 if (old != null) {
                     old = this.dropAndUpdateItem(old);
-                    (new en.inter.ItemDrop(this._level, this.cx, this.cy, old, false, false)).init();
+                    en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, old, false);
                 }
             } else {
                 if (i._itemData == null) {
@@ -2924,12 +2924,12 @@ class Hero extends Entity {
                     old = this.inventory.getEquippedWeaponOn(0);
                     if (old != null) {
                         old = this.dropAndUpdateItem(old);
-                        (new en.inter.ItemDrop(this._level, this.cx, this.cy, old, false, false)).init();
+                        en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, old, false);
                     }
                     old = this.inventory.getEquippedWeaponOn(1);
                     if (old != null) {
                         old = this.dropAndUpdateItem(old);
-                        (new en.inter.ItemDrop(this._level, this.cx, this.cy, old, false, false)).init();
+                        en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, old, false);
                     }
                 }
             }
@@ -8374,7 +8374,7 @@ class Hero extends Entity {
                             this.tutoTip.hide();
                         }
                         if (bpItem != null) {
-                            (new en.inter.ItemDrop(this._level, this.cx, this.cy, bpItem, false, false)).init();
+                            en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, bpItem, false);
                         }
                     }
                 }

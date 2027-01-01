@@ -5865,8 +5865,7 @@ class Mob extends Entity {
                     d.destroy();
                 }
             }
-            var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, item, false, false);
-            e.init();
+            var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, item, false);
             e.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
             e.dx = this.dir * 0.3;
             e.dy = -0.4;

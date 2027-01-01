@@ -262,8 +262,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         var lootGen: level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
         var nb: Null<Bool> = null;
         lootGen.finalizeItem(i, null, nb, null, null);
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, Std.int(this.get_interactX() / 24.0), Std.int(this.get_interactY() / 24.0) - 1, i, true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, Std.int(this.get_interactX() / 24.0), Std.int(this.get_interactY() / 24.0) - 1, i, true);
         e.onDropAsLoot();
         e.dx = 0.8 * this.dir;
     }

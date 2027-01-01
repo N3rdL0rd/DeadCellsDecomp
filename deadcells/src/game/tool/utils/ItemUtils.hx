@@ -37,8 +37,7 @@ class ItemUtils {
         }
         lootGen.finalizeItem(inventItem, null, (null : level.Room), null);
         ig.generateStats(inventItem, game.user, quality, inventItem.hasAffix("Legendary"), (null : Array<String>));
-        var item: en.inter.ItemDrop = new en.inter.ItemDrop(game.curLevel, cx, cy, inventItem, true, false);
-        item.init();
+        var item: en.inter.ItemDrop = en.inter.ItemDrop.spawn(game.curLevel, cx, cy, inventItem, true);
         item.onDropAsLoot();
         item.dx = 0.15 * game.hero.dir;
         return item;

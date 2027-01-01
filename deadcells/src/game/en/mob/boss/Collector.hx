@@ -2833,8 +2833,7 @@ class Collector extends en.mob.Boss {
     public function loseDrink(): Void {
         this.hasDrink = false;
         Boot.ME.slowMo(2.0, 0.3, null, null);
-        var collDrink: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("SpecialFlask", null), true, false);
-        collDrink.init();
+        var collDrink: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("SpecialFlask", null), true);
         var gameHero: en.Hero = this._level.game.hero;
         collDrink.dx = 0.75 * ((gameHero.cx + gameHero.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
         collDrink.dy = -0.7;

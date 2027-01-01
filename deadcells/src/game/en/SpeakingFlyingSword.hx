@@ -94,8 +94,7 @@ class SpeakingFlyingSword extends Entity {
     public function forceEquipItem(): Void {
         var activeItem: tool.InventItem = this._level.game.hero.inventory.getActiveOn(0);
         if (activeItem != null) {
-            var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this._level.game.hero.cx, this._level.game.hero.cy, activeItem, false, false);
-            e.init();
+            var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this._level.game.hero.cx, this._level.game.hero.cy, activeItem, false);
             e.dx = -this.dir * 0.2;
             e.dy = -0.2;
             this._level.game.hero.inventory.remove(activeItem);

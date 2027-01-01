@@ -2265,7 +2265,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 str = var103;
                         }
                         if (str == null) {
-                            if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
+                            if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx, cy, i)).init(); } else {                                                 en.inter.ItemDrop.spawn(this, cx, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory"); }
                         } else {
                             switch (str) {
                                 case "AllUp", "BossRushUp":
@@ -2330,7 +2330,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                         (new en.inter.UpgradeShrine(this, cx, cy, i)).init();
                                     }
                                 default:
-                                    if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
+                                    if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx, cy, i)).init(); } else {                                                 en.inter.ItemDrop.spawn(this, cx, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory"); }
                             }
                         }
                     case FreeBlueprint(cx, cy, k, alt):
@@ -2339,7 +2339,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         } else {
                             if (r.rType != "FlaskRoom" && r.rType != "TubeEntrance") {
                                 if (alt != null) {
-                                    (new en.inter.ItemDrop(this, cx, cy, alt, true, false)).init();
+                                    en.inter.ItemDrop.spawn(this, cx, cy, alt, true);
                                     var n2: Int = 0;
                                     var hiddenTriggers: Array<en.inter.HiddenTrigger> = this.getEntities(en.inter.HiddenTrigger);
                                     while (true) {
@@ -5819,10 +5819,10 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     new HomunculusAnal(hom, mainBody, false, this.game.user.heroSkin);
                     m = r.getMarker("PreviousMoney", null);
                     if (this.game.user.deathMoney > 0) {
-                        (new en.inter.ItemDrop(this, r.x + m.cx, r.y + m.cy, tool.InventItem.fromItem("DeathMoney", null), true, false)).init();
+                        en.inter.ItemDrop.spawn(this, r.x + m.cx, r.y + m.cy, tool.InventItem.fromItem("DeathMoney", null), true);
                     }
                     if (this.game.user.deathCells > 0) {
-                        (new en.inter.ItemDrop(this, r.x + m.cx + 2, r.y + m.cy, tool.InventItem.fromItem("DeathCells", null), true, false)).init();
+                        en.inter.ItemDrop.spawn(this, r.x + m.cx + 2, r.y + m.cy, tool.InventItem.fromItem("DeathCells", null), true);
                     }
                 }
             case "TwitchDoor":    }

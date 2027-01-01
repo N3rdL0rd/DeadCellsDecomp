@@ -40,7 +40,7 @@ class ExitToRichterCastle extends en.Interactive {
     public override function init(): Void {
         super.init();
         if (this._level.game.user.deathCells > 0) {
-            (new en.inter.ItemDrop(this._level, this.cx - 4, this.cy, tool.InventItem.fromItem("DeathCells", null), true, false)).init();
+            en.inter.ItemDrop.spawn(this._level, this.cx - 4, this.cy, tool.InventItem.fromItem("DeathCells", null), true);
         }
         var userStory: tool.StoryManager = this._level.game.user.story;
         var counter: Null<Int> = (userStory.counters.exists("richterCastleComplete") ? userStory.counters.get("richterCastleComplete") : 0);

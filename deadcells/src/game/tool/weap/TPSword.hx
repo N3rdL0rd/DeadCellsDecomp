@@ -49,7 +49,7 @@ class TPSword extends tool.Weapon {
                 }
                 this.owner._level.fx.customMask(15843890, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                 this.owner._level.fx.dust((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 48.0, 60, 15843890);
-                (new en.inter.ItemDrop(game.curLevel, owner.cx, owner.cy, newItem, false, false)).init();
+                en.inter.ItemDrop.spawn(game.curLevel, owner.cx, owner.cy, newItem, false);
                 game.data.gameFlags.set("AlucardFullSet", 1);
             }
         }

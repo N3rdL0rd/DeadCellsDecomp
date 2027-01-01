@@ -412,8 +412,7 @@ class TreasureChest extends en.Interactive {
                     e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
                     e.dy = -(0.3 + Math.random() * 0.3);
                 } else {
-                    var e2: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.popIdx == 0, false);
-                    e2.init();
+                    var e2: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy - 1, c, this.popIdx == 0);
                     if (hasMultipleItem) {
                         var maxVel: Int = 50;
                         var negMaxVel: Float = -maxVel;

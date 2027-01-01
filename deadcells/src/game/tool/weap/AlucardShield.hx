@@ -39,7 +39,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 var owner2: en.Hero;
                 owner2 = this.owner;
                 this.owner._level.fx.dust((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 15843890);
-                (new en.inter.ItemDrop(game.curLevel, this.owner.cx, this.owner.cy, newItem, false, false)).init();
+                en.inter.ItemDrop.spawn(game.curLevel, this.owner.cx, this.owner.cy, newItem, false);
                 game.data.gameFlags.set("AlucardFullSet", 1);
             }
         }

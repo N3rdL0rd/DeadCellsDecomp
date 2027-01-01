@@ -84,8 +84,7 @@ class TentacleDLC3Cine extends GameCinematic {
     }
 
     public function dropKey(): Void {
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(pr.Game.ME.curLevel, this.tentacle.spot, this.tentacle.cy, tool.InventItem.fromItem("ShipwreckKey", null), true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(pr.Game.ME.curLevel, this.tentacle.spot, this.tentacle.cy, tool.InventItem.fromItem("ShipwreckKey", null), true);
         e.dx = this.tentacle.dir * 0.2;
         e.dy = -0.2;
     }

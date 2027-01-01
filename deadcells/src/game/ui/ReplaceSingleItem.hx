@@ -140,7 +140,7 @@ class ReplaceSingleItem extends Process {
         }
         if (this.oldItem != null) {
             var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.oldItem);
-            (new en.inter.ItemDrop(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false, false)).init();
+            en.inter.ItemDrop.spawn(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false);
         }
         this.endCb(true);
         pr.Game.ME.hero.onEquipedItemsChange();

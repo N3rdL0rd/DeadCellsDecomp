@@ -108,8 +108,7 @@ class MariaCat extends en.Mob {
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
         super.lockAiS(2.0);
-        var key: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("MariaCatKey", null), true, false);
-        key.init();
+        var key: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("MariaCatKey", null), true);
         key.dx = 0.15;
         key.dy = -0.3;
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);

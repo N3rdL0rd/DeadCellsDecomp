@@ -153,8 +153,7 @@ class HiddenGroundBlock extends en.Interactive {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.5, 0.25);
         }
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, this.item, true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy - 1, this.item, true);
         e.xr = 0.5;
         e.yr = 1.0;
         var rand: Float = 0.05 + Math.random() * 0.020000000000000004;

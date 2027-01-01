@@ -2925,8 +2925,7 @@ class DefaultPause extends Pause {
         this.showHUDonClose = false;
         this.locked = true;
         var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(pr.Game.ME.hero.inventory.getBackpackWeapon());
-        var drop: en.inter.ItemDrop = new en.inter.ItemDrop(pr.Game.ME.hero._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false, false);
-        drop.init();
+        var drop: en.inter.ItemDrop = en.inter.ItemDrop.spawn(pr.Game.ME.hero._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false);
         this.uponClosing = () -> drop.onActivate(pr.Game.ME.hero, false);
     }
 

@@ -32,8 +32,7 @@ class BankDoorSign extends en.Interactive {
         @:bypassAccessor this.dir = dir;
         if (cast(pr.Game.ME.getBiomeVisitCount("Bank"), Int) > 1 && !this.droppedKey) {
             this.droppedKey = true;
-            var key: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true, false);
-            key.init();
+            var key: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true);
             key.dx = 0.65;
             key.dy = -0.6;
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);

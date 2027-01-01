@@ -1110,8 +1110,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
             var i:tool.InventItem = tool.InventItem.fromItem("NunchuckPan", this._level.map.lootLevel);
             var lootGen:level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
             lootGen.finalizeItem(i, null, (null : Null<Bool>), null, null);
-            var e:en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.lastStablePt.cx, this.lastStablePt.cy, i, true, false);
-            e.init();
+            var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.lastStablePt.cx, this.lastStablePt.cy, i, true);
             e.onDropAsLoot();
             e.dx = 0.15 * this._level.game.hero.dir;
         }

@@ -30,7 +30,7 @@ class MerchantPan extends en.Interactive {
         haxe.Timer.delay(function() {
         var i: tool.InventItem = tool.InventItem.fromItem(en.inter.MerchantPan.k, null).clone(false, null);
         this._level.game.user.itemMeta.unlockItem(en.inter.MerchantPan.k);
-        (new en.inter.ItemDrop(this._level, this.cx, this.cy, i, false, false)).init();
+        en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, i, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
     }, 1000);
     }

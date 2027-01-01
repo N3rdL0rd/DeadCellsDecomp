@@ -47,7 +47,7 @@ class Fountain extends en.Interactive {
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (cast(roomAt2.genData.flaskRefill, Bool)) {
-                (new en.inter.ItemDrop(this._level, this.cx + (2 + Std.random(3)) * (Std.random(2) * 2 - 1), this.cy, tool.InventItem.fromItem("FlaskRefill", null), false, false)).init();
+                en.inter.ItemDrop.spawn(this._level, this.cx + (2 + Std.random(3)) * (Std.random(2) * 2 - 1), this.cy, tool.InventItem.fromItem("FlaskRefill", null), false);
             }
         }
     }

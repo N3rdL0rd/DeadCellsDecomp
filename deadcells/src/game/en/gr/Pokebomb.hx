@@ -37,8 +37,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
     }
 
     public function dropItem(i: tool.InventItem): en.inter.ItemDrop {
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, false, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, i, false);
         super.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         e.dx = this.dir * 0.3;
         e.dy = -0.4;

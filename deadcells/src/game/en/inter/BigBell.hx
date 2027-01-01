@@ -102,7 +102,7 @@ class BigBell extends en.Interactive {
             } else {
                 this.bellActive = true;
                 if (this.bellId == 3 && !this.cd.hasSetS("dropKey", 99999.0, false)) {
-                    (new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TowerSecretKey", null), true, false)).init();
+                    en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("TowerSecretKey", null), true);
                 }
             }
         }

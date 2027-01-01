@@ -326,8 +326,7 @@ class Gardener extends en.Interactive {
     }
 
     public function dropKey(): Void {
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("GreenhouseKey", null), true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, tool.InventItem.fromItem("GreenhouseKey", null), true);
         e.dx = -this.dir * 0.2;
         e.dy = -0.2;
     }

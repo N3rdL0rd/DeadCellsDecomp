@@ -83,8 +83,7 @@ class BankEntrance extends GameCinematic {
     }
 
     public function dropKey(hasBanker: Bool): Void {
-        var key: en.inter.ItemDrop = new en.inter.ItemDrop(pr.Game.ME.curLevel, this.walkTo.cx, this.walkTo.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true, false);
-        key.init();
+        var key: en.inter.ItemDrop = en.inter.ItemDrop.spawn(pr.Game.ME.curLevel, this.walkTo.cx, this.walkTo.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true);
         key.dx = 0.56;
         key.dy = -0.6;
         var curLevelLAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;

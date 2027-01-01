@@ -228,8 +228,7 @@ class HiddenBlock extends en.Interactive {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.5, 0.25);
         }
-        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, true, false);
-        e.init();
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, this.item, true);
         var e1Cd: tool.Cooldown = e.cd;
         e1Cd.setF("useLocked", 0.2 * e.cd.baseFps, false);
         e.xr = (this.dir == 1 ? 0.6 : 0.4);
