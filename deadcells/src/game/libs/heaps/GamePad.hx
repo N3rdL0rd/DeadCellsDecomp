@@ -4,7 +4,37 @@ package libs.heaps;
 class GamePad {
     public static var ALL: Array<libs.heaps.GamePad> = [];
     public static var AVAILABLE_DEVICES: Array<hxd.Pad>;
-    public static var MAPPING: Array<Int>;  // initializer not recovered
+    /** The device value read for each `PadKey`, in order. **/
+    public static var MAPPING: Array<Int> = [
+        hxd.Pad.DEFAULT_CONFIG.A,
+        hxd.Pad.DEFAULT_CONFIG.B,
+        hxd.Pad.DEFAULT_CONFIG.X,
+        hxd.Pad.DEFAULT_CONFIG.Y,
+        hxd.Pad.DEFAULT_CONFIG.back,
+        hxd.Pad.DEFAULT_CONFIG.start,
+        hxd.Pad.DEFAULT_CONFIG.LT,
+        hxd.Pad.DEFAULT_CONFIG.RT,
+        hxd.Pad.DEFAULT_CONFIG.LB,
+        hxd.Pad.DEFAULT_CONFIG.RB,
+        hxd.Pad.DEFAULT_CONFIG.analogClick,
+        hxd.Pad.DEFAULT_CONFIG.ranalogClick,
+        hxd.Pad.DEFAULT_CONFIG.dpadUp,
+        hxd.Pad.DEFAULT_CONFIG.dpadDown,
+        hxd.Pad.DEFAULT_CONFIG.dpadLeft,
+        hxd.Pad.DEFAULT_CONFIG.dpadRight,
+        hxd.Pad.DEFAULT_CONFIG.analogX,
+        hxd.Pad.DEFAULT_CONFIG.analogX,
+        hxd.Pad.DEFAULT_CONFIG.analogX,
+        hxd.Pad.DEFAULT_CONFIG.analogY,
+        hxd.Pad.DEFAULT_CONFIG.analogY,
+        hxd.Pad.DEFAULT_CONFIG.analogY,
+        hxd.Pad.DEFAULT_CONFIG.ranalogX,
+        hxd.Pad.DEFAULT_CONFIG.ranalogX,
+        hxd.Pad.DEFAULT_CONFIG.ranalogX,
+        hxd.Pad.DEFAULT_CONFIG.ranalogY,
+        hxd.Pad.DEFAULT_CONFIG.ranalogY,
+        hxd.Pad.DEFAULT_CONFIG.ranalogY,
+    ];
 
     public var device: hxd.Pad;
     public var toggles: Array<Int>;
