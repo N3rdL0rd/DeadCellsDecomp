@@ -59,7 +59,7 @@ class RoomLink implements hxbit.Serializable {
         this.cy = cy;
         this.type = type;
         this.peer = peer;
-        @:bypassAccessor this.dir = dir;
+        this.dir = dir;
     }
 }
 
@@ -136,7 +136,7 @@ class Marker implements hxbit.Serializable {
         this.height = height;
         this.xr = xr;
         this.yr = yr;
-        @:bypassAccessor this.dir = dir;
+        this.dir = dir;
         this.customId = customId;
         this.itemId = itemId;
         this.lightId = lightId;

@@ -1107,7 +1107,7 @@ class MobsGen {
                                     level.MobsGen.LAST_ELITES++;
                                 }
                                 if (m.dir != 0) {
-                                    @:bypassAccessor mob2.dir = m.dir;
+                                    mob2.dir = m.dir;
                                 }
                                 n2 = 12935935;
                                 if (n2 == null) {

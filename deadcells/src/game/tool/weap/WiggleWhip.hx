@@ -858,11 +858,7 @@ class WiggleWhip extends tool.Weapon {
         }
         if (value < 0.0) {
             var owner2: en.Hero = this.owner;
-            var rtBatchDir = -1;
-            if (owner2.onDirChange != null && owner2.dir != rtBatchDir) {
-                owner2.onDirChange(rtBatchDir);
-            }
-            @:bypassAccessor owner2.dir = rtBatchDir;
+            owner2.dir = -1;
         } else {
             var ownerController2: tool.Controller.ControllerAccess = this.owner.controller;
             var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -949,11 +945,7 @@ class WiggleWhip extends tool.Weapon {
             }
             if (value6 > 0.0) {
                 var owner3: en.Hero = this.owner;
-                var rtBatchDir = 1;
-                if (owner3.onDirChange != null && owner3.dir != rtBatchDir) {
-                    owner3.onDirChange(rtBatchDir);
-                }
-                @:bypassAccessor owner3.dir = rtBatchDir;
+                owner3.dir = 1;
             }
         }
     }

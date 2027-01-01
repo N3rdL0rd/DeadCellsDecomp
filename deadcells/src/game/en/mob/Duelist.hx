@@ -253,11 +253,7 @@ class Duelist extends en.Mob {
                 var aTarget4: Entity = this.aTarget;
                 this.setPosCase(targetCX, targetCY, 0.5 + 0.4 * (aTarget4 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)), 1.0);
                 var aTarget3: Entity = this.aTarget;
-                var dir: Int = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir) {
-                    this.onDirChange(dir);
-                }
-                @:bypassAccessor this.dir = dir;
+                this.dir = aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1);
                 this._level.fx.entityHorizontalTeleport(this, startX, startY, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14123048);
                 this.dashBehindAtk.playReleaseSfx(null, null);
                 var oldSkill: OldSkill = this.getOldSkill("thrust1");

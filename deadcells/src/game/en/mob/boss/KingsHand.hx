@@ -809,11 +809,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         atk10.dynOnAnnounce = () -> {
             tLocked=true;
-            var lastGrenFx3: Int = ((tPoint.x < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != lastGrenFx3) {
-                this.onDirChange(lastGrenFx3);
-            }
-            @:bypassAccessor this.dir = lastGrenFx3;
+            this.dir = tPoint.x < (this.cx + this.xr) * 24.0 ? -1 : 1;
             return;
         };
         atk10.dynOnExecute = function(r: Float): Void {
@@ -967,11 +963,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play(inf13.chargeAnim, null, null).loop(null);
             var playZone: Platform = this.playZone;
             var cellIdx: Float = playZone.left + playZone.wid * 0.5;
-            var dir: Int = ((this.cx < Std.int(cellIdx) ? 1 : -1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = this.cx < Std.int(cellIdx) ? 1 : -1;
             this.setAffectS(5, inf13.charge + 1.0);
             Audio.ME.playUIEvent(hxd.Res.load(inf13.sfxCharge).toSound(), null);
             return;
@@ -2487,10 +2479,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             super.onDelayedVolteCancel();
                                             this.delayedVolte = null;
                                         }
-                                        var face = 1;                                    if (this.onDirChange != null && this.dir != face) {
-                                            this.onDirChange(face);
-                                        }
-                                        @:bypassAccessor this.dir = face;
+                                        this.dir = 1;
                                         var n11: Int = this.playZone.left - this.cx;
                                         var n12: Int = (n11 < 0 ? -n11 : n11);
                                         super.shortCautiousJump(-this.dir, (((n12 > 7 ? 7 : n12):Int):Float), cast 2);
@@ -2509,10 +2498,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             super.onDelayedVolteCancel();
                                             this.delayedVolte = null;
                                         }
-                                        var face = -1;                                    if (this.onDirChange != null && this.dir != face) {
-                                            this.onDirChange(face);
-                                        }
-                                        @:bypassAccessor this.dir = face;
+                                        this.dir = -1;
                                         var playZone2: Platform = this.playZone;
                                         var n13: Int = playZone2.left + playZone2.wid - 1 - this.cx;
                                         var n14: Int = (n13 < 0 ? -n13 : n13);

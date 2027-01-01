@@ -719,11 +719,7 @@ class BeholderTtcl extends en.Mob {
             this.radius = this.hei * 0.25;
             this.tw.createMs(this.sprScaleY, 1.0, 50.0);
             this.spr.get_anim().play("groundTentacleDash" + this.idLevel, null, null).loop(null);
-            var dir: Int = ((this.sweepBeginX < this.sweepEndX ? 1 : -1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = this.sweepBeginX < this.sweepEndX ? 1 : -1;
         } else {
             if (this.cx == this.sweepEndX && !this._isInGround) {
                 this.shouldCheckSweep = false;

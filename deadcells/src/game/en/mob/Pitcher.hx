@@ -601,11 +601,7 @@ class Pitcher extends en.Mob {
         };
         this.throwHardyAtk.dynOnAnnounce = () -> {
         tLocked = true;
-        var dir6: Int = (((tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir6) {
-            this.onDirChange(dir6);
-        }
-        @:bypassAccessor this.dir = dir6;
+        this.dir = (tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1;
         return;
     };
         this.throwHardyAtk.dynOnAttackAnim = () -> {

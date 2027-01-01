@@ -31,7 +31,7 @@ class StandardTurret extends en.active.Turret {
             var item: tool.InventItem = this.item;
             itemData = (item.getItemData());
         }
-        @:bypassAccessor this.ammo = cast(itemData.props.count, Int);
+        this.ammo = cast(itemData.props.count, Int);
     }
 
     @:generated public static var __eclids: Array<Int> = [6999, 41031, 30318, 38538];
@@ -310,7 +310,7 @@ class StandardTurret extends en.active.Turret {
                 var item8: tool.InventItem = this.item;
                 itemData5 = (item8.getItemData());
             }
-            @:bypassAccessor this.ammo = cast(itemData5.props.count, Int);
+            this.ammo = cast(itemData5.props.count, Int);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             if (this.item == null) {

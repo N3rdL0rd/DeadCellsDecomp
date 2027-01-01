@@ -643,17 +643,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.hasGravity = false;
             this.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
             if (this.wallSide == "right") {
-                var dir2 = -1;
-                if (this.onDirChange != null && this.dir != dir2) {
-                    this.onDirChange(dir2);
-                }
-                @:bypassAccessor this.dir = dir2;
+                this.dir = -1;
             } else if (this.wallSide == "left") {
-                var dir3 = 1;
-                if (this.onDirChange != null && this.dir != dir3) {
-                    this.onDirChange(dir3);
-                }
-                @:bypassAccessor this.dir = dir3;
+                this.dir = 1;
             }
             this.onWall = true;
             if (this.nextIsTPBool) {
@@ -1112,17 +1104,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
             }
             if (Math.abs(this.aTarget.cy + this.aTarget.yr - (this.cy + this.yr)) <= 2.5 || Math.abs(this.aTarget.cx + this.aTarget.xr - (this.cx + this.xr)) > 0.7) {
                 if (this.aTarget.cx + this.aTarget.xr < this.cx + this.xr) {
-                    var rtDirection = -1;
-                    if (this.onDirChange != null && this.dir != rtDirection) {
-                        this.onDirChange(rtDirection);
-                    }
-                    @:bypassAccessor this.dir = rtDirection;
+                    this.dir = -1;
                 } else {
-                    var rtDirection = 1;
-                    if (this.onDirChange != null && this.dir != rtDirection) {
-                        this.onDirChange(rtDirection);
-                    }
-                    @:bypassAccessor this.dir = rtDirection;
+                    this.dir = 1;
                 }
             } else {
                 var flag: Bool;

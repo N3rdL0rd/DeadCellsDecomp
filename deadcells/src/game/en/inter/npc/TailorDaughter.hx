@@ -29,11 +29,7 @@ class TailorDaughter extends en.inter.Npc {
             this.dir = Std.random(2) * 2 - 1;
         }
         if (this.progress == 0) {
-            var dir2: Int = -1;
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = -1;
         }
     }
 

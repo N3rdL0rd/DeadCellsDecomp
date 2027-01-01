@@ -18,14 +18,14 @@ class ScrollingParallax extends Process {
     public function new(lvl: pr.Level, dir: ScrollingDir, p: Parallax, inf: Data.Level_parallax, replaceYLimit: Float, repeatCount: Int = 1) {
         this.replaceYLimit = 0.0;
         this.parralaxHeight = 0;
-        @:bypassAccessor this.dir = ScrollingDir.BottomToTop;
+        this.dir = ScrollingDir.BottomToTop;
         this.enabled = true;
         super(lvl);
         this.scrollingParallaxes = ([] : Array<ScrollingParallaxData>);
         this.lvl = lvl;
         this.lDisp = lvl.lDisp;
         this.replaceYLimit = replaceYLimit;
-        @:bypassAccessor this.dir = dir;
+        this.dir = dir;
         this.lastParallax = new ScrollingParallaxData(p, inf, cast(inf.props.scrollY, Float));
         this.scrollingParallaxes.push(this.lastParallax);
         if (p.children[0] != null) {

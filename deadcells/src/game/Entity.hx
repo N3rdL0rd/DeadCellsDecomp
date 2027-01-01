@@ -313,7 +313,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.recoilX = 0.0;
         this.sprScaleX = this.sprScaleY = 1.0;
         this.set_sprAlpha(1.0);
-        @:bypassAccessor this.invisibilityAlpha = 1.0;
+        this.invisibilityAlpha = 1.0;
         this.hitDistort = 0.0;
         this.detectsWater = true;
         this.dontStopBullets = false;

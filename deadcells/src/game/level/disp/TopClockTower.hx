@@ -396,8 +396,8 @@ class TopClockTower extends BiomeDisp {
         @:bypassAccessor e.scaleY = ((pBounds2.yMax - pBounds2.yMin - vwid) * p.scrollY + vwid) / e.tile.height;
         e.blendMode = h2d.BlendMode.None;
         var eColor: h3d.Vector = e.color;
-        @:bypassAccessor eColor.x = 0.7294117647058823;
-        @:bypassAccessor eColor.y = 0.10588235294117647;
+        eColor.x = 0.7294117647058823;
+        eColor.y = 0.10588235294117647;
         eColor.z = 0.33725490196078434;
         eColor.w = 1.0;
         super.applyLayerConf(e, "BackgroundFar");

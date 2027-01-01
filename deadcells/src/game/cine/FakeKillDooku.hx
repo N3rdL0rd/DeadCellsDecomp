@@ -143,11 +143,7 @@ class SpawnTheBeast extends Entity {
         this._level.viewport.tweenZoom(0.76, 150.0);
     }, 0, null);
         gc.cm.__add(function() {
-        var rtBatchDir = -1;
-        if (hero.onDirChange != null && hero.dir != rtBatchDir) {
-            hero.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor hero.dir = rtBatchDir;
+        hero.dir = -1;
     }, 0, null);
         gc.cm.__add(function() {
         var play: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);

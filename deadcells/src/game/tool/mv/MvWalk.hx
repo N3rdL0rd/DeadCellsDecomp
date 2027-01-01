@@ -189,11 +189,7 @@ class MvWalk extends tool.AutoMove {
         }
         this.stop();
         var parent4: Entity = this.parent;
-        var dir: Int = ((dcx > 0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (parent4.onDirChange != null && parent4.dir != dir) {
-            parent4.onDirChange(dir);
-        }
-        @:bypassAccessor parent4.dir = dir;
+        parent4.dir = dcx > 0 ? 1 : -1;
         var parent5: Entity = this.parent;
         var parent2: Entity = this.parent;
         this.curJump = {
@@ -252,11 +248,7 @@ class MvWalk extends tool.AutoMove {
         var dist: Float = (value < 0.0 ? -value : value);
         var parent3: Entity = this.parent;
         var parent4: Entity = this.parent;
-        var dir: Int = (((parent4.cx + parent4.xr) * 24.0 < targetX ? 1 : -1) >= 0 ? 1 : -1);
-        if (parent3.onDirChange != null && parent3.dir != dir) {
-            parent3.onDirChange(dir);
-        }
-        @:bypassAccessor parent3.dir = dir;
+        parent3.dir = (parent4.cx + parent4.xr) * 24.0 < targetX ? 1 : -1;
         var parent7: Entity = this.parent;
         var parent8: Entity = this.parent;
         this.curJump = { fx: (parent7.cx + parent7.xr) * 24.0, tx: targetX, y: (parent8.cy + parent8.yr) * 24.0, ratio: (0 : Float), spd: spd * 0.3 / dist, hei: cHei * 24.0 };

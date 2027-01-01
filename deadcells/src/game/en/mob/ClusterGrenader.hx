@@ -249,11 +249,7 @@ class ClusterGrenader extends en.Mob {
         };
         atk.dynOnAnnounce = () -> {
         tLocked = true;
-        var dir: Int = (((tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = (tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1;
         return;
     };
         atk.dynOnAttackAnim = function(): Void {

@@ -35,11 +35,7 @@ class FlyingCrow extends en.Mob {
         super.disableAllPhysics(true);
         this.initDx = dx;
         this.dx = dx;
-        var dir: Int = ((dx > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = dx > 0.0 ? 1 : -1;
         this.frict = 1.0;
         this.isAlwaysUpdated = true;
         this.syncGroup = Math.random() * 30.0;

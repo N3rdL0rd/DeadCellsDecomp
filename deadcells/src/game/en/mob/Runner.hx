@@ -275,11 +275,7 @@ class Runner extends en.Mob {
         atk2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk2.dynOnChargeComplete = () -> {
         this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
-        var dir:Int = (this.cx < this.tcx ? 1 : (this.tcx < this.cx ? -1 : this.dir)) >= 0 ? 1 : -1;
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.cx < this.tcx ? 1 : (this.tcx < this.cx ? -1 : this.dir);
         this.setPosCase(this.tcx, this.tcy, null, null);
         this.interruptRunningEliteSkills();
         atk2.playReleaseSfx(null, null);

@@ -4180,17 +4180,17 @@ class BiomeDisp extends LevelDisp {
                                                                         junk = junks[i];
                                                                         i++;
                                                                         if (junk.dir == -1 && junk.hs.x - junk.minX < 10.0) {
-                                                                            @:bypassAccessor junk.dir = 1;
+                                                                            junk.dir = 1;
                                                                         } else {
                                                                             if (junk.dir == 1 && junk.maxX - junk.hs.x < 10.0) {
-                                                                                @:bypassAccessor junk.dir = -1;
+                                                                                junk.dir = -1;
                                                                             }
                                                                         }
                                                                         var junkDir: Float = junk.dir;
                                                                         var random2: Float = Math.random();
                                                                         junk.dx = junkDir * random2;
                                                                         var random3: Int = Std.random(2);
-                                                                        @:bypassAccessor junk.dir = random3 * 2 - 1;
+                                                                        junk.dir = random3 * 2 - 1;
                                                                         junk.dy = -(1.5 + Math.random() * 1.5);
                                                                         junk.speedY = 0.2 + Math.random() * 0.09999999999999998;
                                                                     }

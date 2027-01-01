@@ -126,11 +126,7 @@ class Anchor extends en.Bullet {
         this.useFakePhysics = true;
         this.origin = new tool.FPoint(this.ox, this.oy);
         this.target = new tool.FPoint((cx + 0.5) * 24.0, (cy + 0.5) * 24.0);
-        var dir: Int = ((cx < Std.int(this.target.x / 24.0) ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = cx < Std.int(this.target.x / 24.0) ? 1 : -1;
         var origin: tool.FPoint = this.origin;
         var target: tool.FPoint = this.target;
         var x2: Float = origin.x;

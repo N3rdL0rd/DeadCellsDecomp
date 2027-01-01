@@ -3828,18 +3828,10 @@ class BoilerRoom extends en.Mob {
         this.dx *= 0.4;
         this.dy *= 0.4;
         if (this.dx > 0.0) {
-            var d1:Int = 1;
-            if (this.onDirChange != null && this.dir != d1) {
-                this.onDirChange(d1);
-            }
-            @:bypassAccessor this.dir = d1;
+            this.dir = 1;
         } else {
             if (this.dx < 0.0) {
-                var d2:Int = -1;
-                if (this.onDirChange != null && this.dir != d2) {
-                    this.onDirChange(d2);
-                }
-                @:bypassAccessor this.dir = d2;
+                this.dir = -1;
             }
         }
     }

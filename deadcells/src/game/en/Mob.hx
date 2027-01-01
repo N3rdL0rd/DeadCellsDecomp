@@ -166,11 +166,7 @@ class Mob extends Entity {
         super.setTacticTier(dmgTier);
         this.revivals = 0;
         this.radius = 14.399999999999999;
-        var dir: Int = (((this._level.getEntities(en.Mob).length : Int) % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = (this._level.getEntities(en.Mob).length : Int) % 2 == 0 ? 1 : -1;
         this.allowHitOverlapAnims = true;
         this.callInitLife();
         this.revealDurationS = 0.5;

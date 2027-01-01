@@ -400,10 +400,10 @@ class RoomTemplate {
                     }
                 }
                 if (p.cx == 0) {
-                    @:bypassAccessor lnk.dir = LinkDirection.Left;
+                    lnk.dir = LinkDirection.Left;
                 } else {
                     if (p.cx == this.wid - 1) {
-                        @:bypassAccessor lnk.dir = LinkDirection.Right;
+                        lnk.dir = LinkDirection.Right;
                     }
                 }
                 pcol = this.cols[p.cx + (p.cy + 1) * this.wid];
@@ -457,10 +457,10 @@ class RoomTemplate {
                     }
                 }
                 if (p.cy == 0) {
-                    @:bypassAccessor lnk.dir = LinkDirection.Up;
+                    lnk.dir = LinkDirection.Up;
                 } else {
                     if (p.cy == this.hei - 1) {
-                        @:bypassAccessor lnk.dir = LinkDirection.Down;
+                        lnk.dir = LinkDirection.Down;
                     }
                 }
                 if ((p.cy == 0 || p.cy == this.hei - 1)) {

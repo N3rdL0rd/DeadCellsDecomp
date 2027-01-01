@@ -73,11 +73,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.spr.get_anim().play("idle", null, null).loop(null);
         servante.spr.get_anim().stopWithStateAnims();
         servante.hasGravity = false;
-        var faceDir: Int = 1;
-        if (servante.onDirChange != null && servante.dir != faceDir) {
-            servante.onDirChange(faceDir);
-        }
-        @:bypassAccessor servante.dir = faceDir;
+        servante.dir = 1;
         if (servante != null && servante.life > 0 && !servante.destroyed) {
             for (e in servante._level.getEntities(en.Bullet)) {
                 e.destroy();

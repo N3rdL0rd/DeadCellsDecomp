@@ -23,11 +23,7 @@ class FireWall extends Entity {
         this.skillName = skillName;
         this.curHei = 0.0;
         this.hei = height * 24;
-        var dir: Int = ((speed > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = speed > 0.0 ? 1 : -1;
         this.radius = radius;
         this.speed = speed;
         super.disableAllPhysics();

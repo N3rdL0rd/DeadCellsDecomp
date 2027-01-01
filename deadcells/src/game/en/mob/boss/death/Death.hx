@@ -1629,11 +1629,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             case 1:
                 if (this.moveDest == null) {
-                    var dir12: Int = ((Math.abs(this.cx - this.arenaLeft.cx) < Math.abs(this.cx - this.arenaRight.cx) ? 1 : -1) >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir12) {
-                        this.onDirChange(dir12);
-                    }
-                    @:bypassAccessor this.dir = dir12;
+                    this.dir = Math.abs(this.cx - this.arenaLeft.cx) < Math.abs(this.cx - this.arenaRight.cx) ? 1 : -1;
                     this.scytheThrow.chargeMul = 0.5;
                     this.scytheThrow.prepareOnOwnerTarget(true, null);
                 }
@@ -1864,11 +1860,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd2.setF("sicklesWait", 99999.0 * this.cd.baseFps, false);
         var gameHero3: en.Hero = this._level.game.hero;
         var gameHero4: en.Hero = this._level.game.hero;
-        var dir: Int = ((xDest < (gameHero4.cx + gameHero4.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (gameHero3.onDirChange != null && gameHero3.dir != dir) {
-            gameHero3.onDirChange(dir);
-        }
-        @:bypassAccessor gameHero3.dir = dir;
+        gameHero3.dir = xDest < (gameHero4.cx + gameHero4.xr) * 24.0 ? -1 : 1;
         this.startHeroChoke();
         super.unlockAi();
         this._level.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_Grab, this._level.game.hero, null, null, null);

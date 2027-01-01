@@ -26,8 +26,7 @@ class BeholderDeath extends GameCinematic {
         this.explode = false;
         super();
         this.b = b;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
+        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
         pr.Game.ME.curLevel.viewport.track(b, null);
         Boot.ME.slowMo(0.8, 0.3, true, false);
         b._level.scroller.decalAlpha = 0.15;

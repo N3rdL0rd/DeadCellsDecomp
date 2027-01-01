@@ -87,11 +87,7 @@ class ThrowingSpearWeapon extends tool.Weapon {
         {
             var owner4: en.Hero = this.owner;
             var owner2: en.Hero = this.owner;
-            var dir: Int = ((targetAmmo == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (targetAmmo.cx + targetAmmo.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
-            if (owner4.onDirChange != null && owner4.dir != dir) {
-                owner4.onDirChange(dir);
-            }
-            @:bypassAccessor owner4.dir = dir;
+            owner4.dir = targetAmmo == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (targetAmmo.cx + targetAmmo.xr) * 24.0 ? -1 : 1);
         }
         var owner5: en.Hero = this.owner;
         var owner6: en.Hero = this.owner;

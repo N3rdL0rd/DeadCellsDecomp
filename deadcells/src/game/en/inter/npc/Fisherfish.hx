@@ -49,17 +49,9 @@ class Fisherfish extends en.inter.Npc {
         var cx: Int = this.cx - 3;
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx, cy2)) {
-            var dir2: Int = -1;
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = -1;
         } else {
-            var dir3: Int = 1;
-            if (this.onDirChange != null && this.dir != dir3) {
-                this.onDirChange(dir3);
-            }
-            @:bypassAccessor this.dir = dir3;
+            this.dir = 1;
         }
     }
 

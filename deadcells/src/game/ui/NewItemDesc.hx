@@ -650,13 +650,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint = new h2d.col.IPoint();
                     pivot3 = hSprite.pivot;
                     if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                        @:bypassAccessor iPoint.x = -Std.int(hSprite.pivot.coordX + realX);
-                        @:bypassAccessor iPoint.y = -Std.int(hSprite.pivot.coordY + realY3);
+                        iPoint.x = -Std.int(hSprite.pivot.coordX + realX);
+                        iPoint.y = -Std.int(hSprite.pivot.coordY + realY3);
                     } else {
                         var rpPivot = hSprite.pivot;
                         if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                            @:bypassAccessor iPoint.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + realX);
-                            @:bypassAccessor iPoint.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY3);
+                            iPoint.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + realX);
+                            iPoint.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY3);
                         }
                     }
                 } else {
@@ -665,13 +665,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint = new h2d.col.IPoint();
                     pivot4 = hSprite.pivot;
                     if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                        @:bypassAccessor iPoint.x = -Std.int(hSprite.pivot.coordX);
-                        @:bypassAccessor iPoint.y = -Std.int(hSprite.pivot.coordY);
+                        iPoint.x = -Std.int(hSprite.pivot.coordX);
+                        iPoint.y = -Std.int(hSprite.pivot.coordY);
                     } else {
                         var rpPivot2 = hSprite.pivot;
                         if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                            @:bypassAccessor iPoint.x = -Std.int(realX * hSprite.pivot.centerFactorX);
-                            @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
+                            iPoint.x = -Std.int(realX * hSprite.pivot.centerFactorX);
+                            iPoint.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
                         }
                     }
                 }
@@ -769,13 +769,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint2 = new h2d.col.IPoint();
                         var rpPivot3 = hSprite.pivot;
                         if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                            @:bypassAccessor iPoint2.x = -Std.int(hSprite.pivot.coordX + realX);
-                            @:bypassAccessor iPoint2.y = -Std.int(hSprite.pivot.coordY + realY4);
+                            iPoint2.x = -Std.int(hSprite.pivot.coordX + realX);
+                            iPoint2.y = -Std.int(hSprite.pivot.coordY + realY4);
                         } else {
                             var rpPivot4 = hSprite.pivot;
                             if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                                @:bypassAccessor iPoint2.x = -Std.int(realWid4 * hSprite.pivot.centerFactorX + realX);
-                                @:bypassAccessor iPoint2.y = -Std.int(realHei4 * hSprite.pivot.centerFactorY + realY4);
+                                iPoint2.x = -Std.int(realWid4 * hSprite.pivot.centerFactorX + realX);
+                                iPoint2.y = -Std.int(realHei4 * hSprite.pivot.centerFactorY + realY4);
                             }
                         }
                     } else {
@@ -784,13 +784,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint2 = new h2d.col.IPoint();
                         var rpPivot5 = hSprite.pivot;
                         if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
-                            @:bypassAccessor iPoint2.x = -Std.int(hSprite.pivot.coordX);
-                            @:bypassAccessor iPoint2.y = -Std.int(hSprite.pivot.coordY);
+                            iPoint2.x = -Std.int(hSprite.pivot.coordX);
+                            iPoint2.y = -Std.int(hSprite.pivot.coordY);
                         } else {
                             var rpPivot6 = hSprite.pivot;
                             if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
-                                @:bypassAccessor iPoint2.x = -Std.int(realX * hSprite.pivot.centerFactorX);
-                                @:bypassAccessor iPoint2.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
+                                iPoint2.x = -Std.int(realX * hSprite.pivot.centerFactorX);
+                                iPoint2.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
                             }
                         }
                     }
@@ -812,13 +812,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint3 = new h2d.col.IPoint();
                         var rpPivot7 = hSprite.pivot;
                         if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
-                            @:bypassAccessor iPoint3.x = -Std.int(hSprite.pivot.coordX + realX);
-                            @:bypassAccessor iPoint3.y = -Std.int(hSprite.pivot.coordY + realY5);
+                            iPoint3.x = -Std.int(hSprite.pivot.coordX + realX);
+                            iPoint3.y = -Std.int(hSprite.pivot.coordY + realY5);
                         } else {
                             var rpPivot8 = hSprite.pivot;
                             if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
-                                @:bypassAccessor iPoint3.x = -Std.int(realWid5 * hSprite.pivot.centerFactorX + realX);
-                                @:bypassAccessor iPoint3.y = -Std.int(realHei5 * hSprite.pivot.centerFactorY + realY5);
+                                iPoint3.x = -Std.int(realWid5 * hSprite.pivot.centerFactorX + realX);
+                                iPoint3.y = -Std.int(realHei5 * hSprite.pivot.centerFactorY + realY5);
                             }
                         }
                     } else {
@@ -827,13 +827,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint3 = new h2d.col.IPoint();
                         var rpPivot9 = hSprite.pivot;
                         if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
-                            @:bypassAccessor iPoint3.x = -Std.int(hSprite.pivot.coordX);
-                            @:bypassAccessor iPoint3.y = -Std.int(hSprite.pivot.coordY);
+                            iPoint3.x = -Std.int(hSprite.pivot.coordX);
+                            iPoint3.y = -Std.int(hSprite.pivot.coordY);
                         } else {
                             var rpPivot10 = hSprite.pivot;
                             if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
-                                @:bypassAccessor iPoint3.x = -Std.int(realX * hSprite.pivot.centerFactorX);
-                                @:bypassAccessor iPoint3.y = -Std.int(rawTileHeight3 * hSprite.pivot.centerFactorY);
+                                iPoint3.x = -Std.int(realX * hSprite.pivot.centerFactorX);
+                                iPoint3.y = -Std.int(rawTileHeight3 * hSprite.pivot.centerFactorY);
                             }
                         }
                     }
@@ -2708,13 +2708,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint4 = new h2d.col.IPoint();
                     var rpPivot11 = hSprite4.pivot;
                     if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
-                        @:bypassAccessor iPoint4.x = -Std.int(hSprite4.pivot.coordX + realX2);
-                        @:bypassAccessor iPoint4.y = -Std.int(hSprite4.pivot.coordY + realY);
+                        iPoint4.x = -Std.int(hSprite4.pivot.coordX + realX2);
+                        iPoint4.y = -Std.int(hSprite4.pivot.coordY + realY);
                     } else {
                         var rpPivot12 = hSprite4.pivot;
                         if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
-                            @:bypassAccessor iPoint4.x = -Std.int(realWid6 * hSprite4.pivot.centerFactorX + realX2);
-                            @:bypassAccessor iPoint4.y = -Std.int(realHei6 * hSprite4.pivot.centerFactorY + realY);
+                            iPoint4.x = -Std.int(realWid6 * hSprite4.pivot.centerFactorX + realX2);
+                            iPoint4.y = -Std.int(realHei6 * hSprite4.pivot.centerFactorY + realY);
                         }
                     }
                 } else {
@@ -2723,13 +2723,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint4 = new h2d.col.IPoint();
                     var rpPivot13 = hSprite4.pivot;
                     if (!rpPivot13.isUndefined && !rpPivot13.usingFactor) {
-                        @:bypassAccessor iPoint4.x = -Std.int(hSprite4.pivot.coordX);
-                        @:bypassAccessor iPoint4.y = -Std.int(hSprite4.pivot.coordY);
+                        iPoint4.x = -Std.int(hSprite4.pivot.coordX);
+                        iPoint4.y = -Std.int(hSprite4.pivot.coordY);
                     } else {
                         var rpPivot14 = hSprite4.pivot;
                         if (!rpPivot14.isUndefined && rpPivot14.usingFactor) {
-                            @:bypassAccessor iPoint4.x = -Std.int(rawTileWidth * hSprite4.pivot.centerFactorX);
-                            @:bypassAccessor iPoint4.y = -Std.int(realY * hSprite4.pivot.centerFactorY);
+                            iPoint4.x = -Std.int(rawTileWidth * hSprite4.pivot.centerFactorX);
+                            iPoint4.y = -Std.int(realY * hSprite4.pivot.centerFactorY);
                         }
                     }
                 }
@@ -2750,13 +2750,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint5 = new h2d.col.IPoint();
                     var rpPivot15 = hSprite4.pivot;
                     if (!rpPivot15.isUndefined && !rpPivot15.usingFactor) {
-                        @:bypassAccessor iPoint5.x = -Std.int(hSprite4.pivot.coordX + realY);
-                        @:bypassAccessor iPoint5.y = -Std.int(hSprite4.pivot.coordY + realY6);
+                        iPoint5.x = -Std.int(hSprite4.pivot.coordX + realY);
+                        iPoint5.y = -Std.int(hSprite4.pivot.coordY + realY6);
                     } else {
                         var rpPivot16 = hSprite4.pivot;
                         if (!rpPivot16.isUndefined && rpPivot16.usingFactor) {
-                            @:bypassAccessor iPoint5.x = -Std.int(realWid7 * hSprite4.pivot.centerFactorX + realY);
-                            @:bypassAccessor iPoint5.y = -Std.int(realHei7 * hSprite4.pivot.centerFactorY + realY6);
+                            iPoint5.x = -Std.int(realWid7 * hSprite4.pivot.centerFactorX + realY);
+                            iPoint5.y = -Std.int(realHei7 * hSprite4.pivot.centerFactorY + realY6);
                         }
                     }
                 } else {
@@ -2765,13 +2765,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint5 = new h2d.col.IPoint();
                     var rpPivot17 = hSprite4.pivot;
                     if (!rpPivot17.isUndefined && !rpPivot17.usingFactor) {
-                        @:bypassAccessor iPoint5.x = -Std.int(hSprite4.pivot.coordX);
-                        @:bypassAccessor iPoint5.y = -Std.int(hSprite4.pivot.coordY);
+                        iPoint5.x = -Std.int(hSprite4.pivot.coordX);
+                        iPoint5.y = -Std.int(hSprite4.pivot.coordY);
                     } else {
                         var rpPivot18 = hSprite4.pivot;
                         if (!rpPivot18.isUndefined && rpPivot18.usingFactor) {
-                            @:bypassAccessor iPoint5.x = -Std.int(realY * hSprite4.pivot.centerFactorX);
-                            @:bypassAccessor iPoint5.y = -Std.int(rawTileHeight4 * hSprite4.pivot.centerFactorY);
+                            iPoint5.x = -Std.int(realY * hSprite4.pivot.centerFactorX);
+                            iPoint5.y = -Std.int(rawTileHeight4 * hSprite4.pivot.centerFactorY);
                         }
                     }
                 }
@@ -3004,13 +3004,13 @@ class NewItemDesc extends h2d.Layers {
                 iPoint6 = new h2d.col.IPoint();
                 var rpPivot19 = mainInfoBg.pivot;
                 if (!rpPivot19.isUndefined && !rpPivot19.usingFactor) {
-                    @:bypassAccessor iPoint6.x = -Std.int(mainInfoBg.pivot.coordX + realX3);
-                    @:bypassAccessor iPoint6.y = -Std.int(mainInfoBg.pivot.coordY + realY7);
+                    iPoint6.x = -Std.int(mainInfoBg.pivot.coordX + realX3);
+                    iPoint6.y = -Std.int(mainInfoBg.pivot.coordY + realY7);
                 } else {
                     var rpPivot20 = mainInfoBg.pivot;
                     if (!rpPivot20.isUndefined && rpPivot20.usingFactor) {
-                        @:bypassAccessor iPoint6.x = -Std.int(realWid8 * mainInfoBg.pivot.centerFactorX + realX3);
-                        @:bypassAccessor iPoint6.y = -Std.int(realHei8 * mainInfoBg.pivot.centerFactorY + realY7);
+                        iPoint6.x = -Std.int(realWid8 * mainInfoBg.pivot.centerFactorX + realX3);
+                        iPoint6.y = -Std.int(realHei8 * mainInfoBg.pivot.centerFactorY + realY7);
                     }
                 }
             } else {
@@ -3019,13 +3019,13 @@ class NewItemDesc extends h2d.Layers {
                 iPoint6 = new h2d.col.IPoint();
                 var rpPivot21 = mainInfoBg.pivot;
                 if (!rpPivot21.isUndefined && !rpPivot21.usingFactor) {
-                    @:bypassAccessor iPoint6.x = -Std.int(mainInfoBg.pivot.coordX);
-                    @:bypassAccessor iPoint6.y = -Std.int(mainInfoBg.pivot.coordY);
+                    iPoint6.x = -Std.int(mainInfoBg.pivot.coordX);
+                    iPoint6.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
                     var rpPivot22 = mainInfoBg.pivot;
                     if (!rpPivot22.isUndefined && rpPivot22.usingFactor) {
-                        @:bypassAccessor iPoint6.x = -Std.int(rawTileWidth2 * mainInfoBg.pivot.centerFactorX);
-                        @:bypassAccessor iPoint6.y = -Std.int(rawTileHeight5 * mainInfoBg.pivot.centerFactorY);
+                        iPoint6.x = -Std.int(rawTileWidth2 * mainInfoBg.pivot.centerFactorX);
+                        iPoint6.y = -Std.int(rawTileHeight5 * mainInfoBg.pivot.centerFactorY);
                     }
                 }
             }
@@ -3046,13 +3046,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint7 = new h2d.col.IPoint();
                     var rpPivot23 = mainInfoBg.pivot;
                     if (!rpPivot23.isUndefined && !rpPivot23.usingFactor) {
-                        @:bypassAccessor iPoint7.x = -Std.int(mainInfoBg.pivot.coordX + realX6);
-                        @:bypassAccessor iPoint7.y = -Std.int(mainInfoBg.pivot.coordY + realY2);
+                        iPoint7.x = -Std.int(mainInfoBg.pivot.coordX + realX6);
+                        iPoint7.y = -Std.int(mainInfoBg.pivot.coordY + realY2);
                     } else {
                         var rpPivot24 = mainInfoBg.pivot;
                         if (!rpPivot24.isUndefined && rpPivot24.usingFactor) {
-                            @:bypassAccessor iPoint7.x = -Std.int(realWid2 * mainInfoBg.pivot.centerFactorX + realX6);
-                            @:bypassAccessor iPoint7.y = -Std.int(realHei3 * mainInfoBg.pivot.centerFactorY + realY2);
+                            iPoint7.x = -Std.int(realWid2 * mainInfoBg.pivot.centerFactorX + realX6);
+                            iPoint7.y = -Std.int(realHei3 * mainInfoBg.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
@@ -3061,13 +3061,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint7 = new h2d.col.IPoint();
                     var rpPivot25 = mainInfoBg.pivot;
                     if (!rpPivot25.isUndefined && !rpPivot25.usingFactor) {
-                        @:bypassAccessor iPoint7.x = -Std.int(mainInfoBg.pivot.coordX);
-                        @:bypassAccessor iPoint7.y = -Std.int(mainInfoBg.pivot.coordY);
+                        iPoint7.x = -Std.int(mainInfoBg.pivot.coordX);
+                        iPoint7.y = -Std.int(mainInfoBg.pivot.coordY);
                     } else {
                         var rpPivot26 = mainInfoBg.pivot;
                         if (!rpPivot26.isUndefined && rpPivot26.usingFactor) {
-                            @:bypassAccessor iPoint7.x = -Std.int(realX6 * mainInfoBg.pivot.centerFactorX);
-                            @:bypassAccessor iPoint7.y = -Std.int(rawTileHeight6 * mainInfoBg.pivot.centerFactorY);
+                            iPoint7.x = -Std.int(realX6 * mainInfoBg.pivot.centerFactorX);
+                            iPoint7.y = -Std.int(rawTileHeight6 * mainInfoBg.pivot.centerFactorY);
                         }
                     }
                 }
@@ -3086,13 +3086,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint8 = new h2d.col.IPoint();
                         var rpPivot27 = mainInfoBg.pivot;
                         if (!rpPivot27.isUndefined && !rpPivot27.usingFactor) {
-                            @:bypassAccessor iPoint8.x = -Std.int(mainInfoBg.pivot.coordX + realX4);
-                            @:bypassAccessor iPoint8.y = -Std.int(mainInfoBg.pivot.coordY + realY8);
+                            iPoint8.x = -Std.int(mainInfoBg.pivot.coordX + realX4);
+                            iPoint8.y = -Std.int(mainInfoBg.pivot.coordY + realY8);
                         } else {
                             var rpPivot28 = mainInfoBg.pivot;
                             if (!rpPivot28.isUndefined && rpPivot28.usingFactor) {
-                                @:bypassAccessor iPoint8.x = -Std.int(realWid9 * mainInfoBg.pivot.centerFactorX + realX4);
-                                @:bypassAccessor iPoint8.y = -Std.int(realHei9 * mainInfoBg.pivot.centerFactorY + realY8);
+                                iPoint8.x = -Std.int(realWid9 * mainInfoBg.pivot.centerFactorX + realX4);
+                                iPoint8.y = -Std.int(realHei9 * mainInfoBg.pivot.centerFactorY + realY8);
                             }
                         }
                     } else {
@@ -3101,13 +3101,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint8 = new h2d.col.IPoint();
                         var rpPivot29 = mainInfoBg.pivot;
                         if (!rpPivot29.isUndefined && !rpPivot29.usingFactor) {
-                            @:bypassAccessor iPoint8.x = -Std.int(mainInfoBg.pivot.coordX);
-                            @:bypassAccessor iPoint8.y = -Std.int(mainInfoBg.pivot.coordY);
+                            iPoint8.x = -Std.int(mainInfoBg.pivot.coordX);
+                            iPoint8.y = -Std.int(mainInfoBg.pivot.coordY);
                         } else {
                             var rpPivot30 = mainInfoBg.pivot;
                             if (!rpPivot30.isUndefined && rpPivot30.usingFactor) {
-                                @:bypassAccessor iPoint8.x = -Std.int(rawTileWidth3 * mainInfoBg.pivot.centerFactorX);
-                                @:bypassAccessor iPoint8.y = -Std.int(rawTileHeight7 * mainInfoBg.pivot.centerFactorY);
+                                iPoint8.x = -Std.int(rawTileWidth3 * mainInfoBg.pivot.centerFactorX);
+                                iPoint8.y = -Std.int(rawTileHeight7 * mainInfoBg.pivot.centerFactorY);
                             }
                         }
                     }
@@ -3133,13 +3133,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint9 = new h2d.col.IPoint();
                         var rpPivot31 = titleBg.pivot;
                         if (!rpPivot31.isUndefined && !rpPivot31.usingFactor) {
-                            @:bypassAccessor iPoint9.x = -Std.int(titleBg.pivot.coordX + realX5);
-                            @:bypassAccessor iPoint9.y = -Std.int(titleBg.pivot.coordY + realY9);
+                            iPoint9.x = -Std.int(titleBg.pivot.coordX + realX5);
+                            iPoint9.y = -Std.int(titleBg.pivot.coordY + realY9);
                         } else {
                             var rpPivot32 = titleBg.pivot;
                             if (!rpPivot32.isUndefined && rpPivot32.usingFactor) {
-                                @:bypassAccessor iPoint9.x = -Std.int(realWid10 * titleBg.pivot.centerFactorX + realX5);
-                                @:bypassAccessor iPoint9.y = -Std.int(realHei10 * titleBg.pivot.centerFactorY + realY9);
+                                iPoint9.x = -Std.int(realWid10 * titleBg.pivot.centerFactorX + realX5);
+                                iPoint9.y = -Std.int(realHei10 * titleBg.pivot.centerFactorY + realY9);
                             }
                         }
                     } else {
@@ -3148,13 +3148,13 @@ class NewItemDesc extends h2d.Layers {
                         iPoint9 = new h2d.col.IPoint();
                         var rpPivot33 = titleBg.pivot;
                         if (!rpPivot33.isUndefined && !rpPivot33.usingFactor) {
-                            @:bypassAccessor iPoint9.x = -Std.int(titleBg.pivot.coordX);
-                            @:bypassAccessor iPoint9.y = -Std.int(titleBg.pivot.coordY);
+                            iPoint9.x = -Std.int(titleBg.pivot.coordX);
+                            iPoint9.y = -Std.int(titleBg.pivot.coordY);
                         } else {
                             var rpPivot34 = titleBg.pivot;
                             if (!rpPivot34.isUndefined && rpPivot34.usingFactor) {
-                                @:bypassAccessor iPoint9.x = -Std.int(rawTileWidth4 * titleBg.pivot.centerFactorX);
-                                @:bypassAccessor iPoint9.y = -Std.int(rawTileHeight8 * titleBg.pivot.centerFactorY);
+                                iPoint9.x = -Std.int(rawTileWidth4 * titleBg.pivot.centerFactorX);
+                                iPoint9.y = -Std.int(rawTileHeight8 * titleBg.pivot.centerFactorY);
                             }
                         }
                     }
@@ -3177,13 +3177,13 @@ class NewItemDesc extends h2d.Layers {
                 iPoint10 = new h2d.col.IPoint();
                 var rpPivot35 = mainInfoBg.pivot;
                 if (!rpPivot35.isUndefined && !rpPivot35.usingFactor) {
-                    @:bypassAccessor iPoint10.x = -Std.int(mainInfoBg.pivot.coordX + realX7);
-                    @:bypassAccessor iPoint10.y = -Std.int(mainInfoBg.pivot.coordY + scaleY);
+                    iPoint10.x = -Std.int(mainInfoBg.pivot.coordX + realX7);
+                    iPoint10.y = -Std.int(mainInfoBg.pivot.coordY + scaleY);
                 } else {
                     var rpPivot36 = mainInfoBg.pivot;
                     if (!rpPivot36.isUndefined && rpPivot36.usingFactor) {
-                        @:bypassAccessor iPoint10.x = -Std.int(realX6 * mainInfoBg.pivot.centerFactorX + realX7);
-                        @:bypassAccessor iPoint10.y = -Std.int(realHei11 * mainInfoBg.pivot.centerFactorY + scaleY);
+                        iPoint10.x = -Std.int(realX6 * mainInfoBg.pivot.centerFactorX + realX7);
+                        iPoint10.y = -Std.int(realHei11 * mainInfoBg.pivot.centerFactorY + scaleY);
                     }
                 }
             } else {
@@ -3192,13 +3192,13 @@ class NewItemDesc extends h2d.Layers {
                 iPoint10 = new h2d.col.IPoint();
                 var rpPivot37 = mainInfoBg.pivot;
                 if (!rpPivot37.isUndefined && !rpPivot37.usingFactor) {
-                    @:bypassAccessor iPoint10.x = -Std.int(mainInfoBg.pivot.coordX);
-                    @:bypassAccessor iPoint10.y = -Std.int(mainInfoBg.pivot.coordY);
+                    iPoint10.x = -Std.int(mainInfoBg.pivot.coordX);
+                    iPoint10.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
                     var rpPivot38 = mainInfoBg.pivot;
                     if (!rpPivot38.isUndefined && rpPivot38.usingFactor) {
-                        @:bypassAccessor iPoint10.x = -Std.int(realX7 * mainInfoBg.pivot.centerFactorX);
-                        @:bypassAccessor iPoint10.y = -Std.int(scaleY * mainInfoBg.pivot.centerFactorY);
+                        iPoint10.x = -Std.int(realX7 * mainInfoBg.pivot.centerFactorX);
+                        iPoint10.y = -Std.int(scaleY * mainInfoBg.pivot.centerFactorY);
                     }
                 }
             }
@@ -3392,13 +3392,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint11 = new h2d.col.IPoint();
                     var rpPivot39 = affixBg.pivot;
                     if (!rpPivot39.isUndefined && !rpPivot39.usingFactor) {
-                        @:bypassAccessor iPoint11.x = -Std.int(affixBg.pivot.coordX + scaleY);
-                        @:bypassAccessor iPoint11.y = -Std.int(affixBg.pivot.coordY + realX6);
+                        iPoint11.x = -Std.int(affixBg.pivot.coordX + scaleY);
+                        iPoint11.y = -Std.int(affixBg.pivot.coordY + realX6);
                     } else {
                         var rpPivot40 = affixBg.pivot;
                         if (!rpPivot40.isUndefined && rpPivot40.usingFactor) {
-                            @:bypassAccessor iPoint11.x = -Std.int(realWid11 * affixBg.pivot.centerFactorX + scaleY);
-                            @:bypassAccessor iPoint11.y = -Std.int(realHei12 * affixBg.pivot.centerFactorY + realX6);
+                            iPoint11.x = -Std.int(realWid11 * affixBg.pivot.centerFactorX + scaleY);
+                            iPoint11.y = -Std.int(realHei12 * affixBg.pivot.centerFactorY + realX6);
                         }
                     }
                 } else {
@@ -3407,13 +3407,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint11 = new h2d.col.IPoint();
                     var rpPivot41 = affixBg.pivot;
                     if (!rpPivot41.isUndefined && !rpPivot41.usingFactor) {
-                        @:bypassAccessor iPoint11.x = -Std.int(affixBg.pivot.coordX);
-                        @:bypassAccessor iPoint11.y = -Std.int(affixBg.pivot.coordY);
+                        iPoint11.x = -Std.int(affixBg.pivot.coordX);
+                        iPoint11.y = -Std.int(affixBg.pivot.coordY);
                     } else {
                         var rpPivot42 = affixBg.pivot;
                         if (!rpPivot42.isUndefined && rpPivot42.usingFactor) {
-                            @:bypassAccessor iPoint11.x = -Std.int(scaleY * affixBg.pivot.centerFactorX);
-                            @:bypassAccessor iPoint11.y = -Std.int(realX6 * affixBg.pivot.centerFactorY);
+                            iPoint11.x = -Std.int(scaleY * affixBg.pivot.centerFactorX);
+                            iPoint11.y = -Std.int(realX6 * affixBg.pivot.centerFactorY);
                         }
                     }
                 }
@@ -3434,13 +3434,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint12 = new h2d.col.IPoint();
                     var rpPivot43 = affixBg.pivot;
                     if (!rpPivot43.isUndefined && !rpPivot43.usingFactor) {
-                        @:bypassAccessor iPoint12.x = -Std.int(affixBg.pivot.coordX + realX6);
-                        @:bypassAccessor iPoint12.y = -Std.int(affixBg.pivot.coordY + realY10);
+                        iPoint12.x = -Std.int(affixBg.pivot.coordX + realX6);
+                        iPoint12.y = -Std.int(affixBg.pivot.coordY + realY10);
                     } else {
                         var rpPivot44 = affixBg.pivot;
                         if (!rpPivot44.isUndefined && rpPivot44.usingFactor) {
-                            @:bypassAccessor iPoint12.x = -Std.int(realWid12 * affixBg.pivot.centerFactorX + realX6);
-                            @:bypassAccessor iPoint12.y = -Std.int(realHei13 * affixBg.pivot.centerFactorY + realY10);
+                            iPoint12.x = -Std.int(realWid12 * affixBg.pivot.centerFactorX + realX6);
+                            iPoint12.y = -Std.int(realHei13 * affixBg.pivot.centerFactorY + realY10);
                         }
                     }
                 } else {
@@ -3449,13 +3449,13 @@ class NewItemDesc extends h2d.Layers {
                     iPoint12 = new h2d.col.IPoint();
                     var rpPivot45 = affixBg.pivot;
                     if (!rpPivot45.isUndefined && !rpPivot45.usingFactor) {
-                        @:bypassAccessor iPoint12.x = -Std.int(affixBg.pivot.coordX);
-                        @:bypassAccessor iPoint12.y = -Std.int(affixBg.pivot.coordY);
+                        iPoint12.x = -Std.int(affixBg.pivot.coordX);
+                        iPoint12.y = -Std.int(affixBg.pivot.coordY);
                     } else {
                         var rpPivot46 = affixBg.pivot;
                         if (!rpPivot46.isUndefined && rpPivot46.usingFactor) {
-                            @:bypassAccessor iPoint12.x = -Std.int(realX6 * affixBg.pivot.centerFactorX);
-                            @:bypassAccessor iPoint12.y = -Std.int(rawTileHeight9 * affixBg.pivot.centerFactorY);
+                            iPoint12.x = -Std.int(realX6 * affixBg.pivot.centerFactorX);
+                            iPoint12.y = -Std.int(rawTileHeight9 * affixBg.pivot.centerFactorY);
                         }
                     }
                 }

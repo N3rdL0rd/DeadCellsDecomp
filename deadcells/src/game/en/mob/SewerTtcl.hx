@@ -473,11 +473,7 @@ class SewerTtcl extends en.Mob {
         super.fixedUpdate();
         if (this.isSweepingAttk && super.get_pf() != null) {
             if (this.cx == this.sweepBeginX && this.isInGround) {
-                var dir: Int = ((this.sweepBeginX == super.get_pf().left + 1 ? 1 : -1) >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir) {
-                    this.onDirChange(dir);
-                }
-                @:bypassAccessor this.dir = dir;
+                this.dir = this.sweepBeginX == super.get_pf().left + 1 ? 1 : -1;
                 var flag: Bool;
                 if (this.aTarget != null) {
                     var aTarget: Entity;

@@ -189,7 +189,7 @@ class ItemDrop extends en.Interactive {
         }
         var item7: tool.InventItem = this.item;
         var inf: Data.Item = (item7.getItemData());
-        @:bypassAccessor this.floating = inf == null || inf.commonProps.disableFloatAnim != true;
+        this.floating = inf == null || inf.commonProps.disableFloatAnim != true;
         var flag2: Bool;
         if (isNew) {
             levelMap = this.getLevelMap();

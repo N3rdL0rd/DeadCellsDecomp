@@ -36,11 +36,7 @@ class TickPriest extends en.inter.Npc {
             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
         var value: Float = cx2 - (roomAt2.x + marker.cx);
-        var dir: Int = ((value > 0.0 ? 1 : (value < 0.0 ? -1 : 0)) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = value > 0.0 ? 1 : (value < 0.0 ? -1 : 0);
     }
 
     public override function init(): Void {

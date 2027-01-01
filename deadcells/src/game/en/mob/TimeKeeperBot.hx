@@ -598,11 +598,7 @@ class TimeKeeperBot extends en.Mob {
             var pf2: Platform = super.get_pf();
             var diff: Int = this.cx - pf2.left;
             var pf: Platform = super.get_pf();
-            var dir: Int = ((pf.left + pf.wid - 1 - this.cx < diff ? -1 : 1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = pf.left + pf.wid - 1 - this.cx < diff ? -1 : 1;
         }
         this.wasStunned = this.wasStunned || this.affects[8].length > 0;
         if (!this.isDashing) {

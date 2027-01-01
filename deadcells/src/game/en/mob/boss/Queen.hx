@@ -1567,11 +1567,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.grabbedHero.setAffectS(8, cast(inf2.props.duration, Float));
             this.grabbedHero.bump(bumpX, bumpY, null);
             var grabbedHero2: en.Hero = this.grabbedHero;
-            var dir10: Int = ((bumpX > 0.0 ? -1 : 1) >= 0 ? 1 : -1);
-            if (grabbedHero2.onDirChange != null && grabbedHero2.dir != dir10) {
-                grabbedHero2.onDirChange(dir10);
-            }
-            @:bypassAccessor grabbedHero2.dir = dir10;
+            grabbedHero2.dir = bumpX > 0.0 ? -1 : 1;
             var handX: Float = this.get_handX();
             var grabbedHeroDir: Int = this.grabbedHero.dir;
             var propsX: Float = cast(inf2.props.x, Float);
@@ -5995,11 +5991,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 this.isInPlaceForCutScreen = true;
                 this.cd.setS("jumpOnionSkin", 99999.0, false);
-                var rtDirection = 1;
-                if (this.onDirChange != null && this.dir != rtDirection) {
-                    this.onDirChange(rtDirection);
-                }
-                @:bypassAccessor this.dir = rtDirection;
+                this.dir = 1;
                 this.move.stop();
                 this.hasGravity = false;
                 var loadDuration: Float = 1.0;

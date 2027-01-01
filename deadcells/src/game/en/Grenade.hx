@@ -765,18 +765,10 @@ if (t <= 0.0) {
         var value6: Float;
         super.fixedUpdate();
         if (this.dx > 0.0) {
-            var rpDir = 1;
-            if (this.onDirChange != null && this.dir != rpDir) {
-                this.onDirChange(rpDir);
-            }
-            @:bypassAccessor this.dir = rpDir;
+            this.dir = 1;
         }
         if (this.dx < 0.0) {
-            var rpDir = -1;
-            if (this.onDirChange != null && this.dir != rpDir) {
-                this.onDirChange(rpDir);
-            }
-            @:bypassAccessor this.dir = rpDir;
+            this.dir = -1;
         }
         if (this.useFakePhysics) {
             var ang: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);

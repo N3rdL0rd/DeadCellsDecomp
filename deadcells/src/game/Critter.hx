@@ -82,7 +82,7 @@ class Critter {
         this.invalidateBounds = true;
         this.radius = 6.0;
         var randSign: Int = Std.random(2) * 2 - 1;
-        @:bypassAccessor this.dir = randSign > 0 ? 1 : (randSign < 0 ? -1 : this.dir);
+        this.dir = randSign > 0 ? 1 : (randSign < 0 ? -1 : this.dir);
         this.scale = 1.0;
         this.frict = 0.7;
         this.onScreenPersistenceS = 0.0;

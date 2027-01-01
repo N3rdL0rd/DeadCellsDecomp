@@ -473,13 +473,13 @@ class LoreManager implements hxbit.Serializable {
                         iPoint = new h2d.col.IPoint();
                         var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor iPoint.x = -Std.int(sprite.pivot.coordX + realX);
-                            @:bypassAccessor iPoint.y = -Std.int(sprite.pivot.coordY + realY2);
+                            iPoint.x = -Std.int(sprite.pivot.coordX + realX);
+                            iPoint.y = -Std.int(sprite.pivot.coordY + realY2);
                         } else {
                             var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor iPoint.x = -Std.int(realWid2 * sprite.pivot.centerFactorX + realX);
-                                @:bypassAccessor iPoint.y = -Std.int(realHei2 * sprite.pivot.centerFactorY + realY2);
+                                iPoint.x = -Std.int(realWid2 * sprite.pivot.centerFactorX + realX);
+                                iPoint.y = -Std.int(realHei2 * sprite.pivot.centerFactorY + realY2);
                             }
                         }
                     } else {
@@ -488,13 +488,13 @@ class LoreManager implements hxbit.Serializable {
                         iPoint = new h2d.col.IPoint();
                         var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor iPoint.x = -Std.int(sprite.pivot.coordX);
-                            @:bypassAccessor iPoint.y = -Std.int(sprite.pivot.coordY);
+                            iPoint.x = -Std.int(sprite.pivot.coordX);
+                            iPoint.y = -Std.int(sprite.pivot.coordY);
                         } else {
                             var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor iPoint.x = -Std.int(realX * sprite.pivot.centerFactorX);
-                                @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * sprite.pivot.centerFactorY);
+                                iPoint.x = -Std.int(realX * sprite.pivot.centerFactorX);
+                                iPoint.y = -Std.int(rawTileHeight * sprite.pivot.centerFactorY);
                             }
                         }
                     }
@@ -514,13 +514,13 @@ class LoreManager implements hxbit.Serializable {
                         iPoint2 = new h2d.col.IPoint();
                         var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor iPoint2.x = -Std.int(sprite.pivot.coordX + realX2);
-                            @:bypassAccessor iPoint2.y = -Std.int(sprite.pivot.coordY + realY3);
+                            iPoint2.x = -Std.int(sprite.pivot.coordX + realX2);
+                            iPoint2.y = -Std.int(sprite.pivot.coordY + realY3);
                         } else {
                             var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor iPoint2.x = -Std.int(realWid3 * sprite.pivot.centerFactorX + realX2);
-                                @:bypassAccessor iPoint2.y = -Std.int(realHei3 * sprite.pivot.centerFactorY + realY3);
+                                iPoint2.x = -Std.int(realWid3 * sprite.pivot.centerFactorX + realX2);
+                                iPoint2.y = -Std.int(realHei3 * sprite.pivot.centerFactorY + realY3);
                             }
                         }
                     } else {
@@ -529,20 +529,20 @@ class LoreManager implements hxbit.Serializable {
                         iPoint2 = new h2d.col.IPoint();
                         var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor iPoint2.x = -Std.int(sprite.pivot.coordX);
-                            @:bypassAccessor iPoint2.y = -Std.int(sprite.pivot.coordY);
+                            iPoint2.x = -Std.int(sprite.pivot.coordX);
+                            iPoint2.y = -Std.int(sprite.pivot.coordY);
                         } else {
                             var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor iPoint2.x = -Std.int(rawTileWidth * sprite.pivot.centerFactorX);
-                                @:bypassAccessor iPoint2.y = -Std.int(rawTileHeight2 * sprite.pivot.centerFactorY);
+                                iPoint2.x = -Std.int(rawTileWidth * sprite.pivot.centerFactorX);
+                                iPoint2.y = -Std.int(rawTileHeight2 * sprite.pivot.centerFactorY);
                             }
                         }
                     }
                     sprite.rawTile.dx = iPoint2.x;
                     sprite.rawTile.dy = iPoint2.y;
-                    @:bypassAccessor fx.x = realX;
-                    @:bypassAccessor fx.y = y2 + sprite.rawTile.height;
+                    fx.x = realX;
+                    fx.y = y2 + sprite.rawTile.height;
                 }
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
@@ -576,10 +576,10 @@ class LoreManager implements hxbit.Serializable {
                 }
                 fx._animManager.play("fxSwordLoreRoomCandles/fxFlyingSwordCandles", 99999, null);
                 if (this.r.flags.toInt() & 4 != 0) {
-                    @:bypassAccessor fx.scaleX = -1.0;
+                    fx.scaleX = -1.0;
                 }
-                @:bypassAccessor fx.x = sprite.x;
-                @:bypassAccessor fx.y = sprite.y;
+                fx.x = sprite.x;
+                fx.y = sprite.y;
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -607,13 +607,13 @@ class LoreManager implements hxbit.Serializable {
                         iPoint3 = new h2d.col.IPoint();
                         var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor iPoint3.x = -Std.int(sprite.pivot.coordX + x);
-                            @:bypassAccessor iPoint3.y = -Std.int(sprite.pivot.coordY + realX);
+                            iPoint3.x = -Std.int(sprite.pivot.coordX + x);
+                            iPoint3.y = -Std.int(sprite.pivot.coordY + realX);
                         } else {
                             var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor iPoint3.x = -Std.int(realWid4 * sprite.pivot.centerFactorX + x);
-                                @:bypassAccessor iPoint3.y = -Std.int(realHei4 * sprite.pivot.centerFactorY + realX);
+                                iPoint3.x = -Std.int(realWid4 * sprite.pivot.centerFactorX + x);
+                                iPoint3.y = -Std.int(realHei4 * sprite.pivot.centerFactorY + realX);
                             }
                         }
                     } else {
@@ -622,13 +622,13 @@ class LoreManager implements hxbit.Serializable {
                         iPoint3 = new h2d.col.IPoint();
                         var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor iPoint3.x = -Std.int(sprite.pivot.coordX);
-                            @:bypassAccessor iPoint3.y = -Std.int(sprite.pivot.coordY);
+                            iPoint3.x = -Std.int(sprite.pivot.coordX);
+                            iPoint3.y = -Std.int(sprite.pivot.coordY);
                         } else {
                             var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor iPoint3.x = -Std.int(x * sprite.pivot.centerFactorX);
-                                @:bypassAccessor iPoint3.y = -Std.int(realX * sprite.pivot.centerFactorY);
+                                iPoint3.x = -Std.int(x * sprite.pivot.centerFactorX);
+                                iPoint3.y = -Std.int(realX * sprite.pivot.centerFactorY);
                             }
                         }
                     }
@@ -996,20 +996,12 @@ class LoreManager implements hxbit.Serializable {
                     if (at != null) {
                         if (at == "right") {
                             this.gc.cm.__add(function() {
-                        var rpDir = 1;
-        if (by.onDirChange != null && by.dir != rpDir) {
-            by.onDirChange(rpDir);
-        }
-        @:bypassAccessor by.dir = rpDir;
+                        by.dir = 1;
     }, 0, null);
                         } else {
                             if (at == "left") {
                                 this.gc.cm.__add(function() {
-                        var rpDir = -1;
-        if (by.onDirChange != null && by.dir != rpDir) {
-            by.onDirChange(rpDir);
-        }
-        @:bypassAccessor by.dir = rpDir;
+                        by.dir = -1;
     }, 0, null);
                             } else {
                                 this.gc.cm.__add(() -> {
@@ -1337,17 +1329,9 @@ class LoreManager implements hxbit.Serializable {
             case "kzEvent":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "ThrowableStuff", e.cx, e.cy - 1);
             case "lookLeft":
-                var newDir: Int = -1;
-                if (h.onDirChange != null && h.dir != newDir) {
-                    h.onDirChange(newDir);
-                }
-                @:bypassAccessor h.dir = newDir;
+                h.dir = -1;
             case "lookRight":
-                var newDir: Int = 1;
-                if (h.onDirChange != null && h.dir != newDir) {
-                    h.onDirChange(newDir);
-                }
-                @:bypassAccessor h.dir = newDir;
+                h.dir = 1;
             case "saveGame":
                 Main.ME.writeSave();
                 var value7: Null<Float> = 0.4;

@@ -402,21 +402,13 @@ class U28_Steal extends en.Mob {
         this.jumpBack.dynOnChargeComplete = function() {
         if (this.aTarget != null) {
             var arg0ATarget: Entity = this.aTarget;
-            var dir: Int = ((arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1);
         }
     };
         this.jumpBack.dynOnInterrupt = function(r: Float) {
         if (this.aTarget != null) {
             var arg0ATarget: Entity = this.aTarget;
-            var dir2: Int = ((arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1);
         }
     };
         this.jumpBack.useSoundsFromMob(inf5);

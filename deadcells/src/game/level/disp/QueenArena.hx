@@ -562,7 +562,7 @@ class QueenArena extends BiomeDisp {
             } else {
                 scale = 2.0 * this.invLerp(ratioFx - this.paddingBefore, ratioFx, ratioFlame, true);
             }
-            @:bypassAccessor fx.scaleY = this.flameFxBefore[i].baseScale * scale;
+            fx.scaleY = this.flameFxBefore[i].baseScale * scale;
         }
         var flameFxBehindLength: Int = this.flameFxBehind.length;
         for (i in 0...flameFxBehindLength) {
@@ -575,7 +575,7 @@ class QueenArena extends BiomeDisp {
             } else {
                 scale = 2.0 * this.invLerp(ratioFx - this.paddingBefore, ratioFx, ratioFlame, true);
             }
-            @:bypassAccessor fx.scaleY = this.flameFxBehind[i].baseScale * scale;
+            fx.scaleY = this.flameFxBehind[i].baseScale * scale;
         }
         var flameFxUnderLength: Int = this.flameFxUnder.length;
         for (i in 0...flameFxUnderLength) {
@@ -588,7 +588,7 @@ class QueenArena extends BiomeDisp {
             } else {
                 scale = 2.0 * this.invLerp(ratioFx - this.paddingBefore, ratioFx, ratioFlame, true);
             }
-            @:bypassAccessor fx.scaleY = this.flameFxUnder[i].baseScale * scale;
+            fx.scaleY = this.flameFxUnder[i].baseScale * scale;
         }
     }
 

@@ -98,7 +98,7 @@ class DecoTransition {
         this.ymin = cy;
         this.xmax = cx + wid;
         this.ymax = cy + hei;
-        @:bypassAccessor this.dir = dir;
+        this.dir = dir;
     }
 }
 

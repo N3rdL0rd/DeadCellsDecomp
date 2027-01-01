@@ -536,11 +536,7 @@ class PolloPower extends Entity {
             }
         }
         if (value < 0.0) {
-            var rtBatchDir = -1;
-            if (this.onDirChange != null && this.dir != rtBatchDir) {
-                this.onDirChange(rtBatchDir);
-            }
-            @:bypassAccessor this.dir = rtBatchDir;
+            this.dir = -1;
         }
         var pHeroController2: tool.Controller.ControllerAccess = this.pHero.controller;
         var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -624,11 +620,7 @@ class PolloPower extends Entity {
             }
         }
         if (value6 > 0.0) {
-            var rtDirection = 1;
-            if (this.onDirChange != null && this.dir != rtDirection) {
-                this.onDirChange(rtDirection);
-            }
-            @:bypassAccessor this.dir = rtDirection;
+            this.dir = 1;
         }
         var propsSpeed: Null<Float> = this.baseInf.props.speed;
         var pHeroController3: tool.Controller.ControllerAccess = this.pHero.controller;

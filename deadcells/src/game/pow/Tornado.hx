@@ -22,7 +22,7 @@ class Tornado extends Power {
         this.curX = (owner2.cx + owner2.xr) * 24.0;
         var owner3: Entity = this.owner;
         this.curY = (owner3.cy + owner3.yr) * 24.0;
-        @:bypassAccessor this.dir = this.owner.dir;
+        this.dir = this.owner.dir;
         this.dx = 0.0;
         var itemData: Data.Item;
         var itemData2: Data.Item;
@@ -262,7 +262,7 @@ class Tornado extends Power {
                 hasColl = false;
             }
             if (hasColl) {
-                @:bypassAccessor this.dir = -1;
+                this.dir = -1;
             } else {
                 var hasColl2: Bool;
                 if (this.dir == -1) {
@@ -282,7 +282,7 @@ class Tornado extends Power {
                     hasColl2 = false;
                 }
                 if (hasColl2) {
-                    @:bypassAccessor this.dir = 1;
+                    this.dir = 1;
                 }
             }
             {
@@ -304,7 +304,7 @@ class Tornado extends Power {
                     hasColl3 = false;
                 }
                 if (hasColl3) {
-                    @:bypassAccessor this.dir = -1;
+                    this.dir = -1;
                 } else {
                     var hasColl4: Bool;
                     if (this.dir == -1) {
@@ -324,7 +324,7 @@ class Tornado extends Power {
                         hasColl4 = false;
                     }
                     if (hasColl4) {
-                        @:bypassAccessor this.dir = 1;
+                        this.dir = 1;
                     }
                 }
             }
@@ -338,7 +338,7 @@ class Tornado extends Power {
                 noColl = false;
             }
             if (noColl) {
-                @:bypassAccessor this.dir = -1;
+                this.dir = -1;
             }
             if (this.dir == -1) {
                 var levelMap: LevelMap = this.owner._level.map;
@@ -349,7 +349,7 @@ class Tornado extends Power {
                 noColl = false;
             }
             if (noColl) {
-                @:bypassAccessor this.dir = 1;
+                this.dir = 1;
             }
             this.dx += this.dir * this.speed;
             this.curX += this.dx;

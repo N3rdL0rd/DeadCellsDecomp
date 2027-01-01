@@ -387,11 +387,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.isWateringIntroAnim) {
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("introWatering", null, null).loop(null);
-            var rtDirection = 1;
-            if (this.onDirChange != null && this.dir != rtDirection) {
-                this.onDirChange(rtDirection);
-            }
-            @:bypassAccessor this.dir = rtDirection;
+            this.dir = 1;
         }
     }
 
@@ -2866,11 +2862,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var spr2: HSprite = this.spr;
                     spr2.scaleX = -1.0;
-                    var rtBatchDir = -1;
-                    if (this.onDirChange != null && this.dir != rtBatchDir) {
-                        this.onDirChange(rtBatchDir);
-                    }
-                    @:bypassAccessor this.dir = rtBatchDir;
+                    this.dir = -1;
                 }
                 if (this.cx < this.aTarget.cx) {
                     var spr3: HSprite = this.spr;
@@ -2879,11 +2871,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (dx3 < 0.6 * this.currentSpeed) {
                         this.dx += 0.15 * this.currentSpeed;
                     }
-                    var rtDirection = 1;
-                    if (this.onDirChange != null && this.dir != rtDirection) {
-                        this.onDirChange(rtDirection);
-                    }
-                    @:bypassAccessor this.dir = rtDirection;
+                    this.dir = 1;
                 }
             } else {
                 if (!this.cd.has("attackPitchFork")) {
@@ -3367,21 +3355,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var value = this._level.game.hero.cx - this.roomOffsetX + this.xr;
                             if (this.mainRoomCenterX < value) {
                                 this.cx = this._level.game.hero.cx - 4;
-                    var rpDir = 1;
-                                if (this.onDirChange != null && this.dir != rpDir) {
-                                    this.onDirChange(rpDir);
-                                }
-                                @:bypassAccessor this.dir = rpDir;
+                    this.dir = 1;
                                 spr = this.spr;
                                 spr.scaleX = 1.0;
                                 this.xr = 0.5;
                             } else {
                                 this.cx = this._level.game.hero.cx + 4;
-                    var rpDir = -1;
-                                if (this.onDirChange != null && this.dir != rpDir) {
-                                    this.onDirChange(rpDir);
-                                }
-                                @:bypassAccessor this.dir = rpDir;
+                    this.dir = -1;
                                 spr2 = this.spr;
                                 spr2.scaleX = -1.0;
                                 this.xr = 0.5;

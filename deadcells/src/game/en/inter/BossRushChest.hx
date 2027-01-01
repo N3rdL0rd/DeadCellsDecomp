@@ -497,11 +497,7 @@ class BossRushChest extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var rtDirection = 1;
-        if (this.onDirChange != null && this.dir != rtDirection) {
-            this.onDirChange(rtDirection);
-        }
-        @:bypassAccessor this.dir = rtDirection;
+        this.dir = 1;
         super.fixedUpdate();
         var flag: Bool;
         if (!this.cd.has("announce")) {

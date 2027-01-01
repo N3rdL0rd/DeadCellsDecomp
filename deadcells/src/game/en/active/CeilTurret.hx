@@ -27,7 +27,7 @@ class CeilTurret extends en.active.Turret {
         this.hei = 14.399999999999999;
         this.radius = 12.0;
         this.hasGravity = false;
-        @:bypassAccessor this.floating = false;
+        this.floating = false;
         this.frict = 0.9;
         this.snapTimer = 0.0;
         this.snapped = false;
@@ -449,7 +449,7 @@ class CeilTurret extends en.active.Turret {
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.7 * this.cd.baseFps, false);
-        @:bypassAccessor this.floating = true;
+        this.floating = true;
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         if (this.item == null) {
@@ -558,7 +558,7 @@ class CeilTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.7 * this.cd.baseFps, false);
         this.snapped = true;
-        @:bypassAccessor this.floating = false;
+        this.floating = false;
         this.snapTimer = 0.0;
         this.initStats();
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_ceillingturret_deploy, super.get_headX(), super.get_headY(), null, null, null);

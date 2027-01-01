@@ -64,11 +64,7 @@ class Npc extends en.Interactive {
         if (m != null) {
             super.setPosCase(r.x + m.cx, r.y + m.cy, null, null);
             if (m.dir != 0) {
-                var dir3: Int = ((r.flags.toInt() & 4 != 0 ? -m.dir : m.dir) >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir3) {
-                    this.onDirChange(dir3);
-                }
-                @:bypassAccessor this.dir = dir3;
+                this.dir = r.flags.toInt() & 4 != 0 ? -m.dir : m.dir;
             }
         } else {
             var pfs: Array<Platform> = r.map.getRoomPlatforms(r.id, false);

@@ -1521,11 +1521,7 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.throwBombSkill.dynOnAttackAnim = () -> {
-        var dir3: Int = (((tPoint_cx2[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir3) {
-            this.onDirChange(dir3);
-        }
-        @:bypassAccessor this.dir = dir3;
+        this.dir = (tPoint_cx2[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1;
         this.spr.get_anim().play("throwBomb", null, null);
         return;
     };

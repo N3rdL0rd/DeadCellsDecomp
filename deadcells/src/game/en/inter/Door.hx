@@ -591,11 +591,7 @@ class Door extends en.Interactive {
     }
 
     public function openWithAKick(by: en.Hero): Void {
-        var dir: Int = (((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = (this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);

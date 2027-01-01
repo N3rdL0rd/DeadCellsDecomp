@@ -124,11 +124,7 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
             }
             if (value < 0.0) {
                 var hero3: en.Hero = this.hero;
-                var rtBatchDir = -1;
-                if (hero3.onDirChange != null && hero3.dir != rtBatchDir) {
-                    hero3.onDirChange(rtBatchDir);
-                }
-                @:bypassAccessor hero3.dir = rtBatchDir;
+                hero3.dir = -1;
             } else {
                 var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
                 var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -216,11 +212,7 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 }
                 if (value6 > 0.0) {
                     var hero4: en.Hero = this.hero;
-                    var rtBatchDir = 1;
-                    if (hero4.onDirChange != null && hero4.dir != rtBatchDir) {
-                        hero4.onDirChange(rtBatchDir);
-                    }
-                    @:bypassAccessor hero4.dir = rtBatchDir;
+                    hero4.dir = 1;
                 }
             }
         }

@@ -943,13 +943,13 @@ class ForgeUnderground extends Process {
                 iPoint = new h2d.col.IPoint();
                 var ctlPivot = line2.pivot;
                 if (!ctlPivot.isUndefined && !ctlPivot.usingFactor) {
-                    @:bypassAccessor iPoint.x = -Std.int(line2.pivot.coordX + realX);
-                    @:bypassAccessor iPoint.y = -Std.int(line2.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(line2.pivot.coordX + realX);
+                    iPoint.y = -Std.int(line2.pivot.coordY + realY2);
                 } else {
                     var ctlPivot = line2.pivot;
                     if (!ctlPivot.isUndefined && ctlPivot.usingFactor) {
-                        @:bypassAccessor iPoint.x = -Std.int(realWid * line2.pivot.centerFactorX + realX);
-                        @:bypassAccessor iPoint.y = -Std.int(realHei * line2.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid * line2.pivot.centerFactorX + realX);
+                        iPoint.y = -Std.int(realHei * line2.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -958,13 +958,13 @@ class ForgeUnderground extends Process {
                 iPoint = new h2d.col.IPoint();
                 var ctlPivot = line2.pivot;
                 if (!ctlPivot.isUndefined && !ctlPivot.usingFactor) {
-                    @:bypassAccessor iPoint.x = -Std.int(line2.pivot.coordX);
-                    @:bypassAccessor iPoint.y = -Std.int(line2.pivot.coordY);
+                    iPoint.x = -Std.int(line2.pivot.coordX);
+                    iPoint.y = -Std.int(line2.pivot.coordY);
                 } else {
                     var ctlPivot = line2.pivot;
                     if (!ctlPivot.isUndefined && ctlPivot.usingFactor) {
-                        @:bypassAccessor iPoint.x = -Std.int(realX * line2.pivot.centerFactorX);
-                        @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
+                        iPoint.x = -Std.int(realX * line2.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
                     }
                 }
             }

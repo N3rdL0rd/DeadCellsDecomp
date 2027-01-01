@@ -89,7 +89,7 @@ class SkillFx extends tool.skill.SkillEvent {
 
     public override function trigger(overrideDir: Null<Int>): Void {
         var overrideDir2: Int = (overrideDir != null ? cast(overrideDir, Int) : this.skill.owner.dir);
-        @:bypassAccessor this.dir = overrideDir2;
+        this.dir = overrideDir2;
         this.playFx();
     }
 

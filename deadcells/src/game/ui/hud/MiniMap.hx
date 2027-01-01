@@ -443,12 +443,12 @@ class MiniMap extends Process {
             iPoint = new h2d.col.IPoint();
 
             if (line3.pivot.isUsingCoord()) {
-                @:bypassAccessor iPoint.x = -Std.int(line3.pivot.coordX + realX2);
-                @:bypassAccessor iPoint.y = -Std.int(line3.pivot.coordY + realY2);
+                iPoint.x = -Std.int(line3.pivot.coordX + realX2);
+                iPoint.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
                 if (line3.pivot.isUsingFactor()) {
-                    @:bypassAccessor iPoint.x = -Std.int(realWid * line3.pivot.centerFactorX + realX2);
-                    @:bypassAccessor iPoint.y = -Std.int(realHei * line3.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * line3.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * line3.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -457,12 +457,12 @@ class MiniMap extends Process {
             iPoint = new h2d.col.IPoint();
 
             if (line3.pivot.isUsingCoord()) {
-                @:bypassAccessor iPoint.x = -Std.int(line3.pivot.coordX);
-                @:bypassAccessor iPoint.y = -Std.int(line3.pivot.coordY);
+                iPoint.x = -Std.int(line3.pivot.coordX);
+                iPoint.y = -Std.int(line3.pivot.coordY);
             } else {
                 if (line3.pivot.isUsingFactor()) {
-                    @:bypassAccessor iPoint.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
-                    @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
             }
         }
@@ -1631,8 +1631,8 @@ class MiniMap extends Process {
                     ecy++;
                 }
                 if (e.dot != null) {
-                    @:bypassAccessor e.dot.x = ecx;
-                    @:bypassAccessor e.dot.y = ecy;
+                    e.dot.x = ecx;
+                    e.dot.y = ecy;
                     var eDot: h2d.SpriteBatch.BatchElement = e.dot;
                     eDot.visible = !this.isFullscreen;
                     var eDot2: h2d.SpriteBatch.BatchElement = e.dot;
@@ -1648,9 +1648,9 @@ class MiniMap extends Process {
                 var s: Float;
                 for (i in e.icons) {
                     s = 1.0 / this.baseScale;
-                    @:bypassAccessor i.scaleX = @:bypassAccessor i.scaleY = s * 0.5;
-                    @:bypassAccessor i.x = ecx;
-                    @:bypassAccessor i.y = ecy + 1;
+                    i.scaleX = i.scaleY = s * 0.5;
+                    i.x = ecx;
+                    i.y = ecy + 1;
                     i.visible = this.isFullscreen;
                     var a2: Float;
                     if (!e.blink) {
@@ -1734,19 +1734,19 @@ class MiniMap extends Process {
         }
         for (l in this.links) {
             var lLine: h2d.SpriteBatch.BatchElement = l.line;
-            @:bypassAccessor lLine.x = l.from.cx;
+            lLine.x = l.from.cx;
             var lLine2: h2d.SpriteBatch.BatchElement = l.line;
-            @:bypassAccessor lLine2.y = l.from.cy;
+            lLine2.y = l.from.cy;
             var toCx: Float = l.to.cx;
             var toCy: Float = l.to.cy;
             var fromCx: Float = l.from.cx;
             var fromCy: Float = l.from.cy;
             var dist: Float = Math.sqrt((toCx - fromCx) * (toCx - fromCx) + (toCy - fromCy) * (toCy - fromCy));
-            @:bypassAccessor l.line.scaleX = dist / l.line.t.width;
-            @:bypassAccessor l.line.scaleY = 0.5;
+            l.line.scaleX = dist / l.line.t.width;
+            l.line.scaleY = 0.5;
             var lineAlpha: h2d.SpriteBatch.BatchElement = l.line;
             lineAlpha.a = 0.75 + Math.cos(this.ftime / 10.0) * 0.25;
-            @:bypassAccessor l.line.rotation = Math.atan2(l.to.cy - l.from.cy, l.to.cx - l.from.cx);
+            l.line.rotation = Math.atan2(l.to.cy - l.from.cy, l.to.cx - l.from.cx);
         }
         if (this.target.origin != null) {
             if (this.target.current != null) {

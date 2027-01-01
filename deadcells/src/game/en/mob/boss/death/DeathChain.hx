@@ -222,11 +222,7 @@ class DeathChain extends Entity {
                 speed = (value11 < 0.7 ? 0.7 : (value11 > 1.5 ? 1.5 : value11));
                 this.dx = speed * Math.cos(a);
                 this.dy = speed * Math.sin(a);
-                var dir: Int = (((this.cx + this.xr) * 24.0 - this.originX > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != dir) {
-                    this.onDirChange(dir);
-                }
-                @:bypassAccessor this.dir = dir;
+                this.dir = (this.cx + this.xr) * 24.0 - this.originX > 0.0 ? 1 : -1;
             }
         }
     }

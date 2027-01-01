@@ -190,11 +190,7 @@ class WormZombie extends en.Mob {
     };
             atk.dynOnCharging = function(_arg: Float) {
         var owner = this.aTarget;
-        var dir2: Int = (((this.cx + this.xr) * 24.0 > (owner.cx + owner.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
+        this.dir = (this.cx + this.xr) * 24.0 > (owner.cx + owner.xr) * 24.0 ? -1 : 1;
     };
             atk.dynOnExecute = (inf) -> {
         var g: en.gr.EnemyGrenadeWorm = new en.gr.EnemyGrenadeWorm(this, null);

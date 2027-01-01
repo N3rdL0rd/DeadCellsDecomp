@@ -900,11 +900,7 @@ class HandBase extends en.Mob {
             }
         }
     }
-    var dir: Int = ((this.right ? -1 : 1) >= 0 ? 1 : -1);
-    if (this.onDirChange != null && this.dir != dir) {
-        this.onDirChange(dir);
-    }
-    @:bypassAccessor this.dir = dir;
+    this.dir = this.right ? -1 : 1;
     var anim2: AnimManager = this.spr.get_anim();
     var group: String;
     if (!anim2.destroyed && anim2.stack.length > 0) {

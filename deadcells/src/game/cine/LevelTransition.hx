@@ -251,11 +251,7 @@ class LevelTransition extends GameCinematic {
                             lastTw[0].endWithoutCallbacks();
                             if (moonwalkEasterEgg) {
                                 hero2.spr.get_anim().clearOverlapAnim();
-                                var direction = -1;
-                                if (hero2.onDirChange != null && hero2.dir != direction) {
-                                    hero2.onDirChange(direction);
-                                }
-                                @:bypassAccessor hero2.dir = direction;
+                                hero2.dir = -1;
                             }
                             pr.Game.ME.curLevel.fx.landSmoke((hero2.cx + hero2.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0, 20);
                             hero2.spr.get_anim().play("land", null, null).stopOnLastFrame();

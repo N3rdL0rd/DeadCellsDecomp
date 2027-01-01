@@ -1814,8 +1814,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     (cast hSprite.addShader(new DirLighted()) : DirLighted);
                     var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__2: h3d.Vector = normalMap.scale;
-                    @:bypassAccessor scale__2.x = -1.0;
-                    @:bypassAccessor scale__2.y = 1.0;
+                    scale__2.x = -1.0;
+                    scale__2.y = 1.0;
                     scale__2.z = 1.0;
                     scale__2.w = 1.0;
                     (cast hSprite.addShader(normalMap) : NormalMap);
@@ -1876,8 +1876,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     (cast hSprite2.addShader(new DirLighted()) : DirLighted);
                     var normalMap2: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__3: h3d.Vector = normalMap2.scale;
-                    @:bypassAccessor scale__3.x = 1.0;
-                    @:bypassAccessor scale__3.y = -1.0;
+                    scale__3.x = 1.0;
+                    scale__3.y = -1.0;
                     scale__3.z = 1.0;
                     scale__3.w = 1.0;
                     (cast hSprite2.addShader(normalMap2) : NormalMap);
@@ -1937,8 +1937,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     (cast hSprite3.addShader(new DirLighted()) : DirLighted);
                     var normalMap3: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                     var scale__4: h3d.Vector = normalMap3.scale;
-                    @:bypassAccessor scale__4.x = -1.0;
-                    @:bypassAccessor scale__4.y = -1.0;
+                    scale__4.x = -1.0;
+                    scale__4.y = -1.0;
                     scale__4.z = 1.0;
                     scale__4.w = 1.0;
                     (cast hSprite3.addShader(normalMap3) : NormalMap);

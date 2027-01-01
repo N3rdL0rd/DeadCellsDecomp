@@ -312,11 +312,7 @@ class GameCinematic extends Process {
 
     public function walkUntil(e: Entity, px: Float, dir: Null<Int>, spd: Float, walking: Bool, timeLimitS: Float = 2.0, onEnd: (Void -> Void)): Void {
         var px2: Int = Std.int(px);
-        var dir3: Int = ((px2 > (e.cx + e.xr) * 24.0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (e.onDirChange != null && e.dir != dir3) {
-            e.onDirChange(dir3);
-        }
-        @:bypassAccessor e.dir = dir3;
+        e.dir = px2 > (e.cx + e.xr) * 24.0 ? 1 : -1;
         var bytes: hl.Bytes = new hl.Bytes(8);
         bytes.setF64(0 << 3, 0.0);
         var frames: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);

@@ -18,17 +18,11 @@ class Revealed extends GameCinematic {
         pr.Game.ME.hero.applySkin("KingDefault");
         this.hero.setPosCase(throne.cx, throne.cy - 5, null, null);
         var hero: en.Hero = this.hero;
-        var rtBatchDir = 1;
-        if (hero.onDirChange != null && hero.dir != rtBatchDir) {
-            hero.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor hero.dir = rtBatchDir;
+        hero.dir = 1;
         var tw2: Tweenie = this.tw;
         tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(1.3);
-        curLevelViewport.updateSizes();
+        pr.Game.ME.curLevel.viewport.setZoom(1.3);
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
         this.cm.create({
             2000;

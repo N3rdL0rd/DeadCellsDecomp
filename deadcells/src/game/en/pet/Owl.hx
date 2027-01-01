@@ -2419,18 +2419,10 @@ class Owl extends en.Pet {
                 @:bypassAccessor this.dir = dir;
             } else {
                 if (this.tx >= (this.cx + this.xr) * 24.0 + 30.0) {
-                    var ctlFacing = 1;
-                    if (this.onDirChange != null && this.dir != ctlFacing) {
-                        this.onDirChange(ctlFacing);
-                    }
-                    @:bypassAccessor this.dir = ctlFacing;
+                    this.dir = 1;
                 } else {
                     if (this.tx <= (this.cx + this.xr) * 24.0 - 30.0) {
-                        var ctlFacing = -1;
-                        if (this.onDirChange != null && this.dir != ctlFacing) {
-                            this.onDirChange(ctlFacing);
-                        }
-                        @:bypassAccessor this.dir = ctlFacing;
+                        this.dir = -1;
                     }
                 }
             }

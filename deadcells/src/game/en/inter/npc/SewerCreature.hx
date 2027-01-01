@@ -42,11 +42,7 @@ class SewerCreature extends en.inter.Npc {
             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
         var n: Int = x2 + roomAt2.getEnter().cx;
-        var dir: Int = ((this.cx < n ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = this.cx < n ? 1 : -1;
         this.greetDistance = 10;
         this.hei = 72.0;
         var rseed: Rand = new Rand(this._level.map.seed);

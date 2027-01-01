@@ -612,10 +612,7 @@ class Homunculus extends Entity {
                     if (this.dir != -1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
                     }
-                    {var face=-1;                if (this.onDirChange != null && this.dir != face) {
-                            this.onDirChange(face);
-                        }
-                        @:bypassAccessor this.dir = face;}
+                    {this.dir = -1;}
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
@@ -631,10 +628,7 @@ class Homunculus extends Entity {
                         if (this.dir != 1 && this.dx != 0.0) {
                             this.accelFactor = 0.0;
                         }
-                        {var face=1;                if (this.onDirChange != null && this.dir != face) {
-                                this.onDirChange(face);
-                            }
-                            @:bypassAccessor this.dir = face;}
+                        {this.dir = 1;}
                         var controller4: tool.Controller.ControllerAccess = this.controller;
                         var n4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks4: Array<Int> = controller4.getMovementSticks(null);

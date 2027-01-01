@@ -421,11 +421,7 @@ class HomunculusAnal extends GameCinematic {
         }, 200, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
-        var rpFace = 1;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != rpFace) {
-            arg0Hero.onDirChange(rpFace);
-        }
-        @:bypassAccessor arg0Hero.dir = rpFace;
+        arg0Hero.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);
@@ -547,11 +543,7 @@ class HomunculusAnal extends GameCinematic {
         }
         this.hero.spr.get_anim().stopWithStateAnims();
         var hero: en.Hero = this.hero;
-        var rpFace = 1;
-        if (hero.onDirChange != null && hero.dir != rpFace) {
-            hero.onDirChange(rpFace);
-        }
-        @:bypassAccessor hero.dir = rpFace;
+        hero.dir = 1;
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);

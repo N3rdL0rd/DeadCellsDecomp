@@ -27,11 +27,7 @@ class RotatingAxes extends en.LevelTrap {
             this.syncGroup = syncGroup;
         }
         this.speed = 1.0;
-        var dir: Int = ((syncGroup % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir) {
-            this.onDirChange(dir);
-        }
-        @:bypassAccessor this.dir = dir;
+        this.dir = syncGroup % 2 == 0 ? 1 : -1;
         this.bRadius = 16.799999999999997;
         this.ang = 0.0;
         this.angOffset = Math.random() * 0.2 * (Std.random(2) * 2 - 1);

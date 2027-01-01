@@ -11242,10 +11242,7 @@ class Hero extends Entity {
                             }
                         }
                     }
-                    {var face=-1;                if (this.onDirChange != null && this.dir != face) {
-                            this.onDirChange(face);
-                        }
-                        @:bypassAccessor this.dir = face;}
+                    {this.dir = -1;}
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var n33: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
@@ -11273,10 +11270,7 @@ class Hero extends Entity {
                             }
                         }
                     }
-                    {var face=1;                if (this.onDirChange != null && this.dir != face) {
-                            this.onDirChange(face);
-                        }
-                        @:bypassAccessor this.dir = face;}
+                    {this.dir = 1;}
                     var controller4: tool.Controller.ControllerAccess = this.controller;
                     var n35: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks4: Array<Int> = controller4.getMovementSticks(null);

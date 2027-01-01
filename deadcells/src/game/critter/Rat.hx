@@ -232,7 +232,7 @@ class Rat extends Critter {
                     {
                     var foe: Entity = this.foe;
                     var value8 = -(((foe.cx + foe.xr) * 24.0 > (this.cx + this.xr) * 24.0) ? 1 : -1);
-                    @:bypassAccessor this.dir = value8 > 0 ? 1 : (value8 < 0 ? -1 : this.dir);
+                    this.dir = value8 > 0 ? 1 : (value8 < 0 ? -1 : this.dir);
                     }
                     this.spd = 1.0 + Math.random() * 0.19999999999999996;
                     var flag5: Bool;
@@ -252,7 +252,7 @@ class Rat extends Critter {
                     if (flag5) {
                     {
                         var dir: Int = (this : Critter).dir;
-                    @:bypassAccessor (this : Critter).dir = dir > 0 ? 1 : (dir < 0 ? -1 : (this : Critter).dir);
+                    (this : Critter).dir = dir > 0 ? 1 : (dir < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = cd7;
@@ -276,7 +276,7 @@ class Rat extends Critter {
             }
             if (flag6) {
                 var n5: Int = (this : Critter).dir * -1;
-                    @:bypassAccessor (this : Critter).dir = n5 > 0 ? 1 : (n5 < 0 ? -1 : (this : Critter).dir);
+                    (this : Critter).dir = n5 > 0 ? 1 : (n5 < 0 ? -1 : (this : Critter).dir);
             } else {
                 var flag7: Bool;
                 if (this.pf != null) {
@@ -290,14 +290,14 @@ class Rat extends Critter {
                 if (flag7) {
                     {
                     var n7: Int = (this : Critter).dir * -1;
-                    @:bypassAccessor (this : Critter).dir = n7 > 0 ? 1 : (n7 < 0 ? -1 : (this : Critter).dir);
+                    (this : Critter).dir = n7 > 0 ? 1 : (n7 < 0 ? -1 : (this : Critter).dir);
                     }
                     this.cd.unset("moving");
                 } else {
                     if (!this.cd.has("switchDir")) {
                     {
                         var n8: Int = (this : Critter).dir * -1;
-                    @:bypassAccessor (this : Critter).dir = n8 > 0 ? 1 : (n8 < 0 ? -1 : (this : Critter).dir);
+                    (this : Critter).dir = n8 > 0 ? 1 : (n8 < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd10: Cooldown = this.cd;
                     var rpCd = this.cd;

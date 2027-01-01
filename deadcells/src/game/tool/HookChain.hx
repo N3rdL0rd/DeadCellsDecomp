@@ -177,9 +177,9 @@ class HookChain extends Process {
         a.addTag(14);
         a.addTag(10);
         if (dir == null) {
-            @:bypassAccessor this.dir = (this.owner.dir < 0 ? -1 : 1);
+            this.dir = (this.owner.dir < 0 ? -1 : 1);
         } else {
-            @:bypassAccessor this.dir = (cast(dir, Int) < 0 ? -1 : 1);
+            this.dir = (cast(dir, Int) < 0 ? -1 : 1);
         }
         this.cd.unset("reachCbOnce");
         this.cd.unset("retractStartCbOnce");

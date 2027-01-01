@@ -126,11 +126,7 @@ class S_HeroWorm extends en.Mob {
         {
             var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
             this.teleport = new OldSkill(inf.id, this, function(_arg: Float) {
-            var dir2: Int = ((this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir2) {
-                this.onDirChange(dir2);
-            }
-            @:bypassAccessor this.dir = dir2;
+            this.dir = this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir;
             this._level.fx.dash(this, this.dir, 16528240);
             this.setPosCase(this.tcx, this.tcy, null, null);
             this.teleport.playReleaseSfx(0.1, null);
@@ -289,11 +285,7 @@ class S_HeroWorm extends en.Mob {
                 var dx: Float = t.cx - this.cx;
                 if ((dx < 0.0 ? -dx : dx) > 2.0 && !this.cd.has("jump")) {
                     var inf: Data.Mob_skill = super.getOldSkillInfos("jump");
-                    var dir: Int = ((t.cx > this.cx ? 1 : -1) >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != dir) {
-                        this.onDirChange(dir);
-                    }
-                    @:bypassAccessor this.dir = dir;
+                    this.dir = t.cx > this.cx ? 1 : -1;
                     var bump: Float = this.dir * cast(inf.props.bump, Float);
                     if (this.life > 0 && !this.destroyed) {
                         var sgn: Int = (bump > 0.0 ? 1 : -1);

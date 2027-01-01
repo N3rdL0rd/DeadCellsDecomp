@@ -17,11 +17,7 @@ class EntranceTeleporter extends en.Interactive {
         super.setAffectS(31, 99999.0);
         var tr: Room = this.getTargetRoom();
         if (tr != null) {
-            var dir: Int = ((tr.x >= this.cx ? -1 : 1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != dir) {
-                this.onDirChange(dir);
-            }
-            @:bypassAccessor this.dir = dir;
+            this.dir = tr.x >= this.cx ? -1 : 1;
         }
     }
 

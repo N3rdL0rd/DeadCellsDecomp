@@ -42,17 +42,17 @@ class Dash extends Power {
                 dir = -1973420032 | (id & 2097151);
                 oCd2._setF(dir, 5.0 * o.cd.baseFps, false);
             }
-            @:bypassAccessor this.dir = o.dir;
+            this.dir = o.dir;
         } else {
             if (o.cd.has("dashedRight" + id)) {
                 o.cd.unset("dashedRight" + id);
-                @:bypassAccessor this.dir = -1;
+                this.dir = -1;
             } else {
                 if (o.cd.has("dashedLeft" + id)) {
                     o.cd.unset("dashedLeft" + id);
-                    @:bypassAccessor this.dir = 1;
+                    this.dir = 1;
                 } else {
-                    @:bypassAccessor this.dir = o.dir;
+                    this.dir = o.dir;
                 }
             }
             o.dir = this.dir;

@@ -71,7 +71,7 @@ class SismicBlade extends tool.Weapon {
             var pt2: tool.CPoint = this.pt;
             pt2.cx = this.owner.cx;
             pt2.cy = this.owner.cy;
-            @:bypassAccessor this.dir = this.owner.dir;
+            this.dir = this.owner.dir;
             this.countPerTick = cast(super.get_curSkillInf().props.count, Int);
             this.dmg = super.get_curSkillInf().props.power2;
             this.owner._level.viewport.shakeS(0.0, 0.4, 0.2);

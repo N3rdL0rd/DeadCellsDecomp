@@ -366,11 +366,7 @@ class DeathMage extends en.Mob {
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
         s.dynOnExecute = function(_arg: Float) {
         this.cd.setS("blinking", 3.0, false);
-        var dir3: Int = ((this.cx < this.blinkTcx ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir3) {
-            this.onDirChange(dir3);
-        }
-        @:bypassAccessor this.dir = dir3;
+        this.dir = this.cx < this.blinkTcx ? -1 : 1;
         tool.OnionSkin.fromEntity(this, null, 16711680, 0.6, false);
     };
         var inf2: Data.Mob_skill = super.getOldSkillInfos("dodge");

@@ -2886,8 +2886,8 @@ class DefaultPause extends Pause {
                 value11 = 1.0;
             }
             var color: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 16777215;
-            @:bypassAccessor color2.x = (color >> 16 & 255) / 255.0;
-            @:bypassAccessor color2.y = (color >> 8 & 255) / 255.0;
+            color2.x = (color >> 16 & 255) / 255.0;
+            color2.y = (color >> 8 & 255) / 255.0;
             color2.z = (color & 255) / 255.0;
             color2.w = (color >>> 24) / 255.0;
         }

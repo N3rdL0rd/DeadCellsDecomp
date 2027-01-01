@@ -424,66 +424,27 @@ class EDBR_Any extends EnterDookuBRCineBase {
                 fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null).setSpeed(fakeDooku.animSpd);
                 fakeDooku.say(Lang.t._("DLCP_DOOKU_INTRO_9 || But enough talk.. "), 0, 0, 40);
                 end;
+                boss.dir = 1;
+                fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null).setSpeed(fakeDooku.animSpd + 0.1).onEnd(() -> fakeDooku.destroy());
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_teleport, cast 1, null, null);
+                2500;
+                if (boss.infos.props.combatMusic != null) {
+                    Audio.ME.overrideMusic(tool.MusicManager.get(boss.infos.props.combatMusic, null), tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
+                }
+                h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
+                h.lookAt(boss);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                700;
+                this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                boss.visible = true;
+                boss.spr.set_visible(true);
+                1500;
+                boss.say(Lang.t._("DLCP_DOOKU_INTRO_10 || After tp text "), 0, null, null);
+                end;
+                boss.closeSay();
+                parent.killCine(this);
             });
-            this.cm.__add(function() {
-        var d: Int = 1;
-        if (boss.onDirChange != null && boss.dir != d) {
-            boss.onDirChange(d);
-        }
-        @:bypassAccessor boss.dir = d;
-    }, 0, null);
-            this.cm.__add(function() {
-        fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null).setSpeed(fakeDooku.animSpd + 0.1).onEnd(() -> fakeDooku.destroy());
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_teleport, cast 1, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 2500, null);
-            if (boss.infos.props.combatMusic != null) {
-                this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var loop: hxd.res.Sound = tool.MusicManager.get(boss.infos.props.combatMusic, null);
-        me.overrideMusic(loop, tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        h.lookAt(boss);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 700, null);
-            this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.visible = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.spr.set_visible(true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1500, null);
-            this.cm.__add(function() {
-        var text: String = Lang.t._("DLCP_DOOKU_INTRO_10 || After tp text ");
-        boss.say(text, 0, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        boss.closeSay();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        parent.killCine(this);
-    }, 0, null);
         }
     }
 
@@ -1031,63 +992,26 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_stand_up, cast 1, null, null);
                 end("next1");
                 fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null).setSpeed(fakeDooku.animSpd);
+                boss.dir = 1;
+                fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null).setSpeed(fakeDooku.animSpd + 0.1).onEnd(() -> fakeDooku.destroy());
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_teleport, cast 1, null, null);
+                2500;
+                if (boss.infos.props.combatMusic != null) {
+                    Audio.ME.overrideMusic(tool.MusicManager.get(boss.infos.props.combatMusic, null), tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
+                }
+                h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
+                h.lookAt(boss);
+                pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+                700;
+                this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+                boss.visible = true;
+                boss.spr.set_visible(true);
+                1500;
+                boss.say(Lang.t._("DLCP_DOOKU_SYPHA_INTRO_2 || After tp text "), 0, null, null);
+                end;
+                parent.killCine(this);
             });
-            this.cm.__add(function() {
-        var dir:Int = 1;
-        if (boss.onDirChange != null && boss.dir != dir) {
-            boss.onDirChange(dir);
-        }
-        @:bypassAccessor boss.dir = dir;
-    }, 0, null);
-            this.cm.__add(function() {
-        fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null).setSpeed(fakeDooku.animSpd + 0.1).onEnd(() -> fakeDooku.destroy());
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_teleport, cast 1, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 2500, null);
-            if (boss.infos.props.combatMusic != null) {
-                this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var loop: hxd.res.Sound = tool.MusicManager.get(boss.infos.props.combatMusic, null);
-        me.overrideMusic(loop, tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        h.lookAt(boss);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 700, null);
-            this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.visible = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.spr.set_visible(true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1500, null);
-            this.cm.__add(function() {
-        var text: String = Lang.t._("DLCP_DOOKU_SYPHA_INTRO_2 || After tp text ");
-        boss.say(text, 0, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        parent.killCine(this);
-    }, 0, null);
         }
     }
 

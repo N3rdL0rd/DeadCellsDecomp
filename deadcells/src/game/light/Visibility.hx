@@ -124,8 +124,8 @@ class Visibility {
     public function drawPolygon(g: LightGraphics, x: Float, y: Float, range: Float, absolute: Bool = false, group: Int = -1): Void {
         this.range = range;
         var center2: IPoint = this.center;
-        @:bypassAccessor center2.x = x;
-        @:bypassAccessor center2.y = y;
+        center2.x = x;
+        center2.y = y;
         this.center.index = -1;
         var closeWalls: Wall = null;
         var edges: Edge = null;
@@ -1146,8 +1146,8 @@ class Visibility {
         }
         var angle: Float = angleLen / (npoints - 1);
         var tmpPoint3: IPoint = this.tmpPoint;
-        @:bypassAccessor tmpPoint3.x = from.x;
-        @:bypassAccessor tmpPoint3.y = from.y;
+        tmpPoint3.x = from.x;
+        tmpPoint3.y = from.y;
         this.tmpPoint.index = from.index;
         for (i in 1...(npoints-1)) {
             var a: Float = i * angle + startAngle;
@@ -1162,8 +1162,8 @@ class Visibility {
             var sinVal: Float = Math.sin(a);
             var range3: Float = this.range;
             var y: Float = centerY + sinVal * range3;
-            @:bypassAccessor tmpPoint23.x = x;
-            @:bypassAccessor tmpPoint23.y = y;
+            tmpPoint23.x = x;
+            tmpPoint23.y = y;
             var tmpPoint24: IPoint = this.tmpPoint2;
             tmpPoint24.index = -1;
             var center5: IPoint = this.center;
@@ -1367,9 +1367,9 @@ class Visibility {
             }
             var tmpPoint5: IPoint = this.tmpPoint;
             var tmpPoint26: IPoint = this.tmpPoint2;
-            @:bypassAccessor tmpPoint5.x = tmpPoint26.x;
+            tmpPoint5.x = tmpPoint26.x;
             var tmpPoint27: IPoint = this.tmpPoint2;
-            @:bypassAccessor tmpPoint5.y = tmpPoint27.y;
+            tmpPoint5.y = tmpPoint27.y;
             var tmpPoint6: IPoint = this.tmpPoint;
             var tmpPoint28: IPoint = this.tmpPoint2;
             tmpPoint6.index = tmpPoint28.index;

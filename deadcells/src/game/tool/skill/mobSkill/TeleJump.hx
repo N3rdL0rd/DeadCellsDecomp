@@ -69,11 +69,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             this.owner.disableRepellingForS(99999.0, true);
             var owner4: Entity = this.owner;
             var owner5: Entity = this.owner;
-            var dir: Int = ((this.jumpData.jumpTo.x < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-            if (owner4.onDirChange != null && owner4.dir != dir) {
-                owner4.onDirChange(dir);
-            }
-            @:bypassAccessor owner4.dir = dir;
+            owner4.dir = this.jumpData.jumpTo.x < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1;
             for (e in this.listAlikes()) {
                 var flag: Bool;
                 if (e != this.owner && e.life > 0 && !e.destroyed) {

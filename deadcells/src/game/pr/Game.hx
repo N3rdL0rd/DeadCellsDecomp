@@ -364,8 +364,8 @@ class Game extends Process implements hxbit.Serializable {
                 value = 1.0;
             }
             var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            @:bypassAccessor outlineColor2.x = (color >> 16 & 255) / 255.0;
-            @:bypassAccessor outlineColor2.y = (color >> 8 & 255) / 255.0;
+            outlineColor2.x = (color >> 16 & 255) / 255.0;
+            outlineColor2.y = (color >> 8 & 255) / 255.0;
             outlineColor2.z = (color & 255) / 255.0;
             outlineColor2.w = (color >>> 24) / 255.0;
         } else {
@@ -375,8 +375,8 @@ class Game extends Process implements hxbit.Serializable {
                 value2 = 1.0;
             }
             var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(n, Int);
-            @:bypassAccessor outlineColor3.x = (color >> 16 & 255) / 255.0;
-            @:bypassAccessor outlineColor3.y = (color >> 8 & 255) / 255.0;
+            outlineColor3.x = (color >> 16 & 255) / 255.0;
+            outlineColor3.y = (color >> 8 & 255) / 255.0;
             outlineColor3.z = (color & 255) / 255.0;
             outlineColor3.w = (color >>> 24) / 255.0;
         }

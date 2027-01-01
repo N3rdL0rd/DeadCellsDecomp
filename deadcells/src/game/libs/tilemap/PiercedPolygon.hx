@@ -237,7 +237,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = dir;
+                    hRay.dir = dir;
                     var dir2: Int = 0;
                     switch (dir2) {
                         case 0:
@@ -255,7 +255,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = dir2;
+                    vRay.dir = dir2;
                 case 11:
                     var dir3: Int = 3;
                     switch (dir3) {
@@ -274,7 +274,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = dir3;
+                    hRay.dir = dir3;
                     var dir4: Int = 0;
                     switch (dir4) {
                         case 0:
@@ -292,7 +292,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = dir4;
+                    vRay.dir = dir4;
                 case 13:
                     var dir5: Int = 3;
                     switch (dir5) {
@@ -311,7 +311,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = dir5;
+                    hRay.dir = dir5;
                     var dir6: Int = 2;
                     switch (dir6) {
                         case 0:
@@ -329,7 +329,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = dir6;
+                    vRay.dir = dir6;
                 case 14:
                     var dir7: Int = 1;
                     switch (dir7) {
@@ -348,7 +348,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = dir7;
+                    hRay.dir = dir7;
                     var dir8: Int = 2;
                     switch (dir8) {
                         case 0:
@@ -366,7 +366,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = dir8;
+                    vRay.dir = dir8;
                 default:
                     throw "non concave vertex";
             }
